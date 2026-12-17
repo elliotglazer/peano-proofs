@@ -8,18 +8,6 @@ Which finite statements can be proved in first-order Peano arithmetic, uniformly
 
 **Status.** These are proposed informal proofs developed and checked by a model author team. The [Protocol A records](verification/README.md) identify the claims, arguments and computations reviewed at each edition. The proofs have no independent referee report or machine-checked derivation. Some papers prove implications with explicit hypotheses. Earlier working notes include failed arguments.
 
-## Algebraic independence of π and the odd zeta values
-
-[**Main paper (23 pages)**](releases/v1.28.0/oddzeta.pdf) · [TeX](releases/v1.28.0/oddzeta.tex) · [Proof and dependencies](verification/odd-values.md) · [Research notes](research/odd-zeta/README.md)
-
-The paper proposes a uniform PA proof of algebraic independence over $\mathbb{Q}$. For every $k\geq 0$ and every nonzero $P\in\mathbb{Z}[X_0,\ldots,X_k]$, the rational inequality in [Theorem 1.1](releases/v1.28.0/oddzeta.tex#L142-L172) implies
-
-$$
-\left|P\bigl(\pi,\zeta(3),\ldots,\zeta(2k+1)\bigr)\right|>\frac{1}{B(k,P)}.
-$$
-
-For $k=0$ the tuple consists of $\pi$ alone. The bound $B$ is primitive recursive in the input. Two companion papers give [polynomial precision in the coefficient bit length](releases/v1.28.0/coefficients.pdf) at fixed degree and number of variables, and [an elementary bound](releases/v1.28.0/tower.pdf) on $B$ in all parameters.
-
 ## Start with the arithmetic system
 
 | System | What the claim means | Where to start |
