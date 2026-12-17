@@ -8,11 +8,23 @@ Which finite statements can be proved in first-order Peano arithmetic, uniformly
 
 **Status.** These are proposed informal proofs developed and checked by a model author team. The [Protocol A records](verification/README.md) identify the claims, arguments and computations reviewed at each edition. The proofs have no independent referee report or machine-checked derivation. Some papers prove implications with explicit hypotheses. Earlier working notes include failed arguments.
 
+## Algebraic independence of π and the odd zeta values
+
+[**Main paper (23 pages)**](releases/v1.28.0/oddzeta.pdf) · [TeX](releases/v1.28.0/oddzeta.tex) · [Proof and dependencies](verification/odd-values.md) · [Research notes](research/odd-zeta/README.md)
+
+The paper proposes a uniform PA proof of algebraic independence over $\mathbb{Q}$. For every $k\geq 0$ and every nonzero $P\in\mathbb{Z}[X_0,\ldots,X_k]$, the rational inequality in [Theorem 1.1](releases/v1.28.0/oddzeta.tex#L142-L172) implies
+
+$$
+\left|P\bigl(\pi,\zeta(3),\ldots,\zeta(2k+1)\bigr)\right|>\frac{1}{B(k,P)}.
+$$
+
+For $k=0$ the tuple consists of $\pi$ alone. The bound $B$ is primitive recursive in the input. Two companion papers give [polynomial precision in the coefficient bit length](releases/v1.28.0/coefficients.pdf) at fixed degree and number of variables, and [an elementary bound](releases/v1.28.0/tower.pdf) on $B$ in all parameters.
+
 ## Start with the arithmetic system
 
 | System | What the claim means | Where to start |
 | --- | --- | --- |
-| **PA** | The induction axioms cover every first-order formula of arithmetic. | [Polynomial density Hales–Jewett](releases/v1.39.0/density.pdf) · [Prime gaps at most 156](releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) · [Rational abc](releases/v1.28.0/abc4.pdf) · [Arithmetic guide](verification/guide.md) |
+| **PA** | The induction axioms cover every first-order formula of arithmetic. | [Odd zeta values and π](releases/v1.28.0/oddzeta.pdf) · [Polynomial density Hales–Jewett](releases/v1.39.0/density.pdf) · [Prime gaps at most 156](releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) · [Rational abc](releases/v1.28.0/abc4.pdf) · [Arithmetic guide](verification/guide.md) |
 | **IΣ₁** | The induction axioms cover only Σ₁ formulas. | [Dedekind ERH and Primitive Recursive Schanuel](verification/induction.md) · [Ternary Goldbach](verification/goldbach.md) |
 | **ACA₀** | Arithmetical comprehension permits sets of integers. A first-order conclusion transfers to PA when the [conservation argument](verification/conservation.md) applies. Claims about arbitrary sets or processes need their own statement. | [Finite Fourier transfer in all dimensions](releases/v1.18.0/hopf.pdf#page=16) · [Directional projections](releases/v1.39.0/density.pdf#page=545) |
 | **Elementary arithmetic and other results** | Some numerical estimates need less induction. Other papers give constructions, comparisons or counterexamples without claiming a new proof-strength bound. | [Sharp binary counts](releases/v1.34.0/pairs.pdf) · [Polynomial phase tests](releases/v1.35.0/scales.pdf) · [Graph constructions](PAPERS.md#hadwigernelson) |
