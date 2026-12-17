@@ -1,0 +1,40 @@
+# HN-44 · Finite unit-distance graphs and exponential lower bounds
+
+**R44 · 17 December 2026 · `public-v1.40.0` · Protocol_A tracked author verification**
+
+[Complete paper](../releases/v1.40.0/double.pdf) · [TeX](../releases/v1.40.0/double.tex) · [Targets](../research/hn-exponential/PROJECT.md) · [Proof inventory](../research/hn-exponential/VERIFICATION.md) · [Source applications](../research/hn-exponential/SOURCES.md) · [Development](../research/hn-exponential/RESEARCH.md) · [Eight model reviews](../research/hn-exponential/review/README.md) · [Findings](../research/hn-exponential/VERIFICATION.md#findings)
+
+## Statements and dependencies
+
+The title and abstract report a planar construction, a quantitative transfer and an exponential lower bound in high dimension. The introduction distinguishes the uniform estimate from twenty particular numerical thresholds. The claims below refer to induced graphs, with every pair of distinct vertices at unit distance joined. All bounds on numerators apply to their absolute values.
+
+| ID | Assertion and proof | Inputs and checks |
+| --- | --- | --- |
+| HN-44a | [Theorem 1 and Corollary 2](../releases/v1.40.0/double.tex#L56-L75) give the planar transfer and a six-chromatic graph of order below $2^{2^{2^{92}}}$. [Corollary 17](../releases/v1.40.0/double.tex#L902-L928) treats a labelled gap in any dimension. | The [earlier argument](double.md) uses [Benjamin Przybocki's work](public/rotations.md) as antecedent. The [five-colour input](../releases/v1.16.0/bands.pdf), generators and previous scope are unchanged. The [assembly](../research/hn-exponential/sources/assemble.py) uses the prior TeX by digest. |
+| HN-44b | [Corollary 18](../releases/v1.40.0/double.tex#L932-L940) and [§10.4](../releases/v1.40.0/double.tex#L1227-L1259) give $\chi=2^{4\lfloor d/4\rfloor-6}+1>2^{d-9}$ for $d\ge16$, with order, numerators and common denominator below $2^{2^{7d^2}}$. | [A1–A9](../research/hn-exponential/VERIFICATION.md#corollary-18). [Lemmas 19–20](../releases/v1.40.0/double.tex#L942-L1033) use agreement to control spatial derivatives. [Lemmas 21–24](../releases/v1.40.0/double.tex#L1034-L1226) supply the polynomial independently of the numerical files. Use the rational lattice theorem as specified below. |
+| HN-44c | [Theorem 25 and Table 1](../releases/v1.40.0/double.tex#L1260-L1318) give exact chromatic numbers for $5\le d\le24$. The same three quantities are below $2^{2^{10000}}$ for even $d$ and $d=7,11$, below $2^{2^{2^{10000}}}$ for the other eight rows. | [B1–B5](../research/hn-exponential/VERIFICATION.md#table-1-and-general-transfer), HN-44d and [§10.6](../releases/v1.40.0/double.tex#L1397-L1454). The rational scalar inequalities are proved afresh for the relaxed constants in this paper. The chosen rows require no external optimization assertion. |
+| HN-44d | [Proposition 26](../releases/v1.40.0/double.tex#L1322-L1396) takes a derivative and cut certificate with the stated strict gap. It gives a quantitative agreement bound for $d\ge3$, and a rational graph of chromatic number $k+1$ for $d\ge5$. | The integer cut identity includes diagonals. Odd terms use the first angular moment. The upper and lower bounds use the same normalization. In the borderline odd-dimensional case one low-mass frequency band serves every derivative and direction. See B1–B4. |
+| HN-44e | [§10.7](../releases/v1.40.0/double.pdf#page=35) preserves the earlier $2d+2$ assertion for all $d\ge2$ with the smaller graph bound and states the pre-deletion estimate. The separate [three-dimensional paper](../releases/v1.28.0/nine.pdf) gives nine. | [HN-6 and HN-9](dimension.md) identify the two shell calculations. [Review 8](../research/hn-exponential/review/08-whole.md) also tested the six-shell penalty, polynomial and energy constants. The original [23-page article](../releases/v1.28.0/double.pdf) remains in the earlier-editions section. |
+
+## From a periodic estimate to a finite graph
+
+For HN-44b take $D=4\lfloor d/4\rfloor$, $\nu=D/2-1$, $k=2^{D-6}$ and $u=2^{6D^2}$. At each prescribed zero the one-sided count places $\nu/j_i$ below its positive reference quantile. Moving that root towards $1/2$ can only decrease the absolute product for $0\le x\le1/2$. The central factor is supplied by odd order. Before the cutoff the sign changes cancel exactly. Beyond it the energy comparison and the midpoint estimate give $B=15\cdot2^{-2\nu}$, hence $kB=15/16$. In §10.2 the lost Fourier tail is charged only to the undifferentiated average. The [uniform details](../research/hn-exponential/VERIFICATION.md#uniform-details-for-a1-a4-and-a7) give, in particular, a finite comparison point for the Bessel estimate.
+
+[Theorem 1 of the integer-sphere paper](../releases/v1.17.0/lattice.tex#L59-L73) is an internal proved input, with [application record IS-C1](lattice.md). Use the single length $1$, weight one, $a_1=b=B=1$ in its notation, and dimension $D\ge16$ in HN-44b or $d\ge5$ in HN-44c,d. Periodic grids, normalized agreement probabilities and arbitrary assignments of labels on the finite box coincide with those in that theorem. The estimates for each periodic grid imply $\mu_k\ge1/u$ after taking an infimum. Its upper comparison gives $m_k\ge31/(32u)>0$, ruling out a proper $k$-colouring even on all unit pairs. The formula in §10.4 counts the factors of the common denominator and uses [the original box](../releases/v1.17.0/lattice.tex#L344-L355). A vertex-minimal induced subgraph with this obstruction has chromatic number exactly $k+1$. Increasing $u$ preserves the required lower bound $1/u$. This permits a common precision for several rows of Table 1.
+
+The Fourier calculations are in $\mathsf{ACA}_0$ with integer parameters free. HN-44b,c produce first-order assertions about bounded lists of integer vectors and finite colourings, so [AC-1](conservation.md) yields their PA versions. No assertion of $\mathsf I\Sigma_1$ provability is made. All real roots occur in the argument for the obstruction. Every edge of the output is decidable by integer arithmetic. The [generator](../research/hn-exponential/notes/witness.py) prints the finite rule, including the optional deletion procedure. No full graph was enumerated.
+
+## Review and reproduction
+
+The [review index](../research/hn-exponential/review/README.md) binds eight separate first readings and eight addenda to the two manuscripts. The reports are internal model reviews. The ledger records both objections and improvements, including the earlier failed projection budget in dimension seven. The additional programs have different scopes. Some take the lattice theorem and the earlier shell argument as inputs. The author checked the revised argument, including the summaries, the arithmetic interpretation and the applications of those earlier results. The manuscript reviewed in the addenda is the released TeX. The final edits to the programs add explicit guards and a test of the emitted exponent. No external referee report or formal certification is implied.
+
+From the repository root with CPython 3.11 or later, run
+
+~~~sh
+python -E -B -X utf8 research/hn-exponential/check.py
+python -E -B -X utf8 research/hn-exponential/review/replay.py
+python -E -B -X utf8 research/hn-exponential/notes/witness.py 100
+python -E -B -X utf8 research/hn-exponential/notes/witness.py 24 --table
+~~~
+
+The [calculation records](../research/hn-exponential/VERIFICATION.md#computations) describe the two integer verifiers and the seven auxiliary checks, the controls and the trusted software. They cover all 9,608 unit intervals and twenty tails. [The supplement manifest](../research/hn-exponential/SHA256SUMS) and [collection evidence](public/evidence.json) give the file digests and output records. The separate [numerical sources](../research/hn-exponential/SOURCES.md) include the input definitions and attribution. The uniform estimate matches the exponential base of the cited result of Davies. No assertion of optimal graph size or record value in every dimension is made. In particular the separate ten- and fourteen-colour claims in dimensions three and four lie outside the new numerical table.

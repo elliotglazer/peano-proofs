@@ -2,7 +2,7 @@
 
 [Research guide](../RESEARCH.md) · [Articles and statements](papers.md) · [Archived arguments](../research/history/catalogue.md) · [Calculations](computations.md)
 
-The tables below cover all 1,429 Markdown files in the research directory, including two catalogue guides. The first 1,394 entries are the R43 register. The remaining 35 include the other series and supplements. The [file manifest](public/evidence.json) also covers proofs, programs, data, drafts and calculations in other formats. The first link identifies the material as it survives, the second gives the article where the question is treated, and the third gives the verification record. The [application table](applications.md) gives more detail on the first unit-distance drafts. The links trace the development of a question. A paper can dispose of a proposed step by a counterexample, by using different hypotheses, or by replacing it in the argument. Earlier numerical estimates and proposed extensions retain their status as working material.
+The tables below cover all 1,453 Markdown files in the research directory, including two catalogue guides. The first 1,394 entries are the R43 register. The next 35 include the other series and supplements. The last 24 are the HN-44 handoff and reviews. The [file manifest](public/evidence.json) also covers proofs, programs, data, drafts and calculations in other formats. The first link identifies the material as it survives, the second gives the article where the question is treated, and the third gives the verification record. The [application table](applications.md) gives more detail on the first unit-distance drafts. The links trace the development of a question. A paper can dispose of a proposed step by a counterexample, by using different hypotheses, or by replacing it in the argument. Earlier numerical estimates and proposed extensions retain their status as working material.
 
 The seventeen R43 entries cover the [integrated paper](density.md) and the original notes accompanying the [binary bound](../research/history/editions/regressive.pdf). Earlier density and recurrence entries point to the current manuscript and retain the ledgers of the versions originally checked. The [comparison of claims](density.md) gives the corresponding locations in the new proof.
 
@@ -1513,3 +1513,34 @@ The grouped historical notes about gluing, layers, nilpotence and tests under N3
 | [Fourier calculations for the 34-site witness](../research/prime-gaps-156/notes/frequencies.md) | [Prime gaps](../releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) | [PG156](../research/prime-gaps-156/CHECKS.md) |
 | [Integer data for the last comparison](../research/prime-gaps-156/notes/integers.md) | [Prime gaps](../releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) | [PG156](../research/prime-gaps-156/CHECKS.md) |
 | [Calculations for the unmarked and deletion terms](../research/prime-gaps-156/notes/quadrature.md) | [Prime gaps](../releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) | [PG156](../research/prime-gaps-156/CHECKS.md) |
+
+## Exponential unit-distance bounds · R44
+
+The [development guide](../research/hn-exponential/RESEARCH.md) relates the two superseded drafts, the public paper and the independent readings within the model team. The original reports apply to D18.2 and the eight addenda to D18.3.
+
+| Note | Paper | Verification |
+| --- | --- | --- |
+| [hn-exponential · PROJECT](../research/hn-exponential/PROJECT.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · README](../research/hn-exponential/README.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · RESEARCH](../research/hn-exponential/RESEARCH.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · SOURCES](../research/hn-exponential/SOURCES.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · VERIFICATION](../research/hn-exponential/VERIFICATION.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · notes · design](../research/hn-exponential/notes/design.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · notes · symmetric-product](../research/hn-exponential/notes/symmetric-product.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 01-phase](../research/hn-exponential/review/01-phase.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 01-revision](../research/hn-exponential/review/01-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 02-product](../research/hn-exponential/review/02-product.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 02-revision](../research/hn-exponential/review/02-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 03-bessel](../research/hn-exponential/review/03-bessel.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 03-revision](../research/hn-exponential/review/03-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 04-lines](../research/hn-exponential/review/04-lines.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 04-revision](../research/hn-exponential/review/04-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 05-lattice](../research/hn-exponential/review/05-lattice.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 05-revision](../research/hn-exponential/review/05-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 06-arithmetic](../research/hn-exponential/review/06-arithmetic.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 06-revision](../research/hn-exponential/review/06-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 07-certificates](../research/hn-exponential/review/07-certificates.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 07-revision](../research/hn-exponential/review/07-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 08-revision](../research/hn-exponential/review/08-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · 08-whole](../research/hn-exponential/review/08-whole.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+| [hn-exponential · review · README](../research/hn-exponential/review/README.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |

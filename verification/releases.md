@@ -4,11 +4,19 @@
 
 The [publication record](public/README.md) gives the current files, evidence, scope and [limitations](public/gaps.md). The historical entries below preserve the earlier claims and assessments. A release identifier refers to the corresponding edition. Its link opens a local record or reading copy. Historical counts, checksums and commands apply at that edition. See [the public replay](public/replay.md).
 
-In addition to R43 this edition includes [PG156](../research/prime-gaps-156/README.md), [the three-exponential abc supplement](three-handoff.md), [Smith–Toda comparisons](public/smith-toda.md) and the [ERH Horner identity](../research/erh/first-certificate-horner-margin-2026-12-17.md). PG156 has its [own finding register](../research/prime-gaps-156/REVIEW.md). The other three additions are research notes.
+Alongside R44 and R43 this edition includes [PG156](../research/prime-gaps-156/README.md), [the three-exponential abc supplement](three-handoff.md), [Smith–Toda comparisons](public/smith-toda.md) and the [ERH Horner identity](../research/erh/first-certificate-horner-margin-2026-12-17.md). PG156 has its [own finding register](../research/prime-gaps-156/REVIEW.md). The other three additions are research notes.
 
-Counts in earlier entries refer to their named editions. An unversioned article index now opens the [current list](papers.md#articles). For the plane graph and its dimension-only extension use the [later edition](../releases/v1.28.0/double.pdf) and [comparison](dimension.md).
+Counts in earlier entries refer to their named editions. An unversioned article index opens the [current list](papers.md#articles). The earlier [dimension argument](dimension.md) is retained in §10.7 of the [current paper](../releases/v1.40.0/double.pdf#page=35).
 
 [Scope](../PROJECT.md) · [Inventory](README.md) · [Assembly and findings](assembly.md) · [Evidence](computations.md) · [Labor](labor.md)
+
+## v1.40.0 · 17 December 2026 UTC
+
+**R44 · `public-v1.40.0` · Protocol_A tracked author verification.** [Finite six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](../releases/v1.40.0/double.pdf) · [TeX](../releases/v1.40.0/double.tex) · [HN-44](exponential.md) · [Findings](../research/hn-exponential/VERIFICATION.md#findings) · [Handoff](../research/hn-exponential/RESEARCH.md) · [Evidence](public/evidence.json).
+
+The new Corollary 18 gives more than $2^{d-9}$ colours for every $d\ge16$ with order and rational coordinate bounds below $2^{2^{7d^2}}$. Theorem 25 specifies twenty other targets. Proposition 26 gives quantitative agreement from derivative and cut inequalities. The proof uses $\mathsf{ACA}_0$ and descends to PA for the first-order graph statements. The [two rounds](../research/hn-exponential/review/README.md) comprise eight separate model reviews and eight addenda. No human referee report, machine-checked proof or expansion of the full graphs is claimed.
+
+This edition retains the [earlier planar paper](../releases/v1.28.0/double.pdf) and the original public tag `public-v1.39.0`. Review reports remain bound to their own inputs. The [edition comparison](public/v140-changes.tsv) starts at public commit `17aff1f722703291518ceacc1f29e9ef084190a1`. The standalone distribution of older unit-distance work is unchanged.
 
 ## v1.39.0 · 17 December 2026 UTC
 

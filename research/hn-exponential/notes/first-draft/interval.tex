@@ -1,0 +1,56 @@
+\subsection{Verification of the twenty inequalities}\label{sec:interval}
+
+All weights in the calculation are rational. The file \texttt{coefficients.json} gives the data. For D the entry denoted by $b$ here is the parameter $B$ in \cite[Lemma~9.2 and supplement]{JD}. Divide the multiplier by $1+b$ and put $B_0=b/(1+b)$. For C and T take $B_0$ equal to the density bound in the data, with the diagonal of each cut included in its response. For C our cut weight is twice the weight in the original data. This accounts for the factor $1/2$ in the definition of $C$. For all three sources put $B=(B_0+1/k)/2$, leaving part of the strict gap for the frequency check. We only verify the claimed chromatic applications.
+
+For D and C put $\lambda=d/2-1$. The input basis, in order, is
+\[
+ h_0=\phi,\quad h_1=-s\phi'/\lambda,\qquad
+ h_{j+1}=\frac{2(\lambda+j)}{\lambda}h_j-\frac{s^2}{\lambda^2}h_{j-1}.
+\]
+In fact the coefficient of $s^{2i}$ in $h_j$ is its coefficient in $\phi$ times $(-2/\lambda)^j i(i-1)\cdots(i-j+1)$. This follows by the recurrence and the consecutive coefficient ratio $-1/(4i(i+\lambda))$ in the sphere series. It identifies the input normalization without evaluating a Bessel function. For T the basis runs from $\phi_d$ down to $\phi_3$ in steps of two. Use
+\[
+ \phi_{a-2}=\phi_a+\frac{s}{a-2}\phi_a',
+ \qquad s\phi_d''=-(d-1)\phi_d'-s\phi_d .
+\]
+These follow from the same series. Thus every term has the stated form with rational coefficients $a_j$. The program \texttt{profiles.py} collects equal squared distances and checks the rational bounds in \eqref{eq:spec}. We detail the continuum check in \texttt{verify.py}.
+
+\subsubsection*{A residual bound for each unit interval}
+For $q$ in $L$ and for $q=1$, put $f_q(s)=\phi(\sqrt q\,s)$. Starting with $(1,0)$ at zero, propagate value and first derivative from each integer $c$ to $c+1$. On $0\le t\le1$ approximate $f_q(c+t)$ by a polynomial $p(t)$ of degree at most 80. Its first two coefficients are the previous endpoint data. Compute the others from
+\[
+  (c+t)p''+(d-1)p'+q(c+t)p=\mathcal R(t)
+\]
+by setting successive coefficients of the right side equal to zero, rounding each new coefficient down to a multiple of $2^{-336}$. At $c=0$ use the series at zero. At subsequent steps solve for the coefficient of $t^{j+2}$ using the equation of order $j$. Retain $p(1),p'(1)$ as the next data.
+
+The validity of the enclosure uses the residual of the resulting polynomial, including all rounding and truncation. Write $e=f_q(c+t)-p(t)$ and $D_e=(e^2+e'^2/q)^{1/2}$. Differentiation and the equation for $f_q$ give
+\[
+ D_e(t)\le D_e(0)+\frac1{\sqrt q}\int_0^t
+                      \frac{|\mathcal R(v)|}{c+v}\,dv
+ \le D_e(0)+\frac{\lceil1/\sqrt q\rceil}{\max(1,c)}
+                      \sum_j|\mathcal R_j|.
+\]
+The damping term is nonpositive in the derivative of $D_e^2$. At zeros one may first add a positive constant under the square root. When $c=0$ the constant term of $\mathcal R$ is zero. The bound is propagated with upward rounding in units of $2^{-336}$. It holds on the whole interval. Denote it by $E_q$. Thus values have error at most $E_q$ and derivatives have error at most $\sqrt q E_q$.
+
+Let $P(s)=\sum_{j\ {\rm even}}a_js^j$ and $Q(s)=\sum_{j\ {\rm odd}}a_js^j$. Substitute the polynomials in $F=L+P\phi+Q\phi'$, using $s=c+t$. Subtract
+\[
+        E_1\sum_j|a_j|(c+1)^j+\sum_q|l_q|E_q .
+\]
+All further operations are exact after clearing denominators. For a polynomial $\sum b_jt^j$ of degree at most $n$, the Bernstein coefficients on $[0,1]$ are $\sum_{j\le i}b_j\binom ij/\binom nj$ for $0\le i\le n$, by expanding $t^j(t+(1-t))^{n-j}$. Their nonnegativity suffices. Subdivision at $1/2$ takes the two edge lists of the triangle of repeated adjacent averages, by the binomial theorem. The program may first charge all terms above degree 20 or 36 by the sum of their absolute coefficients, or use the constant term against all others. The checks cover all $9\,608$ intervals in Table~\ref{tab:orders} with at most nine bisections along a branch.
+
+\subsubsection*{The infinite tail}
+Put $W_q=s^\beta f_q$ and $\lambda_q(s)=q-\beta(\beta-1)/s^2$. At the indicated cutoff $T$ all $\lambda_q(T)>0$. As before, $W_q^2+W_q'^2/\lambda_q$ is nonincreasing. Bound its square root at $T$, divided by $T^\beta$, by $U_q$. The calculation uses
+\[
+ U_q^2\ \ge\
+ (|p(1)|+E_q)^2+
+ \frac{(|p'(1)+\beta p(1)/T|+(2+\beta/T)E_q)^2}{\lambda_q(T)}
+\]
+with the last polynomial before $T$, and rounds the square root upwards. Hence $|f_q(s)|\le U_q$ for $s\ge T$. The remaining constant $Z=z-\sum_q|l_q|U_q$ is positive. Set $x=T/s$ and
+\[
+ A(x)=x^m(P(s)-\beta Q(s)/s),\qquad D(x)=x^m Q(s).
+\]
+These are polynomials. The Cauchy--Schwarz inequality applied to $W_1,W'_1/\sqrt{\lambda_1}$ gives
+\[
+ |P(s)\phi(s)+Q(s)\phi'(s)|^2
+ \le U_1^2 x^{d-1-2m}
+ \left[A(x)^2+\left(1-\frac{\beta(\beta-1)x^2}{T^2}\right)D(x)^2\right].
+\]
+Subtract this polynomial from $Z^2$ and check its Bernstein coefficients on $[0,1]$, including zero. Retaining the signed coefficients before squaring matters in the odd dimensions. All twenty tests succeed without subdivision on this last interval. This completes the verification of \eqref{eq:spec}. The computations are finite integer operations. They check the displayed inequalities, not a sample of the frequency axis.

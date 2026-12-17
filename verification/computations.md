@@ -9,6 +9,15 @@ python -E -B -X utf8 scripts/protocol_a.py --hashes
 python -E -B -X utf8 scripts/protocol_a.py
 ~~~
 
+## HN-44 · Exponential unit-distance bounds
+
+Run the [article check](../research/hn-exponential/check.py) and the [supplementary checks](../research/hn-exponential/review/replay.py) from the root with the commands below. The [inventory](../research/hn-exponential/VERIFICATION.md#computations) explains why the two enclosures cover the continuum for the twenty rational inputs. The [reviews](../research/hn-exponential/review/README.md) identify seven further programs and the limits of each calculation. The high-dimensional lower bound is analytic. These tests also exercise the finite specifications and reject disabling assertions.
+
+~~~sh
+python -E -B -X utf8 research/hn-exponential/check.py
+python -E -B -X utf8 research/hn-exponential/review/replay.py
+~~~
+
 ## Previous author checks
 
 The following records give the original invocations and outputs. Their hashes refer to the earlier bytes. Some refer to a versioned checkout or archive that is outside this edition.

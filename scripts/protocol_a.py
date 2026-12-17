@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.39.0'
+VERSION = 'public-v1.40.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
@@ -23,6 +23,8 @@ CHECKS = [
     ('ARTICLE', ['scripts/check_density.py']),
     ('DENSITY', ['scripts/check_density_tests.py']),
     ('SUPPLEMENTS', ['scripts/check_supplements.py']),
+    ('EXPONENTIAL', ['research/hn-exponential/check.py']),
+    ('D18-REVIEW', ['research/hn-exponential/review/replay.py']),
     ('MATHEMATICS', ['scripts/math_replay.py']),
 ]
 
@@ -103,6 +105,9 @@ def validate(data):
     require(len(CHECKS) == len(items), 'wrong check count')
     for (name, args), row in zip(CHECKS, items):
         require(row['output'] and row == entry(name, args, row['output']), 'command record ' + name)
+    require('20 whole half-lines verified' in items[-3]['output'] and
+            '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
+    require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')
     require('432 outputs matched' in items[-1]['output'], 'incomplete mathematics report')
     require(data['files'] and MANIFEST not in data['files'], 'file table')
 
@@ -132,7 +137,7 @@ def main():
     data = json.loads(original, object_pairs_hook=unique)
     validate(data)
     compare(data['files'], inventory())
-    print(VERSION, 'matched', len(data['files']), 'distributed input hashes and 7 output records.', flush=True)
+    print(VERSION, 'matched', len(data['files']), 'distributed input hashes and', len(CHECKS), 'output records.', flush=True)
     if args.hashes:
         return
     tasks = CHECKS[:-1] if args.quick else CHECKS

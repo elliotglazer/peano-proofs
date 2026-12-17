@@ -6,7 +6,11 @@ This repository studies which finite mathematical statements have **one proof in
 
 [Current papers](verification/papers.md#articles) · [Research guide](RESEARCH.md) · [Main results](verification/guide.md) · [Scope](PROJECT.md) · [Verification](verification/README.md) · [Releases](verification/releases.md) · [Computations](verification/computations.md)
 
-The [public collection](verification/public/README.md) has **86 current papers**, including [PG156](#prime-gaps), and [two earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
+The [public collection](verification/public/README.md) has **86 current papers**, including [PG156](#prime-gaps), and [three earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
+
+## Exponential bounds for unit-distance graphs
+
+In the [new paper](releases/v1.40.0/double.pdf), Corollary 18 gives a finite rational graph of chromatic number greater than $2^{d-9}$ on fewer than $2^{2^{7d^2}}$ vertices for $d\ge16$. [Theorem 25](releases/v1.40.0/double.pdf#page=30) treats twenty specific lower bounds. See the [construction and its development](#hadwigernelson), [proof record](verification/exponential.md) and [model reviews](research/hn-exponential/review/README.md).
 
 ## Polynomial density Hales–Jewett
 
@@ -57,7 +61,7 @@ For which dimensions does every complex passing the finite sphere tests admit bi
 
 | Question | Papers and scope | Record |
 | --- | --- | --- |
-| Can one bound the size of a six-chromatic graph in the plane? | [Six colours in the plane](releases/v1.28.0/double.pdf) retains the bound $2^{2^{2^{92}}}$. [Corollary 18](releases/v1.28.0/double.pdf#page=22) now needs only the dimension. For every $d\ge2$ it constructs a finite induced unit-distance graph in $\mathbb R^d$ of chromatic number exactly $2d+2$. A [separate argument](releases/v1.28.0/nine.pdf) gives nine colours in dimension three. | [Dimension and arithmetic certificates](verification/dimension.md) |
+| Can one bound the size of a six-chromatic graph in the plane? | [Six colours in the plane](releases/v1.28.0/double.pdf) retains the bound $2^{2^{2^{92}}}$. [Corollary 18](releases/v1.28.0/double.pdf#page=22) in this edition uses only the dimension. For every $d\ge2$ it constructs a finite induced unit-distance graph in $\mathbb R^d$ of chromatic number exactly $2d+2$. A [separate argument](releases/v1.28.0/nine.pdf) gives nine colours in dimension three. | [Earlier proof](verification/dimension.md) · [Later exponential bound](verification/exponential.md) |
 | What is the current abc bound? | [Four exponentiations](releases/v1.28.0/abc4.pdf) starting at $168N+590$ for $N\ge2$ suffice for the uniform PA inequality with exponent $N/(N-1)$. The reduction to three exponentiations remains open. | [Bounds and hypotheses](verification/four-level.md) |
 | How small can a nonzero polynomial in $\pi$ and odd zeta values be? | [A PA bound](releases/v1.28.0/oddzeta.pdf), [dependence on coefficient length](releases/v1.28.0/coefficients.pdf) and [a fixed-height tower](releases/v1.28.0/tower.pdf) give explicit uniform inequalities for nonzero integer polynomials. | [Exact parameters and reciprocal bounds](verification/odd-values.md) |
 | Which argument repairs the PA Schanuel proof? | The [revised article](releases/v1.28.0/schanuel.pdf) and [Maxwell supplement](releases/v1.28.0/maxwell-pa.pdf) supply the passage from localized states to a minimizer in the completed space. Use both in place of the unamended argument in the earlier §9. | [Correction and consumers](verification/maxwell.md) |
@@ -130,11 +134,11 @@ The [model spectrum article](releases/v1.22.0/spectra.pdf) proves effective pres
 
 ## Hadwiger–Nelson
 
-Benjamin Przybocki’s *A finite construction of a six-chromatic unit-distance graph* (unpublished manuscript, 2026, Theorem 1) gives a finite algebraic construction in the plane with fewer than $T_{48}$ vertices. Here $T_1=2$ and $T_{j+1}=2^{T_j}$. Our transfer papers adapt his finite translation and rotation averages. The planar papers develop his geometric argument at simultaneous scales. The [latest paper](releases/v1.28.0/double.pdf) gives an order bound below $T_7$.
+Benjamin Przybocki’s *A finite construction of a six-chromatic unit-distance graph* (unpublished manuscript, 2026, Theorem 1) gives a finite algebraic construction in the plane with fewer than $T_{48}$ vertices. Here $T_1=2$ and $T_{j+1}=2^{T_j}$. Our transfer papers adapt his finite translation and rotation averages. The planar papers develop his geometric argument at simultaneous scales. The [latest paper](releases/v1.40.0/double.pdf) gives an order bound below $2^{2^{2^{92}}}$.
 
 ### Six colours in the plane
 
-[Finite six-chromatic unit-distance graphs in the plane](releases/v1.28.0/double.pdf) · [TeX](releases/v1.28.0/double.tex) · [Proof checks](verification/double.md) · [Generator](scripts/hn_double.py)
+[Finite six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](releases/v1.40.0/double.pdf) · [TeX](releases/v1.40.0/double.tex) · [Proof record](verification/exponential.md) · [Planar generator](scripts/hn_double.py)
 
 **There is an induced six-chromatic unit-distance graph in the plane on fewer than $2^{2^{2^{92}}}$ vertices.** Corollary 2 uses the same [five-colour integral bound](releases/v1.16.0/bands.pdf) as the earlier estimate $2^{2^{2^{4144745}}}$. The proof retains the sharper bound $2^{2^{4\cdot10^{27}}}$.
 
@@ -146,14 +150,20 @@ Corollary 15 gives a Cartesian square of sums of square roots containing the wit
 python -B -X utf8 scripts/hn_double.py --gap-bits 259025 --count 961
 ~~~
 
+### Exponential lower bounds
+
+For $d\ge16$ put $D=4\lfloor d/4\rfloor$. [Corollary 18](releases/v1.40.0/double.pdf#page=23) gives a rational induced unit-distance graph of chromatic number exactly $2^{D-6}+1$ with fewer than $2^{2^{7d^2}}$ vertices. The same bound applies to the absolute numerators and a common denominator. The proof estimates a symmetric product with prescribed Bessel zeros and then applies [the lattice theorem](releases/v1.17.0/lattice.pdf). [Section 10.7](releases/v1.40.0/double.pdf#page=35) retains the earlier $2d+2$ result for all $d\ge2$.
+
+[Table 1](releases/v1.40.0/double.pdf#page=30) includes $110$ colours in dimension seven, $1\,501$ in dimension eleven and $10\,515\,016$ in dimension twenty-four. [Proposition 26](releases/v1.40.0/double.pdf#page=31) gives an explicit transfer from a derivative and cut certificate. The [research notes](research/hn-exponential/RESEARCH.md), [eight model reviews](research/hn-exponential/review/README.md) and [replay](research/hn-exponential/README.md#reproduction) describe both the analytic and the numerical arguments. The generator prints the full box and a finite deletion rule. Its size precludes direct enumeration.
+
 ### Three-dimensional estimates and explicit searches
 
-For the current estimates see the [arithmetic constructions](verification/dimension.md) in $\mathbb Q(\sqrt2)^3$. The eight- and nine-chromatic induced graphs have at most $2^{2^{448}}$ and $2^{2^{2044}}$ vertices, respectively. Nine requires a separate eight-label obstruction. Both graphs are specified by generators. The estimates below trace the earlier constructions.
+For the earlier explicit estimates see the [arithmetic constructions](verification/dimension.md) in $\mathbb Q(\sqrt2)^3$. The eight- and nine-chromatic induced graphs have at most $2^{2^{448}}$ and $2^{2^{2044}}$ vertices, respectively. Nine requires a separate eight-label obstruction. Both graphs are specified by generators. The estimates below trace the earlier constructions.
 
 * [Sampling rotations](releases/v1.22.0/planesample.pdf) compares ordered colour matrices at several distances using a single periodic colouring. The construction samples the full spherical variable before the final planar rotation.
 * [Rotations of squarefree norm](releases/v1.22.0/hopflight.pdf) treats positive distances with rational squares in three dimensions. The [projection](releases/v1.22.0/spatialplus.pdf), [purity](releases/v1.22.0/purity.pdf) and [great-circle](releases/v1.22.0/tree.pdf) papers give finite eight- and nine-colour applications over $\mathbb Q(\sqrt2)$.
 * [Four colours on a radical module](releases/v1.22.0/prefix.pdf) includes a 106-vertex critical graph. [Additive five-colourings of a heptagon module](releases/v1.22.0/directions.pdf) gives sharp extension sizes for three specified graphs. Four new points suffice to exclude every additive five-colouring, and six realize every remaining pair of directions. In each case the supplied ordinary five-colouring extends.
-* The [companion distribution](https://github.com/elliotglazer/astra-6-3-math/tree/hadwiger-nelson-v1.0.0/hadwiger-nelson) collects just the unit-distance papers, computations and mathematical notes. Its reference links point into its own tag.
+* The [companion distribution](https://github.com/elliotglazer/astra-6-3-math/tree/hadwiger-nelson-v1.0.0/hadwiger-nelson) collects the earlier unit-distance papers, computations and mathematical notes. It predates the exponential bound in this edition. Its reference links point into its own tag.
 
 ### Exact graph certificates
 

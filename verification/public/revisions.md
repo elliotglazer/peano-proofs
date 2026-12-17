@@ -1,18 +1,24 @@
 # Editions and reading copies
 
-[Release register](../releases.md) · [Research guide](../../RESEARCH.md#earlier-releases) · [Source and reading-copy hashes](readings.tsv) · [Changes for this edition](changes.tsv) · [Archive](../../research/history/README.md)
+[Release register](../releases.md) · [Research guide](../../RESEARCH.md#earlier-releases) · [Source and reading-copy hashes](readings.tsv) · [Earlier changes](changes.tsv) · [R44 comparison](v140-changes.tsv) · [Archive](../../research/history/README.md)
 
 <a id="current-edition"></a>
 
 ## Current edition
 
-Cite the paper, theorem and public tag `public-v1.39.0`. The [public evidence](evidence.json) applies to this distribution. Earlier designations below are bibliographical references to work reviewed at different stages. They do not denote tags in this checkout. Historical results and input hashes retain their earlier scope. A paper in the current index may incorporate a later correction.
+Cite the paper, theorem and public tag `public-v1.40.0`. The [public evidence](evidence.json) applies to this checkout. The preceding public tag `public-v1.39.0` refers to commit `77ed91a7704ac9d0d551cbe6a543cce3830e9b8b`. The comparison with R44 begins after the later reading-guide correction at `17aff1f722703291518ceacc1f29e9ef084190a1`. Identifiers of earlier working series below are bibliographical references to the versions then checked. Historical results and input hashes retain their original scope.
 
 The original edition identifiers and working revision numbers distinguish otherwise identical filenames. The table of [reading copies](readings.tsv) pairs the identified source with a local document and its SHA-256. Its 480 cited addresses identify 479 distinct revision and path pairs. The spectral obstruction note is cited under both a short and a full revision number. Some historical references identify a body of work rather than a single file. In that case the [catalogue](../../research/history/catalogue.md) or [research register](../origins.md) supplies the context. See [limitations](gaps.md) for the extent of the archive.
 
 One source address named `releases/v1.18.0/spatialplus.pdf`. The file at that address did not exist. The local reference points to [the paper in v1.22.0](../../releases/v1.22.0/spatialplus.pdf), so the earlier source-hash field for that address is empty. The [quaternion paper](../../releases/v1.18.0/hopf.pdf) in v1.18.0 is a different article.
 
 ## Series of papers
+
+<a id="edition-v1-40-0"></a>
+
+### v1.40.0
+
+`public-v1.40.0` · [Article](../../releases/v1.40.0/double.pdf) · [Scope and applications](../exponential.md) · [Development and reviews](../../research/hn-exponential/RESEARCH.md) · [Supplement hashes](../../research/hn-exponential/SHA256SUMS) · [Collection evidence](evidence.json).
 
 <a id="edition-v1-39-0"></a>
 
