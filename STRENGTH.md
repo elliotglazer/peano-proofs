@@ -6,7 +6,7 @@ The classification follows the **stated conclusion** of each paper. It does not 
 
 | Main claim or role | Current papers | Meaning |
 | --- | ---: | --- |
-| [IΣ₁](#restricted-induction) | 3 | Two proposed proofs with restricted induction and a reduction of ternary Goldbach to a cyclotomic zero test. |
+| [IΣ₁](#restricted-induction) | 3 | Proposed proofs of numerical Dedekind ERH, ternary Goldbach and Primitive Recursive Schanuel. |
 | [PA](#peano-arithmetic) | 36 | A uniform first-order argument or an explicit first-order consequence. Some statements concern the verification of a certificate supplied as input. |
 | [Supporting arguments for PA](#supporting-arguments) | 4 | A construction, reduction or correction used in a PA paper. |
 | [ACA₀](#arithmetical-comprehension) | 25 | An argument about sets and numbers. The row specifies the finite conclusion or extra hypothesis where applicable. |
@@ -14,14 +14,14 @@ The classification follows the **stated conclusion** of each paper. It does not 
 
 **86 current papers, 4,109 pages.** The [two earlier editions](#earlier-editions) are listed separately. The identification of a claim with an arithmetic sentence, and the use of a conservation theorem, are mathematical steps. See the [arithmetic guide](verification/guide.md), [conservation argument](verification/conservation.md) and [induction comparison](verification/induction.md).
 
-A proof in IΣ₁ also gives a proof in PA. The reverse implication needs an argument. In particular, the PA papers on Dedekind ERH and Primitive Recursive Schanuel have separate restricted-induction companions. The Goldbach paper proves the reduction. Its application uses the proposed zero-exclusion theorem. The finite-precision Schanuel bound leaves the exact conjecture open.
+**PA is strictly stronger than IΣ₁.** A proof in IΣ₁ also works in PA. The [comparison table](README.md) links the two versions of the ERH and Schanuel arguments. The Schanuel result concerns finite precision.
 
 ## Restricted induction
 
 | Paper and verification record | Statement and setting | Scope |
 | --- | --- | --- |
 | [The extended Riemann hypothesis and $\Sigma_1$ induction](releases/v1.28.0/erh-isigma1.pdf) · [TeX](releases/v1.28.0/erh-isigma1.tex) · [E](verification/induction.md) | **Proposed proof** · WKL₀+BΣ₂. PRA for the universal test and bounded equivalences. Thm 1.1, Prop 2.1, §4.3, Props 4.7 and 4.9, App B. I32-1 | Numerical Dedekind ERH. The disk, finite-grid and ideal-LCM tests are separate formulations. The PA edition and this paper use equivalent record formats with different numerical coding. |
-| [Ternary Goldbach from the extended Riemann hypothesis with $\Sigma_1$ induction](releases/v1.28.0/goldbach-isigma1.pdf) · [TeX](releases/v1.28.0/goldbach-isigma1.tex) · [TG](verification/goldbach.md) | **Conditional deduction** · WKL₀ conservation. PRA bounded reduction. Thm 1.1, Cor 1.2, Thm A.1. TG32-1 | A failure yields a cyclotomic record with d² ≤ 12n. The deduction of ternary Goldbach uses the proposed ERH proof. The implication itself is independent of that proof. |
+| [Ternary Goldbach from the extended Riemann hypothesis with $\Sigma_1$ induction](releases/v1.28.0/goldbach-isigma1.pdf) · [TeX](releases/v1.28.0/goldbach-isigma1.tex) · [TG](verification/goldbach.md) | **Proposed proof** · WKL₀ conservation. PRA bounded reduction. Cor 1.2, Thm 1.1, Thm A.1. TG32-1, TG32-6 | Every odd integer greater than 5 is a sum of three primes. Corollary 1.2 applies [ERH, Theorem 1.1](releases/v1.28.0/erh-isigma1.pdf) to cyclotomic fields. |
 | [Primitive Recursive Schanuel and $\Sigma_1$ induction](releases/v1.28.0/schanuel-isigma1.pdf) · [TeX](releases/v1.28.0/schanuel-isigma1.tex) · [S](verification/induction.md) | **Proposed proof** · WKL₀+BΣ₂. PRA tables and numerical conclusion. Thm 1.1, Cor 25.2, §27. I32-1, F-08 | The main theorem leaves a standard constant unspecified. The separate choice F₂(6) uses the revised ordinary Schanuel argument for finitely many exceptional pairs. No least constant evaluated. |
 
 ## Peano arithmetic

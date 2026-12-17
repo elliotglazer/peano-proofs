@@ -12,20 +12,20 @@ Which finite statements can be proved in first-order Peano arithmetic, uniformly
 
 | System | What the claim means | Where to start |
 | --- | --- | --- |
-| **PA** | A single first-order proof with all indicated numerical parameters variable. | [Polynomial density Hales–Jewett](releases/v1.39.0/density.pdf) · [Prime gaps at most 156](releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) · [Rational abc](releases/v1.28.0/abc4.pdf) · [Arithmetic guide](verification/guide.md) |
-| **IΣ₁** | Induction is restricted to Σ₁ formulas. Two papers give proposed proofs in this system. A third gives a conditional deduction. | [Comparison of the arguments](verification/induction.md) · [Goldbach dependencies](verification/goldbach.md) |
+| **PA** | The induction axioms cover every first-order formula of arithmetic. | [Polynomial density Hales–Jewett](releases/v1.39.0/density.pdf) · [Prime gaps at most 156](releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) · [Rational abc](releases/v1.28.0/abc4.pdf) · [Arithmetic guide](verification/guide.md) |
+| **IΣ₁** | The induction axioms cover only Σ₁ formulas. | [Dedekind ERH and Primitive Recursive Schanuel](verification/induction.md) · [Ternary Goldbach](verification/goldbach.md) |
 | **ACA₀** | Arithmetical comprehension permits sets of integers. A first-order conclusion transfers to PA when the [conservation argument](verification/conservation.md) applies. Claims about arbitrary sets or processes need their own statement. | [Finite Fourier transfer in all dimensions](releases/v1.18.0/hopf.pdf#page=16) · [Directional projections](releases/v1.39.0/density.pdf#page=545) |
 | **Elementary arithmetic and other results** | Some numerical estimates need less induction. Other papers give constructions, comparisons or counterexamples without claiming a new proof-strength bound. | [Sharp binary counts](releases/v1.34.0/pairs.pdf) · [Polynomial phase tests](releases/v1.35.0/scales.pdf) · [Graph constructions](PAPERS.md#hadwigernelson) |
 
 ## PA and IΣ₁ side by side
 
-Every proof in $I\Sigma_1$ is also a PA proof. The separate question is whether one can obtain the result using only the restricted induction scheme.
+**PA is strictly stronger than IΣ₁.** For a given theorem, provability in IΣ₁ is therefore the stronger claim.
 
-| Problem | PA argument | IΣ₁ argument | Scope |
-| --- | --- | --- | --- |
-| Dedekind extended Riemann hypothesis | [PA paper](releases/v1.24.0/erh.pdf) | [Restricted induction](releases/v1.28.0/erh-isigma1.pdf) | Uniform rejection of a rational test for an off-line zero. The encodings are primitive recursively interconvertible. |
-| Primitive Recursive Schanuel | [Corrected PA paper](releases/v1.28.0/schanuel.pdf) and [Maxwell companion](releases/v1.28.0/maxwell-pa.pdf) | [Restricted induction](releases/v1.28.0/schanuel-isigma1.pdf) | A finite-precision lower bound, uniform in dimension and height. Exact Schanuel remains outside the claim. The [correction](verification/maxwell.md) matters for the explicit constant. |
-| Ternary Goldbach | The same implication is available in PA. | [Conditional deduction](releases/v1.28.0/goldbach-isigma1.pdf) | **Conditional on cyclotomic ERH.** The reduction produces a zero-test record from a counterexample. The unconditional conclusion by this route depends on the proposed ERH argument. |
+| Result | IΣ₁ proof | Separate PA papers |
+| --- | --- | --- |
+| Dedekind extended Riemann hypothesis (ERH) | [ERH, Theorem 1.1](releases/v1.28.0/erh-isigma1.pdf) | [ERH](releases/v1.24.0/erh.pdf) |
+| Primitive Recursive Schanuel (finite precision) | [Schanuel, Theorem 1.1](releases/v1.28.0/schanuel-isigma1.pdf) | [Schanuel](releases/v1.28.0/schanuel.pdf) · [Maxwell correction](releases/v1.28.0/maxwell-pa.pdf) |
+| Ternary Goldbach | [Goldbach, Corollary 1.2](releases/v1.28.0/goldbach-isigma1.pdf) using [ERH, Theorem 1.1](releases/v1.28.0/erh-isigma1.pdf) | — |
 
 ## Reading paths
 

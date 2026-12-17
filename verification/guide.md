@@ -21,7 +21,7 @@ For all papers see the [classification by system](../STRENGTH.md). [Prime gaps](
 | [Odd zeta values and $\pi$](odd-values.md) | A first-order PA inequality with variable arity, degree and coefficients gives three bounds for the reciprocal at any nonzero integer polynomial. The last bound is elementary. |
 | [Four-exponential abc](four-level.md) | The new uniform threshold is $T_4(168N+590)$. Three exponentiations remain a research target. |
 | [ERH and Schanuel](induction.md) | Two proposed proofs with $\Sigma_1$ induction. Read the records for the exact numerical assertions, the separate PRA reductions, and the use of the revised ordinary Schanuel proof for the specific constant. |
-| [Ternary Goldbach](goldbach.md) | The $I\Sigma_1$ reduction gives the index bound $d^2\le12n$ and a lower count for odd $n\ge2^{26}$. Its application via the proposed ERH proof requires that proof. |
+| [Ternary Goldbach](goldbach.md) | The proposed $I\Sigma_1$ proof applies [Dedekind ERH](../releases/v1.28.0/erh-isigma1.pdf) to cyclotomic fields of index $d$ with $d^2\le12n$. It also gives a lower bound on the number of representations for odd $n\ge2^{26}$. |
 | [Distance graphs](dimension.md) | Corollary 18 gives a finite induced unit-distance graph in $\mathbb R^d$ of chromatic number $2d+2$ uniformly in $d\ge2$. The quantitative assertion about eight colours in dimension three is a separate theorem. |
 
 ## Arithmetic conclusions
