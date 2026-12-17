@@ -1,0 +1,460 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.2in,textheight=8.9in,centering]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,colorlinks,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Id}{\operatorname{Id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\begin{document}
+\title[Maxwell states on the completed pad]{Maxwell states on the completed pad\\
+A proof supplement to Primitive Recursive Schanuel in Peano arithmetic}
+\date{17 December 2026}
+\begin{abstract}
+The calculation of the dilation defect in the original paper
+uses lengths of localized states. The minimization in the sweep
+ranges over a larger space. We prove the same exact identity on
+the entire Maxwell locus by clamping and accounting for both
+discarded outputs. We also detail the projection estimate in the
+activation argument and specify the uses of the heat and clipping
+formulas. These additions leave the arithmetic theorem and its
+numerical bound unchanged.
+\end{abstract}
+\maketitle
+
+We refer to the source of release 1.23.0 as PS~\cite{PS}.
+Line numbers always refer to that source. Use the pad of
+PS~\S9.3 at fixed data, in the metric for a register born
+at one replica. Use label coordinates, cap interval $[l,u]$,
+$T=u-l$, and $m$ real coordinates (twice the complex dimension
+in the unitary case). Write $g_t=e^t\Id$ on labels. The
+Maxwell condition means that every finite tensor power is fixed
+by orthogonal mixing of its copies, or unitary mixing in the complex
+case. The comparator outputs $M(a,b),J(a,b)$ are the grades
+for the difference quotient and the diagonal kernel respectively,
+in that order. They are the lower and higher outputs in PS.
+Write $D(a,b)$ for the directed defect, with the order of
+arguments in (X.5) of PS.
+
+\begin{theorem}\label{th:global}
+For every Maxwell state $x$ in the completed pad and all
+real $t,v$,
+\begin{equation}\label{eq:defect}
+     D(g_t x,g_v x)=mT\log\left(\frac{\sqrt{e^{2t}+e^{2v}}}{e^t}\right).
+\end{equation}
+The assertion uses the tables of the grid reduction in PS,
+with no extra scale requirement or restriction to a standard
+number of coordinates.
+\end{theorem}
+
+For zero width the register is a singleton by the shear bound
+of PS~\S9.2, and the zero-dimensional case is immediate.
+Assume $m\ge1$, $T>0$. In PS, lines 9404--9425, the hypothesis
+of localization permits subtraction of two lengths. Lower
+semicontinuity alone would give only one inequality in passing
+from those states to their limits, even given density within the
+fixed locus. The proof below supplies density and the reverse
+inequality separately. No renormalized length at an arbitrary
+point is required.
+
+\section{Finite tests and a displacement estimate}
+
+Here are the inputs from PS~\S\S9.1--9.3. For labels on
+$[a,b)$ use $2^a\Z/2^b\Z$ on each real coordinate.
+Extend smaller bands with cold factors below and hot factors
+above. The canonical restrictions $\rho_I$ are contractions on
+the ambient space. Put $\rho_n=\rho_{[-n,n)}$ and use the same
+notation after extension to the ambient space. A localized point
+has exponentially decreasing distance to the capped register on
+$[-n,n)$. For these points the $\rho_n$ are capped on the band
+and converge in distance by lines 9026--9069. By contraction,
+density and closedness the same is true on the completion,
+without the rate. When a finite calculation requires the cap on
+a larger band we use the actual restriction to that band.
+
+The defect on the pad is the supremum of the continuous
+finite tests, allowing separate bands on the coordinates.
+It is lower semicontinuous, with possible value $+\infty$
+before the theorem. The following three properties are used.
+\begin{enumerate}
+\item Simultaneous shifts of all labels by $j$ digit places
+preserve $D$ for every integer $j$. Indeed $g_{j\log 2}$
+implements this shift by lines 9213--9218 and continuity.
+It reindexes the entire family of finite tests.
+\item The comparator commutes with simultaneous scalar
+dilation by equivariance of linear grades (lines 9270--9274).
+It contracts product distance and decreases summed defects.
+In particular
+\begin{equation}\label{eq:compare}
+\begin{split}
+ D(M(a,b),M(a',b'))+D(J(a,b),J(a',b'))
+               \le D(a,a')+D(b,b').
+\end{split}
+\end{equation}
+For the latter apply (X.3) to common canonical restrictions
+of the four inputs. The two finite outputs tend in the ambient
+space to the required grades. The lower limit bound on each
+output follows by testing any fixed band and then increasing
+the tests, as at lines 9327--9347. The input is bounded by
+the two suprema.
+\item The higher output inherits a high tail from either
+input. The lower output inherits a low tail from either input
+and a high tail from both together (lines 9291--9325).
+Thus keeping the higher output against a localized stop
+and then the lower against a second localized stop gives
+a localized point. In particular, this tail assertion
+precedes the use of any Maxwell speed estimate.
+\end{enumerate}
+
+On a finite capped group the following bound is useful
+when the permutation affects a long word but its additive
+correction takes few values. Entropies use natural logarithms.
+\begin{lemma}\label{le:perm}
+Let $V$ be a finite abelian label group of dyadic order,
+$a$ a capped state on it, and $\pi$ a permutation. For the
+uniform label $v$ write $\Delta(v)=\pi(v)-v$. Then
+\[
+                    d(\pi a,a)\le4T\sqrt{H(\Delta)} .
+\]
+\end{lemma}
+\begin{proof}
+Adjoin an independent fresh copy $Z$ of $V$, at first cold.
+For a gate fixing this product, its displacement after heating
+$Z$ to $u$ is at most $2T\sqrt{H(E)}$ if $E$ denotes the change
+of its $Z$ label under the gate. Indeed apply (X.1) for rays
+with a common start (lines 8731--8740 and 8790--8791)
+to the $Z$ reading and its transform. Given the change, each
+label determines the other. Thus each conditional entropy is
+at most $H(E)$.
+
+Use
+\[
+\begin{aligned}
+ L(v,z)&=(v+z,z), & U(v,z)&=(v,z+\Delta(v)),\\
+ C(w,z')&=(w,z'-\Delta(w-z')) .
+\end{aligned}
+\]
+At fixed $w$ the last map sends $z'$ to $w-\pi(w-z')$,
+a permutation. Both $U$ and $C$ fix the product with $Z$
+cold by lower control (lines 8850--8869), and their respective
+changes have entropy $H(\Delta)$ since $w-z'$ is uniform.
+With $Z$ hot, $L$ fixes the product by upper control.
+The identity $CLU=L(\pi\times\Id)$ and the triangle
+inequality for isometries now give the assertion.
+\end{proof}
+
+\section{Two stops and the discarded outputs}
+
+\begin{lemma}\label{le:stop}
+For any two pad states $x,y$ of the same format and
+$h=3i\log2$ with $i$ a positive integer,
+\[
+ d\big((M,J)(g_h y,x),(g_h y,x)\big)
+ \le 2d(y,\rho_i y)+2d(x,\rho_i x)
+                 +4T\sqrt{mH_2(2^{-i})},
+\]
+where $H_2$ is the binary entropy. The product distance
+in this display tends to zero. The same bound holds
+on replacing $(g_h y,x)$ by $(x,g_{-h}y)$.
+\end{lemma}
+\begin{proof}
+Take the genuine capped restrictions on $[-n,n)$ for $n>4i$,
+with coordinates $Y,X$ identified with integers
+modulo $2^{2n}$. In each coordinate put
+\[
+       A=2^{n+i},\qquad B=2^{n+2i},\qquad
+       X=AP+R,\qquad 0\le R<A .
+\]
+We want the shear $S$ subtracting $X$ from $Y$.
+First subtract $R$ modulo $B$ from the bottom part of
+$Y$, leaving the top unchanged. Then subtract $AP$ from
+the entire word. Write $U$ for this ordered composite.
+In $S^{-1}U$ the change of $Y$ in each coordinate is
+\[
+                         B\,\mathbf1_{Y\bmod B<R}.
+\]
+Its probability of being nonzero for uniform labels is
+$(A-1)/(2B)\le2^{-i}$. Subadditivity of entropy and
+Lemma~\ref{le:perm} on the entire capped product bound
+the distance between applying $U$ and applying $S$ by
+$4T\sqrt{mH_2(2^{-i})}$.
+
+Estimate the displacement of each gate of $U$ at the
+original product. For the first gate replace only $g_hy$
+by the shifted core $\rho_i y$ with its product tails,
+restricted to this band. The shift takes $[-i,i)$ to
+$[2i,4i)$, so all digits below $2i$ are cold. The
+original capped $X$ can control the permutation of these
+cold digits. For the second gate replace only $x$ by
+its core with tails. Its digits from $i$ up are hot, so
+they control the translation by $-AP$ of the original
+capped $Y$. The replacements cost at most $d(y,\rho_i y)$
+and $d(x,\rho_i x)$, respectively, by the shift isometry
+on the ambient union and contraction of restriction.
+No cap is being asserted for either extended core.
+Each gate's displacement costs at most twice its own
+replacement error. The triangle inequality estimates the
+composite by the sum of these two bounds, without any
+commutation of the gates.
+
+In coordinates $(Y-X,X)$ the comparator grades are
+the two coordinate factors. Grading contracts distance
+and fixes the split product. Thus the shear estimate
+bounds the distance in the assertion on passage to the
+band limit, first at fixed $i$. Interchanging $x,y$
+and applying $g_{-h}$ to both outputs proves the other
+estimate by equivariance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:global}]
+Write $\Phi(z)=D(g_t z,g_v z)$ and let $c$ denote the
+right hand side of \eqref{eq:defect}. For a localized
+Maxwell state $a$, rotate the row $(e^t,-e^v)$ on
+$a\otimes a$ to $(\sqrt{e^{2t}+e^{2v}},0)$. By invariance
+and equivariance of grading the quotient is $g_{\log\sigma}a$
+with $\sigma=\sqrt{e^{2t}+e^{2v}}$. Thus (X.4) and (X.5)
+give $\Phi(a)=\ell(g_t a)-\ell(g_{\log\sigma}a)=c$.
+The common exterior reference cancels. This is the
+localized argument of PS.
+
+Choose a localized Maxwell point $b$ using the real
+marker constructed at lines 9354--9403 and products,
+pairing identical real factors in the complex case.
+This construction uses the localized starting states,
+the uniform prefix orbit bounds and projection,
+all before (X.6). Define
+\[
+ (d_i^+,a_i)=(M,J)(g_h b,x),\qquad
+ (c_i,d_i^-)=(M,J)(a_i,g_{-h}b)
+                    \qquad(h=3i\log2).
+\]
+By Lemma~\ref{le:stop}, $a_i\to x$ and
+$g_{-h}d_i^+\to b$. Apply the second estimate of the
+lemma to $(x,g_{-h}b)$ and use contraction on replacing
+$x$ by $a_i$. Hence $c_i\to x$ and $g_h d_i^-\to b$.
+The two stops make $c_i$ localized. It is Maxwell since
+mixing the copies of both inputs intertwines the linear
+grades, and grading tensorizes. In particular
+\[
+                 \Phi(x)\le\liminf_i\Phi(c_i)=c .
+\]
+
+Apply \eqref{eq:compare} to the $g_t$ and $g_v$ images
+of each comparison. Using simultaneous dyadic shifts
+to recenter the stops and the two discarded outputs
+gives
+\[
+ \Phi(c_i)+\Phi(g_{-h}d_i^+)+\Phi(g_h d_i^-)
+                       \le \Phi(x)+2\Phi(b).
+\]
+The first term and each stop value equal $c$. Given
+$\epsilon>0$, a finite test at $b$ within $\epsilon$
+of $\Phi(b)$ is also within $2\epsilon$ of that value
+on both recentered outputs for all large $i$, by
+continuity. Consequently $\Phi(x)\ge c-4\epsilon$.
+This proves the equality.
+
+All arguments use number indices and finite tests on the
+existing tables. The entropy bound is a finite calculation.
+For any accuracy first increase $i$ using the two core
+approximations, then use the band limit at that $i$.
+For the reverse inequality choose the finite test at
+$b$ before requiring close agreement on its inputs.
+The operations on the completed pad are the continuous
+actions and contractions of PS~\S9.3, the only suprema
+here are over finite tests, and the two applications of
+the comparator have fixed depth. These calculations
+apply also to a coded list with varying finite $m$ by
+the same formulas. No selection of a new family of
+projections for every input accuracy is needed.
+\end{proof}
+
+\section{Scope of the applications}
+
+\paragraph{Scalar and shear estimates.}
+For a wire scalar $z\ne0$ the label scaling is the
+reciprocal, up to a sign or unitary phase. Taking
+$t=-\log|z|$, $v=0$ in \eqref{eq:defect} gives defect
+toward the original state equal to
+\[
+                 mT\log(1+|z|^2)/2 .
+\]
+On a complex block of rank $d$, division by $TNr$ gives
+$d\log(1+|z|^2)/(Nr)$, with $r=\log k$ and mass $N$.
+This supplies the full-pad identifications at lines
+11412--11416 and 12954--12970. A coordinate grade
+here is for a flag over the given field, so it intertwines
+mixing. For an isolated digit band use the inequality
+from restriction. In particular the full repeated complex
+scalar pair transformed by a shear has singular values
+$b,b^{-1}$ with $(1+b^2)(1+b^{-2})=4+|z|^2$. Its two
+directed defects are each $T\log(4+|z|^2)$ in base units,
+which bounds the finite tests used at lines 11906--11916.
+
+On two identical copies the squared displacement of the
+label shear of size $z$ is at most
+$mT^2\log(1+|z|^2)$. Indeed scale the source by $|z|$,
+absorb the phase, apply the unit shear estimate on
+canonical restrictions (lines 8871--8884), and pass to
+the pad using \eqref{eq:defect} for $t=0$, $v=\log|z|$.
+At zero the gate is the identity. For $z=2\sinh s$ the
+singular values are $e^s,e^{-s}$. The two rotations fix
+the repeated input, so
+\[
+           d(g_s x,x)\le 4T\sqrt m\min(|s|,\sqrt{|s|}).
+\]
+For $|s|\le1$ use $\log(1+4\sinh^2 s)\le4\sinh^2 s$
+and $|\sinh s|\le2|s|$, and for larger arguments use
+$\log(1+4\sinh^2 s)\le2|s|+\log 2$. Applying the estimate
+in singular coordinates and adding squares gives the
+tensor power orbit bound. Near the identity, the singular
+values differ from one by at most the operator norm of
+the perturbation. The bound concerns mixing copies of
+one Maxwell state. Orbit estimates for unlike inputs
+still use their separate hypotheses in PS~\S9.8.
+
+\paragraph{The minimizing profile.}
+The minimizer at lines 11041--11060 is taken on the
+whole closed Maxwell locus. The preceding orbit estimate
+applies there. The lengths subtracted in the sweep are
+those of localized inputs and their modifications. The
+same scope applies to the clamped outputs of PS~\S9.9.
+In lines 11062--11104 the endpoint masses of the averaging
+measure are retained. The indicated finite digit tests
+with the weak inequality at a jump can use arithmetic
+comparison of the real names. Alternatively average the
+step $P(s+\xi)$ uniformly over $0\le\xi\le\log 2$
+throughout the flat calculation. This changes at most
+one digit per coordinate, within the stated marker
+allowance by the step and residual dilation bounds of
+PS~\S\S9.3 and 9.10. The recursion is linear on that
+flat. In the limiting profile one averages the distribution
+function at arguments $(j\log 2-s-\xi)/k$. At $s=0,k$
+and $|j|\le\lceil C_0 k\rceil$ these lie in $(-A_0,A_0)$
+since $A_0=4C_0$ and $k\ge\Lambda(V)$. Each endpoint
+mass in the convolution with $\tfrac12e^{-|y|}$ replaces
+the corresponding missing half-line integral, so the
+density is $1/(2A_0+2)$ there. The profile difference
+is still $-T/(2A_0+2)$.
+
+\paragraph{Activation through upper projection.}
+For the projection in PS~\S9.5 (lines 10004--10014 and
+10069--10083), we detail the role of the translation in
+the rotation estimate. Fix the number $n$ of exposed
+replicas before letting the band radius $N'$ increase.
+Work before upper projection with a translation by an
+arbitrary function of the fresh hot pool followed by
+the affine implementation of the rotation $G$. Given
+the pool, both grids are uniform. Translation adds only
+the cube cuts for a fixed shift. At fixed $n$, in the
+cube of side $2^{N'}$ the unit cubes meeting any piece
+boundary have relative volume $O_n(2^{-N'})$, uniformly
+in that shift, by the hyperplane count in PS~\S9.3.
+The exceptional flags and whole words there cost
+$o(1)$ entropy.
+
+On each generating reading the old integral coordinates
+and pool are already read. Hence on the good cubes the
+old lower corner determines the affine piece. Applying
+the affine map there predicts the output position with
+mean squared error at most one per real coordinate in
+limit superior, by orthogonality. For a unit block the
+index correction has second moment at most four in
+limit superior after averaging over real coordinates.
+Indeed an integer part difference has modulus at most
+one plus the position difference. The entropy estimate
+at lines 11640--11645 gives at most nine nats per real
+coordinate in limit superior, by subadditivity and
+concavity or by using a uniform random coordinate.
+This fits the allowance of 36 per scalar. The affine
+formula after subtraction of both sets of integral
+coordinates now determines $z(Y)-Gz(X)$ to error
+$O_n(2^{-N'})$. Its mean squared norm per complex
+coordinate is at most eight since the two fractional
+parts have squared norm at most $2n$ each before
+subtraction. The independent symmetric unit frequencies
+have zero mean, eliminating all mixed terms in the
+mean square of their pairing with this correction.
+
+Thus the refinement and drift estimate of PS applies
+on every translated orbit before the Gaussian
+coupling for the remaining term. The estimate is
+uniform in the translation function. For a fixed
+gate, convexity of displacement propagates it to the
+finite averages and segments used in the projection.
+Disk comparison does the same on the generating hull.
+Passing to the limit uses the bound by twice the point
+distance for the change in displacement. Mere continuity
+without the translated-orbit estimate would not give
+the bound after projection. This check retains the
+constants and limit order of PS.
+
+\paragraph{Heat.}
+Use Theorem~8.6 of PS on the finite-monodromy bands
+and on the pad as specified at lines 7898--7941 and
+9427--9481. Both convexity and disk submean pass from
+the bands. On the cusps, polynomial growth at depth
+$j$ is integrable against the area bound $O(e^{-j})$
+also after interpolation to the invariant constant on
+a strip of width one. In the circle comparison the
+supersolution of lines 8174--8209 includes the square
+of the local Lipschitz bound $P(q)$. At step $j$ its
+last factor has the form
+\[
+   \sqrt{\rho^2+(t-j\rho^2/4+r'^2/4)^2}
+\]
+at distance $r'$ from the center. At the boundary
+$r'=\rho$ this gives the previous time shift. At time
+zero use $j\rho^2\le4|j\rho^2/4-r'^2/4|+\rho^2$.
+For the constant bound $L_k\ge1$ on the initial
+fields at fixed $k$ the squared error at time $t$
+in PS~\S9.7 is therefore at most
+\[
+ C_{0,4t+1} L_k^2\big(\rho+|t-j\rho^2/4|\big),
+                           \qquad j\rho^2\le4t+1 .
+\]
+First take the upper limit over bands with the
+walk fixed, then $\rho\downarrow0$ and $j\rho^2/4\to t$.
+The comparison field in the integrated evolution
+inequality needs no common Lipschitz bound across bands.
+This is already the normalization of lines 10758--10778.
+
+\paragraph{Clipping.}
+At lines 11584--11599 take $0\le s\le1$ in unit
+caps and $x\ge y$. The downward formula assumes
+purity of $x$. The dual upward formula assumes
+purity of $y$. Indeed in $D(x,y+s)$ one may clip
+$y+s$ at one because $x\le c_1$. With $y$ pure
+use $(y+s)\wedge c_1=y\vee c_s$ in order, then
+the join identity gives
+\[
+            D_s(x,y)=\ell(x\vee c_s)-\ell(y\vee c_s)
+\]
+to the same allowance with the profile error for $y$.
+The qualification matters even on a single nontrivial
+alphabet. For $y=c_{1/2}$ and $s=1/4$ the clipped
+translation is $c_{3/4}$ while $y\vee c_s=c_{1/2}$.
+The two applications transferring purity use the
+corresponding known pure endpoint in each direction.
+For general cap width $T$ the remaining-width test
+uses $0<s<T$. At $s\ge T$ the defect is zero.
+
+The additional approximations precede all quantitative
+grid calculations at varying scale. They affect no
+precision count in PS~\S\S9.15--9.17 or 17--20.
+
+\begin{thebibliography}{PS}
+\raggedright
+\bibitem[PS]{PS} Peano proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.23.0/schanuel.tex}{\emph{Primitive Recursive Schanuel in Peano arithmetic}},
+release 1.23.0 (2026), especially \S\S8.6 and 9.1--9.17.
+Revision \texttt{61c65a27139ab76a55582056ee75f876c21ca669}.
+\end{thebibliography}
+\end{document}

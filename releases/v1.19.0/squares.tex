@@ -1,0 +1,693 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Distance graphs for lengths with rational squares]{Distance graphs in three dimensions for lengths with rational squares}
+
+\begin{abstract}
+For every finite list of distances with rational squares in three dimensions, we construct a finite set in $\mathbb Q(\sqrt2)^3$ with a probability measure on its pairs at each distance. These measures approximate the joint distributions of colours on periodic grids, in a sense uniform over the palette and all the distances simultaneously. The order bound is singly exponential in a polynomial in the inverse error, the common denominator and the lengths after clearing denominators. This gives quantitative transfer of obstructions to any finite system of symmetric pair constraints. The main issue is that some lengths require an irrational scale factor even to specify the initial lattice directions. We compare the corresponding rounded sphere averages using both real embeddings of the quadratic field. At the exceptional frequencies, interpolation of eighteen matrix entries controls the denominators of a product of rotations of arbitrary height.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\mathcal D$ be a nonempty finite set of positive numbers whose squares are rational. Write
+\[
+             s=\sqrt{a_s}/b_0\qquad(s\in\mathcal D)
+\]
+with $a_s,b_0$ positive integers. A periodic grid colouring $f$ of $\mathbb R^3$ is constant on the half-open cubes of the standard grid of mesh $1/p$ and has period $T$ in each coordinate for positive integers $p,T$. For a palette $[k]=\{1,\ldots,k\}$ let $P_s(f)$ be the $k$ by $k$ probability matrix of the ordered labels at $x,x+sY$, with $x$ uniform modulo the periods and $Y$ independent and uniform on the unit sphere. For a probability $\lambda$ on $\mathcal D$ put
+\[
+                  \mu_{k,\lambda}=\inf_f\sum_s\lambda_s\operatorname{tr}P_s(f).
+\]
+On a finite graph with edge probability $w$, write $m_k(w)$ for the minimum monochromatic weight over $k$-colourings. We use the trace norm $\|\cdot\|_*$, the sum of the singular values. Logarithms are binary except for $\ln$.
+
+\begin{theorem}\label{sq:main}
+Let $u\ge1$ be an integer and put
+\begin{align*}
+ B_0&=\max(b_0,\max_s\lceil\sqrt{a_s}\rceil),\\
+ h&=\max(2^{664},\lceil\log(1024u)\rceil,\lceil\log(2B_0)\rceil),
+ \qquad X=2^h,\qquad Z=X^{53000}.
+\end{align*}
+There is a set $W\subset\mathbb Q(\sqrt2)^3$ of order at most $2^Z$ and, for each $s\in\mathcal D$, a rational probability $w_s$ on its unordered pairs at distance $s$ with the following properties.
+\begin{enumerate}
+\item For every $k\ge1$ and colouring $c:W\to[k]$, there is one distribution of periodic grid colourings $f$ such that
+\begin{equation}\label{sq:matrix}
+             \|P_s^W(c)-\mathbb E P_s(f)\|_*<1/(32u)
+                                       \qquad(s\in\mathcal D).
+\end{equation}
+Here $P_s^W(c)$ uses $w_s$ and a uniform ordering of the chosen pair. In particular, for every probability $\lambda$ on $\mathcal D$,
+\[
+       m_k\Big(\sum_s\lambda_s w_s\Big)\le\mu_{k,\lambda}
+                    \le m_k\Big(\sum_s\lambda_s w_s\Big)+1/(32u).
+\]
+
+\item If $\mu_{k,\lambda}\ge1/u$, some simple graph on $W$ with edge lengths in the support of $\lambda$ has maximum degree at most $2u\lceil\log\max(4,k)\rceil$ and forces more than a proportion $1/(16u)$ of its edges to be monochromatic in every $k$-colouring. Some subset of $W$ has induced $\mathcal D$-distance graph of chromatic number exactly $k+1$.
+\item All coordinates have the form $(a+b'\sqrt2)/Q$ with integers $a,b'$ and a common positive integer $Q$, all bounded in absolute value by $2^Z$. Each coordinate has a defining integer polynomial of degree at most two and height at most $2^Z$, and an isolating interval with dyadic endpoints of absolute numerators and denominators at most $2^Z$. All $w_s$ together have a common denominator at most $2^Z$.
+\end{enumerate}
+\end{theorem}
+
+A labelled Fourier certificate for the gap in part~2 can be used directly. For instance the matrix test of \cite[Corollary~5]{IS} in dimension three uses the multiplier
+\[
+        \Omega(t)=\frac{\sin(2\pi t)}{2\pi t},\qquad \Omega(0)=1,
+\]
+and the term for the objective is a positive multiple of $\sum_s\lambda_s\Omega(st) I_k$. The full matrix, including the local constraints, is required to be positive semidefinite at positive frequencies on the sum-zero space, and the constant-frequency inequality is tested on the probability simplex. This gives a lower bound on $\mu_{k,\lambda}$, as detailed also in \cite[\S8]{HP}.
+
+\begin{corollary}\label{sq:target}
+Fix a symmetric relation on $[k]$ for each length in $\mathcal D$. If a finite graph with $m\ge1$ edges of these lengths in $\mathbb R^3$ has no labelling satisfying the corresponding relations on all its edges, the same holds for the $\mathcal D$-distance graph on $W$ with $u=km$. For proper colouring one may take $u=m$.
+\end{corollary}
+
+\begin{proof}
+Let $\lambda_s$ be the fraction of the $m$ edges of length $s$ and $C_s$ the zero-one matrix of forbidden label pairs at that length. For any periodic table $f$, rotate and translate the entire given graph at random, using a uniform rotation and an independent uniform translation modulo the periods. At least one edge violates its constraint in every placement. Thus
+\[
+             \sum_s\lambda_s\operatorname{tr}(C_s^tP_s(f))\ge1/m.
+\]
+A successful labelling on $W$ would give zero for the corresponding expression on $W$. By \eqref{sq:matrix} the expected value on tables would then be less than $\max_s\|C_s\|_{\rm op}/(32u)$ if any $C_s$ is nonzero. Here $\|C_s\|_{\rm op}\le k$, with norm one for the identity matrix in proper colouring. This gives the contradiction.
+\end{proof}
+
+With choice, the compactness argument of \cite[\S1]{QU} therefore identifies the chromatic numbers on $\mathbb R^3$ and $\mathbb Q(\sqrt2)^3$ for every such list. It gives the same conclusion concerning labellings into any fixed system of symmetric relations. Choice is only used for these infinite statements.
+
+James Davies \cite[Theorem~1.1]{Davies} treated distances with rational squares in dimension at least four. For the unit distance in three dimensions see Koshelev, Kupavskii and Voronov \cite[\S5]{KKV}. Benjamin Przybocki \cite[\S1 and Appendix~A]{Prz} used finite averages of rotations and translations of grids to obtain a finite obstruction in the plane. The construction here uses the comparison with periodic grids from \cite[Proposition~4]{IS}. The three-dimensional quaternion method of \cite[Theorem~14]{HP} treats lists obtained from rational points. A common scaling of such a list also gives a graph after the same scaling of its coordinates.
+
+Even allowing a common scale, this leaves out some lists in Theorem~\ref{sq:main}. Take the eight lengths whose squares are
+\[
+                    1,3,5,7,\quad 2,6,10,14 .
+\]
+If a common scale makes all of them lengths of rational vectors, its square must be rational because the list includes one. Write that square as $2^j a/b$ with $a,b$ odd positive integers and $j\in\mathbb Z$. Choose a squared length $2^e r$ from the list with $j+e$ even and $abr\equiv7\pmod8$. Multiplying the scaled vector by $b\,2^{-(j+e)/2}$ would represent $abr$ as a sum of three rational squares. Clearing denominators and successively removing factors of four gives an integer congruent to seven modulo eight as a sum of three integer squares. This is impossible since squares are $0,1,4$ modulo eight, and a sum of three squares divisible by four requires all three entries even.
+
+For the present construction one may take for each distance an integral axis with one of two scale factors, $1$ and $\sqrt2$, in addition to the common denominator. Separate graph constructions for these two classes need not produce the same periodic table. On the character side, multiplication by $\sqrt2$ exchanges the two coefficient vectors, with a factor of two in one of them. The two resulting rounded multipliers can be very different even at small real frequencies. Our main estimate compares their averages with signs retained. To do this we first identify returns close to an integral frequency through a long product of rational rotations. When many such returns occur, interpolation in the entries of a single quadratic-field rotation detects divisibility by all the denominators of that product. This lets us use the two real embeddings at the remaining frequencies.
+
+\section{The two character coordinates}
+
+By Lemma~\ref{sq:axes} below, for each $s$ we can write
+\begin{equation}\label{sq:length}
+      b=2b_0,\qquad s=\gamma_s |c_s|/b,\qquad
+      \gamma_s\in\{1,\sqrt2\},\qquad c_s\in\mathbb Z^3,\quad
+                       1\le |c_s|\le X .
+\end{equation}
+Indeed either $a_s$ or $2a_s$ is a sum of three squares. In the first case double the representing vector and use $\gamma_s=1$, and in the second use the vector itself and $\gamma_s=\sqrt2$. The proof through Section~\ref{sq:graph} needs only \eqref{sq:length}, $b\le X$ and $\gamma_s |c_s|\le X$.
+
+Use the field $E=\mathbb Q(\sqrt2)$. For a matrix $U=A+\sqrt2 B$ over $E$ let its action on $\xi=(x,y)\in\mathbb R^3\times\mathbb R^3$ be
+\begin{equation}\label{sq:action}
+           U\xi=(Ax+By,\,2Bx+Ay).
+\end{equation}
+Write $\operatorname{pr}_0\xi=x$ and $\operatorname{pr}_1\xi=y$ for the two projections. The actions respect multiplication. If $U$ is orthogonal, then $U_\pm=A\pm\sqrt2 B$ are both orthogonal. With $\xi_\pm=x\pm y/\sqrt2$ we have $(U\xi)_\pm=U_\pm\xi_\pm$. Hence the norm
+\[
+        \|\xi\|^2=|x|^2+|y|^2/2=(|\xi_+|^2+|\xi_-|^2)/2
+\]
+is preserved. Absolute value on vectors denotes Euclidean length.
+
+For $e(t)=\exp(2\pi\mathrm i t)$ a real additive lift $\mathcal L$ of a character on a free abelian group means that $\chi=e\circ\mathcal L$. Such lifts are obtained by taking arguments on a basis. Suppose for some integer $D$ the group contains $e_j/D,\sqrt2 e_j/D$ for the standard basis vectors $e_j$ and the vectors on the left below. Write $x_j=\mathcal L(e_j/D)$, $y_j=\mathcal L(\sqrt2 e_j/D)$. For $m\in\mathbb Z^3$,
+\begin{equation}\label{sq:lift}
+ \mathcal L(U^tm/D)=m\cdot \operatorname{pr}_0 U\xi,\qquad
+ \mathcal L(\sqrt2 U^tm/D)=m\cdot \operatorname{pr}_1 U\xi .
+\end{equation}
+Indeed clear the rational denominators in $A,B$, apply additivity, and divide in $\mathbb R$. We use no continuity of the character in the ambient topology.
+
+\subsection{The final rational rotations}
+We use the parameters of \cite[\S2]{HP}, namely
+\[
+    L=X^{26000},\qquad W_0=X^{25700},\qquad
+    X^{100000}/16\le R\le X^{100000},\quad R\text{ prime}.
+\]
+We may take the first such prime. We use repeatedly the margin $10^{12}h<X^{1/100}$. Regard $\mathbb R^3$ as the pure imaginary quaternions and put $O_v z=vz\bar v/|v|^2$ for a nonzero quaternion $v$. Let $w$ be uniform on the integer quaternions of squared norm $R$. For a nonzero integral vector $c$ with $d=|c|\le X$, use the functions
+\[
+ \begin{split}
+     a_c&=w c\bar w,\qquad S_c(x)=\mathbb E e(x\cdot a_c),\\
+     G_t(x)&=\mathbb E e\big(x\cdot\lfloor t RY+J\rfloor\big)
+                                                   \qquad(t\ge1),
+ \end{split}
+\]
+where $J$ is uniform in $[0,1)^3$ and independent of $Y$. The rounding is coordinatewise. The vector $a_c$ is integral with length $dR$, and each atom has mass at most $768/R$ by \cite[\S7]{HP}. For $m\in\mathbb Z^3$ we have
+\begin{align}
+ |G_t(x)-\Omega(tR|x-m|)|&\le 2\pi\sqrt3 |x-m|,\label{sq:low}\\
+ |G_t(x)|&\le\frac{1}{tR\operatorname{dist}(x,\mathbb Z^3)}
+                           \quad(x\notin\mathbb Z^3).\label{sq:high}
+\end{align}
+The first inequality follows from the size of the rounding error and the uniform height coordinate on the sphere. For the second, the tent interpolation formula in \cite[Lemma~3]{HP} expresses $G_t$ as a convex combination of $\Omega(tR|x-m|)$ over the integers $m\in\mathbb Z^3$.
+
+For a rational scalar, vector or matrix let $\operatorname{den}$ denote the least positive denominator clearing all entries. A centre of $\alpha\in\mathbb R^3$ means a vector $z\in\mathbb Q^3$ satisfying
+\begin{equation}\label{sq:one}
+     q=\operatorname{den}(z)\le W_0,\qquad
+                  |\alpha-z|\le W_0/(qR).
+\end{equation}
+It is unique by rational spacing.
+
+We recall the distribution of a rational orthogonal matrix $T$ used in \cite[Proposition~9]{HP}. For each odd prime $p$ one has a uniform choice of $p+1$ rotations $O_v^t$, where $v$ is an integer quaternion of squared norm $p$. The choices use one representative for each image line in the split matrix algebra modulo $p$, as in \cite[Lemma~7]{HP}. Each rotation and its inverse have denominator dividing $p$. Write $n_1$ for the number of odd primes up to $W_0$. In a step choose one of those primes uniformly and apply $k_p$ independent such rotations, where $k_p$ is least with $p^{k_p}\ge X^{1000}$. Apply a uniformly chosen number of independent steps from $0$ to $T_1-1$, with $T_1=n_1X^5$, to give $T'$. Finally take
+\[
+          T=O_v^tT',\qquad
+          v\text{ uniform on }\mathcal V=
+          \{v\in\mathbb Z^4: |v|^2\text{ prime in }[L^2/16,L^2]\}.
+\]
+All choices are independent unless otherwise indicated.
+
+\begin{lemma}\label{sq:tail}
+For every fixed $\alpha\in\mathbb R^3$,
+\begin{equation}\label{sq:hbound}
+        \mathbb E_T |S_c(T\alpha)-G_d(T\alpha)|\le2X^{-2}
+\end{equation}
+unless $\alpha$ has a centre of denominator $2^a$ with $a\ge1$.
+Furthermore with probability at least $1-X^{-70}$ over $T$, for every $m\in\mathbb Z^3$,
+\begin{equation}\label{sq:return}
+ |T\alpha-m|\le X^8/R
+ \quad\Longrightarrow\quad
+       T^{-1}m\in\mathbb Z^3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first assertion is \cite[Proposition~9 and \S7]{HP}. We explain the additional return assertion, which requires the integral vector itself. Throughout the walk to $T'$, the conditional probability at each step of acquiring a centre from a vector without one, or of decreasing the denominator between two centres, is at most $X^{-80}/n_1$ by \cite[Lemma~8 and the proof of Proposition~9]{HP}. When two successive vectors have centres, the same rotation maps the former centre to the latter by spacing. Thus, except on an event of probability at most $X^{-75}$, an integral centre at the end of this walk can be followed back exactly to an integral centre at the start.
+
+Fix $\alpha'=T'\alpha$. By \cite[\S3]{HP}, $|\mathcal V|\ge L^4 X^{-1/100}$, and at most $X^{98001}$ of these quaternions are orthogonal to a nonzero integer vector of length at most $X^{5000}$. Omit these. If $|O_v^t\alpha'-m|\le X^8/R$, the residual lies in one of at most $(2X^8+2)^3$ boxes of side $1/R$ in the cube about zero. Choose the box containing it by a fixed rule. Omit the boxes assigned fewer than $X^{52900}$ quaternions. The total omitted probability is less than $X^{-100}$.
+
+In each remaining box apply \cite[Lemma~5]{HP} at its midpoint. This gives a centre $z'$ of $\alpha'$ and a vector $\beta$ of denominator at most $W_0$ with
+\[
+                    O_v^t z'=\beta+m
+\]
+for the corresponding $m$ in each assignment. Thus $|\beta|\le(W_0+X^8)/R<1/W_0$, so $\beta=0$. The denominator of $z'=O_v m$ divides the prime $|v|^2>W_0$ and is at most $W_0$. Consequently $z'$ is integral. Following back under $T'$ proves \eqref{sq:return}.
+\end{proof}
+
+\section{Quadratic-field rotations}
+
+We shall insert one further rotation just before $T$ in the action on character coordinates. We need both a spanning property over the rationals and a comparison at the two real embeddings.
+
+Put $N=X^{16}$ and choose $(a,b')$ uniformly from
+\begin{equation}\label{sq:annuli}
+ \mathcal A=\{(a,b')\in\mathbb Z^4\times\mathbb Z^4:
+              N\le |a\pm\sqrt2 b'|<2N\text{ for both signs}\}.
+\end{equation}
+Let $V=O_{a+\sqrt2 b'}=A+\sqrt2 B$. For each sample write $d_V$ for the positive integer
+\[
+                |a+\sqrt2 b'|^2 |a-\sqrt2 b'|^2 .
+\]
+This clears the entries of both $A,B$ by multiplying the defining fraction by the conjugate of its denominator. Moreover
+\begin{equation}\label{sq:den}
+          d_V\le16N^4\le X^{65},\qquad |A_{ij}|,|B_{ij}|\le1
+\end{equation}
+by orthogonality in both embeddings.
+
+\begin{lemma}\label{sq:span}
+On any subset of $\mathcal A$ of probability greater than $X^{-4}$ the pairs of matrices $(A,B)$ span the space of dimension eighteen. Also, for every $\xi\in\mathbb R^6$ and $t\ge0$,
+\begin{equation}\label{sq:real}
+  \left|\mathbb E_V\left\{
+       \Omega(t|\operatorname{pr}_0 V\xi|)-\Omega(t|\operatorname{pr}_1 V\xi|/\sqrt2)
+                 \right\}\right|\le4X^{-4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal A_{\mathbb R}$ be the region defined by \eqref{sq:annuli} without integrality. The real linear change of variables $(a,b')\mapsto(a+\sqrt2 b',a-\sqrt2 b')$ has absolute determinant $64$. The volume of this region is therefore
+\[
+                     \frac1{64}(15\pi^2/2)^2 N^8 .
+\]
+Replacing a real point by the centre of its unit lattice cube changes each of the two transformed quaternions by at most $1+\sqrt2<3$. The union of the unit cubes centred at $\mathcal A$ lies in the region with annulus endpoints $N-3,2N+3$ and contains the region with endpoints $N+3,2N-3$ up to their boundaries. In particular $|\mathcal A|\ge N^8$. The symmetric difference of this union and $\mathcal A_{\mathbb R}$ has volume at most $100/N$ times the volume of $\mathcal A_{\mathbb R}$. Indeed divide by that volume and use
+\[
+      \frac{\big((2+3/N)^4-(1-3/N)^4\big)^2
+          -\big((2-3/N)^4-(1+3/N)^4\big)^2}{15^2}
+                 \le100/N .
+\]
+
+Suppose a nonzero linear functional on $(A,B)$ vanishes on a set of samples. Multiplication by $d_V$ gives a polynomial in the eight integer parameters of degree at most four. It is nonzero as a polynomial. Indeed the two real quaternions can vary independently, so the two rotations $V_+,V_-$ can range over all pairs of proper rotations. A linear functional on a single rotation that is constant on all rotations vanishes identically. To see this, fix any permutation of the coordinates and use all four choices of row signs making its permutation matrix have determinant one. Their average is zero, and weighting the matrices by a given row sign isolates that row after averaging. This proves the assertion by varying the permutation. Applying it to each embedding proves nonvanishing since the change from $(A,B)$ to $(V_+,V_-)$ is invertible.
+
+All parameters lie in $[-2N,2N]$. A nonzero polynomial of total degree at most four on this integer box has at most $4(4N+1)^7$ zeros. In general the corresponding bound for degree $m$ on a grid of cardinality $l$ in each of $j$ variables is $m l^{j-1}$. Expand in the last variable of degree $r$. The leading coefficient vanishes at at most $(m-r)l^{j-2}$ choices by induction, and otherwise there are at most $r$ roots in that variable. Since $4(4N+1)^7<X^{-4}N^8$, the spanning assertion follows.
+
+For a point chosen by volume in $\mathcal A_{\mathbb R}$ the quaternion directions are independent and uniform. Thus $V_+\xi_+$ and $V_-\xi_-$ are independent uniform vectors on their respective spheres, allowing radius zero. The two projections in \eqref{sq:real}, with the indicated scaling, are half the sum and half the difference of these vectors. They have the same distribution.
+
+To compare with lattice sampling one may couple the real point with a uniform point in the union of the unit cubes. The points agree except with probability at most $200/N$, by the symmetric difference bound and normalization. On agreement, replacing the point by its lattice centre changes each normalized quaternion by at most $6/N$, since the change before normalization is at most three and the norms are at least $N$. It changes each rotation by at most $12/N$ in operator norm, by expanding the difference of the two quaternion products. The resulting changes in the half-sum and half-difference have norm at most $12\|\xi\|/N$.
+
+When $t\|\xi\|\le X^8$, use $|\Omega'|\le2\pi$ from the spherical integral to bound the error in \eqref{sq:real} by $(800+48\pi X^8)/N$. When $t\|\xi\|>X^8$, either term is bounded in absolute value by $X^{-4}$ unless the corresponding scaled projection has norm below $X^{-4}\|\xi\|$. On agreement this requires the real half-sum or half-difference to have norm at most $2X^{-4}\|\xi\|$. The larger sphere has radius at least $\|\xi\|$. Conditional on the other vector we seek a point on this sphere in a ball of radius $4X^{-4}\|\xi\|$. If nonempty the intersection is covered by the cap of twice that chord radius about any point in it. A cap of relative chord radius $r\le2$ has probability $r^2/4$, so the cost is at most $16 X^{-8}$. Adding the exceptional $200/N$ and summing the two estimates proves \eqref{sq:real}.
+\end{proof}
+
+\subsection{Recovering a rational pair}
+
+For $p$ odd let $E_p$ of a rational vector, pair or matrix be the maximum of $-v_p$ over its entries, with $v_p(0)=+\infty$. For a rational pair $\zeta=(z,w')$ use also
+\[
+       E_2(\zeta)=\max_j\{-2v_2(z_j),\,1-2v_2(w'_j)\}.
+\]
+This is the maximum negative valuation of the coordinates of $z+w'/\sqrt2$, with $\sqrt2$ of valuation one. Indeed the two contributions to each nonzero coordinate have distinct finite valuations when both are present. The valuation and its multiplication rule are also given in \cite[\S5]{HP}. We take the exponent of any zero object to be $-\infty$. These exponents are allowed to be negative on integral entries. For instance $E_p(T)\ge0$ when $T$ is a rational orthogonal matrix, because a column has squared length one.
+
+Put $K=X^{1200}$. For $W'=1$ or $W'=W_0$, say that $\xi$ has a rational centre at scale $W'$ if there exists a rational pair $\zeta$ with
+\begin{equation}\label{sq:centre}
+ \|\xi-\zeta\|\le KW'/R,\qquad
+ \operatorname{den}(\zeta)_{\rm odd}\le K,\qquad
+ E_2(\zeta)\le 2\log(KW').
+\end{equation}
+The subscript means the odd part of the common denominator. The full denominator is at most $K^2W'$. In our norm two distinct rational pairs of denominator at most $D$ have distance at least $1/(\sqrt2 D^2)$. The centre at either scale is unique since $2\sqrt2 K^5 W_0^3<R$.
+
+\begin{lemma}\label{sq:recover}
+Fix a pair $\xi$, $i\in\{0,1\}$ and one of the two scales $W'$. Suppose a subset of $\mathcal A$ of probability greater than $X^{-4}$ has, for each sample, a vector $m_V\in (W')^{-1}\mathbb Z^3$ satisfying
+\begin{equation}\label{sq:hits}
+     |\operatorname{pr}_i V\xi-m_V|\le
+          \begin{cases}X^8/R&W'=1,\\ W_0/R&W'=W_0.\end{cases}
+\end{equation}
+Then $\xi$ has a centre $\zeta$ at that scale and $\operatorname{pr}_i V\zeta=m_V$ for every sample in the subset.
+\end{lemma}
+
+\begin{proof}
+The rows of $\operatorname{pr}_i V$ over the subset span a space of dimension six. Indeed by Lemma~\ref{sq:span} the pairs $(A,B)$ span all eighteen entries, and $\operatorname{pr}_0 V=[A\ \ B]$, $\operatorname{pr}_1 V=[2B\ \ A]$. Select six independent equations, replacing each right side by the corresponding entry of $m_V$. On multiplying each row by its $d_V$, the matrix has integral entries of magnitude at most $2X^{65}$, and the right sides have denominators dividing $W'$. Let $\zeta$ solve these equations. The absolute determinant is between $1$ and $6!(2X^{65})^6<X^{391}$. Hence the denominator of $\zeta$ divides $W'$ times an integer below $X^{391}$.
+
+By the cofactor formula the error in norm is at most
+\[
+       \sqrt6\cdot6\cdot5!(2X^{65})^5 X^{65}\,
+                                      X^8 W'/R < KW'/R .
+\]
+This proves \eqref{sq:centre}, including the extra unit in the definition of $E_2$. Every discrepancy $\operatorname{pr}_i V\zeta-m_V$ has length at most $3KW'/R$ and denominator at most $X^{65}K^2(W')^2$. It must vanish, since $3X^{65}K^3 W_0^3<R$.
+\end{proof}
+
+\subsection{Products of entries}
+
+The following second interpolation will be used with the rational rotation $T$ of Lemma~\ref{sq:tail}. There is no upper bound on its denominator in the lemma.
+
+\begin{lemma}\label{sq:tensor}
+Fix a rational orthogonal matrix $T$ of odd denominator and a rational pair $\zeta$. Suppose, for one $i$, that $T \operatorname{pr}_i V\zeta\in\mathbb Z^3$ for a subset of $\mathcal A$ of probability greater than $X^{-4}$. Then
+\begin{align}
+ E_p(T)+E_p(\zeta)&\le 1200h &&\text{for odd }p\le K,\label{sq:small}\\
+ E_p(T)+E_p(\zeta)&\le 0 &&\text{for }p>K.\label{sq:large}
+\end{align}
+If, in addition,
+\begin{equation}\label{sq:deep}
+ E_2(\zeta)\le-130h,\qquad
+ E_p(T)+E_p(\zeta)\le-65h\qquad(3\le p\le K,\ p\text{ prime}),
+\end{equation}
+then $T\operatorname{pr}_0V\zeta$ and $T\operatorname{pr}_1V\zeta$ are both integral for every sample in $\mathcal A$.
+\end{lemma}
+
+\begin{proof}
+Write $\zeta=(z,w')$ and fix a row $r$ of $T$. For $i=0$ the expression $r\cdot \operatorname{pr}_i V\zeta$ is a linear functional on the entries of $A,B$ with coefficients
+\[
+              r_j z_l,\qquad r_j w'_l\qquad(1\le j,l\le3).
+\]
+For $i=1$ the coefficients are $r_j w'_l$ and $2r_j z_l$, respectively. Select eighteen linearly independent samples by Lemma~\ref{sq:span}. The values of the functional on them are integers. Clearing each row by $d_V$ gives a system with integer right sides and absolute determinant between $1$ and
+\[
+                    18!\,X^{65\cdot18}<K.
+\]
+Thus the denominators of the coefficients divide an integer below $K$. The possible factor two in one block is a unit at all odd primes. Taking the worst entry over all rows gives \eqref{sq:small} and \eqref{sq:large}. For a nonzero pair, the largest negative valuation of the products is the sum of the two separate maxima, since the indices vary independently.
+
+Under \eqref{sq:deep}, for every odd prime up to $K$ all the products are divisible locally by $p^{65h}$. At two all the entries of $\zeta$ are divisible locally by $2^{65h}$ and $T$ has odd denominator. These powers absorb $d_V$ at those primes. At larger primes use \eqref{sq:large} and $d_V\le X^{65}<K$. The conclusion follows at every prime and for both projections. The zero pair satisfies it directly.
+\end{proof}
+
+\section{Preliminary rotations}\label{sq:drift}
+
+We now give random rotations to be applied to the pair before $V$. They are chosen independently of $V$ and $T$. It is essential that their laws be fixed without knowing any of the exponents $E_p(T)$.
+
+\subsection{Odd primes}
+Let $n_0$ be the number of odd primes up to $K$. In each step choose such a prime $p$ uniformly and apply a product of $\ell_p$ independent rotations from \cite[Lemma~7]{HP} at $p$, where $\ell_p$ is least with
+\[
+                       p^{\ell_p}\ge X^{13000}.
+\]
+Each product and its inverse have denominator dividing $p^{\ell_p}\le X^{14200}$. Denote the product in a step at $p$ by $J_p$. For a nonzero rational pair $\zeta$ we have
+\begin{equation}\label{sq:oddstep}
+      \Pr[E_p(J_p\zeta)\le E_p(\zeta)]\le X^{-1300}.
+\end{equation}
+Indeed take a nonzero coordinate vector of the pair attaining the maximum. For that vector the conditional expectation of $p^{-\Delta/2}$ for the exponent change $\Delta$ in one rotation is at most $p^{-1/10}$ by the cited lemma. Iterate and use Markov's inequality. Rational orthogonal action of odd denominator here preserves $E_2$ and every other odd exponent, because the matrix and its inverse are integral at each of these primes.
+
+Let $J_{\rm odd}$ apply a uniformly chosen number of steps between $0$ and $T_0-1$, with $T_0=n_0 X^5$. All step choices and the stopping index are independent.
+
+\begin{lemma}\label{sq:odd}
+Fix any rational orthogonal matrix $T$ of odd denominator. For every initial $\xi$, the probability that $J_{\rm odd}\xi$ has a centre $\zeta$ at scale one with
+\begin{equation}\label{sq:band}
+              -65h\le
+            \max_{\substack{3\le p\le K\\p\ {\rm prime}}}(E_p(\zeta)+E_p(T))
+                       \le1200h
+\end{equation}
+is at most $X^{-3}$.
+\end{lemma}
+
+\begin{proof}
+Consider the process for $T_0$ steps and sample its state at the independent uniform stopping index. At a fixed state fix the prime $p$, leaving the product $J_p$ random. If a centre at scale one exists at the next state, its inverse image has norm distance at most $K/R$ from the present state and denominator at most $X^{14200} K^2$. There is at most one such rational pair since
+\[
+                      2\sqrt2 K (X^{14200}K^2)^2<R .
+\]
+
+If the current state has a centre then this preimage equals it. Otherwise the preimage, if it occurs, violates the odd denominator condition of \eqref{sq:centre} at scale one, since the other conditions are preserved. It must then undergo a decrease of $E_p$ to give the next centre. The preimage is fixed for the chosen $p$ independently of the outcome of $J_p$. This allows use of \eqref{sq:oddstep} even in the case of a new centre.
+
+Declare a failure if a centre is acquired from a state without one or if the exponent at the selected prime does not increase strictly between successive nonzero centres. The conditional probability is at most $X^{-1300}$. A zero centre remains zero by preservation of the norm. Until the first failure the states with centres form an initial interval, and the maximum in \eqref{sq:band} is nondecreasing there. At each index before a failure has occurred at which the maximum is in the indicated range, mark one maximizing prime by a fixed rule. The next choice selects it with conditional probability $1/n_0$. Whenever selected, the maximum strictly increases or the interval ends, unless this step is itself the first failure. On every path there can therefore be at most $1265h+2$ selections of marked primes through the first failure. Taking expectations bounds the probability in the lemma by
+\[
+          n_0(1265h+2)/T_0+T_0 X^{-1300}\le X^{-3},
+\]
+where $n_0\le K$.
+\end{proof}
+
+\subsection{The prime two}
+Let $H_j$ denote a rotation through $\pi/4$ in the coordinate plane perpendicular to axis $j$, with a fixed orientation. In a step take $k_0=1000h$ independent uniform choices from $H_1,H_2,H_3$, and call their product $J_2'$. Each such step has matrix denominator dividing $2^{k_0}$ on pairs, as does its inverse. It preserves all odd exponents. For every fixed nonzero rational pair $\zeta$, \cite[Lemma~11]{HP} gives
+\begin{equation}\label{sq:twostep}
+            \Pr[E_2(J_2'\zeta)\le E_2(\zeta)]\le X^{-13}.
+\end{equation}
+The valuation there is exactly $E_2$ in \eqref{sq:centre}. Let $J_{\rm two}$ apply a uniform number of independent steps from $0$ to $T_2-1$, with $T_2=X^4$ and the stopping index independent. Put
+\[
+                         J_* = J_{\rm two} J_{\rm odd}.
+\]
+
+\begin{lemma}\label{sq:both}
+For every initial $\xi$ and every fixed $T$ as in Lemma~\ref{sq:odd}, with probability at least $1-4X^{-3}$ the pair $\eta=J_*\xi$ has the following properties.
+\begin{enumerate}
+\item Its centre at either scale $1,W_0$, if present, satisfies $E_2(\zeta)\le-130h$.
+\item Its centre at scale one, if present, does not satisfy \eqref{sq:band}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Condition on the starting pair for the steps at two. At either scale $W'$ the inverse image of any next centre has denominator at most $2^{k_0}K^2W'$ and lies within $KW'/R$ of the current state. It is unique since
+\[
+                   2\sqrt2 K W_0 (2^{k_0}K^2 W_0)^2<R .
+\]
+In the absence of a current centre this preimage necessarily has exponent $E_2>2\log(KW')$, since all odd exponents are unchanged. Thus for each scale the probability of any acquisition or of failure of strict increase between consecutive nonzero centres is at most $T_2 X^{-13}$, by \eqref{sq:twostep} applied to the unique possible preimage.
+
+On the complementary event for a scale, a nonzero centre at the chosen index comes from a centre at the start under the same product of rotations, with its odd exponents unchanged. The successive finite $E_2$ values increase strictly, so there are at most $2\log(KW_0)+130h+1$ indices with $E_2>-130h$. A zero centre stays zero. The probability of an exceptional index is thus at most
+\[
+          \big(2\log(KW_0)+130h+1\big)/T_2\le X^{-3}
+\]
+for each scale, apart from the failures. At scale one the unchanged odd exponents allow us to apply Lemma~\ref{sq:odd} at the start of these steps. Adding the two failure bounds and the three exceptional probabilities proves the lemma.
+\end{proof}
+
+\section{Comparison on all frequencies}\label{sq:compare}
+
+Let
+\begin{equation}\label{sq:U}
+                       U=T V J_*
+\end{equation}
+with the independent laws above. Our goal is a common distribution of rounded displacements on the character side $\operatorname{pr}_0 U\xi$, for both types in \eqref{sq:length}.
+
+\begin{lemma}\label{sq:exact}
+For $i=0,1$, every $\xi\in\mathbb R^6$ and each $c$ as in Lemma~\ref{sq:tail} with $d=|c|$,
+\[
+       \mathbb E_U |S_c(\operatorname{pr}_i U\xi)-G_d(\operatorname{pr}_i U\xi)|\le3X^{-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Condition on $\eta=J_*\xi$. The rational matrix $T$ acts separately on both projections. Thus \eqref{sq:hbound} applies with $\alpha=\operatorname{pr}_i V\eta$ unless this vector has a nonintegral centre of dyadic denominator. Suppose these exceptions have probability greater than $X^{-4}$ over $V$. The denominators divide $W_0$, and \eqref{sq:one} gives \eqref{sq:hits} at scale $W_0$. Lemma~\ref{sq:recover} gives a centre $\zeta$ at that scale with $\operatorname{pr}_i V\zeta$ equal to the corresponding nonintegral dyadic vector for every exceptional sample.
+
+But $E_2(\zeta)\le-130h$ would make both projections integral at two by \eqref{sq:den}, a contradiction. Hence these samples have probability at most $X^{-4}$ outside an event of probability at most $4X^{-3}$ over $J_*$ by Lemma~\ref{sq:both} with the identity matrix. Using the trivial bound two on all exceptions gives the result.
+\end{proof}
+
+The next estimate is for an average of differences. An estimate for the average of the absolute differences would require additional information even for small frequencies.
+
+\begin{proposition}\label{sq:signed}
+For every $\xi\in\mathbb R^6$ and $d\ge1$,
+\[
+        \left|\mathbb E_U
+                   \big(G_d(\operatorname{pr}_1U\xi)-G_{\sqrt2 d}(\operatorname{pr}_0U\xi)\big)
+        \right|\le 10 X^{-3}.
+\]
+\end{proposition}
+
+\begin{proof}
+For $\eta=J_*\xi$ and each $i=0,1$ write $\alpha_i=\operatorname{pr}_i V\eta$. Define the event
+\begin{equation}\label{sq:event}
+       \mathcal E_i=\{\text{some }m_V\in\mathbb Z^3
+          \text{ satisfies }|\alpha_i-m_V|\le X^8/R,\quad
+                                  Tm_V\in\mathbb Z^3\}.
+\end{equation}
+For fixed $\eta,V$, if $T\alpha_i$ lies within $X^8/R$ of an integer vector then \eqref{sq:return} gives $\mathcal E_i$ except on a set of $T$ of probability at most $X^{-70}$. By \eqref{sq:high}, for $t\ge1$,
+\begin{equation}\label{sq:error}
+       \mathbb E_{J_*,V,T}
+          \big(1_{\mathcal E_i^c}|G_t(T\alpha_i)|\big)
+                              \le X^{-8}+X^{-70}.
+\end{equation}
+This estimate integrates over the rational rotations before any conditioning on their entries.
+
+Now fix $T$. Since $J_*$ is independent of it, Lemma~\ref{sq:both} applies, excluding probability at most $4X^{-3}$ of the preliminary rotations. Fix an unexcluded $\eta$. If both $\mathcal E_i$ have probability at most $X^{-4}$ over $V$, the two contributions on their respective events cost at most $2X^{-4}$ together. We retain the complementary terms for the integrated bound \eqref{sq:error}.
+
+Otherwise one $\mathcal E_i$ has probability greater than $X^{-4}$. On this subset of samples, use \eqref{sq:event} in Lemma~\ref{sq:recover} at scale one. We obtain a centre $\zeta$ of $\eta$ with $\operatorname{pr}_i V\zeta=m_V$, so $T \operatorname{pr}_i V\zeta$ is integral on that subset. By Lemma~\ref{sq:tensor} the maximum in \eqref{sq:band} is at most $1200h$. The second conclusion of Lemma~\ref{sq:both} forces it to be below $-65h$. Its first conclusion supplies the requirement at two. Now the last assertion of Lemma~\ref{sq:tensor} shows
+\[
+              T\operatorname{pr}_0 V\zeta,\ T\operatorname{pr}_1 V\zeta\in\mathbb Z^3
+                              \quad\text{for every sample }V.
+\]
+
+Put $\tau=\eta-\zeta$. On this entire set of rotations periodicity permits us to replace $\eta$ by $\tau$ in both functions. We have $\|\tau\|\le K/R$. By \eqref{sq:low} and orthogonality of $T$, the difference is within $40K/R$ of
+\[
+            \Omega(dR |\operatorname{pr}_1 V\tau|)
+                  -\Omega(\sqrt2 dR |\operatorname{pr}_0 V\tau|).
+\]
+Here no restriction on $V$ remains. Lemma~\ref{sq:span} with $t=\sqrt2 dR$ bounds the absolute value of the mean of this last expression by $4X^{-4}$.
+
+Finally integrate in $\eta,T$. On the excluded preliminary rotations use the trivial bound two. The total bound, including \eqref{sq:error} for the case of two small event probabilities, is at most
+\[
+             8X^{-3}+6X^{-4}+40K/R+2(X^{-8}+X^{-70})
+                    \le10X^{-3}.
+\]
+\end{proof}
+
+\begin{remark}\label{sq:signneeded}
+For these same laws the corresponding bound on the mean absolute difference is false. In fact take $\xi=(e_1/(2R),0)$ and $d=1$. Then
+\[
+       \mathbb E_U \big|G_1(\operatorname{pr}_1U\xi)-G_{\sqrt2}(\operatorname{pr}_0U\xi)\big|
+                               > 1/8 .
+\]
+To see this, condition on $J_*,T$. Both embedding vectors of $J_*\xi$ have length $1/(2R)$. In the real annular comparison of Lemma~\ref{sq:span}, the cosine $v$ of the angle between their two independent rotated images is uniform on $[-1,1]$. The arguments for $\Omega$ are $\sqrt{1-v}/2$ and $\sqrt{1+v}/2$. For $|v|\ge3/4$ the smaller is at most $1/4$, giving $\Omega\ge2/\pi$ by concavity of sine on $[0,\pi/2]$. The larger lies in $[1/2,1]$, giving $\Omega\le0$. The expected absolute difference is at least $1/(2\pi)$. Passing to lattice rotations costs at most $(800+48\pi)/N$ by the same coupling and Lipschitz bound, since $\sqrt2 R\|\xi\|<1$. Rounding costs at most $40/R$ by \eqref{sq:low}. This proves the assertion.
+\end{remark}
+
+\section{The graph}\label{sq:graph}
+
+Set $O=U^t$. Use a common independent fair sign $\epsilon$ and the orthogonal matrix $\epsilon O$ for the comparison grids. For each length define
+\begin{equation}\label{sq:physical}
+ \begin{split}
+  \pi_s&:\quad \epsilon O\gamma_s a_{c_s}/(bR),\\
+  \rho_s&:\quad \epsilon O\lfloor s bRY+J\rfloor/(bR).
+ \end{split}
+\end{equation}
+The displacement choices are independent of the matrix. The exact laws are symmetric, supported at their respective lengths and have atoms of mass at most $768/R$. The sign ensures symmetry for general axes.
+
+For a common denominator take
+\begin{equation}\label{sq:Q}
+  Q=bR\,2^{k_0T_2}
+       \big((X^{14200})!\big)^{T_0}
+       (X^{65})!\,(W_0!)^{T_1}(L^2)! .
+\end{equation}
+Indeed the preliminary odd steps use one denominator at most $X^{14200}$ per step, the subsequent steps at two have denominators dividing $2^{k_0}$, and $V$ has coefficient denominator at most $X^{65}$. The steps of $T'$ have denominator at most $W_0$ since $p^{k_p}\le X^{2000}$ when $p\le X^{1000}$ and otherwise $p^{k_p}=p$. The final rotation has denominator at most $L^2$. Thus for
+\[
+              \Gamma=Q^{-1}\mathbb Z[\sqrt2]^3
+\]
+we have $O(bR)^{-1}\mathbb Z^3\subset\Gamma$, and multiplication by $\sqrt2$ also preserves $\Gamma$. The laws \eqref{sq:physical} live on $\Gamma$.
+
+\begin{proposition}\label{sq:all}
+Every character of the additive group $\Gamma$ satisfies
+\[
+           |\mathbb E_{\pi_s}\chi-\mathbb E_{\rho_s}\chi|
+                      <1/(128u)\qquad(s\in\mathcal D).
+\]
+\end{proposition}
+
+\begin{proof}
+Use \eqref{sq:lift} with $D=bR$. Fix $s$ and put $c=c_s$, $d=|c|$. With positive sign, conditional on $U$, the rounded law gives $G_{\gamma_s d}(\operatorname{pr}_0 U\xi)$. When $\gamma_s=1$, the exact law gives $S_c(\operatorname{pr}_0 U\xi)$ and Lemma~\ref{sq:exact} proves the claim. When $\gamma_s=\sqrt2$, the exact law gives $S_c(\operatorname{pr}_1 U\xi)$. Apply Lemma~\ref{sq:exact} at the second projection and Proposition~\ref{sq:signed} to obtain the bound
+\[
+                     3X^{-2}+10X^{-3}<1/(128u).
+\]
+The negative sign conjugates both expectations. Taking their average over the sign preserves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sq:main} subject to Lemma~\ref{sq:axes}]
+We verify the hypotheses of \cite[Proposition~4]{IS}. The free abelian group $\Gamma$ has rank six. Use the common grid denominator $bR$, the matrices $\epsilon O$ and period $T_{\rm per}=512uX\ge384u\max\mathcal D$. Put
+\[
+  r=2^{52}u^4,\qquad \delta=1/(256r),\qquad
+  A_0=16 T_{\rm per} Q/\delta,
+\]
+and let $W$ consist of the points whose coordinates are $(a+b'\sqrt2)/Q$ with $a,b'$ integers of magnitude at most $A_0$. Every exact step and every grid point $\epsilon OI/(bR)$ with $I\in\{0,\ldots,T_{\rm per} bR-1\}^3$ has norm at most $2T_{\rm per}$ under each embedding. Indeed both embeddings preserve orthogonality and the two images of each $\gamma_s$ have the same absolute value. The six coefficients on the generators of $\Gamma$ therefore have magnitude at most $2T_{\rm per}Q$, by taking half the sum and $1/(2\sqrt2)$ times the difference. Any of these translations takes a uniform point of $W$ outside $W$ with probability at most
+\[
+                    12 T_{\rm per}Q/(2A_0+1)\le\delta.
+\]
+The atom bound is at most $1/(2r)$. Together with Proposition~\ref{sq:all}, these are the required hypotheses.
+
+In detail, $w_s$ is obtained by normalizing the symmetric matrix $\pi_s(y-x)$ for $x,y\in W$ and forgetting the orientation. The table uses one independent uniform translate of the whole grid by a point of $W$, with the prescribed colouring on grid points present in the box and a fixed default label elsewhere. The table is chosen before testing any length. The cited proposition gives \eqref{sq:matrix}, the two inequalities for $m_k$ and the two graph conclusions. The maximum degree conclusion uses the unnormalized symmetric matrices via \cite[\S8.1]{LR}.
+
+For the sizes, we have $T_0\le X^{1205}$, $T_1\le X^{25705}$ and $k_0=1000h$. Using $\log(m!)\le m\log m$ in \eqref{sq:Q} gives
+\[
+        \log Q\le X^{52002},\qquad \log(2A_0+1)\le X^{52003},
+        \qquad \log |W|\le X^{52004}.
+\]
+Use the polynomial $Qx-a$ for $b'=0$ and otherwise $(Qx-a)^2-2(b')^2$. In the first case take $[-2A_0,2A_0]$ and in the second use the containing dyadic interval of width $2^{-\lceil\log Q\rceil}$. The two roots in the second case are at distance at least $2\sqrt2/Q$. The claimed polynomial heights and endpoint bounds follow.
+
+Let $\mathcal Q(R)$ be the set of integer quaternions of squared norm $R$. A common denominator for the exact laws before restriction to $W$ is
+\[
+ \begin{split}
+  &2\,|\mathcal Q(R)|\,|\mathcal A|\,|\mathcal V|\, T_0 T_1 T_2
+                    \,3^{k_0 T_2}\\
+  &\quad{}\cdot
+   \left(n_0\prod_{3\le p\le K}(p+1)^{\ell_p}\right)^{T_0}
+   \left(n_1\prod_{3\le p\le W_0}(p+1)^{k_p}\right)^{T_1},
+ \end{split}
+\]
+where the products are over primes. This allows every step choice and every stopping index. The logarithm is at most $X^{52002}$ by the time bounds, $\ell_p,k_p\le X$, and
+\[
+      |\mathcal Q(R)|\le(2R+1)^4,\qquad
+      |\mathcal A|\le(4N+1)^8,\qquad
+      |\mathcal V|\le(2L+1)^4 .
+\]
+After clearing this denominator the sum of the restricted matrix entries for each length is at most $|W|$ times that denominator, by the row sums. The positive sum gives a denominator for the normalized unordered probabilities, of logarithm at most $X^{52005}$. There are at most $B_0^2\le X^2$ lengths. Taking the product of these denominators gives the joint estimate.
+\end{proof}
+
+\begin{remark}
+An arbitrary common scale factor $\tau>0$ can be accommodated by multiplying $W$ by $\tau$. For periodic tables one uses the rational approximation argument of \cite[\S7]{HP}. Precisely, $g(x)=f(x/v)$ for positive rational $v$ is a periodic grid colouring after choosing an integer multiple of its period and subdividing the cells. Then $P_{\tau s}(g)=P_{(\tau/v)s}(f)\to P_s(f)$ in trace norm as $v\to\tau$. The discrepancy is bounded by $2p\sqrt3\,s|\tau/v-1|$ by counting cell crossings for $f$ of mesh $1/p$. The distributions in \eqref{sq:matrix} are finite and its inequalities are strict, so one choice of $v$ close enough suffices. The infima agree by approximation in both directions. The field and coordinate data bounds refer to the points before this extra dilation.
+\end{remark}
+
+\section{Integral axes}\label{sq:arithmetic}
+
+We include a proof of the required case of the three-square theorem so that the choice of the axes has no dependence on an effective bound for a prime in a progression. The geometry of numbers argument is that of Ankeny \cite[\S2]{Ank}, applied only to twice an odd square-free integer.
+
+\begin{lemma}\label{sq:prime}
+For each odd square-free integer $m\ge1$ there is a prime $q\nmid 2m$ with
+\begin{equation}\label{sq:q}
+       q\equiv1\pmod4,\qquad
+       \left(\frac{2}{q}\right)=(-1)^{(m-1)/2},\qquad
+       \left(\frac{-q}{p}\right)=1\quad(p\mid m,\ p\text{ prime}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the real character argument. For an odd prime $p$, $(a/p)$ is zero if $p\mid a$, and otherwise one or minus one according as $a$ is a square or a nonsquare modulo $p$. For a unit its value is congruent to $a^{(p-1)/2}$, since multiplying all nonzero residues by $a$ gives $a^{p-1}\equiv1$ and the $(p-1)/2$ squares exhaust the roots of $x^{(p-1)/2}=1$. In particular the symbol is multiplicative. To recall the supplementary laws and reciprocity, set $l=(p-1)/2$. The least absolute residues of $aj$ for $1\le j\le l$ have absolute values permuting $1,\ldots,l$. Multiplying shows that $(a/p)$ is $(-1)$ to the number of negative residues. This gives
+\[
+       \left(\frac{-1}p\right)=(-1)^l,\qquad
+       \left(\frac{2}p\right)=(-1)^{l-\lfloor p/4\rfloor}
+                       =(-1)^{(p^2-1)/8}.
+\]
+For odd positive $a$ the same number of negative residues is congruent modulo two to $\sum_{j=1}^l\lfloor aj/p\rfloor$. Indeed sum the equations for the least absolute residues, using an extra subtraction of $p$ for each negative one, and compare modulo two with $\sum_{j=1}^l j$. For distinct odd primes $p,q$, the two floor sums for $a=q$ at $p$ and $a=p$ at $q$ count the points on the two sides of the line of slope $q/p$ through the origin in $[1,(p-1)/2]\times[1,(q-1)/2]$ on the integer lattice. Their sum is $(p-1)(q-1)/4$, proving reciprocity.
+
+On integers coprime to $M=8m$, the characters
+\[
+        (-1)^{(a-1)/2},\qquad (-1)^{(a^2-1)/8},\qquad
+                    (a/p)\quad(p\mid m,\ p\text{ prime})
+\]
+are independent signs as $a$ varies, by the four odd residues modulo eight and the Chinese remainder theorem. The first two are multiplicative by the same four-residue table. Extend each by zero off the units modulo $M$. Every nonempty product $\chi$ of distinct characters in the list has sum zero on a period, since multiplication by a residue with value minus one permutes the units. Hence its partial sums are bounded by $M$. For real $\sigma\ge1$, the function
+\[
+                       L(\sigma,\chi)=\sum_{j\ge1}\chi(j)j^{-\sigma}
+\]
+is continuous by summation by parts, with tail after $H$ of size at most $2M H^{-\sigma}$.
+
+Here is the hyperbola argument for $L(1,\chi)>0$, following \cite[Exercises~4--5]{Ked}. Put $f(j)=\sum_{a\mid j}\chi(a)$. By multiplicativity and summing at prime powers, $f(j)\ge0$ and $f(j)\ge1$ at squares. For an integer $H\ge1$ write
+\[
+ \sum_{j\le H^2}\frac{f(j)}{\sqrt j}
+     =\sum_{a\le H}\frac{\chi(a)}{\sqrt a}
+                   \sum_{b\le H^2/a}\frac1{\sqrt b}
+       +\sum_{b\le H}\frac1{\sqrt b}
+                   \sum_{H<a\le H^2/b}\frac{\chi(a)}{\sqrt a}.
+\]
+The second term has magnitude at most $4M$ by summation by parts. For $x\ge1$ use
+\[
+                    \sum_{b\le x}b^{-1/2}=2\sqrt x+C+O(x^{-1/2}).
+\]
+Indeed the differences $b^{-1/2}-2(\sqrt b-\sqrt{b-1})$ have absolute values at most $b^{-3/2}$, with summable tail, and replacing $\lfloor x\rfloor$ by $x$ in the square root costs at most $1/\sqrt x$. The first term of the hyperbola sum is therefore $2H L(1,\chi)+O(M)$ since the partial sums of $\chi(a)/\sqrt a$ are bounded by $2M$ and the individual errors cost $O(1/H)$ after weighting. The left side is at least $\sum_{j\le H}1/j$, proving strict positivity.
+
+For $\sigma>1$, unique factorization and absolute convergence give the Euler product over primes for $L(\sigma,\chi)$. Taking natural logarithms gives
+\[
+              \sum_{p\ {\rm prime}}\chi(p)p^{-\sigma}
+                        =\ln L(\sigma,\chi)+O(1).
+\]
+The omitted powers have absolute sum at most $2\sum_{j\ge2}j^{-2}$. Thus the prime sum is bounded as $\sigma$ decreases to one. With the principal character the corresponding sum diverges to $+\infty$, since the series is then $\prod_{p\mid M}(1-p^{-\sigma})\sum_{j\ge1}j^{-\sigma}$. For any prescribed signs $\epsilon_i$, the indicator of those signs at a prime off $M$ is $\prod_i\big((1+\epsilon_i\chi_i(p))/2\big)$. Expanding and summing with weights $p^{-\sigma}$ gives a divergent positive principal term and bounded remaining terms. In particular one may prescribe the signs in \eqref{sq:q}.
+\end{proof}
+
+\begin{lemma}\label{sq:axes}
+For every positive integer $a$, at least one of $a,2a$ is a sum of three integer squares.
+\end{lemma}
+
+\begin{proof}
+Write $a=g^2 m'$ with $m'$ square-free. If $m'$ is even we seek a representation of $m'$, and if it is odd one of $2m'$. Thus it suffices to represent $M'=2m$ for $m$ odd and square-free.
+
+Take $q$ from Lemma~\ref{sq:prime}. By reciprocity and $q\equiv1\pmod4$,
+\[
+ \left(\frac{-M'}q\right)
+   =\left(\frac2q\right)\prod_{p\mid m}\left(\frac qp\right)
+   =(-1)^{(m-1)/2}\prod_{p\mid m}\left(\frac{-1}p\right)=1,
+\]
+where products are over primes. Choose integers $b',t$ with
+\[
+     (b')^2\equiv-M'\pmod q,\qquad q t^2\equiv -1\pmod{M'}.
+\]
+The second congruence follows at each odd prime by \eqref{sq:q} and at two by taking $t$ odd. Consider the lattice
+\[
+      \left(tA+M'z,\ \frac{A}{\sqrt q},\
+                  \sqrt{\frac{M'}q}\,y\right),
+      \qquad A=qx+b'y,\qquad x,y,z\in\mathbb Z.
+\]
+Its covolume is $(M')^{3/2}$. The open ball of radius $\sqrt{2M'}/2$ has greater volume. Reducing its points into a fundamental parallelepiped gives two distinct points with the same image. Their difference is a nonzero lattice vector of squared norm below $2M'$.
+
+For such a vector put $u'=tA+M'z$ and $v'=(A^2+M'y^2)/q$. The latter is integral by the congruence on $b'$. The squared norm $(u')^2+v'$ is divisible by $M'$ by the congruence on $t$, so
+\[
+                 M'=(u')^2+v',\qquad qv'=A^2+M'y^2.
+\]
+We show that $v'$ is a sum of two squares. It is positive since $M'$ is square-free and even. Let $p\equiv3\pmod4$ be a prime dividing $v'$, so $p\ne q$. If $p\mid M'$, then $p\mid u',A$. Substitution in $q(M'-(u')^2)=A^2+M'y^2$ and division by $p$ give $q\equiv y^2\pmod p$, using square-freeness. This contradicts $(-q/p)=1$. Otherwise $M'$ is a nonzero square modulo $p$, so $-M'$ is a nonsquare. In $A^2+M'y^2$, extraction of the common power of $p$ from $A,y$ leaves a unit, and $v_p(v')$ is even.
+
+Every prime $p\equiv1\pmod4$ is a sum of two squares. Take $r^2\equiv-1\pmod p$ and use the plane lattice $x\equiv ry\pmod p$ of area $p$. The disk of radius $\sqrt{2p}/2$ has area greater than $p$, so a nonzero lattice vector has squared length below $2p$, necessarily $p$. Since two is a sum of two squares and these sums multiply by complex multiplication, $v'$ is a sum of two squares, as required. Multiplying the three coordinates by $g$ finishes the proof.
+\end{proof}
+
+\section{Arithmetic scope}
+
+The finite assertions have a uniform proof in $\mathrm{ACA}_0$. In Lemma~\ref{sq:prime} the nonprincipal characters have the displayed elementary bounds on partial sums and tails. The hyperbola identity involves only finite sums. For the Euler products one may take $\sigma=1+1/j$ with positive integers $j$. The integral bound on $\sum_{n>L}n^{-\sigma}$ is $j L^{-1/j}$. A lower bound on the principal series follows from $\sum_{n\ge1}n^{-\sigma}\ge j$. Thus these uses of convergence and the finite expansion of the sign conditions can be expressed in terms of coded real sequences and elementary estimates. The two volume comparisons in Lemma~\ref{sq:axes} have strict margins and can equivalently use interior cube approximations. The prime in the proof is unnecessary in the construction. Given $a$, one simply searches integer triples of coordinates of magnitude at most $\lceil\sqrt{2a}\rceil$ for a representation of $a$ or $2a$.
+
+The annular comparison in Lemma~\ref{sq:span} uses normalized volumes of two bounded regions. One can integrate on their intersection and use the stated symmetric difference bound on the remainders. The boundaries admit volume bounds by displacing the annular radii and cube faces by the mesh error. The uniform sphere averages and height formula, the estimates for the rational walk and the dyadic products, and the finite group Fourier argument have the arithmetic interpretations given in \cite[\S8]{HP} and \cite[\S5]{IS}. Spanning and interpolation concern finite rational matrices, with nonzero polynomial counts by induction. The probabilistic estimates concern finite distributions, and the two valuation calculations use only integer divisibility. All graph coordinates and all weights $w_s$ can be found by finite arithmetic. The simple and induced graphs can be selected by exhaustive search on $W$. The order estimate makes no corresponding running time assertion.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ank}
+N.~C. Ankeny,
+\emph{Sums of three squares},
+Proc. Amer. Math. Soc. \textbf{8} (1957), 316--319.
+\href{https://doi.org/10.1090/S0002-9939-1957-0085275-8}{doi:10.1090/S0002-9939-1957-0085275-8}.
+
+\bibitem{Davies}
+James Davies,
+\emph{Measurable obstructions for unmeasurable colourings},
+\href{https://arxiv.org/abs/2610.12301v1}{arXiv:2610.12301v1}, 2026.
+
+\bibitem{Ked}
+Kiran S. Kedlaya,
+\emph{Dirichlet characters and Dirichlet $L$-series},
+MIT 18.785, Analytic Number Theory, spring 2007,
+\href{https://kskedlaya.org/18.785/lfunc.pdf}{lecture notes}.
+
+\bibitem{KKV}
+M.~Koshelev, A.~Kupavskii and V.~Voronov,
+\emph{Ordinary and measurable colorings of Euclidean three-space},
+\href{https://arxiv.org/abs/2610.18907v1}{arXiv:2610.18907v1}, 2026.
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{LR}
+\emph{Reflection parity and the size of finite unit-distance graphs},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/c6021bdfed44-reflection.pdf}{companion paper}, 2026.
+
+\bibitem{IS}
+\emph{Finite rational distance graphs from averages over integer spheres},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.17.0/lattice.pdf}{companion paper}, 2026.
+
+\bibitem{QU}
+\emph{Distance graphs in four dimensions over a fixed quadratic field},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.17.0/quaternion.pdf}{companion paper}, 2026.
+
+\bibitem{HP}
+\emph{Unit-distance graphs in three dimensions from quaternion rotations},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.18.0/hopf.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+\end{document}

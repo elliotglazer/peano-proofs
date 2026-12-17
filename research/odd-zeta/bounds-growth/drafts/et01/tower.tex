@@ -1,0 +1,1201 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.2in,textheight=8.9in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,colorlinks,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\begin{document}
+\title[An elementary envelope]{An elementary envelope for the odd zeta comparison}
+\date{17 December 2026}
+\begin{abstract}
+This supplement gives a fixed-height tower in degree and
+arity for the exponent of the coefficient-length bound.
+The key estimate separates the error inherited from a
+shorter band from the error multiplied by the radius of
+the disk. The scalar proof may then use a single choice
+of that radius. We give the other changes to the numerical
+estimates, retaining the order of choices and the
+interpretation in first-order arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Parameters and conventions}
+Use PS, OZ and the coefficient argument CG
+\cite{PS,OZ,CG} with their respective conventions.
+For any $t\ge1$ put
+\[
+           E_0(t)=t,\qquad E_{j+1}(t)=2^{E_j(t)} .
+\]
+The height of a tower in this note always counts ordinary
+binary exponentiations.
+
+\begin{theorem}\label{thm:tower}
+The proof of CG, Theorem~1, works with
+\begin{equation}\label{eq:improve}
+                         C=E_{2^{128}+4}(X).
+\end{equation}
+Thus its bound $2^{3K^2+1}$ on the reciprocal is elementary
+in the data, with
+\[
+ \begin{split}
+ X&=\max\{10F_2(6),100(2k+3)^2,2D\},\\
+ H&=\max\{100(2k+3)^2,2D,1+\lceil\log_2((4a)^D L^2)\rceil\},\\
+ K&=2^{C\lceil\log_2(2H)\rceil}.
+ \end{split}
+\]
+Here $k\ge0$, $D\ge\max(1,\deg P_0)$, and $L,a$ have the
+meaning in CG. The single $\PA$ assertion is exactly its
+rational test with this substitution.
+\end{theorem}
+
+We prove the theorem by replacing the bounds for the
+\emph{fixed} sizes and precision requirements in CG \S4.
+Set
+\[
+              U=E_{2^{128}}(X).
+\]
+Then $C>4\cdot 2^{2^U}$, and the two inequalities in CG
+following its slack condition hold verbatim with $U$.
+It remains to verify that $U$ suffices, without the
+successive arrow enlargements in PS and OZ.
+We retain their local inequalities, including the
+one-point and one-parameter restrictions on the word
+construction in CG.
+
+Use integers $t\ge b_3=2^{2^{37}}$ throughout for size
+bounds, increasing $t$ to include the previous bounds.
+For precision work include the requested reciprocal
+accuracy. As in PS \S17, the basic scale conditions at
+size $t$ are $r=\log K\ge t$, incoming errors at most
+$1/t$, subpower factors at most $K^{1/t}$ and active
+perturbations at most $\exp(-tK)$ when needed. Energy
+errors specified after multiplication by $K$ use the
+same convention on the product. We keep separate the
+fixed-$K$ constructions with no quantitative thresholds
+charged to the final scale. These include the auxiliary
+field, realization, compactness and frequency limits
+of PS. All counts below concern the displayed requirements
+after those limits.
+
+\paragraph{Three useful bounds.}
+We use
+\begin{equation}\label{eq:passes}
+       A(t)=E_{2^{60}}(t),\qquad
+       R(t)=2^{\,2^{t^3}} .
+\end{equation}
+We call $t\mapsto A(t)$ one pass. This permits, for example,
+$2^{40}$ successive batches each using $2^{16}$ ordinary
+exponentiations. We give the estimates for the
+variable-length traversals within these passes.
+
+First, a polynomial update $z\mapsto (2z)^{t^2}$, with
+$t$ fixed, iterated at most $t$ times from $z\le t$, is
+bounded by $E_4(t)$. Indeed $\log_2(2z)$ is multiplied
+by at most $2t^2$ per step. One can enlarge $t$ first
+for the number of steps and for any fixed exponents.
+The same bound works for maxima and sums of errors whose
+reciprocal requirements satisfy this update. Determinants
+with dimensions bounded before the traversal can also
+use the bound on log sizes as explained below.
+
+Second, a fixed list of at most $t$ error estimates each
+bounded on $[0,1]$ by
+\[
+                  G_t(e)=t^t e^{1/t}
+\]
+in the required small range can begin with errors
+$\le1/R(t)$. For $j\le t$,
+\begin{equation}\label{eq:G}
+          G_t^{[j]}(1/R(t))
+              \le t^{2t}2^{-2^{t^3}/t^t}<t^{-2t}.
+\end{equation}
+Include in $t$ all reciprocal local smallness thresholds
+and all powers and constants needed in forming the list.
+The estimate applies to a directed calculation using
+the maximum incoming error at each step, charging sums by
+their length. In particular a new independent error at
+most $1/R(t)$ can be inserted anywhere. Below, whenever
+a list uses a separate mesh, dilation or disk radius
+depending on the tolerance, we specify which entries
+of the list depend on that parameter.
+
+Third, the elementary inequalities of PS \S17 for a
+single batch use at most $E_6(t)$. This covers bounded
+powers, factorials and exponent gaps, including
+$t^2r^t\le K^{1/t^2}$ and $t^2K^{-1/t}\le1/t$
+for $r\ge E_6(t)$. For exact array calculations we
+will also use the scalar fraction count of PS \S18.1.
+For a chain of $a$ additions, products and divisions
+in a fixed list of at most $t$ variables, with numerator
+and denominator degrees and coefficient bit lengths
+initially at most $t$, an upper bound is $(8t)^{8^a}$.
+This follows by induction with the single-step bound
+$(4z)^4$ of PS, valid also for a first derivative.
+For $a\le2^{2^{t^{100}}}$, including dense expansion,
+monomial and branch counts, this costs at most $E_{20}(t)$.
+
+\section{Presentations and pivots}
+
+We justify an elementary traversal of PS \S18. The only
+coefficient fields of moving templates required here are
+$\Q$ and $\Q(y)$, with $y$ the single positive rational
+power of two in CG. Heights of this input are charged
+separately. Use the generic univariate calculation described
+below first. Keep the nonzero numerators and denominators
+as in PS \S10.4. For any uncovered call, $y=2^p$ must
+annul a nonzero polynomial on this list. After removing
+the initial power of $y$, if its coefficients have at
+most $t$ bits then $|p|\le t+1$. For $p\ge0$ the integer
+root divides the constant coefficient. For $p<0$ apply
+the same observation to the reverse polynomial. Hence
+all exceptional calls may be handled by the point construction
+with these bounded rational coefficients, in parallel.
+Use the full jet flag differentiated in the torus before
+evaluating its rows. A point presentation of the resulting
+flag must retain those rows even at $y=1$ or $2$.
+One need not stratify an arbitrary variety. This also works
+for $p=0$.
+
+\paragraph{An integral basis bound.}
+At a central rational matrix step one can avoid a
+successive bound on Euclidean pivots. Let a rational
+matrix of side at most $n$ (rectangular allowed) have
+numerators and denominators of at most $h$ bits,
+$n,h\ge2$. There are integral unimodular bases adapted
+to its saturated kernel and saturated image, in source
+and target respectively, with entries and inverse entries
+of bit length at most $(100n)^{30}(h+1)$. The image of
+a complementary source basis is a basis of the actual
+image. In those bases the restriction to the complement
+and its rational inverse also fit this bound.
+
+Here are details. Clear denominators and use independent
+rows to obtain $F$ of full row rank $a$ and integer entries
+of bit length at most $H_1=(n^2+1)(h+1)$. For a pivot
+square of determinant $\pm\Delta\ne0$, $\Delta>0$,
+all minors have modulus at most $M=n!2^{nH_1}$.
+The image lattice in $\Z^a$ contains $\Delta\Z^a$.
+The projection of the integral kernel to the other
+$n'-a$ columns, with $n'$ the actual number of columns,
+is injective and its image contains
+$\Delta\Z^{n'-a}$ by the adjugate formula. For either
+full lattice containing $\Delta\Z^j$ use a triangular
+basis with entries of modulus at most $\Delta$. Indeed
+take the least positive first coordinate, which divides
+$\Delta$, and the triangular basis on the remaining
+coordinates from the zero-first-coordinate kernel.
+Reduce the tail of the new first vector by this basis.
+Induction proves the claim, including that these vectors
+generate. The same argument works for the empty block.
+
+Lift the latter basis to the kernel by solving the pivot
+system. Lift the former basis to preimages, reducing the
+nonpivot coordinates modulo $\Delta$ by kernel vectors
+before solving for the pivot ones. All entries are bounded
+by $2(n+1)^2 M^3$ by the adjugate formula. The combined
+columns form a unimodular basis by the image and kernel
+properties. To adapt to the saturated image in the
+target, use its rational annihilator as defining rows
+and the same kernel calculation. These rows can be taken
+integral of modulus at most $M$ by using minors, solving
+against the independent rows or columns. The inverse basis
+entries, coordinate matrices and inverse on the complement
+use only products and minors. Explicitly the annihilator
+rows have at most $2n^2(H_1+1)$ bits, the two lifted bases
+at most $100n^5(H_1+1)$ bits, and applying adjugates at
+most three further times with one matrix product between
+them fits the asserted bound. Rank zero needs just the
+identity. A digit allowance for the nonsaturated part
+uses the valuation of the determinant in adapted bases,
+including any cleared denominator. Its bound is obtained
+by the same minors. The existence or use of a Smith form
+for the kernel-size identity or the reduction rule
+does not require any bound on the entries of its computing
+matrices. Thus only saturated bases, rational changes
+and total index bounds have to be retained.
+
+\paragraph{Counting the request lists.}
+The following are consecutive bounds for \emph{whole}
+families of requests, with the next operation using the
+preceding size. In each family the number of indices
+is known before the computations on those indices.
+The input arrays and moment bounds of OZ \S6 and the
+additional fixed lines and second row of CG fit one
+pass at $X$. In particular $d\le X^2$,
+$q_*\le(d+1)^{k+1}$ and $m=10^6d q_*$. Before reading
+unit coordinates there are at most
+$q_*2^{2d(m+1)}$ word basis elements per copy. Include
+the list of all fixed lines, the equal-ended words used
+for the augmentations, and the raw jet matrix and
+connection of rank $3m+2$. The latter has $m$ derivative
+orders in only one variable. These raw bounds use
+fewer than $10^6$ array batches as in OZ, each covered
+by $E_{100}$ with a current input including its dimensions.
+
+For clarity we give the sizes needed when the displayed
+one-array allowance of PS is too coarse to repeat. At
+current size $t$ use the following operations.
+\begin{enumerate}
+\item For a chain of up to $t$ derivative rows in one
+variable, use the previous array entries directly as
+rational functions, differentiating and adding the
+connection term. This takes at most $100(t+1)^5$
+fraction and derivative operations. For adapted bases
+computed at all indices, use minors, with at most
+$(10t)^{100t^4}$ scalar operations for the whole list
+by determinant expansion. The same estimate covers
+intersections by solving the equations for the two
+sets of coefficients. Keep the rank tests used.
+\item For loss $m'\le2t$ and at most $t$ tensor factors
+the word lengths can be $m'+1$. By PS \S18.2 take
+\[
+    J'=8(t+1)2^{8t+6},\qquad D'=(m'+1)(J'+1)+1,\qquad
+                       M'=D'+m'+1 .
+\]
+Use at most $(J'+1)^{2t}$ slopes, rank
+$2^{t(2t+2)}$ and at most $2^{3t+1}$ initial monomial
+multiples per column, since there are at most two
+variables $s,y$. These bounds include OZ's single
+request on full tensor words. They also cover each
+of the at most $2t+1$ losses for a vector in PS
+\S10.3 and the flags on the units. Use the maximum
+over vectors and flag indices and multiply by their
+number. Enlarge once to contain these bounds and the
+lists with their dimensions.
+\item For integral witnesses compute the Taylor data
+through $M'$ by the regular equation $Y'=BY$, using
+$(i+1)Y_{i+1}=\sum_{j=0}^i B_jY_{i-j}$.
+The connection coefficients themselves are rational
+series with unit denominators at zero. Series inversion
+after division by the constant term uses the same
+convolution count. Tensor products use truncated
+multiplication and the common coordinate derivative
+uses the ordinary rule for a rational expression.
+With dimensions, indices, orders and number of
+factors included in a new $t$, even $(10t)^{100t^4}$
+scalar operations cover the recurrences, convolution
+and basis changes. All are in $\Q$ or $\Q(y)$.
+In particular it is unnecessary to take a new bound
+on the entire array format for every Taylor order.
+\item For the diagonal-ideal identities write the
+truncated coordinate as $P(y,s)/Q(y)$ with rational
+coefficients, or omit $y$ at the point. Take the
+binomial expansions at the left variables. Expand
+the inverse of the right denominator by the finite
+geometric identity through $m'$ with its one remainder,
+as in PS \S18.2. No primitive-element rewrite occurs.
+With degrees, term counts and $m'$ bounded by the
+current $t$, a term contributes at most
+$(4t+4)^{10(t+1)^3}$ terms even by multiplying the
+expanded lists literally, splitting all excess
+differences into left and right parts and keeping
+$m'+1$ differences. Indeed there are at most $t+2$
+factors before expansion of the excess differences,
+with at most $(2t+2)^{2t+2}$ binomial choices per
+factor and at most $(t+2)(2t+2)$ differences.
+The additional commutator expansion costs at most
+$2^{m'+1}$ occurrences per term.
+\item Approximate each multiplier as in PS \S10.3
+by the binomial series for $(1+s)^a$ through order
+$M'+1$. Each coefficient is a product of at most
+$M'+1$ linear factors divided by a factorial. The
+new difference slots use at most $M'+1$ uniformizer
+multiples and $M'$ binomial tests of at most
+$2^{m'+1}$ occurrences each. These latter slots are
+only divisibility tests. No further Taylor expansions
+of their unknown series or new commutator requests
+on them are made. All rational dependencies between
+the truncated right factors are found by clearing
+denominators, then equating coefficients and taking
+minors over $\Q$. The degrees and arrays for this
+step are known by the preceding fraction estimate.
+\end{enumerate}
+Each numbered operation fits one pass. More explicitly
+each displayed bound on counts here fits $E_6(t)$.
+Use $E_{20}$ for each whole fraction circuit at the
+updated dimensions, and $E_{100}$ for a list of
+minors or products. Even $10^6$ such successive
+batches per item fit one pass. There are just the
+successive lists of initial slots, Taylor tests,
+separated terms, graph approximations, differences,
+divisibility and rational dependencies.
+
+
+\paragraph{The expanded tree and its analytic pivots.}
+If the request circuit has at most $a$ nodes and arities
+at most $a$, unfold it and clear the twists as in PS
+\S\S10.4,18.2. With $b'=(a+1)^{a+1}$ there are at
+most $b'$ occurrences and at most $(a+1)^{b'}$ choices
+on distributing the tensors. A tensor rank is bounded
+by the product of at most $b'$ original ranks. A
+subquotient is carried by the same ambient product.
+For a tensor of quotients the denominator subspace
+is the sum with one lower space at a time. Add all
+clearing twists on the expanded occurrences and
+include the unit for each required reset before this
+count. The clearing computation and elementary sums
+of ranks, arities, index ranges and flag steps thus
+fit a pass. Count also all tree nodes at which a
+basis, restriction, projection or sum is taken.
+
+Use a new $t$ bounding the dimensions, number of
+computations, number of variables and all original
+bit sizes at this point. For the central lattice part,
+the bit sizes at an operation are bounded by
+\[
+                 (100t)^{100}(h+1)
+\]
+if the current bit bound is $h$. For the basis
+and saturation parts use the proved integral basis
+estimate. For rational sums, changes of basis and
+inverses use minors after clearing all denominators
+in a matrix. There are at most $t^2$ such denominators,
+and each minor is a sum of at most $t!$ products of
+at most $t$ entries. Composition of a product of
+many maps may be counted with one multiplication
+step per factor, already included in the unfolded
+list. Thus iterating the displayed update at most
+$t$ times is bounded by $(100t)^{200(t+1)}(t+1)$.
+Include the sum of the digit allowances and the
+number of entries. This takes a pass.
+
+The analytic ranks and pivots can be found in one
+family of rational circuits followed by a Taylor test.
+Treat the transports and inverse transports as
+indeterminates in forming the circuits, retaining every
+numerator and denominator. Subspace and quotient
+bases use independent minors. At a graph reduction
+choose a maximal minor of least vanishing order in
+the actual series. For the size calculation one may
+branch on the identity of this minor. The graphs
+for each generating request use a \emph{single}
+specialization before the final projections, and
+sums of the resulting flags at the center are ordinary
+linear operations. In particular an arbitrarily long
+succession of formal-series reductions is unnecessary.
+All the operations before that specialization use
+only rational expressions in the same original entries.
+For the count the rational operations at a node
+of known dimensions are bounded by $(10t)^{100t^4}$
+including its minors, as in PS \S18.1. One can enlarge
+$t$ for the number of bases and the preceding integral
+calculation before starting. Thus the whole traversal
+of at most $t$ operations of this kind fits the
+fraction estimate. The choices of independent subsets
+or least-order pivots have at most $2^{2t^2}$ alternatives
+per matrix. The same bound on degrees and coefficient
+bits applies on every branch. In particular the size
+of a new pivot calculation is not used as a bound on
+the dimensions at the next node.
+
+At the resulting format $t$ each recorded polynomial
+in transports is a row on a direct sum of tensor
+products or duals of the original systems. As in
+PS \S18.2 each monomial uses at most $t$ factors
+and the total rank is at most $(t+1)^{2t+1}$.
+Use a common denominator nonzero at zero. Its degree,
+the system degree and the row degree are bounded by
+the same elementary array operations on the original
+regular matrices. Call a common bound $e$, and the
+actual rank $a'$. The Wronskian argument there gives
+test order at most $8(a'+1)^3(e+1)$. Compute the
+coefficients to this order by the preceding Taylor
+circuit estimate, now with this order and rank in
+the starting size. This decides all choices made
+on the generic branch, including the leading
+coefficients of reduction. At the center, the
+subsequent rational operations, including the last
+projections and sums, use the same type of whole
+circuit estimate, with the recorded coefficient
+arrays as inputs. Keep all nonzero tests for the
+chart. Thus a pass for the initial traversal,
+one for the system formation, one for the Taylor
+tests and one for the center suffice. The special
+one-variable branches mentioned at the beginning
+of this section repeat the same calculation just
+once, with no new free chart variable. This accounts
+for all occurrences of chart stratification in the
+present problem.
+
+\paragraph{Forward data after the templates.}
+With the format now bounded, the list of values,
+depth multipliers, local radii, gauges and analytic
+charts uses PS \S18.3. In particular the fixed bound
+there is $2^{2^{t^{32}}}$ using the actual output
+format $t$. The degree and logarithmic height
+multipliers are bounded before evaluating the
+endpoints. All the short loops can use the vertices
+of OZ \S6 or PS \S18.3 as appropriate. The choices
+of paths to the positive variable endpoints use
+only the depth estimates and introduce no new
+integer windings. The original term $h(\mathrm{call})$
+is kept in the integrated bound of PS \S18.4.
+After the bands and collars have been chosen, at
+size $y$ including the expression length the
+coefficient of this bound can be $2^{2^{y^{32}}}$.
+Indeed one cover needs at most $16yr$ digits and
+the binary logarithm of its order is at most
+$16y2^{y+1}r$. Only that logarithm is used. The
+loop through a product of repeated factors takes the
+maximum slope, and the total degree allowance for an
+unfolded expression of length $l$ is
+$1000(l+1)D_1+O_K(1)$ in the notation there,
+$l\le(y+1)^{y+2}$. Thus these two applications use
+one pass each, in the indicated order. The additional
+arithmetic data in CG, including the four diagonal
+layers, have already been separated there into fixed
+counts and variable costs. The latter use only the
+two slack inequalities, including at the new $U$.
+
+
+\section{The scalar grid}
+
+This is the main precision issue. We give the replacement
+for the last paragraph of PS \S9.15 on the number of
+comparisons. Use $T=1/2$ after slicing and the cap of
+width one before slicing. We use $r=\log K$ throughout
+and write $H_{\rm g}$ for the generating energy of a pair
+to avoid confusion with the input height. A loss of
+accuracy from a preceding diagonal is different from
+the order defect of an edge with its actual comparator
+output.
+
+\begin{lemma}\label{lem:scalar}
+At input size $x\ge b_3$ including the grid index radius
+$P$, the forward scalar sizes, including localization and
+orbit exponents, are bounded by $A^{[8]}(x)$. At
+reciprocal accuracy $u\ge x$ the scalar conclusions
+of PS \S9.15 hold with the input requirements there
+at $A^{[16]}(u)$. This includes energy in units
+$K H_{\rm g}/r$, the simultaneous band tests and the
+two orientations.
+\end{lemma}
+\begin{proof}
+We first bound the constants independent of accuracy.
+\paragraph{Forward data.}
+Use the last clamp of PS \S9.9. Its localization
+after slicing, the constants $V_1,A_1$, and the
+corresponding zero and fixed positive shift sweep
+constants of PS \S9.8 are bounded by $E_{512}(x)$
+as in the one-stage count of PS \S9.15, enlarging
+$x$ first by an exponential for $20(P+2)+1$ vertices.
+The orbit bound is $\exp((2C_1+5)K)$ for
+$C_1=8x$ with that initial enlargement. These
+bounds are independent of the accuracy of the
+path. For a bound on the local defects after slicing,
+use the distinguished comparisons at shift $1/8$
+and the zero-shift sweep to error at most one,
+then sum along the path as in PS \S9.15. To see
+the independence from the fine mesh, in units of
+$r$ the distinguished profiles at zero are bounded
+by $T+1$ each. With error at most one for each
+comparison of consecutive edges, their symmetric
+sum is bounded by $2(T+1)+20(P+2)+2$. The
+distinguished marker comparison costs at most
+another fixed unit at this accuracy. Adding along
+edges by composition thus costs at most
+$2^{16}(P+2)^3$ to the common marker, allowing
+also the fixed distinguished bounds $A_1$ by
+multiplying by $(A_1+1)^2$ if needed.
+The existence of a common path satisfying these
+coarse requirements follows from the fine calculation
+below, which at the distinguished pair and on the
+zero-shift sweep uses no such bound on the rest
+of the path.
+
+For each new diagonal the local defect bound is updated
+by $V\mapsto2V+4$ and the orbit speed by a factor
+at most $16$. The multiplier on the maximum generating
+energy is at most two. There are at most $2P$ layers
+in either direction. We record why no tower of height
+$2P$ is needed for localization in a later sweep.
+The last numerical estimate of PS \S9.10, before
+substitution of its envelope $\Lambda$, is
+\[
+                 2^{4300}v^{10}\exp(-n/(128v))
+\]
+at $n\ge32vK$ or one-sided depth $n\ge32v$.
+This is bounded by $v^{64}\exp(-n/v^{64})$.
+The same enlarged parameter covers shifting the
+threshold by at most $2vK+1$ digits, or taking
+a half-depth buffer and multiplying by four for
+conversion between tails and approximants, using
+the estimate from depth $n/2-2$. Use separate
+updates for these operations. Thus in propagating
+the actual comparisons of two localized inputs,
+$v\mapsto v^{64}$ suffices per elementary localization
+update. In detail the two output grades use the
+product approximants, grade contraction and the
+step anchors on the same tails. If both inputs
+are at distance at most $d$ from such approximants,
+the product distance is at most $2d$. Both grades
+of a product of two identical steps are again that
+step on the corresponding outer digits, with the
+boundary correction already included in the
+half-depth estimate. The conversion back uses
+the two tail tests. Even allowing $64$ updates per
+diagonal and $64$ more for the final dilation of
+log modulus at most $K$, the polynomial iteration
+bound of \S1 suffices. For the subsequent sweep
+one can retain the original $\Lambda^{[32]}$
+once at this maximum. Its lower requirement
+$K\ge\Lambda(V)$ can be imposed at the same time.
+We have used fewer than four passes on the input
+so far. Include in another pass the orbit exponent,
+$2^{64(2P+2)^2}$ for pastes, the cumulative energy
+and local defect factors, and the band width
+$2+12P$. On a scalar the log order divided by $r$
+is bounded by $2^{10}(P+1)$ on these bands, which
+also bounds the width parameter of (N.4) after
+increasing by the requested outer band size.
+The bounds of (N.4) use just this width and the
+orbit exponent. All these are forward data.
+
+\paragraph{The two disk inequalities.}
+In PS \S9.11 every true edge between adjacent
+diagonals joins a comparator output to one of its
+inputs. More explicitly, when
+constructing the next lower diagonal the common
+old vertex $a$ is the higher output on its
+generating pair $b,c$ if the two diagonals are
+the initial weights. On a later step $a$ is
+compared to each of the two adjacent lower
+outputs obtained from pairs containing $a$.
+In either case the two arrows hold by the exact
+comparator bounds of PS \S9.10. The other direction
+is symmetric. The two initial weights used here
+are formed from the weight-one path by comparing
+consecutive entries, so the same argument applies
+there. The costs $D(x,x\vee y)$ and $D(x\wedge y,x)$
+are bounded by signed self-defects on the inputs.
+Every clamped path entry is Maxwell, and the
+comparison and products preserve this property
+(PS \S\S9.9,9.16). Thus each signed self-defect
+is at most $2/r$ in these units. Even using the
+sum bound on the successive outputs one obtains
+\begin{equation}\label{eq:e0}
+             e_0\le 2^{2P+10}/r
+\end{equation}
+for the order and signed errors of the two edges,
+including the exchange at the center. This does
+not use agreement of opposite lengths or any
+assertion about the amount retained on a band.
+
+With local bounds $V$, orbit exponent $C_2$ and
+generating energy maximum $H_{\max}$, the disk
+error in PS \S9.11 is
+\begin{equation}\label{eq:disk}
+  2^{20}(R+1)\sqrt{(1+H_{\max})/r+e_0}
+      +2\epsilon V+2e^{C_2K-K^{3/2}}/\sqrt r ,
+                  \qquad R=2+\exp(12/\epsilon).
+\end{equation}
+The generating energy at a new pair is bounded
+by twice the previous maximum. If the path accuracy
+gives $KH_{\max}/r\le1$ after that multiplication,
+then $H_{\max}/r\le1/K$. This and \eqref{eq:e0}
+bound the entire radicand by $(2^{2P+10}+2)/r$.
+
+For a restriction with inherited length loss
+$\sigma$, the parameter for the two-grade
+calculation is instead
+\begin{equation}\label{eq:band}
+         e=16\big(\sigma+e_0+\log(4+(R+1)^2)/r\big).
+\end{equation}
+We check the distinction. Before restriction, the
+side interpolation for the original generating
+shears uses just the energy and the actual edge
+arrows. To commute grading with the center of the
+filling, both boundary graphs lie in the endpoint
+interval at cost \eqref{eq:band}, by the shear
+against the repeated node. The loss on the omitted
+grades is then bounded by the endpoint length
+loss and these same defects. PS \S9.11 gives
+$64e$ per grade in shifted defect, $64\sqrt e$
+in distance at the two grades, and $2^{12}e$
+per defect for the dyadic switches. The comparison
+of the full sides with the restricted diagonal
+therefore uses \eqref{eq:disk} plus
+$2^{32}(V+1)e^{1/8}$. In particular \emph{no}
+$(R+1)\sqrt{\sigma}$ term occurs. In its final
+chord estimate the loss is at most
+\[
+ \frac{(2V+1)(\eta_{\rm disk}+2^{32}(V+1)e^{1/8})
+              +2^{50}(V+1)e^{1/4}}{T}+16e ,
+\]
+using $\eta_{\rm disk}$ from \eqref{eq:disk}.
+Previous saturation errors can be added before
+applying the chord estimate. Here (N.1) uses the
+optimized mesh and loses a fourth root.
+Thus all propagated errors in the squares and
+band calculation use just fixed powers with
+coefficients independent of $R$.
+
+
+\paragraph{One simultaneous choice.}
+Let $t$ dominate the preceding forward maxima, $u$,
+and the counts below. We can use one further pass
+at their maximum. As in PS \S9.15 there are at most
+$L_0=2^{40}(x+1)^8$ scalar stages. This includes both
+directions of the path, slicing and conjugation, fewer
+than $2^{12}(x+1)^2$ squares and the pastes and
+grade operations on all the rectangles. For instance
+a rectangle has at most $2(2P+1)^2$ pastes and
+there are at most $(2P+1)^4$ rectangles. Use a
+uniform estimate over the requested band endpoints.
+Allow $2^{16}$ elementary error operations for
+each stage, including the at most $256$ successive
+operations in the one-stage estimates. Include also
+the length sums along sides before conversions.
+Take $t$ above $2^{20}(L_0+1)^2$ and above
+$2^{600}(V+1)^{100}$ for the maximum of the fixed
+constants in these operations, including the
+activation constants, width and orbit parameters.
+This can be done within that pass.
+
+The elementary estimates of PS \S\S9.10--9.11,9.14--9.15
+on the sliced path and the grid are then bounded by
+$G_t$ on the incoming errors. In detail, optimized
+(N.1), signed exchange and chords cost at most
+$2^{512}(V+1)^{64} e'^{1/16}$ on error $e'$
+at each operation, as in the one-stage estimate.
+For (N.4) the leakage parameter $g$ is at most
+$2^{80}(V+1)^2\sqrt{e'}$ with the incoming length loss,
+$1/r$ and $K H_{\rm g}/r$ included. Its contribution
+uses a cube root. Pastes and profile comparisons
+use sums, maxima, the fixed shifts or the optimized
+chord bound. The two disk contributions are precisely
+the ones just checked. Here and below we take the
+raw values \eqref{eq:disk} and
+$\log(4+(R+1)^2)/r$ as independent errors.
+The smallness assumptions in these inequalities
+are satisfied if at intermediate stages the errors
+are $\le t^{-2t}$ by \eqref{eq:G}. The same applies
+to (N.4)'s condition $g\le1$ and to the aggregate
+distance bound in the band argument.
+
+Put $\alpha=1/R(t)$, where $R(t)$ denotes the reciprocal
+in \eqref{eq:passes}. For the disk take
+\[
+      \epsilon=\frac{\alpha}{16(V+1)},\qquad
+                 R=2+\exp(12/\epsilon).
+\]
+Use one $R$ on all layers. For the sweep on the sliced
+path take the mesh of
+$q=\lceil 100(V+1)/\alpha^2\rceil$ intervals.
+Then $T/q$ and $4V/q$ are each below $\alpha/10$.
+This $q$ enters the nonterminal sweep constants
+in (N.3) through $q/T$. It is used only on the
+initial path. Monotonicity gives the two indicated
+mesh losses after propagating the profiles at all
+mesh points. No factor $q$ multiplies the number
+of successive stages. The optimized mesh in (N.1)
+is separate.
+
+Here is a direct check that these three choices can
+be realized together. Take $t'$ larger than $t$,
+$R$, $q$, $1/\alpha$, all the sweep coefficients
+with input at least $\max(V,2q)$ and the extra
+threshold $\Lambda$ on their localization.
+This uses at most two passes. Apply the heat path
+estimate of PS \S9.15 at reciprocal accuracy
+$a'=R(t')$ with $r\ge E_{518}(a')$. Thus with
+$p'=20(P+2)$ extensions and $m'$ least positive
+such that $2^{m'}\ge4(p'+1)A_1 a'$, its terminal
+error, $Q_*$ and $L_*r^{-1/4}$ are all $\le1/a'$.
+Here $Q_*$ bounds the path energies in units
+$KH_{\rm g}/r$, and $L_*$ the distances to the
+marker in units $\sqrt r$. The constants of the
+clamp do not depend on $m'$. In particular
+$KH_{\max}/r\le1$ as used above. By increasing
+$r$ also to $E_{520}(a')$ we get from
+\eqref{eq:e0}--\eqref{eq:disk} and $C_2\le t'$
+both $\eta_{\rm disk}<\alpha$ and
+$\log(4+(R+1)^2)/r<\alpha$. In fact
+$\sqrt{(2^{2P+10}+2)/r}\le (2^{2P+10}+2)/\sqrt r$
+and $C_2K-K^{3/2}<-K$.
+
+At the distinguished pair use the terminal bound
+at $1/8$, then the pure clips and activation profile
+as in PS \S9.9. The two shifted tests have
+nonlocal bounds from (N.2) and the fixed clip
+margin. For each sweep comparison on the path use
+directly the error of (N.3), bounded in these units by
+\[
+     t'\big(2Q_*+4L_*/\sqrt r+1/r\big)
+\]
+after including the factor $2^{68}(A_0+1)^5$ for
+every nonterminal shift in $t'$. This includes the
+zero-shift sweep. The initial clip and comparison
+errors, as well as the direct sweep errors and their
+edge sums, are below $\alpha$ after allowing the
+one-stage powers: apply \eqref{eq:G} at $t'$ with
+$1/a'=1/R(t')$, increasing $t'$ before defining
+$a'$ for the fixed coefficients as necessary.
+The resulting errors $<(t')^{-2t'}$ are less
+than $\alpha/10$. This also supplies the coarse
+path bounds used first, without requiring the
+fine mesh in those bounds. The remaining slit
+width is at least $T/q$ off the terminal value,
+which is zero. The local defect bound after slicing
+is therefore the one fixed before choosing the mesh.
+The independent errors just arranged now start the
+list at $\alpha$ in \eqref{eq:G} at $t$. Its final
+errors are below $1/u$. The path and disk choices
+and input requirements just used fit four more passes,
+including the power $E_{520}$. This proves the lemma.
+\end{proof}
+
+
+\section{The joint flag and gate bounds}
+
+\paragraph{Resolution and the forward list.}
+We next bound the inputs to PS \S\S9.16--9.17 and 19.
+Use the actual rank, lifting and gauge exponents, numbers
+of shifts and index ranges computed in \S2. These include
+the active pole bounds and the reciprocal gaps in powers
+of $K$. On the central diagram take an initial resolving
+radius $2+12P$, and add $c+2$ per change of gauge exponent
+$c$ and $c+1$ for the corresponding shift. Add over the
+unfolded tree. The row and grade tests of OZ on this
+fixed band require only images and cuts, without a new
+gauge. Auxiliary powers in the common-frame test are
+bounded by $100(2P+2)^2(d'+1)$ at frame exponent $d'$
+by the diagonal conjugation of PS \S9.17. The conjugator
+and inverse norms, and the tempered upper triangular
+factor with inverse norm at most $(2P+2)^{2P+1}$,
+thus have known bounds before any accuracy is set.
+Include the orbit exponent from Lemma~\ref{lem:scalar}
+and add four for full stability.
+
+In the notation of PS \S19, include the pole orders,
+normalized log orders, comparison and inverse bounds,
+linked ranks and residue norms, and the bounds on
+normalized reading speeds. At size $v_0$ containing
+these constants take $32(v_0+1)^4$ for each of the
+two collar exponents. Use the slope pass in \S2
+after these choices. The regular-frame operation of
+PS \S19 bounds the new constants by $2^{12}(v_0+1)^5$
+after the preliminary rank enlargement there.
+These computations can use the lengths of the
+already unfolded trees. There are fewer than $2^{20}$
+ordinary list operations per group by PS \S19, with
+sums over occurrences and norms computed by the
+bounds in \S1. These forward choices, including
+Lemma~\ref{lem:scalar}, fit $32$ passes. In particular
+none of these parameters requires the precision
+of a later ball or the norm of a high covering frame.
+
+\paragraph{Finite lists using the split.}
+Given a desired reciprocal accuracy $u$, let $t$
+include $u$ and the preceding sizes. We first choose
+one necessary precision on all split tests and
+active increments used in PS \S9.17. For a diagram
+of size and arity $v$ there are at most $(v+1)^{v+2}$
+occurrences, a quadratic number of switches on
+its cut lists, at most $16(P+1)$ moves for an
+edge increment and $4(2P+1)^2$ shears in a
+factorization. In particular, as in the joint
+budget at the end of that subsection, $E_6(v)$
+comparisons suffice. Increase $t$ first for this
+count times $2^{24}$ and for the scalar constants
+in those comparisons. We give the loss rules in
+detail since a backward exponential update per
+occurrence would not give the theorem.
+
+Inclusions, projection, comparison to a meet or
+join, and reversal by the length identity use
+additions. A change of common coordinates preserves
+defects exactly. A scalar of size $\le D_0$ in a
+unitary factorization costs at most
+$\log(1+D_0^4)/r$ per matched coordinate in the
+tempered estimate. Thus a bound $D_0\le K^{1/z}$
+costs at most $4/z+1/r$ here. A block shear uses
+a bounded number of these matched terms on each
+coordinate. The sum divided by the multiplicity
+costs at most the given normalized rank factor.
+For larger actions the scaled $g*x$ of PS \S9.17
+uses two applications of the split estimates and
+a comparison to the scaled endpoints, then its
+inverse for the opposite inequality. The ordinary
+triangular stabilizer uses at most the displayed
+number of shears. The conjugated triangular matrix
+in the scaled test uses the same estimates. No
+condition number multiplies an inherited defect.
+
+For full stability the active perturbation
+$\le e^{-(C_2+4)K}$ with orbit exponent $C_2$
+gives matched distances at most $e^{-K}$ by
+PS \S9.17 after the factor $16(2P+1)K^{2d'}$.
+For dormant stability the factor
+$16(2P+1)K^{2d'}$ is absorbed in halving the
+exponent of the power of $\exp(-K^\beta)$ by
+the prescribed gap. This uses the split test at
+powers known in advance. A comparison to the
+resolving band or back uses two readings of bounded
+speed on the band and an additive reflection
+error at most $128$ times the endpoint errors
+off it. Interchange and conservation use sums.
+Signed exchange to convert defects to distance
+uses the square root with factor $\sqrt{24}$.
+Each of these rules, including passing from
+distance to its square, fits \eqref{eq:G} after
+the preliminary increase of $t$. For size
+calculations use also the rank and edge
+multipliers and the denominator log index losses
+specified in CG. Those losses enter independently
+of any inherited error.
+
+Consequently, for example,
+\[
+                 z=R(t)^2
+\]
+suffices as reciprocal accuracy on all elementary
+split, increment and contraction conclusions and
+as a lower requirement on the reciprocal exponent
+of the tempered terms, enlarging $r$ by $E_6(z)$
+as well. It remains to obtain these conclusions
+simultaneously on the same scalar grid. This
+order uses the count of the diagram \emph{before}
+the new precision is chosen.
+
+\paragraph{One pair of midpoint calculations.}
+Use PS \S9.16 at parameter $v=100z^3$ for the
+principal calculation, setting
+$\delta=1/(100v^2)$ for the activation blocks.
+For the auxiliary contraction use
+$a'=1/(100v^3)$ and apply the same calculation
+on $[a'/2,a']$ at parameter $v'=200v^3$ with
+$\delta'=1/(100(v')^2)$. Increase a new size $t_1$
+to include all of these parameters and reciprocals.
+The two calculations have at most $1+2/\delta$
+and $1+2/\delta'$ blocks respectively. Include
+also their squares for the comparisons of all
+cuts, $16(P+1)$ edge moves, the powers of the
+scaled actions and the coefficients of the
+zero-shift sweep on the translated pairs. This
+last sweep uses only the forward localization
+of Lemma~\ref{lem:scalar}, since the translating
+logarithm has modulus at most $K$. Make $t_1$
+larger than the total of these counts multiplied
+by $2^{40}(t+1)^4$, and than the coefficients
+of the distances within the pairs. These last
+coefficients are bounded by signed exchange
+using the scalar local bounds. These preliminary
+increases use at most two passes.
+
+To verify the losses, leave $2\delta,2\delta'$
+and $4P(a'+1/(100v^3))$ as the deliberate
+contraction and activation losses. For all other
+errors use $G_{t_1}$ as follows. The split identity
+uses only meets and joins, inclusive arrows and
+subtraction of lengths. Comparison of increments
+uses (N.3) at zero shift, hence a fixed coefficient
+times the scalar energy errors, $1/\sqrt r$
+and $1/r$. At each activation block the phase
+comparison costs a sum of the original displacement,
+twice a shear and a bounded carry term in base
+units. The shear cost is controlled by signed
+exchange or the shear displacement bound, hence
+a square root of the order error. The carry and
+marker motion costs in normalized distance are
+bounded by the fixed constants times $1/\sqrt r$.
+The extra maximum-principle cost at the primitive
+root is at most $64 K^{-\delta}$, respectively
+$64 K^{-\delta'}$, by the exponent calculation
+in PS. Fourier inversion uses at most twice the
+displacement. Dividing by $T\sqrt r$ in the length
+calculation uses $T=1/2$. Thus in these inequalities
+all powers, additions and smallness conditions are
+covered by \eqref{eq:G} with input $1/R(t_1)$
+after including the fixed constants and the
+block counts. There is no factor from the number
+of label values or the two radii in the maximum
+principle. The estimates can in particular give
+errors at most $1/(4v)$ and $1/(4v')$ alongside
+the displayed deliberate losses. The auxiliary
+conclusion then supplies the contraction on the
+full interval for every $\log(1/s)\le K^{a'/4}$,
+including all prescribed powers of $K^{-1}$,
+since their exponents times $r$ fit this bound
+by the gap inequality. The resulting errors,
+with the deliberate losses, are below $1/z$.
+
+For the common subdivision use parameter
+$v''=R(t_1)^2$ in the oscillation test. Require its
+number of intervals $m''$ to satisfy
+$100(v'')^3\le m''\le r^{1/4}$. This enlarges the
+required accuracy of the endpoint order and length
+comparisons on the grid to $1/(100v'')$. The
+oscillation error is at most $1/v''$, since the
+sum over all the disjoint intervals on one grid
+is bounded by $4P+1$, and the number of grids is
+bounded by $t_1$. The power tests stay inside each
+interval by $\log(v'')/r<|J'|/(3m'')$ for either
+exponent interval $J'$ and $r\ge E_6(v'')$.
+This use of $v''$ in the midpoint test does not
+change $\delta,\delta'$ or the block counts.
+The estimate applies to all intervals in the
+one subdivision without iteration over those
+intervals. Only the principal exponent participates
+in the array tests. Use Lemma~\ref{lem:scalar}
+once at the maximum of these requirements,
+including $1/R(t_1)$ as an error target.
+With $r\ge E_6(v'')$ the remaining rounding
+and power terms also meet that target. The
+combined choices for the entire flag estimate
+therefore take fewer than $64$ passes beyond
+the forward data, using \eqref{eq:passes} and
+the sixteen passes for the scalar estimate.
+
+
+\paragraph{The two-hole argument.}
+For PS \S19 after the forward choices there let $v$
+include all dimensions, normalized coefficients,
+numbers of prescribed operations and arities. At
+most $L_1=2^{2^{(v+1)^{100}}}$ uses of its gate
+inequality are required, with coefficient
+$K_v=2^{2^{v^{32}}}$. The inequality reads
+$e\mapsto K_v e^{1/8}$. To see the scope of the
+count, the signed frame gives a single estimate
+$9e^{-2K}+2^{8}(v+1)^6\sqrt e$ in the smaller
+disk. A root replacement uses reflection, the
+two readings and signed exchange. Its length
+comparison uses the average of the leaf lengths.
+For the exceptional vertices the bound on mass
+is $2^{20}(v+1)^8r^{-1/4}$, and the total quadrature
+error is $\le1/K$. The step count of the actual
+walk does not multiply a grid error. The remaining
+operations, including the specializing corner,
+are on trees of at most $(v+1)^{v+2}$ occurrences
+with at most $2^{20}(v+1)^6$ uses per occurrence.
+These are the estimates in PS \S19 before the
+recursive choice of its $w_j$.
+
+For target reciprocal $u$ choose
+$t\ge\max(u,L_1+10,K_v,v)$ by one pass and
+require elementary errors at most $1/R(t)$,
+with $r\ge E_6(R(t))$. This absorbs the displayed
+powers of $r$ and the collar errors, using one
+more pass to include the coefficients if necessary.
+Equation \eqref{eq:G} gives the desired precision.
+Apply the joint flag calculation just proved at
+this enlarged accuracy. Its lower requirement on
+$m''$ is kept until the array calculation finishes.
+This proves the geometric precision estimate using
+at most $100$ additional passes with the flags
+included. The final conversion to the mode and
+recovery estimates in PS \S19.2 uses the same fixed
+choice of $W^{16}$ described next.
+
+\section{Arithmetic arrays and total}
+
+We give the count for PS \S14.8 explicitly at the
+accuracy used in CG. Keep the fixed sizes and variable
+height multiplier distinct. The rank and multiplicity
+input is normalized throughout. Include the row and
+grade counts, the widths, packet count, slope, collar
+and orbit constants and reciprocal margins, then
+use the final precision $y=2^{20}(v_0+1)^{10}$
+and local precision $Y=100y\,2^{1000(v_0+1)^6}$
+of OZ \S6 at this fixed size $v_0$.
+
+\begin{enumerate}
+\item At a current size $x$ and reciprocal accuracy
+$y'\ge\max(x,Y)$ form $u,l,A,J,U_*$ of PS
+\S14.8 from $x,y'$. These are successive polynomial
+formulas. Both division trees have at most
+$(100(A+x+u+1))^{20}$ operations. At an operation
+the coefficients for $D_1$ in the degree allowance,
+for the height in the integrated slope, and for
+$KD_1$ in the operator log bound use at most
+$2^{40}(z+1)^{20}$ at previous size $z$.
+This follows also by adding the mode allowances,
+taking the maximum slope at a product with the
+convolution addition, and adding at a sum.
+Thus the entire pass on the tree is bounded by
+the polynomial iteration rule of \S1, after
+including the number of nodes. The offsets at
+fixed $K$ are not multiplied into the coefficient
+at another occurrence.
+
+\item Include the travel parameter
+$Z=\lceil1000v^4\rceil$ and the new temperatures
+and lists at the enlarged $v$. Take
+$W=2^{2^{v^{32}}}$, $\eta_0=1/W$, $\sigma=W^{-8}$.
+The preceding geometric estimate is needed once
+at $W^{16}$. Keep its lower requirement on $m''$.
+The conversion in PS \S19.2 uses the first absolute
+moment error $2^{20}v^8/W$ and the normalized
+energy bound $2v\sigma$. The one-sided radial
+estimate $2^{52}v^4\sigma^{1/8}$ and the
+fourth-norm and second-moment terms of PS \S14.8
+then give its stated division errors. At this
+point all those constants and the clipping size
+$\lceil10^5(C_4+C_5+1)l^2\rceil$ there use only
+bounded products, powers and rounding. The
+accuracy $W^{16}$ absorbs the conversion from
+distances to squares.
+
+\item The dyadic radius rounding, the count of
+placements per leaf $\lceil(10vlM_1)^2\rceil$,
+the wire enlargement, the endpoint mesh with
+$M=\lceil10vlM_2^2\rceil$, $\omega=1/(100vl)$,
+and the renewed tree bound
+$(100(v+1)(4M/\omega+4))^{2v+2}$ are evaluated
+in that order at the updated sizes of PS. They
+use only a fixed list of powers and sums. For
+the scalar elimination take $s$ twice the last
+tree size plus ten. The scalar coefficients start
+at $0,\pm1$, their minors and cofactors bounded
+by $s!$. After solving diagonal blocks, there
+are at most $s$ substitutions with projections
+of norm at most one. Denominators and coefficients
+are consequently bounded, for example, by taking
+a product $D_*$ of the at most $s$ block
+determinant moduli, and bounding each substitution
+with this common denominator. Even with $s^2$
+individual ratios one can use $D_*\le(s!)^{s^2}$
+and final denominator $D_*^{s+1}$. At each stage
+the numerator bound is multiplied by at most
+$2(s+1)^2s!D_*$ by summing the old block entries.
+This is a bound on scalar multipliers and applies
+also to products with the projections. It incurs
+no dependence on a matrix dimension equal to the
+order of the label group. The accumulated score
+pushes cost at most $2M$ per operation in the
+given units. The remaining thresholds with step
+$(2^{14}(v+1)^4l^2)^{-1}$ give a fixed test count
+per midpoint, including the rows, packets and
+both quotients.
+
+\item Keep the actual factor $K/K^\beta$ in
+the probability calculation. Use the constant
+window coefficient and the fixed multipliers
+of PS \S14.6 in taking their common bound $V$.
+Take $m''$ to be the maximum of $V$ and the
+geometric lower requirement, rounding up.
+For $r\ge2^{2^{m''}}$ the upper constraint
+$m''\le r^{1/4}$ holds, and the failure bound
+$2^{40}m'' V^{16} K^{-1/x}$ is below $1/2$ as
+in PS. The height and packet conditions were
+checked in CG using only the slack inequalities.
+The successful history, limiting embeddings,
+midpoint, disk nets and sufficiently late indices
+are then obtained in the original order with no
+additional scale requirement.
+\end{enumerate}
+
+Apart from the single geometric estimate each item
+uses fewer than $16$ passes. Indeed each displayed
+formula here or in the eight groups of PS \S14.8
+uses at most $2^{20}$ successive ordinary operations
+of \S1 on already bounded lists. The variable
+traversals are the polynomial updates on the
+prescribed trees and the substitution estimate
+just given. A preliminary bound on a tree and
+the traversal may each have its own pass. For detail on the last coefficients,
+in PS \S14.4 take $2(C'+1)\theta,24L/H_0$ below
+$\varepsilon^2/(10^5(L+1)^3)$, now using its local
+clip size $L$ and stipulated error $\varepsilon$.
+The extra term $1/P$ there is absorbed by the gap
+$1-\beta$ and $P$ is at most
+$2(H_0/\theta)K/K^\beta$. The count $\mathcal N$
+of samples is polynomial in the inner block length
+$B$ at each fixed $K,n$. For the dimension input
+to PS \S14.6 write $\rho=Nr$ and
+$\lambda_B^2=1/(nB)$. The main and auxiliary
+label wires use the visible repeated registers
+with log order at most the normalized log order
+bound times $\rho nB$. The extra copies for
+conditioning, padding, the external registers
+and the placements multiply this bound by their
+list sizes. The finite dyadic mode and sample
+tags have logarithmic cost $O_{K,n}(1+\log B)$.
+Consequently $\lambda_B^2\log d_0/\rho$ is bounded
+eventually by twice the product of the preceding
+normalized bounds, increasing each to at least two.
+The number of flags, temperatures divided by $K$,
+score bounds in units of the macroscopic scale
+and row counts have already been included.
+For the slope allowance use PS \S18.4 as above,
+adding the scalar row operations and taking a
+maximum over repeated factors. The probability
+estimate of PS \S14.7 is
+$2^{40}V^{14}K^{1+\alpha'-2\beta}/\tau$ per test
+in limit superior. This includes conditioning at
+cost $2/\delta$ by the height inequality.
+Including $1/\tau$ and the number of tests at
+a single midpoint in $V$ gives the stated power
+$16$ after summing. Thus this last list uses
+only elementary products of previously bounded
+entries, with no appearance of an unscaled
+number of windows or a replica threshold.
+
+\paragraph{Total.}
+There is no need to recalculate the word constants
+at each requested accuracy. First bound the fixed
+words, indices, gauges and bands, the slope
+multipliers and collar data, and the packet and
+grade counts of OZ. The raw estimates, request
+and chart passes of \S2 use fewer than $100$ passes,
+including the single repetition for the exceptional
+rational points. Next use the forward list of
+\S4, and the division and travel choices above.
+The single backwards geometric calculation calls
+the finite joint flag argument, which uses just
+one fine scalar calculation. The latter used
+a common disk radius and a common sweep mesh.
+The subsequent array and final allowances have
+been described above. Each of the fixed additional
+lists in CG and OZ \S6 (index, interpolation,
+width, grade and accuracy) uses the same single
+array bounds of \S1. Even charging $2^{20}$
+passes for each of $2^{20}$ such groups with
+the reverse requirements included, the number
+of ordinary exponentiations is at most
+\[
+                     2^{40}2^{60}=2^{100}<2^{128}.
+\]
+The slack leaves room for the lower bounds on
+$r$ and any last square or application of $E_6$.
+All these estimates bound numerical lists and
+tables as in PS \S17. The lengths of the lists may
+be internally nonstandard. Each regrouping was
+proved by induction on numbers with the existing
+tables, without a new choice of tables at each
+index. This proves that the fixed requirements
+in CG fit the advertised $U$. The theorem follows
+by its proof and the same arithmetic interpretation.
+
+\begin{thebibliography}{OZ}
+\raggedright
+\bibitem[PS]{PS}
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.23.0/schanuel.tex}{\emph{Primitive Recursive Schanuel in Peano arithmetic}},
+Peano proofs, release 1.23.0,
+\texttt{61c65a27139ab76a55582056ee75f876c21ca669}.
+\bibitem[OZ]{OZ}
+\emph{Algebraic independence of the odd zeta values and
+{\normalsize$\pi$} in Peano arithmetic}, linked research manuscript,
+draft OZ5, 17 December 2026, SHA-256
+\texttt{53ffa67103b5341fdd4283236723551f2eb6884b77a80d92a371863e3ae672a7}.
+\bibitem[CG]{CG}
+\emph{Dependence on coefficient length in the odd zeta comparison},
+linked supplement, 17 December 2026, SHA-256
+\texttt{4f52bcb868f65f732e66d16e85f9bb7dfe5772b73f57653876cb99032b3055d3}.
+\end{thebibliography}
+\end{document}
+

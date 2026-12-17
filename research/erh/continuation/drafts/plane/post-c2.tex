@@ -1,0 +1,786 @@
+\clearpage
+\appendix
+\section{The finite comparison used at the finite places}\label{sec:plane}
+
+We specify some details of the input from
+\cite[\S\S4,21]{PePS} to Lemma~\ref{pc:finite}.
+There are two different issues. The existence of
+a modular plane uses a contradiction about
+matrices, with two simultaneous errors. After
+passing to a number field we need a single
+geometric price with a strict height obstruction.
+Both arguments are needed even if one is interested
+only in a single finite place. We give the
+coefficient calculation for the first and the
+quantifiers on extensions for the second. We then
+derive the two assertions on envelopes used in
+Lemma~\ref{pc:finite}, using a lattice of integral
+multiplicities for the choice of a supporting
+function. The original geometry and the algorithms
+implementing the comparisons are in the indicated
+sections of \cite{PePS}. In particular, these are
+internal lemmas about coded objects. No proof of
+the arithmetic sentence of that paper is invoked.
+
+\subsection{What is counted in the plane argument}\label{pl:counts}
+
+Use binary logarithms up to \S\ref{pl:height}.
+Let $h$ increase through powers of two. In this
+calculation $H$ is a replication number. Set
+\[
+ \begin{gathered}
+ V=2^h,\qquad T=2^{(\log h)^4},\qquad H=h^K,\qquad
+ P=V/h^A,\qquad p=P/128,\\
+ e=TP,\qquad E=Tp,\qquad
+ U_0=2^{\lfloor(\log h)/20\rfloor},\qquad Q=H/U_0 .
+ \end{gathered}
+\]
+In particular we use the endpoint
+$p/P=1/128$ in both size estimates. Number lanes from zero. An interval
+always means an \emph{aligned} interval
+$[jQ,(j+1)Q)$ of integer addresses.
+The packing into bottom-bit groups of size
+$2^{\lfloor(\log h)/4\rfloor}$ leaves one full
+low coset per interval. In a coordinate change
+$(g,l)\mapsto (Ag+B,l+Mg)$ of high and low bits
+the low index runs over the whole coset. Subsequent
+multiplications of tables, movements and changes
+of high bits keep that list together. An interval
+starting one bit later could meet two lists.
+
+A rail consists of an independent bit at each of two
+terminals. There are $p$ rails in each of $T$ factors.
+Use the same exterior order for the words $r^-,r^+$
+of length $E$, and set $r=(r^-,r^+)$. At this stage
+there is no equality imposed within a pair.
+Fixing the other pins gives a $2^E$ by $2^E$ matrix.
+The value in the diagram at sites $-1,1$ is twice
+the logarithm of its rank, with value $-\infty$
+at zero. In particular the identity has value $2E$.
+
+Here are the two results used from \cite[\S21]{PePS}
+under the exclusion of approximate squares.
+A level $z$ error means a sum, entry by entry, of a
+member of $2^z\Z$ and a number of modulus at most $2^{-z}$.
+\begin{enumerate}
+\item At every fixing of the other pins, the $T$
+copies of the signed universal factor of size at
+most $V$ are replaced by an accelerated sum. The
+difference is a matrix of value $\le(2-d_*)E$ plus
+a level $1000E$ error for some fixed $d_*>0$.
+The matrix has dyadic denominator exponent
+$\le e h^{O(1)}$. A descriptor $\theta$ of
+$V^{o(1)}$ bits sets pins on a common graph of
+size at most $e h^\epsilon$ and a scalar
+$2^{j(\theta)}$ with $|j(\theta)|\le V^3$.
+\item With the graph bounds of \cite[\S21.2]{PePS},
+compression at level $z$ replaces signed sums of
+entries, with an exterior scalar per setting, by
+signed sums with changed exponents. Its reference
+size after $N$ rounds is $X_*=2^{-N} C_S S$ for
+size $S$. We need both the unscaled count
+$\le2^{X_*+o(X_*)}$ at any given output, summed
+over all retained settings, and the bound
+$X_*+S h^{-.01}$ on the number of bits in shared
+strings per setting, counting each string once.
+\end{enumerate}
+We explain the particular interfaces to these results.
+
+\paragraph{The rank deficit.}
+The comparison is made on \emph{all} the rail
+bits. To see where its fixed gap comes from, in
+the acceleration step of \cite[\S21.6]{PePS}
+let the new parent volume be $U_i$, the prescribed
+capacity $\mathcal W_i$, and group $q$ cells, with
+$q$ a power of two of order $\mathcal W_i/E$.
+Here $\mathcal W_i\le U_i\le2\mathcal W_i$ and
+$\mathcal W_i\ge e$. Each new identity is placed
+on a rail from a different cell, with at most one
+such event per rail at a given cell. Order the
+events by cell. Inserting the identity has a unique
+extension of the bits, separately on either side
+of the old open pair. When the term is set aside,
+put the cell centers three apart, the terminal
+sites at $\pm L$, $L=3q$, and the ends of the
+inserted identities one on either side of the
+appropriate center. Each event removes two units
+of length from the outside wires, whose original
+total is $2LE$. If there are $b$ events, the
+replacement pays at most $2b-U_i/(2M)$ by the
+between-layer estimate in (F.8) of \cite{PePS},
+where $M$ is fixed. Hence for the value at unit
+terminals the surviving deficit is at least
+$U_i/(2ML)$, a fixed positive multiple of $E$.
+The rank of a sum is at most the sum of the ranks,
+and the logarithm of the number of descriptors over
+all the descents is $V^{o(1)}=o(E)$. This gives
+the indicated $d_*$ after shrinking it.
+
+The old exponent window at this step has lower
+endpoint $-2048E-(C_1+2)\mathcal W_i$ and open
+upper endpoint $2048E$. Here the logarithm of
+the absolute path count \emph{after cutting the
+outstanding calls} is bounded by $C_1\mathcal W_i$
+independently of the new precision. The removed
+high terms are divisible by $2^{2048E}$ by
+integrality, and the low ones total at most
+$2^{-2048E-2\mathcal W_i}$ in absolute value.
+For the replacement at level $c'U_i$,
+$c'>C_1+5000$, the tests are
+\[
+ \begin{split}
+ c'U_i-2048E-(C_1+2)\mathcal W_i&\ge2048E,\\
+ 2048E+C_1\mathcal W_i-c'U_i&\le-2048E .
+ \end{split}
+\]
+The first protects divisibility after division
+by a power of two. The second protects absolute
+precision after multiplication and addition.
+There are $O(\log h)$ such steps per descent.
+The recurrence for sizes is
+$Y\mapsto (Yh^{-a}+e)h^{4\kappa}$ with
+$0<\kappa<\min(a/10,\epsilon/8)$ and $Y$ starting
+at $TV$. Thus a fixed number of descents suffices,
+since $TV/e=h^A$. This leaves level $1000E$.
+For a ceiling of a sum of rational powers of $h$,
+compare to an integer by clearing powers of the
+positive root of $x^b-h$ with $b$ a common
+denominator. The polynomial gcd detects equality
+by testing whether it has the positive root.
+It suffices to check its sign at zero and far to
+the right, since it divides $x^b-h$, with just
+one simple positive root. If unequal, rational
+bisection decides the comparison by continuity.
+All these are size calculations made before the
+timed operations.
+
+\paragraph{Integrality and the count before scaling.}
+For the second result the sequences of terms in
+a replacement of a wire have an order. Give every
+term its own number, also for repeated terms. Fixing
+a histogram determines the outgoing widths and
+scalar shift. For each sequence of those counts
+there is exactly one assignment on the selector
+tree, since the endpoints check identical ordered
+strings and all unused positions are prescribed.
+The local sum thus contains the ordered choices.
+Multiplying it by a multinomial coefficient would
+count them again.
+
+More explicitly, at each substep the unweighted
+entries before contraction are $0,\pm1$. The
+histogram and the ordered selector constraints
+give finite sums of products of such entries.
+For each occurrence of a table after local summation
+write its integer entry $t$ as
+\[
+                 t=\sum_{j\ge0}2^j
+                  \operatorname{sgn}(t)\operatorname{bit}_j(|t|).
+\]
+Choose a single digit level for that table over all
+its rows. Make this choice independently for each
+occurrence, adding the exponent once per occurrence.
+Two occurrences of the constant $3$ give
+$(1+2)^2=9$. Sharing their choice of level would
+give $1+4=5$. The operation preserves the weighted
+sum before the next truncation. There is no asserted
+bijection between paths before and after taking
+digits. At the next stage it is \emph{these} ternary
+entries that are multiplied. A field of width zero
+has one empty assignment. The supply for an absent
+demand can be empty with coefficient one.
+
+For clarity, when cutting many templates, write the
+individual equality as $X^b=Z+G+L$ with $Z$ the
+ordinary sum and $G,L$ the high and low corrections.
+Group by the set of low corrections first. In a
+group with too much low weight each other factor
+is still $Z+G=X^b-L$, of entry size at most two.
+After dropping these groups, expand and remove
+the terms with excessive high weight, charging
+against the full denominator bound. This order
+gives the two-error calculation of \cite[\S21.1]{PePS}
+without requiring a small absolute value for $G$.
+Every retained unscaled setting is integral, by
+the preceding digit calculation and by exact
+addition on the exterior map.
+
+We recall how to bound the number of paths to
+which the last statement applies. After the load
+induction (F.4)--(F.5) in \cite{PePS}, the final
+width costs at most $X_*$ bits. The exceptional
+cuts cost at most $S h^{-.03}$ bits. At each
+substep there are $O(S h^{-1/4})$ histograms
+and digit levels with $O(\log h)$ bits each.
+There are $O(\log h)$ substeps. Once these
+choices are made, the reports, placements and
+tree records are forced. The actual active, cut
+and open arguments then determine the dictionary
+answers.
+For example, checking a claimed first passing
+shear requires also checking the statistics of
+the preceding candidates. The finite checks
+reject malformed or overlong reports, including
+incorrect lengths and padding. This leaves
+$o(X_*)$ bits in addition to the final width and
+any exterior choices, since $X_*\ge C_S S h^{-a}$
+and $a<.001$. The estimates here count nonzero
+terms before scalar weighting. They do not require
+their signs to agree.
+
+\subsection{The trace, the two errors and the determinant}\label{pl:diagonal}
+
+Choose the constants in the order of
+\cite[\S21.7]{PePS}. First rational $0<\epsilon<a/10$,
+then $c$ larger than the combined fixed powers
+of $h$ in the basic costs, $K>100c$ and
+$A>10c$ sufficiently large. The required lower
+bound on $K$ is independent of the precision
+multiple used in the last compression. Once the
+acceleration gap is known choose $\sigma=2^{-b}$
+with $b$ a fixed positive integer large enough to give
+\[
+ \lambda=\sigma e<E/100,\qquad 2\lambda<d_*E/4,\qquad
+ p_w=16\lambda/T,\qquad 2p+p_w<P.
+\]
+The advice, auxiliary output and controller time
+limits are
+\[
+ D=e h^{-K+c},\qquad B_0=e h^{-K+10c},\qquad
+ m=e h^{-K+20c}.
+\]
+These exponents give $m=o(E)$,
+$2p+p_w+B_0/T<P$ eventually and all the required
+divisions of the large fields by $Q$ are exact.
+
+Let $u$ be the controller description, also available
+as read-only data. Fix the advice independently of
+$u$. Give the string $d$ with its length, at most
+$m$, and reject all guess instructions in the
+controller. The capped run gives, on acceptance
+and validation, an exponent
+$|j_d|\le100E$, auxiliary pins, two lists of interval
+destinations and a multiple $\ell_d$ of $Q$ between
+zero and $\lambda$. Plug in two copies of a word
+$w$ of length $\ell_d$ with prescribed zero padding
+in the field of $Tp_w$ positions. Write the resulting
+other pins as $b(u,d,w)$ and the permutation of rails
+as $\pi_d$. If $\mathcal U$ is the original product
+of universal factors the sum under consideration is
+\[
+ Z(u)(r)=\sum_{d\ {\rm accepted}}\;
+         \sum_{w\in\{0,1\}^{\ell_d}} 2^{j_d}
+                \mathcal U(\pi_d r,b(u,d,w)).
+\]
+Let $\widehat Z$ use the accelerator in this formula.
+The permutation acts separately on rows and columns.
+Thus $Z-\widehat Z=C+G_1+L_1$, where, writing
+$B$ for a common dyadic denominator exponent of $C$,
+\begin{align*}
+ 2\log\rank C
+    &\le(2-d_*)E+2(m+1+\lambda)\le(2-d_*/2)E,\\
+ B&\le e h^{O(1)}+100E,\qquad G_1\in 2^{900E}\Z
+                 \quad\text{entrywise},\\
+ |L_1|&\le2^{-900E+m+1+\lambda}\le2^{-100E}
+                 \quad\text{entrywise}.
+\end{align*}
+Indeed there are fewer than $2^{m+1+\lambda}$
+choices. Denominators need the maximum exponent,
+and divisibility survives addition. The descriptor
+sum has already been included in the accelerator
+bound.
+
+For compression, bring the sum on $w$ \emph{inside}
+the graph. At each active position sum a bit once
+and copy it to the position at offset $\lambda$.
+All other positions outside the active pairs are
+zero. The table at the exterior of a rail is
+$\delta_{a,x}\delta_{b,y}$, so both bits are still
+independent, and travel from a common base.
+Use one designated control bit of low offset zero
+in \emph{each} aligned interval of a control bundle.
+All other control positions are fixed to zero,
+including when giving these pins to the compressed
+tasks. Broadcasting by OR with translates in
+successive low coordinates doubles the populated
+list each time. Thus one bundle supplies $U_0$
+independent controls. An entire bundle per control
+would not give the asserted size estimate.
+The two ends of each rail use identical switches.
+
+For each old exponent $j_0$ form the exterior map
+\[
+ (\mathcal L_{u,j_0}A)(r)=
+    \sum_{\substack{(d,\theta)\ {\rm accepted}\\
+                      j_d+j(\theta)=j_0}}
+                           A(r,b_{u,d,\theta}),
+\]
+where the pins now set the programs, the descriptor
+settings and the interval and activity controls.
+Each pair contributes separately, including when
+its pin list agrees with that of another pair.
+With $A_0$ the unweighted common graph one has
+\[
+ \widehat Z(u)=\sum_{|j_0|\le V^4}2^{j_0}
+                           \mathcal L_{u,j_0} A_0.
+\]
+The exterior log count per map is at most
+$m+1+V^{o(1)}$. Use
+\[
+ S=H\lceil e h^{2\epsilon}/H\rceil,\qquad
+ N=\lceil\log(256 C_S S/\lambda)\rceil,\qquad z=20E.
+\]
+Then $S/H\ge V^{.9}$, $S\le V^{1.2}$,
+$1\le N\le a\log h$, $\lambda/512<X_*\le\lambda/256$,
+and $h\le z=O_\sigma(X_*)$. The exterior log count
+is $o(X_*)$. Counting $w$ again would lose this
+estimate.
+
+For compressed setting $v$ with old exponent $j_0$,
+let $N'_v$ be its unweighted task network. Keep
+exactly the new exponents $-30E\le j'_v<20E$ and put
+\[
+                 F(u)=\sum_{v\ {\rm kept}}
+                   2^{j'_v}\mathcal L_{u,j_0} N'_v .
+\]
+The scalar here includes the old exponent. The
+high tail is in $2^{20E}\Z$ entrywise by the
+integrality just proved. By the unsigned count the
+low tail is bounded by $2^{-30E+X_*+o(X_*)}\le2^{-21E}$.
+Together with the compression error this gives
+$F-\widehat Z=G_2+L_2$ with $G_2$ divisible by
+$2^{20E}$ and $|L_2|\le2^{-19E}$ entrywise.
+
+\paragraph{A bijection for each retained setting.}
+One branch of the final controller has one selector
+with $j_d=\ell_d=0$ and tests $r^-=r^+$ by $p$
+equalities in each factor. On the second branch
+use one canonical selector for each retained
+setting $v=(j_0,\xi,\tau_1)$, consisting of the
+bucket, global reports and single block description.
+Put $j_d=j'_v$ and take $\ell_d$ to be the padded
+shared length below. Reject every other selector.
+The setting fits $D$ bits and $1+D\le m$.
+The executor
+for $\mathcal L_{u,j_0}$ guesses the \emph{old}
+pair $(d,\theta)$, with its lengths. It checks the
+prescribed deterministic runs and the exponent
+bucket. A successful witness before compilation is
+such a pair together with a nonzero term of $N'_v$
+at the prescribed pins. Given this witness proceed
+as follows.
+\begin{enumerate}
+\item Fill the time-ordered memory trace, starting
+with writes of the input to zero memory. Use one
+access per row, with a distinct time, and fixed
+tails after stopping. The old guesses and all
+prescribed outputs occur on designated rows.
+\item Apply the fixed sorting network to the access
+records with keys (address, time). Fill all
+intermediate rows, copies to partner tiles and
+adjacent comparisons. At every address consecutive
+records pass the last written value. All these
+operations are deterministic.
+\item Copy each message of the tasks into its
+ordered pair of factors' assigned slice. Include
+both bits of each rail moved for load balancing.
+There is one shared string, consisting of those
+ordered slices with padding to multiples of $Q$.
+Its copies go to the checked endpoints, including
+self-pairs. Fill the remaining positions with zeros.
+\end{enumerate}
+Conversely a passing witness restricts to the
+old guess fields and a compatible network term.
+The sorted adjacent checks force each read from
+previous writes. Induction on time then gives
+the prescribed computation. Induction on the
+comparator layers fixes their intermediate copies,
+and the two port checks recover every message and
+force its padding. The constructions are inverse.
+The new checks have positive sign, so the product
+of the task signs is exactly the old network sign.
+For example two acceptable pairs at the same pins
+and exponent with a single negative unit entry
+contribute $-2$ before the scalar. Neither the
+pin list nor the exponent identifies a witness.
+
+We recall the capacity checks to make clear that
+this bijection uses the same universal factors.
+There are at most $V^{.7}$ side tiles of
+$2^{\lfloor .4h\rfloor}$ rows. For each sorting
+layer the partner is in the tile or at the same
+offset in a single translated tile. The total
+message count in bits from the main tasks is
+at most $X_*+S h^{-.01}<\lambda/128$. Side
+traffic is $m h^{O(1)}=o(\lambda)$. All public
+lengths and work caps are checked before allocating
+fields. The four loads for work, rails, message
+ends and auxiliary descriptions have individual
+bounds $O(V^{.6})$. Assigning cyclically within
+joint bins of ratio $1+\rho$ keeps each within
+$\rho\bar z+V^{.7}$ of its average $\bar z$.
+Indeed tasks of two factors pair off within
+a bin up to one leftover, and there are
+$h^{O(1)}$ bins. Moving whole rail intervals to
+meet the exact count $p$ adds at most
+$2(\rho p+V^{.7})\le\lambda/(16T)$ incident
+bits per factor for fixed rational $0<\rho<\min(1,2\sigma)$.
+This leaves at most $\lambda/T$ incident bits
+per factor before padding. The shared length
+is at most $\lambda/2+T^2 Q\le\lambda$, with
+incident length $\le\lambda/T+2TQ<p_w$.
+The descriptions per factor take at most
+\[
+ (D/T)h^{O(1)}+V^{.8}+(P/Q)h^{O(1)}=o(B_0/T)
+\]
+bits. The work is bounded by
+$(S/T)h^{O(1)}+V^{.8}+P h^{O(1)}=o(V/h^{c_1})$
+for the universal factor's fixed overhead $c_1<c$.
+Here and in the controller cost
+$(D+B_0)h^{O(1)}=o(m)$ the basic powers are
+fixed before choosing $c,K,A$. Large menu sizes
+may increase the threshold.
+
+The controller copies its own $h^2$ input bits
+to the initial checks. Producing the plan never
+requires executing the computation of which a
+trace will be checked. Hence we may set $u$ to
+the padded description of this bounded controller.
+The bijection proves $Z(u)=I+F(u)$ exactly.
+Consequently, with $n=2^E$,
+\[
+ I_n=C+G+L,\qquad
+ G\in2^{20E}\Z^{n\times n},\qquad
+ \max_{i,j}|L_{ij}|\le2^{-18E}.
+\]
+Here $G=G_1-G_2$, $L=L_1-L_2$. The row sum
+test makes $I_n-L$ invertible. Each row has
+Euclidean norm at most two, so the nonzero
+determinant has modulus at most $2^n$ by
+orthogonalization. Expanding in rows of $C+G$,
+at most $r_0=\rank C$ rows from $C$ can survive.
+Thus the determinant belongs to
+$2^{20E(n-r_0)-Br_0}\Z$, forcing
+\[
+   \frac{20E-1}{20E+B}\le\frac{r_0}{n}
+                       \le 2^{-d_* E/4}.
+\]
+The first quantity has a lower bound by a
+positive inverse power of $h$. This contradiction
+is the one used in \cite[\S4.4]{PePS} to obtain
+the plane. The induction here is on bounded lists
+of indices, histories and times with the fixed
+menus as data, including a time cap for every
+rejected computation.
+
+\subsection{Which extensions are required for the height bound}\label{pl:height}
+
+Return to natural logarithms. For this subsection
+$K$ is a totally imaginary number field. Use
+the three orders of \cite[\S4.2]{PePS}. Ordinary
+restriction allows all local maps over the field.
+The blocked order, denoted $\preceq$, tests powers
+in both precisions at all positive integral rates
+$c$ with at most $\exp(\epsilon n)$ terms for every
+$\epsilon>0$. In each term the integral local maps
+are from a finite list on bounded blocks coarsening
+the given partition into seeds. There is one
+scalar with denominator dividing a power of two
+of exponent $O(n)$ and exponential bounds at the
+infinite places. The seed bound is prescribed
+before the block bound, map list and threshold.
+The high error is in $2^{cn}\OO_K$, the low error
+has size at most $2^{-cn}$ at every infinite place.
+Representatives may be taken integral. The rational
+order drops the blocking requirement and permits
+dyadic maps of bit size $O(n)$.
+
+The rational modular plane of the previous calculation
+extends to the blocked order by
+\cite[\S\S4.2--4.4]{PePS}. One reason this preserves
+the prescribed point is that a blocked comparison
+on rational tensors descends to a rational one.
+Expand the full map at each site in a fixed integral
+basis beginning with $1$, absorbing the scalar at
+one site. Project the product of coefficients to its
+first coordinate. For $s$ sites this costs at most
+$[K:\Q]^s$ terms on the whole power. It preserves
+the high ideal on rational outputs and costs a fixed
+factor at infinity. Strict separation from the
+compact image of blocked evaluations would give
+a comparison violating this descent. The simultaneous
+extension uses the test for every finite list, with
+the same prescribed rational point.
+
+On shrinking the resulting diagram to the origin
+and rescaling the values, convexity gives homogeneous
+values. Minimize a summably weighted sum of the
+bounded coordinates of such diagrams, putting
+positive weight on each nonzero tensor at rational
+sites. The minimizing homogeneous price $H_K$ is
+also minimal against any dominated blocked diagram
+with Euclidean distances. Indeed if the latter has
+a strict deficit, its values after shrinking and
+rescaling can only decrease by convexity and the
+value zero at coincidence. This would preserve the
+deficit in a homogeneous limit. We write $H=H_K$
+for the rest of the subsection.
+
+The input (P.4) from \cite[\S4.5]{PePS} is as follows.
+Fix $T_0\ne0$, $\delta>0$, a finite $\Sigma$ containing
+infinity, the places over two and the denominators
+of $T_0$, and numbers $a_v$ with $\sum_\Sigma n_v a_v<0$.
+Then for all sufficiently large $m$ one cannot have
+\[
+ T_0^m=E_v+Z_v,\qquad
+ \log F_v(E_v)\le m a_v,\qquad
+ H(Z_v)\le m\big(H(T_0)-\delta\big)
+                    \quad(v\in\Sigma).
+\]
+The impossibility concerns simultaneous decompositions,
+allowed to vary with $v$.
+
+\paragraph{Two distinct quantifiers in the square construction.}
+Suppose such powers were unbounded. After transport,
+dilation and multiplication by one scalar integral
+off $\Sigma$, the tile $T$ has integral offsets
+$S$ including zero and satisfies (P.5) of \cite{PePS}.
+For the simultaneous scaling use log targets
+$m(-a_v-2\eta)$ with $2\eta=-\sum n_v a_v/\sum n_v$
+on $\Sigma$. Their weighted sum is zero. The
+fractional ideal and box argument there gives these
+upper bounds with $O(1)$ losses. Thus the renamed
+$E_v$ have log norms $\le-\eta m$ eventually, while
+those of $Z_v$ are bounded above by $O(m)$. First
+choose a small rational $\alpha>0$, then one large
+$m$. For $0\le t\le\alpha$ the mean log norm
+with proportions $1-t,t$ is at most $-100$.
+For $\alpha\le t\le1$ the corresponding mean
+price is at most $H(T)-100W_*$, where
+$W_*=1+4l$ for tree length $l$ joining $S$.
+This uses $H(E_v)\le H(T)+W(S)\log 2$ and
+the linear saving on $Z_v$. Ignore a zero term
+of weight zero. A product involving a zero
+factor to a positive power is zero.
+
+Let $B$ be the retained dyadic mesh of a unit
+square with its four corners. Normalize its width
+to two. The hidden grid of mesh $1/J$ carries
+$K_J=J^2+O_S(J)$ translates of $T$ at offsets
+$S/J$. Each of the $2(J+1)$ grid lines is joined
+at the ends to retained anchors and partitioned
+into pieces of order $\sqrt J$ steps with shared
+endpoints. Give each piece an independent label
+of size $q$, and write $\Lambda_J$ for all the
+labels and $G_J$ for their product with the tiles.
+Put $A=\log q$ and $N=2A+H(T)$. The choices in
+\cite[\S4.5]{PePS} are \emph{one} $q,B$, one
+finite-coordinate neighborhood $\mathcal U$ of
+$H|_B$ and one threshold for $J$ with both of
+the following properties.
+\begin{enumerate}
+\item For every ordinary retained point in
+$\mathcal U$ there exists an ordinary extension
+$h$ with $h(\Lambda_J)\le(2A+1)J$, every tile
+width at most $W_*/J$ and
+\[
+ \frac1{K_J}\sum_x\max_{L}
+      \big(Jh(L\text{ at }x+S/J)-H(L)\big)_+\le1 .
+\]
+The maximum uses all the nonzero $E_v,Z_v$
+together. This extension works for every product
+of closures at any one place later in the proof.
+\item Every blocked full point with normalized
+retained restriction in $\mathcal U$ has
+$h(G_J)\ge(N-1)J$.
+\end{enumerate}
+In the first assertion one constructs an extension
+by smoothing the retained anchors after a small
+contraction and choosing a common grid shift.
+The mean of the maximum above is controlled by
+the sum of the finitely many mean positive excesses.
+At fixed $A$ this works with mesh and neighborhood
+as fine as desired, eventually in $J$.
+
+For the second assertion, if no such choices
+worked, take $A$ increasing with mesh and additive
+distance errors $o(1/A)$ and violations at arbitrarily
+large $J$ for each choice. The mean excess of
+the sum of piece diameters over endpoint distance
+tends to zero, since
+\[
+  A\sum_{\rm lines}\sum_{\rm pieces}
+                   \operatorname{diam}(\text{piece})
+       \le h(\Lambda_J)\le h(G_J)<(N-1)J
+\]
+and each endpoint distance is at least $1-o(1/A)$.
+A point on a piece has triangle excess at most
+the line excess plus that piece's diameter, since
+only that piece need be used twice. The latter
+addend has mean $O(J^{-1/2})$ times the mean sum
+of diameters. Thus almost all grid points are
+near both the horizontal and vertical segments by
+squared interpolation. The two segments in a
+limiting square meet only at the prescribed point.
+Distance to that point's anchor is bounded by
+a constant plus the line excess, giving convergence
+in mean as well. Now the smoothed microscopic test
+of \cite[\S4.5]{PePS} applies. In this blocked case
+a persistent mean deficit on any fixed tensor would
+give, after magnification, a Euclidean blocked
+diagram dominated by $H$ with one strict deficit,
+contradicting minimality. On an interior square
+$Q'$ with $(1-|Q'|)H(T)<1/2$, applying convexity
+with the same kernel translation for every vertex
+of a tile gives
+\[
+ |Q'|H(T)+o(1)\le
+             J^{-1}\sum_x h(T\text{ at }x+S/J).
+\]
+Each cell has integrated weight at most $J^{-2}$
+and the offsets are integral in grid units.
+Adding $h(\Lambda_J)/J\ge2A-o(1)$ rules out
+the violation.
+
+These choices can use number predicates. Any
+successful upper extension or violating lower one
+has every hidden point within
+$J\max(2A+1,N-1)/A$ of a retained anchor by
+the piece diameters. Use these bounds on the
+full diagrams. In the ordinary case project
+the closed success test including all retained
+equalities. Failure is witnessed by a closed
+rational cylinder inside $\mathcal U$ meeting the
+retained spectrum and missing this projection.
+A strict blocked violation has a positive rational
+slack. Both tests therefore use
+\S\ref{fo:compact}. The two assertions have
+different quantifiers even on a common mesh.
+
+\paragraph{One lift in both precisions.}
+For $R=G_J^{m_0}C^J$ use a length-$l'$ chunk
+in which a tile has $i$ occurrences of $Z_v$.
+Its contribution to the weight is $i-\alpha l'$.
+The upper extension is used on products of
+closures at \emph{one} $v$ with nonnegative
+\emph{total} weight. Thus the overall fraction
+of $Z_v$ is at least $\alpha$. Folding the type
+sums costs at most $W_*\log 2$ per occurrence in
+scaled units. Together with the error bound one
+gets, per $J$ times the total chunk length, at
+an ordinary retained point $p\in\mathcal U$, at most
+\[
+ p(C)+m_0\left(2A+1+\frac{K_J}{J^2}
+ [H(T)-100W_*+1+W_*\log 2]\right)
+                 \le p(C)+m_0(N-10).
+\]
+Outside $\mathcal U$ contracting hidden sites
+first gives the same bound with a fixed large
+$M>N$ replacing $N-10$. Indeed only $O(J)$
+label legs per copy remain. Interpolate
+$(-1,M+1)$ to $(N-2,N-5)$ by a cutoff equal to
+one at the reference and zero off $\mathcal U$.
+The finite maxima calculation of \cite{PePS}
+approximates this pair to $1/4$ by
+\[
+ \left(\frac{p(D)-p(C)}{m_0},\frac{p(Y)-p(C)}{m_0}\right)
+\]
+before choosing $J$. In particular $H(Y)<H(D)$.
+The lower square estimate gives $D^J\preceq R$,
+using $C^J$ alone outside $\mathcal U$. If retained
+width vanishes, $D^J$ already has price zero.
+The upper bounds give strict ordinary comparison
+of the indicated products of total length $L$
+against $Y^{JL}$. This is where a lower bound on
+just one extension would be insufficient.
+
+For precision $c$ set $h=(c+4)J$. Fix $J$ large,
+with $J^2$ exceeding $100h$ and $100$ times the
+sum of the log dimensions of $D^J$. With the
+seed bound given, first take the blocked simulation
+$P$ from $R^n$ at accuracy $2h$. The sums
+$\mathcal F_v,\mathcal C_v$ of the negative and
+nonnegative weight words in $R^n$ are independent
+of chunking, and $F_v(\mathcal F_v)\le\exp(-10J^2n)$
+by the first tile bound and the log cost $\log 2$
+per choice. The total label log norm per copy is
+$O(AJ^{3/2})$, lower order here.
+
+The rounding in \cite[\S4.5]{PePS} uses a small
+fraction $\theta$ for unlifted chunks and small
+$\delta'>0$, then a large accuracy $B'$ and
+an extension of degree $r$ with $(r-1)\delta'>B'$.
+The minimum chunk length comes after this field.
+At one distinguished lift per complex place the
+perturbation at length $l'$ is at most
+$\exp(-B'l')$. At other lifts use centered
+integer choices bounded by $\exp(\delta'l')$.
+The mean log radius per unit length is positive,
+so the integral sublattice and rounding argument
+applies. Use conjugate prescriptions at the opposite
+orientations. Independent choices are per occurrence,
+even for numerically equal entries. Lift each
+scalar at length $n$. In the product expansion
+into lifted maps and differences keep differences
+on total length at most $\theta n$, and then expand
+those differences back. Dropping the others gains
+$\exp(-B'\theta n)$ at the distinguished lifts,
+against a fixed exponential loss independent of $B'$.
+
+At another lift, after applying all unlifted
+chunks, distinct residual input indices differ
+in some centered independent entry of a lifted
+map. The cross terms vanish in the second moment.
+For $s$ sites the root mean square on $\mathcal F_v$
+per term is at most
+$\exp((-10J^2+C'\theta+(s+1)\delta')n)$
+with $C'$ from the original maps. Take the
+positive losses below $J^2$. For rate
+$0<\epsilon<1$ the expansion uses at most
+$\exp(2\tau n)$ terms with $\tau=\epsilon/100$,
+since the chunk length can absorb the factor
+three per chunk. The union bound for errors
+above $\exp(-3J^2n)$ at all the other infinite
+lifts and all outputs is at most
+\[
+        r|\Sigma|\exp\big((-12J^2+4\tau+J^2/100)n\big)<1.
+\]
+Thus the same choices work everywhere. Trace this
+one expression to obtain $U$, without dividing by
+$r$. At finite $v\in\Sigma$ replacing the input
+by $\mathcal C_v$ in the trace gives $V_v$ with
+error at most $\exp(-10J^2n)$ by integrality.
+At infinity $U=P+A_v+O(2^{-hn})$, where $A_v$
+uses $\mathcal C_v$ at the nondistinguished lifts.
+
+For $V_v,A_v$ the strict comparisons apply after
+the chunk type expansion and the expansion of
+the whole point map per chunk in a field basis.
+Their costs at minimum length $d$ are at most
+$(3d+1)^{m_0 K_J n/d}$ and $r^{sn/d}$, each
+$\le\exp(\tau n)$ for large fixed $d$. The
+finite generation and batching argument of
+\cite[\S4.5]{PePS} uses whole chunks and costs
+at most a fixed multiple of $\exp(\tau n)$.
+Finite-place coefficients have denominators
+dividing a fixed integer to $O(n)$.
+Match them by Chinese remaindering to give $V$
+within $2^{-2hn}$ at each finite $v\in\Sigma$
+and integral elsewhere finite. Hence
+$U-V\in2^{hn}\OO_K$ entrywise, since $\Sigma$
+includes all places over two. At infinity
+\[
+                  P=(U-V)+(V-A_v)+O(2^{-hn}).
+\]
+Round the coefficients of $V-A_v$ simultaneously
+in a sufficiently fine dyadic lattice. This costs
+at most $2^{-hn}$ after all exponential losses.
+The high part $U-V$ stays fixed. The original
+level $2h$ errors and these new errors fit
+precision $(c+1)J$ on the $J$-units. Batch
+equal-sized seeds in groups of $J$, keeping
+each such group intact, and use the spare precision
+on the bounded remainder as in \cite[\S4.2]{PePS}.
+This gives $D\preceq Y$, a contradiction. Thus
+the height input used below has one $H_K$ for
+the field, chosen before all the local tests.

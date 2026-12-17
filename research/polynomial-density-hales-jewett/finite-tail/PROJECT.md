@@ -1,0 +1,5 @@
+# Lower probability of large linear counts
+
+This is a local Protocol A research supplement for the last transfer of the [arity project](../arity/TEAM.md). The [result](tail.tex) carries label ff:tail. Its [reader](drafts/02/read.pdf) opens with short declarations of interfaces supplied by the surrounding paper. The [mathematical checks](RESEARCH.md) identify the proof dependencies and the [scope note](notes/limits.md) explains the restrictions.
+
+The statement gives a positive explicit rational lower bound for a single large count, simultaneously valid for all the linear slot parameters indicated there. The intended applications are [linked and rectangular diagrams](../pair-price/diagram.tex). The only matrix facts used are proved in the project's [finite-field chapter](../finite-field/counts.tex). The broader family in [the count model chapter](../angular/angular.tex) includes other cases to which this lower bound is not applied. The parent project retains the source provenance in [the finite-field scope note](../finite-field/PROJECT.md). No external result or numerical test is a premise of this supplement.

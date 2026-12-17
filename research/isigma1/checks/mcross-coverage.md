@@ -1,0 +1,35 @@
+# The common tensor in the weak arithmetic comparison
+
+I checked the interface from the prime excess and the adelic inequality through §§18–20 to §§26–27. I used the previously reviewed comparison lemmas for prices, sectors, probes and virtual spectra as inputs, and checked the way the digit and clock conclusions are consumed. The principal comparison in the local PA text is at lines 6529–6913 and 18177–18293. This review concerns the mathematical derivation in the stated weak theory. It presupposes the analytic and tensor plane theorems.
+
+## Corrections
+
+The four fragments below are incorporated in the subsequently inspected manuscript. The ranges below are the old ranges, before incorporation.
+
+| File | Lines | Fragment | Check |
+|---|---:|---|---|
+| clock.tex | 371–374 | mcross-pads.tex | A q-element pad alphabet generally requires log width up to log(q)/d plus a field constant. This does not increase the logarithmic path allowance. |
+| combine.tex | 77–80 | mcross-scalar.tex | The balanced multiplier is a unit at every tested prime and acts by an additive map at the residue prime. |
+| conclusion.tex | 7–26 | mcross-order.tex | Choose the automorphism and rational exponents, then the split principal prime, then the band parameters. A fixed positive multiple of the binary length is a permissible height surplus. |
+| conclusion.tex | 36–47 | mcross-errors.tex | The per-output entropy bound and later batch costs have uniform estimates. The reciprocal-scale thresholds may depend on all dimensions. |
+
+The q-dependence of the pad was the one genuine constant oversight. The phrase allowing a zero scalar at the test prime was inessential but misleading. I checked the fragment ranges, balanced delimiters and equation references in memory, then inspected the resulting files.
+
+## Checks
+
+1. The Frobenius is arithmetic. Use a representative in the class selected by the prime-sum calculation and let h be its inverse. Thus h(x)^p agrees with x modulo p at every selected original unramified place. The residue tests occur over this original field before adjoining phase roots. At any extension place the congruence still holds and the local weights sum back to the original one. The twist is applied before reduction. Complete splitting at q is used differently, to identify each quotient modulo the principal prime power with the cyclic ring of order q to that power. The variable-power endomorphism of the Witt polynomials belongs only to that interpolation.
+2. One common H suffices. The price J at the chosen q-place may come from the demand on the scalar one at parameter one. Its consequence J(reduction of X) ≤ H(X) holds for every integral K-array with its full set of indices. The auxiliary price at the large split prime is used only on the independent box. The prices at the selected test places are chosen on one extension for the unmarked sector without any added programs. The same geometric sector works at all selected extension places for this demand. Program denominators away from the tested place never enter its archimedean norm.
+3. On the upper side the last interpolation is over K. It extracts basis labels for the exact outputs before reducing coefficients at the principal prime. The ordinary output indices survive verbatim. Only the low copies then introduced identify residues. Repeated sites are grouped locally and do not merge two ordinary indices. Passing from one fixed tensor to arbitrary auxiliary block lengths changes neither the chosen H,J nor the arrays compared in the final inequality.
+4. The three seed tables are chosen before any tag test, using the same H,J. Products of their lane counts permit independent replicas. A test of the full Cartesian table induces a test on each factor by pullback. At the test primes the exact carry identity is used. At the principal prime the carry is first discarded by a local map and only Y₁ retained from the exact copy. This is meaningful even for output values equal modulo that prime. The correction changes the price calculation from w to w′ by free reads in both orders. It never changes the original tensor whose exact identity is tested.
+5. Splitting a share into initial portion and higher digits is a separate bijection at each endpoint and at the center. At position j the previous prefix depends on earlier factors only, along with the independent output variables. The auxiliary read of the current carry preserves independence of the current digit. Hence the normalized increment at the small scale equals the increment in its own digit table. Convexity from zero, then subtraction of the cost of the auxiliary read, gives the full-scale bound. The three-share baselines telescope because the logarithms of the successive group orders add, in both characteristics. As a small independent check I enumerated 795944 share triples over 944 choices of output and digit tuples for (q,N,m) equal to (2,5,1), (2,4,2), (3,3,1), (5,2,1). I used powers of q times varying local units, checking the initial congruence, carries, higher sums and bijection. This tests the ring identity only.
+6. The field and regularity data are fixed before u. The first cores number at least L_m/(P L_q), and the height excess c₀A plus a field constant fits the stated linear allowance. After division by n the low count, heights, holding polytopes and band parameters have the required bounds. The very large auxiliary split tables add no low signals. The entropy parameter one power of L_m above the precision exponent dominates the sum of the tap-degree bounds, whereas every fixed power of L_m is eventually smaller than m raised to a positive rational power. The same elementary exponential estimate proves that the third-block polynomial in L_{L_m} is smaller than A. These comparisons allow arbitrary input degrees and constants by choosing one higher term in the exponential series. For the geometric carry sum the factor 1/(exp(c₀)−1) is at most d/log q. No factor of the number of lanes occurs in the per-coordinate height or carry estimate.
+7. The choices after u are made on that single tensor. Enclosures for all prefixes use just one prescribed finite list. For a given error the local programs have numerical witnesses, so the thresholds for an entire list of batches are available before the auxiliary pressure scale is chosen. The reciprocal-scale errors disappear for this tensor before applying the uniform estimate. I found no requirement for a sequence of sector witnesses or a common threshold over arbitrary tensor dimensions.
+
+Inspected SHA-256 digests after the four insertions were
+
+- clock.tex 222cd49b31dd687297d44a78c9f9c42fae80ce0d1b51e843691bad53740c68a2
+- combine.tex 4f4f719e3c8d20e29f1219d41b66964c65905ff4600b04ea5b689e2fe4fc4f8c
+- conclusion.tex 9b59063cacba09ed900ed6afefd49c33beb5b45c17de5acc37142b7bc70f1f4a
+- extraction.tex 91bae9f7d929bc120b882db0bed637a3fbea085b65b64ba80ec1c694119042ff
+- activation.tex 0b036daccbd36ebd6e9c1e53f784c8647675356158d2fbad668ac4047667ce8b
+- virtual.tex f051d53bff930f6e9ef5741f802a42dc6ae80187be24564cbadb62d6ded6369f

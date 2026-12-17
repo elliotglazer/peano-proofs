@@ -1,0 +1,27 @@
+# Projection and affine-hit arguments
+
+AP-N01–05 are edited mathematical development notes for P1. The original proof text was developed directly in [atom.tex](../drafts/p1/atom.tex). This account includes failed alternatives and the reasons for the order of the surviving steps. It is not a separately dated earlier draft.
+
+## AP-N01. Why the apparent single-word detector fails
+
+At an active tail, a component \(A_r=f_r(y+Xr)\) can have substantial energy at a fixed threshold. If the threshold indicator and the class label were fixed under every edge change, one could take the corresponding projection and make block sums of its character zero by an extra Ramsey coordinate. Actual hits move with \(X\). Selecting the zero extension on \(m\) previously marked positions may cost \(|\widehat C|^{-m}\), with no uniform lower bound after passage to larger charts. Conditioning on an arbitrary successful choice can also change the response marginal. One-word tail normalization alone does not solve simultaneous selection.
+
+The remedy for the full-letter energies \(p_r\) is to take an infinite, permutation-invariant ramp selector \(Z\), before marking. The prefix variance loss and the mass lost in the split of any prefix are both charged to the same decreasing squared norm. This gives a mean-square limit with no discontinuous coefficient test. For a fixed marked list, a grouped limiting mass below \(\tau/2\) is separated from the finite cutoff \(\tau\), even if it is exactly at the listing threshold. Share only the resulting finite list and the paired and square expectations \(S,U\) with the conditioning. These data are of lower order on the remaining chart. The list and its ordering can initially depend on the whole marked word.
+
+## AP-N02. Removal before pairing
+
+Averages off the marks and on all sites need not agree on a finite list. On two independent signs, \(F=h_1+h_2\) is symmetric and centered but averaging the second sign leaves \(h_1\). In the infinite model, for a permutation-invariant observable the norm after averaging any \(n\) outside sites equals that using the first \(n\). The strong limits have nested ranges, hence they agree on this observable. There is no such argument for an observable naming a particular site. Use removal on the two **unmarked** products first, then pull back a particular marked word. Erasing marked variables again after the prescription would give the wrong conditional pairing.
+
+## AP-N03. Rectangle with no diagonal
+
+The earlier binary proof uses loops. Here every skew character contributes to the orbit of \(Xr\), including skew forms with nonzero diagonal values of order two. For \(G=\mathbf F_2\) and \(r=(1,1)\) the output \((x,x)\) cannot be arbitrary. Only allowing alternating forms would make the single-generator annihilator trivial. Rectangles use just an upper bound on this density after removing rare values not in the frequent subgroup. That removal is an expectation estimate on the Fourier-weighted measure. A pointwise claim for a coefficient vector of arbitrary sparse support is false. For example a list supported at a single site over \(\mathbf F_3\) sees two choices rather than three at every free neighboring site.
+
+## AP-N04. From a common tail to common marked labels
+
+Suppose two marked words share one active position and their hits have the same tail label. Leave only that position with the tail as the exposed wave, absorbing every other marked setting into its own exterior. Positivity of the average over the extra \(C^\perp\)-shifts ensures that some choice of the omitted settings still has the full threshold mass. Do this separately at both words. The two waves use the same independent contacts of the singled-out position to the tail. Distinct labels there cost a binary Fourier factor per contact not annihilating the difference. Minimality handles a proper generated subgroup. The full generated group must be handled by the direct letter-energy result, since grouping all characters into one would lose dispersion. Joint independence between coefficient vectors was never available or required.
+
+## AP-N05. High energy without an inverse-update selection
+
+A sparse set of label/phase pairs may have high additive energy, so approximate Poisson behavior cannot be assumed. A bounded-exponent coset of size comparable to \(N=|\widehat C|^n\) with a dense subset is enough for the unbounded-support result. Draw many successive increments in its direction satisfying the quadratic zero conditions within each slot and all biadditive zero conditions between slots, in both orders. A fixed finite Ramsey bound gives a uniform positive density of the quadratic zeros even when a self-value has order two. Translate by one independent coset point. The density estimate forces many selected indices. Conditional point-probability bounds imply positive product mass of compatible tuples. Repetition at this stage is harmless, because the product-measure frequency exclusion later removes every repeated label.
+
+For the affine intersection itself, the map \((r,z)\mapsto z-Xr\) has kernel of size \(D_X\) on the direction. Its image on the coset has size \(|U|/D_X\). A selected dense subset may miss some fibers, but has mean at least \(\eta\). Convexity on the support gives (ap:kernel) with one extra moment. There is no need for a global uniform bound on \(D_X\), or a uniform choice of a large-rank inverse over a composite group.

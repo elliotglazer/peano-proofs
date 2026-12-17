@@ -1,0 +1,4366 @@
+% ===== preamble.tex =====
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.20in,textheight=8.91in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deep}{HTML}{17354F}
+\definecolor{accent}{HTML}{006A60}
+\definecolor{soft}{HTML}{4F6276}
+\usepackage[unicode,colorlinks,linkcolor=deep,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{bookmarksdepth=2,pdftitle={An explicit abc inequality in Peano arithmetic},pdfsubject={A uniform first-order proof for integer triples},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{soft}An explicit abc inequality}
+\fancyhead[R]{\small\color{soft}Peano arithmetic}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\parindent}{1.4em}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\linespread{1.038}
+\setlength{\parskip}{0.11em plus 0.07em minus 0.03em}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PR}{\mathsf{PR}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\la}{\lambda}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\en}{en}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\tow}{tow}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Norm}{N}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Mat}{Mat}
+\newcommand{\OpenAIPaper}[2]{\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1}{\emph{#2}}}
+
+\begin{document}
+
+% ===== front.tex =====
+\title[An explicit $abc$ inequality in Peano arithmetic]
+{An explicit $abc$ inequality in Peano arithmetic}
+
+\begin{abstract}\normalsize
+We give a paper proof in first-order Peano arithmetic of a
+uniform $abc$ inequality with an explicit height threshold.
+For $N\ge2$ and positive coprime $a,b$ with $c=a+b$, either
+$c$ is at most a tower of five twos over $10^{7}N$ or
+$c^{N-1}\le\operatorname{rad}(abc)^N$. The proof combines a
+single exceptional triple, simultaneous high-order contacts in
+Witt coordinates, and a comparison of tensor values at four
+points. A determinant construction bounds the degree of an
+equation in the base coordinates by exploiting its multiplicity.
+The prime in that construction can be taken arbitrarily large
+after all height data are fixed. We also obtain a primitive
+recursive description of the best constant for each positive
+rational loss.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+For a positive integer $m$ let $\rad(m)$ be the product of its
+distinct prime divisors. How small can $\rad(abc)$ be when
+$a+b=c$ and $a,b$ are coprime? The $abc$ conjecture asks that
+for each $\epsilon>0$ there be a constant $K$ with
+\[
+                  c\le K\rad(abc)^{1+\epsilon}
+\]
+on all positive triples of this kind. We study the proof in
+Peano arithmetic. Both the amount of loss and the triple are
+variables in one number sentence.
+
+We use two recent approaches. In OpenAI's paper on $abc$
+\cite{W}, many well separated exceptions would give incompatible
+bounds for one tensor. In its paper on Vojta's conjecture
+\cite{V}, auxiliary congruences allow the argument to start from
+a single exception. Appendix A there gives a height threshold
+with six exponentiations. We follow the latter construction over
+$\Q$, developing the needed algebra, estimates and finite choices
+with their parameters. For the elimination of positive Witt slots
+we also use methods from the work of Levent Alp\"oge, Anonymous
+and Claude \cite{A}, especially the derivative-ideal calculations
+in project 11. The rational statement in that archive has the
+smaller multiplicative constant $\tow_3(12n+90)$ at loss
+$1/(n+1)$. Its separate prime-vanishing criterion is outside the
+argument here.
+
+Two reductions are important for the quantitative conclusion.
+First, repeated one-variable elimination suffices to establish an
+ideal membership after passing to rational functions. Even very
+large intermediate degrees in this step affect only the threshold
+for an auxiliary prime. To bound the degree that enters the
+height calculation, we instead exploit the many low-weight rows
+of a multiplication matrix. A power of the derivative ideal
+contains the determinant coefficient in question. Extracting
+coefficients in one exponent class modulo a power of the
+characteristic trades this multiplicity for a smaller degree.
+Second, the geometric comparison can be made using only the
+finite-place maxima of the Peano article on zeta functions
+\cite[\S8]{E}, with its internal proofs in \cite{S,E}. The
+ordering of two matrices at infinity allows the archimedean
+term to be estimated by the norm of the original array. At the
+variable prime a single maximization on a product suffices to
+compare all fixed arrays at once. The conclusions of those
+articles about zeros and exponential equations play no role.
+
+The paper proves the arithmetic statements by ordinary
+mathematical arguments, with the coding and induction specified.
+The auxiliary primes may grow without a rate. All parameters
+entering the asserted integer bound are chosen first.
+
+\tableofcontents
+
+\section{The inequality and its parameters}\label{sec:statement}
+
+Let $\tow_0(x)=x$ and $\tow_{j+1}(x)=2^{\tow_j(x)}$ on natural
+numbers. Write
+\begin{equation}\label{main:bound}
+                   K(N)=\tow_5(10^{7}N).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+First-order $\PA$ proves the following assertion. For all
+integers $N\ge2$ and positive integers $a,b,c$ with
+$\gcd(a,b)=1$ and $a+b=c$,
+\begin{equation}\label{main:eq}
+               c^{N-1}\le
+        \max\big\{K(N)^{N-1},\rad(abc)^N\big\}.
+\end{equation}
+\end{theorem}
+
+All functions in this statement have primitive recursive
+definitions. For instance test potential prime divisors by
+trial division, multiplying a prime into the radical just once.
+One may cap all powers and products on the right of
+\eqref{main:eq} at $c^{N-1}$ since the inputs are positive.
+The tower in \eqref{main:bound} can itself be capped at $c$,
+as $2^u\ge u$. The comparison is therefore a single universal
+number assertion with a primitive recursive matrix.
+
+With $N=n+2$, $n\ge0$, this gives the loss $1/(n+1)$. More
+generally, for a positive rational $u/v$ take
+$N=1+\lceil v/u\rceil$ and clear the denominator in the
+resulting inequality. Over the ordinary integers every positive
+real loss dominates some such rational loss. At the end we
+give the exact finite maximum for the optimal constant at
+$u/v$ and a height bound for solutions of a Fermat equation.
+
+The main obstruction is stated in \S\ref{sec:obs}. Its proof,
+through \S\ref{sec:thresholds}, is independent of the
+construction of the exceptional triple's matrices. The second
+part of the paper produces exactly the forbidden data, under
+the assumption that both right-hand bounds in \eqref{main:eq}
+fail. The key separation is between the integer data, which
+must satisfy explicit estimates, and the polynomial tests,
+which may vary with the prime.
+
+% ===== arithmetic.tex =====
+\section{Arithmetic conventions and uniformity}\label{sec:arithmetic}
+
+\subsection{Numbers and tables}
+
+Use classical $\PA$ with induction for all number formulas.
+We recall the convention of \cite[\S2]{S} and \cite[\S2]{E}.
+A finite list, even of variable length, has a number code. For
+clarity, a list of length $l$ may be represented by $l,u,v$
+with entry $i$ the remainder of $v$ modulo $1+(i+1)u$,
+$0\le i<l$. Choose $u$ larger than all entries and divisible
+by all positive numbers through $l$. Such a common multiple
+above any bound exists by induction, multiplying by the next
+integer. The moduli are pairwise coprime, since a common prime
+would be prime to $u$ and divide a nonzero index difference.
+Division with remainder follows by induction, and division by
+the least positive integer combination gives B\'ezout's identity.
+This proves the prime divisor rule, hence factorization with
+uniqueness by induction. Solve the congruences successively,
+carrying a common multiple of the used moduli prime to all
+unused ones and adding a multiple of it at the next stage.
+This proves the coding assertion for data given by number
+formulas, without first assuming general list recursion.
+Recode to append a new entry. Induction gives existence of
+the trace of a primitive recursion and uniqueness of the
+successive values, justifying use of primitive recursive
+notation by definition.
+
+A table is a relation on numbers, with tuple coding. We use
+arithmetic comprehension and arithmetic induction with given
+tables as parameters. We also use the uniform-witness convention
+of \cite[\S2, Uniform witnesses]{E} for the internal tensor
+argument. Here is the precise metamathematical justification.
+If the desired number sentence had no proof, take a countable
+model of $\PA$ and its negation. One may arrange that every
+effectively listed, finitely satisfiable family of number
+formulas in one variable with a fixed finite tuple of parameters
+has a realization. Indeed name the elements of the model, retain
+all truths about them, and add a witness constant with its
+conditions for each such family. Each finite part has a model.
+Take a countable elementary extension realizing these demands,
+repeat, and take the union of the chain. Induction on ordinary
+formulas, taking an existential witness in a stage containing it,
+shows that the embeddings into the union are elementary. Each
+parameter tuple occurs at one stage, where finite satisfiability
+then already holds. For the countable compactness argument used
+here, consistency follows since a formal contradiction uses
+finitely many axioms. Decide each sentence on a consistent side
+in turn, giving each accepted existential sentence a fresh witness
+constant. Generalization on the fresh name preserves consistency
+of this step. Include the enlarged language in the enumeration.
+The closed terms modulo the resulting equalities give a model
+by induction on formulas.
+
+Use the resulting model and as tables all its number-definable
+relations with parameters. Substituting their definitions gives
+both rules of arithmetic comprehension and induction just
+mentioned. If an arithmetic test $R(i,U)$ with fixed parameters
+admits a table $U$ for every $i$ in an arithmetic domain, a
+single table of witnesses suffices. Otherwise enumerate ordinary
+formulas $\phi(t,y)$ with tuple parameter coded by $y$, substitute
+for the fixed table parameters, and impose on $i$ the domain
+test and
+\[
+                      \neg\exists y\,R(i,\phi(-,y))
+\]
+for each $\phi$. No $i$ realizes all the conditions. Thus finitely
+many formulas cover the domain, and the least pair of formula
+index and parameter among those witnessing the test gives one
+definition of the requested table. This argument is external to
+the model and uses a fixed arithmetic test. It gives no induction
+on table existence assertions. In particular an input-dependent
+list of sets used as parameters must be accessed through a common
+table.
+
+\subsection{Elementary operations}
+
+Integers, rationals and elements of $\F_p$ have number codes
+with exact tests and operations. Use coefficient lists for
+polynomials, including over a fraction field of polynomials
+where we test equality by cross multiplication. Products of
+nonzero polynomials are nonzero by the leading monomial in
+lexicographic order. Dimensions in the argument are variable
+integers. Gaussian elimination pivots on nonzero entries,
+subtracts row multiples and decreases the residual dimension.
+Back substitution gives bases of kernels and solutions when
+they exist. In particular rank is characterized by the largest
+nonvanishing minor, by elimination or expansion of the minors
+under elementary operations. This also proves invariance under
+scalar extension. We use the permutation formula for
+determinants. Multilinearity and cancellation on repeated
+columns give multiplicativity by column expansion and the
+adjugate identity by cofactor expansion. In product bases,
+applying invertible row and column changes to each factor
+reduces the rank formula for tensor products to the product of
+identity blocks. Orthogonal complements for a positive definite
+rational form use the invertible Gram matrix of a basis, so
+no square roots are required.
+
+All finite powers, spaces of monomials within given bounds,
+signed subsets, products of finite alphabets, and finite
+sequences of matrices below are coded by lists and loops.
+Subspace membership always means a finite linear combination.
+Membership in an ideal with displayed polynomial generators
+means a finite polynomial combination. Thus these are number
+predicates even in arguments where degrees of witnesses are
+initially unrestricted. Applying finitely many existential
+number choices causes no difficulty. Induct on length and
+append the next witness, for example the least code.
+
+\subsection{Real estimates}
+
+For completeness, our use of real analysis follows
+\cite[\S2, Real and compact data and Calculus on given tables]{E}.
+A real is given by rational approximations within $2^{-j}$ on
+request $j$. A strict order has a witness in sufficiently accurate
+approximations and equality means absence of either strict
+order. These tests are arithmetic, as are integer parts,
+including at exact integers. Distinguish this use of order
+from a decision algorithm on real inputs. The final predicate
+\eqref{main:eq} uses only integers. Each positive real exceeds
+some positive rational and each real has an integer bound.
+Arithmetic operations have rational error bounds on bounded
+intervals, searching for a positive lower bound on the
+denominator before inversion.
+
+For the exponential on $[-D,D]$ the series tail from index
+$j>2D$ is at most $2D^j/j!$, and this bound halves with each
+further step. Multiplying series gives the addition law by
+the binomial identity, controlling omitted terms by the same
+tails with one index large. The series gives the derivative
+at zero and hence everywhere. Positivity follows by halving
+the argument and using invertibility. The exponential is
+increasing and unbounded, so bisection gives its inverse
+$\log$ on positive inputs. Taking difference quotients gives
+the derivative of the inverse. Bisection on bounded positive
+intervals also gives square roots. For variable polynomials
+and compositions of these functions one can carry bounds
+and rational error requirements through their finite expression
+trees. In particular, on a bounded interval for the argument of
+$\exp$, the addition law and the series near zero give a
+uniform error estimate. Use a rational lower bound on a
+positive input for $\log$. One may name all values for each
+proposed finite sequence of legal operations first, including
+the domain bounds in the trace, then compare the values on a
+single table. This accommodates the grids, floors and
+stopping tests even when their input integers are arbitrarily
+large.
+
+We use the elementary mean value argument on closed intervals
+with such names and moduli. An extremum exists by subdividing
+the interval and retaining nested pieces whose supremum on
+dense rational parameters is the same. The supremum is obtained
+by testing for entries above successive rational thresholds.
+The nested intervals give the required name, and continuity
+identifies its value. Subtracting an endpoint chord gives the
+mean value assertion by taking the two one-sided difference
+quotients at an interior extremum, with the constant case
+immediate. Multivariate polynomial bounds below use finite sums
+including moments of rational probability laws. Any use of a limiting
+estimate concerns numbers or a given table, with all previously
+chosen data as parameters. In particular if the data in
+Theorem~\ref{thm:obs} existed, their certificate primes and
+polynomial witnesses could be selected by least number codes
+above successive bounds. We will need no iteration of set
+formation along the list of primes.
+
+% ===== witt.tex =====
+\section{Witt coordinates in finite arithmetic}\label{sec:witt}
+
+There are two polynomial rings in the argument. A ring polynomial
+in vectors uses addition and multiplication of those vectors. A
+scalar polynomial uses their individual coordinates as ordinary
+indeterminates. We need control of both degree and order of vanishing
+in passing from one description to the other. We give the
+calculations underlying \cite[\S\S2.1, 2.3]{W} and
+\cite[\S\S3.1, 6.2]{V}, including their use with a variable length.
+
+\subsection{Integral laws and reduction}
+
+Fix a prime $p$ and an integer $s\ge1$. Set $P=p^{s-1}$.
+Write $X=(X_0,\ldots,X_{s-1})$, calling $X_i$ slot $i$ and $X_0$
+the base. For weight and energy use respectively $p^i$ and $ip^i$
+on slot $i$. Extend by addition on products of variables, counting
+multiplicities, and take the maximum over the nonzero terms of a
+polynomial. A degree bound on a scalar polynomial refers to this
+weight, unless the ordinary degree is specified. Zero satisfies every
+upper bound. Over a domain the weight of a product of nonzero
+polynomials is the sum of the weights, by multiplying the highest
+homogeneous parts. The same holds for energy, even with base
+variables of energy zero.
+
+\begin{lemma}\label{wt:ring}
+There are integral polynomial operations of a commutative ring on
+slot tuples, with zero $(0,\ldots,0)$ and unit $(1,0,\ldots,0)$,
+for which the ghost polynomials
+\begin{equation}\label{wt:ghost}
+            w_j(X)=\sum_{i=0}^j p^i X_i^{p^{j-i}},
+                      \qquad 0\le j<s ,
+\end{equation}
+preserve both operations. Truncation to a shorter length preserves
+them as well. Denote this ring on tuples over a coefficient ring
+$R$ by $W_s(R)$.
+
+For sums and negatives slot $j$ is homogeneous of weight $p^j$,
+and for products it has that weight separately in each factor.
+Slot $j$ of a sum equals $X_j+Y_j$ plus a polynomial in the
+earlier slots. Write $[a]=(a,0,\ldots,0)$ and $V$ for shift up one
+place, inserting zero and dropping the last slot. In characteristic
+$p$,
+\begin{equation}\label{wt:pure}
+  V^i[a]\,V^j[b]=V^{i+j}[a^{p^j}b^{p^i}],\qquad
+  pX=V\big((X_i^p)_i\big).
+\end{equation}
+In particular the kernel of the base map has $s$th power zero,
+and the integer map induces $\Z/p^s\Z\simeq W_s(\F_p)$.
+\end{lemma}
+
+\begin{proof}
+Work first in the integral polynomial ring in the input slots.
+Let $C_j$ be the desired result on ghosts for a sum, negative
+or product. Solve for successive output slots $F_j$ by
+\[
+ p^j F_j=C_j-\sum_{i<j}p^iF_i^{p^{j-i}} .
+\]
+To check exact division, let $\phi$ replace every input slot
+by its $p$th power and fix the integer coefficients. For $j>0$,
+$C_j\equiv\phi(C_{j-1})\pmod{p^j}$ by \eqref{wt:ghost}.
+For any integral $F$ we have $\phi(F)\equiv F^p\bmod p$ by
+the binomial formula, including on constants by induction.
+Raising a congruence modulo $p^a$ with $a\ge1$ to the $p$th power
+gives a congruence modulo $p^{a+1}$ by the same formula. Hence,
+given all earlier slots,
+\[
+ \phi(C_{j-1})
+   =\sum_{i<j}p^i\phi(F_i)^{p^{j-1-i}}
+   \equiv\sum_{i<j}p^i F_i^{p^{j-i}}\pmod{p^j}.
+\]
+This proves integrality. In the integral polynomial ring triangular
+recovery from the ghosts is unique, proving the ring laws as
+polynomial identities before specialization. The recursion proves
+the weight, truncation and triangular assertions.
+
+For a shifted tuple, the ghost in position $h\ge1$ is $p$ times
+the old ghost in position $h-1$, and the zeroth ghost is zero.
+Hence $V$ is additive and
+$X=\sum_{i=0}^{s-1}V^i[X_i]$ by the ghost formula. Also
+$([a]X)_j=a^{p^j}X_j$. For \eqref{wt:pure} it suffices over
+the integer polynomial ring that corresponding ghosts at $h$
+agree modulo $p^{h+1}$. Indeed if all preceding slots agree
+modulo $p$, their contributions to ghost $h$ agree modulo
+$p^{h+1}$ by the power congruence. Cancelling $p^h$ gives the
+next slot congruence. For the product in \eqref{wt:pure} the
+ghosts agree exactly for $h\ge i+j$ and are multiples of
+$p^{i+j}$ below that index. For $pX$ their difference is
+$p^{h+1}X_h$. This proves both formulas after reduction.
+
+Products of $s$ vectors of base zero vanish by the pure-slot
+expansion. Thus a vector is invertible exactly when its base
+is invertible, by lifting an inverse and applying a finite
+geometric sum. Finally the second identity in \eqref{wt:pure}
+shows that the additive order of $1$ over $\F_p$ is $p^s$,
+the size of the tuple space. This gives the integer map assertion.
+\end{proof}
+
+We will also use a formal consequence of the multiplication law.
+Over characteristic $p$, for $j\ge1$ the dependence of the product
+slot on the new pair $X_j,Y_j$ is
+\begin{equation}\label{wt:top}
+       X_0^{p^j}Y_j+Y_0^{p^j}X_j
+           +\text{a polynomial in earlier slots}.
+\end{equation}
+Indeed truncate at length $j+1$ and use the expansion into pure
+slots. A last slot interacts only with the other base. Adding a
+last-slot tuple simply adds its last coordinate, by triangularity
+and the zero law. In particular slot $j$ of a ring power $X^e$
+for $e\ge1$ has coefficient $eX_0^{(e-1)p^j}$ on $X_j$ and
+otherwise depends only on earlier slots.
+
+\subsection{Substitution and jets}
+
+\begin{lemma}\label{wt:energy}
+Over characteristic $p$, substituting ring polynomials of ordinary
+degree at most $a\ge1$ into a scalar polynomial of degree at most
+$D$ and energy at most $E'$ gives bounds $aD$ and $E'$ respectively.
+More precisely a scalar monomial with weights $D_i$ in the separate
+vectors, under ring substitutions of degrees at most $a_i$, gives
+degree at most $\sum_i a_iD_i$.
+\end{lemma}
+\begin{proof}
+Use the homogeneities of Lemma~\ref{wt:ring} first on a product of
+ring variables and constants and then on their sums. In slot $j$
+each occurrence of a variable in the product costs at most $p^j$
+in degree. For energy, the addition and negative polynomials at
+slot $j$ use only slots of indices at most $j$, hence cost at most
+$jp^j$. In a product distribute over the pure-slot expansions.
+In \eqref{wt:pure} a nonzero pure term from slots $i,j$ has
+energy at most
+\[
+       p^j(ip^i)+p^i(jp^j)=(i+j)p^{i+j}
+\]
+in its output slot. Summing preserves the individual slot bounds.
+This argument can be iterated, since substitution of expressions
+of energy at most the assigned energy of each slot preserves any
+monomial energy bound. Constants cost zero.
+\end{proof}
+
+\begin{definition}\label{wt:jet}
+In a tuple $X$ of Witt variables let $\Xi$ be a tuple of formal
+increments. Write
+\[
+   \partial^{[\alpha]}F(X)=[\Xi^\alpha]F(X+\Xi),\qquad
+   \wt(\alpha)=\sum_{i,j} p^j\alpha_{ij}.
+\]
+The addition uses the Witt law. The jet through weight $u\ge0$
+at $z$ is $F(z+\Xi)$ in the quotient by monomials of weight
+$>u$ in $\Xi$. The index $\ind_z F$ is the least weight with a
+nonzero coefficient there, using the full expansion for this
+minimum and assigning $+\infty$ to zero. We compare matrices
+entrywise on jets.
+\end{definition}
+
+\begin{lemma}\label{wt:motion}
+Translation by a constant tuple does not raise degree. The invariant
+derivative $\partial^{[\alpha]}$ lowers degree by at least
+$\wt(\alpha)$ and index by at most $\wt(\alpha)$. The product
+rule sums the products of derivatives over all splittings of
+$\alpha$. A composite of derivatives is a linear combination
+of invariant derivatives of the summed weight. Substitution of
+ring polynomials $U$ preserves equality on jets of a given order
+at $U(z)$ on pulling back to $z$.
+\end{lemma}
+\begin{proof}
+Addition preserves the joint weight in both tuples. For composition
+compare coefficients in $F(X+(\Xi+\Xi'))$. A coefficient of
+$\Xi^\alpha(\Xi')^\beta$ uses only terms of weight
+$\wt(\alpha)+\wt(\beta)$ in the inner sum. This also proves the
+index assertion on setting $X=z$ and extracting just one of the
+two coefficients. The product rule is ordinary multiplication of
+the translated expressions.
+
+For the last assertion expand the Witt difference
+$U(z+\Xi)-U(z)$ in the ring. Each summand after expansion contains
+an increment factor. Its slot $j$ has minimum increment weight at
+least $p^j$ by homogeneity in that factor. The same bound survives
+addition of the summands by joint homogeneity. Thus terms discarded
+in the original jet still have excessive weight after substitution.
+It is essential here to take the difference in the ring before
+extracting slots. For instance in length two the carry in the sum
+contains $-z_0^{p-1}\Xi_0$, of increment weight one even though
+it occurs in slot one.
+\end{proof}
+
+For arithmetic coding, represent ordinary polynomials by finite lists
+of coefficient and exponent tuples, collecting equal terms and
+deleting zeros. Products, substitutions, and extraction of
+coefficients can all be made by loops on these lists. The recursion
+for the integral laws uses an exact division test on each coefficient
+and a single list of all earlier polynomials. Identities above are
+equalities of collected lists. In particular they hold with
+indeterminate coefficients by doing the calculation in further
+variables and substituting afterwards. Quotients used for jets simply
+delete a specified upper set of exponents, so the ideal property and
+the validity of further products follow by addition of exponents.
+These descriptions use number induction with the arity, prime and
+slot length as parameters.
+
+% ===== obs.tex =====
+\section{The arithmetic obstruction}\label{sec:obs}
+
+For a matrix $R$ over $\Q$ write $\|R\|_v$ for the maximum
+absolute value of an entry, using the ordinary absolute value at
+$\infty$ and $|\ell|_\ell=\ell^{-1}$ at a prime $\ell$. The
+product formula $\sum_v\log|u|_v=0$ for $u\in\Q^\times$ follows
+by factoring its numerator and denominator. In particular a nonzero
+array cannot have a negative sum of log norms. One can obtain a
+negative sum by choosing between two arrays at each place. For
+nonzero integer matrices $S_1,S_2$ with entry gcds $g_1,g_2$,
+\[
+ \sum_v\min_{a=1,2}\log\|S_a\|_v
+   =\log\frac{\min_{a=1,2}\|S_a\|_\infty}{\lcm(g_1,g_2)} .
+\]
+We will use the cheaper matrix at infinity as the distinguished
+one throughout.
+
+There are two kinds of auxiliary primes. At many primes $\ell$
+a small matrix, called a helper, must agree with the difference
+$S_1-S_2$ to high accuracy. There is also an integer label for each
+matrix. For arbitrarily large primes $p$, after \emph{all} these
+data have been fixed, one polynomial matrix must distinguish the
+first target matrix from all the helpers on jets at their labels.
+The following version of the obstruction of \cite[Theorem 3.1]{V}
+suffices. We use one helper per prime and place no progression
+condition on $p$.
+
+\begin{theorem}[One pair of targets]\label{thm:obs}
+Fix integers $s\ge2$, $B,k\ge1$, a power of two $Q\ge2$, a
+positive multiple $n$ of $Q^2$, and real $H>0$. Fix rational
+$C_*\ge1$, $\rho>0$ and $0<\zeta\le1$. Impose the bounds of
+Lemma~\ref{lem:thresholds} below. Take integers $T,f,d,r$ with
+\[
+ H\le T\le 2H,\qquad 1\le f\le Q,\qquad
+ 1\le d\le r,\qquad \log r\le H,\qquad \log(r/d)\le n .
+\]
+Set $X=nB$, $b_{\rm sim}=\lfloor e^{-10X}T\rfloor$.
+The following data cannot exist together.
+\begin{enumerate}
+\item A target label $z_*\in\Z^f$, $\|z_*\|_\infty\le e^{2H/k}$,
+and integer $r\times d$ matrices $S_1,S_2$ of rank $d$ with disjoint
+row supports, $\|S_1\|_\infty\le\|S_2\|_\infty$ and
+\begin{equation}\label{obs:saving}
+ \log\|S_2\|_\infty\le3TH,\qquad
+ \sum_v\min_{a=1,2}\log\|S_a\|_v\le-\zeta TH .
+\end{equation}
+Write $D_*=S_1-S_2$.
+\item A set $I$ of primes of cardinality between $e^{900X}$ and
+$e^{999X}$, with $e^{-400X}H\le\log\ell\le e^{-399X}H$ for
+$\ell\in I$. For each $i=\ell\in I$ take $z_i\in\Z^f$ and an integer
+$r\times d$ matrix $D_i$, satisfying
+\begin{align}
+ \|z_i\|_\infty&\le\exp(e^{-390X}H),&
+ \|D_i\|_\infty&\le\exp(e^{-150X}TH),\notag\\
+ z_i&\equiv z_*\pmod{\ell^s},&
+ D_i&\equiv D_*\pmod{\ell^{b_{\rm sim}}}.\label{obs:sim}
+\end{align}
+These matrices can have arbitrary ranks. Labels may repeat.
+\item For arbitrarily large primes $p$, writing $P=p^{s-1}$,
+a $d\times r$ matrix $G$ of scalar polynomials over $\F_p$
+on $W_s^f$ of degree at most $C_*TP$ entrywise, such that on
+jets through weight $\rho TP$
+\begin{equation}\label{obs:cert}
+          GS_1\equiv I_d\ \text{at }z_*,
+       \qquad GD_i\equiv0\ \text{at }z_i\quad(i\in I).
+\end{equation}
+Here reduce matrix entries modulo $p$ and take the integer images
+of the labels in $W_s(\F_p)^f$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{A budget for the obstruction}
+
+We give the parameters now to specify all dependencies of
+Theorem~\ref{thm:obs}. Use the following conventions throughout
+its proof, local to this part of the argument.
+\begin{equation}\label{tr:constants}
+\begin{gathered}
+ c=10^{-4},\qquad \gamma=\frac{c}{4C_*},\qquad
+ q=\left\lfloor\frac{T}{\gamma n}\right\rfloor,\qquad
+ a=\tfrac14\min(1,\rho\gamma),\\
+ L_0=4s^2,\qquad W_0=\binom{s+2}{3},\qquad
+ \beta=a/L_0,\qquad C_{\rm dim}=(2L_0/a)^{W_0},\\
+ J=1000,\qquad \kappa=10J/\beta .
+\end{gathered}
+\end{equation}
+The $n$ channels will carry signed sums of the $f$ coordinates.
+The degree available per channel is of order $qP$, and $\beta n$
+bounds the number of channels on which the test can accept arbitrary
+input. For the two finite alphabets used in the test set
+\begin{equation}\label{tr:scales}
+\begin{gathered}
+ r_0=1+\frac{1}{8s},\qquad
+ \lambda=\frac{1}{128sW_0},\qquad L_-=\frac{B}{2W_0},\\
+ C_{\rm mask}=\min\{r_0^j:j\in\N,\ \lambda r_0^j\ge\kappa+1\},
+ \qquad L_+=C_{\rm mask}L_- .
+\end{gathered}
+\end{equation}
+Finally put
+\begin{equation}\label{tr:exp-constants}
+ U_s=3s^3 2^s,\qquad
+ C_s=\frac{90 L_0 U_s}{\sqrt{r_0}-1}.
+\end{equation}
+
+\begin{lemma}[Sufficient thresholds]\label{lem:thresholds}
+Take an integer $M_{\rm thr}>10^6$ at least as large as each of
+\[
+\begin{gathered}
+ 24s,\quad L_0,\quad W_0,\quad (2U_s)^s,\quad 2160sL_0U_s,\\
+ \gamma^{-1},\quad a^{-1},\quad \beta^{-1},\quad C_{\rm dim},\quad
+ \lambda^{-1},\quad\kappa,\quad C_{\rm mask},\quad \zeta^{-1}.
+\end{gathered}
+\]
+The bounds needed for Theorem~\ref{thm:obs} are
+\begin{equation}\label{thr:bounds}
+ B>M_{\rm thr}^{1000},\qquad k>2^{B^4},\qquad
+ n>k,\qquad H>2^{X^2}.
+\end{equation}
+\end{lemma}
+
+We prove the theorem under explicit intermediate estimates,
+then check all the estimates in \S\ref{sec:thresholds}.
+The integer choices in Lemma~\ref{lem:thresholds} can use rational
+arithmetic, since $r_0^j\ge1+j/(8s)$ and the lower bounds for
+$M_{\rm thr}$ involve no $H,T,n$ or $p$. In particular the
+thresholds do not depend on a rate for any comparison as $p$
+tends to infinity.
+
+\subsection{How the contradiction will work}
+
+A helper is accurate at its own prime, but the choice of helper
+varies with the prime. We will enlarge each matrix by $n$ rational
+changes of coordinates. The changes for a helper must be close to
+those for the target at its own prime and collectively small over
+all places. For a fixed $p$ they also have to move coefficient
+functionals on the Witt polynomials with few errors. Two different
+rank estimates will control the cost of testing all the helpers
+together.
+
+The resulting arrays carry indices at four points in a plane. First
+stack all the enlarged helpers by appending an index at one point.
+The local approximations force the increase in geometric value on
+adjoining the enlarged difference to be small. We then form a sum
+of tensor words with one distinguished factor, inserting the first
+target at an unknown position. By \eqref{obs:saving}, the cost of
+the insertion stays bounded independently of the word length in
+the range used. Over $\F_p$ we can test the position from two other
+points, using \eqref{obs:cert}. This recovers a common position at
+all four points, with a gain proportional to the logarithm of the
+word length. Our choice of the points makes the errors smaller
+than the gain.
+
+% ===== polar.tex =====
+\section{Extending the test to many channels}\label{sec:polar}
+
+The first task is to distribute the degree of $G$ among many
+variables. Extending by composition with a left inverse of the
+encoding can put all the degree in just one variable. We need both
+a degree bound \emph{in each channel} and the original identities
+of jets in \emph{all directions} at the encoded points. We give the
+finite algebra behind the construction of \cite[\S\S5--6]{W} and
+its use in \cite[\S4]{V}.
+
+\subsection{Signs and low-degree relations}
+
+For an $n\times f$ sign matrix $\mathcal A$ with rows $a_i$ we
+want the two bounds
+\begin{equation}\label{pol:mom}
+ \sum_i(a_i v)^2=n\|v\|^2,\qquad
+ \sum_i(a_i v)^4\le 3n\|v\|^4\qquad(v\in\Q^f)
+\end{equation}
+with the Euclidean norm. Recall $f\le Q$, $Q^2\mid n$, $Q$ a
+power of two. To construct the field of size $Q$, split $x^Q-x$
+over $\F_2$ by adjoining roots of the remaining nonlinear
+irreducible factors. At each step one finds a factor of least
+positive degree by finite enumeration and takes the quotient by
+it, a field by polynomial division and B\'ezout's identity. Each
+step gains a root and the derivative is $-1$. The $Q$ distinct
+roots form a field by Frobenius. Take a nonzero binary linear
+functional $l$ on it, using any vector-space basis found by
+enumeration. Choose $f$ distinct field elements $x$ as columns,
+and for all pairs $(u,w)$ use the row
+\[
+                     \big((-1)^{l(ux+wx^3)}\big)_x .
+\]
+Repeat this table equally often to get $n$ rows. The product of
+two distinct columns has mean zero since translation in $u$ by
+a suitable element reverses every sign in the product. For four
+distinct columns either their indices have nonzero sum, or their
+cubes sum to
+$(x_1+x_2)(x_1+x_3)(x_2+x_3)\ne0$, by inserting
+$x_4=x_1+x_2+x_3$. In the latter case translate $w$. Thus only
+even multiplicities contribute to the two moments, with normalized
+fourth moment $3\|v\|^4-2\sum_jv_j^4$. This proves \eqref{pol:mom}.
+
+For nonnegative weights $u_i$ with $\sum_i u_i^2\le cn$, the
+square of $\sum_i u_i(a_i v)^2$ is at most
+$3cn^2\|v\|^4$, by expansion of the sum of squares in
+Cauchy--Schwarz. In particular
+\begin{equation}\label{pol:rem}
+             \sum_i u_i(a_i v)^2\le \tfrac1{50}n\|v\|^2 .
+\end{equation}
+Thus deleting at most $cn$ rows leaves independent columns
+over $\Q$.
+
+In a graded module over a graded algebra $R$ with $R_0$ the
+ground field, \emph{free through degree $D$} means there are
+homogeneous elements $v_j$ of degrees $b_j$ for which
+$\bigoplus_jR_{d-b_j}\to M_d$, $(r_j)\mapsto\sum_jr_jv_j$ is
+bijective in every degree $0\le d\le D$. All gradings below
+are nonnegative, with negative pieces understood to be zero.
+Everything involved through any specified degree has finite
+bases.
+
+\begin{lemma}\label{pol:koszul}
+Let $I'$ be the remaining rows after at most $cn$ deletions,
+and let $q\ge2$. In
+\[
+ S=\Q[x_i:i\in I']/(x_i^q:i\in I')
+       \qquad\text{put}\qquad E_j=\sum_{i\in I'}a_{ij}x_i .
+\]
+With the variables $t_j$ acting by $E_j$, $S$ is free over
+$\Q[t_1,\ldots,t_f]$ through ordinary degree
+$d_0=\lfloor cnq\rfloor$. The same holds over $\F_p$ for all
+sufficiently large primes, simultaneously for all the choices of
+$I'$.
+\end{lemma}
+
+\begin{proof}
+In each total degree $d\le d_0$ take the sequence of spaces
+$S_{d-h}\otimes\bigwedge^h\Q^f$, with differential lowering $h$
+given by $\partial=\sum_j E_j\iota_j$. Here $\iota_j$ removes $j$
+from an ordered subset with the sign of the permutation bringing
+it first, giving zero if absent. Its adjoint for the orthonormal
+subset basis inserts $j$ with the same convention. Thus
+$\partial^2=0$ by pairwise cancellation and
+$\iota_j\iota_l^*+\iota_l^*\iota_j=\delta_{jl}$.
+
+Make the monomials $x^u$ of $S$ orthogonal, giving each squared
+length $\prod_{i\in I'}u_i!(q-1)!/(q-1-u_i)!$, with the factor
+$(q-1)!/(q-1-u_i)!$ taken separately for each $i$.
+The adjoint of multiplication by $x_i$ lowers $u_i$ with
+coefficient $u_i(q-u_i)$, by the ratio of lengths squared.
+Consequently $[x_i^*,x_i]$ is diagonal with entry $q-1-2u_i$,
+including $u_i=q-1$. Different variables commute with one
+another's adjoints. Expanding both products gives
+\[
+ \partial\partial^*+\partial^*\partial
+    =\sum_j E_jE_j^*
+      +\sum_{j,l}[E_l^*,E_j]\iota_l^*\iota_j .
+\]
+The first sum is nonnegative as a quadratic form. On $x^u$ the
+commutator matrix in the second sum is
+$\sum_{i\in I'}(q-1-2u_i)a_i^\top a_i$. Apply \eqref{pol:rem}
+to the deleted rows and then to the weights $u_i/q$ on the
+remaining rows, zero elsewhere. Indeed
+$\sum u_i^2\le q\sum u_i\le cnq^2$. The matrix is at least
+\[
+ n\left((q-1)(1-1/50)-2q/50\right)\id
+          \ \succeq\ \tfrac9{10}n(q-1)\id .
+\]
+For a vector $\omega$ of exterior degree $h$, the tuple
+$(\iota_j\omega)_j$ has squared norm $h\|\omega\|^2$ by counting
+each subset. Applying the matrix bound to its coefficients proves
+positive definiteness of the displayed operator for $h>0$.
+A cycle orthogonal to the boundaries is killed by $\partial$ and
+$\partial^*$ and therefore vanishes. Orthogonal projection within
+the cycle space now gives exactness for $h>0$.
+
+Alternating dimensions cancel the boundary dimensions in pairs.
+With $H_U(z)=\sum_{d=0}^{d_0}\dim U_d\,z^d$ this gives
+\[
+         H_{S/(E_1,\ldots,E_f)}(z)
+             =(1-z)^fH_S(z)\pmod {z^{d_0+1}} .
+\]
+Lifts of a homogeneous quotient basis generate through $d_0$,
+by subtracting the image in the quotient and inducting on
+degree. Multiplying the identity by $(1+z+\cdots+z^{d_0})^f$
+shows that the generating maps are square, so they are
+bijective. The argument used rational arithmetic. Avoid the
+primes dividing the denominators of the resulting lifts or
+the numerators of the determinants of the generating maps
+or the chosen nonzero column minors. A product over the
+finite collection of $I'$ and degrees suffices.
+\end{proof}
+
+\subsection{Translation in the graded dual}
+
+Use $\mathcal A$ also for the homomorphism of Witt additive
+groups given by these signed sums. All polynomial identities in
+this section are formal, including over $\F_p$. Put
+$D_{\rm pol}=\lfloor cnqP\rfloor$.
+
+\begin{proposition}[Polarization]\label{pol:extension}
+For all sufficiently large $p$ there is a linear, degree-preserving
+map $\mathcal T$ on scalar polynomials of degree at most
+$D_{\rm pol}$ on $W_s^f$, with values in scalar polynomials on
+$W_s^n$ of degree at most $sqP$ separately in each vector.
+It preserves 1 and satisfies
+\begin{equation}\label{pol:eq}
+       (\mathcal T h)(X+\mathcal A Z)
+           =\mathcal T\big(h(\,\cdot+Z)\big)(X),
+\end{equation}
+extending $\mathcal T$ by linearity in the coefficients in $Z$.
+\end{proposition}
+
+\begin{proof}
+Let $R$ be the graded dual of the scalar polynomial ring on
+$W_s^f$. A basis in each degree consists of the coefficient
+extractions. Define the product by
+\[
+       (uv)(h)=(u\otimes v)\big(h(X+Y)\big).
+\]
+This is a commutative graded algebra by the additive laws and
+their homogeneity, with unit evaluation at zero. Make the same
+algebra on the $n$ channels and quotient out multidegrees in
+which some channel exceeds $sqP$. These form an ideal since
+multidegrees add. Write $B'$ for this quotient, which is a tensor
+product of channel algebras. Transposition of substitution by
+$\mathcal A$, followed by this quotient, is an algebra map
+$\mathcal A_*:R\to B'$ by additivity. It defines the module
+structure on $B'$.
+
+It suffices to show that $B'$ is free over $R$ through
+$D_{\rm pol}$. Indeed use 1 as the sole degree-zero generator
+and project onto its summand. Sending higher degrees to zero
+gives a graded $R$-module map $L:B'\to R/R_{>D_{\rm pol}}$.
+Products crossing the cutoff have zero image on both sides
+of the module rule. Transpose this map to obtain $\mathcal T$.
+Testing \eqref{pol:eq} with coefficient functionals $u$ in $Z$
+and $v$ in $X$ pairs $h$ on the two sides with
+$L((\mathcal A_*u)v)$ and $uL(v)$, respectively, taking the
+channel class of $v$. Thus the rule gives the desired identity
+for all coefficients.
+
+\paragraph{Two specializations.}
+We simplify the finite matrices of the algebra and its module
+through the indicated degrees. In each step we give structure
+constants polynomial in a parameter $t$ which recover the
+previous ones by invertible changes over $\F_p(t)$. Freeness at
+$t=0$ suffices. In fact, take the same coordinate vectors of
+generators. Each determinant testing freeness has nonzero
+constant term and thus is invertible in $\F_p(t)$. Freeness
+descends to $\F_p$ by lifting bases of $B'/R_{>0}B'$ in each
+degree. They generate by induction, and the dimensions modulo
+$R_{>0}$ are unchanged by field extension, by row reduction.
+In a free presentation through the cutoff these dimensions count
+the generators, so the resulting maps are square. This argument
+uses no bound on the degrees of the determinants as functions
+of $t$.
+
+First replace slot $j$ on both sides by the coordinate
+$t^{jp^j}X_j$. In slot $j$ both addition and the signed sums
+give the expected linear terms in that slot. Every other monomial
+uses earlier slots of total weight $p^j$ and energy
+$e\le(j-1)p^j$, so carries a factor $t^{jp^j-e}$. At zero only
+independent additive slots remain. All operations preserve their
+original grading and give polynomial dual structure constants,
+also after the channel quotient.
+
+For one additive slot $j$ let $u_l$ be extraction of its
+$l$th power, of weight $lp^j$. Then
+$u_lu_b=\binom{l+b}{b}u_{l+b}$. For $e_h=u_{p^h}$ we have
+\[
+          e_h^p=0,\qquad
+          \prod_h e_h^{l_h}=\Big(\prod_h l_h!\Big)u_l,
+        \quad l=\sum_h l_hp^h,\quad 0\le l_h<p .
+\]
+To check this, read binomial coefficients in
+$(1+z)^l=\prod_h(1+z^{p^h})^{l_h}$, multiplying one digit at
+a time. Thus we have polynomial algebras in the $e_h$ modulo
+their $p$th powers, with generator weights $p^{j+h}$. For each
+slot, the image of the generator for input column $l$ is
+$\sum_i a_{il}e_h^{(i)}$ plus monomials of length at least two.
+The linear coefficients follow by pairing with a channel's
+$p^h$th power. It is additive and $a_{il}^{p^h}=a_{il}$.
+Scale every target generator by $t$ and every source generator
+by $t^{-1}$ before applying the map. These changes preserve
+the monomial ideals, and each image term of length $b$ receives
+$t^{b-1}$. At zero only the linear forms remain. We reasoned
+before the channel cutoff and can then quotient by it.
+
+\paragraph{The channel cutoff.}
+Suppose $p>\max(sq,cnq)$. Generators with $j+h\ge s$ have
+weight at least $pP$, outside both ranges of interest.
+For each slot $j$ the top remaining digit has $j+h=s-1$.
+In one channel algebra $B_i$ impose in addition the $q$th power
+relations on the top digits, obtaining $C_i$. In $C_i$ all
+remaining monomials with lower exponents below $p$ and top
+exponents below $q$ occur. The total weight in slot $j$ is at
+most
+\[
+      \sum_{h<s-1-j}(p-1)p^{j+h}+(q-1)P=qP-p^j.
+\]
+The kernel of $B_i\to C_i$ starts at weight $qP$. Filter this
+kernel by degree at least $d$, with successive quotients killed
+by every positive-degree channel generator. In the tensor product
+use the filtrations one channel at a time. These are submodule
+filtrations since each input generator acts by a sum of individual
+channel multiplications. Choosing bases on the kernel layers gives
+pieces
+\[
+       \bigotimes_{i\in I'} C_i
+       \quad\text{with degree shift at least }(n-|I'|)qP .
+\]
+A piece contributing through $D_{\rm pol}$ deletes at most $cn$
+rows. Freeness through the cutoff passes from the successive
+pieces to the whole module. In a short exact sequence, lift
+generators from the quotient and adjoin generators for the
+submodule. Projecting any relation to the quotient and then
+testing it in the submodule proves uniqueness, and the same two
+steps give spanning. This is induction on a finite filtration.
+
+On the surviving rows the input algebra and module now factor
+separately by $(j,h)$. For each weight below $P$ complete the
+independent columns to a basis. The corresponding invertible
+linear change preserves the ideal of $p$th powers in
+characteristic $p$, so the monomials in the complementary
+variables give a free basis. For weight $P$, only ordinary
+degrees through $\lfloor cnq\rfloor<p$ contribute. The source
+$p$th power relations have no effect in that range and
+Lemma~\ref{pol:koszul} handles the target $q$th powers. Tensoring
+these bases gives freeness in the required range because the
+gradings are nonnegative. This proves the proposition after
+undoing the two specializations.
+\end{proof}
+
+All matrices in this proof can be formed from bounded
+monomial lists. In particular the exceptional primes in
+Lemma~\ref{pol:koszul} are excluded using data independent
+of $p$. The two later specializations operate at the given
+$p$, with only number-coded polynomial arithmetic over a
+rational function field.
+
+For each label $i\in I\cup\{*\}$ put
+$y_{ij}=(\mathcal A z_i)_j$ as an integer. We use
+\begin{equation}\label{tr:ysizes}
+          |y_{*j}|\le e^{3H/k},\qquad
+          |y_{ij}|\le\exp(e^{-389X}H)\quad(i\in I),
+\end{equation}
+and $y_{ij}\equiv y_{*j}\pmod{\ell^s}$ for $i=\ell$.
+Here and below the numerical bounds deferred to
+\S\ref{sec:thresholds} include $q\ge2$ and
+$\gamma nq\le T\le2\gamma nq$. In particular $C_*TP\le cnqP$.
+Apply $\mathcal T$ entrywise to $G$. It commutes with right
+multiplication by constant matrices. Setting $Z=z_i$ in
+\eqref{pol:eq} shows that \eqref{obs:cert} holds on jets of
+the same order at the signed sums, with arbitrary $n$-tuples
+of increments, since $\mathcal T$ is graded and preserves
+constants.
+
+\subsection{Matrices and two gradings}
+
+An integer shift $t$ in a Witt vector is sensitive to $t\bmod
+p^s$, whereas evaluation of a polynomial in one ordinary variable
+over $\F_p$ sees only $t\bmod p$. We use matrices in order to
+keep the former distinction at the center while interpolating
+the simplest moves by the latter rule.
+
+A \emph{mask} is an upper unitriangular matrix of size $s+1$.
+Write $E_{ij}$ for a matrix unit and let
+$\iota(y)=I+yE_{1,s+1}$. This is central. An entry in position
+$(i,j)$, $i<j$, has step $w=j-i$. Integer masks can be mapped
+to matrices over $W_s(\F_p)$ by the integer map. Work also with
+slots in a polynomial ring over $\F_p$ so that increments are
+formal.
+
+Let $I_w$ be the vectors with slots $0,\ldots,w-1$ zero, taking
+$I_w=0$ for $w\ge s$. The masks whose step-$w$ entries belong
+to $I_w$ form a subgroup $\mathcal U$. Indeed $I_w$ is closed
+under adding and negating, and $I_u I_v\subset I_{u+v}$ by
+\eqref{wt:pure}. Apply the matrix product formula and the finite
+geometric series for inversion. A \emph{normal form} allows
+only slots $0,\ldots,w-1$ at step $w$. Write $\mathcal N$ for this
+coordinate space. Every mask admits a unique factorization
+\[
+           g=N(g)h,\qquad N(g)\in\mathcal N,\quad h\in\mathcal U .
+\]
+Writing $L=N(g)$, solve in increasing steps by splitting
+\[
+                 g_{ij}-\sum_{i<k<j}L_{ik}h_{kj}
+\]
+at slot $j-i$ into $L_{ij}$ and $h_{ij}$. Disjoint slot lists
+add by concatenation of their nonzero coordinates, by the
+pure-slot expansion. In particular $N(gN(g'))=N(gg')$ and
+$L\mapsto N(gL)$ is a left group action. Central multiplication
+$\iota(y)L$ preserves normal form and adds the full $y$ to the
+central entry. On the other hand, for $e(t)=I+tE_{i,i+1}$,
+$N(ge(t))$ depends on $t$ only through its base, since two such
+arguments differ on the right by an element of $\mathcal U$
+when the bases agree. The representative $g$ in this assertion
+is fixed.
+
+For slot $j$ at step $w$ use the weights
+\[
+           wp^j\quad\text{for degree on the matrix},
+   \qquad p^j\quad\text{for order in increments}.
+\]
+We call the former the step-weighted degree.
+The factorization is polynomial and homogeneous in the first
+grading. Slots of products at steps $u,v$ have degree
+$(u+v)p^j$ by bihomogeneity, and sums and slot splitting
+respect it. In the second grading a slot of index $j$ in the
+normal form of an increment at the identity has order at least
+$p^j$. Each product has that much weight from each increment
+factor. The same lower bound holds under conjugation of an
+increment by a fixed mask, since $g(I+X)g^{-1}=I+gXg^{-1}$
+is Witt-linear off the diagonal in $X$. Coefficients may
+depend on other parameters of nonnegative increment weight.
+
+\subsection{Common coordinates for spaces of jets}
+
+Let $V$ be the dual of the space of polynomials on $\mathcal N$ of
+step-weighted degree at most $L_0qP$, over $\F_p$. Its dimension
+is denoted by $d_V$. For $0<\alpha<1$ and a mask $g$ the
+\emph{packet} at $g$ is the subspace
+\[
+ \mathcal B_g(\alpha)=
+ \spn\big\{f\mapsto [\Delta^u]f(N(g\Delta)):
+                       \wt(u)\le\alpha qP\big\}
+                  \subset V
+\]
+where $\Delta$ is in normal form and $\wt$ is increment weight.
+Write $\mathcal B_g=\mathcal B_g(a)$ and let $b(\alpha)$ be the
+number of monomials on $\mathcal N$ with increment weight at most
+$\alpha qP$, with $b=b(a)$. A single projection will serve all
+the masks,
+\[
+          \pi:V\longrightarrow\F_p^b,\qquad
+          v\longmapsto(\langle v,M\rangle)_{\wt(M)\le aqP}.
+\]
+All the testing monomials belong to the defining polynomial
+space of $V$, since $sa<L_0$.
+
+\begin{lemma}\label{pol:packet}
+Full mask increments give the same packet, which depends only
+on $N(g)$, and left translation by $g'$ gives an isomorphism
+from $\mathcal B_g(\alpha)$ to $\mathcal B_{g'g}(\alpha)$.
+The packet has dimension $b(\alpha)$ and $\pi$ maps
+$\mathcal B_g$ isomorphically to $\F_p^b$. Write its inverse
+with this image as $F_g:\F_p^b\to V$.
+\end{lemma}
+
+\begin{proof}
+For a full increment first take its normal form. The lower
+bound for orders shows that each new extraction uses only
+the prescribed normal-form extractions. Conversely specialize
+the extra slots to zero. If $h\in\mathcal U$, use
+$N(gh\Delta)=N(g(h\Delta h^{-1}))$ and conjugation in both
+directions. Dualizing $f(L)\mapsto f(N(g'L))$ gives the
+translation assertion by composition. This map preserves
+the degree cutoff and has inverse using $(g')^{-1}$.
+
+On each monomial $M$ the substitution $L\mapsto N(gL)$ gives
+$M$ plus terms of smaller step-weighted degree in $L$.
+In fact setting $g=I$ gives $M$ and every term using an
+off-diagonal slot of $g$ has lower degree in $L$ by
+homogeneity. The pairing of the displayed packet generators
+with monomials of increment weight through $\alpha qP$ is
+therefore a principal submatrix of a unitriangular matrix.
+Such a submatrix remains unitriangular, proving both assertions.
+\end{proof}
+
+We record a finite form of the monomial count. For positive
+integer weights $c_j$ on $l$ variables the number $b_R$ of
+monomials of weight at most $R\ge0$ satisfies
+\begin{equation}\label{pol:count}
+       \frac{R^l}{l!\prod_j c_j}
+       \le b_R\le
+       \frac{(R+\sum_j c_j)^l}{l!\prod_j c_j}.
+\end{equation}
+Indeed there are $\binom{\lfloor R\rfloor+l}{l}$ nonnegative
+tuples $y$ with sum at most $R$, by inserting separators and
+a slack coordinate. Map them to exponent lists by
+$x_j=\lfloor y_j/c_j\rfloor$. Every fibre has size at most
+$\prod c_j$. In reverse, to each allowed $x$ attach all
+$y_j=c_jx_j+h_j$, $0\le h_j<c_j$. These disjoint lists have
+sum bounded by $R+\sum_j c_j-l$. The same binomial count
+in each direction yields \eqref{pol:count} by bounding each
+of the $l$ factors in the numerator.
+
+There are $\sum_{w=1}^s w(s+1-w)=W_0$ available slots, with
+increment weights of sum at most $W_0P$. The step-weighted
+degree dominates increment weight. Thus for $q\ge W_0$,
+$0\le\sigma\le1/4$,
+\begin{equation}\label{pol:ratios}
+    \frac{d_V}{b}\le
+      \left(\frac{L_0+W_0/q}{a}\right)^{W_0}\le C_{\rm dim},
+    \qquad
+    \frac{b(a+\sigma)}b
+       \le\left(1+\frac{\sigma+W_0/q}{a}\right)^{W_0}.
+\end{equation}
+Also $d_V\le(1+L_0qP)^{W_0}$, polynomial in $p$ for the fixed
+data.
+
+\subsection{The decoder}
+
+For real $L>0$ let $\cX_L$ consist of integer masks whose
+step-$w$ entries have absolute value at most $e^{wL}$.
+Use the alphabets $\cX_{L_-},\cX_{L_+}$ of respective sizes
+$m_-,m_+$. By counting independently,
+\[
+        \log\#\cX_L\le W_0L+s^2\log3,\qquad
+        \log m_-\le B,\quad \log m_+\le C_{\rm mask} B .
+\]
+Put $\tau_{ij}=\iota(y_{ij})$. For input symbols $\alpha$ and
+output symbols $\delta_j$ take the sections of $\pi$
+\[
+              F^-_\alpha=F_\alpha,\qquad
+              F^+_{ij,\delta_j}=F_{\tau_{ij}\delta_j}.
+\]
+For a tuple $\delta=(\delta_1,\ldots,\delta_n)$ put
+$\mathcal G_{i,\delta}\subseteq V^{\otimes n}$ equal to the
+span of pure tensors whose $j$th factor belongs to
+$\im F^+_{ij,\delta_j}$ except in a set of at most $\beta n$ positions.
+
+\begin{lemma}\label{pol:decoder}
+For each output tuple $\delta$ there is a single linear map
+\[
+ \mathcal D_\delta: V^{\otimes n}\otimes\F_p^r
+                \longrightarrow(\F_p^b)^{\otimes n}\otimes\F_p^d
+\]
+satisfying, for all $x\in\F_p^d$,
+\begin{equation}\label{tr:decode}
+\begin{aligned}
+ \mathcal D_\delta(v\otimes S_1x)&=\pi^{\otimes n}(v)\otimes x
+                     &&(v\in\mathcal G_{*,\delta}),\\
+ \mathcal D_\delta(v\otimes D_ix)&=0
+                     &&(i\in I,\ v\in\mathcal G_{i,\delta}).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $L_j$ be independent normal forms. In channel $j$ of
+$\mathcal T G$ substitute the central entry of $N(\delta_j^{-1}L_j)$,
+calling the resulting matrix $G_\delta$. At
+$L_j=N(\tau_{ij}\delta_j\Delta_j)$ the entry substituted is the
+Witt sum of $y_{ij}$ and the central increment, by the group action
+and centrality. Thus $G_\delta$ satisfies the identities on the
+required jets in all the $\Delta_j$.
+
+For each product $M$ of testing monomials indexing $\pi^{\otimes n}$
+use the coordinate
+\[
+       \big(\mathcal D_\delta(v\otimes u)\big)_M
+                   =\langle v,M G_\delta\rangle u ,
+              \qquad u\in\F_p^r ,
+\]
+pairing entrywise. Slot $h$ of the substituted entry has degree
+at most $sp^h$ in the matrix grading. Thus the products paired
+have degree at most $(s^2+sa)qP\le L_0qP$ in each channel.
+
+At an unrestricted position every functional in $V$ is a linear
+combination of the extractions at $\tau_{ij}\delta_j$ through
+increment weight $L_0qP$, by invertibility of translation on the
+defining polynomial space and dominance of the step-weighted
+degree. At the remaining positions one needs only weight $aqP$.
+The total is at most
+\[
+                (a+\beta L_0)nqP\le \rho TP/2 .
+\]
+Hence multiplying the helper identity by $M$ and extracting gives
+zero. At the target, $G_\delta S_1$ can be replaced by $I_d$
+on the same jets. The output at $M$ is then
+$\langle v,M\rangle x$, as required.
+\end{proof}
+
+% ===== transport.tex =====
+\section{Rational changes of coordinates at the simulation primes}
+\label{sec:transport}
+
+We next construct the changes of coordinates on the characteristic
+zero side. The size of each one will be fixed before the certificate
+prime is chosen. We detail the interpolation and repair argument of
+\cite[\S7]{W} and \cite[\S4]{V} with simultaneous bounds.
+
+For a family $\mathfrak R$ of rational matrices put
+\[
+ \mathcal L(\mathfrak R)=\sum_v \log^+\max_{R\in\mathfrak R}\|R\|_v ,
+ \qquad
+ \log^+x=\max(0,\log x)\quad(x>0),\qquad \log^+0=0.
+\]
+We suppress braces on singletons. In $\mathcal L_{\rm row}$ use
+the largest absolute row sum at infinity in place of the maximum
+entry. This majorizes $\mathcal L$ and is subadditive on products
+by the row bound and the finite-place ultrametric inequality.
+For products varying in a family this assertion uses the maximum
+over all choices \emph{at each place of each layer}. Repetition
+on a block diagonal and permutations of rows and columns preserve
+the bound. Denote $h=TH$.
+
+\begin{proposition}\label{tr:transport}
+There is an integer $D$ with $\log D\le H$, and there are two
+maps $m^\pm:\{1,\ldots,D\}\to\cX_{L_\pm}$, each with all fibres
+of the same size. There are $R_{ij}\in\GL_D(\Q)$ for all labels
+$i$ and all channels $j$, integral at every simulation prime,
+such that
+\begin{gather}
+ R_{ij}\equiv R_{*j}\pmod{\ell^{b_{\rm sim}}}
+                     \qquad(i=\ell\in I),\label{tr:congruence}\\
+ \sum_j\mathcal L(R_{*j})\le\zeta h/4,\qquad
+ \sum_j\mathcal L(\{R_{ij}:i\in I\})\le e^{-200X}h .
+ \label{tr:heights}
+\end{gather}
+Here and below congruences of rationals use denominators prime to
+the modulus. Use $m^-$ for columns and $m^+$ for rows. Take the
+block diagonals $\mathbf F^-$ and $\mathbf F^+_{ij}$ with blocks
+$F^-_{m^-(x)}$ and $F^+_{ij,m^+(y)}$ on columns $x$ and rows $y$
+respectively. For all sufficiently large $p$ the discrepancy
+over $\F_p$ has a decomposition
+\begin{equation}\label{tr:errors}
+\begin{gathered}
+ \Delta_{ij}=(R_{ij}\otimes I_V)\mathbf F^-
+            -\mathbf F^+_{ij}(R_{ij}\otimes I_b)=E_{ij}+E'_{ij},\\
+ \codim\bigcap_{i\in I\cup\{*\}}\ker E_{ij}\le e^{-\lambda B}Db,
+          \qquad \rank E'_{ij}\le e^{-\kappa B}Db .
+\end{gathered}
+\end{equation}
+\end{proposition}
+
+\subsection{Cost in rank}
+
+Use lists of masks over $\Z$ and invertible rational matrices
+acting on their indices. A transport $R$ of length $D'$ takes a
+list $x=(g_u)$ to $y=(g'_v)$. At $p$ large enough for invertible
+reduction put
+\[
+ \Delta_{y,x}(R)=\big[R_{vu}(F_{g_u}-F_{g'_v})\big]_{v,u},\qquad
+ \text{leakage}=\frac{\rank\Delta_{y,x}(R)}{D'b}.
+\]
+The subtraction takes place in the common packet coordinates.
+Leakage of a product is bounded by the sum by the identity
+\begin{equation}\label{tr:compose}
+ \Delta_{z,x}(SR)=(S\otimes I_V)\Delta_{y,x}(R)
+                         +\Delta_{z,y}(S)(R\otimes I_b).
+\end{equation}
+Put $U_x=\bigoplus_u\mathcal B_{g_u}$ and similarly for $y$.
+The nullity is exactly
+$\dim((R\otimes I_V)U_x\cap U_y)$. Indeed apply the input
+sections followed by $R\otimes I_V$. If the result belongs to
+$U_y$ then applying $\pi$ in each output block determines the
+only possible coordinates, which are $R\otimes I_b$ applied to
+the inputs. This proves the equality. Hence leakage is unchanged
+on inversion or on left translating both lists by one mask,
+using Lemma~\ref{pol:packet}. Equivariance of the projection
+itself is unnecessary.
+
+A block diagonal gives a length-weighted average of the
+leakages. For a permutation only mismatched masks can contribute,
+at most $b$ per mismatch. Thus we may specify a list by a law
+with rational masses, use equal repetitions, and match identical
+entries by permutation as far as possible. All matchings are made
+on \emph{integer} masks. A partial injection matching all but a
+fraction $\delta$ of entries can always be completed with leakage
+at most $\delta$. The finite procedures here include ordering and
+enumerating lists of the displayed cardinalities. The same
+permutations work after any reduction.
+
+\subsection{Dividing the degree on a line}
+
+Fix $e(t)=I+tE_{i,i+1}$ and an integer mask $g$. For $x\in\F_p$
+write $\mathcal B_{ge(x)}$ using any lift of $x$ to the Witt
+ring. This is well defined by the normal form and
+Lemma~\ref{pol:packet}.
+
+\begin{lemma}\label{tr:line}
+Given $t\in\F_p$ and $v_0\in\mathcal B_{ge(t)}$, there is a
+$V$-valued polynomial $w$ of ordinary degree at most $L_0q$ with
+$w(t)=v_0$ and
+\[
+ [u^h]w(x+u)\in\mathcal B_{ge(x)}\big(a+(h+1)/q\big)
+ \quad (x\in\F_p,\ h\ge0,\ (h+1)/q\le1/4).
+\]
+\end{lemma}
+
+\begin{proof}
+Using the lift $[T']$ of a formal variable, form the vector
+polynomials
+\[
+     f\longmapsto [\Delta^I] f(N(ge([T'])\Delta)),
+                         \qquad\wt(I)\le aqP .
+\]
+Their degrees in $T'$ are at most $L_0qP$, since $T'$ occurs
+at step one in the base slot. Take a linear combination $v(T')$
+with value $v_0$ at $t$. For any $x\in\F_p$ write
+\[
+    e([x+u])=e([x])e([u])h_u,\qquad
+    h_u=e([x+u]-[x]-[u])\in\mathcal U .
+\]
+The extra slots of $h_u$ can contain low powers of $u$. Move
+$h_u$ through $\Delta$ by conjugation and discard the final
+right factor in $\mathcal U$. The full increment after $ge([x])$
+is now $e([u])h_u\Delta h_u^{-1}$. The conjugation bound gives
+order at least $p^j$ in the slots of $\Delta$ alone for each
+slot $j$ of the conjugated increment. Including $u$ with
+weight one gives the same bound after multiplication by $e([u])$.
+Thus $[u^d]v(x+u)$ lies in the packet of aperture $a+d/(qP)$
+for $0\le d\le qP/4$, by the full-increment description.
+
+Set $A(T')=(T'-t)^{P-1}v(T')$ and take only the exponent class
+$P-1$,
+\[
+             w(Z)=\sum_{h\ge0}[{T'}^{hP+P-1}]A(T')\,Z^h .
+\]
+Its degree is at most $L_0q$. Since $(x+u)^P=x+u^P$, expansion
+in classes $A(T')=\sum_{i<P}{T'}^i A_i({T'}^P)$ shows that
+\[
+            [u^h]w(x+u)=[u^{hP+P-1}]A(x+u).
+\]
+At $x=t,h=0$ this is $v_0$. In general only orders $hP$ through
+$(h+1)P-1$ of $v$ enter. The preceding aperture bound proves
+the assertion.
+\end{proof}
+
+\subsection{Interpolation and a correction at one prime}
+
+For each interpolation layer use
+\begin{equation}\label{tr:inter-parameters}
+ \frac{W_0}{q}\le\sigma\le\frac14,\quad
+ 2W_0\sigma\le a,\quad
+ \nu=\lfloor\sigma q\rfloor,\quad
+ m=\left\lceil\frac{L_0 q}{\sigma\nu}\right\rceil .
+\end{equation}
+Consequently $\nu\ge\sigma q/2$, $m\le3L_0/\sigma^2$ and
+$m\nu\le3L_0q/\sigma$. Write $C_a=2+8W_0/a$.
+The map $\Phi$ samples a polynomial $f$ of degree below $m\nu$
+at nodes $j=0,\ldots,m-1$, taking $[U^h]f(j+U)$ for
+$0\le h<\nu$. It is invertible over $\Q$ and in characteristic
+$p>m$, since vanishing of all samples implies divisibility by
+the product of the relatively prime $(X'-j)^\nu$, of degree
+$m\nu$. Define
+\[
+ R_t=\Phi\big(f(X')\mapsto f(X'+t)\big)\Phi^{-1}.
+\]
+Its inverse is $R_{-t}$. Its entries are polynomials in $t$
+integral at all primes greater than $m$. In particular for each
+integer $t$ reduction after specialization agrees with sampling
+in the prime field.
+
+\begin{lemma}\label{tr:ordinary}
+Use $R_t$ from $ge(j)$ to $ge(t+j)$ with $\nu$ copies at each
+node. Its leakage is at most $C_a\sigma$. The joint row height
+of any blocks with these parameters and $|t|\le S$ is at most
+$10m\nu\log(2+m+S)$.
+\end{lemma}
+
+\begin{proof}
+Enlarge the packets at both ends to aperture $a+\sigma$.
+Use $m'=m-\lceil L_0 q/\nu\rceil$ of the nodes to prescribe
+inputs. For each such node choose a basis of its initial packet.
+For each basis vector use Lemma~\ref{tr:line} to give it as a
+polynomial value at that node. Multiply this polynomial in turn
+by the $\,\nu$ scalar polynomials of degree below $m'\nu$
+having just one sample equal to 1 and the others zero on the
+first $m'$ nodes, with the nonzero sample at the chosen node.
+Each product has degree below $m\nu$. At both sets of nodes
+all samples are in the enlarged packets by the product formula
+for Taylor coefficients and $\nu/q\le\sigma$. The $m'\nu b$
+input columns are independent. On the first $m'$ nodes different
+nodes are separated, and at the chosen node the first nonzero
+coefficient is the prescribed basis vector at the indicated
+order. This gives a triangular test for independence. The
+corresponding outputs are the images under $R_t\otimes I_V$,
+so the intersection for the enlarged spaces has dimension
+at least $m'\nu b$. Restricting back to the initial packets
+loses at most $m\nu(b(a+\sigma)-b)$ dimensions on each side.
+The reserved fraction is at most $\sigma+1/m\le2\sigma$ and
+\eqref{pol:ratios} gives
+\[
+       b(a+\sigma)/b-1\le \exp(2W_0\sigma/a)-1
+                              \le 4 W_0\sigma/a .
+\]
+Here $e^z-1\le2z$ on $[0,1]$ by the series. This proves the
+rank estimate.
+
+The scalar polynomial for a single sample at node $j$, order $h$,
+on all $m$ nodes is
+\[
+  Q_j(X')\left.\left(U^h/Q_j(j+U)\bmod U^\nu\right)\right|_{U=X'-j},
+   \qquad Q_j(X')=\prod_{0\le i<m,\ i\ne j}
+                           \left(\frac{X'-i}{j-i}\right)^\nu .
+\]
+Indeed the residues modulo each $(X'-i)^\nu$ give its samples,
+and its degree is below $m\nu$. A common denominator is
+$(m!)^{2\nu}$. One factor $(m!)^\nu$ handles $Q_j$ since
+$j!(m-1-j)!$ divides $m!$. In the truncated inverse a term of
+degree $d$ has denominator dividing $(m!)^d$, by expanding
+$\prod_{i\ne j}(1+U/(j-i))^{-\nu}$. The sum of absolute
+coefficients of the displayed polynomial is at most
+\[
+                    (m+1)^{(m+1)\nu}4^{m\nu}.
+\]
+Indeed $Q_j$ costs at most $(m+1)^{m\nu}$, each inverse factor
+at most $4^\nu$ by summing $\binom{\nu+d-1}{d}$ for $d<\nu$,
+and substituting $X'-j$ in the remainder costs at most
+$(m+1)^\nu$. Sampling at $j'+t$ costs at most
+$(2+m+S)^{m\nu}$, also if we keep a formal increment of $t$
+and count its coefficients. Taking row sums costs $m\nu$.
+At the finite places the common denominator costs at most
+$2\nu\log(m!)$ in the sum, irrespective of the number of
+blocks. Using $\log(m!)\le m\log m$ and $\log(m\nu)\le m\nu$
+gives the stated bound.
+\end{proof}
+
+The next operation replaces a large shift $t_0$ by a much smaller
+one $t$ at a helper. It must keep the old matrix modulo a large
+prime power even though the new shift need only agree to first
+order there.
+
+\begin{lemma}\label{tr:correct}
+Suppose $\sigma\ge e^{-X}$, all simulation primes exceed $m$,
+and $t\equiv t_0\bmod\ell$ at the assigned simulation prime.
+Put $b_s=b_{\rm sim}$ and take
+\[
+ c_u\in[0,\ell^{b_s})\cap\Z,\qquad
+ c_u\equiv(t_0-t)^u\pmod{\ell^{b_s}},\qquad
+ \widetilde R_t=\sum_{0\le u<b_s}c_u[Z^u]R_{t+Z}.
+\]
+This matrix is invertible over $\Q$, integral at all simulation
+primes and congruent to $R_{t_0}$ modulo $\ell^{b_s}$. Used
+between the lists for $R_t$, its leakage is at most
+$C_a\sigma+e^{-8X}$. For fixed $m,\nu$ and $|t|\le S$, the joint
+row height of all these blocks, even with different $\ell,t_0$,
+is at most
+\begin{equation}\label{tr:correct-height}
+         30m\nu\log(2+m+S)+b_s e^{-399X}H .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In monomial coordinates the operator on $f$ is
+$\sum c_u[Z^u]f(X'+t+Z)$, unitriangular since $c_0=1$.
+The denominators are as in Lemma~\ref{tr:ordinary}. Evaluating
+the full Taylor sum at $Z=t_0-t$ gives the congruence because
+orders at least $b_s$ vanish modulo $\ell^{b_s}$. The coefficient
+bound in that lemma, with the extra increment, applies before
+pairing with the $c_u$. The pairing costs at most $\ell^{b_s}$
+at infinity and preserves the common denominator. This proves
+\eqref{tr:correct-height}.
+
+In the row for order $h$ at node $j$, the $u$th coefficient
+of $R_{t+Z}$ is $\binom{h+u}{u}$ times the row for order $h+u$
+of $R_t$ if $h+u<\nu$, by taking $[U^h Z^u]$ in
+$f(j+t+U+Z)$. The output packet is constant over the orders
+at a node. Hence the identical row relation holds in the
+discrepancy matrix, taking block rows. Apart from the last
+$b_s$ orders at each node the new rows lie in the old row
+space. The possible additional rank is at most $mb_s d_V$,
+whose normalized contribution is at most
+\begin{equation}\label{tr:extra}
+                       C_{\rm dim}b_s/\nu\le e^{-8X}
+\end{equation}
+by \S\ref{sec:thresholds}.
+\end{proof}
+
+\subsection{Expansion of a mask box}
+
+Write $\mu_L$ for the uniform law on $\cX_L$.
+If the absolute entries of an integer mask $v$ at step $w$ are
+at most $\xi e^{wL}$, either left or right multiplication by $v$
+takes at most a fraction $2s^3\xi$ out of $\cX_L$. In fact the
+movement of one coordinate is at most $s\xi e^{wL}$ by matrix
+multiplication, and integral. The two boundary strips of width
+$\lfloor s\xi e^{wL}\rfloor$ cost a fraction at most $2s\xi$
+for that coordinate. Sum over at most $s^2$ entries. Since the
+map is injective this gives a permutation with that mismatch
+bound whenever we compare the two uniform lists.
+
+Take $L_*\in\{L_-,L_+\}$. Use grid points $r_0^jL_*$ for
+$j\ge0$. We describe expansion from a grid point to a later
+one $L_{\rm fin}\le20H$. For every step $L\to r_0L$ along
+the path, use
+\begin{equation}\label{tr:sigma}
+      \sigma_L=e^{-L/32}+e^{-L_*/32}\sqrt{L/L_{\rm fin}}+\eta .
+\end{equation}
+Here $\eta=0$, or $\eta=e^{-X}$ when there are at most
+$500X/\log r_0$ steps. The latter case will allow corrections
+to the interpolation. We check \eqref{tr:inter-parameters}
+uniformly in \S\ref{sec:thresholds}.
+
+Take independent uniform $g\in\cX_L$, $u\in\cX_{r_0L}$.
+The first goal is to pass from the list of $g$ to that of
+$gu$. Each $u$ is a word of at most $U_s$ elementary moves
+$e(t)$ with $|t|\le M'=\lceil e^{r_0L}\rceil$. To prove this,
+multiply the individual one-entry masks in decreasing row order.
+All cross terms vanish. For a step-$w$ entry of absolute value at
+most $(M')^w$, take $w-1$ digits in base $M'$ and the remaining
+quotient. Restoring signs and padding by ones gives a sum of at
+most $w$ products of $w$ integers of size at most $M'$. Use
+\begin{equation}\label{tr:comm}
+       [I+xE_{ij},I+yE_{jk}]=I+xyE_{ik},\qquad i<j<k,
+\end{equation}
+where $[g,h]=ghg^{-1}h^{-1}$. This is direct multiplication.
+A product of $w$ integers on consecutive steps uses length
+$l_1=1$, $l_w=2l_{w-1}+2\le3\cdot2^{w-1}$. Summing gives the
+stated allowance $U_s$. Pad by zero shifts. By expanding the
+product, entries of a prefix $F$ and of $F^{-1}$ at step $w$
+are bounded by $(2U_s)^we^{wr_0L}$.
+
+Suppose $F$ is followed by $e(t)$ in this word. Use the list
+indexed by $(g,u,j,h')$ with $0\le j<m$, $0\le h'<\nu$,
+taking \eqref{tr:inter-parameters} with $\sigma=\sigma_L$.
+Before and after the move the masks ignore $j,h'$. Insert
+and remove the offsets by permutations to perform
+\[
+       gF\ \longrightarrow\ gFe(j)\
+           \xrightarrow{\,R_t\,} gFe(j+t)\
+              \longrightarrow\ gFe(t).
+\]
+The central map uses one full block for each $g,u$. For fixed
+$u,j$ pair the offset list at $g$ to the unshifted one at
+$g'=gFe(j)F^{-1}$ whenever $g'$ is in the box. This matches
+both ends since $e(j)e(t)=e(j+t)$. In $Fe(j)F^{-1}-I$ the
+two factors flanking the matrix unit have total step $w-1$
+at step $w$. Dividing the resulting bound by $e^{wL}$ gives
+\[
+ m(2U_s)^{w-1}e^{(-1+(w-1)/(8s))L}
+         \le \xi_L:=3L_0(2U_s)^s e^{-13L/16},
+\]
+since $m\le3L_0/\sigma_L^2\le3L_0 e^{L/16}$. Complete the pairings
+to permutations. The next move starts with exactly the desired
+unshifted list. Finally pair $gu$ to a uniform larger mask by
+conditioning on $g$ and using the same box estimate on $u$ with
+$\xi=e^{-L/(8s)}$. Thus the step has leakage at most
+\begin{equation}\label{tr:cost-step}
+ U_s\big(C_a\sigma_L+4s^3\xi_L\big)+2s^3 e^{-L/(8s)} .
+\end{equation}
+The row height in either direction is at most
+$90 L_0 U_s q L/\sigma_L$ by Lemma~\ref{tr:ordinary} and
+$\log(2+m+M')\le3L$.
+
+Use for the length along the whole path the product, over
+steps, of
+\begin{equation}\label{tr:length}
+                    \#\cX_L\,\#\cX_{r_0L}\,m\nu .
+\end{equation}
+Each step can be repeated to this common length. At the joints
+a permutation matches identical entries since the two laws
+agree. The reverse path uses the same length. For a path of
+zero steps take the identity on the initial box. With $j_0$ the
+number of steps the total bounds are
+\begin{align}
+ \text{leakage}\ \le{}&
+ U_s C_a\big((2+(\sqrt{r_0}-1)^{-1})e^{-L_*/32}
+                  +j_0\eta\big) \notag\\
+ &\qquad+8s^3U_s\xi_{L_*}+4s^3e^{-L_*/(8s)}
+       \le e^{-L_*/(64s)}, \label{tr:cost-path}\\
+ \mathcal L_{\rm row}\ \le{}&
+                    C_s e^{L_*/32} qL_{\rm fin} .\label{tr:cost-price}
+\end{align}
+Indeed $\sum_L\sqrt{L/L_{\rm fin}}\le(\sqrt{r_0}-1)^{-1}$
+by the geometric sum, and
+$L/\sigma_L\le e^{L_*/32}L_{\rm fin}\sqrt{L/L_{\rm fin}}$.
+Each exponential sum in $L$ is bounded by twice its first term
+as checked in \S\ref{sec:thresholds}, which also verifies the
+last inequality of \eqref{tr:cost-path}. Keeping the square-root
+term permits arbitrarily long paths without an extra factor of
+their length in \eqref{tr:cost-price}.
+
+\subsection{The central move and the extra index}
+
+Fix a channel $j$ and abbreviate $\tau_i=\iota(y_{ij})$.
+We will go from $\mu_{L_-}$ to $\tau_i\mu_{L_+}$, the latter
+notation denoting left translation. First expand from $L_-$ to
+$L_+$ by a common matrix $P_0$, with $L_*=L_-$ and $\eta=0$.
+On the grid starting at $L_+$ take $L_{\rm sk},L_b,L_{\rm end}$
+to be the first points at least
+\[
+                 e^{-388X}H,\qquad e^{-300X}H,\qquad 10H/k ,
+\]
+respectively. They lie in this order with $L_{\rm sk}\le L_b/2$.
+
+The part of the target path called the skeleton starts at
+$\mu_{L_{\rm sk}}$. Expand to $\mu_{L_{\rm end}}$ with
+$L_*=L_+$ and $\eta=e^{-X}$. Match to
+$\tau_*\mu_{L_{\rm end}}$ by a permutation, and reverse the
+expansion with masks translated by $\tau_*$. Only the central
+entry changes in the matching, so \eqref{tr:ysizes} bounds
+the mismatch fraction by
+\[
+           \frac{|y_{*j}|}{2\lfloor e^{sL_{\rm end}}\rfloor+1}
+                      \le e^{-(10s-3)H/k}.
+\]
+Use the same indexing of the small box at both endpoints,
+before translation. The output has law
+$\tau_*\mu_{L_{\rm sk}}$.
+
+To make room for repairs, adjoin a uniform index
+$h'\in\cX_{L_b}$ and in each copy left translate the whole
+skeleton by $h'$. For independent $h',g$ of laws
+$\mu_{L_b},\mu_{L_{\rm sk}}$ denote the law of $h'g$ by
+$\omega$. The remaining route after $P_0$ is
+\begin{equation}\label{tr:route}
+ \mu_{L_+}\longrightarrow\mu_{L_b}\longrightarrow\omega
+    \xrightarrow{\ \rm middle\ }\tau_i\omega
+     \longrightarrow\tau_i\mu_{L_b}
+        \longrightarrow\tau_i\mu_{L_+}.
+\end{equation}
+The outer two arrows are the ordinary expansion with
+$L_*=L_+$, $\eta=0$ and its translated inverse. The adjacent
+arrows are permutations of mismatch fraction at most
+$2s^3e^{-L_b/2}$ each, by conditioning on $g$ and using
+$L_{\rm sk}\le L_b/2$. These four arrows can have exactly the
+same matrices for every label, ordering the outputs before
+applying $\tau_i$. At the target, the middle arrow is the
+buffered skeleton, since $\tau_*$ commutes with every $h'$.
+
+\subsection{Repairing a permutation at a helper}
+
+Write the skeleton before buffering as alternating layers of
+permutations and interpolations, beginning and ending with
+permutations. Insert identities as needed and compose successive
+permutations, paying at most the sum of mismatch fractions.
+A reverse block is a forward block starting at $ge(t)$ with
+shift $-t$.
+
+Fix $i=\ell\in I$. In each interpolation block of this channel
+reduce the off-diagonal entries of its starting mask and its
+shift to integers in $[0,\ell^s)$, retaining the direction, nodes
+and orders. The lists at both ends of that block agree entrywise
+modulo $\ell^s$ with the old ones. Use Lemma~\ref{tr:correct}
+with $t_0$ the old shift and $t$ its reduction. This gives
+the required matrix congruence modulo $\ell^{b_s}$, even after
+repetition over $h'$. Prescribe at the two outer ends of the
+skeleton the original small-box list and the same list translated
+by $\tau_i$. These agree modulo $\ell^s$ with the target lists
+by \eqref{obs:sim}.
+
+For each edge in a permutation layer let $u,v$ be the new masks
+on the two sides before buffering. We distinguish two cases.
+If the old edge mismatched masks, use just the old permutation
+on this edge. The previously charged mismatch covers it.
+Otherwise $u\equiv v\pmod{\ell^s}$. For this edge we must go
+from $(h'u)_{h'}$ to $(h'v)_{h'}$ by a matrix congruent to
+the identity modulo $\ell^{b_s}$ on the added indices.
+
+The off-diagonal entries of $u^{-1}v$ are divisible by $\ell^s$.
+Factor into one-entry masks as before, but now write a step-$w$
+entry $a'$ as the product of $w-1$ copies of $\ell$ and
+$a'/\ell^{w-1}$. All factors are divisible by $\ell$. By
+\eqref{tr:comm} this gives at most $U_s$ first-step moves, each
+shift divisible by $\ell$. The two masks $u,v$ have log maximum
+entry size at most $e^{-380X}H$. All intermediate masks $u_0$,
+shifts and conjugated node offsets below have log maximum size
+at most $e^{-370X}H\le L_b/2$ as verified in
+\S\ref{sec:thresholds}.
+
+Use \eqref{tr:inter-parameters} with $\sigma=e^{-X}$ and repeat
+each buffer index $m\nu$ times. For one move $u_0\to u_0e(t)$
+take a corrected block for each $h'$ with starting mask $h'u_0$
+and with $t_0=0$. For each node $j'$ and order, match the
+unshifted index
+\[
+                   h''=h'u_0e(j')u_0^{-1}
+\]
+to the offset index $h'$ whenever $h''$ is in the buffer box.
+On input this pairs $h''u_0$ with $h'u_0e(j')$, and on output
+it pairs $h''u_0e(t)$ with $h'u_0e(t+j')$. Complete the matching
+to a permutation $\Pi$ on input and use \emph{its inverse} on output.
+Then $\Pi^{-1}(\bigoplus_{h'}\widetilde R_t)\Pi$ is congruent to
+the identity on the full list, including indices where the
+matching was completed arbitrarily. Its leakage is at most
+\begin{equation}\label{tr:repair-cost}
+        \delta_{\rm rep}=C_a e^{-X}+e^{-8X}+4s^3e^{-L_b/2}
+\end{equation}
+by the box bound and Lemma~\ref{tr:correct}. Compose these moves
+using the same repetitions. Perform the construction on all
+eligible edges in parallel, first transporting the added indices
+on each edge and then applying the old permutation of edges.
+The leakage of the resulting layer is at most the old mismatch
+fraction plus $U_s\delta_{\rm rep}$ by averaging over the
+edges. The layer is congruent to the target permutation on the
+repeated lists.
+
+\subsection{Composition and the two rank bounds}
+
+\begin{proof}[Proof of Proposition~\ref{tr:transport}]
+Give each skeleton position the added buffer and the one repair
+repetition just described, also at the target. The common length
+$D$ is the product of the three expansion lengths
+\[
+          L_-\to L_+,\qquad L_+\to L_b,\qquad
+                       L_{\rm sk}\to L_{\rm end},
+\]
+the size of the buffer box, and the single repair repetition
+$m\nu$. A reverse expansion reuses its length. One can pad a
+route by any multiple of its length, using a block diagonal of
+copies. At the middle endpoints, for small-box mask $g(x)$ at
+index $x$, the masks on indices $(x,h',c')$ are $h'g(x)$
+and $\tau_i h'g(x)$, independently of the repair index $c'$.
+Thus the adjoining permutations can be fixed once in
+\eqref{tr:route}. The other joins between equal laws use only
+permutations matching identical entries. Each endpoint is the
+uniform list on its box in a common order, with $\tau_i$ removed
+on output. This gives the two equal-fibre maps, the same for
+every label and channel. The product length and every repeated
+matrix are finite number constructions. The height of the
+integers choosing interpolation shifts is unrestricted at the
+certificate primes. Denominators are prime to all simulation
+primes, and \eqref{tr:congruence} follows by multiplying the
+layer congruences.
+
+Write the resulting matrix as $R_{ij}=Q_{ij}P_0$ on the common
+length. The leakage of $P_0$ is at most
+$e^{-L_-/(64s)}=e^{-\lambda B}$. All four expansion paths in
+$Q_{ij}$ have leakage at most $e^{-L_+/(64s)}\le e^{-(\kappa+1)B}$
+before the corrections. If $N_1,N_2$ count interpolation and
+permutation layers of the skeleton before repair, leakage for
+$Q_{ij}$ is at most
+\begin{equation}\label{tr:sum-leak}
+ \begin{aligned}
+  &4e^{-(\kappa+1)B}+4s^3e^{-L_b/2}+e^{-(10s-3)H/k}\\
+  &\hspace{4em}{}+N_1e^{-8X}+N_2 U_s\delta_{\rm rep}
+                                      \le e^{-\kappa B}.
+ \end{aligned}
+\end{equation}
+Here one charges the original mismatch on the old mismatched
+edges and the added leakage separately. In \eqref{tr:compose}
+use the first summand for $E_{ij}$ and the second for
+$E'_{ij}$. The first vanishes on the common kernel of the
+discrepancy for $P_0$, while the second has rank at most that
+of the discrepancy for $Q_{ij}$. This gives \eqref{tr:errors}.
+All exceptional primes come from the earlier polynomial
+constructions and from finitely many rational matrix reductions.
+Taking them large after $D$ is fixed is legitimate.
+
+For the target, \eqref{tr:cost-price} and $nq\le T/\gamma$
+bound the height sum by
+\begin{equation}\label{tr:cost-target}
+          \frac{C_s e^{L_+/32}T}{\gamma}
+                   \left(L_++2L_b+20r_0H/k\right).
+\end{equation}
+For the helpers, align the interpolation layers for all labels,
+using identity blocks for unused positions in the repairs.
+The skeleton parameters are independent of the label in each
+layer. Thus the common height bound \eqref{tr:correct-height}
+applies at once, both in the changed skeleton and in the
+repairs. In \S\ref{sec:thresholds} we check $\log D\le H$,
+\eqref{tr:sum-leak}, the bound $\zeta h/4$ for
+\eqref{tr:cost-target}, and the following bound, including
+all the common paths, for the joint helper height sum,
+\begin{equation}\label{tr:cost-helpers}
+      \frac{C_s e^{L_+/32}T}{\gamma}(L_++2L_b)
+             +M_{\rm thr}^{20} X e^{-369X}h
+                              \le e^{-200X}h .
+\end{equation}
+These are precisely the remaining assertions.
+\end{proof}
+
+% ===== tensor.tex =====
+\section{A comparison over the rational numbers}\label{sec:tensor}
+
+The matrices now give two tests on one family of arrays. We first
+specify the comparison we use from \cite[\S8 and Appendix A]{E}
+and \cite[\S\S4,21]{S}. Only its finite-place form on a fixed
+number field will be needed. We give the deductions from it,
+including the treatment of growing formats at the variable prime.
+
+\subsection{Arrays and prices}
+
+Place each index of a finite array at a point of $\Q^2$, its
+site. At any site group the indices using the product basis.
+A \emph{restriction} applies one linear map at each site.
+Products retain all indices, grouping at each site. We can split
+indices back and supply or suppress indices of dimension one.
+In a direct sum on a nonempty finite set $S$ containing the
+sites, use separate coordinate blocks at \emph{each} site for
+the summands, with entries zero off matching blocks. Supply
+trivial indices at missing sites. A stack at $M$ uses separate
+blocks just at $M$, the other shapes being common. Thus a map
+at $M$ can select or combine the blocks of a stack.
+
+Write $W(S)$ for half the perimeter of the convex hull, with
+a segment counted twice and a point having width zero. This is
+the convention of \cite[\S8.1]{E}. For $w>0$ put
+\[
+        \mathrm{soft}_w(u_j)=w\log\sum_j\exp(u_j/w)
+\]
+and for $w=0$ use the maximum. Entries $-\infty$ can be
+dropped, with result $-\infty$ if none remain.
+The function is monotone, commutes with addition of a common
+constant, and thus is $1$-Lipschitz in the maximum norm for
+fixed infinite entries. On $l$ terms its excess over the
+maximum is at most $w\log l$.
+
+A price on placed rational arrays has value $-\infty$ at zero
+and finite value otherwise. It adds on tensor products, respects
+the conventions on grouped indices and uses $\mathrm{soft}_{W(S)}$
+for direct sums on $S$. For a geometric price $\mathcal H$
+nonzero scalars have value zero and restrictions cannot increase
+the price. It is homogeneous of degree one in the sites under
+positive rational dilation. At a prime $v$, a local price
+$\mathcal P_v$ with charge $\theta>0$ assigns
+$\theta\log|c|_v$ to nonzero scalars $c$ and cannot increase
+under restrictions integral at $v$.
+
+Both kinds of price $P'$ satisfy
+\begin{equation}\label{pr:sum}
+      P'\Big(\sum_j Z_j\Big)
+                \le\mathrm{soft}_{W(S)}\big(P'(Z_j)\big)
+\end{equation}
+by folding the blocks at the sites, an integral operation.
+An identity matrix of size $l$ with indices at $a,b$ is an
+$l$-wire, of price $|ab|\log l$ by direct sum. Here $|ab|$
+denotes Euclidean distance. A coincident wire has value zero
+by local creation and extraction. Contracting one end with
+an index of size $l$ moves it to the other end. Thus moving
+that index changes price by at most $|ab|\log l$ in either
+direction. These contractions are integral. For $\mathcal H$,
+any matrix of rank $l>0$ has this price by reduction in both
+directions to the wire. Appending a function of a basis index
+at the same site, while retaining that index, is free by local
+creation and erasure. To move the appended value, pay for a
+wire of its alphabet size.
+
+For a nonzero rational array $Y$ let $F_v(Y)=\|Y\|_v$ at
+finite places, and let $F_\infty(Y)$ be the Euclidean norm
+of the list of entries. These norms multiply on products.
+At zero put $\log F_v=-\infty$.
+
+\begin{lemma}[Internal arithmetic comparison]\label{pr:pf}
+There is one geometric price $\mathcal H$ such that for every
+nonzero rational array $Y$, positive rational $\theta$, and
+finite set $S$ of primes including all denominators of $Y$,
+there are local prices at charge $\theta$ satisfying
+\begin{align}
+ \mathcal P_v(Z)&\le\mathcal H(Z)+\theta\log F_v(Z)
+               &&(v\in S,\ Z\ne0\text{ any rational array}),\label{pr:upper}\\
+ 0&\le\sum_{v\in S}(\mathcal P_v(Y)-\mathcal H(Y))
+                 +\theta\log F_\infty(Y).\label{pr:global}
+\end{align}
+For $\mathcal H$ and for each of these local prices the value
+of any fixed nonzero array is jointly convex in all index
+positions, in particular under simultaneous rational midpoint
+motions.
+\end{lemma}
+
+\begin{proof}
+Use \cite[Lemmas 8.1 and 8.2]{E}, the joint convexity lemma
+and the finite comparison on totally imaginary number fields.
+These are intermediate arithmetic results. For the second one
+the construction of the geometric price and the strict height
+estimate are in \cite[\S\S4,21]{S}. The finite envelope and
+binary diagonal arguments used to retain the finite places
+are in \cite[\S8.3 and Appendix A]{E}. In particular the input
+there gives a charge-one price at each of the requested finite
+places with the upper bound on \emph{all} arrays for that price.
+It supplies the lower sum inequality at \emph{one} specified
+array. We require exactly this order of quantifiers.
+
+Here are the specialization details. Use $E=\Q(i)$, a totally
+imaginary field since $x^2+1$ has no real root, and restrict its
+geometric price to $\Q$. Take all places above $S$, which
+include the denominators. The absolute values extend those
+of $\Q$ and the local weights above each rational place sum
+to 1, as in \cite[\S3 and \S8.3]{E}. In this quadratic example
+one can also see the weights by factoring $x^2+1$ over the
+residue fields. The Gaussian integers have basis $1,i$ and
+Euclidean division by rounding both coordinates. A split odd
+prime has two degree-one places of weight $1/2$, an inert one
+has one place of weight 1, and 2 has one place of weight 1
+since $2=-i(1+i)^2$. There is one complex pair at infinity,
+with weight 1. At every rational array the norm used at each
+place above $v$ is just $F_v$.
+
+Apply the charge-one assertion to $Y$ with all sites divided
+by $\theta$. For each rational prime in $S$ keep a local
+price above it whose value on this test is largest among those
+supplied, hence at least the weighted average. Restrict it to
+rational entries and define $\mathcal P_v(Z)$ as $\theta$
+times its value with sites divided by $\theta$. Integral
+rational maps remain integral. Soft direct sums have the
+required parameter since width scales linearly, and the
+geometric price rescales back to $\mathcal H$ by homogeneity.
+Multiplying the comparison by $\theta$ gives
+\eqref{pr:upper}--\eqref{pr:global}. The simultaneous convexity
+in \cite[Lemma 8.1]{E} applies to the prices before rescaling,
+and hence afterwards. Its proof uses integral exterior maps,
+permitted here even at 2.
+
+All the prices just used are tables as in
+\S\ref{sec:arithmetic}. The finite-place construction in
+\cite[\S8.3]{E} includes the simultaneous application to a
+finite set of input length. Selecting the largest of the given
+values over each prime uses arithmetic comparisons. In
+particular we do not select optimizing prices separately on
+the terms of a difference.
+\end{proof}
+
+\subsection{Adding a block reconstructed locally}
+
+We derive the quantitative estimate of \cite[\S5.1]{V} in this
+setting. Suppose $Y\ne0$ on sites of width $w>0$, with $U$ obtained
+by a map at just one site $M$. Let $\Sigma$ be a nonempty finite
+set of primes at which $Y$ is integral. For each $v\in\Sigma$
+suppose another map at $M$ carries $U$ to an array $V_v$ of the
+original shape, such that $F_v(Y-V_v)\le e^{-a'}$ for one $a'>0$.
+Put
+\[
+           \Lambda=\sum_v\log^+F_v(Y),\qquad
+           u=\frac{\Lambda}{|\Sigma|a'} .
+\]
+The sum here includes infinity. For $u<1$ we claim $U\ne0$ and
+\begin{equation}\label{pr:entropy}
+ 0\le \mathcal H(Y)-\mathcal H(U)
+ \le w\,\frac{-u\log u-(1-u)\log(1-u)}{1-u},
+\end{equation}
+using $0\log0=0$.
+
+Indeed put $\Delta=\mathcal H(Y)-\mathcal H(U)$, initially
+allowing $+\infty$. The identity minus the composite is itself
+a local map at $M$, so $\mathcal H(Y-V_v)\le\mathcal H(Y)$.
+Also $V_v$ is integral at $v$ by the approximation, however
+large the coefficients of the two maps. Use
+Lemma~\ref{pr:pf} at $Y$ with $\Sigma$ and the denominators.
+By \eqref{pr:sum} and \eqref{pr:upper} the excess of
+$\mathcal P_v(Y)$ over $\mathcal H(Y)$ at $v\in\Sigma$ is
+at most $w\log(e^{-\Delta/w}+e^{-\theta a'/w})$. For all other
+terms in \eqref{pr:global} use the positive log norms. With
+$z=\theta a'/w$ this gives
+\[
+                  e^{-\Delta/w}\ge e^{-uz}-e^{-z}.
+\]
+The right side is positive, and the inequality extends by
+continuity from rational $\theta>0$ to all $z>0$ since
+$\mathcal H$ is fixed. For $u>0$ use
+$z=\log(1/u)/(1-u)$, and for $u=0$ take arbitrarily large
+$z$. Taking logarithms proves \eqref{pr:entropy}.
+
+\subsection{Choosing between the two matrices}
+
+The next estimate is a finite-place variant of
+\cite[Proposition 9.3]{W}. Its condition at infinity will hold
+because $S_1$ is the smaller matrix there.
+
+\begin{lemma}\label{pr:choice}
+Suppose $Y\ne0$ on sites of width $w>0$ and at each place one
+chooses $Y=E_v+Z_v$ from a finite list of rational decompositions,
+with $E_v\ne0$ and $E_\infty=Y$. Suppose $\sigma_0,h>0$ and
+\[
+ \sum_v\log F_v(E_v)\le-\sigma_0 h,\qquad
+ \max\Big\{\sum_v\log^+F_v(E_v),\sum_v\log^+ F_v(Z_v)\Big\}
+                       \le 10h.
+\]
+Then, with $\alpha_0=\sigma_0/(2(\sigma_0+20))$,
+\begin{equation}\label{pr:menu}
+        \mathcal H(Y)\le
+           \max_v\mathcal H(Z_v)+w\log\frac{3}{2^{\alpha_0}-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a finite set of primes $S$ containing denominators of
+$Y$ and every place where a nonzero array on the list has
+norm different from one. It suffices by \eqref{pr:global} to
+use this set and infinity. For each $v\in S$ expand
+$(E_v+Z_v)^{\otimes l}=A_{v,l}+B_{v,l}$ with $A_{v,l}$ the
+terms of at most $\alpha_0 l$ factors $Z_v$. Then
+\[
+ \log F_v(A_{v,l})\le l a_v,\qquad
+ a_v=(1-\alpha_0)\log F_v(E_v)
+          +\alpha_0\max\{\log F_v(E_v),\log^+F_v(Z_v)\}.
+\]
+There is no term for the number of summands at a finite place.
+Define $a_\infty$ by the same formula. Since $E_\infty=Y$,
+$\log F_\infty(Y)\le a_\infty$, so
+\[
+      \log F_\infty(Y)+\sum_{v\in S}a_v
+            \le -(1-\alpha_0)\sigma_0h+20\alpha_0h
+            =-\sigma_0 h/2 .
+\]
+
+Write $u=\exp((\max_v\mathcal H(Z_v)-\mathcal H(Y))/w)$, using
+zero if all the $Z_v$ vanish. By \eqref{pr:sum} applied to
+$E_v=Y-Z_v$, its normalized exponential value is at most $1+u$.
+A second application to $B_{v,l}$ gives
+\[
+ \exp\big((\mathcal H(B_{v,l})-l\mathcal H(Y))/w\big)
+   \le\sum_{j>\alpha_0 l}\binom lj(1+u)^{l-j}u^j
+   \le\left(\frac{1+3u}{2^{\alpha_0}}\right)^l ,
+\]
+multiplying each summand by $2^{j-\alpha_0l}\ge1$.
+If $1+3u<2^{\alpha_0}$ this yields
+$\mathcal H(B_{v,l})\le l(\mathcal H(Y)-\delta)$
+for a fixed $\delta>0$ at every $v\in S$. By subtraction,
+\[
+ \mathcal H(A_{v,l})\le l\mathcal H(Y)+w\log2,\qquad
+ \log F_v(B_{v,l})\le l\max\{\log F_v(Y),a_v\}.
+\]
+Choose a single positive rational $\theta$ with
+$\theta\max(0,\log F_v(Y)-a_v)\le\delta$ throughout $S$.
+Use the local prices for $Y$ from Lemma~\ref{pr:pf}.
+Their upper bounds on these two summands and
+\eqref{pr:sum} give
+\[
+ l\mathcal P_v(Y)\le l(\mathcal H(Y)+\theta a_v)+2w\log2 .
+\]
+Use arbitrarily large $l$ at this fixed price. Substituting
+$\mathcal P_v(Y)-\mathcal H(Y)\le\theta a_v$ into
+\eqref{pr:global} gives $0\le-\theta\sigma_0h/2$. This
+contradiction proves $1+3u\ge2^{\alpha_0}$ and hence
+\eqref{pr:menu}. Only a norm of $Y$ itself has been used
+at the infinite place.
+\end{proof}
+
+\subsection{A common comparison over $\F_p$}\label{sec:residue}
+
+We now select \emph{one} local price at a large prime.
+For the estimate below, an operation on arrays means a product,
+a direct sum, an ordinary sum or a restriction. Prescribe
+bounds $W',D'\ge1$ for widths and for the exponent of $p$ in
+the number of entries, including all inputs and outputs used.
+Take $W'$ and $D'$ to be integers. The bounds are fixed before
+$p$. We adapt \cite[Proposition 9.4 and \S10]{W}.
+
+\begin{lemma}\label{pr:residue}
+Let $\mathfrak P$ be an unbounded arithmetic family of primes
+and fix a finite list of nonzero rational arrays. For arbitrarily
+large $p\in\mathfrak P$ there are functions $H_p$ on arrays over
+$\F_p$ with at most $p^{D'}$ entries on sites of width at most
+$W'$, with the following properties to arbitrarily small
+simultaneous additive error.
+\begin{enumerate}
+\item $H_p(\overline Z)=\mathcal H(Z)$ on the fixed list within
+these bounds, where reduction is at $p$.
+\item All the product, direct sum, ordinary sum and restriction
+rules of a geometric price hold. A rank-$l$ matrix on sites
+$a,b$ has value $|ab|\log l$ for $l>0$.
+\item If two indices at $a,b$ take values in
+$\{1,\ldots,M\}$ and are supported on equal values,
+copying that common value to $z$ increases $H_p$ by at most
+\[
+                        (|az|+|zb|-|ab|)\log M .
+\]
+For an array on a rectangle of horizontal and vertical side
+lengths $d_1,d_2$, with cuts of ranks $r_h$ between left
+and right and $r_v$ between bottom and top,
+\begin{equation}\label{pr:rectangle}
+                      H_p\le d_1\log r_h+d_2\log r_v
+\end{equation}
+if nonzero, taking $W'\ge2\max(d_1,d_2)$.
+\end{enumerate}
+The zero array has value $-\infty$ exactly. A fixed finite
+calculation may use these rules with error tending to zero.
+No bound uniform in the initial list or $W',D'$ is required.
+\end{lemma}
+
+\begin{proof}
+Fix the \emph{constant} charge $\theta=W'D'+2$. Take a product
+$Y$ of the arrays on the fixed list, using 1 for the empty list.
+At sufficiently large primes every factor is integral with a unit
+entry and reduces nontrivially. For any finite selection of these
+primes, use Lemma~\ref{pr:pf} at $Y$, adjoining its denominators.
+The gaps $\mathcal H(Z)-\mathcal P_p(Z)$ for the factors are
+nonnegative at every selected prime. Their sum over the factors
+is exactly the gap at $Y$. Consequently the sum over both factors
+and selected primes is bounded by
+\[
+                         \theta\sum_v\log^+F_v(Y) .
+\]
+Indeed at denominator places use \eqref{pr:upper}, and include
+the term at infinity. For a desired accuracy $\epsilon'>0$
+take more than this bound divided by $\epsilon'$ primes of
+$\mathfrak P$ beyond any specified threshold. At some one of
+them all gaps are at most $\epsilon'$. This yields a common
+price with \eqref{pr:upper} for all its evaluations, without
+requiring the different factors to have a common maximizer.
+The product $Y$ used here has no width or size restriction.
+
+For any residue array take the entrywise lift to
+$\{0,\ldots,p-1\}$ and use its price $\mathcal P_p$ as $H_p$.
+Any rational integral lift of a nonzero residue array has price
+at least zero by extracting a unit entry. The difference of
+two lifts has price at most
+\[
+           -\theta\log p+W'D'\log p\le-\log p
+\]
+by expanding in coordinate arrays and using \eqref{pr:sum}.
+Thus, if the width is $w>0$, the two prices differ by at most
+\[
+           w\log(1+p^{-1/w})\le W'\log(1+p^{-1/W'}) .
+\]
+For $w=0$ both prices are zero by coordinate expansion.
+Choose the prime threshold to make the displayed ambiguity at
+most $\epsilon'$. This proves the list assertion within
+$2\epsilon'$. To apply an operation use the chosen lifts of
+the inputs and integral lifts of the local maps. The actual
+output over $\Q$ is a lift of the residue output. For a
+nonzero output this costs at most one ambiguity. An upper bound
+for a zero output holds automatically, and products and direct
+sums have no unexpected zero outputs. In particular a rank
+comparison is made by restrictions in both directions
+\emph{over $\F_p$}, since the lift itself might have larger
+rank. The rectangular inequality follows by keeping one lift
+while writing each corner $(u,v)$ of
+$[0,d_1]\times[0,d_2]$ as the midpoint of $(2u,0)$ and
+$(0,2v)$. Use joint convexity and apply the matrix rule at
+these two endpoint configurations. This also works after
+translating the coordinates of the rectangle, by the same
+midpoint construction relative to a corner.
+
+We give the integral copying argument since interpolation
+requiring denominators divisible by $p$ would be inapplicable.
+Take one lift $Z$ supported on equal labels and write $Z'$ for
+its copy. Let the common value be $x$. Use a wire of size $M$
+from $a$ to $z$ with value $i$ and one of size $2M$ from $z$
+to $b$ with value $j$. Retain all original labels. At $a$ keep
+$i$, at $z$ write $y=j-i$, and at $b$ write $j-x$, dropping
+terms whose new values are outside $\{1,\ldots,M\}$. Assign
+the following integer weights to the three local operations,
+respectively,
+\[
+                    x^2+2xi,\qquad y^2,\qquad -2xj .
+\]
+Their sum is $(x-y)^2$. In the $l$th power choose the entries
+at each site with a prescribed total weight and sum over the
+three totals adding to zero. This is a sum of at most
+$(8M^2l+1)^2$ restrictions with $0,1$ matrices, since two
+totals determine the third. Indeed one may keep all wire
+addresses until the filtering is performed and then remove
+them locally. The integer square forces $x=y$ in every
+factor. The sole surviving $j$ for a given $x,i$ is $i+x$,
+which leaves an independent $M$-wire from $a$ to $b$ and
+produces $Z'$. By \eqref{pr:sum}, at a fixed prime and label
+size, division by $l$ and passage to arbitrarily large $l$
+therefore give
+\[
+ \mathcal P_p(Z')-\mathcal P_p(Z)\le
+       (|az|-|ab|)\log M+|zb|\log(2M).
+\]
+The divided error is at most the width of the fixed enlarged
+site set times $2\log(8M^2l+1)/l$. Apply this bound to the
+$h'$th power with the $h'$ labels grouped as one of size
+$M^{h'}$, divide by $h'$ and let $h'$ grow to remove the
+extra $|zb|\log 2$. This proves the copying claim on the
+lifts. The powers and wires within its proof are rational
+arrays at the fixed local price, unrestricted in size.
+
+Finally, each soft sum changes by at most the largest change
+of its arguments. Products add the errors, and the other
+operations just used cost bounded multiples of $\epsilon'$
+each. Thus for any fixed finite succession of uses one can
+propagate integer error multipliers in the order of the
+calculation, adding those of repeated inputs as well. The
+multiplier may depend on the previously fixed data. Choosing
+$\epsilon'$ sufficiently small before selecting the finite
+list of primes proves the simultaneous assertion.
+\end{proof}
+
+Hereafter $o(1)$ in this comparison denotes errors in that
+precise sense. The certificate primes of \eqref{obs:cert} form
+an arithmetic family, by finite polynomial tests. No convergence
+of prices on arbitrary sequences of growing rational arrays is
+asserted.
+
+% ===== test.tex =====
+\section{An insertion and a test at four sites}\label{sec:test}
+
+We complete the proof of the obstruction, subject to checking
+the numerical bounds. The placement and the two rank cuts are
+from \cite[\S\S11--12]{W} and \cite[\S5]{V}. We specify the
+indices retained at each site, since neither a helper label nor
+a distinguished position can be sent freely between sites.
+
+\subsection{The placement}
+
+Use the rational constants
+\begin{equation}\label{pr:geometry}
+\begin{gathered}
+ \lambda_h=1/100,\qquad G_0=2C_{\rm mask},\qquad
+ c_0=\lambda_h\beta\lambda/100,\qquad
+ t=\frac{c_0}{100(J+C_{\rm mask}+5)},\\
+ A=(-1,0),\quad L=(0,t),\quad M=(\lambda_h,t),\quad
+ T_0=(\lambda_h+G_0,0).
+\end{gathered}
+\end{equation}
+The span and excess of the four sites are
+\[
+ s_A=|AT_0|=1+\lambda_h+G_0,\qquad
+ w=\frac{|AL|+\lambda_h+|MT_0|+s_A}{2},\qquad
+ e_{\rm gap}=w-s_A .
+\]
+To measure the extra cost of a detour, set
+$d(v)=\sqrt{v^2+t^2}-v$. For $v\ge1$, rationalizing gives
+$t^2/(3v)\le d(v)\le t^2/(2v)$, and
+$|d'(v)|\le t^2/(2v^2)$. Since
+$2e_{\rm gap}=d(1)+d(G_0)$ and $G_0\ge2$,
+\begin{equation}\label{pr:detours}
+\begin{aligned}
+ (|AL|-1)+C_{\rm mask}(|MT_0|-G_0)&\le5e_{\rm gap},\\
+ |AL|+\lambda_h-|AM|&\le e_{\rm gap}/10,\\
+ t^2/6\le e_{\rm gap}\le t^2/2,\qquad
+             100e_{\rm gap}&\le c_0 .
+\end{aligned}
+\end{equation}
+Indeed the first left side is at most $3t^2/4$ and the second
+is $d(1)-d(1+\lambda_h)\le\lambda_h t^2/2$.
+The width gain $e_{\rm gap}$ per unit log size will pay for
+copying a label at $A,M$ to $L$.
+
+For any label $i$ form
+\begin{equation}\label{pr:array}
+ (W_i)_{\alpha,x,y,\delta}
+    ={\bf1}_{\alpha=m^-(x)}{\bf1}_{\delta=m^+(y)}
+                 \prod_{j=1}^n(R_{ij})_{y_j,x_j} .
+\end{equation}
+Here $x,y\in\{1,\ldots,D\}^n$, and the mask maps act on
+individual coordinates. For an $r\times d$ matrix $S$ the
+indices of $W_i\otimes S$ are grouped as follows.
+\[
+\begin{array}{c|cccc}
+  \text{site} & A & L & M & T_0\\ \hline
+  W_i & \alpha & x & y & \delta\\
+  S   &        &   & \text{column} & \text{row}\\
+  \text{stack index if present} & & & i &
+\end{array}
+\]
+In particular the masks here are the common ones before left
+translation by $\tau_{ij}$ on the output packet space.
+
+Stack the $W_i\otimes D_i$ for $i\in I$ at $M$ to form $U$.
+Append the target block $W_*\otimes D_*$ to form $U'$. This
+is nonzero by invertibility of the target matrices $R_{*j}$
+and the disjoint nonempty row supports of $S_1,S_2$. Put
+\[
+ m_*=\lceil e^{100X}\rceil,\qquad
+ N_{\rm lab}=\lceil e^{JX}\rceil\ge |I|+1.
+\]
+Use the following size estimates, implied by
+\S\ref{sec:thresholds},
+\begin{equation}\label{pr:scale}
+            X\ge100,\qquad e^X\ge\max(w,\zeta^{-1}),
+                      \qquad H\ge e^{150X}.
+\end{equation}
+
+\subsection{Both stacks have nearly the same price}
+
+By \eqref{tr:heights}, \eqref{obs:saving} and \eqref{obs:sim},
+\begin{equation}\label{pr:heights}
+ \mathcal L(W_*)\le\zeta h/4,\qquad
+ \mathcal L(U)\le(e^{-200X}+e^{-150X})h,\qquad
+ \mathcal L(U')\le4h .
+\end{equation}
+In fact $\|D_*\|_v=\max_a\|S_a\|_v$ and all the matrices
+$D_i$ are integral. On $U$ one takes the maximum over the
+helpers before summing over places, exactly as in
+Proposition~\ref{tr:transport}. The number of entries of $U'$
+is at most
+\[
+         N_{\rm lab}m_-^n m_+^nD^{2n}rd
+                \le N_{\rm lab}D^{4n}r^2\le e^{10XH},
+\]
+using equal fibres, $\log D,\log r\le H$ and \eqref{pr:scale}.
+Thus $\Lambda=\sum_v\log^+F_v(U')\le4h+5XH\le5h$.
+
+At each $\ell\in I$ append to $U$ a duplicate of the block
+with that index. This uses one map at $M$. By
+\eqref{tr:congruence} and \eqref{obs:sim}, the result agrees
+with $U'$ modulo $\ell^{b_{\rm sim}}$ since the masks in
+\eqref{pr:array} are common. The arrays are integral there.
+Apply \eqref{pr:entropy} with $Y=U'$, $\Sigma=I$ and
+\[
+      a'=\min_{\ell\in I}b_{\rm sim}\log\ell
+               \ge \tfrac12 e^{-410X}h .
+\]
+Indeed $Te^{-10X}\ge2$. Since $|I|\ge e^{512X}$ we get
+$u\le10e^{-102X}$. Hence
+\begin{equation}\label{pr:cheap}
+ U\ne0,\qquad
+ m_*\big(\mathcal H(U')-\mathcal H(U)\big)
+                \le40(1+102X)e^{-X}<1 .
+\end{equation}
+Here $-u\log u-(1-u)\log(1-u)\le u(1-\log u)$ by
+$\log(1+v)\le v$, the latter upper bound is increasing up to 1,
+and $1/(1-u)\le2$. We used $m_*\le2e^{100X}$ and $w\le e^X$.
+
+\subsection{Cost of one target among the helpers}
+
+Set $H_0=\mathcal H(U)$ and
+\[
+ P_{\rm ref}=|AL|n\log m_-+\lambda_h n\log D
+          + |MT_0|n\log m_+ + |MT_0|\log d .
+\]
+We will use
+\begin{equation}\label{pr:ref}
+ \begin{aligned}
+ H_0&\le P_{\rm ref}+|MT_0|n,\\
+ \mathcal H(W_*)+|MT_0|\log d&\ge P_{\rm ref}-5e_{\rm gap}X .
+ \end{aligned}
+\end{equation}
+For the upper bound start with a $D^n$-wire between $L,M$.
+At $L$ retain $x$ and send $m^-(x)$ to $A$. At $M$ take the
+one map on the other copy of $x$ producing indices $i,y,k,v$
+with coefficient $(D_i)_{v,k}\prod_j(R_{ij})_{y_j,x_j}$.
+Retain $i,y,k$ there and send $m^+(y),v$ to $T_0$. The wire
+costs above $P_{\rm ref}$ total $|MT_0|\log(r/d)\le|MT_0|n$.
+
+For the second bound vary the common ordinate of $L,M$ to
+$v$ and denote the price of $W_*$ by $f(v)$. It is convex by
+Lemma~\ref{pr:pf}. The same wire construction with no probe
+gives the upper bound
+\[
+ f(v)\le g(v):=\sqrt{1+v^2}\,n\log m_-
+        +\lambda_h n\log D+\sqrt{G_0^2+v^2}\,n\log m_+ .
+\]
+At $v=0$ the reverse inequality holds. Send the indices within
+each fibre, of sizes $(D/m_-)^n$ and $(D/m_+)^n$, from $L,M$
+to $A,T_0$ respectively, erasing the original indices there at
+$L,M$. The masks together with these indices recover the two
+full addresses of an invertible matrix of size $D^n$. Thus
+\[
+ f(0)\ge s_A n\log D-n\log(D/m_-)-G_0n\log(D/m_+)=g(0).
+\]
+Convexity implies $f(t)\ge f(0)$. Indeed the slopes from
+$-u$ to 0 are at least $(g(0)-g(-u))/u$, tending to zero
+for rational $u\downarrow0$. Finally
+$g(t)-g(0)\le5e_{\rm gap}X$ by \eqref{pr:detours} and the
+alphabet bounds. This proves \eqref{pr:ref}.
+
+Take $C=W_*\otimes S_1$ with a fixed stack address at $M$,
+padding it to the format of $U$. For $1\le m\le m_*$ put
+\begin{equation}\label{pr:word}
+ X_m=\sum_{k=1}^m e_k^{(M)}\otimes U^{\otimes(k-1)}
+                             \otimes C\otimes U^{\otimes(m-k)} .
+\end{equation}
+Only $M$ sees the position $k$ in this presentation. Set
+\begin{equation}\label{pr:couponcost}
+ \sigma_0=\zeta/2,\qquad
+ \alpha_0=\frac{\sigma_0}{2(\sigma_0+20)},\qquad
+ L_c=1+w\log\frac{3}{2^{\alpha_0}-1}.
+\end{equation}
+
+\begin{lemma}\label{pr:coupon}
+For $1\le m\le m_*$, $\mathcal H(X_m)\le mH_0+L_c$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{pr:choice} with $Y=X_m$. At place $v$ choose
+$a=1,2$ minimizing $\|S_a\|_v$, breaking ties in favor of 1.
+In every word use $S_a$ for the insertion defining $E_v$, and
+$S_1-S_a$ for $Z_v$. The distinct position tags ensure
+$Y,E_v\ne0$. At infinity $E_\infty=Y$ as required. If $a=1$
+then $Z_v=0$. If $a=2$, a map at $M$ on $(U')^{\otimes m}$
+selects address words containing the new block exactly once,
+records its position and replaces its address by the fixed one.
+This produces $Z_v$ and proves $\mathcal H(Z_v)\le mH_0+1$
+by \eqref{pr:cheap}.
+
+The position tags give the exact maximum-entry formula
+\[
+ \log\|E_v\|_v=(m-1)\log\|U\|_v+\log\|W_*\|_v
+                              +\min_a\log\|S_a\|_v .
+\]
+By \eqref{pr:scale} and \eqref{pr:heights},
+$m_*\mathcal L(U)\le\zeta h/8$. For $E_v$ and $Z_v$ the
+Euclidean correction at infinity is at most
+$(\log m+10mXH)/2\le\zeta h/8$, since $h\ge H^2$,
+$H\ge e^{150X}$ and $m\le2e^{100X}$. Thus \eqref{obs:saving}
+gives
+\[
+      \sum_v\log F_v(E_v)
+             \le (1/8+1/4-1+1/8)\zeta h=-\sigma_0 h .
+\]
+For the positive log sums use $3h$ in place of $-\zeta h$
+for either term, since the integral probe entries have the
+given bound at infinity and disjoint row supports. Both
+positive sums are at most $(3+\zeta/2)h\le10h$. Now
+\eqref{pr:menu} gives the desired bound.
+\end{proof}
+
+\subsection{A test confined to the two outside sites}
+
+Use Lemma~\ref{pr:residue} at the unbounded certificate primes
+for the fixed list $U,W_*,X_{m_*},X_{m_*-1}$. We keep these
+symbols for the reductions. The integer data and all powers
+$m,n$ are fixed before choosing $p$. Every array below has at
+most a fixed polynomial number of entries in $p$. Indeed only
+$b,d_V$ depend on it in the formats, and
+$b\le d_V\le (1+L_0 q p^{s-1})^{W_0}$. Multiplying finitely
+many such bounds gives an integer exponent $D'$ after enlarging
+the lower bound for $p$. Choose $W'$ to cover the configuration
+and both collapsed rectangles of Lemma~\ref{pr:residue}.
+Within this scope we use the simultaneous $o(1)$ convention
+of \S\ref{sec:residue}.
+
+On a single factor, use a $d_V^n$-wire from $A$ to $T_0$.
+At $A$, conditional on the mask $\alpha$, apply the transpose
+of $\bigotimes_j F^-_{\alpha_j}$ to its end of the wire.
+For packet address $u=(u_j)_j$ at $A$, the other end now supplies
+$\bigotimes_jF^-_{\alpha_j}e_{u_j}$. At $T_0$ apply the decoder
+$\mathcal D_\delta$ of Lemma~\ref{pol:decoder} to this input
+and the probe row, conditional on the output mask. Keep the two
+masks. Denote this operation by $\operatorname{Act}$. Apart
+from the stack index the dimensions are
+\[
+ \begin{array}{c|cccc}
+     & A & L & M & T_0 \\ \hline
+ \text{input}& m_-^n & D^n & D^nd & m_+^n r\\
+ \text{output}& m_-^n b^n & D^n & D^nd & m_+^n b^n d .
+ \end{array}
+\]
+The desired output on $U$ is zero, and on $C$ it is $C_{\rm id}$
+given by $W_*$ with the same fixed tag, a $d$-wire on $MT_0$
+and a $b^n$-wire on $AT_0$. Put
+$P_{\rm id}=P_{\rm ref}+s_A n\log b$. By \eqref{pr:ref},
+\begin{equation}\label{pr:ideal}
+       H_p(C_{\rm id})\ge P_{\rm id}-5e_{\rm gap}X+o(1).
+\end{equation}
+
+\begin{lemma}\label{pr:errors}
+Assume
+\begin{equation}\label{pr:size}
+        B\ge1,\qquad \log4<\beta\lambda B/4,\qquad
+           G_0\log C_{\rm dim}+|MT_0|<19 c_0 B.
+\end{equation}
+Then
+\[
+ \max\{H_p(\operatorname{Act}(U)),
+         H_p(\operatorname{Act}(C)-C_{\rm id})\}
+                           \le P_{\rm id}-c_0 X+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $B_{ij}=\mathbf F^+_{ij}(R_{ij}\otimes I_b)$.
+By \eqref{tr:errors} the input sections after transport give
+$B_{ij}+\Delta_{ij}$. At the block $(y_j,x_j)$ this says
+\[
+       (R_{ij})_{y_j,x_j}F^-_{\alpha_j}
+          =(R_{ij})_{y_j,x_j}F^+_{ij,\delta_j}
+                     +\Delta_{ij}[y_j,x_j].
+\]
+Expand over all channels, keeping the same label $i$. A term
+with at most $\beta n$ discrepancies lies on the packet side
+in $\mathcal G_{i,\delta}$. The decoder therefore kills it
+for a helper. On the target the decoder takes the projection
+$\pi$ in each channel and returns the column index. Even one
+discrepancy gives zero since both sections split $\pi$.
+With none we get exactly $C_{\rm id}$.
+
+It remains to bound terms with more than $\beta n$ discrepancies.
+Before inserting the probe, output masks or decoder, form
+\[
+       \mathcal E_i=\sum_{\substack{I'\subseteq\{1,\ldots,n\}\\
+                                        |I'|>\beta n}}
+             \bigotimes_{j=1}^n
+              \begin{cases}
+                  \Delta_{ij}, & j\in I',\\
+                  B_{ij}, & j\notin I' .
+              \end{cases}
+\]
+For the helpers stack these at $M$ over $i\in I$.
+For the target use $\mathcal E_*$ alone. Call either result
+$\mathcal E$. The following rectangle specifies its four index
+groups, with the label $i$ omitted for the target,
+\[
+\begin{array}{c|cc}
+     & 0 & \lambda_h\\ \hline
+ t & x\ (D^n) & y,i\ \text{(stacked at }M\text{)}\\
+ 0 & \text{input packet }(b^n)&\text{output packet }(d_V^n).
+\end{array}
+\]
+If $\mathcal E=0$, so is the corresponding error. Otherwise
+we estimate two matrix ranks of this same array.
+
+\paragraph{Left and right.}
+Group $x$ with the input packet. The input dimension is $(Db)^n$.
+Expand $\Delta_{ij}=E_{ij}+E'_{ij}$. For any one pattern with
+$u$ factors $E_{ij}$, $v$ factors $E'_{ij}$ and the remaining
+factors $B_{ij}$ the rank across the entire stack is at most
+\begin{equation}\label{pr:rank}
+            (Db)^n e^{-\lambda B u}
+                          \min\{1,N_{\rm lab} e^{-\kappa B v}\}.
+\end{equation}
+In each of the $u$ channels all labels factor through the same
+quotient by $\bigcap_i\ker E_{ij}$. The product of these quotient
+dimensions and the other full input dimensions gives the bound
+with 1. Within a single label we also gain $e^{-\kappa B v}$
+by multiplying ranks and can sum that estimate over the labels.
+This proves \eqref{pr:rank}, including for the target. Since
+$u+v>\beta n$, either $u\ge\beta n/2$ or
+$N_{\rm lab}e^{-\kappa B v}\le2e^{-4JX}$ by $\kappa=10J/\beta$.
+There are at most $3^n$ patterns. In both cases the saving
+per pattern is at least $e^{\beta\lambda X/2}$ as a factor.
+Using \eqref{pr:size} gives
+\[
+                \log r_h\le n\log(Db)-\beta\lambda X/4 .
+\]
+
+\paragraph{Bottom and top.}
+Now keep the discrepancies unsplit. With $i,x,y$ fixed, each
+channel block on the packet indices lies in the span of the
+matrices $F^-_\alpha,F^+_{ij,\delta'}$ over all individual
+symbols $\alpha,\delta'$. This follows from the block identity
+above for $\Delta_{ij}$ and need not hold for the two summands
+of its rank decomposition separately. For one label the product
+of these spans serves all $x,y$ and all discrepancy subsets.
+Hence
+\[
+         r_v\le N_{\rm lab}(m_-+m_+)^n,\qquad
+         t\log r_v\le t(J+C_{\rm mask}+5)X\le c_0 X .
+\]
+Applying \eqref{pr:rectangle} and
+$\lambda_h\beta\lambda/4=25c_0$ gives
+\[
+          H_p(\mathcal E)
+                \le\lambda_h n\log(Db)-20c_0X+o(1).
+\]
+
+\paragraph{Restoring the indices.}
+Move the packet indices horizontally to $A,T_0$ and send
+copies of the masks of $x,y$ from $L,M$ to those sites.
+For the helper stack use the map at $M$
+\[
+          e_{i,y}\longmapsto
+          \sum_{k=1}^d\sum_{v=1}^r(D_i)_{v,k}\,e_{i,y,k,v}.
+\]
+For the target insert $S_1$ with the fixed tag instead.
+Send the row $v$ to $T_0$, retaining the tag, $y$ and the
+column $k$ at $M$. Finally apply the decoder at $T_0$. By
+linearity this gives exactly the error in question. The
+additional cost is at most
+\[
+  n\log b+G_0 n\log d_V+
+  |AL|n\log m_- +|MT_0|n\log m_+ +|MT_0|\log r+o(1).
+\]
+Adding $\lambda_h n\log(Db)$ to the main terms gives
+\[
+       P_{\rm id}+G_0 n\log(d_V/b)+|MT_0|\log(r/d).
+\]
+By \eqref{pol:ratios}, $\log(r/d)\le n$ and
+\eqref{pr:size}, this is at most $P_{\rm id}+19c_0 X$,
+proving the lemma. There is only one charge for the row
+dimension, independent of the helper ranks and their number.
+\end{proof}
+
+\subsection{Recovering the distinguished position}
+
+Take $m=m_*$. Give $A,T_0$ a common test position $j$ using
+an $m$-wire. With just one $d_V^n$-wire perform
+$\operatorname{Act}$ on the factor at $j$ in $X_m$, keeping
+$j$ at $A,T_0$. At $T_0$ leave unused rows in their order
+and put the decoder outputs last. The original position $k$
+remains at $M$. These maps need the test position only at the
+two outside sites. Call the result $Y$ and set
+\[
+                  Z=(m-1)H_0+P_{\rm id}+s_A\log m .
+\]
+The cost of the two wires and Lemma~\ref{pr:coupon} give
+\begin{align}
+ H_p(Y)&\le mH_0+L_c+s_A\log m+s_A n\log d_V+o(1) \notag\\
+       &\le Z+L_c+n(|MT_0|+s_A\log C_{\rm dim})+o(1)
+                                                \label{pr:Yup}
+\end{align}
+by \eqref{pr:ref}.
+
+Form $Y_*$ by replacing the tested factor in each $(j,k)$
+term by its desired output. Now only $j=k$ survives, with
+$C_{\rm id}$ there and $U$ elsewhere. The position is shared
+by $A,M,T_0$. Copy it from $A,M$ to $L$ at cost at most
+$(e_{\rm gap}/10)\log m+o(1)$ by Lemma~\ref{pr:residue}
+and \eqref{pr:detours}. This gives separate blocks at all
+four sites. In each block local reordering identifies the
+product of $C_{\rm id}$ and $m-1$ copies of $U$. The direct
+sum rule, \eqref{pr:ideal} and the cost of copying give
+\begin{equation}\label{pr:Ylow}
+ \begin{aligned}
+ H_p(Y_*)&\ge Z-5e_{\rm gap}X+\tfrac9{10}e_{\rm gap}\log m+o(1)\\
+         &\ge Z+85e_{\rm gap}X+o(1).
+ \end{aligned}
+\end{equation}
+
+To compare $Y_*$ with $Y$ avoid a sum over $m^2$ errors.
+For fixed $j$ group the terms of $Y-Y_*$ into the two arrays
+\[
+ \begin{array}{ll}
+  k=j & U^{\otimes(m-1)}\otimes(\operatorname{Act}(C)-C_{\rm id}),\\
+  k\ne j & X_{m-1}\otimes\operatorname{Act}(U).
+ \end{array}
+\]
+These identifications are up to fixed tags and local reordering.
+For the second one deleting position $j$ leaves each of the
+$m-1$ possible target positions exactly once. Reinsert the
+tested factor at $j$ and relabel the position at $M$ by the
+increasing bijection to the positions other than $j$.
+Using just $2m$ summands, Lemmas~\ref{pr:coupon}
+and \ref{pr:errors} give
+\begin{align*}
+ H_p(Y-Y_*)&\le Z+L_c-c_0X+e_{\rm gap}\log m+w\log2+o(1)\\
+           &\le Z+L_c+(w+e_{\rm gap})\log2+o(1)
+\end{align*}
+by $\log m\le100X+\log2$ and $100e_{\rm gap}\le c_0$.
+Now use \eqref{pr:sum} over the residue field on
+$Y_*=Y-(Y-Y_*)$. Together with \eqref{pr:Yup} and
+\eqref{pr:Ylow}, this yields
+\[
+ 85e_{\rm gap}nB\le L_c+n(|MT_0|+s_A\log C_{\rm dim})
+                         +(2w+e_{\rm gap})\log2 .
+\]
+Indeed $Z$ cancels before passage to arbitrarily small error,
+including its dependence on the packet dimension at $p$.
+This is impossible for $n\ge1$ under the final numerical bound
+\begin{equation}\label{pr:gap}
+ L_c+|MT_0|+s_A\log C_{\rm dim}
+                   +(2w+e_{\rm gap})\log2<85e_{\rm gap} B .
+\end{equation}
+
+% ===== thresholds.tex =====
+\section{Checking the scales in the obstruction}\label{sec:thresholds}
+
+\begin{proof}[Proof of Lemma~\ref{lem:thresholds} and completion of
+Theorem~\ref{thm:obs}]
+Write $R=M_{\rm thr}$. We collect estimates with enough room
+to use integer parts throughout. By \eqref{thr:bounds},
+$R>10^6$, $B>R^{1000}$, and
+\begin{equation}\label{thr:room}
+ \frac{B}{2R}\le L_-\le L_+\le RB,\qquad
+ X=nB>100RB,\qquad H> e^{10000X}.
+\end{equation}
+Indeed $n>k>2^{B^4}$ and $(\log2)X^2>10000X$.
+We use $R,B,k,n\le X$ freely. For instance,
+$H^{1/10}>e^{1000X}$ and $X^{100}<e^{X/2}$,
+the latter by $\log X\le\sqrt X$ in this range.
+The two reciprocals $1/\log r_0$ and $1/(\sqrt{r_0}-1)$
+are at most $24s$ by $\log(1+y)\ge y/(1+y)$ and
+rationalization. Thus $C_s\le R$ and $U_s\le R$.
+
+\paragraph{Geometry and channel dimensions.}
+From \eqref{pr:geometry}--\eqref{pr:detours} one has
+\[
+   \max\{w,s_A,|MT_0|\}\le4R,\qquad
+   c_0^{-1}\le R^3,\qquad t^{-1}\le R^5,\qquad
+                          e_{\rm gap}^{-1}\le R^{11}.
+\]
+Here $c_0^{-1}=10^4/(\beta\lambda)$, $t\le1$ and
+$e_{\rm gap}^{-1}\le6t^{-2}$. In \eqref{pr:couponcost},
+$\alpha_0^{-1}=2+80/\zeta\le82R$, so
+$2^{\alpha_0}-1\ge\alpha_0\log2$ gives $L_c\le R^3$.
+The second left side involving the dimensions in
+\eqref{pr:size} is at most $2R^2+4R$ and the left side in
+\eqref{pr:gap} is at most $R^4$. The right sides exceed these
+bounds since $B>R^{1000}$, and $\beta\lambda B/4\ge B/(4R^2)$.
+This proves \eqref{pr:size} and \eqref{pr:gap}, while
+\eqref{pr:scale} follows from \eqref{thr:room} and
+$\zeta^{-1}\le R$. Also $\log m_-\le B$ and
+$\log m_+\le C_{\rm mask}B$ since
+$s^2\log3\le B/2$.
+
+\paragraph{Interpolation ranges.}
+The floor defining $q$ gives
+\[
+    H/(2\gamma n)\le q\le 2RH,\qquad
+              \gamma nq\le T\le2\gamma nq .
+\]
+In fact $H/n\ge2$. From $f\le Q\le n$ and
+$\log n\le\min(H/k,e^{-390X}H)$, the triangle inequality gives
+\eqref{tr:ysizes}. Since $L_+<e^{-388X}H$, the first grid
+points in \eqref{tr:route} satisfy
+\[
+ L_{\rm sk}\le 2e^{-388X}H\le L_b/2,\qquad
+ L_b\le2e^{-300X}H<10H/k,\qquad
+ L_{\rm end}\le10r_0H/k .
+\]
+In particular $L_b,H/k\ge H^{9/10}$. For every expansion
+$L_{\rm fin}\le20H$, so the middle term of \eqref{tr:sigma}
+is at least $e^{-RB/32}/\sqrt{20H}> H^{-2/3}$ by
+\eqref{thr:room}. For these paths and also the repair choice
+$\sigma=e^{-X}$ we get
+\[
+ H^{-2/3}\le\sigma\le2e^{-B/(64R)}+e^{-X}
+                  \le1/(2R^2)\le\min(1/4,a/(2W_0)),
+ \qquad
+ q\sigma\ge H^{1/3}/(2n)>W_0 .
+\]
+This verifies \eqref{tr:inter-parameters} and the size assumptions
+in \eqref{pol:ratios}. The interpolation dimensions satisfy
+$m\nu\le3L_0q/\sigma\le6R^2 H^{5/3}<H^3$, while
+$\log\ell\ge e^{-400X}H>H^{9/10}$ implies $\ell>H^3$ for every
+simulation prime. On all corrected layers
+$\nu\ge q e^{-X}/2$, and $b_{\rm sim}\le2\gamma nq e^{-10X}$
+yields
+\[
+        C_{\rm dim} b_{\rm sim}/\nu\le4Rn e^{-9X}<e^{-8X}.
+\]
+Here $b_{\rm sim}\ge1$ by \eqref{thr:room}. This proves
+\eqref{tr:extra}.
+
+\paragraph{Summation on an expansion.}
+In \eqref{tr:cost-step} the decreasing exponentials in $L$
+have the form $e^{-c'L}$ with $c'\ge1/(32s)$.
+Thus $c'(r_0-1)L_*\ge B/(512s^2R)>\log2$, bounding each
+such sum by twice its first term. Before the term involving
+$j_0\eta$, the first bound in \eqref{tr:cost-path} is at most
+$e^{-L_*/(32s)}$ times
+\[
+ U_s(2+8W_0/a)(2+24s)
+       +24s^3L_0U_s(2U_s)^s+4s^3\le R^{10}.
+\]
+The skeleton path has $L_{\rm end}/L_{\rm sk}\le e^{500X}$,
+hence $j_0\le500X/\log r_0\le500RX$ in either direction.
+Its extra term is at most $500RXU_s C_a e^{-X}
+\le R^{10}Xe^{-X}$. Consequently the total per path is at most
+\[
+       R^{10}\big(e^{-L_*/(32s)}+Xe^{-X}\big)
+                         \le e^{-L_*/(64s)} ,
+\]
+since $B/(128R^2)\le L_*/(64s)\le X/100$. Also
+$m\le3L_0 e^{L/16}$ for each step, so
+$\log(2+m+\lceil e^{r_0L}\rceil)\le3L$. This verifies the
+step height used in \eqref{tr:cost-price}.
+
+\paragraph{Sizes at the repaired edges.}
+Write $d(u)$ for the logarithm of the largest absolute entry
+of an integer mask, including its diagonal. Then
+\[
+       d(uv)\le d(u)+d(v)+\log(s+1),\qquad
+       d(u^{-1})\le R^2(1+d(u))
+\]
+by matrix multiplication and the geometric sum with at most
+$s+1$ terms for the inverse. In a reduced block the starting
+entries and shift have log-plus size at most
+$s\log\ell\le s e^{-399X}H$. Node indices in the skeleton are
+below $3L_0e^{2X}$. The endpoint masks have log size at most
+$sL_{\rm sk}$ before central translation by a helper of
+log-plus size at most $e^{-389X}H$. Thus at each edge
+$d(u),d(v)\le R^3 e^{-388X}H\le F:=e^{-380X}H$ before
+buffering, allowing for adding the node offset to the shift
+and multiplying by the elementary mask.
+
+For an edge to repair we have $d(u^{-1}v)\le R^3 F$. Each
+elementary shift has log-plus size at most
+$\max\{\log\ell,d(u^{-1}v)\}\le R^3 F$. Multiplying by at
+most $U_s\le R$ such masks gives $d(u_0)\le R^5 F$ for every
+intermediate mask, and $d(u_0^{-1})\le R^8 F$. The repair
+node indices are again below $3L_0e^{2X}$. In particular the
+log sizes of all the shifts, intermediate masks and conjugated
+offsets before buffering are bounded by
+\[
+                    R^{20}F\le e^{-370X}H\le L_b/2 .
+\]
+Thus conjugated offsets have entries of step $w$ bounded
+by $e^{-L_b/2} e^{wL_b}$, proving the boundary estimate in
+\eqref{tr:repair-cost}.
+
+In both directions together the skeleton has
+$N_1\le1000RXU_s$ interpolation layers. Combining adjacent
+permutations gives $N_2\le N_1+1$. Repairs add at most
+$N_2 U_s$ interpolation layers since repairs on all edges of
+one permutation are parallel. Hence $N_1+N_2 U_s\le R^{10}X$.
+Using $C_a\le 10R^2$ and $L_b,H/k\ge H^{9/10}$, the upper
+bound in \eqref{tr:sum-leak} is at most
+\[
+                   4e^{-(\kappa+1)B}+R^{20}X e^{-X}
+                                              \le e^{-\kappa B}
+\]
+since $\kappa B\le RB<X/100$. This includes the two matchings
+to the buffer law and the central translation.
+
+\paragraph{Lengths and heights.}
+Each path has at most $2R\log H$ steps by
+$L_{\rm fin}\le20H$ and the bound on $(\log r_0)^{-1}$,
+with $\sum_{L<L_{\rm fin}}L\le8sL_{\rm fin}$.
+By \eqref{tr:length} each step contributes to log length at most
+\[
+                 W_0(1+r_0)L+2s^2\log3+3\log H .
+\]
+Use the three products, the additional buffer box and the
+one repair repetition, counting no further length for reversals.
+Even allowing an initial box for a zero-step path this gives
+\[
+         \log D\le R^{10}(H/k+L_b+L_++\log^2 H)\le H .
+\]
+Indeed $k>2^{B^4}$, $L_b/H\le2e^{-300X}$,
+$L_+/H\le RB/H$, and $\log^2H\le\sqrt H$ in this range.
+
+By $R^2 e^{RB/32}\le\min(\sqrt k,e^X)$,
+$C_s e^{L_+/32}/\gamma$ has both these upper bounds.
+In units of $h$ the right side of \eqref{tr:cost-target}
+is therefore at most
+\[
+ \sqrt{k}\left((L_++2L_b)/H+20r_0/k\right)\le1/(4R)\le\zeta/4 .
+\]
+On corrected layers the maximum shift $S$ just bounded gives
+$\log(2+m+S)\le2 e^{-370X}H$ and $m\nu\le3L_0qe^X$.
+Using $b_{\rm sim}\le2\gamma nq e^{-10X}$, the joint cost
+\eqref{tr:correct-height} per layer is at most
+$R^5 q e^{-369X}H$. Summing over $R^{10}X$ possible layers
+per channel and using $nq\le T/\gamma\le RT$ gives the second
+term in \eqref{tr:cost-helpers} as an upper bound. The whole
+right side there, in units of $h$, is at most
+\[
+             e^X(L_++2L_b)/H+R^{20}Xe^{-369X}\le e^{-200X}.
+\]
+This proves every deferred estimate and completes the
+contradiction in Theorem~\ref{thm:obs}.
+\end{proof}
+
+% ===== vanishing.tex =====
+\section{A homogeneous auxiliary polynomial}\label{sec:aux}
+
+We turn to the arithmetic construction. A contact will mean the
+divisibility of one of $a_0,b_0,a_0+b_0$ by a power of an integer.
+High powers at the three marks will give us a polynomial with many
+forced factors. We first treat the three marks as linear forms, with
+no point yet prescribed.
+
+Fix an integer $N\ge2$ and set
+\begin{equation}\label{aux:scales}
+ E=1000N,\qquad \eps=1/E,\qquad s=2^{10^5 N},\qquad
+ A=s^6,\qquad L=2^{s^2}.
+\end{equation}
+For any prime $p$ let $P=p^{s-1}$. Use two Witt variables
+$X=(X_1,X_2)$ of length $s$ with bases $x=(x_1,x_2)$.
+By a mark system we mean either of the first two ordered pairs
+or the last pair in
+\begin{equation}\label{aux:systems}
+     (X_1,X_2),\qquad (X_2,X_1),\qquad (X_1+X_2,X_2).
+\end{equation}
+Denote such a system by $(M(X),V(X))$. All three changes and their
+inverses are integral linear in the ring. For $1\le e\le 2E$ put
+\[
+           b_e=\max\{0,\lfloor(e-1-3\eps e)A\rfloor\}.
+\]
+
+\begin{proposition}\label{aux:main}
+For all sufficiently large $p$ depending only on $s,A$, there is
+a homogeneous scalar polynomial $F\ne0$ of degree $2AP$ over
+$\F_p$ with the following properties. Put
+$F_\alpha=\partial^{[\alpha]}F$ for $\wt(\alpha)\le3sP$.
+\begin{enumerate}
+\item Each $F_\alpha$ has degree at most $(1+\eps)AP$ in each
+of the two vectors, separately.
+\item In any mark system, set
+$M(X)=G^e Y+\Delta$, leaving $V(X)$ free. In $F_\alpha$ so
+expressed, every coefficient of $\Delta$-weight at most $P$ is
+divisible by $G_0^{b_eP}$. Here $G,Y,\Delta$ are independent
+Witt variables.
+\item There are scalar polynomials $R_\alpha$ of degree at most
+$LP$ and a nonzero ordinary homogeneous binary form $B_{\rm el}$
+of degree $L$, all over $\F_p$, with
+\begin{equation}\label{aux:identity}
+ B_{\rm el}(x_1^P,x_2^P)
+   =\sum_{\wt(\alpha)\le3sP}R_\alpha(X) F_\alpha(X).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+We will need the bound $L$ before selecting the prime. To get it we
+separate existence of some equation in the bases from the issue of
+degree. The arguments below combine the contact and last-slot methods
+of \cite[\S3]{W} and \cite[\S6, Appendix A]{V} with two ideas from
+\cite{A}, weighting equations by energy and removing a large
+multiplicity from an elimination determinant. We include the algebra
+over finite coefficient lists, with two rational function fields used
+temporarily in the proof.
+
+\subsection{A weighted count with finite sums}\label{aux:count}
+
+Write $D=AP$. Consider \emph{all} scalar monomials of weight $2D$.
+In each system \eqref{aux:systems} impose both conditions below on
+a linear combination $F$ of these monomials.
+\begin{enumerate}
+\item In coordinates $(M,V)$ keep only monomials of $M$-degree
+at least $(1-\eps/2)D$.
+\item For every $1\le e\le2E$, put $M=G^e$. Require order
+at least $(e-1-2\eps e)D$ in $G_0$.
+\end{enumerate}
+Orders below zero impose no equations. In the first condition set to
+zero every coefficient at a prohibited position. For the second,
+use only prohibited positions that can be reached from terms left by
+the first. This is a fixed list of linear equations. Once the first
+conditions hold, no other position can violate the second.
+
+Give each input monomial and each coefficient position the weight
+$r^{\en}$ with $0<r<1$ specified below. The exponent is its energy
+in its own coordinates. If the weighted count of inputs exceeds that
+of equations then a nonzero solution exists. Indeed, each equation
+can use only inputs of energy at least its own, by
+Lemma~\ref{wt:energy}. There must be some cutoff $u$ for which the
+ordinary counts through energy $u$ have the same strict inequality.
+Otherwise summing those cumulative counts with the positive
+coefficients $r^u-r^{u+1}$, and $r^{u_{\max}}$ at the last cutoff,
+would give the opposite weighted inequality. Restrict the unknowns to
+inputs through this cutoff. All higher equations vanish and elementary
+linear elimination leaves a free variable.
+
+\paragraph{Positive slots.}
+Put $m=s-1$, $w_j=p^j$ for $1\le j\le m$, and
+\[
+ h_m=\sum_{j=1}^m\frac1j,\qquad
+ t=\frac{(1-\eps/4)D}{h_m},\qquad r=\frac{t}{1+t}.
+\]
+The dyadic groups $2^i,\ldots,2^{i+1}-1$ give $h_m\ge 10^5N/2$.
+Thus
+\begin{equation}\label{aux:t}
+                       P\le t\le\eps D/20
+\end{equation}
+using also $h_m\le s$. We make the count by rational finite
+averages. Take an integer $R>(2E+1)2D+4t^2$. At slot $j$ put
+$q_j=r^{j w_j}$. Give the exponent $I_j$ probabilities
+\[
+ \Pr(I_j=h)=
+  \begin{cases}
+       (1-q_j)q_j^h&0\le h<R,\\
+       q_j^R&h=R.
+  \end{cases}
+\]
+Use product probabilities in all slots. For a pair of positive-slot
+lists, all exponents below $R$, their probability equals
+$r^{\en}$ times the common factor $\prod_j(1-q_j)^2$.
+This is the factor by which we normalize both weighted counts.
+No counted exponent reaches $R$, since even after a power substitution
+the total degree is at most $2De$.
+
+For one list set $W=\sum_j w_j I_j$ and $\mu=\E W$. We claim
+\begin{equation}\label{aux:mean}
+  (1-\eps/4)D-3P\le\mu\le(1-\eps/4)D,\qquad
+                         \E(W-\mu)^2\le6t^2 .
+\end{equation}
+Indeed with $u_j=q_j/(1-q_j)$, summing tail probabilities gives
+\[
+ \E I_j=u_j(1-q_j^R),\qquad
+ \E I_j^2=\sum_{h=1}^R(2h-1)q_j^h\le2u_j^2+u_j.
+\]
+For the last bound multiply the sum by $(1-q_j)^2$ and cancel,
+leaving at most $q_j+q_j^2$. The elementary inequalities
+$(1+v)^k\ge1+kv$ and $(1-v)^k\ge1-kv$ for $0\le v\le1$
+give
+\[
+    \frac{t}{j w_j}-1\le u_j\le\frac{t}{j w_j},
+             \qquad q_j^R\le \frac{t}{Rj w_j}.
+\]
+For the lower bound use $r\ge1-1/t$ and
+$u_j=(1-q_j)^{-1}-1$. Since $\sum_j w_j\le2P$ and
+$\sum_j j^{-2}\le2$ by telescoping, the two losses in the mean
+are at most $2P$ and $2t^2/R$. Independence makes the cross terms
+zero in the centered square. Summing the bounds on
+$w_j^2\E I_j^2$ gives at most $4t^2+2Pt\le6t^2$, as claimed.
+
+\paragraph{Bases.}
+With two independent lists the normalized input count is
+\[
+   \E\big(2D+1-W_1-W_2\big)_+\ge 2D+1-2\mu\ge\eps D/2 ,
+\]
+where $u_+=\max(u,0)$. In fact the positive part counts exactly
+the ways to assign the two base exponents. In one system the
+normalized count of first exclusions is at most $\E(b-W)_+$,
+with $b=\lceil(1-\eps/2)D\rceil$ and $W$ the positive degree
+of $M$, since the other base exponent is determined. By
+\eqref{aux:mean} and $\eps A\ge80$ we have
+$\mu-b\ge\eps D/5$. The inequality
+$4(\mu-b)(b-W)_+\le(W-\mu)^2$ now bounds this count by
+$6t^2/(4\eps D/5)$.
+
+For the second condition let $W$ denote instead the positive
+degree of $G$. A prohibited exponent $i$ of $G_0$ must satisfy
+\[
+         e(1-\eps/2)D-W\le i < (e-1-2\eps e)D .
+\]
+Here the first degree has been multiplied by $e$ by
+Lemma~\ref{wt:ring}. The second base exponent is determined by
+the positive lists, $i$ and $e$, since the $G$-degree divided
+by $e$ plus the $V$-degree is $2D$. In particular we have no
+extra free base exponent to count. There are at most
+$(W-\mu-\eps eD)_+$ choices of $i$, allowing one for rounding
+by $\eps D\ge2$. For $v>0$,
+\[
+ \sum_{e=1}^{2E}(u-ev)_+\le\frac{(u_+)^2}{2v}
+\]
+by summing the positive arithmetic progression and completing
+the square. Thus the normalized second count for the entire
+system is at most $6t^2/(2\eps D)$. Including all three
+systems costs at most
+\[
+     3\left(\frac{6t^2}{4\eps D/5}+\frac{6t^2}{2\eps D}\right)
+                   <\eps D/2
+\]
+by \eqref{aux:t}. This proves existence of a nonzero $F$
+of the stipulated weight. The two original directional lower bounds
+imply the upper bounds $(1+\eps/2)D$ separately. Invariant
+differentiation preserves these upper bounds by the joint grading of
+each vector and its increments. This proves part 1 of the proposition.
+
+
+\subsection{Keeping the contact through differentiation}\label{aux:contact}
+
+Take $p>2E$. The bound on the order in $G_0$ under $M=G^e$
+continues to hold under $M=G^eY$ for an indeterminate Witt
+variable $Y$. Indeed set $Y=R'^e$ for a further Witt variable
+$R'$. This is equivalent to replacing $G$ by $GR'$ in the
+first substitution, which replaces $G_0$ by $G_0R'_0$.
+The substitution on the $Y$ variables is injective. On the base
+it sends $Y_0$ to $(R'_0)^e$. On each further slot its coefficient
+on the newest variable is the nonzero polynomial
+$e(R'_0)^{(e-1)p^j}$ by \eqref{wt:top}. Take the highest power
+of that variable and proceed by induction. The injection holds on
+coefficients of powers of $G_0$ as well, so the bound follows in
+the original variables.
+
+To differentiate, in $F(X+\Xi)$ set $M(X)=G^eY+\Delta$,
+keeping $V(X)$ independent. Replace the two increments $\Xi,\Delta$
+by $c\Xi,c\Delta$ in the ring, where $c=[G_0]^{2E+s}$.
+There is a polynomial Witt vector $W'$ with $c=G^eW'$.
+In fact $G-[G_0]$ has $s$th power zero by Lemma~\ref{wt:ring},
+so the binomial expansion of $(G-(G-[G_0]))^{2E+s}$ retains
+at least $e$ copies of $G$ in every term. The first coordinate
+after scaling is therefore
+\[
+      G^e\big(Y+W'(\Delta+M(\Xi))\big).
+\]
+The complementary coordinate is unrestricted. Thus the
+$G_0$-order bound still holds in this expression.
+By the pure-slot scaling formula, removing the scaling on the
+coefficient of $\Xi^\alpha\Delta^\beta$ costs exactly
+$(2E+s)(\wt(\alpha)+\wt(\beta))$ in powers of $G_0$
+for a nonzero coefficient. For the indices under consideration
+this is at most
+\[
+          (2E+s)(3s+1)P<\eps AP,
+\]
+since $E\le s$ and $A=s^6$. This proves part 2.
+
+\subsection{A qualitative equation in the bases}\label{aux:qual}
+
+We now prove part 3. In this subsection and the rest of the proof,
+ideal membership means a finite polynomial linear combination.
+The product rule and composition in Lemma~\ref{wt:motion} imply
+that differentiating an element of the ideal generated by the
+$F_\alpha$ through weight $b$ yields an element of the corresponding
+ideal through weight $b+c$ for a derivative of weight $c$.
+These statements include all polynomial multipliers.
+
+Let $\mathcal U$ be the list of derivatives of $F$ through weight
+$3(s-1)P$. We first show that $(\mathcal U)$ contains a nonzero
+polynomial in $x_1,x_2$. This step permits a very large prime
+without increasing the bound eventually used for the equation.
+Form $2(s-1)+1$ integers by starting at $a=2A$ and iterating
+$a\mapsto a(1+a)$. Take $p$ larger than their sum.
+
+At a current length $d\ge2$, put $P'=p^{d-1}$. Starting with
+a nonzero polynomial of degree at most $aP'$, remove the two
+last slots one at a time. For a last slot $y$ with penultimate
+slot $z$, the first differential operator from a penultimate
+increment is
+\[
+          T=\partial_z-z^{p-1}\partial_y,\qquad T^p=\partial_y .
+\]
+Indeed the addition in these two slots is the length-two law
+when the increment has lower slots zero. This follows by
+decomposition into pure slots and additivity of the shift.
+In length two the coefficient of the first power of the base
+increment in the carry is $-z^{p-1}$ by \eqref{wt:ghost}.
+The $p$th iterate is a derivation by the product rule and the
+binomial formula modulo $p$. Its values on all variables prove
+the identity, using $-(p-1)!=1$ in $\F_p$ by inverse pairing.
+
+If the current polynomial $G$ has $y$-degree $r\le a<p$, then
+\[
+                    G,TG,\ldots,T^rG
+\]
+are independent over the fraction field of the remaining
+variables. Otherwise at the first dependence the span of the
+preceding terms is stable under $T$, since $T$ restricts to
+a derivation on the coefficient field by the quotient rule.
+The span therefore contains $\partial_y^iG$ for $0\le i\le r$,
+which are independent by their distinct degrees and $r<p$.
+This is impossible. Form the coefficient determinant on the
+columns $1,y,\ldots,y^r$. It is nonzero, independent of $y$,
+and belongs to the ideal of the displayed polynomials. For the
+last assertion add each column $i>0$ times $y^i$ to the first
+column and expand on it. The degree is at most $(r+1)aP'$,
+so advance $a$ to $a(1+a)$. The cost in additional derivative
+weight is at most $rP'/p$. Thus the two removals together cost
+at most $P'$, and the second does not reintroduce the first
+slot.
+
+Let $H$ be the resulting nonzero polynomial on the shorter
+tuple $Z$ of length $d-1$ in each vector. Write
+\[
+              H(Z)=\sum_I Z^I H_I(Z)^p,\qquad 0\le I_i<p .
+\]
+This groups the exponents modulo $p$, with coefficients in
+$\F_p$. Modulo the individual $\Xi_i^p$, the monomials
+$(Z+\Xi)^I$ in the Witt sum form a basis over the old
+variables. Indeed the ordinary coordinate differences
+$(Z+\Xi)_i-Z_i$ are triangular in the increments with
+diagonal one and zero constant term. They and their triangular
+inverse preserve the indicated ideal by Frobenius. Ordinary
+translation of these differences by the $Z_i$ gives an
+invertible triangular matrix on the bounded monomial list.
+In the same quotient $H_I(Z+\Xi)^p=H_I(Z)^p$. Hence every
+$H_I^p$ belongs to the ideal of invariant derivatives of $H$
+through weight
+\[
+                2(p-1)(1+p+\cdots+p^{d-2})=2(P'-1).
+\]
+These derivatives also act in the longer tuple since lower
+slots are independent of the last slots.
+
+Continue with one nonzero $H_I$ of degree at most $aP'/p$
+for the updated factor $a$. On raising an identity for it to
+the $p$th power, the derivative powers become
+\[
+       (\partial^{[\beta]}H_I)^p=\partial^{[p\beta]}(H_I^p).
+\]
+The cost at length $d$ is thus at most $3P'$ plus $p$ times
+the cost at length $d-1$. At length one there is no cost.
+This proves the assertion for $\mathcal U$. In particular
+$(\mathcal U)$ is the unit ideal over the fraction field in
+the bases, with the remaining slots as polynomial variables.
+
+\subsection{Reducing a list of generators}\label{aux:reduction}
+
+We give the elementary reduction that will be used twice in
+bounding the base degree. If $E'$ is a linear space in a
+polynomial ring over a field, write $(E')^j$ for the linear span
+of $j$-fold products, with $(E')^0$ the constants.
+
+\begin{lemma}\label{aux:reduce}
+Let $k\subseteq k'$ be fields with $k$ infinite. Let $\mathcal V$
+be the $k'$-span of a finite list of polynomials in $d\ge1$
+variables over $k'$. One can successively replace the earlier
+entries by themselves minus $k$-multiples of the last and drop the
+last, obtaining a list of length at most $d$ whose $k'$-span
+$\mathcal W$ satisfies, for some $n\ge1$,
+\begin{equation}\label{aux:red}
+        \mathcal V^n\ \subseteq\
+        \mathcal W\mathcal V^{n-1}+\sum_{j<n}\mathcal V^j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Stop with $n=1$ if already short enough. For a list
+$v_1,\ldots,v_b$ with $b>d$ there is a nonzero polynomial
+relation over $k'$. Indeed, with $r$ a common ordinary degree
+bound, the $(D'+1)^b$ products with each exponent at most $D'$
+lie in a space of dimension at most $(1+b r D')^d$.
+Take $D'>(1+br)^d$ and solve the linear system.
+If the relation has total degree $h$, then $h\ge1$. Its
+top homogeneous part stays nonzero as a polynomial on setting
+the last variable equal to one. Choose $c_i\in k$, $i<b$,
+at which this polynomial does not vanish. A grid of $h+1$
+values in each coordinate works, by induction using the
+univariate root bound.
+
+Write $v_i=(v_i-c_i v_b)+c_i v_b$ for $i<b$. The relation
+becomes a polynomial in $v_b$ with nonzero scalar leading
+coefficient at power $h$. After division it expresses $v_b^h$
+as a sum of products of length at most $h$ in the new entries
+and $v_b$, with a new entry present in every product of
+length $h$. Expanding all $h$-fold products by the same change
+proves \eqref{aux:red} for this one reduction with $n=h$.
+
+Reductions of indices $h,h'$ compose with index $h+h'-1$.
+Use the first repeatedly on the unreduced factors until there
+are $h'$ reduced factors in every surviving full-length term.
+Apply the second to those factors. All shorter terms are
+already in the last sum of \eqref{aux:red}. Number induction
+finishes the reductions.
+\end{proof}
+
+
+\subsection{A determinant with many low rows}\label{aux:det}
+
+Write $Y_1,\ldots,Y_m$ for the positive slots of the two vectors,
+now with $m=2(s-1)$. Let $w_i$ be their respective weights.
+Thus $w_i\mid P$. Put
+\[
+ k=\F_p(t),\qquad k'=k(x_1,x_2),\qquad R=k[x_1,x_2,Y_1,\ldots,Y_m],
+\]
+where $t$ here is a dummy indeterminate. Write $J$ for the ideal
+in $R$ generated by the $F_\alpha$ through weight $(3s-2)P$.
+Let $\tau$ translate the two Witt variables by increments with
+zero bases and positive slots $\Theta_i$, fixing $k'$ and any
+extra indeterminate $z$. By homogeneity and by setting the old
+slots to zero,
+\begin{equation}\label{aux:translate}
+ \tau Y_i=\Theta_i+\text{terms of $\Theta$-weight below $w_i$}.
+\end{equation}
+The joint weight in the old variables and $\Theta$ is unchanged.
+For $u\in\mathcal U$ the coefficients of $\tau u$ through
+$\Theta$-weight $P$ belong to $J$ by Lemma~\ref{wt:motion}.
+
+Set
+\[
+      \gamma=2AP,\qquad g=(2A+1)P,\qquad a_i=g/w_i .
+\]
+In particular $\gamma<g$. Apply Lemma~\ref{aux:reduce} over
+$k\subseteq k'$ in $m+1$ variables $Y,z$ to the ordered list
+\[
+       Y_1^{a_1},\ldots,Y_m^{a_m},\qquad zu\quad(u\in\mathcal U).
+\]
+Only trailing entries are dropped. The reduced list thus consists
+of $Y_i^{a_i}+zv_i$ and $zv_0$, with $v_i,v_0$ all $k$-linear
+combinations of $\mathcal U$. In particular the combinations use
+no coefficients in the base variables. Use $\mathcal V,\mathcal W,n$
+from \eqref{aux:red} for these lists.
+
+\paragraph{The monic relation.}
+In $k'[Y,\Theta,z]$ put
+\[
+             G_i=\Theta_i^{a_i}+z\tau v_i\quad(1\le i\le m),
+      \qquad G_0=z\tau v_0,\qquad I=(G_0,\ldots,G_m).
+\]
+We show that the quotient by $I$ is a finite module over
+$k'[Y]$. Define $\mathcal F_b$ as the $k'[Y]$-span of the terms
+\begin{equation}\label{aux:filtration}
+ \Theta^\sigma\prod_{j=1}^h z\tau u_j,\qquad
+ u_j\in\mathcal U,\qquad \wt(\sigma)+gh\le b .
+\end{equation}
+These modules are increasing with
+$\mathcal F_b\mathcal F_c\subseteq\mathcal F_{b+c}$.
+Their union is the full polynomial ring. In fact
+$\sum_u A_u u=1$ over $k'[Y]$ by \S\ref{aux:qual}.
+Thus $z=\sum_u(\tau A_u)z\tau u$ lies in some $\mathcal F_b$,
+and the same holds for every variable.
+
+Consider the images modulo $I$. We have
+$\tau\mathcal V\subseteq\mathcal F_g$ and
+$\tau\mathcal W\subseteq\mathcal F_{g-1}$ in the quotient.
+For the second inclusion use \eqref{aux:translate} to see that
+$\tau(Y_i^{a_i})-\Theta_i^{a_i}$ has $\Theta$-weight less
+than $g$. Hence \eqref{aux:red} gives
+\[
+                     (\tau\mathcal V)^n\subseteq\mathcal F_{ng-1}
+                     \pmod I .
+\]
+If $b\ge(n+m)g$, a term in \eqref{aux:filtration} of assigned
+weight exactly $b$ contains at least $n$ blocks of the forms
+$z\tau u$ or $\Theta_i^{a_i}$, since taking remainders of the
+exponents modulo $a_i$ leaves $\Theta$-weight below $mg$.
+One can replace each of the latter blocks by $\tau(Y_i^{a_i})$
+at the cost of terms of strictly smaller assigned weight.
+The inclusion just proved then puts the original term in
+$\mathcal F_{b-1}$ modulo $I$. This proves stabilization and
+hence finite generation.
+
+Take a finite generating family including $1$ and a matrix over
+$k'[Y]$ expressing multiplication by $z$ on its entries.
+The adjugate of $z$ times the identity minus this matrix shows
+that its monic characteristic polynomial annihilates all the
+entries, in particular $1$. This works even if the generators
+are dependent. Clear the base denominators in both the
+characteristic polynomial and its ideal representation. We get
+\begin{equation}\label{aux:monic}
+ M(z)\in R[z]\cap (G_0,\ldots,G_m)R[\Theta,z],
+ \qquad 0\ne\operatorname{lc}_z M\in k[x_1,x_2] .
+\end{equation}
+
+\paragraph{A free quotient.}
+Now use the quotient of $R[z,\Theta]$ by $G_1,\ldots,G_m$ alone.
+It is free over $R[z]$ with basis
+\[
+             \Theta^\sigma,\qquad 0\le\sigma_i<a_i .
+\]
+Indeed replace any block $\Theta_i^{a_i}$ by $-z\tau v_i$.
+The rule strictly lowers $\Theta$-weight because $\gamma<g$,
+and it does not raise joint weight in old slots and increments.
+Uniqueness of the reduced expression follows by induction on
+$\Theta$-weight. For one monomial, if two different indices are
+available, the indicated blocks are disjoint. Replacing both in
+either order gives the same polynomial before further reduction.
+Apply induction to each first replacement and extend by linearity.
+The resulting linear reduction fixes each indicated basis element
+and kills every monomial multiple of a defining relation, proving
+the assertion.
+
+Let $D'=\prod_i a_i$ and $N(z)$ be the determinant of multiplication
+by $G_0$ on this free quotient. By \eqref{aux:monic}, there $M(z)$
+is a multiple of $G_0$. Taking determinants shows that $N(z)$
+divides $M(z)^{D'}$ in $R[z]$. Thus $N(z)$ is nonzero and
+\[
+        R_*=\operatorname{lc}_z N\in k[x_1,x_2]\setminus\{0\},
+\]
+by additivity of total $Y$-degree on products of nonzero leading
+coefficients. The matrix entry in column $\sigma$ and row
+$\sigma'$ has old-slot degree at most
+$\gamma+\wt(\sigma)-\wt(\sigma')$, by the joint weight bound
+on reduction. The weight differences cancel in a permutation
+term, giving $\deg R_*\le\gamma D'$.
+
+All entries in a row of weight at most $P$ lie in $J[z]$.
+Indeed the low coefficients in $G_0\Theta^\sigma$ do, and
+the same holds in every multiple of every defining relation,
+since $g>P$ and each $v_i$ is a $k$-linear combination of
+$\mathcal U$. Thus reduction preserves the assertion.
+In particular
+\begin{equation}\label{aux:many}
+ R_*\in J^u,\qquad
+ u=\#\{\sigma\in\N^m:\wt(\sigma)\le P\}
+                   \ \ge\ \prod_i\frac{P}{m w_i}.
+\end{equation}
+Here all these exponents satisfy $\sigma_i<a_i$, and for the
+lower bound one may take $\sigma_i\le P/(m w_i)$ independently.
+From $D'=\prod_i g/w_i$ we conclude
+\begin{equation}\label{aux:bound}
+            \deg R_*\le c_1 P u,\qquad
+                  c_1=2A\,[m(2A+1)]^m .
+\end{equation}
+
+\subsection{Removing the multiplicity}\label{aux:slice}
+
+We now use Lemma~\ref{aux:reduce} over $k$ itself in the
+$m+3$ variables $x_1,x_2,Y,z$, on $z$ times the generators
+of $J$. All entries have $z$-degree exactly one or are zero.
+If the reduction index is $n'$, retain the coefficient of
+$z^{n'}$ in \eqref{aux:red}. This removes all shorter products
+and gives
+\[
+                 J^{n'}=J'J^{n'-1},
+\]
+where $J'$ is generated by at most $m+3$ $k$-linear
+combinations of the generators of $J$. Indeed we have the
+inclusion from left to right on the products of the generators,
+and $J'\subseteq J$. Iterating shows
+$J^{h+j}\subseteq(J')^j$ for $h=n'-1$ and all $j\ge0$.
+
+Take a power $q$ of $p$ greater than $h+u$ and let
+$l=\lfloor(m+4)q/u\rfloor$. Since $lu\ge h+(m+3)q$,
+\eqref{aux:many} yields
+\[
+ R_*^l\in(J')^{(m+3)q}
+    \subseteq
+     \big(F_\alpha(x^q,Y^q):\wt(\alpha)\le(3s-2)P\big).
+\]
+Here and below powers on a tuple of slots are componentwise.
+The inclusion holds since a product of $(m+3)q$ generators
+has at least $q$ copies of one of them. Its $q$th power is
+a $k$-linear combination of the indicated polynomials, using
+$F_\alpha$ over $\F_p$.
+
+Choose a class of exponent tuples modulo $q$ containing a
+nonzero term on the left. Project each side onto the terms
+with exponents in that class and send $\sigma+q\nu$ to $\nu$
+for the chosen least residues $\sigma$. Under this $k$-linear
+operation a factor $F_\alpha(x^q,Y^q)$ outside the projection
+becomes a factor $F_\alpha(x,Y)$ after it, by addition of
+exponents. No coefficient roots in $k$ are required. Hence
+$J$ contains a nonzero base polynomial of degree at most
+\[
+          \frac{l\deg R_*}{q}\le (m+4)c_1P
+\]
+by \eqref{aux:bound}. Clear $t$ denominators and take a
+coefficient of $t$ for which the base polynomial is nonzero.
+This gives the same membership over $\F_p$.
+
+Retain a nonzero homogeneous part of this polynomial and the
+matching terms in its representation, since each $F_\alpha$
+is homogeneous when nonzero. Among the pairs of residues
+modulo $P$ of the base exponents occurring on the left,
+take one, $\sigma$, maximal for the componentwise order.
+Apply the invariant derivative with this pair of base indices
+and zero other indices. On a polynomial in the bases this
+uses ordinary translation. By Frobenius a term of exponents
+$P\nu+\sigma'$ with $0\le\sigma'_i<P$ can survive only when
+$\sigma'\ge\sigma$, hence only when $\sigma'=\sigma$.
+It then simply loses the exponent $\sigma$ with coefficient
+unchanged. Thus the result is a nonzero homogeneous form
+$B_0(x^P)$ of degree at most $(m+4)c_1P$ in the bases.
+On the right the derivative cutoff rises by at most $2(P-1)$,
+so the new cutoff is at most $3sP$.
+
+For the parameters \eqref{aux:scales}, $(m+4)c_1\le L$.
+Indeed $m\le2s$ and $A=s^6$ give
+$(m+4)c_1\le(6s^7)^{2s+1}$, whose binary logarithm is
+at most $s^2$ for $s\ge2^{10}$ by doubling at powers of two.
+Writing $d=\deg B_0$, homogeneous projection in the identity
+bounds all multipliers by $dP$. Multiply through by
+$x_2^{(L-d)P}$ to get \eqref{aux:identity} and the asserted
+bound $LP$. This completes the proof of Proposition~\ref{aux:main}.
+
+All reductions used here are finite arithmetic. A rational function
+is represented by a pair of polynomial lists with nonzero denominator
+and equality by cross multiplication. The dummy variable gives as many
+distinct elements of $k$ as needed, for instance its distinct powers.
+Linear spans, ideals and filtered modules are used only via assertions
+that finite lists of coefficients or multipliers give the required
+identity. Finitely many such witnesses may be collected by number
+induction. This applies also to stabilization in
+\S\ref{aux:det} and to the two reductions with indices computed
+from the input lists. The prime may be arbitrarily large after
+\eqref{aux:scales} and the data of the next sections are fixed.
+No bound on those reduction indices is used in choosing it.
+
+% ===== gluing.tex =====
+\section{Two representatives on integer labels}\label{sec:glue}
+
+Suppose a triple violates Theorem~\ref{thm:main}. Write it as
+$a_0+b_0=c_0$ with $1\le a_0\le b_0$ by interchange,
+$\gcd(a_0,b_0)=1$, and put $H=\log c_0$. Thus
+\begin{equation}\label{glue:failure}
+ c_0>\tow_5(10^7N),\qquad
+ \log\rad(a_0b_0c_0)<(1-1/N)H .
+\end{equation}
+Use \eqref{aux:scales}. In this and the next section $X$ will
+denote the size parameter in the obstruction. Set
+\begin{equation}\label{glue:scales}
+ \begin{gathered}
+ B=2^{s^{20}},\qquad k=2^{B^5},\qquad Q=k^2,\qquad
+ n=k^{20},\qquad X=nB,\\
+ M=L^2,\qquad \delta=1/4,\qquad C=L^{30},\qquad
+ C_*=C+4,\qquad \rho=\zeta=L^{-50}.
+ \end{gathered}
+\end{equation}
+In particular
+\begin{equation}\label{glue:room}
+                      k>L^{1000},\qquad H>2^{X^3}.
+\end{equation}
+Indeed with $T_j=\tow_j(10^7N)$ we have
+$6s^{20}<2^{2\cdot10^6 N+3}<T_1$, hence $B^6<T_2$ and
+$X^3=B^3k^{60}<2^{B^6}<T_3$. Consequently
+$2^{X^3}\le T_4/2<\log T_5$. This is where the smaller
+elimination bound in Proposition~\ref{aux:main} affects the
+height threshold. Even the degree bounds on the multipliers
+are fixed before we assign a single digit.
+
+For integers $v$ write $w_v=\log^+|v|/H$ with
+$\log^+ x=\log\max(1,x)$ for $x\ge0$. We follow the
+construction of \cite[\S7, Appendix A]{V} with a homogeneous
+replacement for the short rows. We distinguish the integer
+tuple, its entries regarded as polynomials in digit variables,
+and the scalar polynomials on Witt vectors associated to those
+digits.
+
+\subsection{Grouping contacts and taking short rows}
+
+At $x=(a_0,b_0)$ in ordinary integers consider the marked forms
+$x_1,x_2,x_1+x_2$. A prime dividing the radical occurs in just
+one of them by coprimality. For its exponent $v>0$ take
+\[
+       j=\max(1,\lfloor v/E\rfloor),\qquad e=\lfloor v/j\rfloor .
+\]
+Then $1\le e\le 2E$. Group the primes by the form and by $e$,
+using only nonempty groups. At a group $\nu$, write $g_\nu$ for
+the product of the $j$th powers of its primes, with the individual
+$j$ for each prime. With $M_\nu$ its form, put
+\begin{equation}\label{glue:marks}
+    M_\nu(x)=g_\nu^{e_\nu}y'_\nu,\qquad
+     b_\nu=b_{e_\nu},\qquad
+     d=\prod_\nu g_\nu^{b_\nu},\qquad
+     D_d=\sum_\nu b_\nu w_{g_\nu}.
+\end{equation}
+There are at most $6E$ groups and $\sum_\nu b_\nu\le12E^2A<L$.
+In passing from $v-1$ to $j(e-1)$ the loss is zero if $j=1$
+and at most $2j\le2v/E$ otherwise. Since
+$\log(a_0b_0c_0)\le3H$, \eqref{glue:failure} gives
+\[
+   \sum_\nu (e_\nu-1)w_{g_\nu}
+       \ge w_{x_1}+w_{x_2}+1/N-6/E,\qquad
+   \sum_\nu e_\nu w_{g_\nu}\le3 .
+\]
+The proportional deduction in $b_\nu$ costs at most $9\eps A$
+and the floors cost at most $3$. As
+$1/N-6/E-11\eps-3/A\ge1/(2N)$, we get
+\begin{equation}\label{glue:gain}
+       (1+\eps)A(w_{x_1}+w_{x_2})+A/(2N)
+                        \le D_d\le 3A .
+\end{equation}
+We also take integer B\'ezout coefficients
+\begin{equation}\label{glue:bezout}
+       \sum_\nu q_\nu P_\nu=1,\qquad
+       P_\nu=\prod_{\mu\ne\nu}g_\mu^{b_\mu}.
+\end{equation}
+A prime divisor of one $g_\nu$ divides no other, so the $P_\nu$
+have gcd one. For $h$ positive integers at most $Y$ with gcd
+one, coefficients of absolute value at most $(2Y)^h$ suffice.
+Combine successive gcds by the two-integer identity. At each
+step, after division by the gcd, take an inverse modulo the
+other number in least residues and solve for the remaining
+coefficient, using the trivial identity if one input is one.
+Each step uses coefficients of size at most $2Y$. Thus here
+$\log^+|q_\nu|\le 6E(3AH+\log 2)$.
+
+The next factor handles the possibility that all the
+derivatives vanish at the target. Choose
+\begin{equation}\label{glue:theta}
+  \theta=\lceil c_0^{1/k}\rceil,\qquad t=\theta^{kM},
+  \qquad MH\le\log t\le MH+1 ,
+\end{equation}
+where the last inequality follows from
+$kM e^{-H/k}<1$ using \eqref{glue:room}.
+This root ceiling can also be chosen by an integer power test.
+
+\begin{lemma}\label{glue:rows}
+Write $\mathcal A=(a_0^i b_0^{L-i})_{0\le i\le L}$. There
+are $L+1$ independent integer rows, each of the form
+\begin{equation}\label{glue:row}
+     v_i=u x_1^i x_2^{L-i}+t w'_i\quad(0\le i\le L),
+        \qquad 0\le u<t,\qquad
+         |v_i|\le t e^{-H/2},\qquad |w'_i|\le1+e^{LH}.
+\end{equation}
+In particular $w_{v_i}\le M-1/3$.
+\end{lemma}
+
+\begin{proof}
+Let $D:\Z^{L+1}\to\Z^L$ send $v$ to
+$(b_0v_i-a_0v_{i-1})_{1\le i\le L}$. It kills $\mathcal A$,
+and it is onto. Indeed the extreme square minors have
+determinants $b_0^L,(-a_0)^L$. By the adjugate identity
+multiples of every basis vector by these two determinants are
+in the image. The determinants are coprime.
+
+Take $\mathcal A$ itself as one row. For each basis vector
+$e_j$ of $\Z^L$ take $w$ with $Dw=e_j$ and choose $u$ so
+that $v=tw+u\mathcal A$ has $0\le v_0<b_0^L$. Applying $D$
+gives $Dv=t e_j$, so the $L+1$ rows are independent.
+The recursion forward from $v_0$ uses the factor
+$a_0/b_0\le1$ and adds $t/b_0$ just once. Thus all entries
+have absolute value at most
+\[
+            b_0^L+t/b_0
+             \le t\big(e^{-(M-L)H}+2 e^{-H}\big)
+             \le t e^{-H/2}.
+\]
+Reduce $u$ modulo $t$ and adjust $w$ accordingly, without
+altering $v$. The new $w'_i$ satisfy the bound by the row
+identity itself. The normalized estimate follows from
+\eqref{glue:theta} and $H>6$.
+\end{proof}
+
+Only the $L+1$ monomials of degree exactly $L$ are needed,
+thanks to the homogeneous equation \eqref{aux:identity}. The
+same rows serve for every possible coefficient vector of that
+equation. For all sufficiently large $p$ their determinant
+remains nonzero modulo $p$.
+
+\subsection{Polynomial labels}\label{glue:labels}
+
+Record $\theta$, the two coordinates of $x$, the entries
+$g_\nu,y'_\nu,q_\nu$ of \eqref{glue:marks} and
+\eqref{glue:bezout}, and all $u,v_i,w'_i$ in the rows
+\eqref{glue:row}. Use separate entries for different rows.
+There are at most $L^{10}$ entries, each of log-plus size at
+most $L^{10}H$, by the preceding bounds. For each such entry $v$
+other than $\theta$, use its own signed base-$\theta$ digits,
+\begin{equation}\label{glue:digits}
+       v=\sum_{j=0}^{n_v-1} v_j'\theta^j,\qquad
+       |v_j'|<\theta,\qquad 1\le n_v\le k w_v+2.
+\end{equation}
+Take one digit for zero. For nonzero $v$ divide its absolute
+value successively by $\theta$ and restore the sign.
+The bound uses $\log\theta\ge H/k$.
+
+The target label $z_*$ is the tuple of $\theta$ and all these
+digits, with distinct variables even for equal entries. Its
+length $f$ and size satisfy
+\begin{equation}\label{glue:lab}
+       n_v\le kL^{11},\qquad
+       1\le f\le1+kL^{21}\le Q,\qquad
+                    \|z_*\|_\infty\le\theta .
+\end{equation}
+Regard \eqref{glue:digits} as an ordinary polynomial, retaining
+the name of the entry for this polynomial. An integer label
+$z$ is any tuple of length $f$ on which these polynomials satisfy
+\[
+    M_\nu(x)=g_\nu^{e_\nu}y'_\nu,\qquad
+    \sum_\nu q_\nu P_\nu=1,\qquad
+    v_i=u x_1^i x_2^{L-i}+\theta^{kM}w'_i
+\]
+for all groups and all entries in every row, with
+$P_\nu=\prod_{\mu\ne\nu}g_\mu^{b_\mu}$.
+The weights $w_v$ and $D_d$ are fixed at the target.
+We impose no inequalities on the digits at other labels.
+Whenever higher digits and $\theta$ have been fixed, the units
+digit can realize any prescribed value of the entry.
+
+Set $m_0=td$ as a polynomial in these $f$ variables, and put
+$D_0=M+D_d$. The digit polynomials are linear in their own
+digits, with top term of total degree $n_v$ and coefficient
+one. We therefore have
+\begin{equation}\label{glue:modulus}
+ \begin{gathered}
+    \deg m_0=kM+\sum_\nu b_\nu n_{g_\nu}
+                       \le kD_0+2L\le k(C-1),\\
+    \log m_0(z_*)\ge D_0 H,\qquad
+    \|m_0\|_1\le (k L^{11})^L .
+ \end{gathered}
+\end{equation}
+Here $\|\cdot\|_1$ is the sum of absolute coefficients, which is
+submultiplicative by expansion. The degree formula persists in
+every prime characteristic since each leading part survives and
+their product is nonzero.
+
+
+\subsection{Divisibility on the jets of every label}\label{glue:jets}
+
+For a sufficiently large prime $p$ take the polynomials of
+Proposition~\ref{aux:main}. Let $Z$ be a tuple of $f$ Witt
+variables, one per label coordinate. Put $U=Z_0^P$ for the
+componentwise $P$th powers of the bases. Evaluate the digit
+polynomials at $Z$ by ring operations and at $U$ by ordinary
+operations. For example $x(Z)_0^P=x(U)$, by Frobenius and the
+base map. For an integer label $z$, its image in $W_s(\F_p)^f$
+is also written $z$, and its reduction modulo $p$ is $\bar z$.
+
+Write $\equiv$ for equality on jets through weight $P/2$ at
+every integer label. This is a ring congruence. In the Witt
+increment $\xi$ at $z$ the tuple $U$ becomes
+$\bar z+\xi_0^P$, so it is constant on these jets.
+All label equations therefore hold at $U$ on the jets. In
+contrast the same equations at $Z$ are exact at the centers
+but can acquire increment terms.
+
+\begin{lemma}\label{glue:div}
+For every derivative of Proposition~\ref{aux:main} put
+$f_\alpha=F_\alpha(x(Z))$. There are scalar polynomials
+$L_\alpha$ on $Z$ over $\F_p$ with
+\begin{equation}\label{glue:f}
+ \begin{gathered}
+         f_\alpha\equiv d(U)L_\alpha,\qquad
+         \deg f_\alpha\le k(D_d-1)P,\qquad
+         \en f_\alpha\le2AsP,\\
+         \deg L_\alpha\le k L^{20}P,\qquad
+         \en L_\alpha\le L^2P .
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the separate degree bounds and Lemma~\ref{wt:energy},
+\[
+      \deg f_\alpha
+           \le(1+\eps)AP\big(k(w_{x_1}+w_{x_2})+4\big)
+           \le k(D_d-1)P .
+\]
+In the last step use \eqref{glue:gain}, $A/(2N)\ge2$ and
+$4(1+\eps)A\le k$. The energy bound before substitution is
+at most $(s-1)2AP$, and substitution preserves this upper bound.
+
+For group $\nu$ write $V_\nu$ for the other coordinate of its
+system \eqref{aux:systems}. In the expansion of $F_\alpha$
+with $M_\nu=G^{e_\nu}Y+\Delta$ and $V_\nu$ free, retain terms
+through weight $P$ in $\Delta$. Before substitution the
+result is divisible by $G_0^{b_\nu P}$ by
+Proposition~\ref{aux:main}. Divide out that factor and substitute
+in the ring
+\begin{equation}\label{glue:defect}
+ \begin{gathered}
+ G=g_\nu(Z),\qquad Y=y'_\nu(Z),\qquad
+          V_\nu=V_\nu(x(Z)),\\
+ \Delta=M_\nu(x(Z))-g_\nu(Z)^{e_\nu}y'_\nu(Z).
+ \end{gathered}
+\end{equation}
+The Witt difference in \eqref{glue:defect} vanishes at every
+label by the integer equation. Its slot $j$ consequently has
+increment weight at least $p^j$ there, by the substitution
+argument of Lemma~\ref{wt:motion}. All omitted terms therefore
+vanish through weight $P$. Without truncation or division we
+would obtain $f_\alpha$. Thus for the substituted quotient
+$L_{\alpha\nu}$ we have
+\[
+                  f_\alpha\equiv g_\nu(U)^{b_\nu}L_{\alpha\nu}.
+\]
+Multiply by $q_\nu(U)P_\nu(U)$ and sum. Equation
+\eqref{glue:bezout} on the jets gives \eqref{glue:f} with
+$L_\alpha=\sum_\nu q_\nu(U)L_{\alpha\nu}$.
+
+For the bounds, the expansion before \eqref{glue:defect} has
+degree at most $2AP(2E+1)\le LP$ by ring substitution.
+Truncation and division preserve this upper bound, so the energy
+is at most $sLP$. The ring polynomials in \eqref{glue:defect}
+have degrees at most $(2E+2)kL^{11}\le kL^{13}$ and do not
+increase the energy bound. The extra factor $q_\nu(U)$ has
+degree at most $kL^{11}P$ and energy zero. This proves all
+assertions.
+\end{proof}
+
+\subsection{Correcting the value at the target}
+
+\begin{proposition}\label{glue:reps}
+For all sufficiently large $p$ there are scalar polynomials
+$F_a,F_b$ on $Z$ over $\F_p$ with
+\begin{equation}\label{glue:reps-eq}
+ \begin{gathered}
+      F_a\equiv F_b,\qquad F_a(z_*)=F_b(z_*)\ne0,\\
+      \deg F_a\le k(D_0-\delta)P,\qquad
+      m_0(U)\mid F_b,\qquad \deg F_b\le kCP,\\
+      \max(\en F_a,\en F_b)\le CP .
+ \end{gathered}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $p$ large enough also to preserve the nonzero value of
+$m_0(z_*)$ and the independence in Lemma~\ref{glue:rows}.
+If $f_\alpha(z_*)\ne0$ for some $\alpha$, use
+\[
+                    F_a=t(U)f_\alpha,\qquad
+                    F_b=m_0(U)L_\alpha .
+\]
+These work by \eqref{glue:f} and \eqref{glue:modulus}.
+
+Suppose all $f_\alpha(z_*)$ vanish. Write
+$B_{\rm el}(x)=\sum_{i=0}^L \lambda_i x_1^i x_2^{L-i}$.
+Choose a row of Lemma~\ref{glue:rows} pairing nontrivially
+with $(\lambda_i)$ at $z_*$ modulo $p$. Set
+\[
+            V(U)=\sum_i\lambda_i v_i(U),\qquad
+            W(U)=\sum_i\lambda_i w'_i(U).
+\]
+In particular $V(\bar z_*)\ne0$. The row equation at $U$
+and the polynomial identity \eqref{aux:identity} give
+\begin{align}
+     V(U)&\equiv u(U) B_{\rm el}(x(U))+t(U)W(U),\notag\\
+     d(U)V(U)-m_0(U)W(U)
+          &\equiv \sum_\alpha T_\alpha f_\alpha,
+       \qquad T_\alpha=d(U)u(U)R_\alpha(x(Z)).
+                                      \label{glue:discrepancy}
+\end{align}
+The full right side may have large degree. To preserve the degree
+saving, separate each multiplier according to the exponent of
+$\theta_0$, the base slot of the Witt variable for $\theta$.
+Thus write
+\[
+      T_\alpha=A_\alpha+t(U)C_\alpha,\qquad
+      \deg_{\theta_0} A_\alpha< kMP,\qquad
+      t(U)=\theta_0^{kMP}.
+\]
+Using \eqref{glue:f} on the terms with factor $t(U)$ in
+\eqref{glue:discrepancy}, we can take
+\begin{equation}\label{glue:pair}
+ \begin{aligned}
+    F_a&=d(U)V(U)-\sum_\alpha A_\alpha f_\alpha,\\
+    F_b&=m_0(U)\left(W(U)+\sum_\alpha C_\alpha L_\alpha\right).
+ \end{aligned}
+\end{equation}
+The common jet value at the target has constant term
+$d(\bar z_*)V(\bar z_*)\ne0$ by the assumption on the derivatives.
+
+For the bounds on \eqref{glue:pair}, first
+$\deg T_\alpha\le kL^{20}P$ and $\en T_\alpha\le L^2P$.
+Indeed $\deg R_\alpha\le LP$ before substitution, the entries
+$x$ have degree at most $kL^{11}$ in the digit polynomials,
+and the other factors have combined degree at most
+$(L+1)kL^{11}P$ and energy zero. These same bounds hold after
+the split. On the low part we have the stronger bound
+\[
+                      \deg A_\alpha\le kMP+L^3P .
+\]
+To check it, count separately the slots of all digits other
+than $\theta$. With $\theta$ held fixed, $x(Z)$ is ring
+linear in those digits. Thus $R_\alpha(x(Z))$ costs at most
+$LP$ in them. The digit degree of $d(U)u(U)$ is at most
+$(L+1)P$ since $\sum b_\nu\le L$. The positive slots of
+$\theta$ cost at most the energy, and the base costs less
+than $kMP$ by the split.
+
+It follows that
+\[
+ \begin{aligned}
+  \deg(A_\alpha f_\alpha)&\le \big(k(D_0-1)+L^3\big)P,\\
+  \deg(d(U)V(U))&\le \big(k(D_0-1/3)+2L+2\big)P ,
+ \end{aligned}
+\]
+using the short row and \eqref{glue:digits} in the second
+inequality. Both bounds are at most $k(D_0-\delta)P$ by
+\eqref{glue:room}. The other representative has degree at
+most $(kD_0+2L+2kL^{20})P<kCP$ by \eqref{glue:modulus}
+and \eqref{glue:f}. Both energy bounds are at most
+$2L^2P<CP$. This proves the proposition.
+\end{proof}
+
+% ===== application.tex =====
+\section{The matrices and the contradiction}\label{sec:application}
+
+\begin{theorem}\label{thm:real}
+For coprime positive $a_0,b_0$ with $a_0+b_0=c_0$, and every
+integer $N\ge2$,
+\[
+             c_0\le\max\big\{\tow_5(10^7N),
+                       \rad(a_0b_0c_0)^{N/(N-1)}\big\}.
+\]
+\end{theorem}
+
+Continue under the contrary assumption \eqref{glue:failure}.
+We construct the matrices required for the contradiction in
+Theorem~\ref{thm:obs}. We give first the parameters, then
+\emph{all} the integer data, then the matrix over $\F_p$.
+This last order of construction allows the polynomial of
+Proposition~\ref{aux:main} and the choice in
+Proposition~\ref{glue:reps} to depend on $p$.
+
+\subsection{The obstruction parameters}\label{gp:cost}
+
+Apply the obstruction with \eqref{aux:scales},
+\eqref{glue:scales} and height
+\[
+        H_{\rm obs}=(C+1)H,\qquad T=\lceil H_{\rm obs}\rceil .
+\]
+In particular $H_{\rm obs}\le T\le2H_{\rm obs}$ and $T>f$.
+We verify Lemma~\ref{lem:thresholds} with
+$M_{\rm thr}=L^{s^{10}}$. The entries involving only $s$
+in the list there are at most $L^3$. Indeed $W_0\le s^3$,
+$L_0=4s^2$ and $2U_s=6s^3 2^s\le2^{2s}$.
+In \eqref{tr:constants} and \eqref{tr:scales} one has
+\[
+ \gamma^{-1}\le L^{40},\qquad a^{-1}\le L^{91},\qquad
+ \beta^{-1}\le L^{100},\qquad
+ \kappa,\lambda^{-1},C_{\rm mask}\le L^{200},\qquad
+ C_{\rm dim}\le L^{110s^3}.
+\]
+In fact $\gamma^{-1}=4\cdot10^4 C_*$, $a^{-1}=4L^{50}/\gamma$,
+$\beta^{-1}=4s^2/a$, $\kappa=10^4/\beta$,
+$\lambda^{-1}=128sW_0$, and
+$C_{\rm mask}\le r_0(\kappa+1)/\lambda$ by minimality.
+The dimension expression is $(8s^2/a)^{W_0}$.
+Thus $M_{\rm thr}$ suffices. We have
+$B>M_{\rm thr}^{1000}$ since $s^{20}>1000s^{12}$.
+Also $k>2^{B^4}$, $n>k$, $Q$ is a power of two,
+$Q^2\mid n$ and $H_{\rm obs}>2^{X^2}$ by \eqref{glue:room}.
+
+For the two row blocks put
+\begin{equation}\label{gp:budget}
+       d_a=D_0-\delta/2,\qquad d_b=C,\qquad
+       J=\lfloor\rho T\rfloor,\qquad j_0=\lfloor J/2\rfloor .
+\end{equation}
+Here $J$ is a Taylor order, local to this construction.
+The estimates used below are
+\begin{equation}\label{gp:gaps}
+ \begin{gathered}
+   2\rho C<\delta/2,\qquad
+   (1-3\rho)D_0-d_a-2/k\ge(C+1)\zeta,\\
+    j_0\ge\rho T/3,\qquad e^{-10X}<\rho/4 .
+ \end{gathered}
+\end{equation}
+They follow from $D_0\le L^2+3A<L^3$,
+$\rho=\zeta=L^{-50}$, $\delta=1/4$,
+$C=L^{30}$ and \eqref{glue:room}. In particular
+$\rho T>12$ and $3\rho D_0+(C+1)\zeta+2/k<1/8$.
+
+\subsection{Taylor matrices}\label{gp:probes}
+
+Take ordinary variables $Z'$ indexed by the label coordinates.
+Define over the integers
+\[
+      h_a=1,\quad h_b=m_0^{T-2J},\qquad
+      L_\bullet=\lceil k d_\bullet T\rceil+J-\deg h_\bullet
+                              \quad(\bullet=a,b).
+\]
+Each $L_\bullet$ is at least $J$ by \eqref{glue:modulus}
+and at most $k^2T$ by \eqref{glue:scales}. The extra $J$ in the
+degree limits leaves room to normalize the target jet. The loss
+of $2J$ factors in $h_b$ will pay for two kinds of increments.
+
+For an integer label $z$ let $S_{z,a},S_{z,b}$ have common rows
+$(\bullet,I)$ with $\bullet=a,b$ and $|I|\le L_\bullet$,
+and common columns $R$ of total degree $|R|\le J$. Each
+matrix is zero off its own row block and there has entries
+\begin{equation}\label{gp:full}
+          S_{z,\bullet}[(\bullet,I),R]
+           =[u^R]\big(h_\bullet(z+u)(z+u)^I\big)
+\end{equation}
+with an ordinary increment tuple $u$. At the target restrict
+the two matrices to $|R|\le j_0$ and call them $S_1,S_2$ in
+that order. Define $D_*=S_1-S_2$. Both restrictions have full
+column rank over $\Q$. The translated monomials through $j_0$
+span the ordinary jets of this order by inverse translation.
+Multiplication by $h_\bullet(z_*+u)$ there is invertible since
+$m_0(z_*)>0$. The row blocks are disjoint.
+
+Write $r_{\rm mat},d_{\rm mat}$ for their common row and column
+counts, to distinguish the latter from the polynomial $d$.
+In $f$ variables monomials of degree through $j$ correspond
+to compositions of $j$ into $f+1$ nonnegative parts by adding
+a slack part. Choosing the $f$ separators gives the binomial
+counts
+\[
+     r_{\rm mat}=\sum_{\bullet=a,b}\binom{f+L_\bullet}{f},
+       \qquad d_{\rm mat}=\binom{f+j_0}{f}.
+\]
+By \eqref{glue:lab} and \eqref{gp:gaps},
+\[
+  r_{\rm mat}\le2(k^2 T+1)^{k^2},\qquad
+  r_{\rm mat}/d_{\rm mat}
+        \le2(3k^2/\rho)^{k^2}\le2(k^4)^{k^2}.
+\]
+For the ratio compare each factor $(L_\bullet+j)/(j_0+j)$
+with $L_\bullet/j_0$. It follows that
+$\log(r_{\rm mat}/d_{\rm mat})<n$ and
+$\log r_{\rm mat}\le H_{\rm obs}$. For the latter use
+$\log(k^2T+1)\le 3\log H_{\rm obs}\le3\sqrt{H_{\rm obs}}$
+and $H_{\rm obs}>k^{100}$.
+
+By \eqref{glue:modulus}, the coefficient sum in absolute value
+of each row polynomial is at most $(kL^{11})^{LT}$.
+Its degree is at most $\lceil k d_\bullet T\rceil+J\le
+(k d_\bullet+1)T$. Translating costs a factor at most
+$(1+\|z\|_\infty)$ to that degree by the binomial formula.
+Consequently
+\begin{equation}\label{gp:norm}
+ \log^+\|S_{z,\bullet}\|_\infty
+        \le T(k d_\bullet+1)\log^+\|z\|_\infty+k^5T ,
+\end{equation}
+as $L\log(k L^{11})+(kC+1)\log2\le k^5$.
+At the target, $\log\theta\le H/k+1$ by \eqref{glue:theta},
+so the label log size is at most $2H_{\rm obs}/k$ and
+\[
+        \log^+\|S_{z_*,\bullet}\|_\infty
+                         \le T(d_\bullet+2/k)H\le3TH_{\rm obs}.
+\]
+Here $H/k$ covers $kC+1+k^5$. In each entry of $S_2$ at least
+$T-2J-j_0\ge T-3J$ factors in $h_b$ supply their constant
+term. Its entries are therefore divisible by
+$m_0(z_*)^{T-3J}$. In particular
+\[
+ \log\|S_2\|_\infty\ge (1-3\rho)TD_0H>\log\|S_1\|_\infty
+\]
+by \eqref{gp:gaps}, since $S_2\ne0$. This proves the required
+ordering at infinity. Taking the first matrix at infinity and
+the second at all finite places gives
+\[
+ \sum_v\min_{i=1,2}\log\|S_i\|_v
+ \le TH\big(d_a+2/k-(1-3\rho)D_0\big)
+ \le-\zeta TH_{\rm obs}.
+\]
+Thus \eqref{obs:saving} holds. We retain the stated order of
+the two blocks throughout. Interchanging them would change
+the signs of $D_*$ and all the helper differences simultaneously.
+
+
+\subsection{One helper at each simulation prime}\label{gp:helpers}
+
+Let $Y=e^{-400X}H_{\rm obs}$. From \eqref{glue:room}
+we have $Y>e^{1000X}$. There are at least $e^{1000X}$
+primes $\ell$ with
+\begin{equation}\label{gp:primes}
+             Y\le\log\ell\le e^X Y .
+\end{equation}
+For an elementary proof take $m=\lceil e^{2Y}\rceil$.
+We have $\binom{2m}m\ge2^m$ by the product formula.
+For every prime $v\le2m$, the exponent of $v$ in that
+binomial coefficient is
+\[
+ \sum_{j\ge1,\ v^j\le2m}
+       \big(\lfloor2m/v^j\rfloor-2\lfloor m/v^j\rfloor\big),
+\]
+since each factorial counts the multiples of every power.
+Each summand is at most one, so a prime contributes at most
+$\log(2m)$ to the logarithm. Thus the number of primes up
+to $2m$ is at least
+\[
+           \frac{m\log2}{\log(2m)}
+               \ge\frac{e^{2Y}\log2}{3Y}>e^{3Y/2}.
+\]
+Here $\log(2m)\le3Y\le e^X Y$ and the last estimate uses
+$e^{Y/2}>6Y$ at $Y>100$. Removing at most $e^Y$ smaller
+integers proves the assertion. At most $3H/Y\le3e^{400X}$
+of these primes divide some $g_\nu$, by
+$\sum_\nu\log g_\nu\le3H$. Take a set of
+$\lceil e^{901X}\rceil$ remaining primes. Its size is in the
+range $[e^{900X},e^{999X}]$.
+
+Fix such an $\ell$. We construct a label $z_\ell$ congruent
+to $z_*$ modulo $\ell^s$ with much smaller entries, while
+retaining the exact equations from \S\ref{glue:labels}. In this
+construction measure a size by $\log^+|v|/\log\ell$. All lifts
+will be congruent to the original integers modulo $\ell^s$.
+
+\begin{enumerate}
+\item Choose lifts $\widehat g_\nu>0$ successively, also equal
+to $1$ modulo the product of all preceding lifts. This is possible
+by coprimality with $\ell$. Use representatives at most the
+product of the moduli. The lifts are pairwise coprime. If the
+sum of their sizes so far is $u$, the new sum is at most
+$2u+s$, hence the final sum is at most $2^{6E}s<L$.
+Take positive lifts $\widehat x_j$ of the two coordinates
+divisible by $(\prod_\nu\widehat g_\nu)^{2E}$, of size
+at most $s+2EL$. Now \eqref{glue:marks} determines integral
+lifts of $y'_\nu$ of size at most $L^3$, since the divisors
+are units modulo $\ell^s$ and the forms use at most two
+summands.
+
+\item Define $\widehat P_\nu$ with these lifted factors.
+Their sizes are at most $L^2$ by $\sum b_\nu\le L$.
+Choose $c_\nu$ with $\sum_\nu c_\nu\widehat P_\nu=1$
+and sizes at most $6E(1+L^2)\le L^4$ by the same successive
+B\'ezout argument as in \eqref{glue:bezout}. Take least
+nonnegative residue lifts $q_\nu^0$ of the original $q_\nu$
+and set
+\[
+   \widehat q_\nu=q_\nu^0+
+            \left(1-\sum_\mu q_\mu^0\widehat P_\mu\right)c_\nu .
+\]
+The parenthesis vanishes modulo $\ell^s$ and restores the
+identity exactly. The new sizes are at most $L^{10}$, since
+the parenthesis has size at most
+$s+L^2+\log(6E+1)/\log\ell$.
+
+\item Take residue lifts of $\theta,u,w'_i$ of size at most
+$s$ and define $\widehat v_i$ by the row equations
+\eqref{glue:row} using the lifted entries. The two terms there
+have sizes at most $s+L(s+2EL)$ and $(kM+1)s$,
+respectively. Thus the row entries have size at most $k^2$.
+
+\item For each encoded entry lift its digits above the units
+digit by least nonnegative residues. Set the units digit equal
+to the required entry minus the sum of the other contributions
+in \eqref{glue:digits} with the lifted $\theta$.
+Its residue is correct since the coefficient of that digit is one.
+There are at most $kL^{11}$ contributions of size at most
+$(kL^{11}+1)s$. Thus all label coordinates have size at most
+$k^{20}$.
+\end{enumerate}
+
+It follows that $z_\ell\equiv z_*\pmod{\ell^s}$ and
+$\log^+\|z_\ell\|_\infty\le k^{20}\log\ell
+\le e^{-390X}H_{\rm obs}$ by \eqref{gp:primes}.
+We next transfer the Taylor coefficients at $z_\ell$.
+Let $b_{\rm sim}=\lfloor e^{-10X}T\rfloor$. Form a matrix
+$M_\ell$ on full rows $|R|\le J$ and restricted columns
+$|\alpha|\le j_0$ by taking the least nonnegative residues
+modulo $\ell^{b_{\rm sim}}$ of
+\[
+   \begin{cases}
+     \binom{R}{\alpha}(z_*-z_\ell)^{R-\alpha},
+          &R\ge\alpha\text{ componentwise},\\
+     0,&\text{otherwise}.
+   \end{cases}
+\]
+The binomial is the product of the coordinate binomials.
+The ordinary translation formula gives
+\begin{equation}\label{gp:difference}
+ D_\ell=(S_{z_\ell,a}-S_{z_\ell,b})M_\ell
+              \equiv D_*\pmod{\ell^{b_{\rm sim}}}.
+\end{equation}
+Indeed on translating a row polynomial at $z_\ell$ by the
+difference of the labels, each omitted term with $|R|>J$
+picks up a multiple of $\ell^{s(J+1-j_0)}$ at every retained
+target column. This suffices since
+$s(J+1-j_0)\ge \rho T/2>b_{\rm sim}$ by \eqref{gp:gaps}.
+The full column count is at most $r_{\rm mat}$ because both
+degree limits are at least $J$. By \eqref{gp:norm},
+\[
+ \begin{aligned}
+  \log^+\|D_\ell\|_\infty
+     &\le \log(2r_{\rm mat})+T\log\ell+
+            T(kC+1)k^{20}\log\ell+k^5T\\
+     &\le k^{30}T\log\ell\le e^{-150X}TH_{\rm obs}.
+ \end{aligned}
+\]
+Here $\log\ell\ge Y>1$, $\log r_{\rm mat}\le H_{\rm obs}\le T$
+and $k^{30}<e^{249X}$. This finishes \eqref{obs:sim}.
+Each $D_\ell$ is an integer column combination of the
+full difference, as will be used at the different prime $p$.
+
+
+\subsection{One certificate for the target and all helpers}\label{gp:cert}
+
+All integer data have been fixed. We construct the matrix in
+\eqref{obs:cert} following the pairing of \cite[\S4]{W}
+and \cite[\S7]{V}. For every sufficiently large prime $p$
+take $F_a,F_b$ from Proposition~\ref{glue:reps} and again put
+$P=p^{s-1}$, $U=Z_0^P$. We use polynomials over $\F_p$.
+At each label there are two independent families of increments
+\[
+      Z=z+\xi\quad\text{in the Witt group},\qquad
+      Z'=\bar z+u\quad\text{in ordinary coordinates}.
+\]
+The product jet keeps $\xi$-weight at most $\rho TP$
+and ordinary $u$-degree at most $J$. Both discarded regions
+are closed under increasing exponents, so simultaneous
+truncation is a ring quotient.
+
+\paragraph{Raising the order of agreement.}
+First take
+\[
+   \Phi_b=F_b^T,\qquad
+   \Phi_a=\sum_{0\le j\le2\rho T}
+          \binom Tj F_a^{T-j}(F_b-F_a)^j .
+\]
+The omitted terms in the binomial expansion have index
+greater than $\rho TP$ at every label because $F_b-F_a$
+has index greater than $P/2$. The two polynomials have
+equal jets through weight $\rho TP$ and nonzero value at
+the target. We have
+\begin{equation}\label{gp:phi}
+ \deg\Phi_\bullet\le k d_\bullet TP,\qquad
+ \en\Phi_\bullet\le CTP,\qquad
+                         m_0(U)^T\mid\Phi_b .
+\end{equation}
+For block $a$ the degree coefficient is at most
+$D_0-\delta+2\rho C\le d_a$ by \eqref{gp:gaps}.
+
+\paragraph{Moving base powers to ordinary variables.}
+We replace the $\Phi_\bullet$ by $\Psi_\bullet(Z,Z')$ with
+the same product jets and with bounds
+\begin{equation}\label{gp:psi}
+      \deg_Z\Psi_\bullet\le(C+2)TP,\qquad
+      \deg_{Z'}\Psi_\bullet\le k d_\bullet T,\qquad
+                           h_\bullet(Z')\mid\Psi_\bullet .
+\end{equation}
+First remove the factor $m_0(U)^T$ from block $b$. In every
+remaining monomial divide each base exponent by $P$ with
+remainder. Restoring the factor in block $b$ gives terms
+$M'(Z)Q_0(U)$ with each base exponent in $M'$ less than
+$P$ and $m_0(U)^T\mid Q_0(U)$ in block $b$. We have
+\[
+        \deg_Z M'\le CTP+f(P-1)\le(C+1)TP,\qquad
+        \deg Q_0\le k d_\bullet T .
+\]
+Indeed positive slots cost at most their energy, the removed
+factor has energy zero and $f\le T$. Its full degree is
+included when restoring it, by additivity of degrees on
+products of nonzero polynomials and \eqref{gp:phi}.
+
+Write $Q_0(Z'+v)=\sum_\alpha Q_\alpha(Z')v^\alpha$.
+In each term just obtained, replace $Q_0(U)$ by
+\[
+           \sum_{|\alpha|\le2J}Q_\alpha(Z')(U-Z')^\alpha .
+\]
+On the product jet, $U-Z'=\xi_0^P-u$ by Frobenius. At most
+$J$ factors from $\xi_0^P$ survive the Witt cutoff, and at
+most $J$ from $u$ survive the ordinary cutoff. This proves
+agreement on all these jets. The added Witt degree is at most
+$2JP\le TP$, and the ordinary degree does not increase beyond
+$\deg Q_0$, since $\deg Q_\alpha\le\deg Q_0-|\alpha|$ on
+nonzero coefficients. Of the $T$ factors $m_0(Z'+v)$ in
+block $b$, at most $2J$ can contribute a positive power of
+$v$. Thus $h_b(Z')=m_0(Z')^{T-2J}$ divides the result.
+Summing proves \eqref{gp:psi}.
+
+\paragraph{Pairing with the integer rows.}
+Put $\Psi_\bullet^\circ=\Psi_\bullet/h_\bullet(Z')$.
+By \eqref{glue:modulus} the degree of $h_\bullet$ survives
+reduction modulo $p$, so
+$\deg_{Z'}\Psi_\bullet^\circ\le L_\bullet-J$. The Witt degree
+bound in \eqref{gp:psi} is unchanged by division.
+Let $\Omega_z$ be the common product jet of $\Psi_a,\Psi_b$
+at $z$. At the target its constant term is nonzero. Thus it
+is invertible in the product jet ring, since after removing
+the constant the remaining terms lie in the nilpotent ideal
+of increments. In particular a finite geometric sum suffices
+for the inverse.
+
+For every $|\alpha|\le j_0$ compute
+$u^\alpha/\Omega_{z_*}$ in that ring. Translate the truncated
+polynomial back to variables $Z,Z'$ by setting
+$\xi=Z-z_*$ in the Witt group and $u=Z'-\bar z_*$
+ordinarily. This gives a polynomial $V_\alpha(Z,Z')$ with
+respective degree bounds $\rho TP,J$, by
+Lemma~\ref{wt:motion} and ordinary translation.
+Form a $d_{\rm mat}\times r_{\rm mat}$ matrix
+\[
+      G[\alpha,(\bullet,I)]=[(Z')^I]\big(V_\alpha\Psi_\bullet^\circ\big).
+\]
+The product has ordinary degree at most $L_\bullet$, so the
+display includes every coefficient. Its Witt degree is at
+most $(C+2+\rho)TP\le C_*TP$. On jets through weight
+$\rho TP$ in $\xi$, the row formula \eqref{gp:full} gives
+\[
+    (GS_{z,\bullet})[\alpha,R]
+      =[u^R]\big(V_\alpha(Z,\bar z+u)\Omega_z\big),
+                     \qquad |R|\le J .
+\]
+Indeed multiplying by the Taylor matrix restores precisely
+the factor $h_\bullet(\bar z+u)$ removed before extracting
+coefficients. The right side is independent of the block.
+At the target it equals $[u^R]u^\alpha$, hence both
+restricted products are the identity. At every helper,
+equality on the full columns implies $GD_\ell\equiv0$ there
+by \eqref{gp:difference}. The same $G$ has supplied all of
+\eqref{obs:cert}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:real}]
+The height, degree and dimension choices of \S\ref{gp:cost}
+and \S\ref{gp:probes} satisfy the target assumptions of
+Theorem~\ref{thm:obs} at $H_{\rm obs}$.
+Section~\ref{gp:helpers} gives all its simulations. For the
+same data \S\ref{gp:cert} gives the certificate for every
+sufficiently large prime. Such primes are unbounded by taking
+a prime divisor of $b!+1$ for any proposed bound $b\ge2$.
+This contradicts Theorem~\ref{thm:obs}, as required.
+\end{proof}
+
+% ===== end.tex =====
+\section{Consequences and return to first-order arithmetic}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Work in the expansion of a putative countermodel described
+in \S\ref{sec:arithmetic}. Its violating parameters satisfy
+$N\ge2$, $c>K(N)$ and
+\[
+       \log\rad(abc)<(1-1/N)\log c .
+\]
+These are the two strict inequalities excluded by
+Theorem~\ref{thm:real}. Every witness to a finite algebraic
+operation used there has a number code. The comparison of tensor
+values uses the common tables in \S\ref{sec:tensor}. In particular
+the large-prime and small-error quantifiers are number
+quantifiers in those tables. The contradiction therefore applies
+to the parameters of the countermodel, proving the asserted
+derivability in $\PA$.
+\end{proof}
+
+\begin{corollary}[Optimal constant]\label{main:optimal}
+There is a primitive recursive function on positive integers
+$u,v$ returning a pair of positive integers $r,s$ such that
+$\PA$ proves
+\[
+                   s c^v\le r\,\rad(abc)^{v+u}
+\]
+for every triple of Theorem~\ref{thm:main}, with equality for
+some triple. In particular $(r/s)^{1/v}$ is the least positive
+real constant for the loss $u/v$.
+\end{corollary}
+
+\begin{proof}
+Put $N=1+2v$ and $L=\max(K(N),4^{v+u})$. Among the finitely
+many triples with $c\le L$ choose a largest ratio
+$c^v/\rad(abc)^{v+u}$ by cross multiplication. Return its
+numerator and denominator. The triple $1+1=2$ gives the
+ratio $2^{-u}$. For $c>L$, write $R=\rad(abc)$.
+Theorem~\ref{thm:main} gives $c^{2v}\le R^{2v+1}$,
+so $R>4$ by $c>4^{v+u}$. The square of the ratio is then at
+most $R^{1-2u}\le R^{-u}<4^{-u}$. All these comparisons can
+be made with integers after clearing positive denominators.
+This proves maximality as well as attainment, with a bounded
+search depending only on $u,v$.
+\end{proof}
+
+\begin{corollary}[A closed height threshold]\label{main:fermat}
+In $\PA$, at loss $1/4$ one has
+\[
+ c^4\le\max\{\tow_5(5\cdot 10^{7})^4,\rad(abc)^5\}.
+\]
+If $x,y,z$ are positive integers, $\gcd(x,y)=1$, and
+$x^m+y^m=z^m$ with $m\ge5$, then
+\[
+                   z^m\le \tow_5(3\cdot 10^{7}).
+\]
+\end{corollary}
+
+\begin{proof}
+Use $N=5$ for the first assertion. For the second use $N=3$
+on the triple of powers. The radical is $\rad(xyz)\le xyz<z^3$
+since $x,y<z$. Thus its cube is less than $z^9\le z^{2m}$,
+so the first member of the maximum in \eqref{main:eq} applies.
+\end{proof}
+
+% ===== bibliog.tex =====
+\begin{thebibliography}{9}
+\bibitem{A}
+Levent Alp\"oge, Anonymous and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups}{\emph{Lean proofs, project 11}},
+readable edition by Andrew V. Sutherland, December 2026.
+See in particular the modules on rational abc and
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/DerivativeIdealElimination}{derivative ideal elimination}.
+
+\bibitem{W}
+OpenAI, \OpenAIPaper{The-abc-conjecture-December-11-2026}{The abc conjecture},
+preprint, December 11, 2026.
+
+\bibitem{V}
+OpenAI, \OpenAIPaper{Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 11, 2026.
+
+\bibitem{S}
+Peano proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.23.0/schanuel.tex}{\emph{Primitive Recursive Schanuel in Peano arithmetic}},
+version 1.23.0, 2026.
+
+\bibitem{E}
+Peano proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.24.0/erh.tex}{\emph{The extended Riemann hypothesis in Peano arithmetic}},
+version 1.24.0, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,112 @@
+\section{Counting masks of low sampled rank}\label{ps:coding}
+
+For a mask $M$ write $A_M$ for the symmetric binary matrix with
+zero diagonal and a one at precisely the negative pair signs.
+The singleton signs are ignored in its rank. Write $P_v(M)$ for
+the probability that the restriction of $A_M$ to a uniform
+$v$-subset has rank at most two over $\mathbb F_2$.
+
+\begin{lemma}\label{ps:code}
+Let $8\le v\le\sqrt n$ and $0<\nu<1$. Put
+\[
+ p=\nu/16,\qquad D=\lceil12/p\rceil,\qquad
+ C=\lceil2(1+4D)/p\rceil,\qquad L=10+3D+6C .
+\]
+There are at most $2^{L n^2/v}$ masks with $P_v(M)>\nu$.
+\end{lemma}
+
+\begin{proof}
+Write $l=\lfloor v/2\rfloor$. Sample an ordered list of $v$ sites
+without replacement. We first choose $v-l$ sites, then take a
+uniform $l$-set among the others. With probability greater than
+$p$ the full restriction has rank at most two and this rank
+is already attained on the first part. Indeed, given a successful
+unordered set, rank zero is automatic on both parts. In rank two
+choose any edge of value one. Its endpoints both lie in the first
+part with probability at least $1/16$ and then give a rank two
+principal submatrix.
+
+Fix a first part $H$ with this conditional success probability
+above $p$. We can predict all pair bits among the remaining
+$w=n-|H|$ sites from the entries meeting $H$. If $A_M$ on $H$
+has rank zero, predict zero. Otherwise choose deterministically
+an edge of value one in $H$ and let $B$ be the nonsingular
+two-by-two principal block on its endpoints. For every remaining
+$i$ let $u_i$ be its two entries to these endpoints. Predict
+$u_i^{\mathsf T}B^{-1}u_j$ at $i,j$. On success this is exact
+on the sampled $l$-set. Indeed subtracting the two anchor rows
+with coefficients $u_i^{\mathsf T}B^{-1}$ clears the anchor
+columns in row $i$, and the resulting row vanishes since the two
+anchor rows span the restricted row space.
+
+Let $G$ be the graph of errors on the $w$ sites. A uniform
+$l$-set misses every edge of $G$ with probability greater than
+$p$. We claim there are fewer than $Dn/l$ vertices of degree
+greater than $Dn/l$. Otherwise split the sample into two parts,
+each of size at least $l/3$. The first misses all high vertices
+with probability at most $\exp(-D/3)$. If it hits one and has
+no edge, all neighbors of this vertex remain available, so the
+second misses them with probability at most $\exp(-D/3)$.
+These bounds follow by multiplying the successive probabilities
+of avoidance. This contradicts $2\exp(-D/3)<p$.
+
+Erase all edges touching high vertices. Let $b$ be the remaining
+edge count and $X$ the number of remaining edges induced by a
+uniform $l$-set on the same $w$ vertices. Then
+\[
+ \E X=b\,\frac{l(l-1)}{w(w-1)}\ge b\,\frac{l^2}{2n^2},
+ \qquad
+ \Var X\le\left(1+\frac{2Dn}{l}\frac{l-2}{w-2}\right)\E X
+             \le (1+4D)\E X .
+\]
+In fact distinct disjoint edges have nonpositive covariance
+by sampling without replacement. Given one edge in the sample,
+each incident edge is present with probability $(l-2)/(w-2)$.
+There are at most $2Dn/l$ such edges and $w-2\ge n/2$.
+Since $\Prob(X=0)>p$, we have $p(\E X)^2\le\Var X$, hence
+$b\le Cn^2/l^2$ including the case $b=0$.
+
+To count the masks, allow $3n$ bits for the singleton signs and
+the two sets of vertices $H$ and high vertices. Use at most $vn$
+bits for entries touching $H$ and $Dn^2/l$ for entries touching
+high vertices. These recover the prediction everywhere it is
+still needed. The remaining error list has at most
+\[
+      (l^2)^{Cn^2/l^2}(1+l^{-2})^{n^2}
+           \le 2^{(2C+2)n^2/l}
+\]
+possibilities by weighting error sets of size $b$ by $l^{-2b}$
+in the binomial expansion. Here $\log_2 l\le l$ and
+$1+x\le\exp(x)$. For each earlier choice the indicated bounds
+on the numbers of continuations apply, so we may multiply them.
+Using $v^2\le n$ and $v/l\le3$ gives the stated exponent.
+\end{proof}
+
+\begin{corollary}\label{ps:decode}
+With the hypotheses of Lemma~\ref{ps:code}, for rational $\nu$
+let $C_\nu$ be from Lemma~\ref{pt:dyadic}. Write
+\[
+  \rho_m(F)=\max_{\deg P\le m}|\E_x F(x)\ee(P(x))|
+\]
+for the real multilinear phase test on the independent bits.
+For every sign $F$ and integer $m\ge C_\nu(L+2)n^2/v$,
+\begin{equation}\label{ps:decode-est}
+       \sum_M \widehat F(M)^2 P_v(M)\le2\nu+\rho_m(F).
+\end{equation}
+For $m\ge (L+12)n^2/v$ we have the simpler bound
+\begin{equation}\label{ps:decode-sine}
+ \rho_m(F)\ge \tfrac34
+       \left(\sum_M \widehat F(M)^2 P_v(M)-\nu\right)-\tfrac1{256}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use the list of all masks with $P_v(M)>\nu$. It contains the
+empty mask. The degree required in Lemma~\ref{pt:dyadic}
+is at most $C_\nu(2+Ln^2/v)$. The total spectral mass on
+the list is thus at most $\nu+\rho_m(F)$. Outside it the
+factor $P_v(M)$ costs at most $\nu$, proving the claim.
+For \eqref{ps:decode-sine} use Lemma~\ref{pt:sine} on the
+same list. Its required degree is at most $Ln^2/(2v)+12$,
+and the list carries at least the mass in parentheses.
+\end{proof}

@@ -1,0 +1,158 @@
+\begin{corollary}\label{c:lc-strings}
+There is a deterministic polynomial time predicate on
+binary strings whose universal closure is equivalent
+over $\mathsf{PRA}$ to \eqref{e:goal}. On a dense monic
+irreducible integer polynomial $f$ of positive degree
+and a unary $n\ge1$ it tests
+$\operatorname{LC}_{|\operatorname{disc} f|}(f,n)$.
+It returns true on all other strings.
+\end{corollary}
+
+\begin{proof}
+Use a delimited list of signed binary coefficients and
+a unary block. By Proposition~\ref{p:lc-time} it remains
+to test irreducibility in polynomial time. We give the
+details in $\T$ using the methods of
+Berlekamp \cite[pp.~1854--1856]{Ber} and
+Lenstra, Lenstra and Lov\'asz \cite[\S\S1--2]{LLL}.
+Only one modular factor and one reduced basis are needed.
+
+\paragraph{A modular factor.}
+Check the syntax, degree $d\ge1$ and leading coefficient
+first. If $b_f=|\operatorname{disc} f|=0$ then $f$ has
+a repeated factor. Otherwise set $l=L(b_f)$ and
+$k=8l^2$. There is a prime $p\le2k$ not dividing
+$b_f$. Indeed $\binom{2k}k\ge2^k$ by the product formula,
+and the exponent of each prime in it is at most the
+number of positive powers of that prime up to $2k$,
+by the factorial valuations. If every prime up to $2k$
+divided $b_f$, there would be at most $l$ of them, so
+\[
+   2^k\le\binom{2k}k\le(2k)^l
+                      \le2^{(4+2l)l}<2^k .
+\]
+Find such a prime by trial division.
+
+Now $\bar f$ is square-free over $\F_p$. To obtain one
+monic irreducible factor, start with $u=\bar f$ and
+compute the fixed space of $v\mapsto v^p$ on
+$\F_p[X]/(u)$ by elimination. In the product of fields
+each coordinate of a fixed element lies in $\F_p$ by
+the root bound for $X^p-X$. Thus dimension one means
+$u$ is irreducible. Otherwise a nonconstant fixed
+element $v$ gives a proper nonconstant divisor
+$\gcd(u,v-c)$ for some $c\in\F_p$. Test all $p$ values
+and replace $u$ by the first such monic divisor.
+At most $d$ tests of the dimension suffice.
+
+Write $g$ for the resulting factor of degree $r$ and
+$h=\bar f/g$. With $H$ as in the preceding proof, take
+\[
+ T=2^d d(H+2)^d,\qquad
+ P=p^a>\bigl(dT(H+1)^{d-1}\bigr)^d
+\]
+with $a$ least. Both $a$ and $L(P)$ are polynomial in
+the input length. Lift $g,h$ to monic $G,H_1$ of the same
+degrees with $f\equiv GH_1\bmod P$. At a step from
+$p^i$ to $p^{i+1}$ add $p^i u,p^i v$ respectively, using
+\[
+    uh+vg=(f-GH_1)/p^i\bmod p,\quad
+             \deg u<r,\quad \deg v<d-r .
+\]
+This linear map between spaces of dimension $d$ is
+injective by coprimality. Use zero for a correction with
+no free coefficient. Keep all lower coefficients reduced
+at each new modulus.
+
+\paragraph{The decision by length.}
+Identify polynomials of degree less than $d$ with their
+coefficient vectors. The integer vectors divisible by
+$G$ modulo $P$ form the lattice with basis
+\[
+       PX^i\quad(0\le i<r),\qquad
+       GX^j\quad(0\le j<d-r)
+\]
+by division by the monic $G$. If $f$ is reducible,
+write $f=AB$ with both factors monic integral of
+positive degree, ordering them so $g\mid\bar A$.
+The class of $B$ modulo $(P,G)$ is a unit. Indeed
+an inverse modulo $(p,g)$ lifts by the finite geometric
+sum for an error divisible by $p$. Hence $A$ belongs to
+the lattice. All roots have modulus at most $H+1$,
+so the elementary symmetric formulas give
+$\|A\|^2\le d(H+2)^{2d}$ in Euclidean length.
+
+Conversely a nonzero lattice vector $v$ of length at most
+$T$ forces reducibility. The determinant of multiplication
+by $v$ on $\Z[X]/(f)$ is divisible by $P$. Modulo $P$,
+taking the constant coefficient of the remainder modulo
+$G$ annihilates its image and takes value one on $1$,
+giving a row dependence with a unit coefficient.
+By evaluation at the distinct roots the absolute determinant
+is at most $(dT(H+1)^{d-1})^d<P$. It vanishes, so
+$f$ and $v$ have a nonconstant common factor over $\Q$.
+Since $\deg v<d$ this is proper.
+
+\paragraph{Reduction and bit sizes.}
+For an ordered basis $b_i$ let $u_i$ be the orthogonal
+remainders and write
+$b_i=u_i+\sum_{j<i}\mu_{ij}u_j$. Put
+\[
+ D_0=1,\qquad
+ D_i=\det\big((b_j\cdot b_k)_{j,k\le i}\big)
+      =\prod_{j\le i}\|u_j\|^2,\qquad
+ U=(dP^2)^{d(d+1)/2}.
+\]
+The $D_i$ are positive integers. Initially
+$\prod_{i=1}^d D_i\le U$ by the squared length bound
+$dP^2$ on the basis vectors.
+
+In increasing order of $i$, subtract from $b_i$ nearest
+integer multiples of $b_j$ in decreasing order of $j<i$,
+rounding the current $\mu_{ij}$ with a fixed tie rule.
+This leaves all $D_i$ unchanged and gives
+$|\mu_{ij}|\le1/2$ since earlier vectors have no component
+in later orthogonal directions. If some $i<d$ satisfies
+\[
+   \|u_{i+1}\|^2+\mu_{i+1,i}^2\|u_i\|^2
+                       <\tfrac34\|u_i\|^2 ,
+\]
+interchange the first such pair $b_i,b_{i+1}$ and repeat
+the entire reduction. Only $D_i$ changes. Its ratio to
+its former value is the left side divided by $\|u_i\|^2$.
+Thus there are fewer than $3L(U)$ interchanges since
+$(3/4)^3<1/2$. At termination
+$\|u_{i+1}\|^2\ge\|u_i\|^2/2$. A nonzero lattice vector
+whose last nonzero basis coefficient has index $j$ has
+length at least $\|u_j\|$. Consequently
+$\|b_1\|^2\le2^{d-1}\|v\|^2$ for every such vector $v$.
+The two length implications prove that $f$ is reducible
+exactly when $\|b_1\|^2\le T^2$.
+
+Throughout, $U^{-1}\le D_i/D_{i-1}\le U$. Each reduced
+vector has length at most $(d+1)U$, also a bound at
+the start of a pass. A rounded multiplier has modulus
+at most $1+\sqrt U\|b_i\|\le2U\|b_i\|$. Each subtraction
+therefore increases the length by a factor at most
+$1+2(d+1)U^2$, with fewer than $d$ subtractions per
+vector in a pass. All entries have
+$O(d(L(d)+L(U)))$ bits. Compute $\mu_{ij}$ by projecting
+$b_i$ onto the first $j$ vectors and taking the last
+coefficient in that basis, using the Gram matrix and
+Cramer's rule. Its determinants and the $D_i$ have
+polynomial bit sizes by the minor bounds in the preceding
+proof. Thus exact rational comparisons suffice throughout.
+
+The loops over primes, divisors, lifts and basis passes
+have the displayed number bounds. The transformations
+are integral basis operations in the lattice calculation.
+Their identities and the bounds on each prefix are finite
+arithmetic tests, so induction on the numerical traces
+suffices even for variable $d$. With the bounds imposed
+on the algorithm, correctness against the bounded monic
+factor test is a universal assertion with primitive
+recursive matrix. It transfers to $\mathsf{PRA}$ by
+Proposition~\ref{p:pra-conserve}. Use
+Proposition~\ref{p:lc-time} in both directions, encoding
+each requested $n$ by the primitive recursive unary code.
+\end{proof}

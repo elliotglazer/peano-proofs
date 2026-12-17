@@ -1,0 +1,1359 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+
+\title[Rotations with squarefree norms]{Rotations with squarefree norms and finite distance graphs in three dimensions}
+
+\begin{abstract}
+We associate a single finite set in $\mathbb Q(\sqrt2)^3$ to any finite list of positive distances with rational squares and a prescribed accuracy. For each colouring of the set, one mixture of periodic grid colourings approximates the joint distributions of the endpoint colours at all the prescribed distances. In particular let $u,k$ be positive integers and let $X$ be the least power of two at least $\max(2^{32},1024u)$. If every periodic grid colouring with $k$ labels gives monochromatic unit pairs with probability at least $1/u$, there is a unit-distance graph of chromatic number $k+1$ with at most $2^{X^{14}}$ vertices. We choose rotations of squarefree quaternion norm, interpolate large Fourier coefficients by skew matrices, and apply finite Plancherel on a divisor of the transformed denominator. The latter estimate controls arbitrary translates and separates the angular approximation from the congruence calculation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\mathcal D$ be a nonempty finite set of lengths in $\mathbb R^3$ given by
+\[
+             s=\sqrt{a_s}/b_0,\qquad a_s,b_0\in\mathbb Z_{>0}.
+\]
+A periodic table is a colouring of the half-open cubes of a grid of mesh $1/p$ with period $T$ in each coordinate, where $p,T$ are positive integers. For such a table $f$ with values in $[k]=\{1,\ldots,k\}$, write $P_s(f)$ for the $k\times k$ probability matrix of the colours at $x,x+sU$, with $x$ uniform modulo periods and $U$ independent and uniform on $S^2$. For a probability $\lambda$ on $\mathcal D$ put
+\[
+                  \mu_{k,\lambda}=\inf_f\sum_s\lambda_s\operatorname{tr}P_s(f).
+\]
+Write $m_k(w)$ for the least monochromatic weight of a $k$-colouring of a finite graph with edge law $w$. We use the trace norm $\|\cdot\|_*$, the sum of the singular values, and binary logarithms, writing $\ln$ for the natural logarithm. The denominator of a rational vector or array is the least positive integer clearing all its entries.
+
+\begin{theorem}\label{lh:main}
+For an integer $u\ge1$ set
+\[
+ \begin{gathered}
+ B_0=\max\big(b_0,\max_s\lceil\sqrt{a_s}\rceil\big),\\
+ h=\max\{32,\lceil\log(1024u)\rceil,\lceil\log(2B_0)\rceil\},
+ \qquad X=2^h .
+ \end{gathered}
+\]
+There is a set $W\subset\mathbb Q(\sqrt2)^3$ of order at most $2^{X^{14}}$ with a rational edge law $w_s$ on its unordered pairs at distance $s$ for each $s\in\mathcal D$.
+\begin{enumerate}
+\item For every integer $k\ge1$ and every colouring $c:W\to[k]$ there is one distribution of periodic tables $f$ such that
+\begin{equation}\label{lh:pair}
+         \big\|P^W_s(c)-\mathbb E P_s(f)\big\|_*<1/(32u)
+                        \qquad(s\in\mathcal D),
+\end{equation}
+where $P^W_s$ uses $w_s$ with a random ordering of the endpoints. For every $\lambda$ one has
+\[
+       m_k\Big(\sum_s\lambda_s w_s\Big)
+       \ \le\ \mu_{k,\lambda}\ \le\
+       m_k\Big(\sum_s\lambda_s w_s\Big)+1/(32u).
+\]
+\item If $\mu_{k,\lambda}\ge1/u$, some simple graph on $W$ with lengths in the support of $\lambda$ has maximum degree at most $2u\lceil\log\max(4,k)\rceil$ and forces more than $1/(16u)$ of its edges to be monochromatic in every $k$-colouring. Some subset of $W$ has induced $\mathcal D$-distance graph of chromatic number exactly $k+1$.
+\item Each coordinate has the form $(a+b'\sqrt2)/Q$, with $a,b'$ integers and $Q$ a common positive integer. The integers in these descriptions, the heights of defining polynomials of degree at most two, the numerators and denominators of dyadic isolating endpoints, and a common denominator of all edge laws can be taken of absolute value at most $2^{X^{14}}$.
+\end{enumerate}
+\end{theorem}
+
+For clarity, one type of colour-labelled Fourier certificate usable in the theorem is the following. On finitely many finite configurations $U_j\subset\mathbb R^3$, specify matrices $C^j_{xy}=(C^j_{yx})^t$ of order $k$ and numbers $A_j$ satisfying
+\[
+     -\sum_{x,y\in U_j}(C^j_{xy})_{c(x)c(y)}\le A_j
+                  \qquad\text{for every } c:U_j\to[k].
+\]
+Write $\Omega(t)=\sin(2\pi t)/(2\pi t)$ with $\Omega(0)=1$. For $a>0$ and a real symmetric matrix $D_0$, set
+\[
+   F_{\rm cert}(t)=D_0+a\sum_s\lambda_s\Omega(st) I_k
+           -\sum_{j,x,y}\Omega(|x-y|t) C^j_{xy}.
+\]
+Require $F_{\rm cert}(t)$ positive semidefinite on the sum-zero space for $t>0$, and
+\[
+        x^t F_{\rm cert}(0)x-\sum_i(D_0)_{ii}x_i-\sum_j A_j\ge a/u
+\]
+on the probability simplex. Here each $C^j_{xy}$ is real, $k$ is fixed and $\lambda$ can be any prescribed probability. By \cite[Corollary~5]{IS} these conditions imply $\mu_{k,\lambda}\ge1/u$. The local tests can depend on the full pattern of labels. If a normalized positive lower bound $\delta$ is given, one may take $u=\lceil1/\delta\rceil$.
+
+Finite obstructions to a symmetric pair constraint at each distance also transfer. Indeed, take a graph in $\mathbb R^3$ with $m\ge1$ edges at the prescribed distances, with no labelling into $[k]$ satisfying all the constraints. Weight the lengths by their proportions among the edges. Average a rotation and translation of this graph against a periodic table. The expected fraction of violations is at least $1/m$. Each forbidden-pair matrix has operator norm at most $k$, so \eqref{lh:pair} with $u=km$ gives an obstruction on $W$ by trace duality. Indeed a satisfying labelling would give expected violation below $k/(32u)$ for the mixture of tables. To see the norm comparison, expand the difference of two label matrices in unit rank-one terms with coefficients its singular values. Each term pairs with the forbidden matrix by at most its operator norm. For proper colourings $u=m$ suffices.
+
+James Davies \cite{Davies} treated lengths with rational squares in dimensions at least four. Koshelev, Kupavskii and Voronov \cite{KKV} studied the unit distance in dimension three. The use of finite rotation averages and grid translations here originates in the planar argument of Benjamin Przybocki \cite[\S1 and Appendix~A]{Prz}. We use the quaternion construction of \cite{HP,SQ}. In \cite[Theorem~1]{SQ} the analogous bound uses $2^{664}$ as a lower bound for $h$ and $53000$ as the exponent of $X$. Here, for example, at the unit distance throughout $1\le u\le2^{22}$ the bound is $2^{2^{448}}$.
+
+The exact directions come from a large four-dimensional sphere. To rotate them we need a second family of quaternions, numerous enough for an interpolation argument, yet with a small common multiple of their norms. We use whole spheres with squarefree norms divisible only by primes in a short range. An estimate for common lattice circles and the incidence argument of \cite{MO} bound the number of boxes where the Fourier coefficient is large. Interpolation on a totally isotropic subspace then gives a common rational centre, including when the first projection has rank three.
+
+A rotation may greatly increase the denominator of a rational frequency. We bound the resulting second moment by comparing two distributions on a finite group. One comes from the quaternion directions on the large sphere, the other from the orbit of the frequency modulo a divisor. A collision estimate in a short box lets us use this comparison even when a divided norm has a nonuniform distribution. For the remaining small denominators we combine the prime rotations of \cite{HP} with the two embeddings of \cite{SQ}. This last step treats different square classes simultaneously.
+
+\section{Two families of integer quaternions}\label{lh:rotsec}
+
+Throughout $e(t)=\exp(2\pi\mathrm i t)$, $\mathcal Q(N)=\{w\in\mathbb Z^4:|w|^2=N\}$, and
+\[
+                  O_v x=vx\bar v/|v|^2
+\]
+on pure quaternions, identified with $\mathbb R^3$. Choose the parameters
+\begin{align}
+ X^{19500}/16&\le R\le X^{19500},\qquad R\text{ prime},\notag\\
+ Y&=X^{12},\qquad \mathcal P=\{p\text{ prime}:X^9<p\le Y\},
+       \qquad Z=X^{641},\label{lh:large}\\
+ A&=X^{7210},\qquad H=X^{1810}.\notag
+\end{align}
+
+\subsection{A weighted interval of primes}
+For $n\ge2$ put $\psi(n)=\log\operatorname{lcm}(1,\ldots,n)$ and $\psi(1)=0$. The factorial valuation formula gives
+\[
+    \psi(n)\le n+\psi(\lceil n/2\rceil).
+\]
+Indeed each prime power between $\lceil n/2\rceil$ (excluded) and $n$ contributes its prime to the middle binomial coefficient. Iteration gives $\psi(n)\le2n+\lceil\log n\rceil$, and $\psi(n)\le2n$ at powers of two. Conversely the valuation of the middle binomial coefficient at any prime is at most the number of its powers up to $n$, so $\psi(n)\ge n-\log(n+1)$. Taking $n=X^{19500}$, subtracting $\psi(n/16)$ and at most $\sqrt n(\log n)^2$ for higher powers shows that the required $R$ exists. We may take the least such prime.
+
+For $X^9\le a\le b\le X^{12}$ we claim
+\begin{equation}\label{lh:primeweight}
+ \left|\sum_{a<p\le b}\frac{\log p}{p}-\log(b/a)\right|
+  \le 21/10.
+\end{equation}
+For $n=\lfloor t\rfloor$ the factorial valuation formula gives
+\[
+ \frac{\log(n!)}n\le
+ \sum_{p^j\le t,\ j\ge1}\frac{\log p}{p^j}
+ \le\frac{\log(n!)}n+\frac{\psi(n)}n .
+\]
+By integral comparison, $\log(n!)/n$ is between
+$\log n-(\ln2)^{-1}$ and
+$\log n-(\ln2)^{-1}+((\ln2)^{-1}+\log n)/n$.
+For $t\ge X^9\ge2^{288}$ the sum therefore differs from
+$\log t-(\ln2)^{-1}$ by a number in $[-1/100,2+1/100]$.
+The contribution of higher prime powers above $a$ is less than
+$1/100$. For $p\le\sqrt a$ it is at most
+$2(\log a)/\sqrt a$ by summing first over powers, and for
+$p>\sqrt a$ it is at most
+$\sum_{n>\sqrt a}2(\log n)/n^2\le8(\log a)/\sqrt a$
+by integral comparison. This proves \eqref{lh:primeweight}.
+
+Set $u_p=(\log p)/h$ and $\sigma=\sum_{p\in\mathcal P}1/p$.
+The measure putting mass $u_p/p$ at $u_p$ differs from length by
+at most $E=21/(10h)$ on each interval $(a,b]\subset(9,12]$.
+For a nonnegative monotone function bounded by $M$, integrating
+its level intervals gives error at most $ME$. For an increasing
+function changing sign the same proof on the two signs gives error at
+most the oscillation times $E$. Endpoint choices in these level
+intervals affect only finitely many levels. Apply these observations to
+$1/t$ and $1-c/t$ with $c=517/50$. We obtain
+\begin{equation}\label{lh:primepool}
+ \begin{gathered}
+ \frac7{25}<\ln(4/3)-\frac E9\le\sigma\le
+             \ln(4/3)+\frac E9<1,\\
+ \sum_{p\in\mathcal P}\frac{u_p-c}{p}
+ \ge 3-c\ln(4/3)-\frac{cE}{36}>0 .
+ \end{gathered}
+\end{equation}
+The strict comparisons hold already at $h=32$ using
+$0.28767<\ln(4/3)<0.28769$, for instance by the alternating series
+through terms nine and ten. Thus under the law assigning probability
+$1/(\sigma p)$ to $p$, the expectation of $u_p$ exceeds $10.34$.
+
+\subsection{A four-dimensional sphere estimate}
+Use $\mathcal Q(R)$ for exact directions and quaternions of squarefree
+norm with at most $1768$ prime factors from $\mathcal P$ for rotations.
+
+\begin{lemma}\label{lh:sphere}
+For $N=R$, or for $N\ge X^{18180}$ a product of at most $1768$ distinct
+primes in $\mathcal P$, one has $N/64\le|\mathcal Q(N)|\le2^{40}N$.
+For $N=R$, let $z\in\mathbb Q^4$ have denominator $D$ and suppose
+$D\max(1,|\xi|)\le X^{1352}$. Then
+\begin{equation}\label{lh:four}
+ \left|\mathbb E_{w\in\mathcal Q(N)}
+           e\big((z+\xi/\sqrt N)\cdot w\big)
+         -c_N(z)\,\mathbb E_{U_4} e(\xi\cdot U_4)\right|
+                                                  \le X^{-2040},
+\end{equation}
+where $U_4$ is uniform on $S^3$. The coefficient satisfies $|c_N(z)|\le\min(1,8/D)$, equals one at integers, and is the limit of the means of $e(z\cdot w)$ on solutions of
+\[
+               |w|^2=N\bmod D^j,\qquad w\in(\mathbb Z/D^j)^4
+\]
+as $j\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Write $r=\sqrt N\ge X^{9090}$ and note that $r\ge X^{9748}$ if $N=R$.
+The incomplete sum over Farey numerators in \cite[\S2]{QU}, at
+denominator $q=2^j v'$ with $v'$ odd, is bounded by
+\[
+ B_q=(3+\log q)\,4\cdot 2^{-j}
+     2^{\omega(v')}\gcd(v',N)^{1/4}(v')^{-5/4},
+\]
+where $\omega$ counts prime factors without multiplicity. We use
+\begin{equation}\label{lh:sum}
+                 \nu=63/256,\qquad
+                 \sum_{q\ge1}q^\nu B_q\le 2^{33}.
+\end{equation}
+Indeed $3+\log q\le512 q^{1/512}$ and
+$\sum_{j\ge0}2^{-385j/512}<4$. In the resulting Euler product, at odd primes not dividing $N$ the
+factors are bounded by $(1-p^{-513/512})^{-2}$, whose product is at
+most $513^2$ by integral comparison. At the at most $1768$ primes
+dividing $N$, use $1+4p^{-385/512}$, of product less than two since
+$8\cdot1768\, X^{-9\cdot385/512}<1$.
+
+Multiply the sum on $\mathcal Q(N)$ by $\exp(-\pi)/N$. In the Farey interval calculation of \cite[\S\S3.1--3.2]{QU}, the term at denominator $q\le\lfloor r\rfloor$ has integrand bounded by $10^4 B_q/(1+4t^2)$ in the scaled integration variable $t$. This leaves half the Gaussian exponent available. More precisely each frequency $m\in\mathbb Z^4$ has the reserved factor
+\[
+        \exp\left(-\frac{\pi r^2|m/q-z-\xi/r|^2}{2(1+4t^2)}\right).
+\]
+The sum over $m$ of the bounds without this factor is at most the indicated integrand bound. For $|t|\le r/(2q)$ every numerator of denominator $q$ occurs, up to endpoints.
+
+Take $P=X^{8360}$, using only $z=\xi=0$ when $N\ne R$.
+For $q\le P$ and $m/q\ne z$, we have
+$r|m/q-z-\xi/r|\ge r/(2Dq)$ since $2DP\max(1,|\xi|)\le r$.
+To integrate the resulting bound, use
+\[
+ \int_{\mathbb R}
+ \exp\left(-\frac{\pi a^2}{8(1+4t^2)}\right)
+             \frac{dt}{1+4t^2}\le 8/a\qquad(a>0).
+\]
+Indeed $2t=\tan\theta$ reduces the estimate to the Gaussian integral using $\cos\theta\ge 1-2|\theta|/\pi$ on the interval of integration. Thus the discarded frequencies cost at most $8\cdot10^4 B_q Dq/r$ for this $q$. Completing the $m=qz$ term, when present, to all reduced numerators and the whole integral costs at most $4 B_q q/r$ by the tail beyond $r/(2q)$. Removal and completion at $q>P$ cost at most $2^{17}\sum_{q>P}B_q$. Since $Dq/r\le1$ for $q\le P$, the total error is at most
+\[
+                2^{53}\big((D/r)^\nu+P^{-\nu}\big)
+\]
+by \eqref{lh:sum}.
+
+The completed expression is the singular series at $z$ times
+$\exp(-\pi)\pi^2\mathbb E_{U_4}e(\xi\cdot U_4)$ by the Gaussian
+integral of \cite[\S3.2]{QU}. At $z=0$ the series lies between $1/2$
+and $2^{33}$ by \cite[\S3.3]{QU} for odd $N$ and \eqref{lh:sum}.
+Since $\exp(-\pi)\pi^2\ge1/16$, the completed expression at
+$z=\xi=0$ is at least $1/32$. The ratio of the series at $z$ to that
+at zero is $c_N(z)$, with the indicated bounds and congruence
+interpretation by the local count formula there. For this
+interpretation, divide the partial local sums by those at zero and
+take their product over the primes of $D$. Absolute summability gives
+the limit. At $z=\xi=0$ the scaled count differs by less than $1/64$
+from its main term. This proves both count estimates by $1<\exp(\pi)<32$ and $\exp(-\pi)\pi^2<1$. For normalization
+divide by the actual scaled count, at least $1/64$, and allow its own
+error using $|c_N(z)|\le1$. The error is at most
+\[
+                     2^{61}\big((D/r)^\nu+P^{-\nu}\big).
+\]
+Here $D/r\le X^{-8360}$ in both applications and
+$8360\nu>2057$, proving the lemma.
+\end{proof}
+
+One further consequence of the same calculation, for any positive integer $D$, is
+\begin{equation}\label{lh:localcount}
+        \#\{w\bmod D:|w|^2=R\bmod D\}\le 2^{33}D^3 .
+\end{equation}
+Indeed divide the count by $D^3$ and insert the equation by orthogonality. Grouping the characters by exact denominator $q\mid D$ gives exactly the corresponding terms of the singular series at zero. Their sum in absolute value after grouping is bounded by \eqref{lh:sum}.
+
+\subsection{Choosing a shell}
+Set $m=1768$ and draw $m$ independent primes from $\mathcal P$ with
+probability $1/(\sigma p)$ at $p$. The chance the sample mean of $u_p$ exceeds
+$10.3$ is greater than $1/50$, since the mean has expectation
+exceeding $10.34$ and is bounded by $12$. We have $10.3m>18180$.
+The probability of any repeated prime is at most
+$4\binom m2 X^{-9}<1/100$. Thus with probability greater than $1/100$
+the product crosses $X^{18180}$ by time $m$ with no repetitions.
+At the first crossing it is at most $X^{18192}$.
+
+Partition $(X^{18180},X^{18192}]$ into $12h$ dyadic intervals
+$(L^2/2,L^2]$. Counting the first crossing and interval, then dropping
+the crossing requirement, gives an index $\ell\le m$ and one interval
+for which the event
+\[
+   \text{the first $\ell$ draws are distinct and their product is in }
+                    (L^2/2,L^2]
+\]
+has probability at least $1/(4096hm)$. We may choose the first such
+pair in lexicographic order by finite rational comparison.
+Fix it, and let $\mathcal V$ consist of all integer quaternions $v$
+with $n_v=|v|^2$ a product of $\ell$ distinct primes of $\mathcal P$
+in this interval. Thus
+\begin{equation}\label{lh:size}
+       X^{9090}\le L/\sqrt2<|v|\le L\le X^{9096},\qquad n_v\mid Y!.
+\end{equation}
+
+Each admissible product $n$ contributes $\ell!/(\sigma^\ell n)$ to the event probability and between $n/64$ and $2^{40}n$ to $|\mathcal V|$, by Lemma~\ref{lh:sphere}. The ratio of the count to the probability for this product lies between $L^4\sigma^\ell/(256\ell!)$ and $2^{40}L^4\sigma^\ell/\ell!$. In particular
+\begin{equation}\label{lh:density}
+ |\mathcal V|\ge\frac{L^4}{256\cdot4096hm\cdot m!(25/7)^m}
+                   >L^4 X^{-620}.
+\end{equation}
+The last numerical comparison follows by multiplying
+$256\cdot4096\cdot32m\cdot m!25^m<2^{620\cdot32}7^m$ and noting that
+$2^{620h}/h$ increases. For any fixed $p\in\mathcal P$ the event
+restricted to products containing $p$ has probability at most
+$4m X^{-9}$. The corresponding comparison with the upper bound on
+$|\mathcal Q(n)|$ gives
+\begin{equation}\label{lh:primechance}
+ \Pr_{v\in\mathcal V}[p\mid n_v]
+ \le 2^{48}\cdot4096hm\cdot4m X^{-9}<X^{-6}.
+\end{equation}
+These estimates hold for the uniform law on the chosen $\mathcal V$.
+The auxiliary draws only determine the shell.
+
+\begin{corollary}\label{lh:linear}
+Let $w$ be uniform in $\mathcal Q(R)$. If $m>X^{1352}$ is prime
+and $\ell\in\mathbb Z^4$ is nonzero modulo $m$, then
+\[
+                \Pr[\ell\cdot w=0\bmod m]\le X^{-639}.
+\]
+\end{corollary}
+
+\begin{proof}
+For an arbitrary frequency $\alpha$ use the rectangular truncation
+of \cite[\S3.2]{QU} with $q,|t|\le P_1=X^{2700}$. After the same normalization as in Lemma~\ref{lh:sphere}, the
+main term has modulus at most $8/b$ if there is a rational vector
+of denominator $b\le P_1$ within $P_1X/\sqrt R$ of $\alpha$, and
+is zero otherwise. Indeed $2P_1^3 X<\sqrt R$ gives uniqueness,
+and $2P_1^2<\sqrt R$ ensures that every numerator occurs in the
+truncated integral. Off the candidate the reserved exponential is at
+most $\exp(-\pi X^2/18)<P_1^{-1}$. The integral over $|t|>P_1$
+costs at most $2\cdot10^4 B_q/P_1$ before normalization.
+Using \eqref{lh:sum} to sum and complete as in Lemma~\ref{lh:sphere}
+bounds the normalized error by $2^{70}P_1^{-\nu}<X^{-650}$.
+
+Average at $j\ell/m$ for $0\le j<m$ by orthogonality.
+One coordinate runs through the $m$-grid modulo one. For a given
+$b$ there are at most $b$ corresponding rational coordinates modulo
+one, each reached within the required tolerance with probability at
+most $2/m+2P_1X/\sqrt R$. Weight this count by $8/b$ before summing
+over $b<X^{640}$. For larger denominators use $8X^{-640}$. The total
+is at most
+\[
+       16X^{640}(1/m+P_1X/\sqrt R)+8X^{-640}+X^{-650}<X^{-639}.
+\]
+\end{proof}
+
+\section{Large coefficients on a sphere}
+
+Fix an integral pure quaternion $c\ne0$ with $d=|c|\le X$. Write
+\[
+          a=w c\bar w,\qquad S(x)=\mathbb E_w e(a\cdot x),
+                       \qquad w\text{ uniform in }\mathcal Q(R).
+\]
+We suppress the dependence on $c$. The support is on the sphere of radius $dR$. The multiplicities are at most twelve as in \cite[\S7]{HP}. In fact, with $c_0=c/\gcd(c_1,c_2,c_3)$ the quotient of two quaternions with the same image has the form $(r+t c_0)/R$ for integers $r,t$ with $r^2+|c_0|^2t^2=R^2$. At most four have $R\mid t$. Otherwise $r/t$ is one of at most two roots of $-|c_0|^2$ modulo $R^2$, since $R$ is an odd prime greater than $|c_0|^2$. For a common root the vectors $(r,|c_0|t)$ have determinant an integer multiple of $|c_0|R^2$, so are parallel or perpendicular. Thus the greatest atom is at most $768/R$.
+
+For $t\ge1$ write
+\[
+ G_t(x)=\mathbb E e\big(x\cdot\lfloor tR U+J\rfloor\big),
+      \qquad F(x)=|S(x)-G_d(x)|,
+\]
+where $U,J$ are independent uniform on $S^2,[0,1)^3$. By the rounding error, and then the tent interpolation formula of \cite[Lemma~3]{HP},
+\begin{equation}\label{lh:G}
+ \begin{split}
+  |G_t(x)-\Omega(tR|x-m|)|&\le 2\pi\sqrt3 |x-m|\qquad (m\in\mathbb Z^3),\\
+  |G_t(x)|&\le (tR\operatorname{dist}(x,\mathbb Z^3))^{-1}
+                         \qquad(x\notin\mathbb Z^3).
+ \end{split}
+\end{equation}
+Indeed $\Omega(|\xi|)=\mathbb E e(\xi\cdot U)$ by uniform height, and the second bound uses a convex combination of these spherical means.
+
+\begin{lemma}\label{lh:real}
+For $d|\eta|\le X^{636}$,
+\[
+                     |S(\eta/R)-\Omega(d|\eta|)|\le X^{-10}.
+\]
+In particular $F(x)\le2X^{-4}$ when $|S(x)|<X^{-4}$. For $t\ge X^{636}$ one has
+\begin{equation}\label{lh:tail}
+              \mathbb E_U|S(\beta+tU/(dR))|^2\le X^{-635}
+                                 \qquad(\beta\in\mathbb R^3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the reflection and Fej\'er argument of \cite[Lemma~3]{HP}
+with a radial cutoff. For $z\in[-1,1]^4$ put
+\[
+       f(z)=(1-X^{600}\big||z|-1\big|)_+
+                           e(\eta\cdot zc\bar z).
+\]
+This agrees with the desired exponential on $S^3$ and has Lipschitz
+constant at most $32 X^{636}$ since $|z|\le2$. Extend by reflection
+to period four in each coordinate. The normalized squared $L^2$
+norm on a period is at most $16 X^{-600}$ by the difference of
+four-ball volumes at radii $1\pm X^{-600}$. Product Fej\'er
+convolution of order $D_1=X^{650}$ gives uniform error at most
+$2^{13}X^{636}(1+\log D_1)/D_1$ by the first moment estimate there.
+The frequencies have length at most $D_1$ and the sum of the absolute
+coefficients is at most
+\[
+                       4X^{-300}(2D_1)^2
+\]
+by Parseval and Cauchy--Schwarz. The saving from the cutoff will
+matter in Lemma~\ref{lh:twist}. Uniform measure on $S^3$ maps to
+uniform measure on $S^2$ under $z\mapsto z(c/d)\bar z$ by rotation
+invariance. Thus twice the approximation error plus
+$4X^{-300}(2D_1)^2 X^{-2040}$ bounds the first difference by
+Lemma~\ref{lh:sphere}. For $F$ use \eqref{lh:G} with this bound when
+$dR\operatorname{dist}(x,\mathbb Z^3)\le X^{636}$ and its second
+inequality outside this range.
+
+For unit pure $b$ and $X^{-318}\le r\le1$ we claim
+\[
+                       \Pr[|a/(dR)-b|\le r]\le128r^2.
+\]
+On the unit sphere in the quaternion space, the distance in this event equals $|z(c/d)-bz|$ at $z=w/\sqrt R$. This equals twice the norm of a two-dimensional orthogonal projection, since changing coordinates by left and right unit multiplications reduces the expression to the commutator with $\mathbf i$. Write $y_1,y_2$ for orthonormal coordinates of the projection. With $D'=\lfloor1/r\rfloor$, the product
+\[
+                \prod_{\ell=1}^2\left|
+                       \frac1{D'}\sum_{0\le j<D'}e(jy_\ell/4)
+                                            \right|^2
+\]
+is at least $1/4$ on the event, by taking real parts. The sum of its absolute coefficients is one and its frequencies have length at most $D'$. On $S^3$ the projection is uniform in the unit disc, as is seen by using polar coordinates in the two orthogonal planes. The integral is at most $16/(\pi(D')^2)$ by integrating on the period square. Lemma~\ref{lh:sphere} adds at most $X^{-2040}$, proving the claim.
+
+Expand the square in \eqref{lh:tail} and integrate over $U$. With $a'$ independent of $a$ and $r'=|a-a'|/(dR)$, the result is at most $\mathbb E\min(1,1/(tr'))$, using the bound one at zero. The probability of $r'\le X^{-318}$ is at most $128X^{-636}$. On the complement the mean of $1/r'$ with the indicator is at most $1+\int_1^{X^{318}}128 y^{-2}\,dy$. This proves \eqref{lh:tail}.
+\end{proof}
+
+\begin{lemma}\label{lh:boxes}
+The set $|S(x)|\ge X^{-4}$ in $[0,1)^3$ meets at most $X^{13720}$ boxes of the grid of side $1/(dR)$.
+\end{lemma}
+
+\begin{proof}
+We use the incidence argument of Mudgal \cite{Mu} in the form of
+\cite{MO}. First we sharpen the common-circle bound. For any two
+distinct spheres of radius $dR$ centred at lattice points, there are
+at most
+\[
+                  L_0=8\max_{1\le n\le16(dR)^2}\tau(n)
+\]
+common lattice points, where $\tau$ counts positive divisors.
+
+Indeed translate the two centres to $0,h_0$ and send a common
+point $x$ to $y=2x-h_0$. Then $h_0\cdot y=0$ and
+$|y|^2=4(dR)^2-|h_0|^2$. If the right side is nonpositive the
+claim follows at once. Otherwise use an integral basis of the rank-two
+kernel of $h_0$, obtained by the Euclidean algorithm. The equation
+is a positive definite binary quadratic form representing this
+right side. Divide by the content of the form, discarding the case
+where the content does not divide the right side. We are reduced to
+\[
+               a x_1^2+b x_1x_2+c' x_2^2=n_0\le 4(dR)^2,
+            \qquad \gcd(a,b,c')=1 .
+\]
+Let $\Delta=4ac'-b^2=D j^2>0$ with $D$ squarefree.
+By an integral change of basis of determinant one we can arrange
+$\gcd(a,2n_0\Delta)=1$. For each prime dividing $2n_0\Delta$ at
+least one of $(1,0),(0,1),(1,1)$ has nonzero value modulo that prime.
+Choose a simultaneous vector by the Chinese remainder theorem,
+divide its two entries by their gcd, and complete it to a basis.
+The discriminant and content are preserved.
+
+Now $(u,v)=(2a x_1+b x_2,j x_2)$ determines the original point and
+satisfies
+\[
+                    u^2+Dv^2=4an_0,\qquad
+                    u\equiv b j^{-1}v\pmod a.
+\]
+The second coordinate is a unit modulo $a$, since a prime dividing
+both $a$ and $x_2$ would divide $n_0$. Thus $g=\gcd(u,v)$ satisfies
+$g^2\mid4n_0$ and is prime to $a$. The primitive pair $(u/g,v/g)$
+specifies a root of $t^2\equiv-D\bmod 4an_0/g^2$ by taking its
+ratio modulo the represented number. Indeed a prime factor of
+that number dividing $v/g$ would divide $u/g$ as well. For modulus one use the single
+residue. The root modulo $a$ is fixed, with a vacuous condition for $a=1$. At any odd prime power in
+$4n_0/g^2$ there are at most two roots, and at two at most four,
+since $D$ is squarefree. For a prime dividing $D$ only exponent
+one is possible. At an odd unit root use derivative lifting, and
+for odd roots modulo $2^e$ the divisibility of
+$(t-t')(t+t')$ by $2^e$ gives $t'\equiv\pm t\bmod 2^{e-1}$ for
+$e\ge3$. The smaller exponents follow directly.
+
+In a common residue class the determinant of two primitive pairs
+is divisible by $4an_0/g^2$ and its absolute value is at most this
+quantity divided by $\sqrt D$, by scaling the second coordinates
+by $\sqrt D$. Their scaled directions are parallel or perpendicular,
+so there are at most four pairs in a class. Summing gives at most
+\[
+        8\sum_{g^2\mid4n_0}2^{\omega(4n_0/g^2)}=8\tau(4n_0),
+\]
+by the prime-power identity. This proves the asserted common bound,
+also with centres and points interchanged. The use of the fixed root
+modulo $a$ removes the extra factor of radius in the divisor argument
+of \cite[Lemma~7]{MO}.
+
+We use
+\begin{equation}\label{lh:div}
+             \tau(n)\le2^{6531} n^{1/20},\qquad
+             \log L_0\le6550+2\cdot19501 h/20 .
+\end{equation}
+For reproducibility here is the full integer calculation needed for the first inequality. At every prime maximize $(j+1)^{20}/p^j$ over the exponent $j\ge0$. The ratio of successive values decreases and $j=0$ suffices beyond $2^{20}$. The following pseudocode compares the finite product with the proposed bound. The primes can be enumerated by striking the multiples of each unstruck integer $i\ge2$, starting at $i^2$.
+\begin{verbatim}
+B = C = 1
+for p prime with p <= 2^20:
+    j = 0
+    while (j+2)^20 > p*(j+1)^20:
+        j = j+1
+    B = B*(j+1)^20
+    C = C*p^j
+return B < C*2^(20*6531)
+\end{verbatim}
+The result is true, with $82025$ primes and sum of the final exponents $82644$. No rounding of logarithms is required.
+
+For $m$ points and $n$ spheres as in \cite[Proposition~6]{MO}, with both common incidence bounds $L_0$, the incidence estimate there holds with
+\[
+       a=4/5+1/400,\quad b=3/5,\quad C=2^{3232},\qquad
+       I\le C L_0^{3/5}m^a n^b+2\sqrt {L_0}(m+n).
+\]
+Indeed in that proof use $r=2^{1600}$, $D=32r$. The strict sign patterns in \cite[Lemmas~3--4]{MO} have point counts at most $m/r^3$ and summed sphere counts at most $2^{16}r^2 n$. Thus the contraction on the first term in the induction is $2^{16b}r^{-3/400}<1/4$. The linear terms and the partition surface contribution of \cite[Lemma~5]{MO} in the range $m<n^2,\ n<m^2$ have combined coefficient at most
+\[
+                  2+2^{17}r^2+2^{20}D^2<C/2 .
+\]
+The two outer ranges use the same Cauchy--Schwarz bounds.
+
+For a nonempty $N$-point subset of the lattice sphere, let $F_N$ be its normalized exponential sum and $J_j=\int_{[0,1)^3}|F_N|^{2j}$. The proof of \cite[Theorem~1]{MO} now gives
+\[
+     J_3\le (1+L_0)N^{-2},\qquad
+     N J_j\le64 C L_0^{3/5}J_j^{1-a}J_{j-1}^{1-b}
+                                      +8L_0^{3/2}N^{-2}\quad (j\ge4).
+\]
+Indeed both layer constants $1/(1-t)+1/(2t-1)$ for $t=a,b$ are below eight. Taking the larger term as there gives $J_j\le K N^{-t_j}$, where
+\[
+ K=(128 C L_0^{3/5})^{5/2}\le 2^{8100}L_0^{3/2},\qquad
+ t_3=2,\quad t_j=(1+(1-b)t_{j-1})/a.
+\]
+Here $(5/2)(a+b-1)\ge1$, and the fixed point $400/161$ and ratio below $1/2$ give $t_{16}>621/250$.
+
+Split the support of $a=w c\bar w$ by the at most twelve multiplicities. Classes of size below $R X^{-7}$ have combined mass at most $9216X^{-7}<X^{-4}/2$. Thus some remaining class must have normalized modulus at least $\delta=X^{-4}/2$ at each point under consideration. By the cube argument in \cite[Corollary~2]{MO}, the box count is at most
+\[
+            12\cdot2^{60}\delta^{-35}(dR)^3 K
+                             (RX^{-7})^{-621/250}.
+\]
+Using \eqref{lh:div}, its logarithm is at most
+\begin{align*}
+ &99+140h+3\cdot19501h+8100+\tfrac32(6550+2\cdot19501h/20)\\
+ &\hspace{20mm} -\tfrac{621}{250}(19493h-4)<13720h.
+\end{align*}
+\end{proof}
+
+\section{Interpolation by a skew matrix}
+
+A rational vector $z$ of denominator $q$ satisfying
+\begin{equation}\label{lh:broad}
+             q\max(1,|\eta|)\le A,\qquad \eta=R(\alpha-z)
+\end{equation}
+is unique for a given $\alpha\in\mathbb R^3$, since distinct such vectors have distance at least $1/(qq')$ and $2A^2<R$.
+
+\begin{lemma}\label{lh:fibre}
+Fix $\alpha,\beta\in\mathbb R^3$. Suppose $C\subseteq\mathcal V$ has size at least $L^4X^{-14390}$ and
+\[
+              |O_v^t\alpha-\beta-m_v|\le2/R
+                             \qquad(v\in C,\ m_v\in\mathbb Z^3).
+\]
+Then there are rational vectors $z,\beta_0$ of denominators $q,D$ such that
+\begin{equation}\label{lh:inter}
+  O_v^t z=\beta_0+m_v\quad(v\in C),\qquad
+       \max(q,D)\max(1,|R(\alpha-z)|)\le A.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $T(v)=\alpha v-v\beta$ and $y_v=vm_v$. The map $T$ is skew-symmetric and $|T(v)-y_v|\le2L/R$. Thus $y_v\cdot w+y_w\cdot v=0$ on $C\times C$ by integrality and $4L^2/R<1$. Consequently the linear span $\Sigma$ of the pairs $(v,y_v)$ is totally isotropic for the nondegenerate bilinear form
+\[
+             ((v,y),(w,z'))\ \longmapsto\ v\cdot z'+w\cdot y
+\]
+and has dimension at most four. The projection to the first factor has image $U$ of dimension $r\ge3$, as $|C|>(2L+1)^2$ and projection onto some $r$ coordinates is injective on $U$.
+
+We claim this projection is injective on $\Sigma$. Otherwise $r=3$ and $\dim\Sigma=4$. Apply the shear $(v,y)\mapsto(v,y-T(v))$ to the integral span of our pairs. The resulting lattice has covolume at least one in its span. Indeed its projection to $U$ is an integer lattice of rank three and its vertical kernel has an integral generator. Lifting a projected basis and adjoining this generator gives a basis. The four-volume is at least the projected three-volume times the length of the generator, by orthogonal projection onto $U$ plus the vertical kernel. Both factors are at least one by integrality of the original minors. On the other hand four sheared pairs span volume at most $2^{14}L^4/R$. To see this, expand by minors, using that every nonzero minor has at least one row from the last four coordinates. Choose four of maximal volume. All the sheared pairs have coordinates of absolute value at most one in this basis, by column replacement. Each coset modulo their integer span contains at most $3^4$ such pairs, so their volume is at least $|C|/3^4$. This contradicts the lower bound on $|C|$.
+
+It follows that $v\mapsto y_v$ extends linearly to $U$. The prescribed alternating form on pairs with one member in $U$ extends uniquely to the whole space as the codimension is at most one. We obtain a rational skew-symmetric map $T_0$ with $T_0(v)=y_v$ throughout $C$. Let $t$ be its denominator, $\lambda=\|T-T_0\|_{\rm op}$, and
+\[
+              \Lambda=\{v\in U\cap\mathbb Z^4:T_0(v)\in\mathbb Z^4\}.
+\]
+In rank three $\operatorname{covol}(\Lambda)\ge t$, because the index of $\Lambda$ in $U\cap\mathbb Z^4$ clears the form on an integral basis completed by one vector. Such a completion uses any vector pairing to one with a primitive normal. In rank four $\mathbb Z^4/\Lambda$ has exponent $t$ and a nondegenerate alternating pairing into $\mathbb R/\mathbb Z$ induced by $T_0$. Combining elements of maximal primary orders gives an element of order $t$. Pairing with this element gives image of size $t$ and kernel containing the element, so the covolume is at least $t^2$.
+
+As in \cite[Lemma~5]{HP}, the largest $r$-volume spanned by members of $C$ is at least $3^{-r}|C|\operatorname{covol}(\Lambda)$, by the same coset count. It is at most $L^r$. If $\lambda>0$, each $v\in C$ projects to length at most $2L/(R\lambda)$ in a two-plane on which the skew map $T-T_0$ acts as $\lambda$ times a quarter-turn. This follows by using a unit vector of maximum stretch and its normalized image. The plane meets $U$ in dimension at least $r-2$, so the volume is also at most $r! L^2(2L/(R\lambda))^{r-2}$. Thus
+\[
+       t\max(1,R\lambda)
+         \le10^3\max\{(L^4/|C|)^{1/2},L^3/|C|\}
+         \le10^3 X^{7195}.
+\]
+The six independent entries of $T$ are up to signs the three sums and three differences $\alpha_i\pm\beta_i$. Writing $T_0(v)=zv-v\beta_0$ gives denominators dividing $2t$, with $|\alpha-z|\le\sqrt3\lambda$. The identity $T_0(v)=v m_v$ proves \eqref{lh:inter}.
+\end{proof}
+
+Here and below $v$ is uniform in $\mathcal V$ unless stated otherwise. Fix any $\alpha\in\mathbb R^3$, with no bound on its coordinates. Assign the $v$ with $|S(O_v^t\alpha)|\ge X^{-4}$ to boxes modulo one as in Lemma~\ref{lh:boxes}. Discard boxes with fewer than $L^4 X^{-14390}$ assignments. Their total probability is at most $X^{-49}$ by \eqref{lh:density}. The remaining assignments satisfy \eqref{lh:inter} with a common $z$ by \eqref{lh:broad}, taking the box midpoint for $\beta$. Among them discard also those with $(n_v,q)>1$. They cost at most
+\begin{equation}\label{lh:nonunit}
+        (\log A) X^{-6} < X^{-5}
+\end{equation}
+in probability by \eqref{lh:primechance} and $q\le A$.
+
+For each remaining $v$, put $a_0=qz$. Since $O_v^t$ is invertible modulo every prime power dividing $q$, the reduced denominator of $O_v^t z$ is
+\begin{equation}\label{lh:modulus}
+         D=qB,\quad B\mid n_v,\quad (B,q)=1,\qquad
+                   D\max(1,|\eta|)\le A.
+\end{equation}
+In particular $B$ is squarefree. Equation \eqref{lh:modulus} follows also by reducing $\bar v a_0 v/(qn_v)$ at each prime. Whenever $D>1$, the second bound of \eqref{lh:G} gives
+\begin{equation}\label{lh:smallG}
+                 |G_d(O_v^t\alpha)|\le 2A/R
+\end{equation}
+since the distance from the lattice is at least $1/D-|\eta|/R\ge1/(2D)$.
+
+We need also a statement about returns close to the lattice that does not involve $S$.
+
+\begin{corollary}\label{lh:return}
+For each fixed $\alpha\in\mathbb R^3$, except with probability at most $X^{-4}$ over $v$, whenever
+\[
+                   |O_v^t\alpha-m|\le X^8/R,\qquad m\in\mathbb Z^3,
+\]
+there is $z\in\mathbb Z^3$ with $O_v^t z=m$ and $|\alpha-z|\le X^8/R$.
+\end{corollary}
+
+\begin{proof}
+Group the vectors $O_v^t\alpha-m$ into boxes of side $1/R$ in the indicated ball. There are at most $(2X^8+2)^3$ boxes, so the preceding discards through \eqref{lh:nonunit} apply with the same bounds. For every remaining assignment, \eqref{lh:inter} yields $|\beta_0|\le (X^8+A)/R<1/A$, hence $\beta_0=0$. This forces $D=q=1$ by \eqref{lh:modulus}. Orthogonality gives the asserted distance.
+\end{proof}
+
+\section{Congruence estimates}
+
+We next bound the mean square of $S$ with an arbitrary fixed translate, first for averages over modular rotations and then for the incomplete averages needed here. For a vector $t$ write $(q,t)$ for the gcd of $q$ and all its coordinates.
+
+\begin{lemma}\label{lh:orbit}
+Let $a_0\in\mathbb Z^3$ be primitive modulo $q$. For $v$ uniform among the quaternions modulo $q$ with invertible norm put $b_v=\bar v a_0 v/|v|^2\bmod q$. Then
+\begin{equation}\label{lh:orb}
+                  \left|\mathbb E e(b_v\cdot t/q)\right|
+                            \le32\sqrt{(q,t)/q}.
+\end{equation}
+At an odd prime power the factor $32$ may be removed. In particular at an odd prime $p$ the bound $p^{-1/2}$ for $t\ne0\bmod p$ holds also for the uniform law on the nonzero vectors of norm squared zero.
+\end{lemma}
+
+\begin{proof}
+By the Chinese remainder theorem the mean factors, with the local frequencies multiplied by units. Reduction to any smaller prime-power modulus has constant fibres on units. Removing the common content of $t$ thus reduces the proof to primitive $t$ and $q=p^j$.
+
+For odd $p$, identify the quaternion algebra with two by two matrices over $\mathbb Z/p^j$ as in \cite[Lemma~7]{HP}. The two defining generators there use a solution of $a^2+b^2=-1$ modulo $p$, which lifts successively since one derivative is a unit. Their basis remains invertible, and determinant is squared norm. Every primitive traceless matrix $M$ is nonscalar modulo $p$ and admits a basis $(u,Mu)$, by choosing the reduction of $u$ outside its at most two invariant lines. In this basis the matrix depends only on its determinant. Thus $b_v$ is uniform among primitive vectors $b$ with $|b|^2=|a_0|^2\bmod p^j$.
+
+Modulo $p$ the count including zero is $p^2$ for level zero and $p^2\pm p$ otherwise. Indeed, insert the norm equation by character orthogonality. The nontrivial terms are the cube of the quadratic Gauss sum times a character sum of the quadratic character, divided by $p$. The latter sum vanishes at level zero and has modulus $\sqrt p$ otherwise, by writing the quadratic character as the number of square roots minus one. The Gauss sum modulus follows by squaring and summing over differences. Each primitive solution has $p^2$ lifts at each next digit. The primitive count is therefore at least $p^{2j}(1-1/p)$.
+
+For the exponential sum at primitive $t$, insert the same equation modulo $p^j$ before restricting to primitive $b$. Only unit multipliers of the equation contribute, by shifting the last digit in a coordinate with unit frequency. For a unit multiplier each one-dimensional quadratic sum has modulus $p^{j/2}$, again by summing over differences. The resulting bound is $p^{3j/2}(1-1/p)$. When $j\ge2$, the imprimitive part vanishes by the same last-digit shift within that part, since the norm is unchanged. At $j=1$ and level zero, removing the origin costs one, and
+\[
+                 (p-1)\sqrt p+1\le(p^2-1)p^{-1/2}.
+\]
+This proves all the assertions for odd moduli.
+
+For $2^j$ it suffices to treat $j\ge4$. Replace $v$ by $v(1+2^{\lceil j/2\rceil}w)$ with $w$ uniform pure modulo $2^j$. This leaves its law unchanged. Expanding the conjugation, the change of $b_v$ is $2^{\lceil j/2\rceil+1} b_v\times w$ modulo $2^j$. The resulting average in $w$ vanishes unless
+\[
+               b_v\times t=0\bmod 2^\ell,
+                     \qquad \ell=\lfloor j/2\rfloor-1 .
+\]
+
+At modulus $2^\ell$ the orbit has size at least $2^{2\ell-3}$. Half of the $2^{4\ell}$ quaternions have odd norm. A quaternion centralizing $a_0$ must have pure part $u$ satisfying $2u\times a_0=0$. Since one entry of $a_0$ is odd, two entries of $u$ are determined modulo $2^{\ell-1}$ by the third. This gives at most $4\cdot2^{2\ell}$ centralizing quaternions. Since $t$ is primitive, at most $2^\ell$ vectors satisfy the displayed condition. The probability is at most $2^{3-\ell}\le32\cdot2^{-j/2}$.
+\end{proof}
+
+\begin{lemma}\label{lh:twist}
+Suppose $\beta_0\in\mathbb Q^3$ has denominator $D\le Z$ divisible
+by some prime $p\ge X^9$. If $d|\eta|\le X^{636}$, then
+\[
+                     |S(\beta_0+\eta/R)|\le X^{-4}.
+\]
+\end{lemma}
+
+\begin{proof}
+On the residue classes of $w\bmod D$ use the function
+\[
+       1_{\{|w|^2=R\bmod D\}}\, e(\beta_0\cdot w c\bar w).
+\]
+This agrees with the desired exponential throughout $\mathcal Q(R)$.
+Its finite Fourier expansion has absolute coefficient sum at most
+$2^{17}D^{3/2}$ by Parseval, Cauchy--Schwarz and \eqref{lh:localcount}.
+Indeed its mean square is at most $2^{33}/D$ and there are $D^4$
+frequencies. For $e(\eta\cdot w c\bar w/R)$ use the approximation of
+Lemma~\ref{lh:real}, with absolute coefficient sum at most
+$4 X^{-300}(2X^{650})^2$ and frequencies of length at most $X^{650}$
+on $w/\sqrt R$. Apply \eqref{lh:four} to the products of the two
+expansions. This is allowed since $641+650<1352$. The Fourier error
+is at most $2^{21}X^{3\cdot641/2+1000-2040}$. Restoring the second
+function on the integer and real spheres costs less than $X^{-10}$
+in total. In this restoration the first function is exact and bounded
+by one.
+
+The main term is the product of the real spherical mean and the limiting mean of the first function on $|w|^2=R\bmod D^j$, by the last description of $c_R$ in Lemma~\ref{lh:sphere}. This follows first for each term in the finite expansion, since extra primes in $D$ compared with its reduced frequency denominator make no change by the Chinese remainder theorem. The second mean factors over primes. We need only the factor at $p$.
+
+Put $p^e\Vert D$. The norm solutions at this prime are uniform at modulus $p^e$ on reducing from any higher power, since $R$ is a unit and each solution has $p^3$ lifts at the next digit. Equivalently $w$ is uniform among matrices of determinant $R$ in the split representation used in Lemma~\ref{lh:orbit}. Its image $w c\bar w=R w c w^{-1}$ is uniform on the full conjugacy class of $R c$. Indeed the centralizer of $c$ has elements of every unit determinant. The determinants of $a+b'c$ are $a^2+d^2(b')^2$, with $d^2$ a unit since $p>X^2$. Every unit is so represented modulo $p$ by intersection of two sets of size $(p+1)/2$, and one derivative is a unit for lifting to $p^e$. Thus the determinant requirement does not change the conjugacy law. The local frequency is primitive modulo $p^e$ because $D$ is the reduced denominator. Lemma~\ref{lh:orbit} now gives a bound $p^{-e/2}$ for this factor. Combining errors proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lh:ms}
+Suppose $Z<D=qB\le A$ with $(q,B)=1$ and $B$ squarefree supported on primes in $\mathcal P$. Let $b\bmod D$ have independent components in the Chinese remainder theorem as follows. At $q$ take the orbit law of Lemma~\ref{lh:orbit}, possibly multiplied by a unit. Throughout, a modulus one denotes the unique residue with no condition. At each $p\mid B$ take the uniform law on the nonzero isotropic cone modulo $p$. Then, uniformly in $\beta\in\mathbb R^3$,
+\[
+       \mathbb E |S(\beta+b/D)|^2\le X^{-633}.
+\]
+If $B>H$, the right side can be replaced by $X^{-1330}$.
+\end{lemma}
+
+\begin{proof}
+Write $c=g c_0$ with $g\le X$ a positive integer and $c_0$ primitive,
+and put $a(w)=w c_0\bar w$. Reduce the frequency $g b/D$ to a
+residue $b'/D'$ with
+\[
+      D'=D/(D,g)>X^{640},\qquad
+      b'=(g/(D,g))b\bmod D'.
+\]
+The multiplier on $b$ is a unit modulo $D'$. The local laws at
+the retained primes are again independent orbit laws, possibly
+scaled by units. This follows by reduction on the group of units.
+In particular no prime of $B$ is lost, since every such prime
+exceeds $g$.
+
+\smallskip\noindent
+\emph{A large prime.}
+Suppose first that $D'$ has a prime factor $p>X^{1352}$. On
+expanding the square and applying \eqref{lh:orb} at the full
+$p$-power, its contribution in absolute value is at most $p^{-1/2}$
+unless $a(w)=a(w')\bmod p$, where $w,w'$ are independent.
+The other local factors and the translate have modulus at most one.
+Since $p\le A<R$, conditional on $w'$ the exceptional event implies
+\[
+                  w c_0-(a(w')/R)w=0\bmod p.
+\]
+Among the coefficients of these four linear forms occur, up to signs,
+all sums and differences of corresponding entries of $c_0$ and
+$a(w')/R$. Thus some row is nonzero modulo $p$, since $p$ is odd
+and $c_0$ is primitive. Corollary~\ref{lh:linear} gives the bound
+$p^{-1/2}+X^{-639}\le X^{-633}$. For the stronger assertion when
+$B>H$ we use the next argument even in the presence of a large prime.
+
+\smallskip\noindent
+\emph{Choosing a divisor.}
+If all prime factors of $D'$ are at most $X^{1352}$, take
+$m\mid D'$ with $X^{640}\le m\le X^{1352}$, either a single prime
+in this interval or a product of smaller primes up to the first
+crossing of $X^{640}$, allowing multiplicity. When $B>H$ use
+instead the primes of $B$ up to the first crossing of $X^{1340}$.
+This gives
+\[
+                      X^{1340}\le m\le X^{1352}
+\]
+since the primes of $B$ are at most $X^{12}$.
+
+\smallskip\noindent
+\emph{The distribution of the frequency.}
+Condition on $b'$ modulo $D'/m$. With a fixed representative $b_1$
+we may write
+\[
+                  b'=b_1+(D'/m)y\bmod D',
+               \qquad y\in(\mathbb Z/m)^3 .
+\]
+We claim that each conditional atom of $y$ has mass at most
+$128X/m^2$. The local conditions still separate. At an odd prime
+with $p^j\Vert D'$ and $p^r\Vert m$, $r>0$, a complete orbit has
+size at least $p^{2j}(1-1/p)$ by Lemma~\ref{lh:orbit}.
+If $r<j$ the prescribed lower digits have exactly $p^{2r}$ lifts
+in it, by lifting the primitive norm equation. At two a complete
+orbit has at least $2^{2j-3}$ elements by the centralizer count
+there. Its reduction modulo $2^{j-r}$ has at most
+$12\cdot2^{2(j-r)}$ elements. Indeed one of three coordinates must
+be odd and, after the other two are specified, an odd square has
+at most four roots, as in Lemma~\ref{lh:boxes}. For $r=j$ use one
+empty residue. These reductions have constant fibers by transitivity
+and surjectivity on the groups of units. The digits of $y$ differ
+from the free digits by a unit and a translation. Finally
+\begin{equation}\label{lh:omega}
+          \prod_{p\mid m}(1-1/p)^{-1}\le1+\omega(m)
+                          \le 1+1352h<X,
+\end{equation}
+since the $i$th distinct prime is at least $i+1$. Multiplication of
+the bounds proves the claim.
+
+\smallskip\noindent
+\emph{The distribution of the argument.}
+Let $\rho$ be the law of $w\bmod m$ and let $\rho_0$ be the limiting
+law on the same residues obtained by reducing uniform solutions of the norm
+equation $|w|^2=R\bmod m^j$ as $j\to\infty$. The limit exists by
+the finite Fourier inversion formula and Lemma~\ref{lh:sphere}.
+In applying that lemma to a frequency of smaller denominator, the
+extra primes do not affect the mean by the Chinese remainder theorem.
+
+Every atom of $\rho_0$ is at most $8/m^3$. At an odd prime power
+$p^i\Vert m$ the number of solutions is $p^{3i}(1-p^{-2})$, by
+the determinant count since $p\nmid R$. Indeed the first column
+can be any primitive vector, and the second must satisfy one
+primitive linear equation. Each solution lifts with $p^3$ choices
+per digit. At $2^i$ the number is $2^{3i}$ since $R$ is odd, by
+the local count of \cite[\S3.3]{QU}. In that formula the conductor
+two term vanishes and so do all the higher Ramanujan sums at $R$.
+A prescribed residue has at most $4\cdot 2^{3t}$ lifts through $t$
+more digits. Fix an odd coordinate in the residue, choose the
+other three lifts, then take the at most four odd square roots in
+the chosen coordinate. Use
+$\prod_{p>2}(1-p^{-2})\ge\prod_{n\ge2}(1-n^{-2})=1/2$.
+The same counts give at most $m^3$ solutions modulo $m$.
+
+By \eqref{lh:four} with $\xi=0$, every unnormalized Fourier
+coefficient of $\rho-\rho_0$ is bounded by $X^{-2040}$. Thus
+\[
+  \sum_{v\bmod m}|\rho(v)-\rho_0(v)|^2\le X^{-4080},
+        \qquad
+  \sum_{v\bmod m}\rho(v)^2\le18/m^3.
+\]
+Here the Plancherel factor $m^{-4}$ cancels the number of
+frequencies and $3\cdot1352<4080$.
+
+On the solutions modulo $m$, the map $w\mapsto a(w)$ has fibers
+of size at most $32 X^3 m$. To verify this, let $G$ be the group
+of unit quaternions modulo $m$ and $G_1$ its norm-one subgroup.
+The full conjugacy orbit of $c_0$ has at least $m^2/(8X)$ elements
+by Lemma~\ref{lh:orbit} and \eqref{lh:omega}. The norm-$R$
+quaternions form a coset of $G_1$, so their images are a conjugate
+of the $G_1$-orbit multiplied by the unit $R$, with constant fiber
+size. For the centralizer $C_0$ of $c_0$, the full orbit size
+divided by that of the $G_1$-orbit equals $[G:G_1 C_0]$.
+This is the index of the centralizer norms among the norms of
+units. At any odd prime not dividing $|c_0|^2$ the index is one by
+the determinant argument of Lemma~\ref{lh:twist}. At every other
+prime, scalar units give all unit squares, of index at most two at
+odd primes and four at two, by counting roots of unity of order
+dividing two. Consequently
+\[
+       [G:G_1 C_0]\le4\cdot2^{\omega(|c_0|^2)}
+                         \le4|c_0|^2\le4X^2.
+\]
+The orbit size and the count of solutions give the asserted bound
+on fibers. This argument allows primes dividing both $m$ and $|c_0|^2$.
+
+\smallskip\noindent
+\emph{Plancherel on the divisor.}
+At fixed $b_1$, define
+\[
+ f(x)=\mathbb E_w
+  1_{\{a(w)=x\bmod m\}}\,
+           e\big((g\beta+b_1/D')\cdot a(w)\big),
+                  \qquad x\in(\mathbb Z/m)^3 .
+\]
+For each residue of $w$ the absolute contribution is at most its
+$\rho$-mass. By the fiber bound and Cauchy--Schwarz,
+\[
+            \sum_x|f(x)|^2\le32 X^3 m\cdot18/m^3.
+\]
+The conditional mean square in the lemma is therefore bounded by
+\[
+ \frac{128 X}{m^2}\sum_y\left|\sum_x f(x)e(y\cdot x/m)\right|^2
+   =\frac{128 X}{m^2}\,m^3\sum_x|f(x)|^2
+   \le \frac{X^5}m .
+\]
+This proves both estimates, uniformly in the conditioned digits and
+in the translate.
+\end{proof}
+
+\section{The additional factors in a rotated denominator}
+
+We now return to the assignments following Lemma~\ref{lh:fibre}. The new factors $B$ in \eqref{lh:modulus} divide the rotation norms. Estimating at full modulus $B^2$ by counting all lifts of the rotation would consume too much of the radius $L$. We use an average over $H$ consecutive values in each coordinate, in a box after fixing the residue modulo $D$. The two inequalities we use from \eqref{lh:large} and \eqref{lh:size} are
+\[
+              H^4=X^{7240}>A,\qquad
+              AH=X^{9020}\ll X^{9090}.
+\]
+
+\begin{lemma}\label{lh:lifts}
+Let $B>1$ be squarefree with at most $1768$ prime factors, all in $\mathcal P$, and $B\le A$. Suppose $(q,B)=1$, and choose $v_0$ uniformly among the quaternions modulo $B$ that are nonzero of norm zero at each prime dividing $B$. Fix an integral lift for each residue, and let $\mu_{v_0}$ be the law on $\mathbb Z/B$ of
+\[
+        M=\frac{|v_0|^2}{B}+2q\,v_0\cdot w \bmod B,
+               \qquad w\text{ uniform in }\{0,\ldots,H-1\}^4 .
+\]
+Then
+\begin{equation}\label{lh:liftmean}
+                \mathbb E_{v_0}\sum_M\mu_{v_0}(M)^2
+                                            \le32\cdot 2^{1768}/B.
+\end{equation}
+The same bound holds if the lifts depend on further independent data.
+\end{lemma}
+
+\begin{proof}
+Modulo each $p\mid B$, the admissible residues correspond to the nonzero rank-one matrices. Their number is $(p^2-1)^2/(p-1)=p^3+p^2-p-1\ge p^3$. For a nonzero linear functional the proportion annihilated is at most $2/p$. In fact the norm is not identically zero on a hyperplane, since a totally isotropic subspace has dimension at most two for the nondegenerate form in four variables. A nonzero quadratic on three independent coordinates vanishes at at most $2p^2$ points by the polynomial root bound. Recall that a nonzero polynomial of total degree $b$ in $r$ variables over a field has at most $b n^{r-1}$ zeros on a product of sets of $n$ distinct elements. Induct on $r$ using the leading coefficient in the last variable to bound the exceptional fibres.
+
+Use independent $w,w'$ to test collision. The fixed term cancels and the test at each prime with $w-w'\ne0\bmod p$ has probability at most $2/p$. The remaining primes cost one. Consequently the left side of \eqref{lh:liftmean} is at most $2^{\omega(B)}\mathbb E (B,w-w')/B$. Now
+\[
+ \mathbb E (B,w-w')\le\sum_{a\mid B}a(1/H+1/a)^4
+   \le 8\left(\frac{B}{H^4}\prod_{p\mid B}(1+1/p)
+                           +\sum_{a\ge1}a^{-3}\right)<32.
+\]
+Here and below we use $\prod_{p\in\mathcal P}(1+1/p)\le\exp(1)$ by \eqref{lh:primepool}.
+\end{proof}
+
+\begin{proposition}\label{lh:sieve}
+Call a rational vector $z$ a centre of $\alpha$ if
+\begin{equation}\label{lh:centre}
+ \begin{gathered}
+        \operatorname{den}(z)\le Z,\qquad |\alpha-z|\le X^{636}/R,\\
+        p\mid\operatorname{den}(z)\ \Longrightarrow\
+                            p\le Y\quad\text{for primes }p.
+ \end{gathered}
+\end{equation}
+Unless $\alpha$ has a nonintegral centre,
+\[
+                  \mathbb E_v F(O_v^t\alpha)\le X^{-2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Outside the assignments of Lemma~\ref{lh:boxes} we have $F\le2X^{-4}$ by Lemma~\ref{lh:real}. Discards in the assignment cost at most $2(X^{-49}+X^{-5})$ in expectation. Thus we only treat the remaining assignments, all with the same $z,\eta$ from \eqref{lh:broad}. In particular $q=\operatorname{den}(z)$ is fixed. We use this notation even if $z$ fails the more restrictive \eqref{lh:centre}.
+
+\smallskip\noindent
+\emph{Averaging in short boxes.}
+First treat $D=qB>Z$. For a fixed $B$ put $D=qB$ and partition the integer quaternions into cubes of side $DH$, based at multiples of $DH$. There are at most $(4L/(DH))^4$ cubes meeting the ball of radius $L$. Keep cubes meeting our assignments with this $B$. Throughout the assigned part of such a cube freeze $O_v^t\eta/R$ at its value $\beta$ for one of the assigned quaternions. The error in $S$ is at most
+\begin{equation}\label{lh:freeze}
+                  200 X |\eta| DH/(X^{9090})
+                          \le 200 X^{-69}< X^{-50}.
+\end{equation}
+Indeed normalization of a vector changes differences by at most twice the reciprocal of the smaller length, the quaternion product on the unit sphere costs a factor two, and $S$ is $2\pi dR$-Lipschitz. We charge this error only on actual assignments, before enlarging the average.
+
+Write points of the cube as $v=DHj+v_0+Dw$ with $0\le v_{0,i}<D$, $0\le w_i<H$, and fixed $j\in\mathbb Z^4$. For an assigned point put $b=D O_v^t z$. This vector is integral and the residues determining its value modulo $D$ are
+\begin{equation}\label{lh:residue}
+ \begin{split}
+          b&\equiv B b_{v_0}\pmod q,\qquad
+               b_{v_0}=\bar v_0 a_0 v_0/|v_0|^2\bmod q,\\
+          b&\equiv M^{-1}\bar v_0 a_0 v_0\pmod B,\qquad
+               M=n_v/B\equiv |v_0|^2/B+2q v_0\cdot(w+Hj)\pmod B .
+ \end{split}
+\end{equation}
+Here $a_0=qz$, $n_v$ is a unit modulo $q$, and $M$ is a unit modulo $B$ by squarefreeness. Also $v_0$ is nonzero isotropic at each $p\mid B$, and $\bar v_0 a_0 v_0$ is nonzero there by the reduced denominator condition.
+
+To bound the sum of $|S(\beta+b/D)|^2$, extend to the whole cube, assigning value zero unless the unit and nonvanishing conditions just given hold, including the nonzero isotropy condition on $v_0$. We no longer require $v\in\mathcal V$ or the exact denominator condition, using only the congruences \eqref{lh:residue} to define $b\bmod D$. The fraction with unit norm modulo $q$ and nonzero isotropy modulo $B$ is at most $\exp(1)/B$ by the rank-one count in Lemma~\ref{lh:lifts}. Conditional on just these requirements, $v_0$ has independent uniform residues from the allowed sets at $q$ and at $B$, and $w$ remains uniform. We bound the conditional mean of the resulting test $Z_0(v_0,M)$, with $0\le Z_0\le1$.
+
+First replace $M$ by an independent uniform residue modulo $B$, with the unique value if $B=1$. At each $p\mid B$ we require $M$ a unit and $\bar v_0 a_0 v_0$ nonzero. Conditional on success, $M^{-1}\bar v_0 a_0 v_0$ is uniform on the nonzero pure isotropic vectors. Its squared norm vanishes by multiplicativity. Its conditional law is invariant under conjugation by any invertible quaternion $g$, by the permutation
+\[
+                        (v_0,M)\longmapsto(v_0g,M|g|^2)
+                            \quad\bmod p.
+\]
+
+Conjugation is transitive by the cyclic basis argument of Lemma~\ref{lh:orbit}. If any success event is empty the estimate is automatic. These components are independent at the different primes dividing $B$ and independent of the orbit law at $q$ by the Chinese remainder theorem. Thus the mean under independent $M$ is at most $X^{-633}$, and at most $X^{-1330}$ when $B>H$, by Lemma~\ref{lh:ms}.
+
+Now restore the actual law of $M$. For $B\le H$ the density of $w\bmod B$ relative to uniform is at most $(1+B/H)^4\le16$. Under uniform residues the expression for $M$ in \eqref{lh:residue} is uniform since the linear form is primitive modulo $B$. This includes $B=1$ without any conditions at primes of $B$. For $B>H$ the conditional density of $M$ relative to uniform given $v_0$ is $B\mu_{v_0}(M)$, up to a translation depending on $v_0,j$ in Lemma~\ref{lh:lifts}. Thus Cauchy--Schwarz and \eqref{lh:liftmean} give a bound $2^{887} X^{-665}$ for the conditional mean after averaging in $v_0$, by $Z_0^2\le Z_0$. The result in either case is at most $16X^{-633}$.
+
+Summing over cubes and $B$, and dividing by $|\mathcal V|$, the contribution of the frozen square is at most
+\[
+         4^4 X^{620} \exp(1)\cdot16 X^{-633}
+                         \sum_B \frac1B
+                   \le 4^4 X^{620} \exp(2)\cdot16 X^{-633}
+                   <X^{-10}.
+\]
+This uses $\sum_B1/B\le\prod_{p\in\mathcal P}(1+1/p)$. Taking the square root by Cauchy--Schwarz, then adding \eqref{lh:freeze} and \eqref{lh:smallG}, bounds the contribution of $F$ in this case by $2X^{-5}$.
+
+\smallskip\noindent
+\emph{Small denominators.}
+Suppose $D=qB\le Z$ and $d|\eta|\ge X^{636}$. Sort the assigned $v$ for each $B$ by residue modulo $D B$. This fixes $O_v^t z$ modulo one, by \eqref{lh:residue} since $n_v/B\bmod B$ is fixed. Of the $(D B)^4$ classes at most a fraction $\exp(1)/B$ are possible, by the same condition modulo $B$ as above. In each class put disjoint half-open cubes of side $D B$ about the assigned $v$. On such a cube replacing $v$ by a real variable $v'$ in $S(\beta_0+O_v^t\eta/R)$ changes it by at most
+\[
+             200 X|\eta|D B/(X^{9090})\le
+                           200 X A Z/(X^{9090}) < X^{-50},
+\]
+with $\beta_0$ fixed modulo one. All cubes lie in the ball of radius $2L$. For each class the integral of $|S(\beta_0+O_{v'}^t\eta/R)|^2$ on the whole ball is at most $8\pi^2 L^4 X^{-635}$ by \eqref{lh:tail}, since the direction of $O_{v'}^t\eta$ is uniform. Divide by the cube volume $(D B)^4$ and sum over classes and $B$. By \eqref{lh:density} and Cauchy--Schwarz, the contribution of $|S|$ to the average is at most
+\[
+               X^{-50} + (8\pi^2 \exp(2) X^{620-635})^{1/2}
+                                                         <X^{-4}.
+\]
+For $G_d$ use \eqref{lh:smallG} if $D>1$ and the bound $1/(d|\eta|)$ if $D=1$.
+
+Finally suppose $D\le Z$ and $d|\eta|<X^{636}$. If $D$ has a prime factor at least $X^{9}$, use Lemma~\ref{lh:twist} with $\beta_0=O_v^t z$ and the rotated $\eta$, together with \eqref{lh:smallG}. Otherwise $B=1$ and $z$ satisfies \eqref{lh:centre}. The hypothesis forces $q=1$. Now $O_v^t z$ is integral, and \eqref{lh:G} and Lemma~\ref{lh:real} give $F(O_v^t\alpha)\le X^{-10}+2\pi\sqrt3|\eta|/R$. Adding all bounds proves the proposition.
+\end{proof}
+
+\section{Prime rotations}
+
+We describe the remaining rotations in detail, following \cite[\S\S2--5]{SQ}. A change at the odd primes will control the total denominator. We use complete passes through the set of primes, with independent random rotations at each prime.
+
+\subsection{A rational rotation}
+For odd $p$ put $E_p(z)=\max_i(-v_p(z_i))$ for a rational vector or array, with $v_p(0)=+\infty$. For every odd prime $p\le Y$ let $k_p$ be least with
+\[
+                         p^{k_p}\ge X^{1000}.
+\]
+One block at $p$ applies $k_p$ independent uniform choices among the $p+1$ rotations of \cite[Lemma~7]{HP}. These are $O_v^t$ with $|v|^2=p$, choosing an integral quaternion for each possible image line of the rank-one matrix modulo $p$. Both the block $J_p$ and its inverse have denominator dividing $p^{k_p}\le X^{1028}$. For every fixed nonzero rational $z$,
+\begin{equation}\label{lh:drift}
+         \Pr[E_p(J_p z)\le E_p(z)]\le p^{-k_p/10}\le X^{-100}.
+\end{equation}
+Indeed the cited lemma gives conditional mean at most $p^{-1/10}$ for $p^{-\Delta/2}$, where $\Delta$ is the exponent change in one rotation. Iterate and apply Markov's inequality. The same conclusion holds for a pair of vectors, by following one vector attaining the maximum. All other prime exponents are unchanged.
+
+One pass applies one block for each such $p$ in increasing order, with independent choices. Put $P_{\rm o}=704hX$. Let $T'$ apply an independent uniform number from $0$ to $P_{\rm o}-1$ of independent passes and set
+\[
+                           T=O_v^t T',
+                 \qquad v\text{ independent uniform on }\mathcal V.
+\]
+The matrix $T$ is rational orthogonal of odd denominator.
+
+\begin{lemma}\label{lh:T}
+If $\alpha$ does not have a nonintegral centre of power-of-two denominator in \eqref{lh:centre}, then
+\begin{equation}\label{lh:Tbound}
+                  \mathbb E_T F(T\alpha)\le2/X.
+\end{equation}
+For every $\alpha$ the following holds except with probability at most $X^{-3}$ over $T$. If $|T\alpha-m|\le X^8/R$ for $m\in\mathbb Z^3$, then $T^{-1}m$ is integral.
+\end{lemma}
+
+\begin{proof}
+Generate $P_{\rm o}$ passes before choosing the stopping index. At any given state the inverse image of any centre of the next state under $J_p$ lies within $X^{636}/R$ of the current vector and has denominator at most $Z X^{1028}$. There is at most one possible inverse image, since $2X^{636}(Z X^{1028})^2<R$. It is therefore fixed before choosing the block. If a current centre exists it is this candidate. Otherwise any new centre has to come from a denominator greater than $Z$, since the inverse block adds no prime larger than $Y$, and hence requires a decrease of $E_p$. Thus except with probability at most $P_{\rm o}Y X^{-100}\le X^{-31}$ there is no acquisition of a centre, and between consecutive nonzero centres the selected exponent increases strictly. A zero centre remains zero.
+
+On this event centres persist for an initial interval and, while nonzero, are carried by the rotations. In particular each odd exponent for $p\le Y$ strictly increases through a complete pass between two such states. If there was no nonintegral dyadic centre at the start, any nonintegral centre at a stopping index must have an odd prime in its denominator, since the dyadic valuation is unchanged and the odd exponents do not decrease. At most $\log Z+1$ pass indices have positive maximum odd exponent on a centre, as this maximum is bounded by $\log Z$. The probability of selecting such an index is at most $(641h+1)/P_{\rm o}$. Proposition~\ref{lh:sieve}, using the final independent $v$, gives
+\[
+         \mathbb E_T F(T\alpha)
+          \le X^{-2}+2\big(X^{-31}+(641h+1)/P_{\rm o}\big)
+          <2/X.
+\]
+
+For the second assertion, Corollary~\ref{lh:return} gives a centre of $T'\alpha$ equal to $O_vm\in\mathbb Z^3$, apart from probability at most $X^{-4}$. Outside the pass failures its preimage under $T'$ is also integral, since the odd exponents at earlier indices cannot be larger and the exponent at two is unchanged. This gives the assertion.
+\end{proof}
+
+\subsection{The two embeddings}
+
+For a matrix $V=A_1+\sqrt2 B_1$ over $\mathbb Q(\sqrt2)$, let the action on a pair $\xi=(x,y)\in\mathbb R^3\times\mathbb R^3$ be
+\[
+            V\xi=(A_1x+B_1 y,\ 2B_1x+A_1y).
+\]
+Use $\operatorname{pr}_0,\operatorname{pr}_1$ for the projections. In coordinates $\xi_\pm=x\pm y/\sqrt2$ the actions are by $V_\pm=A_1\pm\sqrt2 B_1$, so the rule respects products. Orthogonal $V$ preserve
+\[
+                   \|\xi\|^2=|x|^2+|y|^2/2
+                                =(|\xi_+|^2+|\xi_-|^2)/2.
+\]
+Put $N=2^{18}X^2$ and choose $(a,b')$ uniformly from
+\[
+       \mathcal A=\{(a,b')\in\mathbb Z^4\times\mathbb Z^4:
+                    N\le |a\pm\sqrt2 b'|<2N
+                                      \text{ for both signs}\}.
+\]
+For the rest of the proof $V=O_{a+\sqrt2 b'}$ for such a draw. Then $d_V=|a+\sqrt2 b'|^2|a-\sqrt2 b'|^2$ is a positive integer at most $16N^4<X^{11}<Y$ clearing both $A_1,B_1$, whose entries have magnitude at most one.
+
+\begin{lemma}\label{lh:V}
+Every subset of $\mathcal A$ of probability greater than $X^{-2}$ spans all eighteen matrix entries of $(A_1,B_1)$. Uniformly for $t\ge0$ and $\xi\in\mathbb R^6$,
+\begin{equation}\label{lh:realV}
+ \left|\mathbb E_V\big(
+    \Omega(t|\operatorname{pr}_0 V\xi|)-
+            \Omega(t|\operatorname{pr}_1 V\xi|/\sqrt2)\big)\right|
+                                              \le X^{-2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in \cite[Lemma~4]{SQ}, the volume of the corresponding real annuli is $(15\pi^2/2)^2N^8/64$. The union of unit cubes centred on $\mathcal A$ differs by relative volume at most $100/N$, using a change of at most three at all annulus endpoints. These estimates follow by subtracting the volumes for radii $(N-3,2N+3)$ and $(N+3,2N-3)$. In particular $|\mathcal A|\ge N^8$. A nonzero linear functional on the pairs of matrices, after multiplication by $d_V$, is a nonzero polynomial of degree at most four. Indeed for real samples the two rotations vary independently, and a linear functional constant on all rotations vanishes. This follows by using all row signs of each permutation matrix with determinant fixed to one and averaging against each row sign. The polynomial has at most $4(4N+1)^7<X^{-2}N^8$ zeros on the integer box of parameters, proving the spanning claim.
+
+For a uniform real sample the rotated embedding vectors are independent uniform on their respective spheres. The two scaled projections are their half-sum and half-difference, with equal laws. We may couple to the union of cubes with a mismatch of probability at most $200/N$ by the volume estimate. On agreement, passage to the lattice centre changes each unit quaternion by at most $6/N$ and its rotation by at most $12/N$ in operator norm. Each of the two scaled projections changes by at most $12\|\xi\|/N$.
+
+For the length $r$ of either real projection, when $\xi\ne0$,
+\[
+           \mathbb E\frac1r=\frac{2}{\max(|\xi_+|,|\xi_-|)}
+                                  \le\frac{2}{\|\xi\|}.
+\]
+This follows by integration in the uniform cosine, and directly when one vector is zero. The estimate $|s\Omega'(s)|\le2$ gives
+\[
+              |\Omega(tr)-\Omega(tr')|\le 4|r-r'|/r
+                             \qquad(r>0,\ r'\ge0),
+\]
+using the trivial bound two when $r'<r/2$. Thus the total comparison error in \eqref{lh:realV} is at most $(800+192)/N<X^{-2}$. At $\xi=0$ there is no error.
+\end{proof}
+
+\subsection{Rational pairs}
+
+For a rational pair $\zeta=(z,w')$ put
+\[
+                 E_2(\zeta)=\max_j\{-2v_2(z_j),1-2v_2(w'_j)\}.
+\]
+It is the maximum negative valuation of $z+w'/\sqrt2$, normalized by giving $\sqrt2$ valuation one. The two terms have valuations of opposite parity when nonzero. As usual the exponent of zero is $-\infty$. Take $K=X^{320}$. A centre of a pair $\xi$ at scale $M=1$ or $Z$ means a rational pair $\zeta$ with
+\begin{equation}\label{lh:paircentre}
+        \|\xi-\zeta\|\le KM/R,\quad
+        \operatorname{den}(\zeta)_{\rm odd}\le K,\quad
+        E_2(\zeta)\le 2\log(KM).
+\end{equation}
+Here the subscript denotes odd part. The denominator is at most $K^2M$ and uniqueness follows from $2\sqrt2 K^5 Z^3<R$, as distinct such pairs differ in norm distance by at least $1/(\sqrt2 K^4 M^2)$.
+
+\begin{lemma}\label{lh:pairinter}
+Let $i=0$ or $1$.
+\begin{enumerate}
+\item If on a set of samples of $V$ of probability greater than $X^{-2}$ there exist $m_V\in M^{-1}\mathbb Z^3$ with
+\[
+                  |\operatorname{pr}_iV\xi-m_V|\le X^8 M/R,
+\]
+then $\xi$ has a centre $\zeta$ at scale $M$ with $\operatorname{pr}_i V\zeta=m_V$ for every sample in that set.
+\item Let $T$ be any rational orthogonal matrix of odd denominator. Suppose $T\operatorname{pr}_i V\zeta$ is integral on a set of samples of probability greater than $X^{-2}$. Then
+\[
+             E_p(T)+E_p(\zeta)\le
+                 \begin{cases}320h& 3\le p\le Y,\\
+                                   0&p>Y
+                 \end{cases}
+                            \qquad(p\text{ odd prime}).
+\]
+If also
+\begin{equation}\label{lh:deep}
+ E_2(\zeta)\le -34h,\qquad
+       \max_{3\le p\le Y}\big(E_p(T)+E_p(\zeta)\big)\le-17h,
+\end{equation}
+where the maximum is over primes, both $T\operatorname{pr}_0 V\zeta$ and $T\operatorname{pr}_1 V\zeta$ are integral for every sample.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are the two interpolation arguments of \cite[Lemmas~5--6]{SQ}. For the first, the rows of $\operatorname{pr}_iV$ on the subset span dimension six by Lemma~\ref{lh:V}. Select six independent equations. After clearing by the respective $d_V$ the entries are integral of magnitude at most $2X^{17}$ and the absolute determinant is between $1$ and $6!(2X^{17})^6<X^{104}$. Solve exactly using the cleared right sides from $m_V$. The solution has denominator dividing $M$ times the determinant, so meets the two denominator requirements, including the extra one in $E_2$.
+
+The cofactor error in norm is at most
+\[
+          \sqrt6\cdot6\cdot5!(2X^{17})^5 X^{17}X^8M/R<KM/R.
+\]
+Each discrepancy on the subset now has magnitude at most $3KM/R$ and denominator at most $X^{17}K^2 M^2$, so vanishes by $3X^{17}K^3Z^3<R$.
+
+For the second assertion, a row of $T\operatorname{pr}_i V\zeta$ is linear in the eighteen entries of $(A_1,B_1)$ with coefficients all products of an entry of that row of $T$ with a coordinate of $\zeta$, some multiplied by two for $i=1$. By Lemma~\ref{lh:V}, eighteen independent equations, cleared by $d_V$, give integer right sides and nonzero integer determinant bounded in magnitude by $18! X^{306}<K$. Thus the negative valuations of the products at odd primes are at most $320h$.
+
+To get the stronger assertion at $p>Y$, we show that the cleared rows $(d_V A_1,d_V B_1)$ on our subset span all eighteen coordinates modulo $p$. As polynomials, their entries are independent in every odd characteristic. Extend the field to contain $\sqrt2$ and make the invertible linear change to the quaternion variables $u=a+\sqrt2 b'$, $u'=a-\sqrt2 b'$. Taking the same two embeddings in the outputs, the cleared entries become
+\[
+                   M(u)|u'|^2,\qquad M(u')|u|^2,
+\]
+where $M(u)$ is the three by three matrix of $x\mapsto ux\bar u$ and the squared norm denotes the sum of squares as a polynomial. The nine entries of $M(u)$ together with $|u|^2$ form a basis of the ten quadratics in four variables. The diagonal entries and the norm are the four signed sums of squares given by the order-four Hadamard matrix, and opposite off-diagonal entries yield, by addition and subtraction, the six mixed monomials times $\pm4$. Thus the eighteen displayed entries are independent by taking products of the two bases.
+
+Since $p>4N+1$, the same polynomial zero count as in Lemma~\ref{lh:V} proves the asserted span modulo $p$. If some coefficient of the functional had negative valuation, scaling by the least power of $p$ clearing all coefficients and reducing modulo $p$ would give a nonzero functional annihilating all these rows. This proves integrality at $p$. Taking the worst product over the independent indices proves the two exponent bounds. Under \eqref{lh:deep} the products absorb the denominator $d_V\le X^{17}$ at every prime up to $Y$, including at two since $T$ has odd denominator. The conclusion at larger primes follows from the strengthened bound.
+\end{proof}
+
+\subsection{Preliminary rotations}
+
+Let $J_{\rm odd}$ be an independent copy of $T'$ from the rational rotation construction. For the prime two, one block is a product of $k_0=1000h$ independent rotations through $\pi/4$, choosing the perpendicular coordinate axis uniformly from the three with fixed orientations. By \cite[Lemma~11]{HP}, for every nonzero rational pair the probability that $E_2$ fails to increase in this block is at most $X^{-13}$. Its matrix on pairs and the inverse have denominators dividing $2^{k_0}$ and preserve all odd exponents. Let $J_{\rm two}$ apply a uniform number of independent blocks from $0$ to $X^3-1$. Put
+\[
+                         J_*=J_{\rm two}J_{\rm odd},
+\]
+with all separate choices independent of each other and of $T,V$.
+
+\begin{lemma}\label{lh:pairdrift}
+For every $\xi$ and fixed rational orthogonal $T$ of odd denominator, except with probability at most $1/(2X)$ over $J_*$, the following hold.
+\begin{enumerate}
+\item A centre of $J_*\xi$ at either scale satisfies $E_2(\zeta)\le-34h$.
+\item A centre at scale one satisfies
+\[
+             \max_{3\le p\le Y}\big(E_p(T)+E_p(\zeta)\big)
+                                    \notin[-17h,320h]
+\]
+with the maximum over primes.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the odd passes use \eqref{lh:paircentre} at scale one. As in Lemma~\ref{lh:T}, at a fixed state and the next prescribed prime there is at most one possible preimage of a subsequent centre. Indeed its denominator is at most $X^{1028}K^2$ and it lies within $K/R$ of the current state, with $2\sqrt2 K(X^{1028}K^2)^2<R$. If this candidate is not already a centre, its odd denominator must exceed $K$ since the exponent at two and the norm discrepancy are unchanged. Thus the selected exponent must decrease to acquire a centre. By \eqref{lh:drift} the same failure probability $X^{-31}$ as before suffices for all blocks in the $P_{\rm o}$ passes. Outside the failures, centres persist for an initial interval. Between complete passes carrying nonzero centres every odd exponent at $p\le Y$ increases strictly. This works for any fixed shifts $E_p(T)$. The probability of a centre in the indicated range after the odd passes is at most $X^{-31}+(337h+2)/P_{\rm o}$.
+
+For the blocks at two, condition on the starting pair. For either scale $M$ use
+\[
+                   2\sqrt2 K Z (2^{k_0} K^2 Z)^2<R
+\]
+for uniqueness of a preimage within $KM/R$. Any acquisition requires a decrease at two. Thus except with probability at most $X^{-10}$ for each scale, the same persistence and strict increase at two hold for nonzero centres. A zero centre stays zero throughout both procedures. At either scale there are at most $2\log(KZ)+34h+1$ indices with $E_2>-34h$ on the surviving centres, giving probability at most $X^{-10}+(2\log(KZ)+34h+1)/X^3\le X^{-2}$ including the failure. The scale-one centre, if present, has the same odd exponents as at the start of the blocks at two. The total exceptional probability is at most
+\[
+                    X^{-31}+(337h+2)/P_{\rm o}+2X^{-2}
+                                 < 1/(2X).
+\]
+\end{proof}
+
+\section{Comparison on all characters}
+
+Write $U_*=T V J_*$, with the independent factors as above. We establish
+\begin{align}
+ \mathbb E\big|S(\operatorname{pr}_i U_*\xi)
+                 -G_d(\operatorname{pr}_i U_*\xi)\big|
+                                   &\le4/X
+                                      \quad(i=0,1),\label{lh:exact}\\
+ \left|\mathbb E\big(G_d(\operatorname{pr}_1 U_*\xi)
+                 -G_{\sqrt2 d}(\operatorname{pr}_0 U_*\xi)\big)\right|
+                                   &\le2/X\label{lh:signed}
+\end{align}
+for every real pair $\xi$. Here $d=|c|$ as before. The second estimate retains the signs of the two terms through the average, as in \cite[\S5]{SQ}.
+
+For \eqref{lh:exact}, condition on $\xi'=J_*\xi$. For $\alpha_i=\operatorname{pr}_i V\xi'$, the bound \eqref{lh:Tbound} applies unless $\alpha_i$ has a nonintegral dyadic centre of denominator at most $Z$. If this happens for a set of $V$ of probability greater than $X^{-2}$, the centres belong to $Z^{-1}\mathbb Z^3$ and $X^{636}\le X^8Z$. Lemma~\ref{lh:pairinter} gives a centre $\zeta$ of $\xi'$ at scale $Z$ projecting under these $V$ exactly to the indicated nonintegral vectors. By Lemma~\ref{lh:pairdrift} with the identity matrix, $E_2(\zeta)\le-34h$ apart from probability at most $1/(2X)$ in $\xi'$. But this exponent would make both projections integral at two for every $V$, since $d_V\le X^{17}$. Thus the expectation is at most $2/X+2(1/(2X)+X^{-2})$, proving \eqref{lh:exact}.
+
+For \eqref{lh:signed} define the events
+\[
+ \mathcal E_i=\{\exists m_V\in\mathbb Z^3:
+                |\alpha_i-m_V|\le X^8/R,\ Tm_V\in\mathbb Z^3\}.
+\]
+For fixed $\xi',V$, if $T\alpha_i$ is within $X^8/R$ of an integer vector, then $\mathcal E_i$ holds apart from probability at most $X^{-3}$ over $T$ by Lemma~\ref{lh:T}. Consequently
+\begin{equation}\label{lh:outside}
+              \mathbb E\big[1_{\mathcal E_i^c}|G_t(T\alpha_i)|\big]
+                                   \le X^{-8}+X^{-3}
+                       \qquad(t\ge1)
+\end{equation}
+by \eqref{lh:G}. This bound includes the average over $T$.
+
+Now condition on $T$ and use Lemma~\ref{lh:pairdrift}, removing probability at most $1/(2X)$ over $J_*$. For a remaining $\xi'$, if both $\mathcal E_i$ have probability at most $X^{-2}$ over $V$, the two contributions on these events cost at most $2X^{-2}$, and the complements are left for the integrated estimate \eqref{lh:outside}. Otherwise Lemma~\ref{lh:pairinter} at scale one gives a centre $\zeta$ of $\xi'$ with $T\operatorname{pr}_i V\zeta$ integral on a set of probability greater than $X^{-2}$ for one $i$. The maximum in Lemma~\ref{lh:pairdrift} is at most $320h$ by the second interpolation and so must be below $-17h$. Both conditions of \eqref{lh:deep} hold. We infer integrality of both projections after $T$ for all $V$.
+
+In the latter case replace $\xi'$ by $\xi'-\zeta$ in both rounded multipliers by periodicity. Since $\|\xi'-\zeta\|\le K/R$, \eqref{lh:G} gives a total rounding error at most $40K/R$. Orthogonality of $T$ and \eqref{lh:realV} with $t=\sqrt2 dR$ bound the absolute mean of the remaining difference by $X^{-2}$. There is no restriction left on the samples of $V$ in this use of \eqref{lh:realV}. The total, accounting for both cases and the preliminary exclusions, is at most
+\[
+       1/X+3X^{-2}+40K/R+2(X^{-8}+X^{-3})
+                                                    \le2/X.
+\]
+This proves \eqref{lh:signed}.
+
+\section{The finite graph}
+
+\begin{proof}[Proof of Theorem~\ref{lh:main}]
+Set $b=2b_0$. For each $s$ choose $c_s\in\mathbb Z^3$ and $\gamma_s\in\{1,\sqrt2\}$ with
+\[
+                         b s=\gamma_s|c_s|\le X.
+\]
+Indeed \cite[\S7]{SQ} proves that $a_s$ or $2a_s$ is a sum of three squares. In the first case double the representing vector and take $\gamma_s=1$. In the second take the representing vector unchanged with $\gamma_s=\sqrt2$.
+
+Let $\epsilon$ be an independent fair sign and put $O=\epsilon U_*^t$. Use the two displacement laws
+\[
+       \pi_s:\quad O\gamma_s w c_s\bar w/(bR),\qquad
+       \rho_s:\quad O\lfloor s bR U+J\rfloor/(bR)
+\]
+where $w$ is uniform on $\mathcal Q(R)$ and $U,J$ are as in the definition of $G_t$, all independent of the rotation. Then $\pi_s$ is symmetric with atoms at most $768/R$ and supported at distance $s$. A common denominator for these displacements in $\mathbb Z[\sqrt2]^3$ is
+\begin{equation}\label{lh:Q}
+     Q=bR\,2^{1000h X^3}\,(X^{11})!\,(Y!)
+                  \prod_{\substack{3\le p\le Y\\ p\ {\rm prime}}}
+                                         p^{2k_p P_{\rm o}}.
+\end{equation}
+Indeed there are at most $2 P_{\rm o}$ complete passes, and the last quaternion rotation uses $n_v\mid Y!$. The other factors follow from the dyadic blocks and $d_V\le X^{11}$. In particular $\Gamma=Q^{-1}\mathbb Z[\sqrt2]^3$ contains $O(bR)^{-1}\mathbb Z^3$ and its multiple by $\sqrt2$.
+
+Let $\chi$ be any additive character of $\Gamma$. Taking arguments on a free basis, lift it to $\chi=e\circ\mathcal L$ with $\mathcal L$ real-valued and additive. Use as the pair $\xi$ its values on $e_j/(bR)$ and $\sqrt2 e_j/(bR)$, respectively, for the standard basis vectors $e_j$ in three dimensions. Then
+\[
+     \mathcal L\big((\sqrt2)^i U_*^t m/(bR)\big)
+                  =m\cdot\operatorname{pr}_i U_*\xi
+                              \qquad(m\in\mathbb Z^3,\ i=0,1).
+\]
+To see this, clear the rational denominators of the two coefficient matrices, use additivity on $\Gamma$, and divide in $\mathbb R$. This requires no continuity in the ambient Euclidean topology.
+
+Take $c=c_s$, $d=|c_s|$. For $\epsilon=1$ the exact multiplier conditional on $U_*$ is $S(\operatorname{pr}_i U_*\xi)$ with $\gamma_s=(\sqrt2)^i$, and the rounded multiplier is $G_{\gamma_s d}(\operatorname{pr}_0 U_*\xi)$. Apply \eqref{lh:exact} and, for $i=1$, also \eqref{lh:signed}. The opposite sign conjugates the expectations. Thus
+\[
+                    |\mathbb E_{\pi_s}\chi-\mathbb E_{\rho_s}\chi|
+                    \le 6/X<1/(128u).
+\]
+
+We apply \cite[Proposition~4]{IS} in rank six. Set
+\[
+ T_{\rm per}=512uX,\qquad r_0=2^{52}u^4,\qquad
+ \delta_0=1/(256r_0),\qquad A_0=16 T_{\rm per} Q/\delta_0 .
+\]
+Take $W$ to consist of all triples of coordinates $(a+b'\sqrt2)/Q$ with $a,b'$ integers of magnitude at most $A_0$. The period $T_{\rm per}$ is at least $384u\max\mathcal D$, and $768/R\le 1/(2r_0)$.
+
+Both real embeddings of $O$ are orthogonal. Consequently every exact displacement and every grid point $OI/(bR)$ with $I\in\{0,\ldots,T_{\rm per}bR-1\}^3$ have length at most $2T_{\rm per}$ in both embeddings. Each of the six coefficients in the basis of $\Gamma$ is at most $2T_{\rm per} Q$ in magnitude. Any such translation therefore takes a uniform member of $W$ outside $W$ with probability at most $12T_{\rm per}Q/(2A_0+1)<\delta_0$. This verifies the remaining boundary hypothesis.
+
+The proposition gives both graph conclusions, using the restricted symmetric matrices $A_s(x,y)=\pi_s(y-x)$ before normalization. Indeed $A=\sum_s\lambda_s A_s$ has zero diagonal, row sums at most one with mean at least $1-\delta_0$ and entries at most $1/(2r_0)$. Under the gap hypothesis its mean monochromatic row sum exceeds $31/(32u)$ for every colouring, by the unnormalized comparison there. Applying the matching argument to $A$ gives the simple graph, with repeated edges counted only once. For the induced statement, add all allowed edges and take a minimal induced graph requiring more than $k$ colours. Deletion of one vertex and reinsertion with a fresh colour gives chromatic number exactly $k+1$.
+
+For the weighted statement first normalize $\pi_s(y-x)$ over $W\times W$ and forget the orientation. The table uses the colours of the grid points translated by one uniform member of $W$, with a fixed default label for missing points. Its distribution uses the same random $O$ law and the same mesh $1/(bR)$ for all tests. The proof of the proposition bounds the trace norm discrepancy by at most $3/(128u)+5\delta_0$.
+
+We make one further rounding to get a common denominator independent of the number of lengths. For each $s$ round these unordered probabilities in units of $1/(512u|W|^2)$, first rounding down, then increasing distinct entries with positive fractional parts by one unit until the sum is one. Only previously occupied pairs at the given distance can receive positive probability. The total absolute error is at most $1/(512u)$, so the trace norm change is at most this much for every colouring, since each ordered matrix unit has trace norm one. With these rounded probabilities $w_s$ the total discrepancy is still less than $1/(32u)$, proving \eqref{lh:pair}. This gives the upper bound on $\mu_{k,\lambda}$ by averaging and taking the trace. Conversely, a common random rotation and translation of the finite set against any fixed table gives expected monochromatic cost equal to the table cost. This proves the lower bound for every $\lambda$.
+
+A common denominator of the exact displacement laws $\pi_s$ is
+\[
+ D_\pi=2\,|\mathcal Q(R)|\,|\mathcal A|\,|\mathcal V|\,
+         P_{\rm o}^2 X^3\,3^{1000h X^3}
+                 \prod_{\substack{3\le p\le Y\\p\ {\rm prime}}}
+                         (p+1)^{2k_p P_{\rm o}}.
+\]
+This includes all stopping choices and allows unused blocks.
+To bound $D_\pi$ and $Q$ from \eqref{lh:Q} simultaneously, use $\psi(Y)\le2Y$ from
+Section~\ref{lh:rotsec}. The number of primes up to $Y$ is at most
+\[
+             X^6+\psi(Y)/(6h)\le(34/100)Y/h
+\]
+by separating those above $\sqrt Y$. Also $k_p\log(p+1)\le2056h$.
+Thus in either logarithm the contribution from the complete passes
+is at most $2\cdot2056\cdot704\cdot(34/100)hX^{13}$.
+All other terms together contribute less than $X^{13}$. For $Q$ use
+\[
+  \log(bR)\le19501h,\qquad
+  \log((X^{11})!)\le11hX^{11},\qquad
+  \log(Y!)\le12hX^{12}.
+\]
+For $D_\pi$ use $|\mathcal Q(R)|\le(2R+1)^4$,
+$|\mathcal A|\le(4N+1)^8$, $|\mathcal V|\le(2L+1)^4$,
+$P_{\rm o}^2 X^3\le X^9$. In both estimates the blocks at two
+cost at most $2000hX^3$. Since $X/h\ge2^{32}/32$ we obtain
+\[
+ \max(\log Q,\log D_\pi)<X^{14}/128,\qquad
+ \log(2A_0+1)<X^{14}/64.
+\]
+Consequently
+\[
+        \log|W|<X^{14}/8,\qquad
+        \log(512u|W|^2)<X^{14}.
+\]
+Even before rounding, each normalized law separately has denominator
+at most $|W|D_\pi$, by summing the cleared probabilities over
+$W\times W$.
+
+The polynomial $Qx-a$ with isolating interval $[-2A_0,2A_0]$ works
+for $b'=0$. Otherwise take $(Qx-a)^2-2(b')^2$ with the interval
+between successive multiples of $2^{-\lceil\log Q\rceil}$ containing
+the root. Root separation is at least $2\sqrt2/Q$. The polynomial
+heights are at most $3A_0^2$ and the numerators and denominators of
+the endpoints are at most $8A_0$ in absolute value. This proves
+all the bounds.
+\end{proof}
+
+\section{Arithmetic scope}
+
+The finite conclusions admit a uniform proof in $\mathrm{ACA}_0$.
+The choice of axes uses the integer search and existence proof of
+\cite[\S\S7--8]{SQ}. The Farey integrations and summable tails have
+the interpretation of \cite{QU}, with the new bounds in
+Lemma~\ref{lh:sphere}. An infinite local mean can be replaced by
+a finite congruence average with error bounded by the tail in
+\eqref{lh:sum}. For a given modulus take enough digits to include
+every term supported on its primes up to the chosen cutoff. In the
+incidence estimate we use only the rational restrictions in
+\cite[\S6]{MO}. The integer product in \eqref{lh:div} can be
+evaluated with bounded loops. The lattice bases, congruence classes,
+valuation inequalities and finite Plancherel calculations reduce to
+finite algebra.
+
+Integrals over balls and spheres here have bounded domains and the
+elementary approximations in \cite{HP,SQ}. In the reciprocal-length
+estimate in Lemma~\ref{lh:V}, one may first truncate the integrand
+and then integrate $(a^2+b^2+2ab x)^{-1/2}$ over $-1\le x\le1$
+using the square root at the endpoint, treating zero radii directly.
+The bounds for the prime sums follow from finite sums, logarithms
+and integrals of monotone functions on compact intervals.
+The character comparison uses the finite Fourier expansion in
+\cite[Proposition~4]{IS}. Each estimate holds pointwise with uniform
+constants. The exceptional sets of rotations can depend on the
+character. The comparison of graphs uses bounds on the averaged
+multipliers, so no simultaneous choice outside these sets is required.
+
+The finite harmonic sums used in choosing a shell are rational.
+This choice precedes every test by a character, colouring or length.
+All coordinates and the probabilities in the exact displacement and
+edge laws can be found by finite enumeration. The continuous angular
+law enters only in the comparison. For the simple graph conclusion
+one may search the pairs at allowed lengths on $W$ and test the
+claimed inequalities over finite colourings. The support of $\lambda$
+suffices as input to this search. For the induced conclusion test
+subsets of $W$ with all allowed edges. The order estimate gives no
+comparable guarantee on running time.
+
+\begin{thebibliography}{99}
+
+\bibitem{Davies}
+James Davies,
+\emph{Measurable obstructions for unmeasurable colourings},
+\href{https://arxiv.org/abs/2610.12301v1}{arXiv:2610.12301v1}, 2026.
+
+\bibitem{KKV}
+M.~Koshelev, A.~Kupavskii and V.~Voronov,
+\emph{Ordinary and measurable colorings of Euclidean three-space},
+\href{https://arxiv.org/abs/2610.18907v1}{arXiv:2610.18907v1}, 2026.
+
+\bibitem{Mu}
+Akshat Mudgal,
+\emph{Additive energies on spheres},
+J. Lond. Math. Soc. (2) \textbf{106} (2022), 2927--2958,
+\href{https://doi.org/10.1112/jlms.12652}{doi:10.1112/jlms.12652}.
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{IS}
+\emph{Finite rational distance graphs from averages over integer spheres},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.17.0/lattice.pdf}{companion paper}, 2026.
+
+\bibitem{QU}
+\emph{Distance graphs in four dimensions over a fixed quadratic field},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.17.0/quaternion.pdf}{companion paper}, 2026.
+
+\bibitem{HP}
+\emph{Unit-distance graphs in three dimensions from quaternion rotations},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.18.0/hopf.pdf}{companion paper}, 2026.
+
+\bibitem{MO}
+\emph{Large Fourier coefficients of lattice points on a sphere in three dimensions},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.18.0/moments.pdf}{companion paper}, 2026.
+
+\bibitem{SQ}
+\emph{Distance graphs in three dimensions for lengths with rational squares},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.19.0/squares.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+\end{document}

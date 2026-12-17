@@ -1,0 +1,23 @@
+# Arity-one projections from a strictly raised ordinary coefficient diagram
+
+This supplies the separate coefficient projections used in [the shorter-flag left inverse](308-shorter-flag-split-connecting-map-2026-12-15.md), under a more explicit geometric input. It only treats the ordinary coefficient diagram through order two, not the power of that diagram.
+
+## Input
+
+Start with an order-zero unit and a finite sequence of filtered free commutative attachments with generator placed at positive order s_i. Each actual attaching sphere factors through stage s_i+1 of the previous filtered object, and the chosen expression for the attachment in stage s_i is that factorization followed by inclusion (or comes with a specified comparative homotopy). These are conditions on the ordinary **represented maps**, not on their cellular differentials alone. For (22), s_i=1 on h and s_i=2 on z,X. Truncate the computation to order ≤2 on the associated graded, but retain stage 3 when taking the order-two cofiber. The truncated computation only uses products of up to two positive-order cells.
+
+## Finite construction
+
+The cofiber filtration product has the following finite description on the free step presentations: a tensor word of generator orders i_1,…,i_r appears with the identity through its total order, and is removed at the next order. More generally, the grade of each product square of steps is computed by quotienting the union of tensor faces where at least one step is advanced. The quotient is the smash of the individual cofibers, by the elementary pushout-product quotient. This respects permutations, and homotopy orbits are computed by applying the same quotient degreewise in the free bar before taking the ordinary finite carrier. At arity one the orbit diagram is literally trivial. At arity two no quotient by a higher symmetric group occurs. This is the finite low-order instance of the strong monoidal associated-graded comparison for filtered objects ([Gwilliam–Pavlov](https://arxiv.org/abs/1602.01515)); using the finite product faces avoids invoking an unbounded comparison for this assertion.
+
+For each successive free attachment, collapse the next stage on the attaching sphere **via its named factorization**. The induced attaching map in the corresponding grade is the zero map with that null, not merely a zero homology class. The graded free pushout along this zero attaching map is the previous graded algebra with a new free generator on the sphere one dimension higher: the cofiber of the disk boundary in the free pushout becomes the formal new generator. Equivalence of the presented pushouts is relative to the previous algebra, the label, and the selected zero path. Iterating this finite construction gives the following low-order decomposition at the underlying spectrum level:
+
+    grade 0: unit
+    grade 1: V_1
+    grade 2: V_2 ∨ Sym²(V_1)
+
+where V_s is the wedge of the new labeled spheres of order s, with weights retained. Decompose further by weight if desired. The symbol Sym² is the actual homotopy-orbit term; nothing here requires identifying an odd repeated letter's orbit with its rational chain answer. Unit adjunction identifies the individual z_{j,∅}, X_j multiplications by the unit with inclusion of their named summands of V_2. Kill all other summands to project onto each such sphere. The projections therefore give degree one on their own arity-one generator and zero on the other named singleton generators as represented stable maps. No choice of a basis in homology is needed. This is natural under simultaneous relabeling that preserves the presented free words and weight slots; no naturality under arbitrary algebra maps mixing the singleton with a two-letter word is being claimed.
+
+## Use and remaining input
+
+With the ordinary graded exterior flag presented on these free coefficients, the previous left inverse now uses honest order-two wedge projections. In particular, on a candidate model for the coefficient induction, the witness to request is an actual factorization of each attachment one stage higher (with the chosen comparison on that route), not a separate construction of all the arity-one retractions. The algebra differential does raise order, and the diagrams in §8.2 intend to keep that exact path, but a uniform finite procedure obtaining the factorization and compatibility with the demanded evaluation arrows has not been supplied here. Applying this argument to the full moving-weight power or identifying the signed class before Euler inversion still requires other comparisons. This is a finitely checkable sufficient input for the low-order step, not a closure of §8 or the ACA₀ proof.

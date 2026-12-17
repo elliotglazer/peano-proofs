@@ -1,0 +1,1535 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Reflection parity and unit distances]{Reflection parity and the size of finite unit-distance graphs}
+
+\begin{abstract}
+Suppose every periodic grid colouring of Euclidean $d$-space with $k$ colours has probability at least $1/u$ of agreement at a random unit step. Put $B=2^{64}d^2u^4$ and $Z=2^{41}B^4\lceil\log_2 B\rceil^2$. We obtain a finite unit-distance graph of order at most $2^{2^Z}$ in a real multiquadratic field of degree at most $2^Z$, retaining a maximum degree bound of order $u\log(2k)$ and a positive proportion of monochromatic edges in every $k$-colouring. On an orbit of one rotation, the parity of the cumulative number of points in a reflection-closed set separates every pair of bad indices whose midpoint has a prescribed stronger fit. A high moment of an angular average separates two kinds of rational approximations. We construct directions for which an alternating sum is very unlikely to lie in any proper rational subspace. This estimate allows a single short sample on the rational line for all characters. We also give a finite Fourier test on a discrete torus and convert labelled Euclidean certificates to it with an explicit frequency cutoff.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $d\ge2$ and $u\ge1$ be integers. A periodic grid colouring of $\mathbb R^d$ is constant on half-open cubes of side $1/p$ on the standard grid and periodic with period $T$ in each coordinate for some positive integers $p,T$. For $k\ge1$ write $\mu_k$ for the infimum, over these colourings with $k$ labels, of the probability that $x$ and $x+y$ have the same label. Here $x$ is uniform modulo the periods and $y$ is independently uniform on the unit sphere. For a finite graph $G$ with nonnegative edge weights of sum one let $m_k(G)$ denote its minimum total weight of monochromatic edges over $k$-colourings. All logarithms are to base two unless written $\ln$.
+
+\begin{theorem}\label{lr:main}
+Put
+\begin{equation}\label{lr:parameters}
+ B=2^{64}d^2u^4,\qquad b=\lceil\log B\rceil,\qquad
+ Z=2^{41}B^4 b^2 .
+\end{equation}
+There is a finite simple unit-distance graph $G$ in $\mathbb R^d$ with positive rational edge weights of sum one such that
+\[
+             m_k(G)\le\mu_k\le m_k(G)+1/(16u)
+                                      \qquad(k\ge1).
+\]
+If $\mu_k\ge1/u$, there is a finite simple unit-distance graph of maximum degree at most $2u\lceil\log\max(4,k)\rceil$ on which every $k$-colouring makes more than a proportion $1/(16u)$ of the edges monochromatic. There is also an induced unit-distance graph of chromatic number exactly $k+1$.
+
+Each graph has at most $2^{2^Z}$ vertices. Its coordinates lie in one real multiquadratic field of degree at most $2^Z$. The last $d-2$ coordinates are dyadic. Each real coordinate has an integer defining polynomial of degree at most $2^Z$ and height at most $2^{2^Z}$, with a dyadic isolating interval having absolute endpoint numerators and denominators at most $2^{2^Z}$.
+\end{theorem}
+
+The periodic hypothesis follows from a certificate with normalized
+gap at least $1/u$. In the simplex normalization this is
+\cite[Proposition~5]{RG}. For the matrix formulation of
+\cite[\S9]{PC} take the single length $1$ with mass one and
+$C_1=I_k$, so its cost is precisely the probability of agreement. Benjamin Przybocki \cite[\S1 and Appendix~A]{Prz} introduced the use of rotation averages and sums of grids in this problem, in his construction of a six-chromatic unit-distance graph. In \cite[Theorems~1 and 2]{PC} the conclusions of Theorem~\ref{lr:main} were obtained with $Z=(4096du)^{1224}$. We reduce $Z$ to order $d^8u^{16}\log^2(2du)$. A single rectangular set of translates in a basis of radicals suffices for all directions. A symmetric distribution of unit steps restricted to this set supplies the matrix for the degree bound. For the chromatic number alone we also give a smaller box using a quadratic estimate for translates of a nonnegative function. We do not obtain a singly exponential bound in a power of $du$.
+
+Section~\ref{lr:transfer} gives a second input to the construction.
+A rational certificate on one finite group suffices. It involves
+all the labels at each site and need not be invariant under their
+permutations. From a Euclidean certificate we keep the local
+inequalities and replace the tests on the half-line by finitely many
+tests at specified frequencies. We use only a mean-square tail
+estimate for the characters of a periodic table. The normalized
+gap determines the same integer $u$ before and after conversion.
+
+We prove the character comparison and the construction of the graph, using the spherical estimates of \cite[\S6]{PC} and a partition function estimate from \cite[\S7]{LC}. An additive character takes values on the complex unit circle, with no continuity assumption. Write $e(t)=\exp(2\pi\mathrm i t)$. The two-dimensional coordinates are written as one complex number.
+
+\section{Two differences on an orbit}
+
+\subsection{A partition by parity}
+
+Let $I=\{0,\ldots,n-1\}$, $n\ge1$. Take a finite-dimensional rational subspace $F$ of the algebraic complex numbers with linear coordinates $z\mapsto[z]\in\mathbb Q^a$. A character fits a subset of $F$ with bound $H$ if it agrees there with $z\mapsto e(\xi([z]))$ for a real linear form of Euclidean norm at most $H$. Let $T_l$ be the Chebyshev polynomial $T_l(\cos\theta)=\cos(l\theta)$. Fix $\beta=e^{\mathrm i\theta}$ with $t=\cos\theta\in\mathbb Q$, an additive character $\chi$ and an algebraic complex number $w_0$. Write
+\[
+                          \chi_h(z)=\chi(w_0\beta^h z).
+\]
+
+\begin{lemma}\label{lr:parity}
+Let $\mathcal A\subset F$ be finite and $H>0$. Call an index $h\in I$ bad if $\chi_h$ does not fit $\mathcal A$ with bound $4nH$. The bad indices can be divided into four classes so that any two distinct indices in one class have an integral midpoint $s$ and, writing their distance as $2l$, the character $\chi_s$ does not fit
+\begin{equation}\label{lr:local}
+           \mathcal A\ \cup\ \bigcup_{0\le q<l} 2T_q(t)\mathcal A
+\end{equation}
+with bound $H$.
+\end{lemma}
+
+\begin{proof}
+Consider all intervals $[s-l,s+l]\subset I$ with integral $s$, $l\ge1$ integral, for which this stronger fit holds. Here intervals of indices use only their integer points. Let $C$ be the least subset of $I$ containing their centres and closed under reflection in the centre of each such interval on its strict interior. Equivalently take all points reachable from the centres using these reflections. No point of $C$ is bad. Indeed for $q=|h-s|<l$ one has
+\[
+                 \beta^h+\beta^{2s-h}=2T_q(t)\beta^s .
+\]
+A fitting form on $\mathcal A$ at $h$ gives one at $2s-h$ by subtracting it from $2T_q(t)$ times the stronger form at $s$. The increase in norm is at most $2H$. A shortest path from a centre is simple and has at most $n-1$ steps, starting with bound $H$.
+
+Inside each of these intervals the number of points of $C$ strictly between the endpoints is odd. The centre contributes one and all other interior points of $C$ are paired by reflection. Therefore if the endpoints are bad, the cumulative counts of $C$ up to the two endpoints have opposite parities. Partition the bad indices by the two parities of
+\[
+                        h,\qquad |C\cap[0,h]|.
+\]
+Two distinct points in the same class have an integral midpoint and cannot bound an interval in the family.
+\end{proof}
+
+\subsection{The signed averages}
+
+Let $t_j=\cos\theta_j$ be a finite list of rationals in $[-1,1]$, with $\beta_j=e^{\mathrm i\theta_j}$. Set $V=\prod_j\beta_j^{f_j}$ for independent uniform $f_j\in I$. Let $\mathcal U$ be a finite nonempty list of unit complex numbers, invariant with multiplicities under multiplication by $\mathrm i$, with uniform probability. Fix $\chi$ and write
+\[
+        \chi_V(w)=\chi(Vw),\qquad
+        L_V(w)=\mathbb E_{U\in\mathcal U}\chi_V(Uw).
+\]
+All arguments are supposed algebraic. By the symmetry of the list, $L_V$ is real and unchanged on multiplying its argument by $\mathrm i$.
+
+Fix $H>0$ and a finite $\mathcal B\subset F$. For $D\ge1$ let $\mathcal B_D^{(j)}$ be the set of elements of $\mathcal B$ multiplied by products of at most $j$ factors $2T_q(t_i)$, with any indices $i$ and nonnegative integers $q$ whose sum is strictly less than $D$. Include the empty product. Let $E$ mean that $\chi_V$ does not fit $\mathcal B$ with bound $16n^2H$, and $G_D$ that it fits $\mathcal B_D^{(2)}$ with bound $H$. Define
+\[
+     P_{l,r}=2(T_{l+r}-T_{|l-r|}).
+\]
+
+\begin{proposition}\label{lr:orbit}
+Let $0<\delta\le1$, $n\ge 2^{11}\delta^{-4}$. If
+\[
+                       |\mathbb E_V 1_E L_V(z)|\ge\delta ,
+\]
+then for every index $j$,
+\begin{equation}\label{lr:conclusion}
+ \mathbb E_{V,\,1\le l,r\le n}
+       1_{G_{l+r}^{\,c}} \left|L_V\big(zP_{l,r}(t_j)\big)\right|
+                         \ge 2^{-12}\delta^4 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $j$ and condition on all the powers except $f_j$. Write $V=w_0\beta_j^h$ and use $h$ in place of $V$ as subscript. Use the four classes of Lemma~\ref{lr:parity} for $\mathcal A=\mathcal B$ with bound parameter $4nH$. In the Hilbert space on $\mathcal U$ take the unit vectors
+\[
+                         U\longmapsto\chi_h(Uz)
+\]
+at the indices in $E$. The sum over the classes of the squared norms of the class sums is at least $\big(\sum_{h\in E}L_h(z)\big)^2/4$, by projection on constants and Cauchy--Schwarz. The diagonal costs at most $n$. Keep all same-class pairs $h>h'$ and write $l=(h-h')/2$, $s=(h+h')/2$. The inner product is
+\[
+                      L_s(z x_l),\qquad x_l=2\sin(l\theta_j),
+\]
+since $\beta_j^h-\beta_j^{h'}=\mathrm i\beta_j^s x_l$. Write $\mathcal A_1$ for the resulting pairs $(l,s)$. Each occurs at most once. The character at $s$ does not fit $\mathcal B_l^{(1)}$ with bound $4nH$, since this set contains \eqref{lr:local} for the specified $j$. Thus
+\[
+              S_1:=\sum_{(l,s)\in\mathcal A_1}L_s(z x_l)
+                 \ge \frac18\left(\sum_{h\in E}L_h(z)\right)^2-\frac n2 .
+\]
+Averaging over the conditioning and using the hypothesis gives
+\[
+                         \mathbb E S_1\ge\delta^2 n^2/16 .
+\]
+
+For each $l$ apply Lemma~\ref{lr:parity} to $\mathcal A=\mathcal B_l^{(1)}$ with parameter $H$. Partition the indices $s$ from $\mathcal A_1$ by its four classes. For $s>s'$ in the same class put $r=(s-s')/2$, $c=(s+s')/2$. The event $G_{l+r}$ fails at $c$. Indeed every additional probe obtained by multiplying $\mathcal B_l^{(1)}$ by $2T_q(t_j)$ with $q<r$ belongs to $\mathcal B_{l+r}^{(2)}$. Using the unit vectors $U\mapsto\chi_s(Uz x_l)$ gives inner products
+\[
+                 L_c(z x_l x_r)=L_c\big(zP_{l,r}(t_j)\big),
+\]
+since $x_l x_r=-P_{l,r}(t_j)$. The triples $(l,r,c)$ so obtained form a set $\mathcal A_2$, since they determine $s,s'$. There are at most $4n$ classes across the different $l$ and at most $n^2$ diagonal terms. The same projection argument gives
+\[
+             S_2:=\sum_{\mathcal A_2} L_c\big(zP_{l,r}(t_j)\big)
+                       \ge S_1^2/(8n)-n^2/2 .
+\]
+Hence $\mathbb E S_2\ge 2^{-12}\delta^4 n^3$ by the lower bound for $n$.
+
+Every retained triple satisfies $G_{l+r}^{\,c}$, so
+\[
+    \mathbb E S_2\le\mathbb E\sum_{l,r,c}
+          1_{G_{l+r}^{\,c}}\left| L_c\big(zP_{l,r}(t_j)\big)\right|.
+\]
+The subscript $c$ here ranges uniformly when the last sum is normalized by $n^3$. This proves \eqref{lr:conclusion}.
+\end{proof}
+
+We used signed averages up to the last inequality. Squaring the phase averages at the start would increase the required number of powers. The second use of the partition requires products of two rational probes, with either index arbitrary. The exact denominator in the next argument permits these probes.
+
+\section{A polynomial sum and its leading coefficient}\label{lr:line}
+
+Put
+\[
+          \Lambda=B^3 b,\qquad A=64B^2,\qquad Q=AL,
+\]
+where the positive integer $L$ will have
+\begin{equation}\label{lr:L}
+                  2^{16}\Lambda\le\log L\le 2^{17}\Lambda .
+\end{equation}
+For $x=0,\ldots,L-1$ use the points
+\begin{equation}\label{lr:t}
+                 t(x)=\frac{(A-2)L+x}{Q}.
+\end{equation}
+For $P=P_{l,r}$ with $1\le l,r\le n=B/2$ write $D=l+r$ and
+\[
+                   I_P(x)=Q^D P(t(x)).
+\]
+This is an integer polynomial of degree $D$ with leading coefficient $2^D$.
+The following form of the classical congruence argument of Linnik is useful for keeping the length in \eqref{lr:L} short. Compare \cite[\S4.2]{RG}. We give the bounds explicitly.
+
+\begin{lemma}\label{lr:vin}
+Let $N$ be a positive integer and put $D_B=B(B+1)/2$. Denote by $V_s(N)$ the number of solutions with $s$ entries on either side in $[1,N]\cap\mathbb Z$ to equality of sums of powers of degrees $1,\ldots,B$. For $s=tB$ with integer $0\le t\le32Bb$, one has
+\[
+ V_s(N)\le 2^{16\Lambda+4tB^2} N^{2s-D_B+\gamma_t},
+                 \qquad\gamma_t=D_B(1-1/B)^t .
+\]
+\end{lemma}
+
+\begin{proof}
+The case $t=0$ has value one. If $N<B^{16B}$ use the trivial bound $N^{2s}$. Otherwise put $Y=\lceil N^{1/B}\rceil$. There are at least $B^3$ primes in $(Y,4Y]$. Indeed the product of the primes through $h$ is at most $4^h$ by induction, since for $h=2l+1$ the primes greater than $l+1$ up to $h$ divide $\binom{2l+1}{l}\le2^{2l}$, and the even step above two adds no prime. Each prime contributes a power at most $4Y$ to $\binom{4Y}{2Y}$ by the factorial floor formula. Those above $2\sqrt Y$ have exponent at most one. If the count failed we would have
+\[
+              2^{4Y}/(4Y+1)\le(4Y)^{2\sqrt Y+B^3}4^Y ,
+\]
+which is false for $Y\ge B^{16}$. Indeed $B^3\le\sqrt Y$ and $\log(4Y+1)\le Y^{1/4}$ in this range.
+The last inequality holds at $Y=2^{32}$ and persists by differentiation.
+Taking logarithms would give $2Y\le(3\sqrt Y+1)Y^{1/4}$.
+
+Use $f(\xi)=\sum_{x=1}^N e(\sum_{j=1}^B \xi_j x^j)$ on the product of $B$ uniform frequency grids of denominator $1+4sN^B$. Orthogonality gives $\mathbb E |f|^{2s}=V_s(N)$. Solutions with two equal entries among the first $B$ on the left number at most $\binom B2 N\mathbb E|f|^{2s-2}$, using the trivial bound for the factor with doubled phase. If they account for at least half the solutions, H\"older gives $V_s(N)\le (B^2N)^s$. This suffices since $D_B-\gamma_t\le tD_B/B\le s$ and $2s\log B<16\Lambda$.
+
+Otherwise for each remaining solution the first $B$ entries on the left are distinct modulo at least one of the $B^3$ primes, since their nonzero Vandermonde product has modulus at most $N^{B(B-1)/2}$. Let $F_q$ denote the part of $f^B$ with entries distinct modulo such a prime $q$. By a union bound and Cauchy--Schwarz applied to $\mathbb E F_q f^{s-B}\overline f^{\,s}$, some $q$ satisfies
+\[
+          V_s(N)\le4B^6\mathbb E |F_q|^2|f|^{2(s-B)} .
+\]
+Split $f$ into its $q$ residue sums. By the power mean inequality the expectation is at most $q^{2(s-B)}$ times the largest corresponding expectation with just one residue $c$. For $s=B$ the factor from $f$ is absent.
+
+Fix the first block $(x_i)_{i=1}^B$ on the left. The corresponding right block $(y_i)_{i=1}^B$ must satisfy
+\[
+               \sum_i(y_i-c)^j\equiv\sum_i(x_i-c)^j\bmod q^j
+                                     \qquad(1\le j\le B).
+\]
+This follows by translation of the whole system since the remaining entries are in the residue $c$. Lift the prescribed residues to modulus $q^B$ in at most $q^{B(B-1)/2}$ ways. Each lift gives at most $B!$ ordered solutions. Indeed the power sums modulo $q$ determine the multiset by Newton's identities, using $q>B$. It consists of distinct entries. At each subsequent digit the linear system has invertible matrix $(j(y_i-c)^{j-1})_{j,i}$ by the Vandermonde determinant, and $q^B\ge N$ leaves at most one integer per final residue. After fixing both blocks, translation and division by $q$ give prescribed differences of power sums in the remaining entries. By Cauchy--Schwarz applied to the counts for the possible vectors of sums their number is at most $V_{s-B}(\lceil N/q\rceil)$. Thus
+\[
+        V_s(N)\le 4B^6 q^{2(s-B)}N^B B! q^{B(B-1)/2}
+                         V_{s-B}(\lceil N/q\rceil).
+\]
+Use induction on $t$. The exponent of the shorter length lies between zero and $2s$, and $(1+q/N)^{2s}\le2$ since $N\ge B^{16B}$ and $q\le8N^{1/B}$. The remaining power of $q$ is $B^2-\gamma_{t-1}\ge0$. Substitution gives precisely the desired exponent of $N$. The additional constant is at most $8B^6B!8^{B^2}\le2^{4B^2}$.
+\end{proof}
+
+\begin{lemma}\label{lr:lead}
+For $0<\epsilon\le1$ with $\log(1/\epsilon)\le B/256$ suppose
+\[
+              \left|\mathbb E_{0\le x<L}e(\theta I_P(x))\right|\ge\epsilon
+                         \qquad(\theta\in\mathbb R).
+\]
+There are coprime integers $a,m$ with
+\begin{equation}\label{lr:rough}
+     1\le m\le2^{260\Lambda},\qquad \theta=a/m+\lambda/Q^D,\qquad
+                         |\lambda|\le2^{520\Lambda}.
+\end{equation}
+If $\epsilon\ge4/B^2$ then
+\begin{equation}\label{lr:m}
+   |\lambda|\le B^5,\qquad
+   \left|\mathbb E_{x\bmod m}e(a I_P(x)/m)\right|\ge B^{-2}.
+\end{equation}
+In this latter case, if $(B^3)!$ divides $Q$, the part of $m$ supported on primes at most $B^3$ divides
+\begin{equation}\label{lr:W}
+              W=\left(\prod_{\substack{q\le B^2\\ q\ \mathrm{prime}}} q\right)^{16 B b}(B^3)! .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In Lemma~\ref{lr:vin} take $t=32Bb$, $N=L$. Then $\gamma_t\log L<1$. Translation preserves the equations. Thus the mean $2s$-th power of the normalized exponential sum on $0\le x<L$, with the $B$ nonconstant coefficients as variables, is at most $2^{145\Lambda}L^{-D_B}$. We may use a product of frequency grids of denominator $2^{14} B^6 L^{B+1}$ since no nonzero power sum difference can vanish modulo it.
+
+For each shift $0\le h\le\epsilon L/8$ use the coefficients of $\theta I_P(x+h)$, padded with zeros through degree $B$. In the box of radii $\epsilon/(100B L^i)$ at these coefficients of orders $1\le i\le B$ the exponential sum has normalized modulus at least $\epsilon/2$. Indeed shifting loses at most $2h/L$ and perturbation of the coefficients costs at most $2\pi\epsilon/100$. The constant coefficient does not affect the modulus. Since $L>1/\epsilon$, the grid mass of such a box is at least the product of its radii. A maximal disjoint collection therefore has cardinality at most
+\[
+            2^{145\Lambda}(2/\epsilon)^{2s}(100B/\epsilon)^B
+                             \le K=2^{256\Lambda}.
+\]
+For the last inequality use $2s=64B^2b$ and
+\[
+  145\Lambda+64B^2 b(1+B/256)+B(7+b+B/256)<256\Lambda .
+\]
+Here and in the estimates below $b\ge66$ and $b^8\le B$, since
+$66^8<2^{65}$ and $(1+1/66)^8<2$.
+Assign each box to an intersecting member of the collection. One member receives a set of at least $\sigma L$ shifts with $\sigma=\epsilon/(8K)$. Since $D\ge2$, the coefficients of order $D-1$ give for these shifts
+\[
+                   \|D 2^D\theta h-c\|_{\mathbb T}\le L^{1-D}
+\]
+for one $c$, where $\|\cdot\|_{\mathbb T}$ is distance to the nearest integer.
+
+For clarity, if $\|v h-c\|_{\mathbb T}\le r$ on this many shifts, with $r\le \sigma/16$, $L\ge16/\sigma^2$, there exists $1\le q\le2/\sigma$ with $\|qv\|_{\mathbb T}\le16r/(\sigma^2L)$. Take a gap of size at most $2/\sigma$ between successive shifts. Write $\tau=\|qv\|_{\mathbb T}\le2r$. If $\tau>0$, a residue class modulo $q$ contains at least $\sigma L/q$ shifts. Lifting this progression with step of modulus $\tau$ gives
+\[
+         \sigma L/q\le(L\tau/q+2)(1+2r/\tau)
+                         \le4rL/q+2+4r/\tau ,
+\]
+as required.
+
+Using $v=D2^D\theta$ gives the rational approximation with denominator $qD2^D\le2^{260\Lambda}$ before reduction and with $|\lambda|\le16A^D/\sigma^2\le2^{520\Lambda}$. This proves \eqref{lr:rough}, with no descent through the lower coefficients.
+
+Now suppose $\epsilon\ge4/B^2$. On each complete block of length $m$ the remaining phase $\lambda P(t(x))$ varies by at most $16 B^2|\lambda|m/Q$. To see the derivative bound, write $t=\cos\phi$ on $[1-2/A,1-1/A]$. Then $0<\phi\le\pi/\sqrt A$ and
+\[
+         P(t)=-4\sin(l\phi)\sin(r\phi),\qquad
+                       2lr\le P'(t)\le16lr .
+\]
+Differentiate and use $l\phi,r\phi\le\pi/16$. The derivative increases with $t$, since the quotients $\sin(j\phi)/\sin\phi$ in it are sums of the cosines $\cos((j-1-2i)\phi)$ for $0\le i<j$.
+
+Replace the slow exponential on complete blocks by its block mean, ignoring the incomplete block. Replacing its full mean by the interval integral then gives
+\[
+\begin{aligned}
+ \mathbb E_{0\le x<L}e(\theta I_P(x))
+  &=
+     \mathbb E_{x\bmod m} e(a I_P(x)/m)
+     \cdot A\int_{1-2/A}^{1-1/A}e(\lambda P(t))\,dt + E,\\
+ |E|&\le 2m/L+64\pi B^2|\lambda|m/Q<B^{-2}
+\end{aligned}
+\]
+by \eqref{lr:L}. Each factor has modulus at least $B^{-2}$. For $\lambda\ne0$ integration by parts using the monotonicity of $1/P'$ bounds the modulus of the second factor by $2A/|\lambda|$. This proves \eqref{lr:m}, as in the derivative argument of \cite[Lemma~4]{PC}.
+
+For completeness, let $q^e$ be an exact prime power in $m$. The complete mean factors by the Chinese remainder theorem, so its local factor has modulus at least $B^{-2}$. The local polynomial in the phase is an integer unit multiple of $I_P$ at $q$. For $B^2<q\le B^3$ we have $q\mid L$ since $q\mid Q$ and $q\nmid A$, so
+\[
+                    I_P(x)\equiv 2^D x^D\bmod q .
+\]
+If $e\ge2$, averaging translations by multiples of $q^{e-1}$ requires the derivative to vanish modulo $q$, costing at most $1/q<B^{-2}$. Hence $e=1$ in this range.
+
+For $q\le B^2$ remove the common $q$-power in the nonconstant coefficients, losing at most $D$ digits by the leading coefficient. If any denominator remains, say $q^v$, let $F$ be the resulting polynomial with some nonconstant coefficient prime to $q$. Set $w=\lfloor v/2\rfloor$. Averaging translations by multiples of $q^{v-w}$ forces $F'$ to vanish modulo $q^w$ on at least a $B^{-2}$ fraction of residues, by expansion through the linear term. For $c$ least with $q^c\ge B^3$, if $w\ge c$ one can choose $B$ such residues distinct modulo $q^c$. In the Lagrange interpolation formula for the derivative every denominator has valuation at most $(B-1)c$. But one coefficient of the derivative has valuation at most $\log B$, whence $w\le(B-1)c+\log B$. The bound also holds for $w<c$. As $c\le1+3\log B$, we have $e\le16Bb$. This proves \eqref{lr:W}.
+\end{proof}
+
+\section{Angular data and denominators}\label{lr:data}
+
+For the rest of the proof use the integers
+\begin{align*}
+ p&=2^{\lceil\log(2^{24}du^2)\rceil},&
+ T&=\lceil128\sqrt d\,u\rceil,&
+ N&=pT,&
+ n&=B/2,\\
+ H&=B^{70},&
+ H_c&=16n^2H,&
+ J&=2^{40}B^4b^2,&
+ A&=64B^2
+\end{align*}
+and set
+\begin{equation}\label{lr:rho}
+        \delta=\frac1{1024\sqrt d\,u},\qquad
+        \omega_0=2^{-12}\delta^4=\frac{2^{12}}{B},
+           \qquad \rho=\omega_0^2.
+\end{equation}
+Then $p^2,N,d\le B$, $H_c\le B^{73}$ and $n\ge2^{11}\delta^{-4}$.
+Let
+\[
+ \mathcal Z=\{(a+\mathrm i c)/p:\ a,c\in[-p,p]\cap\mathbb Z,\
+                                  (a,c)\ne(0,0)\},\qquad
+ \mathcal Z_m=\mathcal Z\cup\{\sqrt m/p\},\quad 1\le m\le p^2 .
+\]
+Use $F_m=\mathbb Q(\sqrt m)[\mathrm i]$ with the rational coordinates $[z]$ relative to $1,\mathrm i$ and, when $m$ is nonsquare, $\sqrt m,\mathrm i\sqrt m$. Write $a_m=2$ or $4$ for the number of coordinates. Let $\tau$ range over the $a_m/2$ embeddings fixing $\mathrm i$. The change of coordinates from $[z]$ to $(\tau z)_\tau$ extends to a real linear map of norm at most $2p$ with inverse of norm at most one. In fact in the nonsquare case it sends two complex coordinates $(v,w)$ to $(v\pm w\sqrt m)$. In particular
+\[
+              1/p\le|\tau z|=|z|\le 2\qquad(z\in\mathcal Z_m).
+\]
+Every direction, that is, an element of $F_m$ of modulus one, remains a direction at all the embeddings.
+
+\subsection{Quadrature on one or two circles}
+Write $\Omega(s)$ for the average of $e(s\cos\theta)$ on the circle. As in \cite[\S5.1]{PC}, choose a list $\mathcal S_m$ of $B$ directions in $F_m$ so that
+\begin{equation}\label{lr:S}
+ \left|\mathbb E_{S\in\mathcal S_m} e(\xi([S z]))
+           -\prod_\tau\Omega(\|\xi_\tau\||z|)\right|<1/(1024u)
+\end{equation}
+whenever $|\tau z|=|z|\le2$ and $\|\xi\|\le H_c$, where
+$\xi([y])=\sum_\tau \xi_\tau(\tau y)$. Each $[S]$ has an integer denominator $D(S)\le B^{4010}$.
+
+Here is the construction with our parameters. Use independent equally spaced points of odd order $P_*=2B^{400}+1$ on the circles. Write each point as
+\[
+                      C(t)=\frac{1+\mathrm i t}{1-\mathrm i t}.
+\]
+The distance in angle from $-1$ is at least $\pi/P_*$, so $|t|\le P_*$. In the nonsquare case solve $v\pm w\sqrt m=t_\pm$ for the prescribed parameters, and round $v,w$ to multiples of $B^{-600}$. Use $C(v+w\sqrt m)$ with these rounded values. In the square case round $t$ itself. Since $|C'|\le2$, the error at each embedding is at most $4pB^{-600}$. Clearing the denominator of $1+t^2$ and multiplying by its quadratic conjugate if necessary gives $D(S)\le B^{4010}$. The continuous product average is the product in \eqref{lr:S}, and the mesh and rounding together cost at most $32 H_c(2\pi/P_*+4pB^{-600})$ since $\|\xi_\tau\|\le H_c$.
+
+Sample $B$ times independently from this finite product after rounding. The form $[S]\mapsto\xi([S z])$ has norm at most $4pH_c$. Test all forms with coefficients on the grid of step $1/B$ in $[-5pH_c,5pH_c]$, comparing the real and imaginary means to those on the full rounded list to tolerance $1/(8192u)$ each. The probability of any failure is at most
+\[
+              4(10 Bp H_c+1)^4\exp\big(-B/(128(2048u)^2)\big)<1 .
+\]
+Indeed for a variable in $[-1,1]$ the natural logarithm of its centred moment generating function is at most $t^2/2$ at real $t$, since the second derivative is a variance under changed probabilities and is at most one. Apply the exponential Markov inequality to both tails. The difference of means has Lipschitz constant at most $8\pi$ in the form since $\|[S]\|\le2$. Extending from the grid and adding the preceding errors yields \eqref{lr:S}. The tests are algebraic, as the tested turns are rational.
+
+\subsection{Rational rotations for high moments}\label{lr:private}
+We shall use the integers
+\[
+      N_0=\left\lfloor\frac{B^3}{64b}\right\rfloor,\qquad
+      \kappa=\left\lfloor\frac{B}{2^{20}b}\right\rfloor .
+\]
+Take $N_0$ disjoint sets of $2b$ primes each, all between $B^{12}$ and $2 B^{512}$, each a sum of two squares. We give details to make the quantitative existence elementary.
+
+Put $X=B^{256}$, $Y=B^{12}$. In the product $\prod_{x=1}^X(1+x^2)$ each prime power divides at most $2(X/q^j+1)$ factors for modulus $q^j$. Indeed there are at most two roots modulo a prime and each lifts uniquely at odd primes by its derivative. For $q=2$ there are no roots modulo four. The logarithm of the product is at least $X(\log X-1)$ by the upper half of the factors. Primes through $Y$ contribute at most
+\[
+          2X\sum_{q\le Y}\frac{\log q}{q-1}
+                       +2Y\log(2X^2)<100X b
+\]
+to this logarithm, with the sum over primes. In each interval $(2^{j-1},2^j]$ the sum is at most four by the prime product bound of Lemma~\ref{lr:vin}. If there were fewer than $B^3$ larger prime divisors, they would contribute at most $2B^3(X/Y+1)\log(2X^2)<Xb$, a contradiction. For each such large prime $q$ take a root $z^2=-1\bmod q$. Among the $(\lfloor\sqrt q\rfloor+1)^2$ pairs of integers from $0$ to $\lfloor\sqrt q\rfloor$, two give the same value of $x+zy$ modulo $q$. The differences $a,c$ give $q\mid a^2+c^2$ and $0<a^2+c^2<2q$, so $a^2+c^2=q$.
+
+For each selected prime use the pair of directions
+\[
+                      \frac{(a+\mathrm i c)^2}{q},\qquad
+                      \frac{(a-\mathrm i c)^2}{q}.
+\]
+Form a list $\mathcal W$ by choosing one of the $N_0$ sets uniformly and multiplying one independent uniform direction of the pair for every prime of that set. Its length with multiplicity is $N_0 2^{2b}\le4 B^5$. Its coordinates are rational with a common denominator $D_{\mathcal W}$, the product of all selected primes, satisfying
+\[
+                \log D_{\mathcal W}\le2b N_0(1+512 b)\le17\Lambda .
+\]
+The primes of a chosen set can be detected by reduction of the coordinates after multiplying by a denominator. The two signs will ensure that every nonzero linear test is detected with high probability.
+
+\subsection{The full auxiliary list}
+In addition to $\mathcal W$ use the arcs of \cite[\S5.2]{PC} and a second list of rational directions common to all $m$. Put $M_1=B^2$, $M_2=B^3$ and take the lists
+\begin{align*}
+ \mathcal V_m&=\{\mathrm i^k C(j/M_1+\sqrt m):
+                            0\le k<4,\ 0\le j<M_1/4\},\\
+ \mathcal R&=\{C(j/M_2):0\le j<M_2\},\qquad
+  \mathcal U_m=\mathcal V_m\mathcal R\mathcal W .
+\end{align*}
+Indices are integers. The last list uses all products with multiplicity, and is invariant under multiplication by $\mathrm i$. Use the denominators
+\[
+ D_R(j)=M_2^2+j^2,\qquad
+ D_m(j)=
+ \begin{cases}
+  M_1^2+(j+M_1\sqrt m)^2,&a_m=2,\\
+  (M_1^2+j^2+mM_1^2)^2-4j^2mM_1^2,&a_m=4 .
+ \end{cases}
+\]
+They are positive and are at most $B^7$ and $B^{11}$ respectively.
+
+For fixed $k$ write $V(j)=\mathrm i^k C(j/M_1+\sqrt m)$. The column
+\begin{equation}\label{lr:polys}
+          D_m(j)\binom{1}{[V(j)]}=E_{m,k}(1,j,\ldots,j^{a_m})^t
+\end{equation}
+has an integer coefficient matrix $E_{m,k}$ with entries of absolute value at most $B^{11}$. Indeed before the quarter turn the numerators are $M_1^2-(j+M_1\sqrt m)^2$ and $2M_1(j+M_1\sqrt m)$. For $a_m=4$ multiply by the conjugate denominator and separate the two coefficients in $\mathbb Q(\sqrt m)$. Both the coefficient bounds and the bound for $D_m(j)$ follow from $256p^4 M_1^4\le B^{11}$.
+
+In fact
+\[
+ \det E_{m,k}=
+ \begin{cases}
+   4M_1^3,&a_m=2,\\
+   64(1+m)M_1^{10},&a_m=4 .
+ \end{cases}
+\]
+A quarter turn has determinant one on the coordinate space. In the
+square case use the variable $x=j/M_1+\sqrt m$. The three rows before
+the common factor $M_1^2$ are $1+x^2$, $1-x^2$, $2x$. Translation of
+the variable preserves the determinant, and rescaling the variable by
+$1/M_1$ contributes $M_1^{-3}$. In the nonsquare case put $x=j/M_1$.
+In ascending powers of $x$ the coefficient matrix after removing the
+factor $M_1^4$ from each row is
+\[
+ \begin{pmatrix}
+  (1+m)^2&0&2(1-m)&0&1\\
+  1-m^2&0&2m&0&-1\\
+  0&2(1-m)&0&2&0\\
+  0&-4&0&0&0\\
+  2(1+m)&0&-2&0&0
+ \end{pmatrix}.
+\]
+Collecting the even and odd columns gives determinant $64(1+m)$.
+Restoring the row factors and rescaling the variable now contributes
+$M_1^{20-10}$. Thus $E_{m,k}$ is invertible over $\mathbb Q$ and
+modulo every prime $q>B^3$, since $M_1=B^2$ and $m\le B$.
+In particular $0<|\det E_{m,k}|\le B^{56}$.
+
+For $a_m+1$ distinct indices $j_i$ in one arc the matrix with columns $(1,[V(j_i)])^t$ is invertible. Its inverse entries are at most $B^{56}$ in modulus by the cofactor formula, since the columns have entries at most one in modulus and its determinant has modulus at least $B^{-11(a_m+1)}$. The inverse entries have a common denominator dividing
+\begin{equation}\label{lr:inverse}
+                     |\det E_{m,k}|(M_1!)^4 .
+\end{equation}
+This follows by inverting the Vandermonde matrix in \eqref{lr:polys}. Each Lagrange denominator has at most four differences, each dividing $M_1!$.
+
+In particular, for $U_i=V(j_i)R'$ with a common $R'\in\mathcal R\mathcal W$, the equations
+\begin{equation}\label{lr:chords}
+             \sum_i x_i(y)=0,\qquad\sum_i x_i(y)U_i=y,\quad y\in F_m,
+\end{equation}
+have solutions $x_i$ linear in $[y]$. Their norms are at most $4B^{56}$, by the inverse just computed applied to $(0,[y/R'])^t$. Division by $R'$ is orthogonal on the rational coordinate space.
+
+\subsection{The length of the rational progression}
+Define
+\begin{align*}
+ D_U&=D_{\mathcal W}\left(\prod_j D_R(j)\right)\prod_m\prod_j D_m(j),\\
+ D_C&=D_{\mathcal W}\left(\prod_j D_R(j)\right)\prod_{m,k}\big(|\det E_{m,k}|(M_1!)^4\big) ,
+\end{align*}
+with the factor $(M_1!)^4$ included for each $m,k$. Products in $j$ here and below are over the respective lists. Thus $D_U$ clears the coordinates of all $U\in\mathcal U_m$, and $D_C$ clears the coefficients of all forms in \eqref{lr:chords} since $1/R'=\overline{R'}$. Put
+\[
+   \mathcal D_m=\mathcal S_m\mathcal Z_m,\qquad
+   \mathcal B_m=\mathcal D_m\cup\mathcal U_m\mathcal D_m
+\]
+and set
+\[
+ d_0=D_U\prod_m\left(
+      m \prod_{S\in\mathcal S_m}D(S)^2
+        \prod_{a+\mathrm i c\in p\mathcal Z}(a^2+c^2)\right).
+\]
+Then $d_0$ clears $[w/z]$ for all $w\in\mathcal B_m$, $z\in\mathcal D_m$. Indeed $1/p$ cancels, inversion of directions is conjugation, and multiplication in the chosen basis has integer structure constants.
+
+With $\Lambda=B^3 b$ as above we have
+\begin{equation}\label{lr:budget}
+ \log D_U\le64\Lambda,\quad \log D_C\le160\Lambda,\quad
+ \log d_0\le2^{14}\Lambda,\quad \log W\le35\Lambda .
+\end{equation}
+For $D_U$ use $p^2\le B$ and the bound on $D_{\mathcal W}$. For $D_C$ use $24 B^3 b+4p^2(56+8 B^2)b$. For $d_0$ add at most $p^2(1+8020 B+2|\mathcal Z|)b$ to $\log D_U$, using $|\mathcal Z|\le9B$. For $W$ in \eqref{lr:W} use the prime product estimate in the proof of Lemma~\ref{lr:vin}. We may now fix
+\begin{equation}\label{lr:length}
+             L=2^{2^{16}\Lambda} d_0 D_C W,\qquad Q=AL .
+\end{equation}
+This gives \eqref{lr:L} and ensures $(B^3)!\mid Q$.
+
+\section{Large means on the progression}\label{lr:major}
+
+Fix $1\le m\le p^2$, $z\in\mathcal D_m$ and a polynomial $P=P_{l,r}$ of degree $D=l+r$ from Section~\ref{lr:line}. For any additive character $\psi$ on $F_m$ put
+\[
+        K(x)=\left|\mathbb E_{U\in\mathcal U_m}
+                       \psi\big(z U P(t(x))\big)\right|^2 .
+\]
+We require an exact fit, including the rational multiples introduced by reflection.
+
+\begin{lemma}\label{lr:fit}
+Suppose $\mathbb E_{0\le x<L}K(x)\ge\rho/8$. Then $\psi$ fits
+\[
+ \left\{\frac{w a}{Q^{D-1}}:\ w\in\mathcal B_m,\ a\in\mathbb Z\right\}
+\]
+with bound $H$.
+\end{lemma}
+
+\begin{proof}
+There is a real linear form $\Theta$ in the rational coordinates such that
+\begin{equation}\label{lr:lifts}
+        \psi(z y/Q^D)=e(\Theta([y]))
+               \qquad([y]\in D_U^{-1}\mathbb Z^{a_m}).
+\end{equation}
+Indeed choose real lifts at the scaled basis vectors of this lattice. The assertion uses no regularity of $\psi$. In particular
+\[
+                 K(x)=\left|\mathbb E_U e(\Theta([U])I_P(x))\right|^2 .
+\]
+Expanding the square and applying the triangle inequality gives one $U_*$ for which at least a fraction $\rho/16$ of the entries $U$ satisfy
+\[
+             \left|\mathbb E_{0\le x<L}
+                     e(\Theta([U_*-U]) I_P(x))\right|\ge\rho/16 .
+\]
+Indeed the mean of the moduli in some row is at least $\rho/8$, and each modulus is at most one. Fix $R'\in\mathcal R\mathcal W$ and a quarter turn so this fraction is at least $\rho/16$ among the entries $V(j)R'$ of that arc. This gives at least $\rho M_1/64\ge5$ distinct indices. For $a_m+1$ of them, Lemma~\ref{lr:lead} gives
+\[
+            \Theta([U_*-U_i])=a_i/m_i+\lambda_i/Q^D ,
+\]
+with $\log m_i\le260\Lambda$, $|\lambda_i|\le B^5$, and the part of $m_i$ supported on primes $\le B^3$ dividing $W$. We used $\rho/16\ge4/B^2$. Here $\rho/16=2^{20}/B^2$ and $2b-20<B/256$.
+
+By \eqref{lr:chords} we have $y=-\sum_i x_i(y)(U_*-U_i)$, whence
+\begin{equation}\label{lr:split}
+    \Theta([y])=\varphi([y])+\xi([y])/Q^D,\quad
+    \varphi([y])=-\sum_i x_i(y)a_i/m_i,\quad
+    \xi([y])=-\sum_i x_i(y)\lambda_i .
+\end{equation}
+The rational form $\varphi$ has least positive common denominator $g$ dividing $D_C\operatorname{lcm}_i(m_i)$. Thus
+\[
+                   \log g\le2^{11}\Lambda,\qquad
+                   \|\xi\|\le 20 B^{56} B^5\le B^{62}.
+\]
+We will show that no prime $q>B^3$ divides $g$. It is here that the common rational directions in $\mathcal R$ are useful.
+
+Put $h=gD_U$. The rational exponentials $e(\varphi([U])I_P(x))$ are periodic in $x$ modulo $h$. On blocks of this length freeze $e(\xi([U])P(t(x)))$ at the start of each block. The derivative bound in Section~\ref{lr:line} and $\|[U]\|\le2$ give
+\begin{equation}\label{lr:periodmean}
+ \mathbb E_{0\le x<L}K(x)
+ \le \sup_{|c_U|=1}\mathbb E_{x\bmod h}
+          \left|\mathbb E_U c_U e(\varphi([U])I_P(x))\right|^2
+       +B^{-2}.
+\end{equation}
+In fact the incomplete block and variation of the squared means cost at most $h/L+128\pi B^{64}h/Q<B^{-2}$ by \eqref{lr:budget} and \eqref{lr:length}. The phases $c_U$ can be arbitrary and separate even for repeated entries.
+
+Suppose $q^e$ is an exact prime power in $g$ with $q>B^3$. Then
+\[
+                          \Phi=q^e\varphi\bmod q
+\]
+is a nonzero linear form over $\mathbb F_q$. Here rational numbers with denominator prime to $q$ reduce in the usual way. Apply Jensen's inequality first to the outer choice $W'\in\mathcal W$, discarding the sets of primes that contain $q$. Their fraction is at most $1/N_0<B^{-2}$. For every remaining $W'$ absorb this fixed factor by precomposing $\varphi$ with multiplication by $W'$ in the exponential. The new form $q^e\varphi\bmod q$ is still nonzero since the coordinates of $W'$ and its inverse have denominators prime to $q$. The product coefficients at $V R'$ below still have denominators dividing $h$ since the full product belongs to $\mathcal U_m$. We keep the notation $\Phi,\varphi$ for these new forms.
+
+Now apply Jensen's inequality to the average over $V\in\mathcal V_m$, leaving the squared mean over $R'\in\mathcal R$ for each fixed $V$. Discard the $V=V(j)$ for which $q\mid D_m(j)$ or $\Phi([V])=0$. Their fraction is at most $32/M_1$. In fact on each arc the denominator and the cleared linear combination are nonzero polynomials modulo $q$ of degree at most four by \eqref{lr:polys}, and all indices are distinct modulo $q$.
+
+Fix a remaining $V$. In the inner average discard $R'=C(j/M_2)$ with $q\mid D_R(j)$, keeping the original divisor $M_2$. There are at most two exceptions. For the remaining indices the $q$-part of the denominator of $\varphi([V R'])$ divides $q^e$ and
+\begin{equation}\label{lr:fibres}
+        \Phi([V R'])=
+          \frac{\Phi([V])(M_2^2-j^2)+2M_2j\,\Phi([\mathrm i V])}
+               {M_2^2+j^2}\pmod q .
+\end{equation}
+Every fibre of this map on the retained indices has size at most two. The equation for a specified value is a polynomial of degree at most two, nonzero since $\Phi([V])\ne0$, $q$ is odd and $q>M_2$.
+
+Condition by the Chinese remainder theorem on $x$ modulo the part of $h$ prime to $q$. In the retained sum the phases from this part are constants. The remaining exponentials have the form
+\[
+                     e(b_j I_P(x)/q^e),\qquad
+                b_j\bmod q=\Phi([V C(j/M_2)]).
+\]
+Indeed write the coefficient as a sum of a rational with denominator prime to $q$ and $b_j/q^e$, and multiply by $q^e$ before reducing. Any extra $q$-digits from $D_U$ can be ignored. For $e=1$ the polynomial $I_P$ has fibres of size at most $D$ modulo $q$ by its leading coefficient. Thus the squared mean, averaged in $x$, is at most $2D/M_2$. To see this, replace $I_P(x)$ by a uniform residue and multiply the resulting upper bound by $D$. Orthogonality then retains at most $2M_2$ ordered pairs by \eqref{lr:fibres}, and all the weights have modulus one.
+
+For $e\ge2$ fix $x$ modulo $q^{e-1}$ and average the last digit. Where $I_P'(x)\ne0\bmod q$, orthogonality again bounds the squared mean by $2/M_2$, since the phase in that digit has coefficient $b_j I_P'(x)/q$ modulo one. The exceptional fraction is at most $(D-1)/q$, since $q>D$ and $I_P'$ has degree $D-1$ modulo $q$. Thus in either case the retained part gives at most $3B/M_2$. Restoring the two possible exceptions costs a factor two on this bound and an additive $8/M_2^2$, by $|v+w|^2\le2|v|^2+2|w|^2$. Consequently \eqref{lr:periodmean} is at most
+\[
+                32/M_1+6B/M_2+8/M_2^2+2B^{-2}<\rho/8,
+\]
+contrary to the hypothesis.
+
+It follows that $g\mid D_C W$. For $w\in\mathcal B_m$, $a\in\mathbb Z$, set $y=(w/z)a/Q^{D-1}$. Then
+\[
+            Q^D[y]\in (Q/d_0)\mathbb Z^{a_m}\subset g\mathbb Z^{a_m}.
+\]
+Use \eqref{lr:lifts} at $Q^D y$ and \eqref{lr:split} to obtain $\psi(z y)=e(\xi([y]))$. The desired form on the original argument is division by $z$ followed by $\xi$. Division has norm at most $2p^2$, because $|\tau z|\ge1/p$. Its composition with $\xi$ therefore has norm at most $2p^2 B^{62}\le H$.
+\end{proof}
+
+\section{The finite rotation list}
+
+\subsection{A high moment}
+The logarithm of the number of tested phases on a fine grid is of order $B\log Q$. We reduce the sample size by treating separately phases with a large high moment. For these, the logarithm of the count is only of order $\log Q$. For the other phases, a large value on the progression is very unlikely.
+
+\begin{lemma}\label{lr:plane}
+For independent uniform choices $U_i\in\mathcal U_m$, $1\le i\le2\kappa$, put
+\[
+                \Delta=\sum_{i=1}^{\kappa}U_i
+                            -\sum_{i=\kappa+1}^{2\kappa}U_i .
+\]
+For every proper rational linear subspace $E\subset\mathbb Q^{a_m}$,
+\[
+                       \Pr([\Delta]\in E)\le(16B)^{-2\kappa}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a primitive integer linear form $\Phi$ vanishing on $E$. Its reduction is nonzero at every prime. For each $U_i$ first expose the index of the prime set of its factor from $\mathcal W$, as in Section~\ref{lr:private}. Suppose an index occurs only once, say at position $i$. For every prime $q$ of that set, $q[U_i]$ has denominators prime to $q$, and all $[U_j]$ for $j\ne i$ already have this property by disjointness and the bounds $D_m(j),D_R(j)\le B^{11}$. A necessary condition for $[\Delta]\in E$ is thus
+\[
+                    \Phi(q[U_i])=0\bmod q
+                  \qquad\text{for every such }q .
+\]
+
+At a given $q$ at least one sign gives a nonzero form
+\[
+                  [y]\longmapsto \Phi([(a\pm\mathrm i c)^2 y])
+                                     \pmod q .
+\]
+Indeed the sum of the two multipliers is the nonzero scalar $2(a^2-c^2)$ modulo $q$, since $a^2+c^2=q$ and $q$ is odd. Multiplication by the factors from the other primes, and by the direction in $\mathcal R$, is invertible modulo $q$. Thus, by independence of signs, the probability that no prime of the set gives a nonzero test on $[V]$ for the remaining $V\in\mathcal V_m$ is at most $2^{-2b}$. If some test is nonzero, expose all signs and the choice in $\mathcal R$, choose one such test and use \eqref{lr:polys}. It vanishes at at most four indices per arc, hence has probability at most $16/M_1$ of vanishing. Conditional on all the prime set indices, the resulting necessary events at positions with unique indices are independent, each of probability at most $17/B^2$.
+
+If $j$ positions have nonunique indices, the number of different indices on those positions is at most $j/2$. For a specified subset of $j$ positions the probability of at most that many indices there is at most $(2\sqrt{2\kappa/N_0})^j$. In order of exposure, designate at most $j/2$ positions of first occurrences in at most $2^j$ ways. Every other occurrence repeats an index with conditional probability at most $2\kappa/N_0$. Summing over the possible subsets of nonunique positions bounds the probability in the lemma by
+\[
+             \left(17/B^2+2\sqrt{2\kappa/N_0}\right)^{2\kappa}
+                      \le(16B)^{-2\kappa},
+\]
+since $N_0\ge B^3/(128b)$, $\kappa\le B/(2^{20}b)$ and $b\ge66$. In particular $2\sqrt{2\kappa/N_0}\le1/(32B)$.
+\end{proof}
+
+For fixed $m,P$ put
+\[
+       F_\vartheta(x)=\left|\mathbb E_{U\in\mathcal U_m}
+               e\big(\vartheta\cdot D_U[U] I_P(x)\big)\right|,
+       \qquad\vartheta\in(\mathbb R/\mathbb Z)^{a_m}.
+\]
+By \eqref{lr:lifts}, $\sqrt{K(x)}$ is one of these functions, taking the coefficient vector of $\Theta$ divided by $D_U$.
+
+\begin{lemma}\label{lr:majorcount}
+If $\mathbb E_{0\le x<L} F_\vartheta(x)^{2\kappa}>(8B)^{-2\kappa}$, then in each coordinate $\vartheta$ is within $2^{800\Lambda}/Q^D$ of a rational number of denominator at most $2^{1400\Lambda}$.
+\end{lemma}
+
+\begin{proof}
+Expanding the moment using the independent $U_i$ and applying the triangle inequality shows that for a fraction greater than $\epsilon=(8B)^{-2\kappa}/2$ of the tuples,
+\[
+         \left|\mathbb E_{0\le x<L}
+                 e\big((\vartheta\cdot D_U[\Delta]) I_P(x)\big)\right|
+                                                     \ge\epsilon .
+\]
+Since $\epsilon>(16B)^{-2\kappa}$, Lemma~\ref{lr:plane} permits the choice of $a_m$ linearly independent integer rows $D_U[\Delta]$ among these tuples. Also
+\[
+                  \log(1/\epsilon)\le1+2\kappa(b+3)\le B/256.
+\]
+Apply \eqref{lr:rough} to the scalar products with a real lift of $\vartheta$. The matrix of the rows has entries bounded by $2\kappa D_U$, so the determinant and cofactors have modulus at most $2^{270\Lambda}$ by \eqref{lr:budget}. The determinant is a nonzero integer. Inverting the system, the rational part has denominator at most $2^{(270+4\cdot260)\Lambda}$ and the error in each coordinate is at most $4\cdot 2^{(270+520)\Lambda}/Q^D$. This proves the bounds.
+\end{proof}
+
+\subsection{One sample for all characters}
+\begin{lemma}\label{lr:sample}
+There is one list $x_1,\ldots,x_J$ from $\{0,\ldots,L-1\}$ such that for every choice of $m,z,P,\psi$ in Section~\ref{lr:major},
+\begin{equation}\label{lr:test}
+   \mathbb E_{0\le x<L}K(x)<\rho/8
+       \quad\Longrightarrow\quad \mathbb E_{1\le j\le J}\sqrt{K(x_j)}<\omega_0 .
+\end{equation}
+The list can be found by finite search with algebraic comparisons.
+\end{lemma}
+
+\begin{proof}
+For $F_\vartheta$ the integer vector in the defining product has $\ell^1$ norm at most $16D_U Q^D$, since $|P(t(x))|\le4$. Thus the Lipschitz constant in the maximum norm is at most $128D_U Q^D$. For each $m,P$ use the grid of denominator
+\[
+                  \lceil 2^{14}D_U Q^D/\omega_0\rceil
+\]
+in each coordinate. Moving to this grid changes the function by less than $\omega_0/32$ uniformly in $x$. The logarithm of the total number of tests, including $p^2$ choices of $m$ and $n^2$ pairs for $P$, is at most $2^{21} B^4 b$ by \eqref{lr:L} and \eqref{lr:budget}.
+
+Call a grid point exceptional if the moment in Lemma~\ref{lr:majorcount} exceeds its threshold. The logarithm of the total number of exceptional tests, if any, is at most $2^{14}\Lambda$. Indeed in each coordinate there are at most $2^{2801\Lambda}$ candidate rationals modulo one. The interval at each has at most
+\[
+       2+2\cdot 2^{800\Lambda} Q^{-D}\lceil 2^{14}D_U Q^D/\omega_0\rceil
+                         \le2^{900\Lambda}
+\]
+grid points. There are at most four coordinates. This is why the grid uses the actual degree $D$.
+
+Sample $J$ points independently and uniformly. For each grid test of full mean $\mathbb E F_\vartheta\le 2\omega_0/5$ require sampled mean $\le7\omega_0/8$. For exceptional tests the probability of failure of one test is at most $\exp(-J\omega_0/8)$, since $0\le F_\vartheta\le1$ implies
+\[
+              \mathbb E\exp(F_\vartheta)
+                   \le 1+(\exp(1)-1)2\omega_0/5\le \exp(7\omega_0/10).
+\]
+For every other grid point the probability that $F_\vartheta(x)>1/B$ is at most $2^{-6\kappa}$ by the moment bound. The sampled mean can exceed $7\omega_0/8$ only when this happens on more than a fraction $\omega_0/2$ of the sample. Its indicator $Y$ satisfies
+\[
+               \mathbb E\,2^{\kappa Y}\le1+2^{-5\kappa}
+                                     \le2^{\kappa\omega_0/4}
+\]
+since $\kappa\ge b$. Therefore the failure probability is at most $2^{-J\kappa\omega_0/4}$ for each such test. We have
+\[
+              J\omega_0/8\ge 2^{49}\Lambda,\qquad
+              J\kappa\omega_0/4\ge 2^{29}B^4 b
+\]
+since $\kappa\ge B/(2^{21}b)$. The two union bounds give positive probability of success. The tests use absolute values of finite sums of roots of unity, so all comparisons are algebraic. Finally if the full mean of $K$ is less than $\rho/8$, the mean of $\sqrt K$ is less than $\omega_0/\sqrt8$ by Cauchy--Schwarz. Moving to the grid gives a test of full mean less than $2\omega_0/5$, and moving back proves \eqref{lr:test}.
+\end{proof}
+
+\subsection{Comparison at every displacement}
+
+Set $t_j=t(x_j)$, $\beta_j=t_j+\mathrm i\sqrt{1-t_j^2}$. Use the list of directions
+\begin{equation}\label{lr:list}
+          R_\ell=V\prod_{m=1}^{p^2} U_m' S_m',\qquad
+          V=\prod_{j=1}^J\beta_j^{f_j},
+\end{equation}
+with independent uniform choices of $0\le f_j<n$, $U_m'\in\mathcal U_m$, $S_m'\in\mathcal S_m$. Thus the list with multiplicity has length
+\begin{equation}\label{lr:listlength}
+            b_*=(B^6|\mathcal W|)^{p^2} n^J,\qquad \log b_*\le B^8 .
+\end{equation}
+
+\begin{proposition}\label{lr:radial}
+For every additive character $\chi$ on the group generated by $R_\ell z$ for $z\in\bigcup_m\mathcal Z_m$ and each $m$, there are finitely many $a_i\ge0$ of sum at most one and $0\le s_{i,\tau}\le2p H_c$ such that
+\[
+  \left|\mathbb E_\ell\chi(R_\ell z)
+         -\sum_i a_i\prod_\tau \Omega(s_{i,\tau}|z|)\right|
+                            <1/(128u)\qquad (z\in\mathcal Z_m).
+\]
+The mixture can depend on $\chi$ and $m$, and is the same for all $z\in\mathcal Z_m$.
+\end{proposition}
+
+\begin{proof}
+Work in a number field containing all the arguments of the character used below. Extend the given character additively to this field. Indeed a free basis of the given finitely generated torsion free group is rationally independent. Complete it to a rational basis, choose real lifts of the phases on the free basis and take their rational linear extension, using zero on the additional vectors. Exponentiate. This need not agree at other points with any previous extension.
+
+Fix $m$, condition on all $U_{m'}', S_{m'}'$ with $m'\ne m$ and absorb their product by precomposition into $\chi$, using commutativity. Apply the definitions of Section~2 to $\mathcal B=\mathcal B_m$, $\mathcal U=\mathcal U_m$. Fix $z\in\mathcal D_m$. We claim
+\begin{equation}\label{lr:discard}
+                    \left|\mathbb E_V 1_E L_V(z)\right|<\delta .
+\end{equation}
+Otherwise Proposition~\ref{lr:orbit} gives \eqref{lr:conclusion} with lower bound $\omega_0$ for every $j$. Average it over $j$. Now fix $V,l,r$ in this average with $G_D$ false for $D=l+r$. With $\psi=\chi_V|_{F_m}$ the conclusion of Lemma~\ref{lr:fit} would imply $G_D$, since every product of the probes with sum of degrees less than $D$ belongs to $Q^{1-D}\mathbb Z$. Indeed $T_q$ has integer coefficients and $Q t_j$ is always integral. Hence the full progression mean in \eqref{lr:test} is less than $\rho/8$ and the list average of $|L_V(z P_{l,r}(t_j))|$ is less than $\omega_0$. This contradicts the averaged lower bound. The event $G_D$ contains the probes for all indices and is independent of the choice of $j$ at this last averaging step. In particular the use of \eqref{lr:test} is uniform in the character obtained after fixing $V$, even though $V$ uses the same list.
+
+Omit the products $V$ in $E$. For each remaining $V$ take one fitting form of norm at most $H_c$ on $\mathcal B_m$. For fixed $U_m'$ and $z_0\in\mathcal Z_m$, the product $S_m'U_m' z_0$ belongs to $\mathcal B_m$. Applying \eqref{lr:S} at the argument $U_m' z_0$ gives a product of circle averages at $|z_0|$ with parameters the norms of the components of this one form in the embedding coordinates. They are at most $H_c$. The products omitted contribute less than $\delta$ by \eqref{lr:discard} at each $z=S_m'z_0$ after averaging over $V,U_m'$. The remaining terms cost at most $1/(1024u)$ in \eqref{lr:S}. Averaging over the conditioning proves the assertion, with the retained masses unchanged.
+\end{proof}
+
+\section{A single box of translates}\label{lr:box}
+
+For the graph we follow the comparison of \cite[\S6]{PC} with a different choice of starting points. There is no need to take a translation variable for each rotation, nor to place copies of an auxiliary weighted graph. We use an ordinary box in the additive group given by a basis of radicals. Conditional on the unit direction, translations compare the periodic table with the edges of the same box. We normalize on the set of available directions before deleting edges that leave the box.
+
+\subsection{The set of vertices}
+Put
+\[
+                   s=2^{52}u^4\le B,\qquad \zeta=1/(256s).
+\]
+Choose $s$ rational directions $r_j$ such that the sets $\{\pm r_jR_\ell\}_\ell$ for different $j$ are disjoint. At each stage at most $2s b_*^2$ choices are forbidden, so we can take $C(v)$ for some integer $0\le v\le2s b_*^2$. Use the rotations $\omega=r_jR_\ell$ with $j,\ell$ independent uniform indices. Let $O_\omega$ act on the first two coordinates by $\omega$ and fix the remaining ones.
+
+Take the real multiquadratic field
+\[
+ F=\mathbb Q\big(\sqrt{Q^2-(Qt_j)^2},\sqrt m:
+                          1\le j\le J,\ 1\le m\le p^2\big),\qquad
+ r=[F:\mathbb Q]\le 2^{J+p^2}.
+\]
+Use the integer
+\[
+          D_* =p Q^{nJ}D_U^{p^2}
+                \left(\prod_m\prod_{S\in\mathcal S_m}D(S)\right)
+                \prod_{j=1}^s (1+v_j^2),\qquad r_j=C(v_j).
+\]
+Here $D_U$ clears each auxiliary direction separately and we include it once for each factor, since the rational lists can repeat the same denominator for different $m$. Then $\log D_*<B^{12}$. Indeed by \eqref{lr:budget} and \eqref{lr:listlength} the logarithm is at most
+\[
+  \log p+nJ\log Q+64p^2\Lambda+4010p^2B b+s\log(1+4s^2b_*^4),
+\]
+and $\log Q\le 2^{18}B^3 b$. For instance $nJ\log Q\le2^{57}B^8 b^3$ and
+$s\log(1+4s^2b_*^4)\le B(3+2b+4B^8)$. Together with $p^2\le B$
+and $b^8\le B$ these give the asserted denominator bound.
+
+Let $\mathcal P$ consist of the positive squarefree representatives of all square classes generated by the radicands, including $1$. The numbers $\sqrt a$ for $a\in\mathcal P$ form a rational basis of $F$. Indeed on adjoining independent square classes successively the next square root cannot already lie in the preceding field. If it did, it would be a simultaneous eigenvector for the preceding independent sign changes, hence a rational multiple of one basis root, by the distinct signs as characters. This proves by induction both the basis assertion and the independence of the sign changes. Products of the original radicals expand in this basis with integer coefficients. When $D_*x$ is an integral combination of such products, its coefficient at each basis root is at most $\max_\sigma|\sigma(D_*x)|$ in modulus, by averaging with the corresponding sign and dividing by $\sqrt a$. Here $\sigma$ ranges over the $r$ automorphisms.
+
+Use the free additive group $\Gamma$ given by two copies of $D_*^{-1}\sum_{a\in\mathcal P}\mathbb Z\sqrt a$ and $d-2$ copies of $p^{-1}\mathbb Z$. Its rank is $r_0=2r+d-2$. Put
+\[
+              C_*=2D_* T,\qquad c_0=2\sqrt{1+J+p^2}+d .
+\]
+In integer coordinates of $\Gamma$ take
+\begin{equation}\label{lr:centres}
+        a_*=\lceil c_0 C_*/\zeta\rceil,\qquad
+        W_0=[-a_*,a_*]^{r_0}\cap\mathbb Z^{r_0}.
+\end{equation}
+View $W_0$ as a set of distinct points in $\mathbb R^d$. For $X$ uniform in $W_0$,
+\begin{equation}\label{lr:invariant}
+          \Pr(X+w\notin W_0)\le \frac{c_0 C_*}{2a_*+1}\le\zeta
+\end{equation}
+for every $w\in\Gamma$ whose vector of integer coordinates has sum norm at most $c_0 C_*$.
+
+The shifts to which we apply \eqref{lr:invariant} are all
+\[
+\begin{aligned}
+ O_\omega I/p&\qquad(I\in\{0,\ldots,N-1\}^d),\\
+ (\omega\sqrt m/p,v)&\qquad(v\in p^{-1}\mathbb Z^{d-2},\
+                     |v|^2+m/p^2=1,\ 1\le m\le p^2).
+\end{aligned}
+\]
+Their horizontal coordinates after multiplication by $D_*$ are integral combinations of radical products. Each rotation keeps modulus one under every embedding extended to fix $\mathrm i$, by \eqref{lr:list}. Thus if $x$ is a horizontal coordinate and $D_* x=\sum_a w_a\sqrt a$, orthogonality of the signs gives
+\begin{equation}\label{lr:shift}
+        \sum_{a\in\mathcal P}a w_a^2
+               =\frac1r\sum_\sigma|\sigma(D_* x)|^2\le C_*^2 .
+\end{equation}
+Since the $a$ are distinct positive integers, $\sum_a 1/a\le1+\ln r\le1+J+p^2$. Cauchy--Schwarz therefore bounds $\sum_a|w_a|$ by $C_*\sqrt{1+J+p^2}$ in each of the two horizontal coordinates. The vertical integer coordinates are bounded by $N\le C_*$. This proves the required sum norm bound and avoids a factor $r$ in the side length.
+
+\subsection{Spherical sampling}
+Let $y=(y_h,y_v)$ be a unit vector in $\mathbb R^2\times\mathbb R^{d-2}$ and use independent rounding
+\[
+          (h,v)=\lfloor py+a\rfloor/p,\qquad
+                           a\ \hbox{uniform on }[0,1)^d .
+\]
+Take the two steps
+\begin{equation}\label{lr:steps}
+      w=(\omega h,v),\qquad w^*=(\omega\sqrt m/p,v),\qquad
+      m=p^2(1-|v|^2).
+\end{equation}
+Omit the second step if $h=0$ or $|v|\ge1$. Otherwise $1\le m\le p^2$ is an integer, the second step is a unit vector, and both steps belong to $\Gamma$. The first step always belongs to $\Gamma$. The case $d=2$ uses no vertical variables.
+
+For a colouring $c$ of $W_0$ put
+\begin{equation}\label{lr:C}
+            C_c(w)=\frac1{|W_0|}\sum_{x\in W_0:\,x+w\in W_0}
+                                  1_{c(x)=c(x+w)} .
+\end{equation}
+Use value zero on an omitted step. This correlation on $\Gamma$ is between zero and one and on our tests is a convex combination of real parts of characters. Indeed reduce the integer coordinates of $\Gamma$ modulo an integer greater than twice the largest modulus of any coordinate among all tests and all support differences. This preserves the support and every equality or inequality between differences and tests. Extend the vector $|W_0|^{-1/2}e_{c(x)}$ by zero on the resulting finite torus, using the standard unit vectors for the labels. Fourier orthogonality gives the expansion with weights the squared norms of the unitary Fourier coefficients, of sum one by Parseval.
+
+We recall the estimates of \cite[\S\S6.1--6.2]{PC} to specify all errors. Let $s_y=|y_h|$, $s_0=p^{-1/2}$ and $\Delta=\big||h|^2+|v|^2-1\big|$. The independent centred errors have variance at most $1/(4p^2)$ each, giving
+\[
+                  \mathbb E_a\Delta\le 1/p+d/(4p^2)\le 5/(4p).
+\]
+Then
+\begin{equation}\label{lr:point}
+       \left|\mathbb E_{a,\omega}(C_c(w)-C_c(w^*))\right|
+                  \le\frac1{64u}+\frac{10}{\sqrt p\max(s_y,s_0)} .
+\end{equation}
+For $s_y<s_0$ use the trivial bound. Otherwise $|h|\ge s_y-\sqrt2/p\ge s_y/2$. If $\Delta\le|h|^2/2$, both steps are present, and $r'=\sqrt m/(p|h|)$ belongs to $[1/2,2]$ with $|r'-1|\le\Delta/|h|^2$. In each character the vertical factor is identical. For fixed $r_j$ apply Proposition~\ref{lr:radial} after precomposing the horizontal character with $r_j$ on the required arguments. They are in the group since $r_jR_\ell z$ has its two coordinates in the horizontal group for all $z\in\mathcal Z_m$. For each ordinary factor use \cite[(30)]{RG},
+\[
+                 \sup_{t\ge0}|\Omega(r't)-\Omega(t)|
+                                   \le2\sqrt{|r'-1|}.
+\]
+There are at most two factors. The difference of the averages is thus at most $1/(64u)+4\sqrt\Delta/|h|$. This also holds for $\Delta>|h|^2/2$ by the trivial bound. Taking expectation proves \eqref{lr:point}.
+
+Take the algebraic probability quadrature $\nu$ on the sphere of \cite[\S2.1]{RG} exact for polynomials of degree through $dL_0+2p$, $L_0=(1024pdu)^2$. For any periodic table $f$ with mesh $1/p$ and period $T$, the probability $P_f(y)$ of agreement at displacement $y$ from a uniform starting point is $p$-Lipschitz in the sum norm, by the probability of crossing a cell boundary. On $[-1,1]^d$ approximate it by its expectation on independent coordinates $2X_i/L_0-1$ where $X_i$ is binomial with $L_0$ trials of probability $(1+y_i)/2$. This polynomial of degree at most $dL_0$ has uniform error at most $pd/\sqrt{L_0}$ by the variance. Thus its use on the sphere and on $\nu$ gives
+\begin{equation}\label{lr:quad}
+                           \mathbb E_\nu P_f(y)\ge\mu_k-1/(512u).
+\end{equation}
+Moreover $\mathbb E_\nu(1/\max(s_y,s_0))\le4\sqrt d$. For $s_0\le t\le1/2$ take $j=\lfloor1/(2t^2)\rfloor\in[1/(4t^2),p]$. On $s_y\le t$ we have $(1-s_y^2)^j\ge1/2$. By \cite[\S3.6]{RG} the spherical moment $(d-2)/(d-2+2j)$ of this polynomial, also valid for $d=2$, is preserved by $\nu$. Hence $\Pr_\nu(s_y\le t)\le4dt^2$, also true for $t>1/2$. Integrating the tail bound $\min(1,4d/x^2)$ for the reciprocal gives the estimate.
+
+\subsection{From the translated tables to a matrix}
+Independently of $y,a$ choose $\omega$ and a uniform $X\in W_0$. Colour the $N^d$ indices $I$ of a periodic table by $c(X+O_\omega I/p)$ where defined, giving the others an arbitrary label. For fixed $y$ the agreement in this table is the probability of equal labels at a uniform $I$ and its translate by $\lfloor py+a\rfloor$ modulo $N$. The chance of wrapping is at most $\mathbb E_a\|\lfloor py+a\rfloor\|_1/N=\|y\|_1/T\le 1/(128u)$, by the signs and means of the rounded coordinates. For an unwrapped pair, fix $\omega,I,y,a$. The probability in $X$ that either endpoint leaves $W_0$ is at most $2\zeta$ by \eqref{lr:invariant}. The probability of agreement with both present is at most $C_c(w)$, since translation from $X$ to the first endpoint is injective. We therefore obtain from \eqref{lr:quad} and \eqref{lr:point}
+\begin{equation}\label{lr:cost}
+ \begin{aligned}
+     \mu_k &\le \mathbb E_{\nu,a,\omega} C_c(w^*)
+                +2\zeta+\frac1{512u}+\frac1{128u}
+                   +\frac1{64u}+40\sqrt{d/p}\\
+           &<\mathbb E_{\nu,a,\omega} C_c(w^*)+\frac5{128u}.
+ \end{aligned}
+\end{equation}
+
+The nonomission probability is positive, for example by \eqref{lr:cost} at $k=1$. Take the distribution of $w^*$ conditional on nonomission and symmetrize it by an independent fair sign, obtaining a probability $\pi$. This can only increase the last expectation of the even nonnegative correlation. Put $M=|W_0|$ and
+\[
+        A_{xy}=\pi(y-x)\quad (x,y\in W_0),\qquad
+                      q=M^{-1}\sum_{x,y}A_{xy}.
+\]
+The matrix is symmetric with zero diagonal, supported on unit pairs, and
+\begin{equation}\label{lr:matrix}
+  \max_x\sum_y A_{xy}\le1,\quad q\ge1-\zeta,\quad
+  \max_{x,y}A_{xy}\le\frac1{2s},\quad
+  M^{-1}\sum_{x,y}A_{xy}1_{c(x)=c(y)}>\mu_k-\frac5{128u}.
+\end{equation}
+Indeed the mean row bound follows from \eqref{lr:invariant} after conditioning. The nonomission criterion does not involve $j$ or $\ell$. For a given nonzero target, its horizontal direction up to sign
+determines at most one index $j$ by the construction of $r_j$.
+After conditioning on that index and on the other choices apart
+from the final sign, at most one sign gives the target. The
+probability of an atom is therefore at most $1/(2s)$. The last inequality is \eqref{lr:cost}.
+
+Normalize the weights on unordered pairs to $2 A_{xy}/(Mq)$ and round them to rational weights of sum one with total absolute error at most $1/(64u)$. For $e_0$ positive entries on unordered pairs, floor in units of $1/(64ue_0)$ and distribute missing units to distinct entries with positive fractional parts, discarding zeros. The matrix has algebraic entries because the rounding law at each quadrature node is algebraic. Since $q\le1$, \eqref{lr:matrix} proves $\mu_k\le m_k+1/(16u)$ for every $k$. Conversely rotate any weighted unit graph uniformly and translate uniformly modulo the periods of a given table. The expected weighted agreement is exactly the table's unit-step agreement. This gives $m_k\le\mu_k$.
+
+\section{Maximum degree, order and arithmetic}\label{lr:finish}
+
+\subsection{Simple graphs}
+Suppose $\mu_k\ge1/u$. Then $k\le u$ since $\mu_k\le1/k$. Indeed on a grid of mesh $1/(2d)$ and period four the endpoints of every unit pair are in distinct cells modulo the periods, so independent uniform labels give expected cost $1/k$. Use
+\[
+ D_1=2u\lceil\log\max(4,k)\rceil,\quad
+ \alpha=\frac{123}{128u},\quad
+ \epsilon=\frac1{256u},\quad z_0=4096/\epsilon^3,\quad
+ \beta=\frac1{16u}.
+\]
+The last inequality of \eqref{lr:matrix} gives a lower bound $\alpha$ for every colouring. We include the details of the matching argument in \cite[\S6.4]{PC} with these parameters.
+
+For a symmetric nonnegative matrix $A$ with zero diagonal, of order $M$, row sums at most one, mean row sum $q$ and entries at most $1/(2s)$, put
+\[
+              Z_A(z)=\sum_{\mathcal N} z^{|\mathcal N|}
+                              \prod_{\{x,y\}\in\mathcal N} A_{xy}
+\]
+where the sum includes all matchings. By \cite[\S7.1]{LC}, for $z\ge0$,
+\[
+      q f(z)-z/(16s)\le M^{-1}\ln Z_A(z)\le f(zq)+z/(16s)
+\]
+with $f(y)=-\ln v-(1-v)/2$, $v+yv^2=1$, $v>0$. The function $f$ is increasing and $0\le2 f(y)\le y$. Also $0\le2 f(y)-\ln y+1\le3/\sqrt y$ for $y\ge4$.
+
+Take $D_1$ independent matchings from the matrix in \eqref{lr:matrix} with probabilities proportional to the summands of $Z_A(z_0)$. Count each edge on its first occurrence. For a fixed colouring and conditional on the past, let $Y$ count the newly drawn monochromatic edges in the next matching. Multiply entries for as yet undrawn monochromatic edges by $\exp(-3)$ to form $A'$. Each vertex has lost at most $D_1$ possible incidences to earlier rounds, so the new mean row sum is at most
+\[
+   1-(1-\exp(-3))\alpha+D_1/(2s)
+                       \le q_*:=1-(1-\exp(-3))\alpha+\epsilon/4 ,
+\]
+using $D_1\le4u^2$. Thus
+\begin{align*}
+ \frac2M\ln\mathbb E \exp(-3Y)
+     &=\frac2M\ln\frac{Z_{A'}(z_0)}{Z_A(z_0)}\\
+     &\le2f(z_0 q_*)-2f(z_0)+2\zeta f(z_0)+z_0/(4s)\\
+     &\le\ln q_*+3/\sqrt{z_0 q_*}+z_0/s
+                      <\ln(q_*+3\epsilon/4).
+\end{align*}
+Here $z_0 q_*\ge1024/\epsilon^2$, $z_0/s=\epsilon/256$ and $q_*+3\epsilon/4<1$. The inequalities $\exp(3)>20$ and
+\[
+           (19/20)(123/128)-1/256-3/16>0.694>\ln 2
+\]
+give $k^2[\exp(3\beta)(q_*+3\epsilon/4)]^{D_1}<1$ by logarithms. Therefore the probability of at most $\beta M D_1/2$ monochromatic edges in the union is less than $k^{-M}$, by iterating the conditional bound and applying Markov's inequality. The union has at most $M D_1/2$ edges and maximum degree at most $D_1$. A union bound over all colourings gives the desired simple graph. Adding all other unit edges and then taking a minimal induced subgraph of chromatic number greater than $k$ gives chromatic number exactly $k+1$, since one vertex can be given one extra colour.
+
+\subsection{A smaller support for the chromatic number}\label{lr:soft}
+
+For the induced graph we can use an average of squared differences in place of the uniform boundary estimate \eqref{lr:invariant}. This also gives an alternative weighted graph when only a strict gap matters.
+
+\begin{proposition}\label{lr:sine}
+In the coordinates of $\Gamma$ take a box $W(\lambda)$ of intervals
+$\{1,\ldots,L_a\}$ for each horizontal copy at each $a\in\mathcal P$
+and of intervals $\{1,\ldots,L_v\}$ in the vertical coordinates, where
+\[
+ L_a=1+\left\lfloor\frac{D_*T}{\lambda}\sqrt{\frac ua}\right\rfloor,
+ \qquad
+ L_v=1+\left\lfloor\frac N{\lambda}\sqrt{du}\right\rfloor.
+\]
+For $(\lambda,\eta)=(5,1/3)$ or $(16,1/64)$ there are rational weights
+of sum one on the unit edges in $W(\lambda)$ such that, for every
+$k$ with $\mu_k\ge1/u$, every $k$-colouring has monochromatic weight
+greater than $\eta/u$. In particular the induced graph in
+Theorem~\ref{lr:main} may be taken on at most
+$L_v^{d-2}\prod_a L_a^2$ vertices with $\lambda=16$.
+\end{proposition}
+
+\begin{proof}
+Use the following two choices of constants.
+\[
+\begin{array}{c|rrrr}
+ \lambda&t&\alpha&\beta&C\\ \hline
+ 5&7/2&3/2&3/2&57/5000\\
+ 16&2&2&1&31/400
+\end{array}
+\]
+Keep the original $p$ and all directions. For this proof use the
+period $T'=\lfloor t\sqrt d\,u+1/2\rfloor$, and put
+$N'=pT'$ and $x=T'/(\sqrt d\,u)$, so $t-1/2\le x\le t+1/2$.
+The quadrature bound \eqref{lr:quad} holds at every period, and the
+step comparison \eqref{lr:point} is independent of the period.
+
+For a nonnegative finitely supported function $f$ on $\Gamma$ with
+$\sum_z f(z)^2=1$, take $X$ with law $f^2$ in the periodic table
+construction. Centre the index by using
+$I'=I-(N'/2,\ldots,N'/2)$, with $I$ uniform on the new table.
+Extend the colouring by a fixed label outside the support and put
+\[
+ C_f(w)=\sum_z f(z)f(z+w)1_{c(z)=c(z+w)},\qquad
+ \sigma_f^2=\mathbb E_{\omega,I}\|f(\cdot-O_\omega I'/p)-f\|_2^2 .
+\]
+The correlation has the same Fourier representation as in
+\eqref{lr:point}, using the vector $f(z)e_{c(z)}$. Use zero for an
+omitted step. On an unwrapped pair of displacements $v_1,v_2$ put
+$w=v_2-v_1$. At the first endpoint $z=X+v_1$ set $g=f(z-v_1)$,
+$a_1=f(z)$, $a_2=f(z+w)$. Then
+\[
+ g^2\le\alpha a_1a_2+\beta\big((g-a_1)^2+(g-a_2)^2\big).
+\]
+For the first row the difference of the sides is
+$((4g-3a_1-3a_2)^2+3(a_1-a_2)^2)/8$, and for the second row
+it is $(g-a_1-a_2)^2$, taking the larger side first. Multiply
+by the agreement indicator and sum in $z$. The two errors cost at
+most $2\beta\sigma_f^2$ together. Indeed for the second square use
+the second endpoint as variable. One may drop the nonwrapping
+restriction in both errors using the shifted index modulo $N'$,
+which is uniform for each rounded step. Wrapping itself costs at
+most $\sqrt d/T'=1/(xu)$. Hence
+\begin{equation}\label{lr:weightedbound}
+ \mu_k\le \alpha\mathbb E_{\nu,a,\omega} C_f(w^*)
+                +2\beta\sigma_f^2+\frac1{xu}
+                +\frac{1+13\alpha}{512u}.
+\end{equation}
+Here the quadrature costs $1/(512u)$ and the step comparison
+averaged on the sphere costs at most $13/(512u)$.
+
+Use the product of the nonnegative unit vectors
+\[
+  f_L(i)=\sqrt{\frac2{L+1}}\sin\frac{\pi i}{L+1}
+       \quad(1\le i\le L),
+\]
+zero elsewhere, on the intervals defining $W(\lambda)$. The sine addition formula and the vanishing endpoint values give
+\[
+ \|f_L(\cdot-1)-f_L\|_2^2=2-2\cos\frac{\pi}{L+1}
+                                 \le\frac{\pi^2}{(L+1)^2}.
+\]
+A shift by $j$ costs at most $j^2$ times this bound by telescoping.
+For the product the squared difference is at most the sum of these
+bounds, since each inner product with a translate lies in $[0,1]$.
+Every centred index has second moment $(N'^2+2)/12$. Summing
+\eqref{lr:shift} on the two horizontal copies gives exactly
+$D_*^2((I'_1)^2+(I'_2)^2)/p^2$, since all embeddings preserve the
+horizontal norm. Each vertical shift in integer coordinates is $I'_j$.
+Consequently
+\[
+ \sigma_f^2\le\frac{\pi^2\lambda^2}{12u}
+  \left(\frac{T'}T\right)^2
+  \left(1+\frac2{N'^2}\right)\left(2+\frac{d-2}{d}\right),
+ \qquad
+  2\beta u\sigma_f^2\le Cx^2 ,
+\]
+using $T\ge128\sqrt d\,u$, $N'\ge32$, $\pi<22/7$ and the table.
+The function $x^{-1}+Cx^2$ is convex. At the endpoints $t\pm1/2$
+its maximum is $6539/15000$ for the first row and $283/320$ for the
+second. Calling these bounds $M_\lambda$, we have respectively
+\[
+ \frac{1-M_\lambda-(1+13\alpha)/512}{\alpha}
+                     -\frac1{64}-\eta
+    =\frac{1133}{2880000},\qquad \frac1{5120}.
+\]
+The expectation in \eqref{lr:weightedbound} has nonnegative algebraic
+weights on unit edges of total mass at most one, by Cauchy--Schwarz.
+The case $k=1$ shows that the mass is positive. Normalize and round
+as in Section~\ref{lr:box}, losing at most $1/(64u)$. This proves
+the two strict estimates. The boxes lie inside $W_0$. Minimal
+induced deletion proves the last assertion, with no degree bound
+asserted for these smaller supports.
+\end{proof}
+
+\subsection{Coordinate bounds}
+Put $h_*=B^{14}$. We have $\log a_*\le B^{13}$ from \eqref{lr:centres} and the bounds for $r,D_*$. For every $a\in\mathcal P$ we have $\sqrt a\le Q^J p^{p^2}$ by taking the squarefree part of a product of original radicands. Hence every horizontal coordinate $x$ in $W_0$ satisfies
+\[
+               |\sigma(D_*x)|\le r a_* Q^J p^{p^2}<2^{h_*}
+\]
+at every embedding. The vertical coordinates are dyadic and satisfy the same final bound since $D_*$ is divisible by $p$. Each $D_*x$ is an algebraic integer. The polynomial
+\[
+                       \prod_\sigma (D_*X-\sigma(D_*x))
+\]
+has integer coefficients, degree $r$ and sum of absolute coefficients at most $2^{(h_*+1)r}$. For distinct conjugates $x_1,x_2$ the norm of $D_*(x_1-x_2)$ is a nonzero integer. Its other factors are at most $2^{h_*+1}$ in modulus, giving $|x_1-x_2|\ge2^{-(h_*+1)r}$ since $D_*\le 2^{h_*}$. Two adjacent intervals of dyadic mesh $2^{-(h_*+1)r-3}$ suffice to isolate $x$ in their joint interior, allowing repeated polynomial roots. The number $(2a_*+1)^{r_0}$ of points, the heights and the endpoint data are therefore at most
+\[
+                 2^{8d B^{14} 2^{J+p^2}}\le2^{2^Z}
+\]
+since $J=Z/2$, $p^2\le B$ and $d\le B$. This completes the proof of Theorem~\ref{lr:main}.
+
+\subsection{A search in finite boxes}\label{lr:enumerate}
+
+There is a simpler search for the two unweighted graphs. In
+particular it can omit all tests on rotations and characters. Use
+\[
+   r_*=J+p^2,\qquad M=2^{B^4},\qquad
+   D_{\max}=2^{B^{12}},\qquad C=2^{B^{13}} .
+\]
+Range over integers $1\le D\le D_{\max}$ divisible by $p$ and lists
+of at most $r_*$ integers in $[1,M]$. Let $\mathcal A$ be the
+squarefree representatives of their product classes, including $1$.
+One box consists of
+\begin{equation}\label{lr:search}
+ \left(
+ \frac1D\sum_{a\in\mathcal A}x_a\sqrt a,\
+ \frac1D\sum_{a\in\mathcal A}y_a\sqrt a,\
+ \frac{z_3}{p},\ldots,\frac{z_d}{p}
+ \right),\qquad |x_a|,|y_a|,|z_i|\le C
+\end{equation}
+with integral coefficients. Join all unit pairs. Squared distances
+are tested by comparing rational coefficients. Indeed the product
+of two basis roots $\sqrt a,\sqrt b$ equals
+$\gcd(a,b)\sqrt{ab/\gcd(a,b)^2}$.
+
+The box $W_0$ occurs as a subset of one of these boxes. We have
+$Q^2\le M$ by $\log Q\le 2^{18}B^3 b$, and the other radicands,
+$D_*$ and $a_*$ satisfy the stated bounds. Conversely each box has
+field degree at most $2^{r_*}$ and at most
+$(2C+1)^{2^{r_*+1}+d-2}$ vertices. For the coordinate argument
+above use $\sqrt a\le M^{r_*/2}$, so that for each coordinate $x$
+the quantity $\log\max(1,\max_\sigma|\sigma(Dx)|)$ is at most
+\[
+         B^{12}+B^{13}+r_*+r_*B^4/2 < B^{14}.
+\]
+This gives the stated height and isolation bounds in each box.
+
+\begin{corollary}\label{lr:universal}
+Let $\mathcal V_{d,u}$ be the union of \eqref{lr:search} over the
+indicated lists and denominators, identifying equal points.
+Then $|\mathcal V_{d,u}|\le2^{2^Z}$. The unit-distance graph
+induced on this set is not $k$-colourable whenever $\mu_k\ge1/u$.
+The same conclusion follows under \eqref{lr:tablecondition}
+below. Each coordinate satisfies the polynomial and isolation
+bounds of Theorem~\ref{lr:main}.
+\end{corollary}
+\begin{proof}
+The graph contains the graph on $W_0$ as an induced subgraph.
+For the second sufficient condition apply
+Proposition~\ref{lr:finite-table} below, whose proof uses only
+the construction on $W_0$. Pad lists by ones. Counting all
+descriptions gives
+\[
+ \log|\mathcal V_{d,u}|
+ \le B^{12}+r_*B^4+(B^{13}+2)(2^{r_*+1}+d-2)
+ \le 8dB^{14}2^{r_*}\le 2^Z.
+\]
+The individual coordinate estimates hold throughout the union.
+\end{proof}
+
+This describes an induced graph directly from the two parameters
+$d,u$. The bound on the degree of a \emph{common} field concerns
+one box. To retain this bound use the following selection.
+
+One can run through these boxes, their edge subsets and all
+$k$-colourings until finding a graph with the claimed degree
+and conflict bounds. The preceding argument guarantees success
+under the stated hypothesis. Completing its unit edges and
+deleting vertices gives the induced graph. For the induced
+conclusion alone one can instead test entire boxes for
+noncolourability. Any smaller subset with a successful test
+suffices. There are at most $D_{\max} M^{r_*}$ boxes. Writing $V=2^{2^Z}$, even the first
+search tests at most
+$D_{\max}M^{r_*} 2^{\binom V2} k^V$ pairs of an edge subset
+and a colouring. The bound counts tests. The cost of arithmetic
+in an individual test can itself be large.
+
+\subsection{Finite interpretation}
+The argument gives finite searches uniform in $d,u,k$. One can choose the first lists passing the indicated algebraic tests, and test the conclusion for unions of matchings by enumeration. Square classes, signs and coordinate isolation use finite algebraic operations as in \cite[Appendix~A]{RG}. In particular no independence of a set of unspecified real parameters has to be decided. All characters are used on finitely many arguments at a time. Where we extend a character, real lifts on a finite basis suffice. The finite fit and reflection conditions use bounded coefficients and finite tests. Existence of a fitting form on a finite set amounts after bounded choices of integer lifts to solvability of real linear equations with a quadratic norm bound. For a finite set of probes choose a real representative of each turn
+in $[0,1)$. If the form has norm at most $H'$, the integer added to
+the turn at a probe $w$ has modulus at most $1+H'\|[w]\|$.
+For each candidate list of integers the coefficients of the linear
+system are rational. Restricting to independent rows, checking
+consistency and comparing the squared norm of the least norm solution
+with $(H')^2$ use arithmetical tests on the given real codes.
+The searches for the two finite lists themselves use only algebraic
+comparisons on the prescribed grids. In the graph application the original characters come from a finite torus. Their extensions can use rational turns throughout, so the tests of the least norm involve rational data. The frequency box count uses finite orthogonality. The ordinary integrals and derivatives in the progression estimate involve explicit polynomials and the exponential on a bounded interval and admit subdivision with explicit error bounds. The periodic interpretation, uniform rotation of a finite graph and spherical quadratures have the finite approximations in \cite[\S\S1--3 and proof of Theorem~6]{RG}. For the matching estimate use the uniform iteration and derivative comparison of \cite[\S\S7.1--7.2]{LC}. These arguments give a proof in $\mathsf{ACA}_0$ with the hypothesis on $\mu_k$ stated on each periodic table.
+
+\subsection{The five-colour application}
+A strict planar input is given by \cite[Theorem~1]{EN}.
+
+\begin{corollary}\label{lr:planar}
+Let $Z_*=2^{2^{44}}$. There is an induced six-chromatic unit-distance graph in the plane of order less than
+\[
+                         2^{2^{2^{14514449264389}}}<2^{2^{Z_*}}.
+\]
+Its coordinates can be taken in a real multiquadratic field of degree below $2^{Z_*}$, with integer defining polynomials of degree below $2^{Z_*}$ and height and dyadic isolating data below $2^{2^{Z_*}}$. With the same bounds there is a simple unit-distance graph of maximum degree at most $6u$ in which every five-colouring makes more than a proportion $1/(16u)$ of the edges monochromatic, where $u=2^{907153079000}$.
+\end{corollary}
+
+\begin{proof}
+The cited theorem gives a five-colour certificate of normalized gap greater than $1/u$. Equivalently for the purpose of this application, its lower bound $2^{-907153078974}$ on the integral of monochromatic pairs in the square of area $2^{26}$ gives the periodic hypothesis by translating that square uniformly modulo the periods of a table. The internal pairs are included among the pairs with first endpoint in the square. For $d=2$ one has $b=\log B=3628612316066<2^{42}$, whence
+\[
+                \log Z=41+4 b+2\log b<14514449264389<2^{44}.
+\]
+Apply Theorem~\ref{lr:main}.
+\end{proof}
+
+\section{A finite test on the labels}\label{lr:transfer}
+
+We give a test of the hypothesis needed for the two unweighted
+graphs. The input consists of rational matrices, finitely many maps
+of sets and the integers $d,k,u$. The frequencies to be tested form
+a finite group depending only on $d,u$. In particular the number of
+frequencies is independent of the smallest nonzero distance in a
+configuration.
+
+\subsection{The rational step distribution}
+
+Use $p,T,N$ from Section~\ref{lr:data} and put
+$\mathcal G=(\mathbb Z/N\mathbb Z)^d$. Fix the quadrature $\nu$ of
+Section~\ref{lr:box}. Let $\lambda_0$ be the symmetrization of the law
+of $\lfloor py+a\rfloor$ modulo $N$, for $y$ of law $\nu$ and $a$
+uniform on the unit cube. These masses are algebraic. The support
+lies in $[-p,p]^d$ and omits zero, since $p>\sqrt d$ and $N>2p$.
+Round down on this set in units of
+\[
+       \big(512u(2p+1)^d\big)^{-1}.
+\]
+Allocate the remaining units to distinct sites with positive
+fractional part in lexicographic order, then symmetrize again by averaging under
+negation. The resulting even probability $\lambda$ has rational
+entries with common denominator $1024u(2p+1)^d$ and satisfies
+$\|\lambda-\lambda_0\|_1\le1/(512u)$. For
+$c:\mathcal G\to\{1,\ldots,k\}$ put
+\[
+ Q_\lambda(c)=\mathbb E_{x\in\mathcal G}\sum_w\lambda(w)
+                                  1_{c(x)=c(x+w)}.
+\]
+The same expression with $\lambda_0$ equals
+$\mathbb E_\nu P_f(y)$ for the associated periodic table $f$.
+
+\begin{proposition}\label{lr:finite-table}
+If
+\begin{equation}\label{lr:tablecondition}
+                Q_\lambda(c)\ge \frac{63}{64u}
+                    \quad\text{for every }c:\mathcal G\to[k],
+\end{equation}
+both unweighted conclusions of Theorem~\ref{lr:main} hold, including
+the coordinate, order and maximum degree bounds on the respective
+graphs.
+\end{proposition}
+\begin{proof}
+First $k\le64u/63$ by taking independent uniform labels, since
+$\lambda(0)=0$. Thus $k\le2u$ and $D_1\le4u^2$. In the argument
+for \eqref{lr:cost}, the expected agreement of the translated
+tables for the quadrature is at least $63/(64u)-1/(512u)$.
+Wrapping costs at most $4/(512u)$, the two endpoints cost $2\zeta$,
+and \eqref{lr:point} averaged in $\nu$ costs at most $13/(512u)$.
+Consequently
+\[
+ \mathbb E_{\nu,a,\omega} C_c(w^*)\ \ge\
+    \frac{504-1-4-13}{512u}-2\zeta>\frac{121}{128u},
+\]
+where $c$ now denotes the colouring of $W_0$. Conditioning on
+nonomission and symmetrizing give the same entry and row bounds
+as \eqref{lr:matrix}. In the matching argument replace $\alpha$
+by $121/(128u)$. The upper bound $q_*+3\epsilon/4<1$ persists,
+$z_0q_*$ increases and
+\[
+      \frac{19}{20}\frac{121}{128}-\frac1{256}-\frac3{16}
+                              >0.694>\ln 2 .
+\]
+This gives the simple graph on $W_0$. Complete its unit edges and
+delete vertices as before for the induced graph.
+\end{proof}
+
+\subsection{The certificate}
+
+Write $E=\mathbf1^\perp\subset\mathbb R^k$, and
+$K_\chi(w)=\Re\chi(w)$ for $\chi\in\widehat{\mathcal G}$. Take
+finite sets $U_q$, rational numbers $A_q$ and rational $k$ by $k$
+matrices $S^q_{xy}$ with $S^q_{yx}=(S^q_{xy})^t$, satisfying
+\begin{equation}\label{lr:localcost}
+       A_q+\sum_{x,y\in U_q} S^q_{xy}(c(x),c(y))\ge0
+                       \qquad(c:U_q\to[k]).
+\end{equation}
+All site pairs are ordered, including the diagonal. Use $h\ge1$
+maps $\phi_j:\bigcup_q U_q\to\mathcal G$, a rational symmetric
+matrix $D$ and a positive rational number $a$. Put
+\begin{equation}\label{lr:finiteform}
+\begin{aligned}
+ L_\chi&=\sum_w\lambda(w)K_\chi(w),\\
+ F_\chi&=D+aL_\chi I_k
+   -\frac1h\sum_{j=1}^h\sum_{q,x,y}
+                K_\chi(\phi_j(y)-\phi_j(x))S^q_{xy}.
+\end{aligned}
+\end{equation}
+With $0$ indexing the trivial character, the two remaining tests are
+\begin{align}
+ F_\chi&\succeq_E0\quad(\chi\ne0),\label{lr:finitepsd}\\
+ m^t F_0m-\sum_i D_{ii}m_i-\sum_q A_q&\ge\frac{63a}{64u}
+                       \quad(m\text{ a probability vector}).\label{lr:finitezero}
+\end{align}
+The notation $\succeq_E$ concerns restrictions of quadratic forms.
+
+\begin{theorem}\label{lr:finitetest}
+The existence of data satisfying \eqref{lr:localcost},
+\eqref{lr:finitepsd} and \eqref{lr:finitezero} is equivalent to
+\eqref{lr:tablecondition}. The tests are finite and exact. A passing
+certificate gives the two graphs of Proposition~\ref{lr:finite-table}.
+\end{theorem}
+
+\begin{proof}
+For $c:\mathcal G\to[k]$ take the vector function $v(x)=e_{c(x)}$
+of standard basis vectors and the Fourier convention
+$\widehat v(\chi)=\mathbb E_x\overline{\chi(x)}v(x)$. Its zero
+coefficient is the vector $m$ of label proportions. The others
+belong to the complexification of $E$. Apply \eqref{lr:localcost}
+to $x\mapsto c(z+\sigma\phi_j(x))$ and average in $z,j$ and a
+uniform sign $\sigma\in\{-1,1\}$. The sign average takes the real
+part of each character, even when the site matrices are not
+individually symmetric. By orthogonality,
+\[
+ \sum_\chi\widehat v(\chi)^*F_\chi\widehat v(\chi)
+       \le \sum_i D_{ii}m_i+a Q_\lambda(c)+\sum_q A_q .
+\]
+The nonzero terms on the left are nonnegative, so
+\eqref{lr:finitezero} gives \eqref{lr:tablecondition}.
+
+Conversely take $U_1=\mathcal G$, $h=1$, $\phi_1$ the identity,
+$a=1$, $D=0$, $A_1=-63/(64u)$ and
+$S^1_{xy}=|\mathcal G|^{-1}\lambda(y-x)I_k$. Then
+\eqref{lr:localcost} is \eqref{lr:tablecondition} and all $F_\chi$
+are zero.
+
+One checks \eqref{lr:finitepsd} on the basis $e_i-e_k$, $i<k$,
+using real algebraic numbers in the cyclotomic field. For
+\eqref{lr:finitezero} enumerate nonempty supports. At a minimum the
+partial derivatives on the positive support agree. Together with
+the simplex and support conditions these are rational linear tests.
+Any two solutions for a given support give the same value, since
+the derivative along the joining segment is affine and zero at
+both ends. Thus one rational point per feasible system suffices,
+including singleton supports. This argument needs no convexity
+assumption on $F_0$.
+\end{proof}
+
+\subsection{Conversion from a Euclidean certificate}
+
+Suppose now that each $U_q$ is a set of algebraic points of
+$\mathbb R^d$. Write $\Omega_d(t)=\mathbb E_y e(ty_1)$ for uniform
+$y$ on the sphere. Use \eqref{lr:localcost} and the unit agreement
+cost $C_1=I_k$ in the notation of \cite[\S9]{PC}. Thus with
+a rational symmetric matrix $D_0$ the Euclidean symbol is
+\[
+ \mathcal F(t)=D_0+a\Omega_d(t)I_k
+       -\sum_{q,x,y}\Omega_d(t|x-y|)S^q_{xy}.
+\]
+For a positive rational $g$ suppose
+\begin{equation}\label{lr:euclzero}
+ m^t\mathcal F(0)m-\sum_i(D_0)_{ii}m_i-\sum_q A_q\ge g
+                           \qquad(m\text{ a probability vector}).
+\end{equation}
+
+\begin{theorem}\label{lr:convert}
+Put $u=\lceil a/g\rceil$ and
+\[
+       M_0=1+a^{-1}\sum_{q,x,y}\sum_{i,j}|S^q_{xy}(i,j)|.
+\]
+Set $H_0=\lceil1024 d N u M_0\rceil$. Assume
+\begin{equation}\label{lr:cutoff}
+ \mathcal F(\sqrt r/T)\succeq_E-\frac{a}{256u}I_k
+                        \qquad(0\le r\le dH_0^2,\ r\in\mathbb Z).
+\end{equation}
+In particular this holds under the usual condition
+$\mathcal F(t)\succeq_E0$ for all $t\ge0$.
+There is a finite certificate \eqref{lr:localcost}--\eqref{lr:finitezero}
+with the same local inequalities, the same $a$, and
+\[
+       D=D_0+\frac{a}{64u}I_k,\qquad
+       h=\left\lceil 2^{21} M_0^2 u^2
+                     \lceil\log(2|\mathcal G|)\rceil\right\rceil.
+\]
+Only the $h$ maps have to be found. A bounded search for them
+suffices. In particular the degree and size estimates of
+Theorem~\ref{lr:main} apply with the original $u$.
+\end{theorem}
+
+\begin{proof}
+Use the real torus of period $T$ in all coordinates. For a character
+$\chi$ of $\mathcal G$ let
+\[
+   f_\chi(z)=\chi(\lfloor pz\rfloor\bmod N),\qquad
+   P_\chi(w)=\Re\,\mathbb E_z
+                     \overline{f_\chi(z)} f_\chi(z+w).
+\]
+The Fourier coefficients of $f_\chi$ on this torus give nonnegative
+weights $b_j=|\widehat f_\chi(j)|^2$, $j\in\mathbb Z^d$, summing to
+one. For a uniform orthogonal transformation $R$ put
+$B_\chi(w)=\mathbb E_R P_\chi(Rw)$. Then
+\begin{equation}\label{lr:alias}
+ B_\chi(w)=\sum_j b_j\Omega_d(|j||w|/T).
+\end{equation}
+Indeed this follows for trigonometric polynomials by orthogonality
+and the law of $Rw$. For the step function use product Fej\'er
+means, as in \cite[Lemma~6]{LC}. The squared translation error in
+mean is at most $4p$ times the sum norm of the translation by the
+cell crossing bound. Consequently the approximants converge in
+square mean and the errors in the pairings tend to zero uniformly
+in $w$ by Cauchy--Schwarz. This also proves the normalization of
+the weights.
+
+We bound the tail of these weights without a decay hypothesis
+on the symbol. For a coordinate vector $e_i$, integrate
+$1-P_\chi(v e_i)$ over $0\le v\le T/H_0$ with normalized measure.
+The result is at most $N/H_0$, since the integrand is at most
+$2pv$. On the other hand a frequency with $|j_i|\ge H_0$
+contributes at least $b_j/2$, by averaging its cosine on this
+interval. Every contribution is nonnegative. Thus
+\begin{equation}\label{lr:tail}
+            \sum_{\|j\|_\infty\ge H_0}b_j\le 2dN/H_0 .
+\end{equation}
+Everywhere $\|\mathcal F(t)-\mathcal F(0)\|_{\rm op}\le2aM_0$.
+For $\chi\ne0$ take the weighted average of the matrices
+$\mathcal F(|j|/T)$ in \eqref{lr:alias}. The result
+\[
+ D_0+a B_\chi(e_1) I_k
+                 -\sum_{q,x,y} B_\chi(y-x) S^q_{xy}
+\]
+is bounded below on $E$ by
+\[
+      -\left(\frac a{256u}+\frac{4aM_0dN}{H_0}\right)I_k
+                                         \succeq-\frac a{128u}I_k.
+\]
+Indeed use \eqref{lr:cutoff} directly below the cutoff and use it
+at zero together with the difference bound on the tail. There
+are two more approximations to make.
+First, $P_\chi$ is $2p$-Lipschitz in the sum norm, by the same
+crossing estimate. The polynomial approximation in
+\eqref{lr:quad} gives an error at most $1/(256u)$ in replacing the
+sphere by $\nu$. At a fixed $y$ the translated cell index differs
+from the initial one by $\lfloor py+a'\rfloor$ for $a'$ uniform
+in the unit cube. Using $\lambda$ in place of $\lambda_0$ therefore gives
+\[
+               |L_\chi-B_\chi(e_1)|\le 3/(512u).
+\]
+
+Second, draw a single map on all the configurations by taking
+independent uniform $R,z$ and putting
+\[
+               \phi(x)=\lfloor p(z+Rx)\rfloor\bmod N .
+\]
+For each pair the mean of $K_\chi(\phi(y)-\phi(x))$ is exactly
+$B_\chi(y-x)$, by translation in $z$. Form the random matrix
+\[
+          X_\chi=a^{-1}\sum_{q,x,y}
+                    K_\chi(\phi(y)-\phi(x)) S^q_{xy}.
+\]
+Its Frobenius norm is at most $M_0$. With $h$ independent maps let
+$Y_\chi$ be the Frobenius norm of the difference of the sample mean
+of $X_\chi$ from its expectation. Then $\mathbb E Y_\chi^2\le M_0^2/h$
+by expansion. Changing one map changes $Y_\chi$ by at most $2M_0/h$.
+For $\delta_0=1/(512u)$ we have $\mathbb E Y_\chi\le\delta_0/2$ and
+\[
+             \Pr(Y_\chi>\delta_0)
+                 \le \exp\big(-h\delta_0^2/(8M_0^2)\big).
+\]
+To see the tail bound, expose the maps in order. Each difference of
+successive conditional means has conditional mean zero and lies in
+an interval of length $2M_0/h$. The variance bound for an interval,
+also after exponential reweighting, bounds its conditional
+logarithmic moment generating function with natural logarithm by
+$t^2 M_0^2/(2h^2)$. Multiply these bounds by conditioning and apply
+the exponential Markov inequality at $t=h\delta_0/(2M_0^2)$.
+The sum of the failure bounds over all characters is less than one.
+
+Choose one list succeeding for all characters. The operator norm of
+the matrix error is at most its Frobenius norm, so the two errors
+total at most $4a/(512u)$. Including the preceding spectral
+allowance gives $a/(64u)$. Adding this amount to the diagonal
+of $D_0$ proves \eqref{lr:finitepsd}. At the trivial character all the
+multipliers are exactly one. The change on the left in
+\eqref{lr:euclzero} is $a(\|m\|^2-1)/(64u)$, proving
+\eqref{lr:finitezero}. There are at most
+$|\mathcal G|^{h|\bigcup_q U_q|}$ lists to search, with no need
+to determine which come from rotations. The finite tests themselves
+only use the supplied local coefficients and the maps.
+\end{proof}
+
+There is a finite rational check of \eqref{lr:cutoff} which succeeds
+whenever the symbol is nonnegative on $E$ on the indicated grid.
+At the $1+dH_0^2$ arguments approximate every spherical multiplier
+by a rational number with error at most $1/(512uM_0)$. Use the
+same value for both orders of a pair. Compute the rational
+matrix and test the lower bound $-aI_k/(512u)$ on $E$. The
+operator error is at most $a/(512u)$, giving both assertions.
+At zero use the exact matrix for \eqref{lr:euclzero}. For the
+other evaluations one may use the moment series from
+\cite[\S1.2]{RG}. In detail, the moments of the first spherical
+coordinate start at one in degree zero, vanish in odd degree and
+satisfy $m_{2j+2}/m_{2j}=(2j+1)/(d+2j)$. Integrate the Taylor
+polynomial of the cosine against these moments. If a rational
+$R$ bounds the absolute argument, the error after degree $s$ is
+at most $R^{s+1}/(s+1)!$. After degree $2R$ this bound decreases
+at least geometrically. Reserve half the tolerance for this error
+and refine the intervals for the finitely many constants in the
+polynomial for the other half. The number of frequencies is
+independent of the distances. The precision needed to evaluate
+the multipliers can depend on them.
+
+The proof is uniform in $d,k,u$ in $\mathsf{ACA}_0$. The probability
+law of a map has finite support, since its domain and range are finite.
+For the argument with $R,z$ it also suffices to approximate the
+integrals of the pairings \eqref{lr:alias} by finite averages of
+translations and rotations, using the crossing estimate after
+translation. In fact the set of vectors of these finitely many real
+pairings obtained by laws on maps is a closed finite convex hull.
+This follows by taking a convergent subsequence of the finitely
+many masses. Thus the exact vector of expectations is attained.
+The finite test gives a separate way of supplying the hypothesis
+of Proposition~\ref{lr:finite-table}. In that application one
+does not have to certify a statement at arbitrarily large real
+frequencies.
+
+
+\subsection{Scores on patterns}
+
+Here is one way to put a bound on labelled patterns into the
+form used above. Suppose each configuration $U_q$ has a score
+\[
+ C_q(c)=\sum_{x,y\in U_q} B^q_{xy}(c(x),c(y))
+\]
+and a specified nonempty set of allowed assignments, with
+maximum score $A_q$ on this set. We may replace the matrices by
+$(B^q_{xy}+(B^q_{yx})^t)/2$ without changing scores. Suppose the
+matrix test gives
+\[
+ \mathcal F(t)=D_0+\sum_{q,x,y}\Omega_d(t|x-y|) B^q_{xy}
+\]
+nonnegative on $E$ and satisfying \eqref{lr:euclzero} on the
+\emph{whole} simplex. Let $P_q$ consist of the unordered unit
+pairs in $U_q$ and let $b_q(c)$ count their monochromatic members.
+Assume $C_q(c)\le A_q$ whenever $b_q(c)=0$. Choose
+\[
+ c_q=\max\left(\{0\}\cup
+  \left\{\frac{C_q(c)-A_q}{b_q(c)}: b_q(c)>0\right\}\right),
+ \qquad a=\sum_q c_q |P_q|.
+\]
+For $a>0$ take
+\[
+       S^q_{xy}=-B^q_{xy}+
+                \tfrac12 c_q\,1_{\{\{x,y\}\in P_q\}}I_k .
+\]
+Then \eqref{lr:localcost} follows by construction, and the
+contribution of the added terms cancels $a\Omega_d(t)I_k$
+exactly. This gives the stated unit transfer with $u=\lceil a/g\rceil$.
+For a simplex certificate one can instead use the substitution in
+\cite[\S9.1]{PC}. The Gram matrix with diagonal one and off-diagonal
+$-1/(k-1)$ has entrywise absolute sum $2k$, and the unit
+coefficient $a_0$ becomes $ka_0/(k-1)$ for $k\ge2$. In both
+conversions one can use a rational upper bound on $M_0$ in
+Theorem~\ref{lr:convert}.
+
+For example take two points at unit distance in dimension three
+and allow the twenty assignments of distinct labels from a set of
+five. For the simplex matrix $G$ take score $G_{ij}$ at a pair
+of labels $i,j$. As in \cite[\S4.1]{LC},
+\[
+ D_0=\frac{87}{400}G+\frac1{2048}I_5,\qquad
+ \mathcal F(t)=D_0+\Omega_3(t)G.
+\]
+The estimate $\sin x/x\ge-87/400$ for $x\ge0$ gives positivity.
+The allowed maximum is $-1/4$, so the left side of
+\eqref{lr:euclzero} is at least
+$1/4-87/400-4/(5\cdot2048)=411/12800>5/156$.
+The maximum excess is $5/4$. Thus one can use $u=39$, giving
+maximum degree $234$ and a monochromatic proportion greater
+than $1/624$ in every five-colouring.
+
+\begin{thebibliography}{99}
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{RG}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/d4cc89a5ff80-radicals.pdf}{companion paper}, 2026.
+
+\bibitem{LC}
+\emph{Labelled Fourier certificates and finite Euclidean obstructions},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.7.0/scores.pdf}{companion paper}, 2026.
+
+\bibitem{PC}
+\emph{Finite character averages and multiquadratic unit-distance graphs},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.8.0/phases.pdf}{companion paper}, 2026.
+
+\bibitem{EN}
+\emph{Entropy and a finite obstruction to five-colourings of the plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/863ac11c6365-entropy.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+
+\end{document}

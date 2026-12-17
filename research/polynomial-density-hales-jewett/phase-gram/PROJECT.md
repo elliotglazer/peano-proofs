@@ -1,0 +1,17 @@
+# PG · Limits and rigidity of positive kernels
+
+17 December 2026 UTC. Mathematical author review under Protocol A edition 2 (amendment of 16 December), at section scope in *Sharp counts for square changes in binary arrays*. This is a handoff for R38. The parent article handles the release decision, integrated review and final version. No separate publication, formal certification or whole-paper check is claimed here. See the [brief](../phase-root/BRIEF.md), [reading guide](RESEARCH.md), [claim inventory](LEDGER.md), [findings](FINDINGS.md) and [controls](checks/README.md).
+
+## Statement and conventions
+
+Use one bit per **nonempty support** of at most \(d\) sites, \(d\ge2\) an integer. This includes singleton supports. If several original cells share a support, they use the same bit on this chart. For every finite site count take a Hermitian positive semidefinite kernel \(Q_n(x,y)\) on the words, with unit diagonal, equivariant under simultaneous site permutations and consistent under every injection of smaller site sets. Outside the image the two words have arbitrary identical values, including on mixed cells. Only these restrictions are assumed. Bits on a block of many sites need not behave like a single bit. The endpoint comparison uses the two constant words in the order zero, one.
+
+* Prove a simultaneous representation of **every** entry by exchangeable local two-by-two positive factors of trace two. Round the off-diagonal entries independently given these factors. For arbitrary exchangeable unit arrays of degree at most \(d\) show that the nonzero invariant mean permits recovery of each entry from the others.
+* For \(t=2^{-d}\), show that the averages of the complex endpoints converge to the same \(Z\) for every probability law sequence on nonnegative counts with one-step translation distance tending to zero. Use \(Q_0=1\) at zero. Prove \(|Z-t|\le1-t\), hence \(\Re Z\ge2t-1\). Classify the two boundary components of the full kernel, prove the residual squared radius bound \((1-t)^2-t^2\), the size-two equality criterion, and a separate independent-block mixing assertion with rank-loss estimate at every fixed block count.
+* For \(d=2\) describe every nonzero-mean component by a finite abelian group with perfect symmetric pairing. For mean \(h\) its order is \(|h|^{-2}\). Prove convergence of any fixed number of block sums to independent uniforms under joint Følner counts independent of the data. Supply a direct argument from placements and columns.
+
+The analytic proof uses the linked project arguments in R37 §§0, 15–16 and the internal finite-group arguments in R38. The direct quadratic proof only needs the probability conventions of R37 §0. No outside conjecture or proposed preprint theorem is assumed. Finite sharp count bounds in R38 are proved independently of this passage. These sections make no uniform mixing-rate claim over arbitrary generating label distributions.
+
+## Files and scope
+
+The current TeX components [gram](gram.tex) and [quadratic](quadratic.tex) have the common article preamble. Destination of the article is `releases/v1.34.0/pairs.tex` and its PDF, with these materials under `research/polynomial-density-hales-jewett/phase-gram/`. This folder covers the proofs and their uses listed in the ledger. Separate later research in `log/` is outside this R38 inventory. The [manifest](SHA256SUMS) covers the handoff files, including draft-specific manifests. Build products are excluded. The checks have no essential computational premise.

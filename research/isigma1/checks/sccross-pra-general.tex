@@ -1,0 +1,144 @@
+% Insert after conservation.tex, inside the appendices.
+% References in the text can use Proposition~\ref{p:pra-conserve}.
+\section{Passage to primitive recursive arithmetic}\label{s:pra-ap}
+
+We give a cut argument for the conservation theorem of Parsons,
+cf.\ \cite[Theorem~4.1]{HS}. The argument is external. We use
+first-order $\mathsf{PRA}$ with function symbols and defining
+equations for primitive recursive definitions, and induction for
+quantifier-free formulas with parameters.
+
+\begin{proposition}\label{p:pra-conserve}
+Let $R(\bar x,\bar y)$ be a bounded formula in this language.
+If $\IS$ or $\T$ proves
+\begin{equation}\label{e:pra-form}
+                  \forall\bar x\,\exists\bar y\,R(\bar x,\bar y),
+\end{equation}
+then $\mathsf{PRA}$ proves it. Either tuple may be empty.
+\end{proposition}
+\begin{proof}
+First, in every model of $\mathsf{PRA}$ a fixed bounded formula
+has a primitive recursive characteristic function. For a bounded
+existential test search through the bound, storing the first
+witness or a failure flag. Quantifier-free induction verifies
+that a stored witness passes and lies within the bound. With a
+proposed passing witness as a parameter the same induction
+verifies success from its index onwards. Complementation and
+external induction on the formula give the claim, including
+bounded minimization. Thus bounded induction is available as well.
+
+In $\IS$ the functions have their usual total single-valued
+$\Sigma_1$ graphs. At each primitive recursion use induction
+on the existence of a coded list of successive values and the
+computations for the steps. The list extends by the totality
+already proved for the step function. Agreement of two lists
+follows by induction through their common length. In particular
+one can replace $R$ by the assertion that a computation of its
+characteristic function returns one, putting the computation
+code in the existential block. This translation also works in
+$\T$. Hence Proposition~\ref{p:conserve} reduces the assertion
+about $\T$ to that about $\IS$.
+
+Suppose that \eqref{e:pra-form} fails at $\bar a$ in a model
+$N$ of $\mathsf{PRA}$. We construct an initial segment of an
+elementary extension which contains $\bar a$, is closed under
+the functions, and satisfies $\Sigma_1$ induction. Enumerate all
+bounded formulas $R_i(\bar u,\bar v)$, allowing all finite tuple
+lengths and all the primitive recursive symbols. Write
+\[
+ A_i(\bar u,t)=\mathbf1_{\exists\bar v\le t\ R_i(\bar u,\bar v)},
+\]
+where tuple bounds apply to every coordinate. These are primitive
+recursive bits, nondecreasing in $t$. No uniform evaluator for the
+different formulas is needed.
+
+Fix $b_0\in N$ bounding $\bar a$. Adjoin constants $b_1,b_2,\ldots,d$
+subject to the following requirements for each standard $j\ge0$
+and each standard unary primitive recursive function $g$,
+\begin{align}
+             b_{j+1}&>g(b_j),\qquad b_{j+1}<d,\label{e:pra-growth}\\
+ A_i(\bar u,b_{j+1})&=A_i(\bar u,d)
+                 \qquad(i\le j,\ \bar u\le b_j).\label{e:pra-bits}
+\end{align}
+The second line abbreviates a finite family of bounded formulas
+at each $j$.
+
+We check finite satisfiability in $N$. Take $0\le j<h$ with
+$h$ standard and cover all the requested growth conditions by
+one primitive recursive function $G$ strictly above the identity
+and the finitely many $g$'s, for instance one plus their sum
+and the argument. For $m\in N$ set
+\[
+ r(m)=\sum_{i<h}(m+1)^{|\bar u_i|},\qquad
+ V(m,t)=\sum_{i<h}\sum_{\bar u\le m} A_i(\bar u,t),
+\]
+using the parameter length of $R_i$ in each term. The integer
+$V(m,t)$ is nondecreasing in $t$ and at most $r(m)$. Equality
+at two endpoints forces equality of all the summands throughout
+that interval. These are bounded inductions on the sums.
+
+For this fixed $h$ define primitive recursive bounds $C_j$ in
+reverse order, starting with $C_h(m)=m+1$. For $j<h$ put
+\[
+ u_0=G(m),\qquad u_{l+1}=C_{j+1}(u_l)+1,\qquad
+ C_j(m)=u_{r(m)+1}.
+\]
+These definitions are a standard finite composition of primitive
+recursions. Each $C_j(m)>m$ by bounded induction in the recursion
+for $u_l$. Given $b_j=m$, consider the $r(m)+1$ disjoint intervals
+\[
+                  [u_l,C_{j+1}(u_l)]\qquad(0\le l\le r(m)).
+\]
+On one of them $V(m,t)$ is constant. Otherwise
+$V(m,u_l)\ge l$ through $l=r(m)+1$ by bounded induction,
+which is impossible. Choose $b_{j+1}=u_l$ for such an interval.
+Continue inside it with upper bound $C_{j+1}(b_{j+1})$.
+All subsequent intervals lie inside the chosen one by the
+definition of $C_j$. At the end take $d=C_h(b_h)$.
+Thus a standard finite number of choices suffices, even when
+the lengths of the lists of intervals in $N$ are nonstandard.
+
+Compactness with the elementary diagram of $N$ gives an elementary
+extension $N^*$ meeting all the requirements. Let
+\[
+                  J=\bigcup_{j\ {\rm standard}}[0,b_j]
+                     \quad\text{in } N^* .
+\]
+By \eqref{e:pra-growth} this cut is closed under every function
+symbol, using the unary maximum over tuples bounded by the argument
+for functions of several variables. Bounded formulas are therefore
+absolute. For $\bar u\in J$ we have
+\[
+ J\models\exists\bar v\,R_i(\bar u,\bar v)
+       \quad\Longleftrightarrow\quad
+ N^*\models A_i(\bar u,d)=1 .
+\]
+Indeed $d>J$ gives the forward implication. For the reverse choose
+$j\ge i$ with $\bar u\le b_j$. Equation~\eqref{e:pra-bits}
+supplies witnesses bounded by $b_{j+1}$.
+
+If $\Sigma_1$ induction failed in $J$, fix the parameters and
+a counterexample $m\in J$. The displayed equivalence expresses
+the induction predicate on $[0,m]$ by one bounded test in $N^*$,
+with parameter $d$. Bounded search there gives a least failure
+in this interval. It belongs to $J$, contradicting the initial
+or successor hypothesis. Thus $J$ satisfies $\IS$ even with the
+extra function symbols. Their defining equations persist, and
+induction on the recursion argument identifies each interpretation
+with the graph described above. But $N^*$ still satisfies
+$\forall\bar y\,\neg R(\bar a,\bar y)$, so bounded absoluteness
+preserves this failure in $J$. Completeness proves the proposition.
+\end{proof}
+
+In particular bounded searches for finite tables may be included
+in the matrix. For a reduction with hypothesis $\forall z\,P(z)$,
+where $P$ is primitive recursive, one may first transfer
+\[
+ \forall x\ \Bigl(
+   \bigl(\forall i<L(x)\ P(f(x,i))\bigr)
+            \ \Longrightarrow\ \exists y\,R(x,y)\Bigr)
+\]
+with primitive recursive $L,f$ and bounded $R$. This has the
+form \eqref{e:pra-form} after moving the existential quantifier.
+The universal hypothesis gives the bounded antecedent in
+$\mathsf{PRA}$.

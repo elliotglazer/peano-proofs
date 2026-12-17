@@ -1,0 +1,15 @@
+# Ternary Goldbach with $\Sigma_1$ induction
+
+[Paper, 28 pages](article/goldbach-isigma1.pdf) · [LaTeX](article/goldbach-isigma1.tex) · [Finite check](finite/sparse.py) · [Proof review](CHECKS.md) · [Research guide](RESEARCH.md)
+
+**Theorem 1.1.** In $I\Sigma_1$, a counterexample $n$ to ternary Goldbach gives an accepted numerical ERH record for a cyclotomic polynomial $\Phi_d$ with $1\le d\le2\sqrt n$. The record is the one in [§4.3 of the ERH proposal](../isigma1/erh-isigma1.pdf). This is one implication with $n$ quantified internally.
+
+The paper also proves, under exclusion of such records for this $n$, that the number $R(n)$ of ordered representations satisfies
+$$
+21R(n)\lceil\log_2 n\rceil^3>n^2
+$$
+for every odd $n\ge132\cdot10^{12}$. Repetitions of primes are allowed. For smaller integers the prime assertion needs no ERH input. A residue and quotient construction verifies **all odd targets from 7 through 132,216,273,240,065**.
+
+**Status on 17 December 2026.** These are paper arguments for two first-order implications. The deduction of $I\Sigma_1\vdash\mathrm{TG}$ in Corollary 1.2 uses the proposed ERH Theorem 1.1. Its [review questions](../isigma1/REVIEW.md) remain a separate matter. This working paper has no release tag and carries no claim of independent expert review or machine verification.
+
+To check the primary calculation from this directory, run `python3 -I -B checks/replay.py`. Add `--all` for the second sieve, the alternative certificate, negative tests and auxiliary calculations. The full [output](checks/replay.txt), [tool and computation record](COMPUTATIONS.md), [scope](PROJECT.md), [sources](SOURCES.md), [findings](FINDINGS.md) and [hashes](SHA256SUMS) accompany the manuscript.

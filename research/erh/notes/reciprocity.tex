@@ -1,0 +1,894 @@
+\section{Units, cyclic reciprocity and Frobenius weights}\label{errec-section}
+
+We prove the arithmetic form of reciprocity used in
+\cite[\S 3]{OAI}.  The degree of the cyclic extension is a variable.
+A single positive ray group will suffice for all its characters.  The
+proof uses two facts about series of \emph{given} ray characters,
+the pole and the prime sum in Propositions~\ref{erana-theta}
+and~\ref{erana-one}.
+Their proofs use the lattice results below and do not use reciprocity.
+We shall work with fractional ideals and finite groups, including at
+the primes dividing the group order.
+
+\subsection{Lattices and generators}\label{errec-lattices}
+
+We use the field and ideal arithmetic of \S\ref{er-code-fields}.
+For a number field $K$ let $d=[K:\Q]$ and let $\sigma_i$, $1\le i\le r$,
+list the real embeddings and one from each pair of complex embeddings.
+Put $d_i=1,2$ respectively, so $\sum_i d_i=d$.  We use the ordinary
+complex modulus at a complex place.  Write $N\mathfrak a$ for the
+absolute ideal norm and $N_{L/K}$ for the relative norm of an element
+or ideal.  Write $\mathcal O_{K,v}$ for the localization at a finite
+prime $v$ and $\operatorname{ord}_v$ for the valuation with value
+group $\Z$.
+
+\begin{lemma}[A box estimate]\label{errec-box}
+There is a computable integer $B\ge 2$ depending only on $K$ such that
+for any nonzero integral ideal $\mathfrak a$ and positive algebraic
+numbers $r_i$ with $\prod_i r_i^{d_i}=1$ there is a nonzero
+$x\in\mathfrak a$ with
+\[
+       |\sigma_i x|\le 2 B r_i (N\mathfrak a)^{1/d}
+       \quad(1\le i\le r).
+\]
+In particular each ordinary ideal class has an integral representative
+of norm at most $(2B)^d$.
+\end{lemma}
+
+\begin{proof}
+Use the real coordinates of the embeddings, taking real and imaginary
+parts at each complex place.  The matrix on an integral basis has
+absolute determinant $c_K=2^{-r_2}\sqrt{|\operatorname{disc} K|}$
+where $r_2$ counts complex pairs.  This follows by replacing each
+conjugate pair of rows of the embedding matrix by its two real rows.
+On a basis of $\mathfrak a$ the absolute determinant is
+$c_K N\mathfrak a$.
+
+For an invertible real matrix $A$ and widths $R_j>0$ with
+$\prod_j R_j>|\det A|$, there is a nonzero $z\in\Z^d$ with
+$|(Az)_j|<R_j$.  For integral data take two distinct vectors of
+$\prod_j\{0,\ldots,R_j-1\}$ in the same coset modulo $A\Z^d$,
+whose index is $|\det A|$.  Clearing denominators treats rational
+data.  For the general case first take smaller rational widths still
+satisfying the strict inequality.  For rational $A'$ sufficiently
+close to $A$ the inequality still holds and
+$\|(A')^{-1}\|_\infty$ has a common upper bound by cofactors.
+The resulting $z$ has sup norm at most that bound times the largest
+width.  Take the error from $A-A'$ on this box less than the margin
+in every width.  All these strict approximations are finite searches
+for the data in the lemma.
+
+Choose $B^d>c_K$.  Use $B r_i(N\mathfrak a)^{1/d}$ in each of
+the $d_i$ real coordinates at $i$.  This gives the stated estimate,
+and $(x)\mathfrak a^{-1}$ is integral of norm at most $(2B)^d$ in
+the inverse class.  Fractional ideals can first be made integral by
+integer scaling.
+\end{proof}
+
+\begin{lemma}[Unit lattices]\label{errec-units}
+Put $\ell_i(x)=\log|\sigma_i x|$.  The image of the units under
+$\ell$ is a full lattice in
+\[
+           V=\{t\in\R^r:\ \sum_i d_i t_i=0\}.
+\]
+Its kernel is the finite group of roots of unity of $K$.  A basis
+of this lattice with unit preimages, the kernel, and the ordinary
+ideal classes with a decision procedure for equality can be found
+uniformly from the field.  After imposing positivity at any chosen
+real places and a congruence to $1$ modulo a nonzero integral ideal,
+the image is still a computable full lattice and the kernel consists
+of the roots of unity satisfying these conditions.
+\end{lemma}
+
+\begin{proof}
+We construct $r-1$ independent logarithms before testing principality.
+Let $H$ count the integral ideals of norm at most $(2B)^d$, found by
+enumerating sublattices in Hermite form and testing closure under the
+integral basis.  Fix $j<r$ and set
+\[
+ t_i=-d_j s\ (i\ne j),\qquad t_j=(d-d_j)s.
+\]
+Use Lemma~\ref{errec-box} on $\mathcal O_K$ with $r_i=2^{t_i}$.
+The integer $|N_{K/\Q}x|\ge1$ gives
+\[
+              (2B)^{-d}2^{t_i}\le|\sigma_i x|\le 2B\,2^{t_i}.
+\]
+Take $s=0,L,\ldots,HL$ with $2^L>(2B)^{d+1}$.  Two of the
+resulting ideals $(x)$ agree.  Dividing the later generator by the
+earlier gives a unit $u_j$ with $\ell_i(u_j)<0$ for $i\ne j$.
+The column with entries $d_i\ell_i(u_j)$ sums to zero and has
+positive $j$th entry.  Upon deleting the last row the square
+matrix of these columns is strictly diagonally dominant by columns,
+since the deleted entry in every column was negative.  Its transpose
+has zero kernel by taking a coordinate of maximal absolute value.
+For $r=1$ use the empty basis.
+
+There is a computable integer $C_K>1$ such that for every $x\in K^\times$
+some associate $y$ satisfies
+\begin{equation}\label{errec-associate}
+  C_K^{-1}|N_{K/\Q}x|^{1/d}
+  \le |\sigma_i y| \le C_K|N_{K/\Q}x|^{1/d}
+  \quad(1\le i\le r).
+\end{equation}
+Indeed subtract the mean $d^{-1}\log|N_{K/\Q}x|$ from each coordinate
+of $\ell(x)$, expand in the above basis of $V$ and subtract integer
+multiples leaving basis coefficients of modulus at most one.
+Approximating each coefficient within $1/4$ and rounding the
+approximation suffices.  Take $C_K$ larger than
+$\max_i\prod_{j<r}\max(|\sigma_i u_j|,|\sigma_i u_j|^{-1})$.
+Alternatively the associate can be sought by exact algebraic
+inequalities.
+
+Every bounded box in the embedding space cuts out a finite list of
+algebraic integers, by the inverse integral basis matrix.  In
+particular the units with all moduli one form a finite group and are
+precisely the roots of unity.  The units with moduli at most $C_K$
+give a finite list containing representatives modulo the $u_j$.
+Let $b$ be the length of the list.  For each member its $b!$th
+power belongs to the subgroup generated by the $u_j$.  Find the
+exponents by enumeration and exact equality.  Dividing those
+exponents by $b!$ gives the rational coordinates of its logarithm.
+Together with the original basis vectors they generate the entire
+logarithmic lattice.  Integer matrix reduction after scaling gives
+a basis and expressions for its unit preimages.  Congruences and
+signs on units give a map to a finite group of order $M$.  Include
+the torsion units in the generating list.  The exponent vectors for
+the kernel are generated by the multiples of $M$ of the coordinate
+vectors and the kernel vectors found by testing exponents modulo $M$.
+Project to logarithmic coordinates, reduce this full-rank lattice
+as above and test the torsion list separately.
+
+For an integral ideal $\mathfrak a$, a generator, if one exists,
+occurs in the finite box with moduli at most $C_K(N\mathfrak a)^{1/d}$.
+Test ideal equality there.  Clearing denominators handles fractional
+ideals, so the bounded list of Lemma~\ref{errec-box} can be reduced
+to one representative of each class.
+\end{proof}
+
+\begin{corollary}[Balanced representatives]\label{errec-balanced}
+If $\mathfrak q=(\alpha)$ has norm a rational prime $q$, then for
+each $j\ge0$ one can find $\beta_j$ generating $(\alpha^j)$ such that
+\[
+          C_K^{-1}q^{j/d}\le |\sigma_i\beta_j|
+          \le C_Kq^{j/d}.
+\]
+One may use $\beta_0=1$ and replace $\alpha$ by $\beta_1$.  There is
+a system of representatives modulo $\mathfrak q^j$ of modulus
+$O_K(q^{j/d})$ at every embedding, uniformly in $q,j$.
+\end{corollary}
+
+\begin{proof}
+Use \eqref{errec-associate}.  For $x\in\mathcal O_K$ round each
+rational coordinate of $x/\beta_j$ in an integral basis to the
+nearest integer with ties down, obtaining $z$.  Then $x-\beta_j z$
+satisfies the bound by the sum of the basis moduli times
+$|\sigma_i\beta_j|/2$.  Integer translation commutes with the
+rounding, so the result depends only on the residue.  There is no
+multiplicativity condition on the sequence $\beta_j$.
+\end{proof}
+
+\subsection{Ray groups and places}\label{errec-places}
+
+For a nonzero integral ideal $\mathfrak m$ write $I_K(\mathfrak m)$ for
+the fractional ideals with zero valuation at every $v\mid\mathfrak m$.
+Let $P_K^+(\mathfrak m)$ consist of $(x)$ with $x$ positive at the
+real embeddings and $x-1\in\mathfrak m\mathcal O_{K,v}$ at these
+finite primes.  We put
+\[
+     C_K^+(\mathfrak m)=I_K(\mathfrak m)/P_K^+(\mathfrak m).
+\]
+An integer $m\ge1$ in place of $\mathfrak m$ denotes $m\mathcal O_K$
+in each field.  All ideal groups for such an $m$ omit the primes
+over the same rational primes.
+
+\begin{lemma}[Finite ray classes]\label{errec-classes}
+Ordinary and positive ray groups have computable finite multiplication
+tables and integral ideal representatives coprime to the modulus.
+The map to a ray group for a dividing modulus, given by the same
+ideals, is onto.  Representatives may avoid any further finite list
+of primes.
+\end{lemma}
+
+\begin{proof}
+At finitely many finite primes prescribe $x$ close to specified
+nonzero elements of $K$ in the sense
+$\operatorname{ord}_v(x-a_v)\ge b_v$ with $b_v>\operatorname{ord}_v a_v$.
+After clearing denominators use the Chinese remainder theorem.
+The integral solutions for the scaled element contain a translate
+of a full ideal lattice.  Such a translate meets any specified
+pattern of strict real signs.  Indeed take a vector with these
+signs, multiply it by a large positive integer and round the
+coordinates relative to the translated lattice.  The error at
+each embedding is bounded independently of that integer.
+This gives the required simultaneous approximation.
+
+Consequently an ideal can be moved away from finitely many new
+primes by multiplying by $(x)$ of the prescribed opposite valuations,
+with $x\equiv1$ at the old modulus and with positive signs.
+Remaining denominators can be cleared by multiplying by an integral
+element congruent to one at all primes to be avoided, to the old
+precisions or higher, and divisible by sufficiently high powers at
+the denominator primes.  Impose positive signs again.  This proves
+the claims about representatives and surjectivity.
+
+If there are $r_1$ real places, the sequence
+\[
+ \mathcal O_K^\times\longrightarrow
+ (\mathcal O_K/\mathfrak m)^\times\times\{\pm1\}^{r_1}
+ \longrightarrow C_K^+(\mathfrak m)
+ \longrightarrow \operatorname{Cl}(K)\longrightarrow 1
+\]
+is exact.  Realize the residue and signs by approximation and take
+the class of the resulting principal ideal.  Two realizations have
+quotient positive and congruent to one.  The kernel thus consists
+of the images of units, and every principal ideal prime to the
+modulus arises this way.  For $\mathfrak m=\mathcal O_K$ the
+residue group is trivial.  Apply Lemma~\ref{errec-units} to compute
+the unit image and to find a generator when comparing two ideals
+in the same ordinary class.  This gives the asserted finite tables.
+One may drop any subset of the sign conditions by the same proof.
+\end{proof}
+
+\begin{lemma}[Decomposition groups]\label{errec-decomposition}
+For a Galois extension $L/K$ with group $G$, let $w$ lie over the
+finite prime $v$.  The stabilizer $D_w$ has order $ef$ where
+$e=e(w/v)$ and $f=f(w/v)$ are the ramification index and residue
+degree.  Its action on the residue field surjects onto the cyclic
+group of order $f$, with kernel of order $e$.  At $e=1$ the
+arithmetic Frobenius $\operatorname{Fr}_w$ is therefore the unique
+element of $D_w$ inducing $x\mapsto x^{Nv}$, and generates $D_w$.
+\end{lemma}
+
+\begin{proof}
+The primes over $v$ form one orbit.  Otherwise choose an integer of
+$L$ vanishing on one orbit and equal to one on another.  Its relative
+norm would reduce both to zero and to one at $v$.  The sum of $ef$
+over the primes is $[L:K]$.  Indeed the localization of
+$\mathcal O_L$ over $\mathcal O_{K,v}$ is free of that rank, and
+reduction modulo $v$ counts $e$ residue factors of dimension $f$
+at $w$ by the ideal filtration.  For freeness, the localization is
+a finite torsion-free module over the discrete valuation ring.
+In a field basis clear denominators locally and diagonalize a
+generating matrix using an entry of least valuation as pivot.
+Transitivity now gives the order of the stabilizer.
+
+Lift a nonzero generator of the residue field extension at $w$ to
+$a\in\mathcal O_L$ reducing to zero at all other primes over $v$.
+The reduction of $\prod_{g\in G}(X-ga)\in\mathcal O_K[X]$ at $w$
+contains all Frobenius conjugates of the chosen residue as roots.
+Every nonzero root comes from $g$ stabilizing $w$.  This proves
+surjectivity.  Conjugating the prime conjugates the Frobenius.
+Restriction to an intermediate Galois field gives its Frobenius
+by the same power formula.  Changing the base to a prime of
+residue degree $a$ over $v$ replaces this power by its $a$th
+iterate, in the corresponding stabilizer.
+\end{proof}
+
+Only primes over rational primes dividing $\operatorname{disc} L$
+can ramify here.  Indeed away from that discriminant the reduction
+of the trace pairing on $\mathcal O_L$ is nonsingular, whereas any
+nilpotent element in the reduction pairs to zero with everything
+by nilpotence of its multiplication matrix.  A repeated prime
+factor would give such a nonzero nilpotent by the Chinese remainder
+theorem.  For an archimedean place the stabilizer has order two
+when a real place becomes complex and order one otherwise.  This
+follows by counting embeddings up to conjugation.
+
+For later use the local degree of $w$ over a rational prime $p$ is
+the integer $e(w/p) f(w/p)$.  This agrees with the dimension of
+the completed field.  In the inverse system
+$\mathcal O_L/w^{ae(w/p)}$ lift a basis modulo $p$ of size
+$e(w/p)f(w/p)$ over $\F_p$.  At each step multiplication by $p^a$
+identifies the first quotient with the next kernel, so the lifted
+basis gives unique coordinates modulo $p^a$ for every $a$.  Inverting
+$p$ in the compatible sequences gives the field, since a nonzero
+element has a finite valuation and the units invert consistently.
+Only the finite quotient calculation is needed for the degree.
+
+\begin{lemma}[$S$-units]\label{errec-sunits}
+Let $S$ be a finite set of places of $K$ containing all archimedean
+ones and $S_L$ the places of $L$ above them.  Put
+\[
+ U_{L,S}=\{x\in L^\times:\operatorname{ord}_w x=0
+                                 \text{ for } w\notin S_L\}.
+\]
+For $L/K$ Galois with group $G$ this is a finitely generated abelian
+group with a computable action of $G$.  Its real representation
+modulo torsion is the sum-zero hyperplane in the permutation
+representation on $S_L$.
+\end{lemma}
+
+\begin{proof}
+The map taking finite valuations has kernel the ordinary units.
+Its image is the kernel of the map from the free group on the finite
+places in $S_L$ to $\operatorname{Cl}(L)$ given by their classes.
+This image has finite index and a basis with preimages found by
+Lemma~\ref{errec-units}.  Take coordinates
+$d_w\log|\sigma_w x|$ at infinity and
+$-\operatorname{ord}_w(x)\log Nw$ at finite places.  They sum to
+zero by the ideal norm of $(x)$ and are permuted by $G$.  The
+ordinary units span the archimedean sum-zero space, and the new
+generators project to a basis over $\R$ in the finite coordinates.
+Thus these generators together give the asserted representation.
+For the action matrices take the valuations first and express the
+remaining unit in the known generators by enumeration and exact
+equality.
+\end{proof}
+
+\subsection{The cyclic norm index}\label{errec-index}
+
+Fix a cyclic extension $L/K$ with group $G=\langle s\rangle$ of
+order $n$.  Enlarge $S$ so that all ramified primes belong to $S$
+and every ideal of either field is principal outside its primes
+in $S$.  For the latter condition include the supports of
+representatives for both ordinary class groups, taking the primes
+below them in $K$.  We include all primes over the rational prime
+divisors of both discriminants, and complete the finite list by
+adding all places above each rational prime on it.  The set remains
+finite and computable.  We shall choose the powers in a modulus
+$m$ with this finite support.
+
+\begin{lemma}[The global unit index]\label{errec-quotient}
+With $w$ chosen over each $v\in S$,
+\[
+          [U_{K,S}:N_{L/K}U_{L,S}]
+                 = \frac{\prod_{v\in S}|D_w|}{n}.
+\]
+\end{lemma}
+
+\begin{proof}
+For a finitely generated abelian $G$-module $P$ in additive notation
+write $\Delta=s-1$, $T=1+s+\cdots+s^{n-1}$ and set
+\[
+        h(P)=
+        \frac{|\ker\Delta/TP|}{|\ker T/\Delta P|}.
+\]
+Both groups are finite since they are finitely generated and killed
+by $n$, using $T\equiv n\bmod (s-1)$.  For finite $P$ the ratio
+is one by counting images and kernels.
+
+For an exact sequence $0\to P'\to P\to P''\to0$ the ratio is
+multiplicative.  To see this use the two-periodic sequence alternating
+$\Delta,T$.  The connecting map from either homology of $P''$ takes
+a lift of a cycle and applies the next differential, giving a cycle
+in $P'$.  Changing the lift adds a boundary and lifting a boundary
+can be done by a boundary.  A class with zero connecting image lifts
+to a cycle by subtracting the primitive in $P'$.  A cycle of $P$
+mapping to a boundary can be adjusted by a lifted boundary to come
+from $P'$, and a cycle of $P'$ bounding in $P$ is the connecting
+image of the projected primitive.  This gives the exact six-term
+cycle.  The alternating product of its group orders is one, proving
+the assertion.
+
+Consequently $h$ depends only on the real representation.  Discard
+finite torsion first.  Equivariant matrices satisfy rational linear
+equations, so the existence of an invertible real solution gives an
+invertible rational one by rational approximation in the solution
+space.  Clearing denominators yields an embedding with finite
+cokernel.  For $\Z[G/D]$ the norm sends one basis element to
+$|D|$ times the invariant sum.  The kernel of the norm consists of
+coordinate sums zero and is generated by successive differences.
+Hence $h(\Z[G/D])=|D|$, in particular $h(\Z)=n$.  Adding the trivial
+line to the representation in Lemma~\ref{errec-sunits} gives
+\[
+                   h(U_{L,S})=\prod_{v\in S}|D_w|/n.
+\]
+
+We verify that the denominator in this last $h$ is one.  For
+$u\in U_{L,S}$ of norm one there exists $x\in L^\times$ with
+$s(x)=ux$.  Indeed take a nonzero value of
+\[
+         x=\sum_{i=0}^{n-1}
+            \left(\prod_{j=0}^{i-1}s^j u\right)^{-1}s^i b.
+\]
+The equation follows by shifting the index.  A value is nonzero
+on some power of a primitive element with exponent less than $n$,
+by the Vandermonde determinant of the distinct conjugates.
+Outside $S$ the divisor of $x$ is invariant.  It descends to a
+divisor of $K$ because primes there are unramified and transitive
+above each base prime.  That divisor is principal outside $S$, so
+divide $x$ by a generator from $K$ to put it in $U_{L,S}$.  The
+invariants of $U_{L,S}$ are $U_{K,S}$, giving the formula.
+\end{proof}
+
+We next obtain local norm obstructions of the required size.  At a
+wild prime it is important to account for invariant residue classes
+which need not lift to invariant units for an arbitrary truncation.
+We choose a truncation by a lattice on which the successive additive
+actions are regular.
+
+\begin{lemma}[Finite local quotients]\label{errec-local}
+For each $v\in S$ there is a surjection $K^\times\to T_v$ to a
+finite group of order at least $|D_w|$, trivial on
+$N_{L/K}L^\times$.  At a finite prime it factors through the
+valuation and a finite unit residue, and at infinity through the
+sign at a real place or the trivial group.  All maps can be
+constructed by arithmetic on number fields and finite quotients.
+\end{lemma}
+
+\begin{proof}
+At infinity take the sign when a real place becomes complex and the
+trivial group otherwise.  A norm has positive sign in the first case.
+
+For a finite prime put $D=D_w=\langle t\rangle$, $a=|D|$,
+$F=L^D$, $u=w|_F$, $R=\mathcal O_{F,u}$, $A=\mathcal O_{L,w}$.
+There is just one prime of $L$ over $u$ and it has ramification
+index $e$ and residue degree $f$ as over $v$.  Indeed the
+stabilizer in $L/F$ is $D$ and its residue action is unchanged.
+Thus both indices of $u/v$ are one.  The ring $A$ is finite free
+over $R$ of rank $a$.  To see that localizing over $R$ suffices,
+clear any denominators away from $w$ by an element of
+$\mathcal O_F$ prime to $u$ and sufficiently divisible at the
+primes below those denominators.  Now use the free module argument
+of Lemma~\ref{errec-decomposition}.  Take a uniformizer $\pi$ of $v$,
+also a uniformizer of $u$, and a uniformizer $\Pi$ of $w$.
+
+There is a basis $(g\theta)_{g\in D}$ of $L/F$.  Indeed the matrix
+$(hg\theta)_{h,g\in D}$ has determinant given by a nonzero polynomial
+in the variables $X_k=k\theta$, since the substitution $X_1=1$ and
+$X_k=0$ otherwise gives a permutation matrix.  Expressing $\theta$
+in a power basis gives an invertible linear substitution over $L$
+by the Vandermonde determinant.  The resulting polynomial cannot
+vanish on the whole grid $\{0,\ldots,a\}^a$ by its degree, using the
+one-variable root bound successively.  A nonzero determinant gives
+the claimed basis.
+
+Let $P=\sum_g Rg\theta$.  For a sufficiently large integer $b$,
+$I=\pi^b P$ satisfies
+\[
+       I\subseteq \pi A,\qquad I^2\subseteq\pi I,\qquad
+       \Pi^M A\subseteq I
+\]
+for some $M$.  In fact choose $l\ge0$ with
+$\pi^l A\subseteq P\subseteq\pi^{-l}A$ and $P^2\subseteq\pi^{-l}P$
+by the two changes of basis and the multiplication table.  Take
+$b=l+1$ and $M=e(b+l)$.  For $j\ge0$ put
+$V_j=1+\pi^j I$.  These are subgroups of $A^\times$.  For inverses,
+in the finite geometric expansion for $(1+x)^{-1}$ with
+$x\in\pi^j I$, take the remainder $(-x)^k/(1+x)$ deep enough to
+lie in $\pi^j I$ since this lattice contains a power of $\Pi$ times
+$A$.  Multiplication gives
+\[
+       V_j/V_{j+1}\ \simeq\ \pi^j I/\pi^{j+1}I
+                   \ \simeq\ (R/\pi R)[D]
+\]
+as additive $D$-modules.  Here the first map sends $1+x$ to $x$
+modulo the next lattice.
+
+We claim that $y\in L^\times$ with $t(y)/y\in V_0$ belongs to
+$F^\times V_0$.  If the ratio lies in $V_j$, its class in the
+displayed regular module has norm zero, since the product of
+the translates of the ratio is one.  In a cyclically permuted
+basis every vector of coordinate sum zero is a successive
+difference.  Divide $y$ by an element of $V_j$ whose ratio has
+this class, obtaining a ratio in $V_{j+1}$.  After
+$\operatorname{ord}_u(a)$ steps let the adjusted element be $z$.
+Every $g(z)/z$ lies in $1+aI$, so
+\[
+              \frac{\sum_{g\in D} g(z)}{a z}\in 1+I.
+\]
+The numerator divided by $a$ is nonzero and fixed.  This proves
+the claim even when the residue characteristic divides $a$.
+
+Consider the finite group $W=A^\times/V_0$ with the action of $D$.
+By the claim $W^D$ is the image of $R^\times$.  Writing $T_D$ for
+the product of $D$-translates, counting kernels and images gives
+\[
+         [W^D:T_D W]=|\ker(T_D:W\to W)/(t-1)W|.
+\]
+The classes of $t(\Pi^i)/\Pi^i$ for $0\le i<e$ in the group on the
+right are distinct.  Otherwise for some $i\ne j$ and $z\in A^\times$
+the ratio under $t$ of $\Pi^{i-j}/z$ belongs to $V_0$.  The claim
+then forces $e\mid i-j$ by the valuations of $F^\times$ at $w$.
+The index is therefore at least $e$.
+
+Take
+\[
+         T_v=F^\times/
+          \big(N_{L/F}L^\times\,(F^\times\cap V_0)\big).
+\]
+The valuations at $u$ of $N_{L/F}L^\times$ form $f\Z$, since
+$\operatorname{ord}_u(N_{L/F}x)=f\operatorname{ord}_w x$.
+The unit part of the denominator is the product of the norms of
+$A^\times$ and $F^\times\cap V_0$.  Thus
+$|T_v|=f[W^D:T_DW]\ge ef$.  The group $W$ can be computed modulo
+$\Pi^M A$, testing membership in $I$ on the coordinates in the
+basis of $P$.  In $T_v$ use the unit table $W^D/T_DW$ and powers
+of $\pi$ with exponents $0,\ldots,f-1$.  The carry at exponent $f$
+is the class of the unit $\pi^f/N_{L/F}\Pi$.
+The inclusion $K^\times\to F^\times$ surjects onto $T_v$ after
+projection.  Indeed the value groups and residue fields at $v,u$
+agree and the common uniformizer permits lifting a residue one
+digit at a time to any finite precision.  In particular
+$1+\pi^{b+l}\mathcal O_{K,v}$ is in the kernel.  Finally
+$N_{L/K}x$ is a product of $N_{L/F}(g x)$ over representatives
+of the cosets $Dg$, proving triviality on global norms.
+\end{proof}
+
+\begin{proposition}[The two norm inequalities]\label{errec-inequalities}
+For a finite Galois extension $L/K$ write
+\[
+       A_m(L/K)= I_K(m)/
+          \big(P_K^+(m)N_{L/K}I_L(m)\big).
+\]
+For every positive integer $m$,
+$|A_m(L/K)|\le [L:K]$.  If $L/K$ is cyclic, equality holds for
+an effectively chosen $m$ divisible by the rational primes
+ramifying in either field, and for all its multiples.
+\end{proposition}
+
+\begin{proof}
+First, $N_{L/K}P_L^+(m)\subseteq P_K^+(m)$.  Over a real place
+the nonreal factors of the norm occur in conjugate pairs.  At
+$v\mid m$ a positive ray generator differs from one by an element
+of $m(\mathcal O_L\otimes_{\mathcal O_K}\mathcal O_{K,v})$, by the
+valuation tests at all primes over $v$.  Its multiplication matrix
+in a free local basis reduces to the identity modulo $m$, so its
+determinant is congruent to one.  Thus the norm image can be taken
+from the finite table $C_L^+(m)$, and $A_m(L/K)$ is computable.
+
+For the upper bound put $n=[L:K]$.  From the pole of the zeta
+function of $L$ in Proposition~\ref{erana-theta}, taking the logarithm of the
+Euler product as real $s\downarrow1$ gives
+\begin{equation}\label{errec-split}
+ \sum_{\substack{v\nmid m\\ v\ {\rm splits\ completely\ in}\ L}}
+                 (Nv)^{-s}
+       =\frac1n\log\frac1{s-1}+O(1).
+\end{equation}
+In fact prime powers of exponent at least two contribute a bounded
+sum.  So do the primes over unramified $v$ of relative residue degree
+at least two, by comparison with
+$[L:\Q]\sum_{k\ge2} k^{-2}$ up to a constant.  At every remaining
+unramified $v$ there are $n$ terms of degree one or none.  The
+omitted primes are finite.  By Proposition~\ref{erana-one} the sum over primes
+mapping to the identity in \emph{any} quotient $B$ of $C_K^+(m)$
+has coefficient $1/|B|$ in the same asymptotic, by summing the
+classes in the kernel.  If the quotient kills norm ideals from $L$
+these primes include all the split primes away from $m$.  Positivity
+gives $|B|\le n$.
+
+For the lower bound assume cyclicity and take $S$ as above.
+Choose $m$ supported on its finite rational primes so that
+$1+m\mathcal O_{K,v}$ maps to one in $T_v$ for each finite
+$v\in S$.  It suffices to take the exponent at each rational
+prime at least the maximum of $b+l$ from Lemma~\ref{errec-local}
+at the places over it.
+Put $T=\prod_{v\in S}T_v$.  The map $\lambda:K^\times\to T$
+is onto by simultaneous approximation as in
+Lemma~\ref{errec-classes}.  Associate to $\mathfrak a\in I_K(m)$
+the class of $\lambda(x)$ in $T/\lambda(U_{K,S})$, where
+$(x)$ agrees with $\mathfrak a$ outside $S$.  Such $x$ exists by
+our choice of $S$, and its ambiguity is exactly an $S$-unit.
+This map is onto, by taking the outside part of any principal
+ideal.  Positive ray principal ideals map to one.  A norm ideal
+from $I_L(m)$ maps to one as well, since its source is principal
+outside $S_L$ and a norm of a generator can be used for $x$.
+Lemmas~\ref{errec-quotient} and \ref{errec-local} give
+\[
+    |A_m(L/K)|
+       \ \ge\ \frac{|T|}{|\lambda(U_{K,S})|}
+       \ \ge\ \frac{\prod_{v\in S}|D_w|}
+                     {[U_{K,S}:N_{L/K}U_{L,S}]}
+       \ =\ n.
+\]
+For a multiple of $m$ the new quotient surjects onto the old one
+by Lemma~\ref{errec-classes} and compatibility of ideal norms.
+\end{proof}
+
+We shall also use a consequence of \eqref{errec-split} independent
+of the lower bound.  In an abelian extension the arithmetic
+Frobenius elements away from any finite exceptional set generate
+the group.  Otherwise all but finitely many primes split completely
+in the fixed field of the subgroup they generate.  Comparing
+\eqref{errec-split} for that extension and for the base field gives
+degree one.
+
+\subsection{Identifying the map on prime ideals}\label{errec-crossing}
+
+The equality of indices alone does not identify the quotient map.
+We compare the images of ideal norms from intermediate fields in
+a compositum with a cyclotomic field.  We will use two independent
+cyclotomic factors to verify multiplicativity.
+
+\begin{lemma}[Auxiliary moduli]\label{errec-aux}
+Let $m,n\ge1$ and $b\ge2$ be integers.  There is an integer $c>1$
+prime to $mb$ for which $b\bmod c$ has order divisible by $n$.
+One may exclude any further finite list of prime divisors.
+\end{lemma}
+
+\begin{proof}
+Include the excluded primes in $m$.  For each prime $p\mid m$
+not dividing $b$, there is a constant $k_p$ such that
+\[
+          \operatorname{ord}_p(b^j-1)
+                      \le k_p+\operatorname{ord}_p j .
+\]
+For odd $p$ first pass to the order of $b$ modulo $p$ when it
+divides $j$.  For $p=2$ and $b$ odd use $b^2$ for even $j$ and
+$b-1$ for odd $j$.  Indeed for $y\equiv1\bmod p$, with
+$y\equiv1\bmod4$ when $p=2$, the binomial formula shows that
+raising to the $p$th power increases the valuation of $y-1$ by
+one, and a power prime to $p$ preserves it.  Hence the part of
+$b^j-1$ supported on primes of $m$ is at most a fixed constant
+times $j$.  For a sufficiently large multiple $j$ of $n$ the
+remaining part $c$ exceeds $b^{j/2}$.  The order modulo $c$
+divides $j$ and cannot be a proper divisor, which would be at
+most $j/2$.  The choice can thus be made by integer search.
+\end{proof}
+
+\begin{theorem}[Cyclic reciprocity away from a finite modulus]\label{errec-ray}
+For every finite cyclic extension $L/K$ one can produce a positive
+integer $m$, divisible by all rational primes dividing either
+discriminant, and a surjection
+\[
+       C_K^+(m)\longrightarrow G=\operatorname{Gal}(L/K)
+\]
+sending $v\nmid m$ to its arithmetic Frobenius.  The kernel is the
+image of $N_{L/K}I_L(m)$.  Thus all characters of $G$ pull back
+to finite ray characters on one table, with the trivial character
+the only one pulling back to the trivial character.  The same holds
+after enlarging $m$ by a multiple.
+\end{theorem}
+
+\begin{proof}
+Choose $m$ as in Proposition~\ref{errec-inequalities}, put
+$A=A_m(L/K)$, and write $n=|G|=|A|$.  For $c>1$ prime to $m$
+write $C_c=(\Z/c\Z)^\times$ and $M=L(\zeta_c)$ for a primitive
+$c$th root of unity.  Such a root is found by splitting $X^c-1$.
+Indeed its $c$ roots form a cyclic group, since the exponent of a
+finite abelian group occurs as an element order by combining the
+largest prime powers, and $X^j-1$ has at most $j$ roots.  Use
+the following two surjections, reducing rational norms by inverting
+their denominators modulo $c$.
+\begin{align}
+ \operatorname{Gal}(M/K)&\longrightarrow G\times C_c,
+       &g&\longmapsto (g|_L,\text{exponent on }\zeta_c),
+                      \label{errec-cyc}\\
+ \rho_c:I_K(mc)&\longrightarrow A\times C_c,
+       &\mathfrak a&\longmapsto
+              ([\mathfrak a],N\mathfrak a\bmod c).
+                      \label{errec-product}
+\end{align}
+The first is also injective.  We give the details of surjectivity.
+
+For $B=K,L$, all unit residues modulo $c$ are absolute norms
+modulo $c$ of principal ideals of $B$ generated by totally
+positive elements of $\mathcal O_B$ congruent to one modulo $m$.
+For a prime
+$\ell\mid c$ the algebra $\mathcal O_B/\ell\mathcal O_B$ is a
+product of finite fields.  The norm is onto the units of
+$\F_\ell$ by cyclicity of the multiplicative group of each
+factor.  The trace is onto $\F_\ell$ as well, since on a field
+of size $\ell^f$ it is the nonzero linear map given by
+$\sum_{i=0}^{f-1}X^{\ell^i}$, of degree less than $\ell^f$.
+Here the formulas for norm and trace follow by diagonalizing
+multiplication over a splitting field with the distinct embeddings.
+For $a\ge1$ the determinant expansion
+\[
+     N_{B/\Q}(1+\ell^a z)
+       \equiv 1+\ell^a\operatorname{Tr}_{B/\Q} z
+                                      \pmod{\ell^{a+1}}
+\]
+lifts the norm one digit at a time.  Combine the residues by the
+Chinese remainder theorem and use Lemma~\ref{errec-classes} for
+the signs, so the field norm equals the absolute ideal norm.
+
+Outside $c$ the $c$ roots of unity remain pairwise distinct upon
+reduction, since $X^c-1$ has no repeated roots there.  Thus inertia
+in $M/L$ is trivial away from $c$, and Frobenius at a prime of $L$
+acts on $\zeta_c$ by its absolute norm.  The norm residues just
+proved for $L$ show that the kernel of restriction to $G$ maps
+onto $C_c$.  Restriction onto $G$ is surjective by normality,
+proving \eqref{errec-cyc}.  In particular $M/K$ is abelian and
+unramified away from $mc$.  For \eqref{errec-product} take
+representatives of the first component avoiding $c$ and adjust
+the second by the above principal ideals in $K$.
+
+For a subgroup $H\subseteq G\times C_c$ set
+\[
+       E=M^H,\qquad
+       B_H=\rho_c\big(N_{E/K}I_E(mc)\big)\ \subseteq A\times C_c .
+\]
+We have
+\begin{equation}\label{errec-size}
+                   |B_H|=|H|.
+\end{equation}
+Indeed $(A\times C_c)/B_H$ is a quotient of $C_K^+(mc)$ killing
+norms from $E$, so its order is at most $[E:K]$ by the upper
+bound in Proposition~\ref{errec-inequalities}.  Conversely
+$\rho_c N_{E/K}$ on $I_E(mc)$ factors through $C_E^+(mc)$.
+Indeed relative and absolute norms preserve the positive ray
+condition by the determinant calculation above, which applies to
+any finite extension.  Moreover $\rho_c N_{M/K}$ kills $I_M(mc)$, since
+the first component is a norm from $L$ and the norm of each such
+prime of $M$ is one modulo $c$ by reduction of $\zeta_c$.
+Transitivity shows that $B_H$ is a ray quotient killing norms
+from $M/E$.  The upper bound gives $|B_H|\le[M:E]=|H|$.
+The preceding quotient bound gives the reverse inequality.
+
+The projection of $B_H$ to $C_c$ is the projection of $H$.  In
+fact the norms of primes of $E$ modulo $c$ are the exponents on
+$\zeta_c$ of their Frobenius elements in $M/E$, and these generate
+$H$ away from $mc$ by \eqref{errec-split}.  Thus whenever projection
+is injective on $H$, \eqref{errec-size} makes $B_H$ the graph of a
+homomorphism from that same projection to $A$.  These graphs
+respect inclusions of the subgroups by transitivity of norms.  For
+$H\subseteq\{1\}\times C_c$ the first coordinate of $B_H$ is
+trivial since $E$ contains $L$.
+
+For $g\in G$ and $\tau\in C_c$ of order divisible by $n$, take
+$H=\langle(g,\tau)\rangle$.  Projection is injective on $H$.
+Let $a(g,c,\tau)$ be the unique element of $A$ paired with $\tau$
+in $B_H$.  If $c'$ is prime to $mc$, replacing $c$ by $cc'$ and
+$\tau$ by $(\tau,1)$ preserves this value.  Indeed the new fixed
+field contains the old one, and taking the intermediate norm
+projects the new image into the old graph without changing its
+first coordinate.
+
+For such $c,c'$ choose $\tau\in C_c$ and $\tau'\in C_{c'}$, each
+of order divisible by $n$.  For $g,h\in G$ consider the subgroup
+generated by $(g,\tau,1)$ and $(h,1,\tau')$.  Its projection to
+$C_c\times C_{c'}$ is injective, since a relation there has both
+exponents divisible by $n$.  Its graph contains the graphs for
+the two generators and their product.  Consequently
+\begin{equation}\label{errec-graph}
+     a(gh,cc',(\tau,\tau'))=a(g,c,\tau)\,a(h,c',\tau').
+\end{equation}
+Taking one of $g,h$ at a time to be the identity shows that the
+value for a given element of $G$ is independent of the two
+coprime choices, since $a(1,c,\tau)=1$.  For arbitrary choices
+compare both with a third coprime one by Lemma~\ref{errec-aux}.
+Thus \eqref{errec-graph} defines a homomorphism $\alpha:G\to A$.
+
+Finally for any prime $v\nmid m$ choose $c$ by
+Lemma~\ref{errec-aux} with $b=Nv$, so $\tau=Nv\bmod c$ has
+order divisible by $n$.  The Frobenius in $M/K$ is
+$(\operatorname{Fr}_v,\tau)$.  In the fixed field of the subgroup
+it generates, $v$ splits completely, so $v$ is the norm of a prime
+there.  Its image in \eqref{errec-product} lies in that graph.
+It follows that $[v]=\alpha(\operatorname{Fr}_v)$.  Prime ideals
+generate $A$ and the two groups have equal order, hence $\alpha$
+is an isomorphism.  Its inverse gives the required map.  To compute
+the map on the finite ray table, factor the representative ideals
+and compute Frobenius by finite reduction.  This avoids any test
+for membership in an indefinitely enumerated group of norms.
+The same proof, or the surjection of equal-order norm quotients,
+works for every multiple of $m$.
+\end{proof}
+
+\subsection{Prime ideals and the character identities}\label{errec-applications}
+
+\begin{corollary}[Principal split primes]\label{errec-principal}
+Let $K/\Q$ be Galois.  Above any given bound there is a rational
+prime $q$ splitting completely in $K$ with a principal prime
+$(\alpha)$ above it.  Such a pair can be found by search.
+\end{corollary}
+
+\begin{proof}
+Use Proposition~\ref{erana-one} in the identity class of $C_K^+(1)$.
+The sum of $(Nv)^{-s}$ there diverges as $s\downarrow1$.
+Primes of residue degree at least two over $\Q$ contribute at most
+$d\sum_{k\ge2} k^{-2}$, and finitely many exclusions contribute a
+bounded sum.  A remaining unramified prime of degree one lies over
+a completely split rational prime by Lemma~\ref{errec-decomposition}.
+Its generator is found by Lemma~\ref{errec-units}, and all conjugate
+prime ideals are principal as well.
+\end{proof}
+
+\begin{proposition}[Frobenius weights]\label{errec-weight}
+Let $L/K$ be finite Galois with group $G$, write $v$ for an
+unramified finite prime of $K$, and choose $w\mid v$ in $L$.
+Put $\sigma=\operatorname{Fr}_w$.  For a conjugacy class $C$ of
+$G$ put $F_C=\mathbf 1_C/|C|$.  If $g\in C$ then
+\begin{equation}\label{errec-placeweight}
+  \frac{1}{|G|}\sum_{\substack{w'\mid v\\
+                       \operatorname{Fr}_{w'}=g}} f(w'/v)
+        = F_C(\sigma).
+\end{equation}
+For any subgroup $H\subseteq G$, $E=L^H$, class function $\chi$ on
+$H$ and positive integer $k$, define
+\[
+     \operatorname{Ind}_H^G\chi(x)
+       =\frac1{|H|}\sum_{\substack{b\in G\\ b^{-1}xb\in H}}
+                               \chi(b^{-1}xb).
+\]
+With $u$ running over primes of $E$ above $v$, $f_u=f(u/v)$,
+\begin{equation}\label{errec-induce}
+  \operatorname{Ind}_H^G\chi(\sigma^k)
+      =\sum_{\substack{u\mid v\\ f_u\mid k}} f_u\,
+               \chi(\operatorname{Fr}_{L/E,u}^{\,k/f_u}).
+\end{equation}
+In particular for $\chi=1$ the left side times $\log Nv$ gives
+the contribution over $v$ at $(Nv)^{-ks}$ in
+$-\zeta_E'(s)/\zeta_E(s)$.  For $U=\langle g\rangle$,
+\begin{equation}\label{errec-cyclic-weight}
+         F_C=\frac1{|G|}\sum_{\chi\in\widehat U}
+                     \overline{\chi(g)}\operatorname{Ind}_U^G\chi .
+\end{equation}
+All the cyclic characters here can be evaluated by
+Theorem~\ref{errec-ray} away from a common finite list of rational primes.
+\end{proposition}
+
+\begin{proof}
+The primes $b^{-1}w$ have Frobenius $b^{-1}\sigma b$ and each is
+listed $|D_w|=f(w/v)$ times.  The number of $b$ giving $g$ is
+$|Z_G(g)|$ when $\sigma\in C$ and zero otherwise.  This gives
+\eqref{errec-placeweight}.  In the application $K=\Q$,
+$v=(p)$, $g=h^{-1}$, so $h(z)^p\equiv z\bmod w'$ for every
+$z\in\mathcal O_L$.  This fixes the inverse in the weight.
+
+The orbits of $\langle\sigma\rangle$ on $G/H$ correspond to $u$
+by $bH\mapsto(b^{-1}w)|_E$.  This follows from transitivity on
+primes of $L$ above $u$ under $H$.  The orbit length is
+$|D_w|/|b^{-1}D_w b\cap H|=f_u$ by multiplicativity of the
+residue degrees.  Thus $\sigma^k$ fixes the orbit pointwise
+precisely when $f_u\mid k$, and $b^{-1}\sigma^{f_u}b$ then
+represents the Frobenius in $L/E$ at $u$.  Summing by fixed
+cosets gives \eqref{errec-induce}.  For $\chi=1$ the factor
+$f_u$ is exactly $\log Nu/\log Nv$.  In \eqref{errec-cyclic-weight}
+the inner sum of the cyclic characters before induction is
+$|U|\mathbf 1_{\{g\}}$ by the finite geometric series.
+The same centralizer count proves the formula.
+\end{proof}
+
+For clarity, if $L/K$ itself is cyclic and $S$ now denotes a finite
+set of rational primes containing all divisors of the modulus in
+Theorem~\ref{errec-ray}, the Euler products satisfy
+\begin{equation}\label{errec-factor}
+      \zeta_L^S(s)=\prod_{\chi\in\widehat G} L_K^S(s,\chi)
+                \qquad(\Re s>1).
+\end{equation}
+Superscript $S$ omits all primes over $S$ and the characters on
+the right are pulled back by the theorem.  At a remaining prime
+$v$, $\sigma$ has order $f$, so its character values run through
+all $f$th roots of unity each $|G|/f$ times.  The local product
+is $(1-(Nv)^{-fs})^{-|G|/f}$, as claimed.  Each omitted or restored
+finite Euler factor has neither zero nor pole on $\Re s>0$,
+since $|(Nv)^{-s}|<1$ there.  Thus one may take orders in the
+open strip in this identity after continuation.  For any finite
+list of subgroups one can take a single union of all the
+exceptional sets.  These assertions require no identification
+of a local conductor at an excluded prime.
+
+\subsection{Uniformity in the field codes}\label{errec-uniform}
+
+For the algorithms one may give the fields by irreducible
+polynomials over $\Q$ and the inclusion by rational coordinates.
+Arithmetic in a power basis is rational arithmetic.  The embeddings
+are given by isolated roots as in \S\ref{er-code-fields}.  To decide
+equality across two root descriptions isolate the distinct roots
+of the product of their defining polynomials, then refine both
+names until each lies in one of the disjoint open rectangles.
+This also identifies sums and products among the roots of their
+annihilators.  In a given Galois extension, enumerate the possible
+images of a primitive element in rational field coordinates until
+the full relative degree of distinct automorphisms fixing the
+base has been found.  Fixed fields are rational solution spaces.
+The auxiliary cyclotomic fields in Theorem~\ref{errec-ray} are
+needed only to prove correctness of the map on the ray table.
+
+All lattice bounds in this section are obtained from the given
+basis matrices.  The independent units are obtained from a bounded
+list of ideals before trying to decide principality.  The search
+for relations among the remaining units has a finite index bound
+and uses exact multiplication in the field.  Real approximations
+in the proofs of the box and unit estimates and in comparing
+representations use finite matrices, with a strict margin for each
+choice.  For instance the real coefficients used to round in
+\eqref{errec-associate} can be approximated by solving a nonsingular
+system on the first $r-1$ coordinates.  The determinant is separated
+from zero by search.  No predicate for exact equality of logarithms
+enters a table.
+
+In Lemma~\ref{errec-local} one takes only
+$\operatorname{ord}_u(|D|)$ correction steps on the regular
+lattices.  Orders, ideals, congruences and changes of field in the
+crossing argument range over number codes.  In particular a
+different $c$ can be used at each prime while the modulus $m$
+remains fixed.  The two analytic statements used here concern
+individual coded fields, their finite ray tables, and a limit
+along real $s\downarrow1$, for which rational $s>1$ suffice.
+The inductions use finite lists with arithmetic entry and trace
+tests, including when the degree and the number of primes vary.
+Thus the construction and proofs are available in $\ACA$ with
+the same formulas for all the field codes.

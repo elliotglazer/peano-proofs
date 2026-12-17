@@ -1,0 +1,56 @@
+We use $\operatorname{Bad}(w)$ for the primitive recursive
+test of the numerical record alone, as in \cite[\S3.2]{PA}.
+Use the same finite sequence coding in both sentences.
+For example, pair $x,y$ by $(x+y)(x+y+1)/2+y$, and
+code a list by its length paired with the nested pairs
+of its successive entries ending in zero. Check that the
+last remainder is zero. Code an integer $z$ by $2z$ for
+$z\ge0$ and by $-2z-1$ otherwise. A rational is a pair
+of an integer and a positive denominator, with common
+factors allowed. Decode $w$ as the nine entries
+\[
+                  (f,T,a,r,J,k,L,U,V),
+\]
+using the integer coefficients of $f$ in ascending order.
+Every failed format or preliminary test returns zero.
+All decodings use bounded loops, including on invalid
+inputs. No analytic name or approximation oracle is part
+of the record.
+
+In the ordinary language of arithmetic there is a separate
+bounded relation $\operatorname{Acc}(w,t)$ on the input and
+a computation trace. Compile the fixed test into register
+instructions for zero, successor, conditional decrement,
+jumps and halt. In $t$ include the positive row count and
+two integers $A,B$ encoding all rows, including instruction
+positions and registers. At flat index $i$ starting with
+zero use the remainder of $A$ modulo $1+(i+1)B$ with
+$B>0$. The initial row specifies input $w$. Require each
+successor row to follow the indicated instruction, with
+halt only in the last row and output one there. This is
+bounded since the three entries of $t$ are bounded by $t$,
+the number of columns is fixed and remainders are bounded
+by $A$. Any trace of $N$ entries admits this coding. Take
+$B$ a multiple of $N!$ larger than every entry. The moduli
+are pairwise coprime since a common prime would divide a
+nonzero index difference and hence $B$. The Chinese
+remainder calculation supplies $A$ below their product.
+
+For each primitive recursion the initial computation is
+followed by the specified number of step computations.
+Induction on existence of the concatenated trace through
+step $i$ proves totality in $\IS$, using totality already
+proved for the constituents. Agreement with any proposed
+trace follows by determinism, by induction along the two
+traces up to the first halt. In fact the trace itself
+can be produced by primitive recursion, concatenating
+rows by the same recursions as the test. The checks of
+the concatenations and of determinism are bounded
+inductions in the primitive recursive language. Thus
+\[
+      \operatorname{Bad}(w)\ \longleftrightarrow\
+                         \exists t\ \operatorname{Acc}(w,t)
+\]
+for every input $w$. In particular the $\Pi^0_1$
+presentation of \eqref{e:goal} in the ordinary language
+is $\forall w\,\forall t\,\neg\operatorname{Acc}(w,t)$.

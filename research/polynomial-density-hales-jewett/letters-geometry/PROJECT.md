@@ -1,0 +1,14 @@
+# Ordered maps, marked labels and effective polar comparisons
+
+17 December 2026. These proof modules and checks concern the R36 manuscript on arbitrary finite alphabets at degrees one and two. In Peano arithmetic all the finite sets, group tables, numbers of sites, tolerances and lists of words are numerical input data. No fixed bound on the number of colors or the exponent of the auxiliary group is assumed. This directory is part of the cumulative handoff, not a standalone release.
+
+Each singleton letter belongs to $L$, with a surjection $b:L\to E_*$ giving its internal pair color. Auxiliary entries are included with the singleton when using ordered maps. A plain ordered restriction repeats one logical letter on each block, uses its image by $b$ on pairs internal to that block, copies the pair letters between blocks and keeps every other cell fixed, including mixed pairs meeting the exterior. The old equality at two sites with singleton letter $\alpha$ allows changes within $R_\alpha\ni b(\alpha)$, with arbitrary further settings. On a reservoir at $\beta$ the only tested pair letters are $c\notin R_\beta$ and $b(\beta)$. The enlarged equality adds $c$ to $R_\beta$. Every setting is retained on the finite marks. The distinction matters as soon as a third color can be unavailable.
+
+| Proof | Output |
+|---|---|
+| [Ordered restrictions](ordered.tex), [finite translations](../ramsey/translations.tex), [masks](../lower-pair/select.tex) | Homogeneous finite lists, preservation of signed relations, and simultaneous cancellation of finite group labels depending on a whole word. |
+| [Geometry](geometry.tex) and [frames](frames.tex) | Uniform bound for pivot changes within a canonical class and independence of the principal field evaluations from a response of extreme attainable law. |
+| [Extension of marked labels](relations.tex) | Large reservoir labels at one reading lift through all its active marks with their additive relations. A coordinate rule is shared among readings. The [additional joint proof](../letters-root/drafts/02/relations.tex) handles relations between different readings. |
+| [Profile](profile.tex), [shear](shear.tex) and [freezing](freeze.tex) | A joint algebra from disjoint ranks, the projected matching law with finitely many linear data retained, a support comparison and invariance of the finite diagrams on deleting finitely many sites. |
+
+The ingredients have their displayed internal hypotheses. These include the least-order and enlarged-equality induction at the relevant step, the explicit finite or countably coded probability model, and the pure orbit and diagram constructions. The dependencies are mathematical arguments in this project. No external conjecture, software result or asserted preprint conclusion is taken as an axiom. [Verification inventory](LEDGER.md) · [Research handoff](RESEARCH.md) · [Input versions](INPUTS.sha256) · [File manifest](SHA256SUMS).

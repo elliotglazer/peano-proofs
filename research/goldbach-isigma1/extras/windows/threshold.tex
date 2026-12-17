@@ -1,0 +1,523 @@
+% Supplement to the second Goldbach draft, 17 December 2026, 78f534bb.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.91in,centering,headheight=22pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deepblue}{HTML}{193C53}
+\definecolor{ocean}{HTML}{006358}
+\definecolor{subtle}{HTML}{50616E}
+\usepackage[unicode,colorlinks,linkcolor=deepblue,citecolor=ocean,urlcolor=ocean,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{subtle}Ternary Goldbach}
+\fancyhead[R]{\small\color{subtle}Shorter finite verification}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{subtle}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parskip}{0.09em plus 0.06em minus 0.025em}
+\linespread{1.03}
+\hypersetup{pdftitle={A shorter finite verification for ternary Goldbach},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\newcommand{\IS}{\mathsf I\Sigma_1}
+\newcommand{\WKL}{\mathsf{WKL}_0}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\B}{\textup{B}}
+\newcommand{\loc}{\operatorname{Local}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\fx}{\varphi}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\W}{\textup{W}}
+\title[A shorter finite verification]{A shorter finite verification for ternary Goldbach}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+The analytic estimate for ordered prime triples can start at
+$2^{32}$ under the original cyclotomic exclusion. The first
+two rows of the finite calculation then suffice. We separate
+the energy near each reduced fraction into two parts and use
+a harmonic sum over squarefree denominators to bound the
+combined saving.
+\end{abstract}
+\maketitle
+
+\section{A lower threshold}
+
+Here \B\ denotes the second draft of \emph{Ternary Goldbach from
+the extended Riemann hypothesis with $\Sigma_1$ induction}, and
+\W\ denotes \emph{Energy near rational points and a lower bound
+for ordered Goldbach triples}, both dated 17 December 2026.
+As in \B, $R(N)$ counts ordered triples of primes summing to $N$,
+with repetitions allowed, and $l(N)$ is the least integer $j$
+with $2^j\ge N$.
+
+\begin{theorem}\label{short}
+There is a proof in $\IS$ that for odd $N\ge2^{32}$,
+\[
+ \bigl(\forall d\ge1\ \forall w\,
+       (d^2\le4N\ \longrightarrow\ \neg\operatorname{Bad}_\Phi(d,w))\bigr)
+        \ \longrightarrow\qquad 10 R(N)l(N)^3>N^2.
+\]
+Together with the first two rows of \B, Lemma 2.1, this gives
+the corresponding implication for existence at every odd $N>5$.
+\end{theorem}
+
+Above $2^{38}$ the assertion follows from \B, Theorem 1.1,
+already with 6 in place of 10. Below $2^{32}$ the two rows
+$h=2,1024$ cover from 9 to $2^{32}+1$ and $7=2+2+3$.
+We prove the remaining implication for
+\[
+               2^{32}\le N\le2^{38},\qquad N\text{ odd}.
+\]
+We argue in $\WKL$ with the numerical premise as stated.
+The wave estimate below uses the original exclusion, including
+all heights. We use only the indicated arguments from \W,
+independently of its calculation over denominators.
+All decimals are exact rationals.
+
+Put $T=N/2$, $L=\log T$, $t=T$ or $T/2$, and $\ell=\log t$.
+Use $a_t(m)=\Lambda(m)e^{-m/t}$,
+$S_t(\alpha)=\sum_{m\ge1}a_t(m)\ee(m\alpha)$,
+$S=S_T$, and $\ee(x)=\exp(2\pi\ii x)$.
+For rational $\beta$ and a reduced fraction $b/q$ with $q>0$
+write
+\[
+       z=1-2\pi\ii t\beta,\quad r=|z|,\quad X=qr.
+\]
+We have $\ell>20$ since $.693<\log 2<.6932$, by the terms of
+$2\sum_{j\ge0}3^{-2j-1}/(2j+1)$ through $j=3$ with remaining
+sum at most $2\cdot3^{-9}/(9(1-1/9))$.
+For reference,
+\begin{equation}\label{powers}
+\begin{gathered}
+ 21.48<L<26,\qquad \sqrt T>46340,\qquad A=L^4/\sqrt T<4.61,\\
+ L^2/\sqrt T<.01,\qquad L/\sqrt T<.000465,\qquad
+ 2L^3/\sqrt T<.429 .
+\end{gathered}
+\end{equation}
+Use monotonicity of $v^je^{-v/2}$ for $v>2j$ and
+$L<31(.6932)$ at $T=2^{31}$. In checking the numerical
+inequalities below one can use, for $0\le y\le12$,
+\[
+   E(y)=\sum_{j=0}^{40}y^j/j!\le e^y
+                 \le E(y)+y^{41}/(41!(1-y/42)).
+\]
+
+\begin{lemma}\label{point}
+For $X\le2.7\sqrt t$ set $g=1$, with the option $g=2.12$ if
+$q\ge3$ or $r\ge100$. Then
+\begin{align*}
+ \left|S_t(b/q+\beta)-\frac{\mu(q)t}{\fx(q)z}\right|
+ &\le .62\sqrt{tX}(\log X-g)+19.84\sqrt t\\
+ &\quad+4\ell X^{3/2}/\sqrt t+2.2\ell^2\sqrt X.
+\end{align*}
+In particular for $t=T$ the normalized error is bounded by
+\begin{equation}\label{pointT}
+ \frac LT\left|S(b/q+\beta)-\frac{\mu(q)T}{\fx(q)z}\right|
+ \le \left(\frac{.62}L(\log X-g)+.0013\right)P+.0093,
+ \qquad P=L^2\sqrt{X/T}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We specify the changes to the proofs in \B, since their statements
+use larger lower bounds. For each primitive conductor $d\mid q$,
+$d^2\le7.29t<4N$ and $dr\le2.7\sqrt t$. The hypothesis at this
+$d$ gives the zero statement of \B, \S4, at arbitrary heights.
+Use the proof of Theorem 6.2 there \emph{before} its last
+enlargements. In (6.2) take $.62$ in place of $.64$ and $3.5$
+in place of $3.6$. Indeed the inversion and the common rectangles
+for $\chi,\bar\chi$ need just $t>0$ and finite $r$ with
+$\Re z=1$. The left integral has the same bound, and the gamma
+estimate of Lemma 6.1 and the zero sum give $.62$ at every
+$r\ge1$. In the residue at zero the condition used on $\ell$ is
+$1\le d,r\le t$, true here. Thus the residue costs at most
+$3.5\ell+23$. All tails and precision choices are as in that proof.
+
+Use the character expansion and the common absolute coefficient
+bound $\sqrt q/\fx(q)$ in \B, Lemma 7.2. The averaged real
+logarithmic derivative in (7.7) is bounded above by
+$\log X-g+16/(r\fx(q))$. Indeed the Euler average remains
+nonpositive. For $g=2.12$ the conductor and gamma estimate
+in the proof of \W, Lemma 2.1, applies verbatim. For $q\ge3$
+the two equally frequent parities give at most
+$\log X+\log(1.15/(2\pi))-10/23$ by interlacing the two
+digamma sums. For $q=1,2$ its other argument uses just $r\ge100$.
+The pole term, after multiplication by $.62\sqrt{tX}$, costs
+at most $19.84\sqrt t$ by $r\fx(q)\ge X^{3/4}/2$ from \B, (7.5).
+
+The weighted mass of nonunits is at most
+$D'=1.5(\ell/2+1)(\ell+1)<.867\ell^2$ by the partial sums in
+\B, Lemma 7.2. Its deletion and restoration cost at most
+$2D'\sqrt q$. Now $2D'+3.5\ell+23<2.2\ell^2$ and
+$2\log q+35\le4\ell$. This proves the first assertion by the
+same sum over the character slots. For the second use
+$4X/T+2.2L/\sqrt T<.0013$ and $19.84L/\sqrt T<.0093$
+from \eqref{powers}.
+\end{proof}
+
+
+\section{Estimates on the period}
+
+Take the rational $K$ and the major arcs in \B, \S7.4, namely
+\[
+  L\le K\le L+1/16,\qquad Q=\lceil K^2\rceil,\qquad
+  q\le Q,\qquad |\beta|\le\delta_q=2K/(\fx(q)T)
+\]
+at the reduced centers $b/q$ modulo one. Thus $K\le1.005L$,
+$L^2\le Q\le1.02L^2\le690$ and $4KQ^2<T$ by \eqref{powers}.
+The major intervals are disjoint with total length
+$4KQ/T\le4.2L^3/T$. Write
+\[
+  M(\alpha)=\frac{\mu(q)}{\fx(q)(1-e^{-1/T}\ee(\beta))}
+                 \quad\text{on these arcs},\qquad
+  M(\alpha)=0\quad\text{elsewhere}.
+\]
+All pointwise estimates in the proof refer to rational samples
+in interval interiors. All variables in \eqref{pointT} and in our
+arc estimates are at $t=T$.
+
+\begin{lemma}\label{global}
+The following bounds hold in the indicated ranges, with
+$|S|\le D T/L$ on the minor arcs. We have $\int_0^1|S|^2\dd\alpha
+\le C T L$, also valid for the partial sums of $\sum a_T(m)^2$.
+\[
+\begin{array}{c|rrrr}
+\toprule
+ L& A \le & \sqrt{2.7A}\le & D & C\\
+\midrule
+ L\le21.7        &4.61&3.53&1   &.493\\
+ 21.7\le L\le22.5&4.31&3.42&.975&.493\\
+ 22.5\le L       &3.34&3.01&.87 &.494\\
+\bottomrule
+\end{array}
+\]
+On the major arcs we have $|S-M|\le.078 T/L$.
+\end{lemma}
+\begin{proof}
+The additional bounds on $A$ follow by monotonicity and the
+exponential comparisons at $21.7/2,22.5/2$.
+Use the rational lattice search of \B, Lemma 7.5, on the minor
+part. It gives $X\le2.7\sqrt T$ since $2(6.284)/\sqrt3<2.7^2$
+and a nonzero vertical vector has length at least $6.284T$.
+Now $P^2=AX/\sqrt T$. Also $\log(2.7)<1$, so
+\eqref{pointT} gives at most $.3113P+.0093$.
+To this error add the normalized principal bound $L/(\fx(q)r)$.
+Use $\fx(q)\ge q^{9/10}/3$ from the elementary prime factor
+argument of \W, Lemma 2.2.
+\begin{itemize}
+\item For $X\le .2\sqrt T$, the principal bound is at most
+$3/L^{.8}<.26$ if $q>Q$, and $1/(4\pi)<.08$ if $q\le Q$
+since $|\beta|\ge\delta_q$.
+\item For $X\ge .2\sqrt T$ the principal bound is at most
+$78/X^{.9}<.022$ since $X\ge9268$.
+For $X\ge2\sqrt T$ this improves to $.003$.
+\end{itemize}
+Let $A_0,P_0$ be the first two numerical entries in a row and
+$U=21.7,22.5,26$ the respective upper endpoint for $L$.
+Since $X\ge2\sqrt T$ allows $g=2.12$, the three bounds to
+compare with $D$ are
+\[
+\begin{gathered}
+ .26+.0093+.3113\sqrt{.2 A_0},\quad
+ .022+.0093+.3113\sqrt{2 A_0},\\
+ .003+.0093+(.3113-.62\cdot1.12/U)P_0.
+\end{gathered}
+\]
+In every case they are strictly smaller by squaring or substitution.
+
+For the integral use Lemma~\ref{point} at $q=1,\beta=0$, at
+both scales. We have
+\[
+        S_t(0)\le t+19.84\sqrt t+7 L^2\le1.001t
+\]
+since $t\ge2^{30}$ and $L<26$. With $\lambda=\log2$, the
+tangent calculation of \W, Lemma 2.2, gives
+\[
+ a_T(m)^2\le(L+\log\lambda-1/\lambda)a_{T/2}(m)+
+                  a_T(m)/(2\lambda).
+\]
+Both coefficients are positive. Summing and using the identity
+\B, (7.3), gives the upper bound $1.001 T(L+\log\lambda)/2$
+on both quantities, which suffices since $\log\lambda<-.35$.
+
+For $q\le16384$ we have $\fx(q)\ge q/5$ since $30030>16384$
+and $480/2310>1/5$ is the product of $1-1/p$ for the first five
+primes. Thus at a major center and its prescribed offset,
+\[
+        X\le q+4\pi Kq/\fx(q)
+           \le1.02L^2+20\pi(1.005)L<4L^2<2.7\sqrt T .
+\]
+When $q\ge3$ or $r\ge100$, the coefficient of $P$ in
+\eqref{pointT} is at most
+\[
+   .62\frac{\log(4L^2)-2.12}{L}+.0013<.158 ,
+\]
+using monotonicity and $5<\log(4\cdot21.48^2)<7.53$.
+Now $P\le2L^3/\sqrt T<.429$. In the other case $X<200$,
+so use $.3113P+.0093$ with $P<.01\sqrt{200}$.
+Passing to the periodic model adds at most $2L/T<.0001$
+by the geometric bound in \B, Lemma 7.8, since $|z|/T<1/2$.
+Both estimates give the asserted $.078$.
+\end{proof}
+
+By the cubic inequality of \B, Lemma 7.8, it follows that
+\begin{equation}\label{cubic}
+ |S^3-M^3|\le d_0(T/L)|S|^2
+                +{\bf1}_{\rm major}\,2.5(.078T/L)^3
+\end{equation}
+with $d_0=D$, since $4.5(.078)<.87$.
+The integral of the second term is below $.005T^2$.
+
+
+\section{The two parts of each interval}
+
+For every squarefree $q\le16384$ take the intervals
+\[
+              \alpha=b/q+\beta\pmod1,\qquad|\beta|\le 1/T
+\]
+at all reduced fractions of denominator $q$. Write $I_{q,i}$ for
+the union of the inner parts $|\beta|\le 1/(4T)$ and $I_{q,o}$
+for the remaining, outer parts. The center zero is included at
+$q=1$, with its two pieces joined by periodicity.
+The intervals are disjoint since $2\cdot16384^2<2^{31}$.
+They can intersect a major arc only at the same center because
+$1+2K<54$ and $54\cdot690\cdot16384<2^{31}$.
+On the inner parts $r<2$, and on the outer parts $1.86<r<6.4$.
+Thus $X\le6.4\cdot16384<2.7\sqrt T$ throughout.
+
+\begin{lemma}\label{saved}
+For each such $q$,
+\[
+ \int_{I_{q,i}} |S|^2\dd\alpha\ge .315T/\fx(q),\qquad
+ \int_{I_{q,o}} |S|^2\dd\alpha\ge .125T/\fx(q).
+\]
+\end{lemma}
+\begin{proof}
+At a common offset use the signed sum \W, (3.1).
+In fact the sum of $\mu(q)\ee(bm/q)$ over unit numerators
+is one if $m$ is a unit and $1-p$ at $m=p^j$ with $p\mid q$
+by the prime factorization. Only prime powers contribute.
+Hence
+\[
+ \left|\mu(q)\sum_{b\bmod q,\ (b,q)=1} S(b/q+\beta)-S(\beta)\right|
+             \le \sum_{p\mid q}p(L+1)\le q(L+1)
+\]
+by the one-prime partial sums of \W, Lemma 3.1.
+For $S(\beta)$ itself use \eqref{pointT} with $q=1$,
+$X=r<6.4$, so $\log X-1<1$ and $P<.01\sqrt{6.4}$.
+The normalized error is at most $.011$. Since
+\[
+       6.4(.011/21.48+16384\cdot27/2^{31})<.005 ,
+\]
+the signed sum has modulus at least $.995 T/r$. The sum of
+squared moduli at this offset is therefore at least
+$(.995T/r)^2/\fx(q)$.
+
+Integrate in $\beta$. The integral of $T^2/r^2$ on the inner
+interval divided by $T$ is $\arctan(\pi/2)/\pi$, between $.319$
+and $.32$. For example write $\arctan(\pi/2)=\pi/4+\arctan x$,
+$x=(\pi-2)/(\pi+2)$, and use the bounds $x-x^3/3$ and
+$x-x^3/3+x^5/5$ by integrating the finite geometric bounds for
+$1/(1+x^2)$. On the full interval this ratio is
+$\arctan(2\pi)/\pi\ge1/2-1/(2\pi^2)>.449$. Multiplication of
+$.319$ and $.449-.32$ by $.995^2$ proves the two inequalities.
+\end{proof}
+
+For integers $x\ge3$ our cumulative estimate is
+\begin{equation}\label{harmonic}
+ H(x)=\sum_{q\le x}\frac{\mu(q)^2}{\fx(q)}
+              \ge\log x+1.02-8/x .
+\end{equation}
+Here are details of the harmonic argument for squarefree
+denominators. For rational $y>0$ let
+\[
+ H_J(y)=
+  \sum_{\substack{1\le m\le y\\p^2\nmid m\ (p\in J)}}
+          \frac1m\prod_{p\mid m,\ p\in J}\frac p{p-1},
+ \qquad \Delta_p f(y)=f(y/p)-f(y/p^2)
+\]
+for a finite set of primes $J$. Adjoining a new $p$ adds
+$\Delta_p H_J(y)/(p(p-1))$, by separating multiples of $p$
+and $p^2$, of masses $H_J(y/p)/p$ and $H_J(y/p^2)/p^2$.
+This difference is nonnegative. Adjoin 2 and 3 first, then
+all remaining primes through $x$. Thus for $F=H_\varnothing$,
+\[
+ H(x)\ge F(x)+\tfrac12\Delta_2 F(x)+
+          \tfrac16\Delta_3 F(x)+\tfrac1{12}\Delta_2\Delta_3 F(x).
+\]
+By trapezoids $F(x)\ge\log x+1/2$ at integers.
+For $0<a\le b$ rational, $F(b)-F(a)$ differs from $\log(b/a)$
+by at most $1/a$. For the upper bound allow $1/a$ for the first
+summand and integrate $1/t$ for the others. For the lower bound
+integrate from $\lfloor a\rfloor+1$ to $\lfloor b\rfloor+1$
+and use $\log(1+1/a)\le1/a$.
+Consequently $\Delta_p F(y)$ differs from $\log p$ by at most
+$p^2/y$. The mixed term costs at most $(18+36)/(12x)$.
+Adding the errors gives $8/x$, and
+$.5+(\log 2)/2+(\log3)/6>1.02$. This proves \eqref{harmonic}.
+
+\begin{lemma}\label{bands}
+Use consecutive bands of denominators ending at the $x$ of
+each row, beginning at 1. The number $h$ bounds $H(x)$ from
+below. On the inner and outer parts of the intervals for the
+squarefree denominators of the row, \eqref{cubic} holds with
+$d_0$ equal to $d_i,d_o$, respectively.
+\[
+\begin{array}{rr|rr|rr|rr|rr}
+\toprule
+ x & h & a_i & a_o & E_i&E_o&B_i&B_o&d_i&d_o\\
+\midrule
+32   &4.23&4.2&5.4&.015&.024&0&0&.07&.11\\
+64   &5.05&4.9&6.1&.019&.033&0&.08&.09&.15\\
+128  &5.80&5.6&6.8&.026&.049&0&.08&.12&.23\\
+256  &6.53&6.3&7.5&.037&.073&.08&.08&.17&.33\\
+450  &7.11&6.9&8.0&.052&.102&.08&.08&.24&.36\\
+625  &7.44&7.2&8.3&.062&.123&.233&.126&.30&.36\\
+1024 &7.94&7.7&8.8&.083&.167&.208&.112&.36&.36\\
+2048 &8.64&8.4&9.5&.127&.255&.127&.069&.36&.36\\
+4096 &9.33&9.1&10.2&.193&.390&.064&.035&.36&.43\\
+8192 &10.02&9.8&10.9&.295&.593&.032&.018&.36&.62\\
+16384&10.72&10.4&11.6&.445&.900&.016&.009&.47&.91\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Use \eqref{harmonic}, checking $e^{h-1.02+8/x}<x$.
+For $j=i,o$ put $m_j=2,6.4$ respectively.
+Then $e^{a_j}>m_j x$ and
+\[
+  \left(\frac{.62}{21.48}(a_j-2.12)+.0013\right)
+                    .01\sqrt{m_j x}+.0093\le E_j
+\]
+by the series of \S1 and squaring. Thus $E_j$ bounds
+\eqref{pointT} for $q\ge3$. At $q=1,2$ use $g=1$,
+$X\le12.8$ and $\log X<2.6$, giving at most $.015$.
+On the major part use
+$d_j\ge4.5\min(.078,E_j+.0001)$ by the geometric estimate,
+checking only through the row ending at 1024 since $Q\le690$.
+
+On the minor part $B_j$ is an upper bound for $L/(\fx(q)r)$.
+A zero indicates that all samples there are major, since
+$q\le128<8K$ on those inner parts or $q\le32<2K$ on those
+outer parts. For $q\le Q$ use $.08$ as before. For $q>Q$
+we have $q>450$ and the bound
+\[
+       \frac{5L}{qr}\le\frac1r\min(.233,130/q)
+\]
+since $q>L^2$ and $5/L<.233$. Insert $r\ge1$ or $r\ge1.86$
+and the smallest $q$ in the row. The table has $E_j+B_j\le d_j$
+whenever a minor sample is possible, as required.
+\end{proof}
+
+
+\section{The deduction and the count}
+
+For a given $D$ from Lemma~\ref{global} write
+$w_{j,k}=\max(0,D-d_j)$ using the entries of row $k$ in
+Lemma~\ref{bands}, $j=i,o$, and append $w_{j,12}=0$.
+Each list is nonincreasing, so
+\[
+   \sum_{k=1}^{11} w_{j,k}(H(x_k)-H(x_{k-1}))
+     \ge \sum_{k=1}^{11}(w_{j,k}-w_{j,k+1})h_k=:G_j ,
+\]
+where $x_0=0$ and $H(0)=0$. In the three ranges of
+Lemma~\ref{global} direct substitution gives
+\[
+\begin{array}{c|rrr}
+D&1&.975&.87\\ \hline
+G_i&8.6400&8.3720&7.2464\\
+G_o&7.5972&7.3292&6.2316
+\end{array}
+\]
+In particular the last outer interval gets no credit when
+$D=.87$. Take the smaller of $D$ and $d_j$ in \eqref{cubic}
+on the indicated intervals. Relative to using $D$ everywhere,
+the saving in the integral is at least the sum of the integrated
+energies times $w_{j,k}T/L$. By Lemma~\ref{saved} this gives
+\begin{equation}\label{charged}
+ \frac1{T^2}\int_0^1|S^3-M^3|\dd\alpha
+        \le D C+.005-\frac{.315G_i+.125G_o}{U}
+\end{equation}
+with $U=21.7,22.5,26$, respectively.
+
+The real part of the model coefficient at $N$ exceeds $.3506T^2$.
+For clarity we check the smaller cutoff in the argument of \W,
+\S4. By \B, Lemma 7.7, it suffices for the singular sum to use
+the all-negative assignment at the odd primes. Both odd sums
+have cutoff $Y\ge230$, since $Q\ge461$. For the primes $3,5,7$
+we have the full product $.68359375$. When a prime $11\le p\le43$
+is added, the coefficient of the subtracted $(p-1)^{-2}$ is the
+previous sum at cutoff $\lfloor Y/p\rfloor\ge5$ by \B, (7.10).
+As all lower sums are nonnegative, adding primes decreases the
+sum at any fixed cutoff. Thus this coefficient is at most
+$(3/4)(15/16)<.705$, by just 3 and 5, even if their positive
+pair is absent. The reciprocals $(p-1)^{-2}$ over
+$11,13,17,19,23,29,31,37,41,43$ sum to less than $.031$,
+and all further odd primes cost at most $1/88$ by the telescoping
+bound on $1/(4j^2)$ from $j=23$. Each sum therefore exceeds
+$.68359375-.705(.031)-1/88>.65$.
+
+As in \B, Lemma 7.9, extending each periodic integral gives
+$(N+1)(N+2)e^{-2}/2$ times the corresponding term of the
+singular sum. Each radius $\delta_q<1/10$ and $e^{-1/(2T)}>.99$,
+so the tail estimate there costs at most
+$(1.02/864+64(1.02)(L/T)^2)T^2<.0012T^2$.
+This proves the claim since $2.60/2.71829^2-.0012>.3506$.
+
+\begin{proof}[Proof of Theorem~\ref{short}]
+By \B, (7.4), the coefficient at $N$ in $S^3$ counts triples of
+prime powers with their weights. The possible prime bases of
+proper powers are at most
+\[
+         (48/210)\sqrt N+52\le .23\sqrt N ,
+\]
+by using the 48 unit classes modulo 210 and four exceptional
+primes. For each base the total weight is at most $\log N$.
+For a fixed coordinate the remaining sum is bounded by the
+sum of squares in Lemma~\ref{global} via $2xy\le x^2+y^2$.
+Allowing three positions, the cost of all proper powers,
+divided by $T^2$, is below
+\[
+         3(.494)(1.415)(1+.7/21)(.01)(.23)<.0051 .
+\]
+Thus by \eqref{charged}, summing over ordered triples of primes,
+\[
+ \frac{e^{-2}}{T^2}\sum_{p_1+p_2+p_3=N}\log p_1\log p_2\log p_3
+    >.3506-D C-.005+\frac{.315G_i+.125G_o}{U}-.0051>.0166
+\]
+in each of the three rows. Twice applying the arithmetic and
+geometric mean inequality as in \W, \S4 gives
+\[
+ \log p_1\log p_2\log p_3\le (\log(N/3))^3<(.665\,l(N))^3 ,
+\]
+since $l(N)\le38$ and $.6932-1.09/38<.665$.
+Now $10(2.71828)^2(.0166)>4(.665)^3$ and $4T^2=N^2$,
+which proves the claimed count.
+
+The proof uses the uniform names and rational mesh estimates of
+\B, \S\S3 and 7.1. All added partition points are rational and
+the sums in \eqref{harmonic} are finite rational sums. Each
+range for $L$ gives the same strict numerical conclusion.
+For fixed range the subcases in the minor estimate and in the
+character proof yield common weak inequalities on uniform names,
+so the prefix induction of \B, \S3 applies to the lists of
+samples and slots. In particular no choices of analytic
+witnesses must be made at all samples at once. Both premise
+and result involve only numbers and hence the argument returns
+to $\IS$ by \B, Lemma 8.1.
+\end{proof}
+\end{document}
+

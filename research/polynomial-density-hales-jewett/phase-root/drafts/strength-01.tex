@@ -1,0 +1,399 @@
+\section{An explicit improvement away from balance}\label{pr:improve}
+
+To apply the preceding obstruction we need to detect Fourier
+mass on the smaller cube. We first show that near equality
+in the size comparison forces exactly the kind of mass that
+the cubic test limits. All arguments of this section are
+finite.
+
+\begin{theorem}\label{pr:gain}
+Let $d\ge2$, $K,M\ge1$, and $0<\kappa\le 1/8$ rational.
+Write $w=2^d$, $t=1/w$, $\lambda=2t-1$. Take the least
+integer $k\ge 2d$ satisfying
+\[
+             2^k\ge 4096 w^3 k^d/\kappa^2.
+\]
+Set
+\[
+  p=k^d,\qquad e=\frac{\kappa^2}{4096w^4p^3},
+  \qquad r=\lceil 1024 k w^2/e\rceil .
+\]
+Use $R=128r$, $J=R^{3d+1}$, $L=M\lceil K/M\rceil$
+and $t_i=(4R^2)^{i-1}$ for $1\le i\le J$.
+Let $w_h$ be the size probabilities of
+Theorem~\ref{pr:distribution} with these parameters, so
+a uniform interval index and then a uniform integer in the
+interval determine the size after multiplication by $L$.
+For the dimension take
+\begin{equation}\label{pr:gain-size}
+ \begin{split}
+ v&=4kLt_J,\qquad s=v^d,\qquad
+ \xi=2^{-4s}/r^2,\\
+ q&=\lceil 2^{2s+1}/\xi\rceil,\qquad
+ n_0=v(1+4dq^2).
+ \end{split}
+\end{equation}
+For every $n\ge n_0$ and every position subgroup, if
+$A\subseteq\Omega_n$ has density $b$ with
+$u=b(1-b)\ge\kappa$ and $|1-2b|\ge\kappa$, then
+\begin{equation}\label{pr:gain-ineq}
+  \sum_h w_h \E_{|B|=h} C_B(A)>
+                 b^2+\big(\lambda+1/(100r)\big)u .
+\end{equation}
+This assertion also holds in elementary arithmetic with
+exponentiation.
+\end{theorem}
+
+\subsection{Recovering the mask on a small chart}
+
+We give the finite stability calculation first. Take $k$
+as in Theorem~\ref{pr:gain}. The nonempty supports of
+size at most $d$ on $[k]$ number at most $p$ since each
+can be padded to a $d$-tuple. Let $X_I$ be random unit
+complex numbers on those supports, independent given
+some finite data $\mathcal D$. Write $z_I$ for their
+conditional means. Put
+\[
+       X(A)=\prod_{\varnothing\ne I\subseteq A,\ |I|\le d}X_I
+                                  \qquad(A\subseteq[k]).
+\]
+The law of the data and of the individual factors may be
+arbitrary. We use $\sigma_I(U)$ for the sign $(-1)$ to the
+power of the coefficient at $I$ of $q_U$.
+
+\begin{lemma}\label{pr:recover}
+Suppose that for each nonempty $A\subseteq[k]$,
+\begin{equation}\label{pr:real}
+          \Rea\E X(A)\le\lambda+e,\qquad
+          \E(\operatorname{Im}X(A))^2\le e.
+\end{equation}
+For any $\mathcal D$-measurable $m_I\ge |z_I|$ we have
+\begin{equation}\label{pr:fourier}
+ \E\sum_{\dim U=d}
+       \prod_I \frac{m_I+\sigma_I(U)\Rea z_I}{2}
+                       \ge 1-\frac{\kappa^2}{64w}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Round $X_I$ to $\sigma_I\in\{1,-1\}$ by the sign of its
+real part, using $1$ at zero. Multiplicative inversion
+gives $X_I=\prod_{A\subseteq I}X(A)^{(-1)^{|I|-|A|}}$
+by cancellation. For unit numbers the magnitude of the
+imaginary part of a product is at most the sum of those
+of the factors, by telescoping against the conjugate
+product. Thus
+\[
+    \E(1-\sigma_I\Rea X_I)\le
+    \E(\operatorname{Im}X_I)^2\le w^2 e .
+\]
+The rounded product $\sigma(A)=\prod_{I\subseteq A}\sigma_I$
+over the available supports consequently has
+$\E(\sigma(A)-\Rea X(A))\le p^2 w^2 e$. Indeed its
+absolute difference from the real part is half the
+squared distance between the two products. Bound this
+square by $p$ times the sum of the individual squared
+distances.
+
+Write $\sigma(A)=(-1)^{q(\ind_A)}$ for the corresponding
+Boolean polynomial. On the whole site set or on the
+complement of any one support $I$, the expected uniform
+mean of the sign over subsets is at most
+\[
+        \lambda+(1+p^2w^2)e+2^{1+d-k}.
+\]
+Here the last term allows for the empty set. On either
+site set the least such mean for a deterministic mask
+is $\lambda$, by Theorem~\ref{pw:sharp} with the empty
+set included. By Proposition~\ref{pw:gap} the excess
+is at least $1/w$ unless the restriction has full rank.
+Consequently failure of full rank on any one specified
+site set of these kinds has probability at most
+\[
+          \zeta=2w^3p^2 e+2w^2\,2^{-k}.
+\]
+
+For a given $I$, resample only $X_I$ independently
+under its conditional law, obtaining sign $\sigma'_I$.
+The distribution of the complete list of factors is
+preserved. If both masks have full rank, and the
+restriction to the complement of $I$ has full rank,
+then $\sigma_I=\sigma'_I$. To check this, represent
+a mask in \eqref{pw:full} by its columns in
+$\mathbb F_2^d$. The coefficient at any support of
+size at most $d$ is one exactly when its columns are
+independent. Indeed summing the values of the polynomial
+over all subsets of this support gives that coefficient
+modulo two. The number of nonzero sums is
+$2^{|I|}-2^{|I|-\mathrm{rank}}$ for support $I$.
+Choose a basis of $d$ columns outside $I$. Both masks
+have that basis since they agree away from coefficient
+$I$. Coordinates of every other column relative to it
+are read by replacing one basis column at a time.
+No such test uses coefficient $I$, as at least one
+outside basis column remains. Thus all coordinates
+agree, proving the claim.
+
+The probability of a changed sign is therefore at most
+$3\zeta$. Conditional independence gives
+\[
+       \E(1-\sigma_I\Rea z_I)
+           =\E(1-\sigma_I\Rea X'_I)\le w^2e+6\zeta .
+\]
+For every realized full-rank mask, the corresponding
+product in \eqref{pr:fourier} is at least
+$\prod_I\max(0,\sigma_I\Rea z_I)$ since
+$m_I\ge|z_I|$. Every other term is nonnegative.
+The loss from one in expectation is at most
+\[
+       \zeta + p(w^2e+6\zeta)
+        \le 15 w^3 p^3 e+14p w^2\,2^{-k}
+        \le\kappa^2/(64w)
+\]
+by the choices of $k,e$. This proves the lemma.
+\end{proof}
+
+\subsection{Reading every entry of the matrix}
+
+Use the kernel $F(x,y)=(\ind_A(x)-b)(\ind_A(y)-b)$,
+of mean diagonal $u$. Apply the permutation average of
+\S\ref{pr:window}. On the $v$ chosen sites take
+the smaller cube $W_v$ and let $Q$ denote $F_v$ read
+by repeating each bit on its support. In particular
+every prescribed interior word, with a uniform injection
+and common exterior, has individual mean of its indicator
+within $\xi$ of $b$ by Lemma~\ref{pr:restriction} and
+\eqref{pr:gain-size}. The corresponding diagonal entry
+of $Q$ differs from $u$ by at most $\xi$.
+
+\begin{lemma}\label{pr:allentries}
+There is a random list of positive semidefinite two-by-two
+matrices $L_I$ of trace two, indexed by the supports on
+the $v$ sites, and a number $u'$ with $|u'-u|\le2\xi$
+such that for all words $x,y\in W_v$,
+\begin{equation}\label{pr:entries}
+       \left|Q(x,y)-u'\E\prod_I L_I(x_I,y_I)\right|\le\xi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the functional $\Phi$ from \S\ref{pr:window}, of
+mass $u$. At each support take the four effects $P_z/2$,
+the two effects $E_{00}/2,E_{11}/2$ and the same $P_*$
+as before. These sum to the identity. To insert $E_{01}$
+use the score $2z$ on the first four outcomes and zero
+otherwise. Use its conjugate for $E_{10}$. To insert
+$E_{ii}$ use score two at the corresponding new outcome
+and zero otherwise. The conditional matrix of the four
+means given any other supports is positive semidefinite
+of trace at most one, by testing a local outer product
+and the projection $D$. Hence all its entries have
+modulus at most one.
+
+Repeat Lemma~\ref{pr:measure} on the $v$ sites, now
+with four scores per support and $4d q^2$ steps.
+The initial score bounds are two, the replaced bounds
+one. Each product expectation changes by at most
+$2^s/q$ since there are at most $s$ supports and
+the successive costs are at most $2^{s-1}/q,
+2^{s-2}/q,\ldots$. The same finite reserve works for
+all the entries. Write $T_I$ for the conditional matrix.
+Before replacement the product expectation multiplied
+by $u\,2^{o(v)}$ is exactly $Q(x,y)$, by insertion of
+the matrix units with no restriction off the $v$ sites.
+Thus the error after multiplication is at most
+$2^{2s}/q\le\xi$.
+
+Give the outcome measure weight
+$u\,2^{o(v)}\prod_I(\tr T_I/2)$, of total mass $u'$.
+By averaging the diagonal approximations over $W_v$
+we have $|u'-u|\le2\xi$. This mass is positive since
+$u\ge\kappa$. Divide by $u'$ and on the positive-weight
+outcomes set $L_I=2T_I/\tr T_I$.
+Zero trace in a positive matrix forces all entries
+to vanish, so no contribution was lost. This gives
+\eqref{pr:entries}.
+\end{proof}
+
+\subsection{Choosing blocks and applying the cubic test}
+
+\begin{proof}[Proof of Theorem~\ref{pr:gain}]
+Use the random matrices of Lemma~\ref{pr:allentries}.
+Independently given that list round each $L_I(0,1)$
+to a unit number $Y_I$ with that conditional mean, by
+the rational chord construction of Theorem~\ref{pa:finite}.
+This is possible by positivity and trace two. On the $v$
+sites put
+\[
+          Y(S)=\prod_{\varnothing\ne I\subseteq S,\ |I|\le d}Y_I .
+\]
+For each fixed nonempty $S$ of size $h$, average
+\eqref{pr:entries} at words with constants zero and one
+inside $S$, using uniform common bits on the remaining
+supports. Off $S$ the averaged diagonal factors are one.
+The actual comparison differs by at most $\xi$ from
+the one with uniform physical exterior on $n$ sites,
+by Lemma~\ref{pr:restriction}. Therefore
+\[
+   \left|u'\E Y(S)-\E_h F(x^0,x^1)\right|\le2\xi .
+\]
+Each individual endpoint has probability of membership
+within $\xi$ of $b$, so
+\begin{equation}\label{pr:unround}
+  \left|u\Rea\E Y(S)
+    -\left(\E_{|B|=h} C_B(A)-b^2\right)\right|\le 6\xi .
+\end{equation}
+
+Suppose \eqref{pr:gain-ineq} fails. Let $a_i$ be the real
+mean of $Y(S)$ under the size law at interval $i$,
+including the randomness in $Y$. By \eqref{pr:unround}
+the average of $a_i$ is at most
+$\lambda+1/(100r)+6\xi/u\le\lambda+1/(8r)$.
+Lemma~\ref{pa:negative} at $R=128r$ gives
+\[
+       \E_i(a_i-\lambda)_+\le1/(8r)+18/R<1/(2r).
+\]
+Keep the indices with $a_i\le\lambda+1/r$. In their
+original order these number at least $J/2\ge r^{3d+1}$
+and satisfy the required separation at $r$.
+Use the last half, in the sense of \eqref{pa:real},
+of this retained list. Its length $j_0$ is at least
+$J/4$. For a uniform index from it, with the usual
+size and subset sampling, Theorem~\ref{pa:sign} gives
+\begin{equation}\label{pr:oneunion}
+     \E(\operatorname{Im}Y(S))^2\le160 w^2/r .
+\end{equation}
+
+Now choose $k$ independent uniform indices from these
+$j_0$ indices, with the corresponding independent sizes.
+On the $v$ sites choose disjoint labeled blocks $B_i$
+of those sizes uniformly, independently of the outcomes
+of the matrix and rounding experiments. This is possible
+since their total size is at most $2kLt_J$. For nonempty
+$A_0\subseteq[k]$ let $B(A_0)$ be the union of the
+blocks indexed by $A_0$. We claim
+\begin{equation}\label{pr:allunions}
+  \Rea\E Y(B(A_0))\le\lambda+e,\qquad
+     \E(\operatorname{Im}Y(B(A_0)))^2\le e .
+\end{equation}
+The largest index drawn in $A_0$ has probabilities
+at most $k/j_0$ per index. Using its block alone,
+breaking ties by the first occurrence, thus gives
+upper bounds $\lambda+1/r$ and $160kw^2/r$ by
+\eqref{pr:oneunion}. The probability of a tie among
+any of the indices is at most $k^2/(2j_0)$. On distinct
+indices, condition also on the sizes of the other
+blocks. With largest interval starting at $T$, their
+total size in $A_0$, divided by $L$, is at most
+$2kT/(4R^2)$. Translation by this amount changes the
+uniform integer interval law by total variation at
+most $k/(2R^2)$. Both the original block and the union
+are uniform subsets given their sizes. Thus for either
+bounded test the cost of the change to the union is
+at most $k^2/j_0+k/R^2$. The choices of $r,R,J$
+give \eqref{pr:allunions}.
+
+Group the physical supports contained in $B([k])$
+according to the nonempty set $D$ of blocks met, writing
+$\mathcal G_D$ for the group of supports with this set.
+Take
+\[
+ X_D=\prod_{I\in\mathcal G_D}Y_I,\quad
+ z_D=\prod_{I\in\mathcal G_D}L_I(0,1),\quad
+ m_D=\frac12\sum_{a=0,1}\prod_{I\in\mathcal G_D} L_I(a,a).
+\]
+Conditional on the list of matrices and blocks the
+$X_D$ are independent with means $z_D$. Positivity and
+the arithmetic-geometric mean inequality give
+$m_D\ge |z_D|$. By \eqref{pr:allunions} the phase
+$X(A_0)=Y(B(A_0))$ satisfies \eqref{pr:real}. We can
+therefore apply Lemma~\ref{pr:recover}.
+
+To see the meaning of \eqref{pr:fourier}, independently
+sample a Boolean chart $f$ as follows, conditional on the
+blocks. Embed the $v$ sites uniformly in $[n]$. At a word
+$x\in W_k$ put the bit $x_D$ at every orbit of each
+support in $\mathcal G_D$. On every other support within
+the $v$ sites use one fair common bit for all its orbits.
+Use independent fair bits on the remaining physical
+orbits. The exterior choices are independent and are
+used for every word of the chart. Let $f(x)$ be the
+indicator of membership in the given family. Put
+$g=f-b$. The mean of $f$ at each word differs from
+$b$ by at most $\xi$. Its centered product matrix,
+averaged over this experiment and the blocks, differs
+entrywise by at most $\xi$ from
+\[
+     u'\E\prod_D \prod_{I\in\mathcal G_D}
+                            L_I(x_D,y_D)
+\]
+by \eqref{pr:entries}, since every omitted support supplies
+its average diagonal one. For a full-rank mask $q_U$
+multiply by its character at $x$ and $y$ and average
+over two independent uniform words. Each factor for
+$D$ becomes
+$(m_D+\sigma_D(U)\Rea z_D)/2$, by the four bit pairs.
+The actual left side is the expected squared Fourier
+coefficient of $g$. There are at most $2^p$ masks, so
+\eqref{pr:fourier} implies
+\[
+ \E(Pg)^2\ge (u-2\xi)(1-\kappa^2/(64w))-2^p\xi
+                   >u(1-\kappa^2/(16w)).
+\]
+Here $(2^p+2)\xi\le u\kappa^2/(100w)$ by
+\eqref{pr:gain-size}, $s\ge p$ and the definition of $r$.
+This contradicts Corollary~\ref{pr:loss}, with its mean
+error there taken as $\xi$. Thus the proposed upper bound
+on the count is impossible.
+
+For the arithmetic claim the search for $k$ is bounded
+by $64(d+\lceil1/\kappa\rceil)^2$. Indeed, writing
+$z=d+\lceil1/\kappa\rceil$, the base-two logarithm of
+the right side of the defining inequality there is at
+most $12+3d+d(6+2z)+2z\le64z^2$. Subsequent bounds
+use a fixed number of exponentiations. For example
+$J$ is a power, $t_J$ one further power and $2^s$
+one further exponential after computing $v^d$. The
+scores in Lemma~\ref{pr:allentries} use denominator
+eight instead of four. The normalization and chord
+operations take a fixed number of rational operations
+on table entries and products, with all products of
+length bounded by the size of a finite table. As in
+\S\ref{pr:efa}, products or factorials of denominator
+bounds may be used at each of these finitely many
+operations on whole tables. Squared distances, the
+sign tests, the graph components in Lemma~\ref{pr:fourth}
+and the enumeration of all subspaces are bounded tests.
+One may clear every square root by its sign and squaring
+or simply use the squared Cauchy inequalities. The
+induction in Theorem~\ref{pa:sign} uses exactly the
+bounded version given there. This proves the asserted
+uniformity.
+\end{proof}
+
+\begin{corollary}\label{pr:third}
+In the ordered and symmetric binary square, for every
+$K,M\ge1$, every family of density at least
+\[
+                           \frac13-10^{-26}
+\]
+has a legal pair with size at least $K$ divisible by $M$,
+as soon as $n\ge n_0$ in \eqref{pr:gain-size} with
+$d=2$ and $\kappa=1/8$.
+\end{corollary}
+\begin{proof}
+Here $k=35$ and
+$r=70\,741\,805\,036\,994\,560\,000\,000<10^{23}$.
+The comparison for $k$ follows by checking $34,35$
+and using that $2^k/k^2$ is increasing at $k\ge4$.
+If necessary pass to a subfamily of size
+$\lceil(1/3-10^{-26})|\Omega_n|\rceil$. Its density
+$b$ is between $1/3-10^{-26}$ and $3/8$ since $n\ge 5$
+and there are at least $n$ orbit bits. It meets both
+conditions at $\kappa=1/8$. Dividing the right side
+of \eqref{pr:gain-ineq} by $b$ gives
+\[
+         (3b-1)/2+(1-b)/(100r)>0.
+\]
+This follows from $1-b\ge5/8$ and $r<10^{23}$.
+A positive expectation gives a successful pair at a
+size of the indicated kind.
+\end{proof}

@@ -1,0 +1,291 @@
+"""Check the combined paper, derivation files and reading links (standard library).
+
+PDF construction and page rendering are separate. The tables here are bound
+to both files. No proof inference is accepted on the basis of a shared label.
+"""
+import ast
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+import check_r32
+from check_r32 import destination, text, rows, sha, names
+from release_text import ROOT, require, reject
+from check_density_history import BASE
+from check_density_history import RETIRED, old_bytes, safe
+from protocol_a import OPTIONS
+
+V = ROOT / 'verification'
+V43 = V / 'r43'
+PRINT = V43 / 'print'
+R = ROOT / 'releases/v1.39.0'
+H = ROOT / 'research/polynomial-density-hales-jewett'
+U = H / 'unified'
+FU = H / 'finite-uniform'
+E = V / 'evidence/v1.39.0.json'
+BINARY = H / 'join/drafts/02/ordered-squares.tex'
+ARTICLE = R / 'density.tex'
+DIGEST = '2b28763a74f79646a5406fb5da88cdff15749de2ae29c03f9f9924b997a9a519'
+ARTICLE_LIST = {34: 'ordered-squares', 35: 'four-fillings', 36: 'quadratic', 37: 'polynomial'}
+
+
+def content(b):
+    return sha256(b).hexdigest()
+
+
+def table(folder, manifest, archived=None):
+    found = {}
+    for line in text(manifest).splitlines():
+        h, p = line.split('  ', 1)
+        file = folder / safe(p)
+        if archived:
+            first = archived / (p + '.txt')
+            if first.exists():
+                file = first
+        require(p not in found and sha(file) == h, 'digest ' + p)
+        found[p] = h
+    require(names(folder) == set(found) | {'SHA256SUMS'}, 'unrecorded file')
+    return found
+
+
+def bound():
+    archive = V43 / 'bound'
+    old = table(FU, archive / 'SHA256SUMS', archive)
+    now = table(FU, FU / 'SHA256SUMS')
+    changed = {p for p in now if now[p] != old[p]}
+    require(changed == {'LEDGER.md','PROJECT.md','README.md','checks/README.md'},
+            'changes in the bound notes')
+    for path in changed:
+        s = text(archive / (path + '.txt'))
+        for k in RETIRED:
+            s = re.sub(r'(?<=\]\()(?:\.\./)*' + re.escape(k) + r'(?=[#)])', BASE + k, s)
+        s = s.replace('python3 checks/counts.py |',
+                      'python3 checks/counts.py ../join/drafts/02/ordered-squares.tex |')
+        require(s == text(FU / path), 'bound note change')
+    assembled = (H / 'arity/preamble.tex').read_bytes() + b''.join(
+        (FU / (f+'.tex')).read_bytes() for f in 'opening logic meter application lifting'.split())
+    require(content(assembled) == DIGEST == sha(FU / 'regressive.tex')
+            == sha(FU / 'drafts/04/regressive.tex'), 'original bound')
+    print(len(old), 'files in the earlier handoff. Four changes of paths or invocation.')
+    print('Reassembled the original bound and checked its last draft.')
+
+
+def check_map(src, path):
+    lines = src.decode('utf8').splitlines()
+    end = 0
+    seen = set()
+    for row in rows(path):
+        a, b = int(row['start']), int(row['end'])
+        require(end < a <= b <= len(lines) and not any(lines[end:a-1]), 'uncovered text')
+        fragment = '\n'.join(lines[a-1:b]) + '\n'
+        require(content(fragment.encode()) == row['sha256'], 'passage')
+        seen.add(row['origin'])
+        end = b
+    require(end == len(lines), 'end of paper')
+    return seen
+
+
+def run_assembly(path, root, out):
+    proc = subprocess.run([sys.executable, *OPTIONS, str(path / 'assemble.py'),
+                           '--root', str(root), '--out', str(out)],
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    require(proc.returncode == 0, proc.stdout.decode('utf8', 'replace')[-1200:])
+    for file in ('sources.sha256', 'ranges.tsv'):
+        require((out / file).read_bytes() == (path / file).read_bytes(), 'assembly ' + file)
+    result = (out / 'density.tex').read_bytes()
+    check_map(result, path / 'ranges.tsv')
+    return result
+
+
+def drafts():
+    result = ['version\tlines\ttex\tranges\tinputs']
+    with TemporaryDirectory() as work:
+        d = Path(work)
+        root = d / 'source'
+        for f in RETIRED:
+            if f.endswith('.tex'):
+                (root / f).parent.mkdir(parents=True, exist_ok=True)
+                (root / f).write_bytes(old_bytes(f))
+        for x in (U / 'sources.sha256').read_text('utf8').splitlines():
+            h, key = x.split('  ', 1)
+            if key.startswith(('research/', 'verification/')):
+                f = root / safe(key)
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes((ROOT / key).read_bytes())
+                require(sha(f) == h, 'working inputs')
+        for i in ('01', '02', '03', '04', '05', '06', '07', '08', 'release'):
+            folder = U if i == 'release' else U / 'drafts' / i
+            b = run_assembly(folder, ROOT if i == 'release' else root, d / i)
+            result.append('\t'.join((i, str(len(b.splitlines())), content(b),
+                                     sha(folder/'ranges.tsv'), sha(folder/'sources.sha256'))))
+        require(b == ARTICLE.read_bytes(), 'last assembly')
+    return '\n'.join(result) + '\n'
+
+
+def original_labels(x):
+    return [(k, i) for i, line in enumerate(x.splitlines(), 1)
+            for k in re.findall(r'\\label\{([^{}]+)\}', line)]
+
+
+def guide():
+    # Exact navigation points in the old proofs or locations of new specializations.
+    seen = {r['label']:r for r in rows(PRINT / 'labels.tsv')}
+    result = ['article\told_label\told_line\tnew_label\tnew_number\tnew_page\tnew_line']
+    def add(book, key, number, new):
+        z = seen[new]
+        result.append('\t'.join((book,key,str(number),new,z['print_number'],z['page'],z['line'])))
+    replace = {
+        'hj:more': 'co:applications', 'hj:many': 'co:unweighted', 'hj:disjoint': 'fu:successive',
+        'hj:two': 'fu:triples', 'aj:target': 'co:fillings', 'pr:blocks': 'co:fillings',
+        'four:count': 'co:unweighted', 'four:frequency':'co:unweighted',
+        'aj:recurrence':'co:unweighted', 'thm:finite':'co:sz', 'cor:group':'co:sz',
+        'prop:boxes':'co:converse', 'prop:recurrence':'co:lower'
+    }
+    for n, stem in ARTICLE_LIST.items():
+        labs = original_labels(old_bytes(f'releases/v1.{n-4}.0/{stem}.tex').decode('utf8'))
+        printed = [(r['label'],int(r['line'])) for r in rows(V/f'r{n}/print/labels.tsv')
+                   if r['article'] == stem]
+        require(sorted(labs) == sorted(printed), 'original labels ' + stem)
+        for k, number in labs:
+            if n in {34,37} or k in replace:
+                add(stem,k,number,replace.get(k,k))
+    for k, number in original_labels(old_bytes('releases/v1.0.0/sz.tex').decode('utf8')):
+        if k in replace or k in seen and seen[k]['print_number'].startswith('I.'):
+            add('sz',k,number,replace.get(k,k))
+    for k, number in original_labels(text(FU/'regressive.tex')):
+        add('regressive',k,number,k)
+    return '\n'.join(result) + '\n'
+
+
+def proof():
+    inv = table(U, U / 'SHA256SUMS')
+    s = ARTICLE.read_bytes()
+    kinds = check_map(s, U / 'ranges.tsv')
+    require({'ordered-squares','four-fillings','polynomial','regressive','sz',
+             'directions.tex','applications.tex','consequences.tex'} <= kinds,
+            'sources of proof')
+    require(text(V43/'drafts.tsv') == drafts(), 'working versions')
+    versions = {r['tex'] for r in rows(V43/'drafts.tsv')}
+    for name in ('applications','joins','binary'):
+        note = text(U / 'reviews' / (name + '.md'))
+        digests = set(re.findall(r'\b[a-f0-9]{64}\b', note))
+        require(len(note)>5000 and digests <= versions | {sha(U/'drafts/06/assemble.py')},
+                'review versions ' + name)
+    reject('passage', check_map, b'!' + s, U / 'ranges.tsv')
+    t = s.decode('utf8')
+    require(t.count(r'\begin{document}') == t.count(r'\end{document}') == 1 and
+            not re.search(r'\\(?:include|input|externaldocument)\b|\{R3[4-7]\}', t),
+            'external proof')
+    require(text(V43/'crosswalk.tsv') == guide(), 'old and new theorem numbers')
+    cross = rows(V43 / 'crosswalk.tsv')
+    counts = Counter(r['article'] for r in cross)
+    require(counts['regressive'] == 18 and counts['ordered-squares'] == 113
+            and counts['polynomial'] == 709, 'anchor coverage')
+    expected = [ast.literal_eval(node.value) for node in ast.walk(ast.parse(text(FU/'checks/counts.py')))
+                if isinstance(node, ast.Assign) and any(isinstance(target,ast.Name)
+                and target.id == 'expected' for target in node.targets)]
+    here = {(int(r['old_line']),r['old_label']) for r in cross
+            if r['article']=='ordered-squares' and r['old_label']==r['new_label']}
+    require(len(expected)==1 and len(expected[0])==33 and set(expected[0]) <= here, '33 anchors')
+    print(len(inv),'working inputs. Recreated eight drafts and the final source.')
+    print(len(cross),'references across versions, including all 33 requested binary proof anchors.')
+    print('Checked',len(rows(U/'ranges.tsv')),'passages. Rejected altered text.')
+
+
+def print_check(b, lab, web, counts):
+    n = counts[R / 'density.pdf']
+    require(b['article']=='density' and b['tex']==sha(ARTICLE) and
+            b['pdf']==sha(R/'density.pdf') and int(b['pages'])==n, 'print files')
+    src = text(ARTICLE)
+    byname = {r['label']:r for r in lab}
+    require(len(byname)==len(lab)==int(b['labels']) and
+            sorted(original_labels(src)) == sorted((k,int(r['line'])) for k,r in byname.items())
+            and all(1 <= int(r['page']) <= n and r['target'] for r in lab), 'source labels')
+    require(all(k in byname for k in re.findall(r'\\(?:eq)?ref\{([^{}]+)\}',src)), 'unbound label')
+    jumps = rows(PRINT/'jumps.tsv')
+    require(len(jumps)==int(b['jumps']) and all(1 <= int(r['page']) <= n and
+            r['target'] for r in jumps), 'internal links')
+    require(len(web)==int(b['urls'])==3 and len({r['url'] for r in web})==3 and
+            all(1 <= int(r['page']) <= n and r['url'] in src for r in web), 'web references')
+    images = rows(PRINT/'pages.tsv')
+    require([int(x['page']) for x in images]==list(range(1,n+1)) and
+            len({x['rgb'] for x in images})==n and
+            all(re.fullmatch(r'[a-f0-9]{64}', x['rgb']) for x in images + [b]), 'rendered pages')
+    minima = [min(int(x[key]) for x in images) for key in ('left','top','right','bottom')]
+    require(min(minima) >= 12 and ','.join(map(str,minima)) == b['margins'], 'rendered margins')
+
+
+def navigation():
+    current = text(V/'papers.md')
+    counts = {}
+    for title,n,pages in [('Articles',85,3966),('Earlier editions retained for comparison',2,306)]:
+        section = current.split('## '+title+'\n',1)[1].split('\n## ',1)[0]
+        here = {}
+        for r in section.splitlines():
+            if r.startswith('| ['):
+                name = re.search(r'\]\(\.\./(releases/[^)]+\.pdf)\)',r).group(1)
+                here[ROOT/name] = int(r.split('|')[3])
+        require(len(here)==n and sum(here.values())==pages and not counts.keys() & here.keys(),
+                'page counts')
+        counts.update(here)
+    b, = rows(PRINT/'build.tsv')
+    lab, web = rows(PRINT/'labels.tsv'), rows(PRINT/'urls.tsv')
+    print_check(b,lab,web,counts)
+    reject('source labels',print_check,b,[dict(lab[0],line='0')]+lab[1:],web,counts)
+    reject('web references',print_check,b,lab,web[:-1],counts)
+    print(b['pages'],'pages,',b['labels'],'labels,',b['jumps'],'internal links,',
+          b['urls'],'web annotations. Rejected wrong source line and incomplete list.')
+    check_r32.THIS = E
+    symbols = {'-1','5',"E'",'X','Z','n+1','u^{-1}y','v','x','y','z','z-w'}
+    docs = local = fragments = math = extra = pinned = 0
+    for doc in sorted(ROOT.rglob('*.md')):
+        if '.git' in doc.parts or '__pycache__' in doc.parts:
+            continue
+        docs += 1
+        for i,line in enumerate(text(doc).splitlines(),1):
+            for uri in re.findall(r'\]\(([^()\s]+)\)',line):
+                if uri.startswith(BASE) and uri[len(BASE):].split('#')[0] in RETIRED:
+                    key,_,frag = uri[len(BASE):].partition('#')
+                    b = old_bytes(key)
+                    if frag:
+                        if key.endswith('.tex'):
+                            require(re.fullmatch(r'L\d+(?:-L\d+)?',frag) and
+                                    all(0 < int(x) <= len(b.splitlines()) for x in re.findall(r'\d+',frag)),
+                                    'pinned source reference')
+                        else:
+                            require(re.fullmatch(r'page=[1-9]\d*',frag),'pinned PDF')
+                    pinned += 1
+                if uri.startswith(('https:','http:','mailto:')):
+                    continue
+                if uri in symbols and not (doc.parent/uri).exists():
+                    math+=1
+                    continue
+                if (doc==H/'bridge-energy/conditioning.md' and
+                    uri in ('a',"a'") and ('u[j]('+uri+')') in line):
+                    extra+=1
+                    continue
+                try:
+                    destination(doc,uri,counts)
+                except (ValueError,KeyError) as exc:
+                    raise ValueError(f'{doc.relative_to(ROOT)} {i} {uri} {exc}') from exc
+                local+=1
+                fragments+='#' in uri
+    print(docs,'Markdown documents,',local,'local destinations,',fragments,
+          'fragments,',pinned,'pinned predecessor references.')
+    require((math,extra)==(81,6) and local>24500 and docs>1447 and fragments>=1800
+            and pinned>20,'navigation')
+    reject('outside repository',destination,ROOT/'README.md','../README.md',counts)
+    reject('bad line',destination,ROOT/'README.md','README.md#L0',counts)
+    reject('heading',destination,ROOT/'README.md','README.md#missing-heading-r43',counts)
+    print('Rejected out-of-tree link, invalid line and missing heading.')
+
+
+if __name__ == '__main__':
+    require(__debug__ and sys.version_info >= (3,11), 'use Python 3.11+ with assertions')
+    bound()
+    proof()
+    navigation()

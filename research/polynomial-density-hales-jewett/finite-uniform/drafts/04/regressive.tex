@@ -1,0 +1,2237 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.31in,textheight=8.94in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amssymb,mathtools,lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\D}{\mathbb D}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ml}{\left\langle}
+\newcommand{\mr}{\right\rangle}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\arE}{\mathbb E}
+\newcommand{\arC}{\mathbb C}
+\newcommand{\arT}{\mathbb R/\mathbb Z}
+\newcommand{\arN}{\mathbb N}
+\newcommand{\arZ}{\mathbb Z}
+\newcommand{\arSym}{\operatorname{Sym}}
+\newcommand{\artr}{\operatorname{tr}}
+\newcommand{\are}{\mathrm e_0}
+\newcommand{\arPr}{\mathbb P}
+\newcommand{\arim}{\operatorname{im}}
+\newcommand{\arord}{\operatorname{ord}}
+
+\setlength{\emergencystretch}{2.4em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\title[A regressive bound for binary squares]{A regressive Ramsey bound for square changes\\ in dense binary arrays}
+\date{17 December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We bound the dimension for a zero-to-one principal square
+change on a common exterior at any positive density in
+the ordered and symmetric binary cubes. The bound is
+a single regressive Ramsey number of arity $514$, with
+a linear dependence of its size argument on the reciprocal
+density and the required block size after rounding.
+We prove a finite arithmetic cutoff rule, account for the
+numerical operations in the binary square argument of
+Peano Proofs v1.30.0 and include the lifting to prescribed
+multiples. Peano arithmetic proves the bound. Its magnitude
+precludes practical evaluation.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{The bound}
+
+An ordered binary array of size $N$ has independent uniform
+entries at all $N^2$ positions. In the symmetric cube there
+is one independent uniform entry per unordered pair and
+one per diagonal position. Write $R_k(s)$ for the following
+regressive Ramsey number. It is the least positive $N$ such
+that every coloring of the $k$-subsets of $\{1,\ldots,N\}$
+using integer colors from zero through one less than the
+minimum of the subset has an $s$-set on which the color
+depends only on that minimum.
+
+\begin{theorem}\label{fu:bound}
+Suppose $0<\delta\le1$ is rational and $M,K_0\ge1$ are
+integers. Put
+\[
+ p=\lceil 1/\delta\rceil,\qquad h=M\lceil K_0/M\rceil,
+ \qquad B=2^{40},\qquad
+ N_0=R_{514}\big(2^{64B}+2p+h+20B+100\big).
+\]
+For every $N\ge N_0$, each family of density at least
+$\delta$ in either cube contains two arrays that agree
+outside $I\times I$. On this square one array is identically
+zero and the other identically one. Here
+\[
+              I\subseteq\{1,\ldots,N\},\qquad
+              K_0\le |I|\le N_0,\qquad M\mid |I|.
+\]
+PA proves this assertion with free parameters, including
+existence of the indicated number.
+\end{theorem}
+
+For the binary square case of density Hales--Jewett one
+can take $h=1$. The problem is treated in \cite{R34}.
+Its proof in arithmetic supplies the estimates we use.
+We obtain the particular numerical bound by reading
+that proof with finite quantifier ranges selected by
+one coloring. The combinatorial function in the bound
+is independent of the square problem. Its availability
+for a fixed arity is proved separately. We do not claim
+a primitive recursive estimate or an efficient procedure
+to find the square.
+
+\section{Regressive colorings and arithmetic cutoffs}\label{fu:logic}
+
+Write $[N]=\{1,\ldots,N\}$. Put $R_k(s)$ equal to the least $N$
+with the following property, for $k\ge2$. Whenever
+$c:\binom{[N]}k\longrightarrow\N$ satisfies
+$0\le c(X)<\min X$, there is an $s$-element set $H\subset[N]$
+such that
+\[
+       X,Y\in\binom Hk,\quad \min X=\min Y
+                 \quad\Longrightarrow\quad c(X)=c(Y).
+\]
+These are the regressive Ramsey numbers, in the convention of
+positive vertices and colors starting at zero. We use the property
+only at a fixed arity. We give a proof of its availability at
+the end of this section.
+
+\subsection{The arithmetic to be read on a finite list}
+
+Here are precise size conventions for this section. Use numbers
+starting at zero. The basic vocabulary consists of the constants
+$0,1$, addition, multiplication, truncated subtraction, $x\mapsto
+2^x$, equality and strict order. Use ordinary arithmetic with these
+operations, including the defining equations for exponentiation
+and subtraction and number induction. A bounded quantifier has
+the form $\forall u<v$ or $\exists u<v$ with a term bound not
+involving $u$. It is permitted to have arbitrary formulas within
+bounded quantifiers.
+
+A line has \emph{rank} at most $r$ if each branch of its formula
+uses at most $r$ unbounded quantifiers. Term depth, bounded
+quantifiers and Boolean operations do not increase this rank.
+We use $\neg,\to$ as basic connectives, and allow the other
+binary Boolean connectives. Use only $B$ variable names, where
+$B\ge16$. We ask that a line's expression tree, including terms,
+have height at most $B$ with leaves of height zero. We use ordinary
+first-order proof, allowing formulas with free number variables.
+For definiteness take propositional tautologies, universal
+instantiation, the axiom
+\[
+   \forall x(A\to C)\ \longrightarrow\ (A\to\forall xC),
+                       \qquad x\notin{\rm FV}(A),
+\]
+and the following open schemes. For equality take $t=t$
+and $s=t\to(A(s)\to A(t))$, with capture-free term substitution
+for a number variable, as also required for universal
+instantiation. Take
+\[
+ \forall x<t\,A\ \longleftrightarrow\ \forall x(x<t\to A),
+ \qquad
+ \exists x<t\,A\ \longleftrightarrow\ \exists x(x<t\wedge A).
+\]
+Use the successor axioms (nonzero, injective, and every nonzero
+number has a predecessor), the defining recursions for addition,
+multiplication, truncated subtraction and powers of two,
+$x<y\leftrightarrow\exists z\,(x+z+1=y)$, and induction
+with free parameters. Write $x+1$ for successor. In a bounded
+quantifier the bounding term and the formula are the two subtrees.
+
+Use implication elimination and universal generalization.
+Existential quantification is dual under negation.
+Capture-free renaming of variables is allowed.
+Axioms and schemes are introduced with their displayed free
+variables, subject to the same validity rule as all other lines.
+These rules require no inference that replaces equivalent
+sentences inside arbitrary larger expressions.
+
+\begin{theorem}\label{fu:reflection}
+Let $1\le r\le B$, and use a proof in the preceding arithmetic in
+which every line has rank at most $r$, with the variable and
+height bounds $B$. Suppose its conclusion is
+$\exists z\,P(\bar x,z)$ with a bounded formula $P$, possibly
+including parameters $\bar x$ as free variables. Put
+\[
+       s(B,n)=2^{64B}+n+20B+100.
+\]
+For every $0\le x_j\le n$ there is a witness
+\[
+                    z\le R_{r+2}(s(B,n)).
+\]
+The implication from the finite coloring property at a proposed
+$N$ to a witness at most $N$ has a proof in PA, including for
+numerical proof codes with the displayed bounds. The number of
+lines is unrestricted.
+\end{theorem}
+
+A bounded terminal formula can, in particular, test every
+assignment to an exterior and all internal bits of a cube of
+dimension supplied by the putative witness. Its bounded
+quantifiers will be read literally, even for bounds much larger
+than $N$.
+
+\subsection{Recording an arithmetic question}
+
+For a list of $r+1$ positive integers $y_1<\cdots<y_{r+1}$,
+read the first unbounded quantifier on each branch as ranging over
+$[0,y_1)$, the second over $[0,y_2)$, and so on. For one extra
+test we allow a simultaneous universal closure over all free
+variables at the head of a formula, consuming just one slot. It
+ranges over all assignments with every entry in $[0,y_1)$. All
+other unbounded quantifiers in this test use the remaining slots.
+Ordinary truth tables, arithmetic operations and bounded
+quantifiers are literal for these tests. The levels assigned to
+two subtrees start at the same slot. Unused terminal slots may be
+ignored.
+
+For each formula under consideration include also this closure.
+The number of formulas and closures is at most
+\[
+                        C=2^{\,2^{2B+4}} .
+\]
+Indeed use a padded binary tree of height $B$ and at most $8B+32$
+node symbols (including variables, quantifier choices with their
+bound-variable index, and padding). Double the count for the
+closure test. The same bound holds if one discards the trees
+that fail the grammatical tests. The truth bits of all these
+tests, on all assignments to the $B$ variables from $[0,m)$,
+thus fit into $Cm^B$ bits for $m\ge1$. No simultaneous bound
+on the lengths of the calculations giving those bits is needed.
+They are finite. For example evaluating all terms on inputs
+below $v\ge2$ costs, in value, at most $B+1$ iterations of
+$u\mapsto 2^{2u}$ starting at $v$. Applying this estimate along
+the at most $B$ nested bounded quantifiers, starting beyond
+the largest input and cutoff, bounds all assignments in the
+evaluation by a finite iteration of the same function.
+Enumeration and evaluation on finite trees with these bounds
+are number calculations in PA.
+
+For $x\ge1$ set $h(x)=\lfloor x^{1/4}\rfloor$. Let $m(x)$ be the
+largest positive $m$ with $2^{Cm^B}\le h(x)$, or zero if there
+is none. On a tuple $(x,y_1,\ldots,y_{r+1})$ of increasing positive
+integers let the last part of its color be the list of these
+truth bits at $m=m(x)$, regarded as a number in $[0,h(x))$. Use
+zero in case $m(x)=0$.
+
+We place two small additional coordinates in the color. For
+a positive integer $u$ put $\ell(u)=\lfloor\log_2 u\rfloor$.
+For nonnegative integers $v,w$, write $D_x(v,w)$ for the
+largest bit position at which $v,w$ differ, truncated above at
+$h(x)$, using $h(x)+1$ in case of equality. Positions start at
+zero. The additional coordinates are
+\[
+          D_x(y_1,y_2),\qquad D_x(\ell(y_1),\ell(y_2)).
+\]
+For $h(x)\ge4$ use mixed radix ordering of the three coordinates,
+beginning at zero. The number of possible values is at most
+$h(x)(h(x)+2)^2\le h(x)^4\le x$. For $h(x)<4$ give the tuple
+color zero. This is a regressive coloring. The small coordinates
+will make the list of bits long enough at a later minimum.
+
+\begin{lemma}\label{fu:spacing}
+Let $H$ be a set with the required constancy for this coloring.
+For three consecutive members $x<y<z$ of $H$ with
+$x\ge2^{64B}$, provided at least $r+3$ elements of $H$ follow
+$z$, one has
+\[
+      z\ge 2^{\,2^{h(x)}},\qquad m(z)\ge x .
+\]
+\end{lemma}
+\begin{proof}
+Use the first four elements following $x$. Every pair among
+these can occupy the first two slots after $x$, padding the
+remaining $r-1$ slots from the tail. Three distinct integers
+cannot all have a common pairwise highest differing bit. Two
+would agree at that bit. Thus the first coordinate on all
+the pairs is $h(x)$. The second coordinate is either $h(x)$
+or $h(x)+1$, since a common value below $h(x)$ would likewise
+require three different lengths with that same highest differing
+bit.
+
+If the second coordinate gave equality, the four integers would
+all have length index $\ell(y)$. Now use $y$ as the minimum and
+the three following integers for pairs. All their bit differences
+are below $h(y)$ since $h(y)>\ell(y)$ for $y\ge2^{64B}$.
+The same three-pair test gives a contradiction. Consequently
+the length indices of $y,z$ differ at a bit of position at
+least $h(x)$. The larger is at least $2^{h(x)}$, as claimed.
+
+For the numerical comparison write $j=\ell(x)\ge64B$. We have
+\[
+ h(x)-2\ \ge\ 2^{\lfloor j/4\rfloor}-2
+       \ \ge\ 2^{2B+4}+B(j+1).
+\]
+The latter bound follows first at $j=64B,\ldots,64B+3$,
+then by doubling the power term every four steps.
+Hence $\log_2 h(z)\ge 2^{h(x)-2}\ge Cx^B$.
+The lower bound for $m(z)$ follows.
+\end{proof}
+
+\subsection{Validity on a whole parameter interval}
+
+\begin{proof}[Proof of Theorem~\ref{fu:reflection}]
+Take $H$ of the indicated size and discard its first
+$2^{64B}+n$ elements. Number the rest from zero, writing
+them $u_0,u_1,\ldots$. Set $T=2B+r+8$ and choose
+\[
+            a_i=u_{4i},\qquad b_i=u_{4i+2}
+                          \qquad(0\le i\le T).
+\]
+The extra $20B+100$ entries suffice, including the tails
+required by Lemma~\ref{fu:spacing}. In particular $m(b_i)\ge a_i$
+and $a_{i+1}>2^{2a_i}$. The bit equality at minimum $b_i$
+has the following exact implication.
+
+For an assignment of all free variables of $A$ below $a_i$,
+the cut truth of $A$ is the same on every increasing list of
+$r+1$ entries chosen among $a_{i+1},\ldots,a_T$. This includes
+the closure test with no free variables. Indeed insert the
+chosen list after $b_i$. All its bits on these assignments were
+recorded at this minimum. Write $[A]_i$ for this truth value
+when $i+r+1\le T$. If an assignment is already below $a_i$
+we can also evaluate it at any later eligible $j$ and obtain
+the same answer, by using a common tail.
+
+Call a formula $A$ valid when $[A]_1$ holds at \emph{every}
+assignment below $a_1$. It then holds at every assignment
+below $a_i$ for $1\le i\le T-r-1$, using $[A]_i$ there.
+In fact apply the stability just proved to the closure
+test at minimum $b_0$. Its first cutoff can be $a_1$ or
+$a_i$, and all remaining cutoffs may follow $a_i$.
+When its first cutoff is $a_1$, each of its instances is
+true by validity and stability at $b_1$. When the first
+cutoff is $a_i$, its instances give precisely the asserted
+larger range. This argument establishes validity at later
+parameters using one extra bit test. Holding a single
+earlier assignment fixed would not suffice for generalization.
+
+We check the proof rules with this interpretation.
+Propositional rules use a common tail, and implication
+elimination may set any unused free variables to zero.
+Generalization from $A$ to $\forall x A$ uses the preceding
+extension of validity to $a_2$. Use $a_2$ for the first
+cutoff of $\forall x A$ at parameters below $a_1$. The
+distributive axiom for $\forall$ uses the stability of the
+formula not containing $x$ between a tail starting at $a_2$
+and one starting at $a_3$. The analogous negated rules and
+renamings follow directly.
+
+Every term of height at most $B$ at assignments below $a_1$
+has value below $a_{B+2}$ by the spacing of the $a_i$.
+For universal instantiation evaluate the universal with first
+cutoff $a_{B+2}$, and the term instance using the following
+cutoffs. Literal substitution with the remaining cutoffs is
+valid by evaluation of the expression tree. The instance's
+truth is independent of these later cutoffs by stability
+at $b_1$. The same argument applies to a bounding term
+in the definition of a bounded quantifier. Equality rules
+are literal. All quantifier-free arithmetic axioms hold,
+and a witness for the predecessor of a nonzero number below
+$a_1$ may already be taken below $a_1$. An order witness
+for a strict inequality between such numbers can likewise
+be taken there.
+
+For induction take parameters below $a_1$ and evaluate
+the two universals in
+\[
+  A(0)\ \wedge\ \forall x\big(A(x)\to A(x+1)\big)
+                  \quad\longrightarrow\quad \forall x\,A(x)
+\]
+with first cutoff $a_2$. Use the same tail after $a_2$ for
+$A(0)$, by stability. Finite induction on $x<a_2$ with this
+one fixed table of truth values proves the implication. In
+particular no separate tail is spent for each successor.
+
+Thus finite induction on the lines establishes validity.
+At inputs $\bar x\le n$ we obtain the indicated witness
+below $a_2\le N$, and the bounded terminal formula is true
+in ordinary arithmetic. All arguments about satisfaction
+used only the finite evaluation procedure and the color
+identity. The induction over a coded proof is on validity
+for that procedure, without a truth predicate for unrestricted
+arithmetic. This proves the implication in PA.
+\end{proof}
+
+\subsection{An example of the witness rule}
+
+Take a code for a finite list starting at $x$ and applying
+$u\mapsto 2^u$ exactly $m$ times. For example code its
+length, a common binary field width and the concatenation
+of the padded entries using elementary pairing. The
+predicate $P(x,m,z)$ saying that $z$ is such a list uses
+only bounded quantifiers. Binary fields are read by
+division with remainder by powers of two. Pairing can use
+$(u+v)^2+u$ for a pair $(u,v)$, whose projections are
+bounded by the code. We can see directly how the universal
+lemma $\forall x\,\forall m\,\exists z\,P(x,m,z)$ works
+in the finite reading.
+
+At a fixed cutoff $a_i$ and $x,m<a_i$, let the desired
+trace be required below $a_{i+1}$. For the initial trace
+the fixed pairing operations fit below a slightly later
+cutoff. With a trace below $a_{i+1}$, computing the last
+exponential, increasing the field width and repacking
+the entire list also fit below a cutoff a fixed number
+of places later. Indeed taking the new field width
+$2^{a_{i+1}}+1$ suffices, and the concatenation has
+at most $(a_i+2)(2^{a_{i+1}}+1)$ bits. Fewer than ten
+further cutoffs suffice for these operations and the
+pairings. Truth of $\exists z\,P(x,m,z)$ for $x,m<a_i$
+does not depend on which later cutoff is used for $z$.
+Thus each longer trace established at the later cutoff
+is available below $a_{i+1}$. Finite induction supplies
+all $m<a_i$ there. The simultaneous closure rule permits
+using the universal lemma again at later parameter levels.
+This example illustrates why a mere bound on the arithmetic
+operations between consecutive cutoffs would be insufficient.
+
+\subsection{Availability of the numerical majorant}
+
+\begin{lemma}\label{fu:total}
+For each fixed $k\ge2$, PA proves that $R_k(s)$ exists for
+all $s$. In particular testing the finite regressive coloring
+property by increasing $N$ defines a recursive function of
+$s$ with that fixed arity.
+\end{lemma}
+\begin{proof}
+If there is no such $N$, the bad colorings on initial
+segments form a finitely branching tree with nodes at
+arbitrarily large levels. On each initial segment select
+the first next node having extensions at arbitrarily large
+levels. A finite partition of an unbounded list of levels
+has an unbounded part, so this can be continued. The
+choices are number recursion with access to the single
+arithmetic test of unbounded extension on finite nodes.
+We obtain an arithmetically defined regressive coloring
+on the positive integers with no required $s$-set.
+
+For any arithmetically given such coloring of arity $j\ge2$
+on an arithmetically given infinite subset, choose an
+increasing list as follows. After appending its next member,
+for each new $(j-1)$-subset $P$ of the prefix choose a
+value below $\min P$ for the color of $P$ with one later
+vertex. Keep infinitely many available later vertices,
+by the finite pigeonhole principle. More explicitly the
+available vertices are the original set above the last
+choice satisfying the finite list of color conditions
+already imposed. Testing infinitude for any such finite
+list is one fixed formula. Taking the first successful
+value for each condition and the first available vertex
+for each next position is therefore number recursion
+with one arithmetic predicate, irrespective of the length
+of the prefix. On the resulting list the color of a
+$j$-set depends just on its first $j-1$ entries. This
+defines a regressive coloring of arity $j-1$ on the same
+list.
+
+Apply this argument $k-1$ times. On the last infinite
+list the original color depends just on the minimum,
+contrary to the choice of the tree. For fixed $k$ this
+is a fixed chain of arithmetic definitions, and all
+recursions and inductions have number predicates. The
+argument makes no assertion of a single PA proof uniform
+in unrestricted $k$. In particular the proof of the
+availability of the majorant need not belong to the
+fragment to which Theorem~\ref{fu:reflection} is applied.
+\end{proof}
+
+\section{A rank count for arithmetic tables}\label{fu:meter}
+
+To apply Theorem~\ref{fu:reflection} we keep track of the
+height of \emph{definitions} and the largest numerical tests
+in the proof. Merely knowing that a particular arithmetical
+sentence has a PA proof would not provide the required bounds.
+Here we give the rules with which we will read the arithmetic
+arguments.
+
+\subsection{Queries and traces}
+
+A table is a family of numbers indexed by finite number data.
+Use programs on natural numbers with increment, decrement with
+zero test, jumps and a halt instruction. Registers have numerical
+contents. A program can also branch on a query of a specified
+predicate of a number. Finite lists, rationals and tuples of
+inputs have numerical codes. A level zero computation has only
+the original numerical data. At level $j$ we have in addition
+the tables $J_1,\ldots,J_j$. Here $J_{j+1}$ tests whether a
+given program with input halts at level $j$. The query includes
+both the program and its input. A name at level $j$ is a total
+program at this level giving the requested table. A test has
+Boolean values. We also use this description relative to given
+tables, allowing queries to predicates on the given data already
+at the initial level. If the given predicates are computable at
+level $a$, the relative levels $j$ are available at $a+j$.
+Indeed substitute simulations for the original queries and, at
+a new halting query, ask about the program with those substitutions.
+
+Here are details of the cost in ordinary arithmetic. Pair
+numbers by $(x+y)^2+x$. For a list of length $l$ use
+$(l,(w,b))$ with binary fields of common width $w\ge1$ and
+$b<2^{lw}$. For $i<l$ its $i$th entry $v<2^w$ is read by
+\[
+       b=q2^{(i+1)w}+v2^{iw}+u,\qquad
+       q\le b,\quad u<2^{iw}.
+\]
+All checks on the format, range and a specified entry are
+bounded formulas. Division with remainder follows by induction
+with the next remainder either increased by one or reset to zero.
+Lists can therefore be appended to, repacking first if necessary.
+One can use the least width and a fixed dummy for malformed
+inputs.
+
+Use a list of instructions with addresses for instructions
+and registers. A program on a single input starts with that
+input in register zero and other registers zero. Its output
+is register zero at halt. Branches may read one register as
+a query code, with a tag in the instruction for the level
+of the predicate. A finite trace is a list of configurations
+(program position and register list) beginning at the indicated
+input, advancing by the prescribed transitions and ending in
+a halt. All unused registers can be omitted beyond the largest
+address in the program, filling a list through that address
+initially. The trace test is bounded, apart from the predicate
+queries themselves. In detail, check the program format and
+addresses, the initial configuration, and for every two
+successive positions of the trace read the instruction at
+the earlier program position. Compare the new position and
+all registers with the specified update, testing the query
+on the stored old value for a branch instruction. Disallow
+an earlier halt. All decoded entries, addresses and ordinals
+of positions have bounds given by the respective codes and
+the register-list length. The program and input, and any proposed
+output, are further parameters. All uses of a lower predicate
+in this test are on number variables read by bounded tests.
+A case split over the allowed tags takes a finite disjunction.
+
+Writing $J_{j+1}$ by existence of a halting trace thus costs
+one more unbounded quantifier on the longest branch. Its
+rank is at most $j+1$. The graph of a level $j$ program,
+including a specified output, has rank at most $j+1$.
+Totality is expressed by a universal input test followed by
+existence of a successful trace. Outputs are unique by
+induction comparing successive positions of two traces.
+
+The following rules apply to the indicated concrete families
+of names. They have their usual content also when the length of
+a finite passage is a number variable.
+\begin{enumerate}
+\item Finite numerical calculation, composition, Boolean tests,
+finite loops and first search proved successful cost no new
+level on already decidable inputs. At each composition
+concatenate the two computations, with a copy of the first
+output for input to the second and new registers as necessary.
+For a loop append one more computation to the previous finite
+list of traces. For an unbounded first search use the same
+proof up to a successful index. These give the trace existence
+proofs by number induction. The same proof applies to a list
+of witnesses for $\forall i<b\,\exists y\,P(i,y)$ when testing
+$P$ is available. In particular a finite maximum can be taken
+even when no bound on the individual witnesses was given.
+\item An unbounded number quantifier on a test at level $j$
+costs at most one level. Ask whether the search for a
+successful input halts, using the complement for a universal
+quantifier. A successful trace contains a successful input,
+and a successful input gives a trace by the preceding rule.
+A simultaneous list of existential variables costs one level
+by packing. The same holds for universals by negation.
+This use of packing is for a block of like quantifiers.
+\item Programs for these operations can use earlier programs
+as numerical parameters. To see the uniformity, execute an
+input program one configuration at a time by the bounded
+transition rule above, branching on the same oracles.
+The data in a configuration are numerical lists, and the
+loop runs to the first halt. For a query asking about an
+execution with given parameters one may always use the code of
+a fixed interpreter together with the parameters as input.
+Coding, decoding and manipulation of finite strings use the
+same finite operations (addition by successive increments,
+multiplication and powering by repeated products or sums,
+and bounded trials). Thus the size of a coded input or program
+is not charged to the expression for its graph.
+\end{enumerate}
+
+\subsection{Rank of the reasoning}
+
+We spell out how we use these rules in a paper argument. They
+permit direct reasoning with tables in the finite interpretation
+of Theorem~\ref{fu:reflection}. A quantified assertion about
+numbers with named tests can itself be retained as the output
+of a Boolean program. This is done one operation at a time
+by the preceding rules. A statement that a name has specified
+properties uses the numerical program index and the tests of
+those properties, including any required totality conditions.
+All statements about programs used in the proof concern such
+specified operations. There is no general instruction to
+produce a program witnessing quantification over arbitrary
+tables.
+
+\begin{lemma}\label{fu:rules}
+Suppose the numerical tests used in an arithmetic argument,
+including tests used in inductions and in constructing auxiliary
+tables, are implemented by the preceding rules through level
+$u\le 480$. Count each unbounded numerical quantifier on
+a test as in rule 2, including quantifiers used to express
+assumptions or conclusions. One can use these rules, ordinary
+number induction on the tests, and classical reasoning with
+them in the finite validity interpretation of
+Theorem~\ref{fu:reflection}, with
+\[
+                   r=512,\qquad B=2^{40}.
+\]
+Here elementary bounded tests, including terminal tests,
+may alternatively be written out with tree height and number
+of variables below $2^{24}$. Numerical arguments can include
+free variables, universally read. Reusing a previously
+verified implication does not add its verification costs again.
+\end{lemma}
+
+\begin{proof}
+Use the graph with output $1$ for a decidable assertion.
+In using a new test verify that its program terminates and
+returns the truth of the defining operation. For Boolean
+operations this is inspection of the traces of the operands.
+For a finite list take the table of the individual traces by
+induction on its length and test the indicated Boolean operation
+on the output list. For an existential test use the two
+implications about a search trace in rule 2. These verifications
+are made \emph{before} replacing each assertion by its test.
+They apply for arbitrary numerical inputs under the stated
+totality assumptions. When a computation requires an extra
+hypothesis on an index, first test the hypothesis and
+return a fixed default on failure. Only the branch having
+that hypothesis uses the successful-search or division
+rule. A hypothesis proved for every index in the current
+argument needs no such test. In particular, for an
+existential test the statement compared with the new output
+bit is an actual existential quantifier on the old output bit.
+
+Here is a more detailed account of local proof costs. All
+lists of inputs use one code. One invocation of a program
+has the existential trace formula of rank at most $u+1$.
+Totality and uniqueness, comparison of two outputs and
+composition use at most an input quantifier, a block for
+proposed traces and outputs, and a block for the resulting
+trace over the transition tests. A comparison of traces
+through an intermediate position uses bounded indices in
+the traces. For loop induction the assertion at length $l$
+is existence of an accumulated trace and a list of the
+first $l$ intermediate results. Local checks on this list
+use bounded indices and reading of subtraces supplied
+in the list. To take one further step, use the totality
+hypothesis at the last input and append its trace by the
+same list rule. If the assertion also records an invariant
+on the entries of the list, the invariant is the already
+available numerical test and one can include its traces.
+Searching up to a witness and checking the converse by
+reading the trace take at most one more witness block.
+In any of the preceding checks there are at most eight
+additional unbounded positions on a branch, allowing
+also for the input, output and code of the interpreter
+and a block for the loop length. Tuple coding can be
+used directly in these checks. Extraction of the fields
+of a supplied tuple is bounded, and existence of a code
+for given entries uses the elementary pairing operations.
+
+There is a small point about the program constants in these
+instructions. One must not take the numerical code of a
+large fixed program as an input automatically below $a_1$.
+Here is a way to use only small syntax. Use registers with
+indices given by variables in the construction rules.
+A one-instruction template has just an opcode and the
+fields for the addresses, branch targets or a query tag.
+Each can be packed by the elementary pair and list rules,
+with existence of the result proved for all given fields.
+For a sequence of instructions use the list append rule.
+For a composition use two disjoint ranges of register names,
+copy the input or intermediate answer, and relocate the
+instruction addresses by addition, replacing the intermediate
+halt by transfer to the next part. Similarly a loop uses an
+exit test, reinitializes scratch registers and jumps back.
+Verification for relocation compares register entries and
+the program position through a trace by number induction.
+These constructions have implications of the form
+\[
+ \text{input code hypotheses}\quad\Longrightarrow\quad
+ \exists e\ \text{(operation code with the stated trace rule)} .
+\]
+An expression with many fixed components can use these
+implications successively. The interpreter itself only
+requires list reads and updates, a finite case dispatch,
+one query branch for each allowed tag, and the loop on
+positions until a halt. List reads and updates are made
+from the increment, decrement and branch templates by the
+finite loops for arithmetic and division described above.
+Alternatively keep an interpreter and its numerical
+arguments as a pair when building new query programs.
+The only fixed fields needed at an elementary construction
+step are the small opcodes, zero and one, and levels through
+$512$. A further fixed integer can be obtained by successive
+doubling and addition of a bit, introducing its value as
+a new number witness at each step.
+
+Apply each trace rule with the new index as a free parameter
+under its construction hypotheses. Discharge it using the
+existential implication when the conclusion no longer
+mentions that index. To carry a list of codes use a single
+tuple witness and append a field at each step. The finite
+record of elementary construction conditions can be checked
+by bounded reads of the fields and of the stored finite
+work for the construction (including all relocations).
+The local trace rules prove the properties used in a
+calculation. For instance, if $D(s)$ certifies the input
+codes in a stored list and $P(s,e)$ the output code, use
+the verified implication
+$D(s)\to\exists e\,P(s,e)$ and a separate line
+$D(s)\wedge P(s,e)\to A(s)$ to obtain $D(s)\to A(s)$.
+The step from those two lines uses existence at the
+next cutoff and the extension of the second implication
+to its whole parameter interval. This does not require
+the witness $e$ to be below the original input cutoff. In particular the existence assertions for
+successive lists are proved as separate lines, without
+nesting an existential for every previous line in the
+current formula. Numerical tables other than programs
+are handled by the same witness convention.
+
+For clarity about proof rules, write temporary assumptions as
+the antecedent of an implication, accumulating their Boolean
+conjunction by rule 1 when needed. An assumption discharged by
+introducing a universally quantified variable uses the extension
+of validity to the next parameter interval in
+Theorem~\ref{fu:reflection}. An existential assumption may
+likewise be used with a fresh witness and discharged when
+the resulting conclusion is independent of it. For example
+the validity of $A\wedge P(x)\to C$, with $x$ absent from
+$A,C$, gives that of $A\wedge\exists x\,P(x)\to C$ by this
+extension. A term instance can be used at a later cutoff as
+in that theorem. A computed instance instead uses a trace
+as witness, then its value as the number variable. For
+induction with fixed hypotheses use their validity off
+the induction variable and the same induction rule on the
+test at the successive inputs. Thus we need only the local
+comparisons of a new numerical test with one defining
+operation, with at most the two immediate operands and
+the stated hypotheses. When replacing one equivalent test
+inside such an operation, use the verified equivalence at
+the indicated arguments. In particular under a quantifier
+one uses a fresh variable and generalizes before using the
+quantified assertion. No rule of substitution into arbitrary
+contexts is needed. These implications and their induction,
+application to a computed input and generalization use
+fewer than eight further unbounded positions above the
+local assertions. This is within the reserve of $32$ even
+including the existential graph tests. One can also read
+the argument conditionally on any specified elementary
+bounded test by leaving that test as a common hypothesis.
+
+We give size details to separate the two bounds in the lemma.
+The bounded transition test above can be built with height
+below $2^{13}$ before inserting lower predicates. A pair
+test has height below $10$ and a list read below $64$
+by the displayed formula. Use one bounded block for the
+program, input, position, two configurations, instruction,
+addresses and their contents (fewer than $64$ individual
+numbers), and bounded scans of addresses and positions.
+Each read can use its own variables as a separate conjunct.
+At most $16$ nested reads suffice even if the input pair,
+configuration pair and instruction fields are unpacked
+separately. The extra tag list has length at most $513$.
+Each insertion of a lower predicate is on a variable, so
+the height through $512$ such steps is below $2^{24}$.
+Keep numerical operations on programs by the graph rule and
+use a parameter for each earlier program index. A new
+operation or connective needs only its own local formulas.
+In particular an arbitrary finite Boolean expression may
+be assembled by repeated binary comparisons. The local
+trace checks use at most the four groups of input, previous
+computations, new computation and verification just listed,
+using one read per field and the graph as a separate formula.
+Even $2^{10}$ nested copies of the height $2^{24}$ tests
+would leave room below $B$, including the bounded terminal
+test. The extra free variables may always be kept as fields
+of one finite list. Newly bound names can be recycled across
+branches. This gives the same variable bound. These are
+bounds for the local rules themselves, independent of
+program lengths and of the number of applications.
+\end{proof}
+
+\subsection{Naming the analytic operations}\label{fu:names}
+
+Use the following charges \emph{above} the level of the input
+names. Multiple families available on the same level may be
+used together. In a chain one adds charges. In parallel one
+takes the maximum. A test using a number-indexed family of
+names takes that family in one program, with the index as
+part of the input.
+
+\begin{enumerate}
+\item A real or complex scalar is given by rational
+approximations at all errors $2^{-k}$. Finite sums and
+products, absolute values, nonnegative square roots,
+and inversion at a promised nonzero input cost zero.
+Use an initial integer upper estimate, a strict lower
+estimate when needed by search in the approximations, and
+error propagation or bisection. A strictly positive real
+is detected by a successful search for an approximation
+larger than its error. Exact comparisons thus cost one
+level. There is no extra level for the dimension of a
+finite system of calculations and comparisons of these
+types. Keep for each computed real an expression in the
+\emph{original} inputs recording only the operations
+along the selected branches. When a new comparison is
+required, the approximating program for its two arguments
+needs no tests of the earlier branches, which are supplied
+in the expressions. Its search therefore uses just the
+original level. Termination on expressions with valid domain
+guards follows by induction on their finite lists of
+operations. This applies also to elimination with pivot
+selection.
+
+Rational series with the explicit geometric tails in
+\cite[\S6]{R34} are operations of cost zero. For root
+phases, bisection at a zero can use the first rational
+bracket of the required length with strictly opposite
+signs. Existence follows there by the addition formula,
+the derivative sign and the endpoint signs. Comparisons
+of the roots in finite groups can use their integer labels.
+In particular no arbitrary real solution to a family of
+equations is taken as a free input.
+
+\item A limit of a Cauchy list with distances given by
+real names costs one level. Ask if there exist two later
+indices at distance strictly greater than a specified
+positive rational. This is a halting test at the next
+level, including when the trial starting index varies.
+Once a suitable index has been found make one further
+approximation. This also treats bounded monotone limits.
+A bounded upper limit of reals costs at most two by
+testing for arbitrarily late visits above rational
+thresholds, or by taking successive monotone limits.
+Here and throughout the application, a tail test is used
+only after proving the indicated boundedness or convergence.
+
+\item Simultaneous compact subsequences of a list of
+uniformly named bounded scalar sequences cost at most
+three. Given the integer bounds, use successive dyadic
+cells as in \cite[\S6]{R34}, retaining the first refinement
+on a finite prefix having arbitrarily late visits. Membership
+in cells costs at most one, and two more quantifiers test
+arbitrarily late visits for \emph{every} finite list of
+conditions in one table. The recursive choices then have
+no further charge. The chosen witnesses give a modulus
+for every coordinate of the limit. If a bound has first to
+be obtained for each coordinate of a bounded sequence, one
+extra level suffices by testing for a strict violation.
+The same three-level operation works for finite alphabets
+and for simultaneous extraction from countably many lists
+separately, by including the list index as an input.
+
+A finite-dimensional compact extremum on a closed numerical
+domain in a bounded box will only be used with a finite
+mesh description. For example, to maximize a norm of a
+matrix on unit vectors, search successively finer grids
+and normalize nearby nonzero vectors. A bound on the matrix
+norm gives explicit errors. Approximate maximizers then
+give an exact maximizer by one compact subsequence, valid
+also when there is a tie. This procedure works for all the
+matrices in a table at once. No successive limiting choices
+of eigenvectors are needed.
+\end{enumerate}
+
+\subsection{Probabilities, including relative tests}\label{fu:prob}
+
+Here are the costs of the rules in \cite[\S10]{R34}. A law
+is named by its consistent scalar probabilities of cylinders
+in finite-alphabet observations. Events have approximations
+by cylinders with given errors in symmetric-difference mass.
+An $L^p$ name uses simple rational cylinder functions with
+given errors in the norm of integer order $p\ge1$. Use a
+table at once for all the orders required. From these names
+masses, distances, norms and integrals of the indicated
+vectors are available at the same level. Finite Boolean
+operations on events cost zero, by subdividing the error.
+Products of any finite length in $L^p$ likewise cost zero
+given the higher norm names used for H\"older. Take integer
+upper estimates for the needed norms, approximate the factors
+and telescope. The finite inequalities used here follow by
+the equal-weight averaging and padding proof in \cite[\S10]{R34}
+and passage to names. Approximating each input at a finer
+precision does not require a new table.
+
+\begin{lemma}\label{fu:lifts}
+The following charges suffice. The charges for using names
+are separate from the quantifiers in assertions about them.
+\begin{enumerate}
+\item[(a)] Countable union or intersection of named events
+costs one level. The same holds for a Cauchy limit of norm
+names or of event names.
+\item[(b)] Consider an arithmetic calculation relative to
+a random predicate given by event names. The events that
+a program of relative level $j$ has specified output cost
+at most $j+1$ above the level of these names. This includes
+branches and input values depending on earlier results.
+One can use a numerical proof of the corresponding tests
+on these events, with an additional allowance of $32$
+levels for local checks of the event interpretation.
+\item[(c)] Conversion between names in $L^p$ and real
+names on the random data costs at most four levels in
+either direction, assuming the indicated finite moments.
+In the latter description the names are given by the events
+of the values of the rational approximations. The integral
+of a nonnegative variable in this description, if finite,
+costs at most four levels. Clipping and rounding a finite
+vector at a prescribed norm error, including the probabilities
+of all the finite outcomes, costs at most eight levels
+on the norm names.
+\item[(d)] For a joint prefix law of two lists, a conditional
+law of the second given the first costs at most eight levels.
+For a given kernel, making a joint law with conditionally
+independent copies costs at most eight levels, including
+conversion of the names of its bounded coordinates if needed.
+All copies at a step are made together.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), the finite unions are Cauchy since the increasing
+masses are bounded. Take their limit by the distance test
+above. Intersections use complements. Inclusion in the
+limit is tested by zero mass of the difference.
+
+For (b), a basic query on a fixed number is a named event.
+For each fixed proposed trace, read the event of obedience
+to its instructions. All arguments of the queries are
+entries of the trace. This takes finite Boolean operations
+on the lower query events. Taking a union over trace codes
+therefore gives the event of a halting query of relative
+level $j+1$ at cost $j+1$ by induction on the fixed levels.
+The same proof treats the specified output. For a total
+program almost surely, these output events are disjoint
+modulo null sets and exhaust the space. Substituting a
+random natural number given by its events into a named
+test takes at most one further level by union over its
+values. One can instead include the calculation giving
+the input in the trace.
+
+For precision about the proof cost, the event of a numerical
+test can be implemented on a constant input, with free
+variables ranging over all number values. The Boolean and
+quantifier rules use event equality and inclusion modulo
+null sets. A countable union has the least upper bound
+property for inclusion, by the finite unions and their
+limit. Intersection with a fixed event commutes with that
+limit. For induction use the intersection of the initial
+event with all the step implications. Its inclusion in the
+event at each index follows by number induction on the
+index, then take the intersection over all indices. This
+is the pointwise rule of \cite[\S10]{R34}. In verifying a
+search or computation rule on events one may compare the
+union over all successful traces with the union over
+successful inputs. The two inclusions follow by restriction
+to the cells of the finite calculations in rule 1, using
+number induction on the length for a loop. In particular
+one does not introduce an independent choice of an infinite
+sample satisfying all the tests.
+
+Here the tests being lifted include the auxiliary tests of
+the numerical calculation. The local trace and proof checks
+in Lemma~\ref{fu:rules} used at most sixteen unbounded positions
+above a program graph. Reading each as one event operation,
+including intersections for universals, costs at most sixteen
+above the cost of the graph. Bounded tests on fixed number
+values use finite Boolean operations. One extra layer
+suffices for a random input tuple, two for the intersections
+in induction, one for testing zero difference, and a
+universal block to make each check on all inputs. With
+these included the allowance of $32$ suffices. If a proof
+is used on events inside a further conditional calculation
+the same allowance may be charged again. There is never
+an iteration of this allowance for each inference of the
+numerical proof. Its numerical levels and local checks are
+interpreted together. The deterministic checks of all
+resulting operations still have the separate reserve in
+Lemma~\ref{fu:rules}.
+
+
+For (c) choose simple approximants to a norm name with
+successive distances at most $2^{-3j}$, $j\ge1$. With
+probability at least $1-2^{-2jp}$ the change at step $j$
+is at most $2^{-j}$. Thus a first index beyond the desired
+precision with all later changes this small exists almost
+surely. The test for each such index is a countable
+intersection, and the test of a specified output is a union
+over possible first indices. On failure one can use the
+constant zero. The exceptional event is null by the tail
+of the geometric series. This gives rational approximations
+almost surely. The norm bounds pass to the limit by the
+nonnegative lower limit inequality, obtained from monotone
+convergence on the tail infima as in \cite[\S10]{R34}.
+
+Conversely, the event that a real with such rational names
+exceeds a threshold uses one union over precision and value.
+Finite computations on these approximations may pack all
+rational answers into the index of that union. In particular
+the same charge works for inequalities for absolute values,
+their powers, and the clipped or excess parts. The increasing
+truncated dyadic sums for a nonnegative integral therefore
+use at most one level for their masses and one more for
+their limit when finite. To approximate in $L^p$ find a
+truncation with strictly small tail by this integral test
+applied to the $p$-th power. One may use the tail
+$|z|^p\ind_{\{|z|>R\}}$ since the strict level tests at
+nonnegative thresholds are again strict comparisons.
+A strict margin can be found by searching the rational
+approximations. Round and approximate the finitely many
+cells by cylinders to errors small enough for the truncated
+range and the number of cells. This uses at most four
+levels. For the stated finite vector replacement first pass
+to random names, then take a common clipping threshold and
+a common mesh as in \cite[\S10]{R34}. Use exact half-open
+cells on the original random data. Their finite joint
+probabilities have the advertised charge. Identical scalar
+rules preserve permutation symmetries and independence
+from additional coordinates.
+
+For (d) the ratio on a finite conditioning cell with zero
+as default costs one level, including the zero test.
+The $L^2$ distance squared between two successive refinements
+is the difference of squared norms, by the finite summation
+identity. Hence the sequence is Cauchy and costs one more
+level to take its limit for all cylinders. Its testing
+identity on cylinders extends to named tests by approximation.
+The limits are bounded by one. They can be read on the base
+data by the two operations of (c) going from norm names to
+rational values. The countable normalization, range and
+summation requirements use at most two more levels, comparison
+and intersection. Use a default Dirac table on their null
+exception. In these last checks the events for a specified
+rational value can still be used, with the default cases
+added by Boolean operations. For the reverse construction
+integrate finite products of the conditional probabilities
+on a cylinder of the base. From random names first obtain
+norm names by (c). All higher moments are available by
+boundedness. These formulas define all prefix probabilities
+of the repeated samples at the same cost.
+
+For use with sections of tests, retain the testing
+identity on finite Boolean combinations of cylinders.
+At a countable union step use finite initial unions on each
+of finitely many such lists. Intersections of the unions
+then increase to their limit. Complements use inclusion
+and exclusion. Monotone convergence here follows by testing
+against a simple minorant reduced by a factor $1-\eta$,
+$0<\eta<1$, on the sets where the increasing function
+dominates that reduced minorant. The sets increase to full
+measure and dyadic approximation gives the identity.
+This proves the formula with any extra indicator from the
+base. A Cauchy name can first be written as the almost
+sure limit along fast approximations by (c). A joint null
+set has null sections almost surely, since its nonnegative
+integral is zero. Thus one can use the corresponding
+sectional calculation by (b). For multiple uses of the
+same identity, the verification at a named union,
+intersection or limit requires just the calculation at
+that stage and the identities on its immediate inputs.
+For a given finite list of copies this is applied to the
+single product table. In particular conditional independence
+on cylinders extends to the tests in this proof without
+creating a new conditional law for each test.
+\end{proof}
+
+In the applications, additional numerical assertions such
+as equality in a stated norm, an upper bound on a probability,
+or convergence of a finite table in probability will be
+charged separately above the names of all objects used.
+One real comparison costs one level. A convergence or
+Cauchy test uses, in addition, a tolerance, a proposed
+threshold and a universal list of later indices. With
+several successive limits allow four levels each, including
+a comparison for each. The same count covers a test for a
+positive lower bound along an unbounded list of indices
+by a positive rational margin followed by the two index
+quantifiers. Whenever a summable exceptional list or a
+common threshold for all entries of a finite tuple is
+used, induction is on the partial sum bound or on the
+finite list of witnesses to these same tests. Its rank is
+covered by Lemma~\ref{fu:rules}.
+
+\section{Applying the count to symmetric squares}\label{fu:read}
+
+The numerical result to which we apply the cutoff argument
+is the following part of the binary square theorem. In this
+section all section numbers attached to named steps or
+equations are those of \cite{R34}. We use the arguments there
+for the estimates. We check the proof of each needed implication
+in the arithmetic of Section~\ref{fu:meter}, including the
+limits and inductions \emph{inside} it. Applying the cutoff
+bound to the statement of the binary square theorem using
+only its final quantifier form would not justify the result.
+
+For $u\ge1$, let $P(u,n)$ say that $n\ge1$ and every family
+of symmetric binary matrices of size $n$, loops included,
+of density at least $1/u$ has two members differing by
+\[
+                  \ind_I\ind_I^{\mathsf T},
+                      \qquad\varnothing\ne I\subseteq[n],
+\]
+with ordinary integer difference. For $u=0$ take $P(0,n)$
+to mean $n=1$.
+
+\begin{proposition}\label{fu:rank}
+The proof of $\exists n\,P(u,n)$ with free $u$ can be made
+with the rules of Lemma~\ref{fu:rules}.
+\end{proposition}
+
+\subsection{Terminal formula and conventions for the check}
+
+Use $m=n(n+1)/2$ bits, numbered starting at zero by
+$i(i+1)/2+j$ for $0\le j\le i<n$. Quantify over integers
+$A<2^{2^m}$ for the family and over $x,y<2^m$ for words.
+For its cardinality use the partial sums of the bits of $A$,
+starting at zero, stored with width $m+1$ below
+$2^{(m+1)(2^m+1)}$. Compare $u$ times the last sum with $2^m$.
+Read bits and partial sums by the bounded division formulas
+above and check successive entries by bounded quantification.
+When the density inequality holds, require some words
+$x,y$ and some nonzero mask below $2^n$. Require both
+membership bits of the family. At $i,j$ require the entries
+of $x,y$ to be respectively zero and one when both mask
+letters are one and identical otherwise. This gives a bounded $P$ within the elementary
+size allowance of Lemma~\ref{fu:rules}. In particular division
+by two in the position formulas is bounded by the undivided
+expression. The formula needs only the four tables (family,
+two words and sums), a mask, indices and the temporary fields
+of a bounded number of reads along any branch. For example
+even a separate block of $100$ bounded variables for each of
+$100$ reads along a branch using the list formulas there
+would fit the allowance. The code for the sums exists by
+successive insertion, using the finite bound on every sum.
+
+Argue for $u\ge1$ under $\forall n\,\neg P(u,n)$. Retain
+this as a common antecedent, closed in $n$ with $u$ a
+free parameter. It has rank one and is available at the
+indicated parameter by the implication and instantiation
+rules. It is never added as a new oracle. Write
+$\delta_0=1/u$. Thus there are symmetric avoiding families
+of density at least $\delta_0$ at every positive size.
+The early reduction to that assertion in \S13 is unnecessary.
+The following is the accounting convention for the proof.
+\begin{itemize}
+\item An allowance of eight above the preceding inputs will
+be called one entry of the count. For instance one entry
+suffices to select a simultaneous compact subsequence and
+read its limits, to make a finite table by calculations
+with comparisons on explicit names, or to take two successive
+scalar limits and compare their results. Each of the eight-level
+operations of Lemma~\ref{fu:lifts} fits one entry.
+We specify the additional entries when an output involves
+several operations. A finite parameter fixed by existential
+elimination is a number. If selected at once over a table
+of requests it requires a program, and we include the
+successful test used to select it. Finite maxima of thresholds
+for simultaneous requests use one such program. Distinguish
+the size of the finite list from the number of kinds of
+successive selections.
+\item The following allowance of $96$ levels is for
+\emph{assertions on} the data, beyond the indicated costs of
+constructing the data and the event interpretations. The
+applications below use at most eight successive asymptotic
+or accuracy tests on any such list. Charge four levels each
+as at the end of Section~\ref{fu:meter}. The order of the
+tests will be specified. Positive margins, finite constants,
+or lower bounds required independently of an index can be
+rational. One can decrease strict margins or increase upper
+bounds first. To include sampling and numerical hypotheses,
+allow $16$ further levels for numerical blocks of parameters
+and witnesses, counting a whole simultaneous list as one,
+$16$ for the name conditions and $16$ for arithmetic
+equalities, inequalities, and inclusions. More explicitly,
+the purely numerical blocks consist of problem parameters,
+finite input structures, bounds and tolerances, lists of
+labels or sites, a proposed rule, a competing assignment,
+a sample or chart, and lists witnessing computations or
+violations. Even one universal and one existential of
+each kind fit the $16$ positions. Finitely bounded choices
+in an input structure use finite loops. A name condition
+tests totality, precision consistency at all pairs of
+indices and required format, normalization or agreement
+at all finite lists. Each takes at most four levels by
+the trace rule, including comparison. They are parallel
+conditions. Domain guards in a calculation with comparisons
+can be tested in the same operation. An assertion about
+a finite law uses these tests and comparisons of finite
+sums. For an event comparison use zero mass of a difference.
+For a norm use the indicated scalar norm name. Thus even
+successive comparison of entries, membership of a cell,
+comparison of its mass and inclusion modulo null sets take
+at most four comparison levels, allowing four times that
+number. The unused $16$ allow a second copy of the purely
+numerical blocks for comparing two systems. These counts
+are on a branch. Conjunctions of hypotheses already written
+as tests, and their use in a conditional implication, are
+Boolean operations. When results of an assertion test are
+themselves to be used as new data, we charge that construction
+separately.
+\item We prove two numerical assertions first, about a
+sampler and an edit rule respectively. Each concludes a
+successful finite search with a rational test and arbitrary
+finite numerical input. A later proof can invoke that
+assertion at any required inputs and run the search with
+no new level. Their auxiliary laws and sequences do not
+become parameters of the later proof. In particular the
+two separate calculations start at zero. For the other
+steps we keep the level already reached even when a
+separate numerical implication could be used instead.
+\end{itemize}
+
+
+\subsection{The sampler in \S11}\label{fu:sample}
+
+We use the lemma on (P3), with no constraints on length
+other than the factorial convention. Its inputs are a finite
+list of coordinates and a positive rational tolerance
+$\epsilon$ which may be taken below one. Here are details of
+the finite search implicit in its proof. They also allow us
+to avoid any quantifier over sequences of finite data.
+
+Restrict $(r,L)$ to a finite rectangle as in \S9. Truncate the
+reference list as in \S11. The order of a finite group and
+its table enter as numbers. For order $d$, twice the exponent
+kills the refinements, by the polar identity evaluated at
+that exponent, so enumeration uses finite residue tables.
+For each datum and each coordinate in the rectangle, use the
+distance of (P3) to this truncated list in maximum norm.
+It is bounded by a fixed constant, for instance $6$.
+Take finitely many sites and the mesh as in \S9, so that
+the total error in the expectation of these distances,
+for each coordinate separately, is less than $\epsilon/16$.
+One may impose this even on the sum over the rectangle.
+Indeed each term is built from a finite list of moments with
+summands bounded by $2^{b_K}$, where $K$ is the greatest
+number of positions in any one summand and
+$b_K=K+\binom K2$. At sample size $p$, a collision in a
+tuple has probability at most $K^2/p$. In two independently
+drawn index tuples, a shared sample index has probability
+at most $K^2/p$ and disjoint tuples use independent
+observations given their indices. Centering each summand
+at its conditional mean gives an expected absolute sampling
+error bounded by
+\[
+              2^{b_K+2}(K/\sqrt p+K^2/p)
+\]
+including the bias from internal collisions. The loop
+correction of \S9 costs at most $5h+2/\sqrt p$ in expected
+maximum entry error at mesh $h$. Off-diagonal pair entries
+cost at most $2h$. Add these costs by telescoping with the
+same product bounds. Products in (P3) and squared differences
+again have finite telescoping bounds. A minimum over the
+truncated list is Lipschitz with constant one in the tested
+vector. This gives rational choices by taking $p$ a square
+large enough and $h$ small enough using these bounds.
+The induced corrected data lie in a finite rational list
+and the \emph{same} distribution on that list works for
+the whole rectangle.
+
+Compute rational approximations to all list distances within
+$\epsilon/16$. Test if a rational mixture of the rectangle
+has every expected approximate distance at most
+$3\epsilon/4$ on this finite list. Such a certificate implies
+the desired bound on every datum by the two error allowances.
+The test is rational linear elimination. In the contrary
+case a rational law on the list has expected approximate
+distance at least $3\epsilon/4$ for every coordinate of the
+rectangle. For example separate the convex hull of the
+rectangle vectors from the lower orthant as in \S5. Minimize
+the squared distance by simplex grids and the compact
+subsequence rule. The nonzero positive part of the
+minimizer minus the upper corner of the orthant, divided
+by its coordinate sum, gives the separating probabilities
+by variation along line segments. Feasibility of the
+resulting weak inequalities gives a rational solution by
+lower and upper bound elimination. This argument uses one
+simultaneous grid limit on numbers, with degree-two
+inequalities for the variation, for each requested input.
+It is only the rational search that is needed to produce
+the law on failure.
+
+Use one entry for these finite calculations and the
+separation proof. If the search fails at all rectangles,
+we now have a numerical sequence of finite laws. Each fixed
+coordinate eventually has probability bounded below by a
+positive rational, independent of that coordinate, of true
+distance greater than $\epsilon/4$. The following counts
+apply to the contradiction to this assertion.
+\begin{enumerate}
+\item Test these bits by a real comparison and take the one
+compact subsequence of all finite bit probabilities
+(one entry). Form the four alternating operations of \S5,
+$\bigcap_b\bigcup_{r\ge b}\bigcap_a\bigcup_{L\ge a}$,
+on this law (one entry). At each step of the selection
+use positive probability of a finite intersection, with
+arbitrarily late choices justified by those unions.
+Choose a finite datum realizing the finite conjunction
+of bits and extract all fixed scalar coordinates, including
+all finite charts in (J) (one entry). The intersection
+induction is on a list of indices in a single mass table.
+The closed distance inequalities at the limiting coordinates
+are the only bit constraints needed.
+\item Charge two entries for the initial upper averages,
+limit comparisons and replacement by phases in \S4.
+For instance each upper average takes at most two levels,
+the two mean moduli on a common subsequence at most three,
+and phase division one. If the upper average vanishes,
+no row extraction is needed. Otherwise take projective
+row ratios as in \S3. For each use of the persistence lemma
+allow \emph{three} entries. The simultaneous inner limits
+for all product lengths $m$ and powers $h$ take three
+levels and the monotone outer limits one. Sampling,
+distances, comparisons with balls and maximal separated
+sublists on the finite supports use one further level.
+For the largest persisting list use exactly the predicate
+of \S6. Its three unbounded tests are existence of the
+rational bounds and length list, universality over the
+requested precision and existence of a sufficiently late
+index with the specified finite list. Include centers in
+the last block. The packing inequalities give a numerical
+bound for the length, so that induction on feasible lengths
+uses this same predicate. The witnesses with increasing
+indices use the supplied tests. Products, inverses and
+nearest indices require at most one more comparison level,
+and fixing their finite tables uses an infinite occurrence
+test or the three-level compact rule. The enlargement
+contradiction uses the same test on the initial sequence,
+since any further successful subsequence would witness that
+test. It requires no iteration by the size of the list.
+\item Between the two applications charge three entries.
+They cover assigning a reference row, limiting label
+proportions and their zero tests, phase choices and the
+limiting block matrix, testing its finite relations, and
+the further simultaneous subsequence in (7) for all
+characters and powers. Each of the three subsequences
+uses at most three levels, with at most a comparison level
+before and after each. The choice of a term of positive
+upper average in (7) uses two more levels and comparison.
+Products defining the pairing need only the $d$-th power
+test and finite exponent lists modulo $d$. The recursions
+on products of rows, sampling lengths and character
+expansions use finite sums or the single tables of limits.
+Now apply the second persistence count to ordinary
+scalar phases.
+\item Charge three entries after that second use. Extract
+the centers, the reference phase, and the final class
+proportions by at most three compact selections with
+the same comparison costs. A test for finite order of
+a named phase uses an integer power and equality with one,
+thus at most two levels. The finite character expansions,
+polar form and quotient in (8) and the proof of (G)
+use these choices. The residual scalar averages (6)
+take two limit operations. The geometric-series estimate
+in \S4 uses a shift length fixed before the averaging
+length. It is an inequality of finite sums followed by
+these scalar limits. No additional distributional limit
+is needed.
+\end{enumerate}
+
+These arguments cover the arbitrary finite charts of (P3).
+In (G) the exponent at a site of block $i$ is
+$\sum_j p_j D_{ij}-D_{ii}$ for block lengths $p_j$.
+Each $p_j$ is a multiple of $r!$. The uniformity of
+the label sums follows from the finite geometric bounds
+for each block separately and a common maximum over the
+given list. For fixed $r$, replacing a length by the sum of
+$m$ lengths uses the partial sums through $mL$ after subtracting
+the Ces\`aro limit. These are $o(L)$ uniformly, by bounding
+the fixed initial segment separately. Thus the distance of
+the limiting version of (P3) to the truncated list has
+iterated upper limit at most $\epsilon/10$, contrary to the
+closed tests for arbitrarily late $L$ at arbitrarily late $r$.
+
+There are at most $18$ entries here, including the initial
+finite separation. For the assertion allowance the deepest
+orders needed in the persistence estimates are a tolerance
+and separation bound, a product length, a power $h$ and a
+late index. In (6) and the comparison of (P3) one uses a
+tolerance, $r$, $L$, a possible short shift length before
+the long average and the original sequence index. The
+four-layer bit test and the separated-list predicate were
+charged in full as data. These orders separately fit eight
+asymptotic tests. For a finite list all required bounds
+are collected by induction on its length, as in \S6.
+No event lifting of number proofs is required here. Thus
+the rank count for this numerical lemma is at most
+$18\cdot8+96=240$.
+
+
+\subsection{Balancing edit orbits, \S\S16--19 and 21}\label{fu:orbits}
+
+We use the theorem of \S16 in its finite search form from
+\S21. Here the numerical inputs include the tables of the
+three groups, transposition and the homomorphism, the number
+of blocks, the size conditions and the desired rational
+error. We give the count for this proof separately since
+it uses conditioning on infinite lists of observations.
+
+\paragraph{The finite predicate.}
+At $n=j^2m$ retain block sizes through $j$ and weights through
+$j$ on a rational mesh as in \S21. Keep, for every eligible
+list, the vector of observations at all its edited words.
+The record conditions, including existence of the finite
+maps in the update rule, are finite searches. On the
+probabilities of the records impose the bit, total mass
+and word-matching constraints of \S21. For each size and
+mesh rule impose failure by the weak inequality on its
+squared error. This is linear because for a fixed rule
+the marginal and its error are specified numbers on each
+record. Feasibility is rational elimination. If feasible,
+clearing denominators and matching copies separately for
+each list realizes a failing finite model for the retained
+sizes. Coherence is only within a list. If infeasible,
+for every distribution of the records satisfying the
+structural constraints there exists a permitted rule
+succeeding for that distribution.
+For applying this conclusion on a larger finite model,
+use one uniform sublist of size $n$ as additional finite
+randomness and then average the weights as in \S21.
+Both the selection of a size on the mixture and the sublist
+average are finite. The elimination proof works for real
+record probabilities by the interval comparisons for each
+eliminated variable. This proves the desired numerical
+implication once termination of the search is known.
+
+Suppose every such test fails. Take the rational failing
+models and pass to the simultaneous prefix law of \S17.
+One compact selection includes ordinary arrays, marked
+arrays, the edited vectors and the one-list and two-list
+tests. Laws for conditioning on fixed words use finite
+ratios. For each fixed size only sufficiently late models
+need to include that size. Allow two entries through this
+step including the finite test above. We describe the
+remaining count in detail.
+
+\paragraph{The conditional sampling calculation.}
+Use $Z$ for the reserve and the activity bit. The profile
+of a vertex includes all its contacts to that reserve.
+First form the two kernels, a profile given $Z$, and an
+ordinary pair given $Z$ and its two profiles. Both are
+formed directly from the same prefix law. Make all profile
+copies and then all pair copies. The proof identifying the
+resulting law in \S17 tests one centered cylinder against
+an opposing cylinder, moves the other vertices to unused
+reserve positions and then lets the approximation error
+decrease. Products of a variable number of cylinders use
+induction on the product length with the same kernels.
+The two-copy calculation for raw loop frequencies and the
+four-cycle calculation for a raw pair are tests of these
+same joint laws. In the latter, testing the conditional
+pair mean against all cylinder rectangles suffices by
+approximation. These prove the fair conditional probabilities
+needed for the kernels $\mu_s,\nu_{stc}$ at prescribed
+bits. Prescribing such a bit uses restriction and a factor
+two. Allow six entries here, two for forming the kernels,
+two for the copies, one for the bounded conditional means
+and their approximations, and one for the restrictions
+and comparisons. Denote the resulting fixed laws also by
+their prefix names.
+
+When there are marks, use the following order of the
+coordinates for the same sampling. Given $Z$ take
+the marked profiles and their pair data. Given these,
+take ordinary profiles with the contacts to the marked
+list included. Then take the remaining pair data.
+The second stage uses products of the contact kernels
+on a single profile. Its finite alphabet of added colors
+can depend on the entire marked list. The third uses
+the original pair kernel on the two underlying profiles.
+This description follows by regrouping finite cylinder
+identities of the preceding construction and taking their
+limits. For each of these three stages one can also compute
+its kernel from the corresponding joint law by conditioning
+on the indicated coordinate list. Allow six further entries,
+one for the conditional law and one for the repeated product
+at each stage. Include in the same tables the tests in
+which the two ends matter in opposite orders, the mixed
+contact version, and all possible correction maps $F,G$
+for the update. No fresh conditional law is taken given
+the actual choice of these maps.
+
+\paragraph{Measuring rows.}
+Here are two equivalent readings of the tests in \S17.
+We give charges for both. In the observation reading,
+two sampled rows are equal for a specified character and
+test type if no vertex on the separate infinite column
+list witnesses disagreement with the specified contacts.
+An intersection over the column list suffices. Existence
+of $k$ pairwise distinct rows is a union over finite
+index tuples. Finiteness of the number of classes is
+a union over bounds of the complements of these tests.
+Where there are finitely many classes, read first
+representatives in order and the table values on their
+classes by first successful finite indices on independent
+lists. Each prescribed finite answer has an event given
+by a union over the finite witnesses, with the first-index
+conditions finite. Use a default for a failed search.
+For frequencies take lengths $2^{3i}$ and errors $2^{-i}$.
+The variance bound gives a summable exceptional list.
+As for the fast subsequences in Lemma~\ref{fu:lifts}, the
+real names are given by a tail intersection and a union
+over a first index. The common positive classes and
+their tables can also be read from frequencies by testing
+zero. These operations fit in two entries, allowing
+three layers for finiteness, four for representatives
+and values, two for frequencies and two for comparisons
+and the common exceptional list.
+
+For the conditional reading, two independent readings on
+a single column profile give the test for determinism.
+The probability of disagreement of two specified rows
+on fresh columns gives the equality test. Compute each
+such probability by the corresponding conditional mean
+given the base and the rows. Compare with zero. On fresh
+lists the probability of $k$ pairwise different rows
+uses the integral of the finite product of distinction
+indicators. Apply this for every $k$ at once. If a
+number of classes is possible with positive probability,
+independent lists witness it almost surely. Disagreement
+of a given pair with positive probability is likewise
+witnessed, since the chance of missing it in $l$ trials
+is $(1-p)^l$. This proves the equivalence of the two tests
+using no selection of a representative from a positive
+measure set of arbitrary profiles. Extend the same test
+to rows modulo a constant by trying each of the finitely
+many constants. For augmented profiles include the finite
+extra colors and all choices of maps in the tests from
+the beginning. Allow four entries for the conditional
+reading, one for the first conditional probabilities,
+one for the comparisons and finite products, one for
+the second averages, and one for the finiteness test and
+null exceptions. If a tested observation is itself a limit,
+one may condition its approximating cylinders first. The
+norm error does not increase, by the finite cell inequality.
+
+For the high rectangular estimate (R1), allow four more
+entries. For fixed rows take the conditional product
+average on a column, test for modulus one, and average
+powers or the equality event on the row tuples (two
+entries for the two averages and one for comparisons).
+For projection to a finite column list use the reversed
+averages in parallel. The last entry covers the two
+limits in (R1) and comparison with a prescribed accuracy.
+One can use the formulation in \S21 with projected support
+at least a specified integer with probability arbitrarily
+close to one. Indeed first make enough independent row
+trials for this many distinctions, then a finite column
+list detects all distinctions of the successful trial
+with the required probability. On the good columns
+the estimate for two sums of projected rows is the
+finite character estimate. On the other columns use one.
+The possible phases and projected rows at any fixed
+length form a finite alphabet. Thus the proof of (R1)
+and of its row-sum consequence uses the same number
+tests even when the projected support size is variable.
+
+\paragraph{Frequency and its comparison.}
+The counts and equations of \S18 are over finite groups.
+In particular their modulus, subgroup indices and
+annihilators can be computed from a finite class table.
+The character expansion for (R1) on a cross rectangle
+or on two halves of a principal block needs a common
+threshold over the finite list at the given base. The
+conditional independence calculation for the two lists
+uses the same kernels, with separate lists of fresh
+profiles. The intrinsic test of the low row equations
+uses one more intersection over the fresh vertices.
+For loop changes, count the rows on columns making
+the prescribed common contacts. For every fixed block
+size these contacts have positive probability. The
+excess over the proposed finite row bound is tested
+\emph{before} imposing selection. Both directions of
+the bounded change of row counts use the augmented
+profiles and the finite simultaneous list of maps already
+included. The edited marginal has the prescribed law
+at each fixed size. Thus all assertions about changes
+under the coupling can use the sampled tests on the
+two actual observed arrays.
+
+In \S19 the additional color $C$ and the old classes give
+the refined classes by the same procedure. The exceptional
+case of a proper image is bounded by (R1)'s row-sum
+consequence summed over a finite list of characters and
+functions on old classes. For each of these functions
+the target for a new column is fixed before the marked
+row trial. The inequality $p'\le p$ on the other cases
+uses only finite subgroup inclusion and counting in
+fibers. Charge two entries for these frequency steps,
+including the extra intersections, comparisons and
+frequency limits. One may use the empirical readings for
+all refined table values. In particular no conditional
+expectation given a map chosen by the edit is needed.
+
+\paragraph{Return to the finite model.}
+For a selected tuple use the trial $\min(L,1/p)$ from
+its class table, zero on failure. Its joint values on
+all words and their minimum are finite operations on
+these readings. Under a second list prescription, the
+small-exception estimate still uses the first list and
+the law of fresh vertices away from both. The empirical
+tests ignore a finite deletion. The almost sure identities
+at each fixed size survive the extra positive cylinder
+conditioning. These are the one- and two-list assertions
+needed to approximate the bounded trial by a rational
+rule on finite cylinders. The trial depends on observed
+data. Thus one may either take its event approximations
+there, or condition on finite initial observations and
+use the increasing squared-norm argument. For this last
+step allow four entries for the trial names, conditional
+averages and approximation, the first and second moment
+limits, and the final parameter choices. Fix $L$ first,
+then one factorial block size, then a finite rule and
+finally the dimension. The reciprocal eligibility
+factor and the cap of the resulting rule are fixed
+before this dimension is chosen. Applying the proof
+at half the requested error and rounding to the prescribed
+mesh contradicts failure of the finite test. This proves
+the numerical search assertion.
+
+\paragraph{Depth checks for the conditional calculation.}
+The counts above sum to
+\[
+            2+6+6+2+4+4+2+4=30
+\]
+entries. For application of Lemma~\ref{fu:lifts}(b) one
+can use at most four successive passages to random
+parameters. First one can work at the reserve $Z$.
+The next parameters are the finite distinguished list
+with its profiles and observations. In proving the row
+tests, keep the trial row list (or in the reverse test
+the column list) fixed, and then the opposite list of
+profiles. At this last stage the remaining pair readings
+are finite alphabet trials with specified probabilities.
+Their tests are cylinder probabilities, finite products
+and limits of these. In particular the trials proving
+the row distinction test can use the same conditional
+probability raised to successive powers. The high
+rectangle projection does not require conditioning on
+the event that the empirical row test succeeded. It is
+estimated by its probability. The two-list comparison
+uses the union as one marked list. Conditioning on a
+prescribed finite word anywhere in this proof uses a
+ratio of named probabilities. Thus these are four
+levels of interpretation, even for variable lists.
+The four reserves of $32$ cover the checks on random
+parameters, including the scope of number induction.
+
+For the separate assertion count, the longest asymptotic
+orders in these arguments are the projection accuracy,
+the requested number of distinctions, row trial length,
+column trial length, the small rectangle and the large
+rectangle lengths. The limit of (R1) sends the column
+power to infinity first at fixed row count. The row-sum
+version adds the even power and the outer row length.
+The other orders are the original cylinder extraction,
+conditional approximation at an indicated prefix length,
+the frequency tolerance and factorial length, or the four
+successive final choices just specified. These tests are
+on the preceding names. In particular the statement
+that (R1) holds at a given error is used in the character
+sum by its numerical implication. Its proof with the
+auxiliary projection parameters is not part of the
+statement of convergence of the frequency. All powers
+and the lengths of lists for joint null sets are single
+indices. This gives the bound
+\[
+                  30\cdot8+4\cdot32+96=464 .
+\]
+
+
+\subsection{The binary system and separation, \S\S2,9,11--14}
+\label{fu:waves}
+
+Return to the hypothesis at the beginning of the proof.
+From here we maintain the level of the input names in the
+calculation. Put $D=u^4+1$. Write $M_N$ for the maximum
+of $J_N$ on the symmetric avoiding indicators in \S13.
+We give eight entries for the system through (B6), and two
+more for exterior approximation.
+\begin{enumerate}
+\item For (E1) enumerate the group laws, label lists, residue
+tables and loop indicators. Compute all projections by Gram
+elimination, and take the first maximizing family. All these
+comparisons are on finite expressions in fixed roots, including
+the pivot decisions. Restriction and the projection inequality
+show that $M_N$ decreases. Constants give the lower bound
+$(D-1)\delta_0^2$. Take $M_*$ by one monotone limit and
+extract a common subsequence for the means of the maximizers
+by scalar compactness. This takes at most one comparison level,
+one limit and one compact choice.
+\item Compute the sampler for each logical dimension by
+Section~\ref{fu:sample}. The estimates of \S2 and the joint
+comparison in \S9 use finite tensor and matrix operations,
+the cut norm on finite sets, and the finite successive
+refinements before loop exposure. The comparisons needed
+to choose meshes or cutoffs are on numerical bounds. For
+example the exponential error decreases on a tail by the
+geometric estimate on successive terms once the negative
+quadratic difference dominates the linear term. The
+finite-partition induction is on an energy increase with
+the prescribed tolerance. The same simultaneous comparison
+holds for the full list of assignments through the largest
+sampled size, since its bound in \S9 was per assignment on
+the same law. It can also be produced by search on rational
+laws, testing the full finite list with strict slack by
+first requesting half the error. In (E2) the averages
+restrained by the other lists give the pointwise upper
+bound on $Z$ there. Its use in the negative squared
+term of the projection comparison is a finite inequality.
+First choose the rational tolerance, then the dimension
+for every size list of this stage simultaneously. Allow
+one entry for all these choices, including a search by
+the tail test if needed. No moment of the maximizing
+projections above order two is used.
+\item Choose the increasing physical sizes after the finite
+rules are fixed. Record the law on the logical bits and
+the Boolean translates of the indicator, together with
+the scaled masses of the nearest truncated references.
+The upper error in the varying-length correlations follows
+from the last coordinate of (P3) by Cauchy--Schwarz.
+One compact selection and the comparison of finite distances
+suffice. The uniform tail for each fixed coordinate beyond
+order $d_0$ is bounded by $1/\sqrt{d_0}$ times total mass.
+Take limits first at fixed size. This supplies the prefix
+law and (E3), with the original logical indices, uniformly
+for the number of cylinder tests. The one-law requirement
+in the previous step keeps all shared assignments on the
+same exterior.
+\item On this law the means of disjoint tuple averages
+defining $F^{s,t}$ have a common inner product between
+distinct tuples and finite diagonal second moment. The
+averages converge in $L^2$ for all $s,t$ at once. Their
+bound by the corresponding averages of normalized
+indicators gives limits in $[0,1]$. Use clipping of the
+approximants for all higher moments. This proves the
+(P1) assertion of \S11 with its numerical names. Only
+the zero pairing with $f$ of the single positive loop
+average and the lower bound from the norms
+$\|F^{s,0}\|_2^2$ are needed here. The former follows
+before taking the limit since a positive loop change
+is forbidden. Thus we use neither the general (P2)
+nor a separate conditional expectation on its algebra.
+These steps require one norm limit, the scalar sums in
+(P1) and the limit in $s$.
+\item In \S12 the distinct $\lambda$ at a fixed order are
+recognized by exact comparisons. To name $Y_\lambda$ at
+moment order $p_0$ choose the interpolation cutoff larger
+than $d^{p_0+1}$ as there. The $L^2$ tail and coefficient
+bound yield a summable geometric estimate on the successive
+$L^{p_0}$ differences, and every such limit agrees with
+the $L^2$ limit from the same interpolation. These are
+parallel constructions for the different moment orders.
+The finite forced entries are obtained by substitution
+in cylinders at an explicitly bounded operator norm.
+Equations (P4), (P5) and the orthogonality estimate of
+\S13 now use finite expansions and scalar or norm limits.
+In particular $\sum w_{\mathcal H}\le\delta$ with
+$\delta\ge\delta_0^2$, the trivial weight is at least
+$\delta^2$, and $\sum w_{\mathcal H}\lambda_{\mathcal H}=0$.
+The contradiction $\delta/\sqrt D<\delta^2$ if all other
+orders were at least $D$ gives the desired positive type
+of order $2\le d<D$. Its selection uses one finite list
+of weight comparisons. These operations fit one entry,
+including the interpolation limit, finite comparisons,
+and tail sums.
+\item Construct the detector of \S12, including in its
+edge tests the smaller pairings of \S14. Its size can be
+taken by the finite mismatch inequalities, or increased
+until the indicated finite products vanish on all the
+unwanted assignments and detect the required assignments.
+The existence proof compares finite products on the
+finite phase alphabet, by the block multiplicity counts
+of \S12. Use (P7) on the full forced chart to prove the
+linear identities (P6), taking a zero squared norm for
+each difference. Thus no hidden labels have to be sampled
+on the original probability space. For (B2)--(B4) take
+the forced variables and their finite Fourier sums at
+every dimension. The joint distribution under prescriptions
+in \S14 follows by pairing tests with averages over
+disjoint copies. The test can first be bounded and simple,
+then approximated by the indicated names. For additional
+edges to anchors keep the anchors fixed and move just the
+other sites. The normalized bit indicators on these copies
+are independent. This gives the claimed consistency for
+the entire finite table of changes at the smaller size.
+All such laws and identities use norm names, comparisons,
+and finite-dimensional sums. When an event name is needed,
+one use of Lemma~\ref{fu:lifts}(c) suffices on the whole
+list.
+\item In (B1) the projected table on increasing sets gives
+a Cauchy list by the decrease of its squared norms.
+All projections here are the ones already computed on
+finite cubes. Take the $L^2$ limits together with the
+limiting sums over the fixed finite list of $j$.
+Membership on a specified finite set is zero norm of
+the complementary finite projection, so it passes to the
+limit even at a set with numerically supplied size. The
+lower bound in (B1) follows by the restriction comparison
+on the finite models and then (E3). This entry uses
+one norm limit and a finite list of scalar limits and
+comparisons.
+\item For (B6) it suffices to take finite-valued exterior
+records with named events, invariant under the fresh flips,
+and any finite auxiliary randomness independent of the
+system. The weights and probes on these records are finite
+tables of named scalars indexed also by the fresh words,
+letters and the block list. These are all the cases used
+below. Given their event names, this step costs at most
+one entry above the joint inputs. The minimum in (B7)
+uses finitely many assignments and comparisons. For the
+averages in (B9)--(B12) one can first use simple functions
+for the residuals. Their squared norms require only the
+given $L^2$ approximation, since the weight with marginal
+cap is used. For the pairing take the $L^2$ limit through
+the empirical tuples in (B13) at fixed $n$. The resulting
+bound is independent of $n$. The interpolation of the
+preceding steps now takes one polynomial at the required
+precision. Choose the window threshold by the tail of
+$M_m-M_*$, then take the balance tolerance for this $m$.
+The threshold test and the finite comparisons are on
+the same numerical tables. This proves (B6) at the
+indicated inputs by a conditional inequality, without
+a quantifier over arbitrary tests on a probability space.
+\end{enumerate}
+
+For later exterior records, use the clipping and rounding
+rule on $c^{(n)}$ simultaneously over all its entries,
+at any specified finite order and precision. Include also
+the tests on its unrounded masses and the transfer errors
+from \S\S22,25. Charge two entries here, one for rounding
+and one for the comparisons and any search for the requested
+error margins. Rounding is applied to the original vector
+itself, which is invariant under flips of the fresh bits.
+Thus these records satisfy the assumption in the last step.
+The record probability table and the joint estimates against
+the original wave use the \emph{same} exterior events. When
+using (B6) later on a table of new weights or probes, the
+one entry in step 8 is available above those new inputs.
+The choice of $\xi$, then $m$, then $\epsilon$ in (C1)
+does not depend on their construction.
+
+The asymptotic orders here are the logical and physical
+dimensions after sampler precision and the finite-menu
+tolerance, the tuple length and interpolation limits at
+each fixed chart, or the order of approximation in
+(B13) followed by $m$ and then its balance tolerance.
+The longest assertion can include the desired $\xi$,
+a polynomial accuracy, $m_0,m$, a balance accuracy and
+the ambient size. At most eight asymptotic or accuracy
+tests suffice. All arguments at this stage can be made
+directly on scalar, norm and event names. Allow a further
+$32$ for using the pointwise interpretation on these
+data, for example in simultaneous assertions on the forced
+tables. The resulting cost through this point is at most
+$10\cdot8+32+96$. The $10$ name entries and the pointwise
+allowance may be retained for all remaining arguments.
+
+
+\subsection{The Weyl, atomic and marked alternatives}
+\label{fu:alts}
+
+We give a common budget of eight additional entries through
+the inputs to the last moment argument. Here and below the
+tests and weights are read with the finite exteriors of the
+preceding subsection. The presence of any number of states in
+a finite law with named probabilities entails finite sums.
+For example independence of two freshly sampled uniform
+lists on those states is just multiplication of their
+probabilities, even when the sets on which they are tested
+are specified by an exact comparison of named scalars.
+
+\paragraph{Weyl estimates, \S\S15,20 and 26.}
+Allow two entries. In \S15 the character extension and
+subgroup argument are inductions over finite subsets,
+translates, cosets and generated subgroups. The bound for the
+operator in the large-overlap estimate uses its finite trace
+and the normalized columns of $c$. For common eigenvectors
+the commuting projectors are finite geometric sums, since
+the orders divide $e^2$. Take the first successful ray on
+the resulting finite lists. Comparing its support and reading
+its polar use finite formulas with zero tests. This fits
+one entry, including the finite matrix computations and
+comparisons.
+
+For \S20 first choose the exterior cutoff $R$ and the
+corresponding positive overlap bound, then the index
+cutoff $I_0$ and the requested accuracy at that index.
+All labels and quotient representatives, with the first
+point convention on the support, are finite choices on the
+rounded data. The identities for the update under an
+integer difference of words are finite group equations.
+The edit rule of Section~\ref{fu:orbits} applies to the
+single mixture, with the complementary letters still free.
+Its bounds are supplied by a terminating rational test.
+The finite rule on the mixture can be chosen by comparisons
+of the squared marginal errors, or by strict slack in the
+accuracy. The resulting norm and pairing estimates and
+the threshold test for failure of convergence in probability
+in \S26 fit the second entry. Indeed the latter requires
+a positive threshold and arbitrarily late indices with a
+probability inequality, at most four levels beyond the
+scalar table. For strict slack in the exterior comparison
+use half a positive lower bound. At each $n$ the statistic
+is a degree-eight polynomial on a finite coefficient list.
+H\"older gives any required $L^1$ accuracy by the preceding
+rounding, with the finite coefficient sum as multiplier.
+The original wave is used in the pairing up to the $L^4$
+error with the same test, controlled by its marginal.
+Separation therefore excludes failure. The trace bound
+and the eighth moment of $R_n$ give (C2) by splitting at
+a threshold. This uses a convergence test on named numbers.
+
+\paragraph{The alternatives in \S22.}
+Allow four entries.
+\begin{enumerate}
+\item The coarse maximum is a finite comparison. The
+weight uses two independent uniform block lists in the
+variance estimate. A positive limiting excess would give
+a lower-order probe in (B6). For the rectangle estimate
+take the monotone limits of $T_F(n)$ on the original
+consistent tables, for every subgroup at once. Choose
+the prefix length, then the frequency cutoff. These are
+one scalar limit and a finite list of comparisons and
+tail tests. The symmetric bit mixing estimate is a finite
+character expansion with geometric error at the prescribed
+frequency. The matrix grouping on a coset is a finite
+sum. These operations prove the reduction to a nonzero
+isotropic $C$. The estimates transfer to the rounded data
+by the prescribed $2^{-2^n}$ component errors at order
+$4n$, since fixed powers and a cost $d^{O(n)}$ do not
+obstruct convergence. No monotonicity of the rounded data
+is used.
+\item Pick $C$ of least size by testing for an unbounded
+sequence with $I_C$ bounded below. Use one such subsequence,
+a strict rational margin, and the finite hit and threshold
+calculations for $\Lambda$. The first test takes three
+quantifiers and a comparison, and passing to the subsequence
+uses a search in the same table. In particular the
+information on all proper subgroups is obtained together.
+Taking a tail or upper limit on the resulting scalar
+estimates for their pushforwards and comparing with zero
+still fits this entry.
+\item The next test for unbounded occurrence is the one
+for $\Gamma$. In the large case the affine coset, the
+additive relation and the table updates on the bounded
+index subgroup use only finite groups on the rounded
+records. Choose the cutoff on $|T_0|$ before the error
+for activity. Again apply the single numerical edit
+search. In the small case the repeated-label estimate
+is a finite bit and character calculation on the same
+records. These finite comparisons and the unbounded
+occurrence test fit one entry.
+\item For the unused sites take the monotone $J_n$ and
+the nearly decreasing absence masses of \S22 on the
+unrounded law. For the latter the lower limit is available
+by two scalar limits. The estimates for the projection
+of the ordered tuples to the prefix show convergence to
+that value. Thresholds on the tuple lengths and all
+finite bit prescriptions are simultaneous numerical
+tests. The subsequent quotient and convolution estimates
+are finite. For the factorial counts, after $m$ and the
+requested accuracy choose the truncation $K$. The
+alternating sum lengths and factorial orders then form
+one finite list. Choose a prefix before choosing the
+factorial block size $a$. At fixed $a$ use the tail
+estimates for the resulting fixed patch to take $n$
+large. The weight product in the second moment uses two
+independent lists with all the shifts retained. Only
+finite reassignment and comparison are required. The
+limits and tail tests just described use the same
+names, without a limit uniform in the patch size.
+\end{enumerate}
+For these weights the loop-dependent terms are permitted
+in (E1). The contradictions by (B6) have a fixed positive
+lower pairing independent of the window, as in (C1).
+Every cyclic projection in \S25 consequently has vanishing
+maximum in the required norm. This assertion uses one
+comparison and the ordinary convergence test. The longest
+successive choices here consist of the pairing margin,
+window, balance accuracy, truncation and finite order
+list, prefix, block size, tail frequency accuracy and
+ambient size. The two earlier cofinality tests are on
+the data as indicated. The transfer of a bound in mean
+from a bound in probability takes one cutoff and one
+upper tail estimate on the fixed-order moments.
+
+\paragraph{Finite marked estimates, \S\S23--24.}
+Allow two entries. Use the finite versions of (T1)--(T6),
+the damping estimate (DB6), and the finite contraction
+and flatness estimates. Their data will be the finite
+records used in \S25. The counting lemma has an induction
+on group order for rational arrays. Its primary
+decompositions and its subsidiary induction to vertices
+of the polytope are rational linear tests since the
+base-prime logarithms of the relevant sizes are integers.
+On coset norms or real arrays a strict violation is
+detected by simultaneous rational approximation, using
+the finite box modulus for rational powers there.
+For (DB1) only counting, finite character projections,
+shifts, H\"older and finite norms are used. All these
+and the two sampling inequalities in \S23 fit one
+entry. In particular a real power of the indicated
+rational exponent is formed by an integer power and
+root, with the zero case decided once.
+
+For (DB6) record a numerical statement for all translates
+and choices of sites in the given finite input, together
+with the tolerance and the lower and upper thresholds.
+In its recursive branch form the interpolation coefficients
+at the prescribed rational nodes and send
+$\alpha/(3D_0)$ to all proper subgroups. This makes
+a finite tree of depth at most the group order with a
+fixed arithmetic recipe at each node. On return, take
+the minimum of the tolerances and the maximum of size
+thresholds, choose the replacement length $t$ by the
+explicit bound there, and only then the accuracy for
+(T6) and the reserve. The other branches use (DB1)
+or the error bound of (DB3). Strict slack is available
+in each upper estimate. The resulting finite numerical
+recursion, including comparisons of expressions, costs
+at most one entry. In particular this induction has no
+hypothesis quantifying over newly named laws. For
+overlapping filters retain the finite inclusion and
+exclusion argument on the subgroups with these errors,
+as done in \S25, and for sums on disjoint blocks use the
+finite upper bound there. No general limiting-table
+assertion from \S24 is required.
+
+
+\subsection{Filtered moments and the conclusion, \S\S25--26}
+\label{fu:end}
+
+Allow twelve further entries. We state the order of the
+effects on actual names since many of the dimensions here
+are chosen very late.
+
+\begin{enumerate}
+\item Allow three entries for the input to (W1)--(W5).
+Use the preceding rounded records with the precision of
+\S25, at order $8n+8$ and with the additional simultaneous
+Weyl errors. All partial statistics on $j\le n$ are finite
+tables. The error in the split operator norm is bounded
+by the error in the counting norm of the vector. For the
+Weyl statistic one sums the explicit degree-eight error
+over all terms at the given dimension. These bounds do
+not require continuity of any choice of eigenbasis.
+For the spectral calculations the grid minimization at
+the end of \S25 is one comparison table, one simultaneous
+compact selection, then finite comparisons. The proof
+of optimality is by rounding each competitor. A single
+two-coordinate rotation proves diagonality. In particular
+this gives the split operator norms and the top-space
+projections for every input matrix at once. Use one
+upper-limit test for all the summands and take the least
+admissible size, then cut off by rational upper and lower
+bounds giving the cofinal event (W1). This takes at most
+four more levels. Equivariance in law uses the uniform
+finite ordering. For (W2)--(W5) contract on the finite
+coefficient vectors and compare positive matrices with
+the indicated averages. The positivity test can use a
+further simultaneous spectral calculation. The resulting
+eventual bounds as $j$ increases are uniform for $n\ge j$
+along the selected subsequence, by consistency of the
+original laws and the uniform rounding error. There is
+no extraction in the parameter $j$.
+\item Allow three entries for the filtered moments.
+For (W7)--(W8) use the finite subgroup and filter lists,
+the size and matching tests for a given number of slots,
+the finite marked thresholds already counted, and
+the moment estimates of (W3). The latter can use one
+tail test for $j$ and all $n\ge j$ in the subsequence.
+The cutoffs on the finitely many high norms follow by
+one further choice from the moment bounds. These
+comparisons and choices together fit an entry. The
+possible invariant multipliers need only their norm
+bounds and invariances in these estimates. In the
+applications they are finite tables on the same states.
+Take the approximation errors for the specified finite
+monomial list in (W11), then $k_0$, $r$ and a lower
+bound on $j$ in (W12) using the corresponding finite
+thresholds. For fixed $j$ form $F(j)$ as in \S25 by
+taking maxima of the marked requirements, including
+the per-word errors, the diffuseness thresholds against
+the available cyclic estimates and any imposed collision
+bound. These two parts of the schedule are allowed one
+entry each for finite choices and a tail test. The
+iteration in (W10) is iteration of this one numerical
+program. The bounded decrease of the expectations gives
+a successful pair $j,F(j)$ by induction on its finite
+number of trials. No limit of covariances at a variable
+sequence of constructed laws is used.
+\item Allow four entries for (W13)--(W16). Gaussian
+integration here has an arithmetic rule on box sums.
+The tails are bounded by sums of one-coordinate tails
+with fixed polynomial factors, and a positive lower
+bound for the normalizing integral is supplied on
+$[-1,1]$. On a box the indicated uniform moduli of
+polynomials, exponentials and the capped functions
+give a mesh for all coordinates. Thus one can either
+compute directly to tolerance or take the successive
+mesh and box limits. The integration by parts identity
+follows by first differences on a box, then the tail
+bound, and recursion on polynomial degree proves the
+pairing identity. The passage in (W13) from the moment
+list to tests with a box modulus uses only the finite
+approximation and the moment and tail bounds in that
+argument. It requests one finite list in (W11).
+For (W14) the inverse has denominator bounded below by
+$\gamma^2$. The noise average therefore has a name and
+a box modulus by the same estimates. For (W15)--(W16)
+the rescaled density has product Gaussian tails in the
+standardized coordinates. For the deviations use the
+bounded function of a total obtained by averaging over
+the deviations and the finite covariance calculation
+there. One entry each for box integrals and their moment
+proof, the approximation in (W13), the noise integral
+and the final total and deviation averages suffices,
+even with successive box and mesh limits. Each integral
+has a finite-dimensional input with the dimension
+given numerically.
+\item The last two entries cover assembly of the orbit
+test and its numerical comparisons. Specify the desired
+pairing and balance errors, then choose the variance
+parameters in (W18). In particular $K$ is fixed before
+$\gamma$, and before $r$. Use the three bounded or
+polynomial-growth tests of (W13) on the indicated
+event. The collision bound only enlarges $F$ once
+$r$ is fixed. The estimates are simultaneous for the
+single list and the two disjoint lists. Thus (W17)
+uses just one finite table of weights with named real
+values. Its edit invariance is an equality by the
+block-sum identity and sign or rotation invariance,
+independent of the precision with which an entry is
+computed. Apply (B6) to the actual rounded records,
+keeping the test unchanged. The cost for this application
+above the new inputs is included in these two entries.
+The pairing on the original wave differs by the marginal
+bound times the norm error. This gives exactly (C1)
+with a fixed positive rational lower bound decreased
+if necessary. In choosing the contradiction take
+$\xi$ in (B6) first, the window $m$ next, and only then
+a balance tolerance at that window. The arbitrarily
+late dimensions in (W1) suffice.
+\end{enumerate}
+
+For clarity the asymptotic assertion for the last step
+has a fixed margin, window, accuracy, dimension threshold
+and dimension. Internally one first proves the spectral
+occurrence and smallness assertions with a threshold,
+prefix length and dimension. The moment comparison
+uses a prescribed error and finite test list, $k_0$,
+$r$, $j_0$, $j$, its scheduled size and the final
+dimension. The box approximations use the requested
+accuracy, a growth bound and box and mesh sizes. The
+upper and lower cutoffs for the variance and the cap
+in (W18) use finite inequalities at positive rational
+slack, with all the upper bounds for $K$ supplied before
+the choice of $r$. They are parameters when applying the
+moment comparison. In particular stacking the variance
+choices with the proof of that comparison inside one
+alternating limit is unnecessary. This justifies the
+eight-test allowance on each assertion. The counting
+inductions and the iteration of (W10) use the tests on
+the preceding data, also when the lengths are supplied
+as inputs. This completes the arithmetic check of the
+contradiction in \S26.
+
+\begin{proof}[Conclusion of Proposition~\ref{fu:rank}]
+The first two numerical implications cost at most $240$
+and $464$ respectively. The remaining calculation uses
+at most
+\[
+                (10+8+12)\cdot8+32+96=368
+\]
+levels. In this last sum we have charged even the successive
+steps in mutually exclusive alternatives. The assertion
+allowance is on top of all the data used. A lemma invoked
+at a code under its numerical hypotheses is used as a
+verified implication, with any data extracted from the
+invocation charged as above. In particular a constant
+used in a bound is either a supplied integer or rational,
+the witness of a tested bound with slack, or a named
+number with the indicated precision rule. Under negation
+of $\exists n\,P(u,n)$ these implications give the
+contradiction, hence that existential by classical logic.
+Lemma~\ref{fu:rules} applies with $u$ there at most $464$.
+The formal case $u=0$ in $P(u,n)$ is immediate. This proves the proposition.
+\end{proof}
+
+\section{Returning to the physical cube}\label{fu:physical}
+
+\begin{proof}[Proof of Theorem~\ref{fu:bound}]
+Use Proposition~\ref{fu:rank} and Theorem~\ref{fu:reflection}
+with $u=2p$, $r=512$, and input bound $2p+h$.
+By Lemma~\ref{fu:total} we can use $N_0$ of the theorem.
+Keep the finite list from the proof of
+Theorem~\ref{fu:reflection}. We obtain $P(2p,n)$ for some
+$1\le n<a_2$. Also $p,h<a_1$. Thus $L=hn<a_2^2$, and
+\[
+           L\big(4p^2 2^{L^2}+1\big)
+          \ \le\ 2^{2a_2^4}\ <\ a_4\ \le\ N_0 .
+\]
+The middle inequality uses $a_3>2^{2a_2}>a_2^4$ and
+$a_4>2^{2a_3}$. This is why no second combinatorial
+bound is needed after finding the symmetric dimension.
+
+Take $\ell=\lfloor N/L\rfloor$ disjoint lists of $L$ sites.
+Split each into $n$ parts of size $h$. A logical symmetric
+word $y$ on $n$ sites prescribes a physical square of size
+$L$ on any one list. Use $y_{ii}$ throughout the square
+of its $i$th part, and $y_{ij}$ throughout both rectangles
+between distinct parts. For a fixed $y$ let $r_i$ be
+the indicator of this prescription on list $i$, divided
+by its probability under the original uniform law.
+The $r_i$ are independent of each other and have mean
+one and second moment at most $2^{L^2}$ in either model.
+For the family indicator $f$, Cauchy--Schwarz gives
+\[
+  \left|\E f\left(\ell^{-1}\sum_i r_i-1\right)\right|
+            \le \sqrt{2^{L^2}/\ell}<1/(2p).
+\]
+This estimate holds for every prescribed $y$. Average
+over uniform logical words. On each list the calculation
+of $\E f r_i$ uses uniform exterior bits, with the same
+exterior distribution for every $y$. Thus some list
+and some one exterior give a family of logical words
+of density at least $1/(2p)$, since $\E f\ge1/p$.
+Apply $P(2p,n)$ to those words. The changed set lifts
+to the union of the corresponding parts on this list.
+All entries outside its square agree, in both orientations.
+Its cardinality is a positive multiple of $h$ at most
+$L\le N_0$. These last operations are finite counts
+and inequalities on rational data.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{R34}
+\emph{Square changes in dense binary arrays in Peano arithmetic}.
+Peano Proofs v1.30.0, 17 December 2026,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/polynomial-density-hales-jewett/join/drafts/02/ordered-squares.pdf}{archived paper}.
+\end{thebibliography}
+\end{document}
+

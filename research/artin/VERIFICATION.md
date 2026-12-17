@@ -1,0 +1,25 @@
+# Verifying the Artin paper
+
+[Target](PROJECT.md) · [Manuscript](../../releases/v1.26.0/artin.tex) · [PDF](../../releases/v1.26.0/artin.pdf) · [Findings](FINDINGS.md) · [Research](RESEARCH.md)
+
+**Protocol_A tracked author verification**, R30, 17 December 2026 UTC. [AR-1–7](checks/reader01.md) record the full assembled review of SHA-256 `00c6e82859a3b9d735dad8ac810ad822da81516a4bfdc53693eadb7738a1592b`. [AX-1–5](checks/final-challenge.md) are a second author's challenge on specified applications to the same version. No external review or formal derivation is claimed.
+
+## Dependencies and proof
+
+E is [Peano ERH, v1.24.0](../../releases/v1.24.0/erh.tex), with [its ledger](../../verification/erh.md). H is the [companion article](../../releases/v1.26.0/height.tex) with [its ledger](../height/VERIFICATION.md). Both project arguments work in the arithmetic expansion of the same putative countermodel. The [classical](notes/sources-classical.md) and [line](notes/line-sources.md) comparisons identify the exact formulations and techniques used from external sources. The Lean developments and preprints supply no theorem hypotheses.
+
+| ID | Input and proof location | Application and review |
+|---|---|---|
+| AHV1 | §1, [characters](modules/finite.tex). Integral induction and the fixed-space test on number data. | The induced terms have integer coefficients and one-dimensional exponent data. The test detects precisely an actual nontrivial irreducible character. The last matrix identity fixes the order of multiplication. [AC-1](checks/classical.md), [AT-2](checks/order-transfer.md), AR-1, AF02. |
+| AHV2 | §2, [Euler factors and continuation](modules/artin.tex). AHV1 and E §§2–6 on fields, analytic operations and cyclic reciprocity. | At each prime compare the inertia-fixed summands including the empty one. Apply induction and inflation before descending the cyclic ray data. Regularize the pole by the invariant dimension, including the trivial representation. Local series cover the literal differentiability convention. [AH-1–3](checks/classical-handoff.md), AR-2, AX-1, AF03–04. |
+| AHV3 | §3, [orders](modules/critical.tex). E's zero theorem and record equivalence, AHV1–2. | The class series have the indicated residues and inversion relation. Nonpositive integers use archimedean orders. A pole away from the critical line is excluded before testing the sign there. The top zeta bound yields the explicit disk majorant. [AC-2–3](checks/classical.md), [AT-3](checks/order-transfer.md), AR-2–3. |
+| AHV4 | §4, [predicate and equivalence](modules/certificates.tex). AHV1–3 plus E's numerical operations and zero counts. | The primitive recursive test checks the field, group, signed list, common rational disk and strict coefficient margins with errors. The two directions use the same disk for the whole list. A failure over a general base passes to an actual constituent over the rationals. [AC-4](checks/classical.md), AR-4, AX-1, AF01. |
+| AHV5 | §5, [positive intervals](modules/interval.tex). H §§23–24, 30–32 in their scalar case, especially HT05–09. | Form a totally imaginary lift. Independent axes and a common binary tree give the ordered lines. The same-level inertia terms account for the relative different. Vary the modulus only after the cutoff, height and refinement limits. [AL-1–4](checks/line-referee.md), [AT-4](checks/order-transfer.md), AR-5, AX-2–4, AF05. |
+| AHV6 | §6, [critical sign](modules/laplace.tex). AHV5, AHV3, E §2 and AHV1. | Sum the inequalities on one table, averaging with a guard for the first cell and with four phases. The pole of the constant term cancels. Taylor positivity gives the sign at every frequency, including zero. The matrix entries yield exactly the required character order. [AL-5–7](checks/line-referee.md), [AT-5–6](checks/order-transfer.md), AR-6, AX-5, AF06–08. |
+| AHV7 | §7, [conclusion](modules/ending.tex). AHV2–6 and E §2.1. | A hypothetical negative number instance gives an analytic failure by AHV4. AHV6 supplies the sign for AHV3 and regularity for the full representation, contradicting this failure. Exclusion of countermodels yields PA provability. AR-7 checks the title, abstract, ordinary reading and exact scope. |
+
+AC-0 and AL-0 precede the Euler and final sign amendments. AH-0 and the revision identified by AR apply to the released inputs. See AF09 for the corrected AX version cross-reference. No unresolved premise was found in this scope.
+
+## Checks and limitations
+
+[The first set of examples](checks/classical_examples.py) checks finite permutation and character arguments, local lists and strict dominance, with [outputs](checks/classical_examples.out) and negative cases at AC-5. [The sign examples](checks/line_examples.py) check order trees, shifted carries, guard bits, power classes and normalization, with [outputs](checks/line_examples.out) and the failed earlier computation at AL-7. The scripts use no floating-point certificate of an analytic assertion. None is a proof of a universal implication or a full evaluator of the predicate. [Release checks](../../verification/height-articles/reproduction.md) describe their reproduction.

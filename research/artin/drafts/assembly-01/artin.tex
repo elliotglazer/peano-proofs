@@ -1,0 +1,2017 @@
+% ===== preamble.tex =====
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.20in,textheight=8.91in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deep}{HTML}{1D344F}
+\definecolor{accent}{HTML}{076463}
+\definecolor{soft}{HTML}{52667C}
+\usepackage[unicode,colorlinks,linkcolor=deep,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{bookmarksdepth=2,pdftitle={Artin holomorphy in Peano arithmetic},pdfsubject={Absence of poles of Artin L-functions},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{soft}Artin holomorphy}
+\fancyhead[R]{\small\color{soft}Peano arithmetic}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\parindent}{1.4em}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\linespread{1.038}
+\setlength{\parskip}{0.11em plus 0.07em minus 0.03em}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PR}{\mathsf{PR}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OpenAIPaper}[2]{\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1}{\emph{#2}}}
+
+\begin{document}
+
+% ===== front.tex =====
+\title[Artin holomorphy in Peano arithmetic]
+{Artin holomorphy in Peano arithmetic}
+\begin{abstract}
+We give a proof of Artin holomorphy in first-order Peano
+arithmetic. A finite record tests for a pole by counting zeros
+of several entire functions on a common disk, using rational
+inequalities. We prove exactness of the test using the
+arithmetic proof of the extended Riemann hypothesis for
+Dedekind zeta functions. To exclude a pole we derive an
+inequality for positive boxes of fixed logarithmic length
+from the volume comparison for filtered jets. Averaging
+separated boxes and taking a Laplace transform gives a
+positive semidefinite form at each point of the critical
+line. The argument applies also at the real point.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+Let $L/K$ be a finite Galois extension of number fields with
+group $G$ and let $V$ be a finite-dimensional complex
+representation of $G$. At a nonzero prime $v$ of $\OO_K$ use
+the action of arithmetic Frobenius on the inertia invariants.
+Artin holomorphy asks that for every nontrivial irreducible
+$V$ the product
+\[
+       \prod_{v}
+       \det(1-(Nv)^{-s}\operatorname{Frob}_v\mid V^{I_v})^{-1},
+       \qquad \Re s>1 ,
+\]
+extend to an entire function. We use the formulation of
+\cite[statement \texttt{ArtinHolomorphy}]{AAC}, including
+existence of the local factors, convergence as an unordered
+product for any admissible choices and complex differentiability
+of the continuation at every point.
+
+\subsection*{The number theorem}
+
+Theorem~\ref{az:target} says that Peano arithmetic proves
+\[
+                    \forall w\ \neg\operatorname{ArtinBad}(w).
+\]
+The predicate in Definition~\ref{az:bad} is primitive recursive.
+A record specifies a Galois field over $\Q$, a signed list
+of inductions of linear characters, a rational disk and
+precision parameters. No real variable is quantified in the
+sentence. Proposition~\ref{az:exact} proves that a record
+exists exactly when there is a failure of Artin holomorphy,
+using the Dedekind zero theorem of \cite{PeERH}. In particular
+a failure over an arbitrary number field is detected. Comparing
+orders by a common disk avoids a test for equality of zeros
+of unrelated analytic functions.
+
+We use the interpretation of \cite[\S2]{PeERH} and
+\cite[\S1]{Jets} throughout. Work in a countable recursively
+saturated model of first-order $\PA$. The tables in use are
+defined by number formulas with parameters in that model.
+Finite groups, fields of finite degree and finite families
+may have arbitrary internal sizes. A varying list of real
+or complex data is given by a single table with extra number
+indices. The induction scheme applies to arithmetic formulas
+on these tables by substitution. The analytic assertions here
+refer to this interpretation. In particular we obtain
+entireness of the regularization by $(s-1)^{\dim V^G}$ for
+arbitrary $V$, and the critical-line assertion for all its
+zeros in the open right half-plane. The passage to provability
+for the displayed \emph{number} sentence is in
+Theorem~\ref{ap:final}.
+
+\subsection*{The argument on the line}
+
+Sections~\ref{fa:section}--\ref{ac:section} give integral
+character induction, continuation and a criterion in terms
+of orders. For a Galois field over $\Q$ a class series
+$D_C$ has residue $r_C$ at the point $\rho$ under
+consideration. The order of a character $\psi$ there is
+$-\sum_g r_{[g]}\psi(g)$. We will test this sign using the
+correlations $\sum_h\phi(gh)\overline{\phi(h)}$. Matrix
+entries of a unitary representation recover the character.
+The approach to the sign and the local conventions draw on
+\cite{AAC,ERH}. Section~\ref{az:section} gives the rational
+test, including the direction from a pole to a finite record.
+
+In Section~\ref{ap:boxes} we use \cite{Jets} to bound a sum
+of correlations over prime powers. The proof follows the
+scalar construction in \cite{Liu} using a cyclotomic parameter
+as in \cite{H}. In Section~\ref{ap:line} we put positive boxes
+at random starts, with a separation rule making the choices
+independent at every prime-power shift. Four phases of a
+single oscillation then give a Laplace transform, following
+the method of \cite{Chen}. Its singular term from the constant
+part cancels at the pole of the zeta function. Positivity
+of Taylor coefficients gives the required sign on approaching
+the critical line. The cited preprints and the external
+formalization supply methods and statements for comparison.
+The inputs used as proved results are the linked arithmetic
+arguments \cite{PeERH,Jets}.
+
+\tableofcontents
+\clearpage
+
+% ===== finite.tex =====
+\section{Integral character induction}\label{fa:section}
+
+For finite groups we will use integer combinations of inductions of
+linear characters. The integrality gives single-valued meromorphic
+functions, with signed integer orders even at multiple zeros. We give
+the arithmetic details, following the permutation character method of
+\cite[project 14, \texttt{BrauerInduction}]{AAC}.
+
+\subsection{Character tables}
+
+We use the arithmetic interpretation of \cite[\S2]{PeERH}, including
+its convention on finite lists. A list of field elements in the
+countable algebraically closed field $\Qbar$ of \cite[\S3.1]{PeERH}
+has a number code. The tables of its operations and of its inclusion
+in $\C$ can be fixed once. A variable finite list of complex numbers
+requires one table with an extra index. We will give all group
+constructions for algebraic matrices by number operations and number
+induction. We first explain why this suffices for arbitrary complex
+representations. Use matrices after choosing a basis, and take all
+dimensions finite. In particular $G$ is given by its multiplication
+table and $d=|G|\ge1$.
+
+Use left actions and write
+\[
+ \langle \chi,\psi\rangle_G=\frac1d\sum_{g\in G}
+                                  \chi(g)\overline{\psi(g)} .
+\]
+If $V$ has character $\chi$, then $\chi(1)=\dim V$ and
+$\chi(g^{-1})=\overline{\chi(g)}$. Indeed $g$ is diagonalizable
+with eigenvalues among the $d$th roots of unity, by $g^d=1$ and
+the distinct linear factors of $X^d-1$. Here and below the
+decomposition for an operator killed by a split square-free
+polynomial follows by interpolation of the coordinate idempotents
+at its roots. The average of any linear action over the group is the
+projection onto its invariant vectors. Applied to the action on
+linear maps $W\to V$ by $A\mapsto g A g^{-1}$ it gives
+\begin{equation}\label{fa:hom}
+ \langle\chi_V,\chi_W\rangle_G=\dim\operatorname{Hom}_G(W,V).
+\end{equation}
+In fact the trace for $g$ on the matrix units is the product of
+the two traces on $V$ at $g$ and on $W$ at $g^{-1}$. The trace
+of the projection is its rank by the image and kernel decomposition.
+
+Averaging a projection onto any invariant subspace gives an equivariant
+projection onto it, hence an invariant complement. A nonzero
+intertwiner between irreducibles is invertible by its kernel and image.
+An endomorphism of an irreducible is scalar by taking the eigenspace at
+one eigenvalue. Conversely a reducible nonzero representation has a
+nonscalar commuting projection. In particular distinct simple
+characters are orthogonal and each has norm one.
+
+Over $\Qbar$ decompose the regular module by number induction on
+dimension. Test the dimension of the space of commuting matrices by
+linear equations. If it exceeds one, take a nonscalar member and an
+eigenspace, then split by averaging as above. Record a list of the
+distinct simple constituents $V_i$, identifying isomorphic ones by
+\eqref{fa:hom}. Each remains irreducible over $\C$, since the linear
+equations have unchanged rank. For an arbitrary complex module $W$
+the evaluation map
+\[
+ \bigoplus_i V_i\otimes\operatorname{Hom}_G(V_i,W)
+                    \longrightarrow W
+\]
+over $\C$ is onto. For any $w\in W$ the map of the regular module
+sending the basis vector of $g$ to $gw$ has $w$ in its image, and
+we have the stated decomposition of the regular module. Its
+multiplicities equal $\dim V_i$ by \eqref{fa:hom} and the regular
+character, which is $d$ at $1$ and zero elsewhere. The source of the
+evaluation map therefore has dimension
+$\langle\chi_W,\chi_{\rm reg}\rangle_G=\dim W$. This proves the
+isomorphism and the completeness of the list without induction on an
+assertion quantifying over complex modules. The homomorphism spaces
+for a given complex input are computed together by matrix minors and
+row reduction, using equality tests on the given table. All finite
+matrix expressions on it have simultaneous values by the sum and
+product rules of \cite[\S2]{PeERH}. In particular the character
+determines the representation, including the zero representation.
+The integral combinations of the simple characters are called
+virtual characters.
+
+\subsection{Cosets and scalar products}
+
+If $H\le G$ and $W$ is an $H$-module, realize
+$\operatorname{Ind}_H^G W$ as a direct sum of copies of $W$ indexed
+by the left cosets. With one representative $x$ for each, write
+$x\otimes w$ in its summand and use $xh\otimes w=x\otimes hw$
+for $h\in H$. Let $G$ act on the first coordinate by left
+multiplication. The rule respects multiplication and realizes changes
+of representatives by basis changes. Taking traces gives
+\begin{equation}\label{fa:ind}
+ I_{H,\xi}(g)=(\operatorname{Ind}_H^G\xi)(g)
+   =\sum_{\substack{xH\in G/H\\gxH=xH}}\xi(x^{-1}gx),
+                    \qquad \xi=\chi_W .
+\end{equation}
+Summing first over representatives and then over all $x$ with divisor
+$|H|$, and substituting $g=xhx^{-1}$, gives
+$\langle\chi,I_{H,\xi}\rangle_G
+=\langle\chi|_H,\xi\rangle_H$ for a class function $\chi$. Also
+$\chi I_{H,\xi}=\operatorname{Ind}_H^G((\chi|_H)\xi)$.
+For $J\le H$ induction from $J$ to $H$ and then to $G$ equals
+induction from $J$ to $G$ by using products of representatives.
+In a quotient $G/N$, induction inflated to $G$ is induction from
+the inverse image subgroup of the inflated module. Indeed both
+use the same cosets and return maps.
+
+For linear characters $\xi$ of $H$ and $\eta$ of $J$ the following
+integer formula will permit an exact character test. In the diagonal
+action on $G/H\times G/J$, the orbits are represented by
+$(H,xJ)$ with $x$ running over $H\backslash G/J$. Put
+$B_x=H\cap xJx^{-1}$. Then
+\begin{equation}\label{fa:double}
+ \langle I_{H,\xi},I_{J,\eta}\rangle_G
+   =\#\{x\text{ in this list}:
+          \ \xi(b)=\eta(x^{-1}bx)\text{ for all }b\in B_x\}.
+\end{equation}
+In the sum of the product of the two fixed-coset traces, conjugating
+the representative of a pair conjugates its stabilizer. The
+contribution of one orbit after division by $d$ is the average over
+$B_x$ of $\xi(b)\overline{\eta(x^{-1}bx)}$, since the orbit size
+is $d/|B_x|$. This average is one for the trivial character and
+zero otherwise by translation.
+
+\begin{lemma}[Positive forms and characters]\label{fa:positive}
+If $\theta:G\to\C$ satisfies
+\[
+ \Re\sum_{g,h\in G}\theta(g)\phi(gh)\overline{\phi(h)}\ \ge 0
+                  \qquad(\phi:G\to\C),
+\]
+then $\Re\sum_g\theta(g)\psi(g)\ge0$ for the character $\psi$
+of every representation. It suffices to have the hypothesis for
+algebraic $\phi$.
+\end{lemma}
+
+\begin{proof}
+Replace the representation by its algebraic direct sum above.
+Sum the ordinary Hermitian form after each of the $d$ group actions.
+This is positive definite and invariant. In an orthonormal basis its
+matrices $U(g)$ are unitary. Orthogonalization here uses positive
+square roots of positive real algebraic numbers in $\Qbar$ and
+number recursion. Sum the hypothesis over $\phi(h)=U(h)_{ij}$
+for all entries. For each $h$ the inner sum over entries is
+$\operatorname{Tr}(U(gh)U(h)^*)=\psi(g)$. Divide by $d$.
+\end{proof}
+
+\subsection{An integral decomposition}
+
+\begin{theorem}\label{fa:brauer}
+Every character of $G$ is of the form
+\[
+               \psi=\sum_{i=1}^l a_i I_{H_i,\xi_i},
+      \qquad a_i\in\Z,\qquad H_i\le G,\qquad \dim\xi_i=1 .
+\]
+One can give all the data simultaneously for the simple characters,
+using exponents modulo $d$ of $\exp(2\pi i/d)$ for the linear
+character values.
+\end{theorem}
+
+\begin{proof}
+For a prime $p$ consider groups $H$ with a cyclic normal subgroup $C$
+of order prime to $p$ such that $H/C$ is a $p$-group. This property
+passes to subgroups by intersection and to quotients by taking the
+image of $C$. We claim each irreducible of such an $H$ is induced
+from a linear character. Work over $\Qbar$ and induct on $|H|$.
+Pass to the quotient by the kernel if it is nontrivial, using
+inflation as above. A commutative group acts by scalars on a simple
+space, which must then have dimension one. In the remaining case the
+action is faithful and $H$ is nonabelian.
+
+There is an abelian normal subgroup $B$ acting nonscalarly. If $C$
+does so, take $B=C$. Otherwise $C\subseteq Z(H)$ by faithfulness,
+so $H/Z(H)$ is a nontrivial $p$-group. Its center is nontrivial,
+since the noncentral conjugacy classes have sizes divisible by $p$.
+Lift a nonidentity central element and adjoin $Z(H)$ to it. This
+gives an abelian normal subgroup and the lift acts nonscalarly by
+faithfulness. Decompose into the character spaces for $B$, using
+commuting diagonalizable actions or the simultaneous projectors
+$|B|^{-1}\sum_{b\in B}\overline{\lambda(b)}b$ for linear characters
+$\lambda$ of $B$. There is more than one nonzero space. Their
+permutation by $H$ is transitive since any orbit sum is invariant.
+The stabilizer of one space is proper and acts irreducibly on it,
+as a proper nonzero invariant subspace would give a proper nonzero
+direct sum of translates. The full module is induced from that
+space by the coset description. Induction on order and induction
+in stages prove the claim.
+
+For $d>1$, fix $g\in G$ and a prime $p\le d$. Write the order of
+$g$ as $p^a m$ with $p\nmid m$, take $C=\langle g^{p^a}\rangle$
+and $N=N_G(C)$. Let $H$ be the inverse image in $N$ of a Sylow
+$p$-subgroup of $N/C$. For existence in any group of order $p^b n$
+with $p\nmid n$, act by left translation on subsets of size $p^b$.
+Their number is congruent to $n$ modulo $p$ by comparing the
+coefficient of $X^{p^b}$ in
+$(1+X)^{p^b n}\equiv(1+X^{p^b})^n$. Some orbit has size prime to
+$p$ and its stabilizer has order divisible by $p^b$. That order
+divides $p^b$ by the free action on the stabilized subset.
+
+If $xH$ is fixed by $g$, then $x^{-1}Cx\subset H$ and its image
+in $H/C$ is trivial. Thus $x^{-1}Cx=C$, so $x\in N$. On $N/H$
+the permutation by $g\in N$ has $p$-power order because $C$ acts
+trivially. The permutation character $\pi_{g,p}=I_{H,1}$ therefore
+satisfies
+\[
+               \pi_{g,p}(g)\equiv [N:H]\not\equiv0 \pmod p.
+\]
+For fixed $g$ these positive counts are at most $d$, so their gcd
+over $p\le d$ is one. B\'ezout gives an integral linear combination
+$f_g$ of the corresponding permutation characters with $f_g(g)=1$.
+Now
+\[
+                        1=1-\prod_{g\in G}(1-f_g)
+\]
+pointwise. The expansion on the right uses only nonempty products
+of the permutation characters. Each product counts fixed points
+on a Cartesian product of coset sets and is the sum of the
+permutation characters on its orbits. Each orbit stabilizer is a
+subgroup of a conjugate of the first factor's stabilizer, so it
+has the property used above for the corresponding prime. Multiply
+by $\psi$. For such a stabilizer $J$, $\psi I_{J,1}$ equals
+induction of $\psi|_J$, whose decomposition into simple characters
+and the claim give a sum of the required form. For $d=1$ the
+statement follows by dimension.
+
+All sets and orbit decompositions used here are finite tables.
+For a linear character, each value is a $d$th root of unity by
+the group order. The $d$ distinct powers of the displayed root
+exhaust these roots and have simultaneous names in $\Qbar$. All
+choices and inductions in the proof can therefore be made on
+numbers for the algebraic modules.
+\end{proof}
+
+% ===== artin.tex =====
+\section{Euler factors and continuation}\label{al:section}
+
+Let $L/K$ be a finite Galois extension of number fields with
+group $G$, and $V$ a finite-dimensional complex representation
+with action $\tau$ and character $\psi$. Number fields, their
+subfields, normal closures, ideal and residue operations and
+groups of automorphisms use the tables of \cite[\S3]{PeERH}.
+A field specified by structure constants over $\Q$ has a monic
+integral primitive-element presentation by the separating
+combination and rescaling there. We allow arbitrary internal
+degrees.
+
+\subsection{Local definition and products}
+
+For a nonzero prime $v$ of $\OO_K$ choose a prime $Q$ above it
+in $\OO_L$. Write $D_Q$ for its stabilizer, $I_Q$ for inertia
+and $Nv=|\OO_K/v|$. By the residue action of \cite[\S3.4]{PeERH},
+$D_Q/I_Q$ is the group of the residue extension, generated by
+the map $x\mapsto x^{Nv}$. Choose any lift $\sigma$.
+Equivalently $\sigma\in G$ satisfies
+\[
+                 \sigma x-x^{Nv}\in Q \qquad (x\in\OO_L).
+\]
+Indeed this congruence implies $\sigma Q\subseteq Q$, hence
+equality by the finite order of $\sigma$. The congruences
+$gx-x\in Q$ for all $x$ characterize $I_Q$ in the same way.
+Thus these conventions match the ones for the Euler factors of
+\cite[statement \texttt{ArtinHolomorphy}]{AAC}.
+
+Since $I_Q$ is normal in $D_Q$, $\tau(\sigma)$ preserves $V^{I_Q}$.
+Define
+\begin{equation}\label{al:local}
+    P_{V,v}(z)=\det(1-z\,\tau(\sigma)|_{V^{I_Q}}).
+\end{equation}
+This includes the constant polynomial one on a zero space.
+Every lift has the same action on this space. Another $Q$ gives
+a conjugate action since the primes above $v$ are transitive
+under $G$, so every admissible family of factors gives exactly
+\eqref{al:local}. Existence and simultaneous choices follow by
+enumeration in the finite residue rings and the group, and the
+invariant subspaces use linear equations. The restricted action
+has finite order and all its eigenvalues have modulus one.
+
+For $\Re s>1$ put
+\[
+       L(s,V,L/K)=\prod_v P_{V,v}((Nv)^{-s})^{-1}.
+\]
+We may replace $V$ by its character in this notation. The
+positive norm uses $(Nv)^{-s}=\exp(-s\log Nv)$. The Euler
+logarithm vanishing as $s\to+\infty$ is
+\begin{equation}\label{al:log}
+ \sum_v\sum_{j\ge1}
+       \operatorname{Tr}\big(\tau(\sigma)^j|_{V^{I_Q}}\big)
+                           \frac{(Nv)^{-js}}j .
+\end{equation}
+This follows by the scalar logarithm series on each eigenvalue.
+The sum of absolute values on $\Re s\ge1+\eta$, $\eta>0$, is
+at most $\dim V\log\zeta_K(1+\eta)$. Convergence and all
+termwise derivatives on smaller half-planes follow from the
+ideal series bounds of \cite[\S4.1]{PeERH}, absorbing any fixed
+power of $\log((Nv)^j)$ in a smaller positive margin. Since
+every omitted tail beyond a fixed finite set is controlled by
+the same absolute tail, exponentiation proves convergence of
+the unordered product over primes, with nonzero value. Direct
+sum multiplies the Euler products.
+
+\begin{lemma}[Local induction and inflation]\label{al:factor}
+Let $F=L^H$ for $H\le G$ and let $W$ be a representation of
+$H$. At every $v$ of $K$,
+\begin{equation}\label{al:induction}
+ P_{\operatorname{Ind}_H^G W,v}(z)
+       =\prod_{w\mid v}P_{W,w}(z^{f(w/v)}),
+\end{equation}
+where $w$ is a prime of $F$ and $f(w/v)$ its residue degree.
+Inflating a representation from a Galois intermediate field
+to $G$ preserves its Euler factors over $K$.
+\end{lemma}
+
+\begin{proof}
+Write $D=D_Q$, $I=I_Q$. The $D$-orbits on $G/H$ correspond to
+$w\mid v$ by $xH\mapsto (x^{-1}Q)|_F$. In fact primes over a
+given $w$ are transitive under $H$ and all primes over $v$ are
+transitive under $G$. At $xH$ the stabilizer in $D$ is
+$D_x=D\cap xHx^{-1}$. After conjugation by $x^{-1}$ it is the
+decomposition group over $w$, with relative inertia
+$x^{-1}Ix\cap H$. Its image in $D/I$ has order equal to the
+degree of the top residue field over that of $w$, by the
+surjectivity of the relative residue action. Thus the $I$-orbits
+in this $D$-orbit cycle under $\sigma$ with length
+$[D:ID_x]=f(w/v)$.
+
+On the summands indexed by the $I$-orbit of $xH$, an $I$-invariant
+vector is specified by its entry at $xH$ in the space
+$W^{x^{-1}Ix\cap H}$. Indeed transport this entry by $I$ to
+the other summands. Independence of the transport is exactly
+the given invariance condition. For $f=f(w/v)$ choose $i\in I$
+with $i\sigma^f x=xh$, $h\in H$. The return map on this entry
+is the action of $h$, since $i$ acts trivially on the invariant
+vectors. The element $h$ is a Frobenius lift at $x^{-1}Q$ over
+$w$, as it induces the $(Nv)^f=Nw$ power. Identify the successive
+summands of invariants by transport under $\sigma$. On the
+resulting cycle all maps but the return are identities. For
+such a cycle with return $A$, the determinant in \eqref{al:local}
+is $\det(1-z^f A)$. Eliminate the identity diagonal blocks in the
+equations $u_j-zu_{j-1}$, $1\le j<f$, leaving $u_0-z^f A u_0$
+at the first block. This proves \eqref{al:induction} also for
+$f=1$ and when the invariant space is zero.
+
+For inflation let $N$ be the kernel of the group quotient.
+The image of $D$ is the full lower decomposition group, since a
+lift carrying $Q$ to another prime over the same lower prime
+can be adjusted by $N$. The image of $I$ is contained in lower
+inertia and has order $|I|/|I\cap N|$. This is the lower
+ramification index by multiplication in the tower, hence is
+the full inertia order. The upper Frobenius lift acts by the same
+power on the lower residue field. This proves the assertion.
+\end{proof}
+
+In particular induction preserves $L$-functions by $Nw=(Nv)^{f(w/v)}$
+and absolute convergence. The trivial representation over $K$
+gives $\zeta_K$. Taking the regular representation induced from
+the trivial subgroup gives $\zeta_L$. All these statements
+include the ramified factors.
+
+\subsection{Linear characters with the exact finite support}
+
+For a linear character $\xi$ of $H$ put $F=L^H$,
+$N=L^{\ker\xi}$ and $U=\operatorname{Gal}(N/F)$. Its image
+is cyclic, being contained in the roots of unity of order $|H|$.
+By inflation we may use the faithful character of $U$. At a
+ramified prime of $N/F$ the invariant space is zero since
+inertia is nontrivial. At an unramified prime $w$ the polynomial
+is $1-\xi(\operatorname{Frob}_w)z$.
+
+\begin{lemma}\label{al:ray}
+For $\xi\ne1$ this Euler product equals a nonprincipal ray
+$L$-function of $F$ whose finite modulus is supported precisely
+on the ramified primes of $N/F$. For $\xi=1$ it is $\zeta_F$.
+The functions
+\[
+       F_{H,\xi}(s)=(s-1)^{e_\xi}L(s,\xi,L/F),
+                        \qquad e_\xi=\mathbf1_{\xi=1},
+\]
+are entire, nonzero on $\Re s\ge1$, and satisfy
+\begin{equation}\label{al:growth}
+       \log^+|F_{H,\xi}(s)|
+          \le C_{H,\xi,L}(1+|s|)\log(2+|s|).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use cyclic reciprocity of \cite[\S6]{PeERH} with all real
+signs in the ray condition. It gives a modulus $\mathfrak m_1$
+with support $S_1$ containing the finite ramified set $S$, and
+a ray character with the specified Frobenius values off $S_1$,
+nonprincipal if $\xi$ is nontrivial. The same theorem allows
+a second modulus $\mathfrak m_2$ avoiding the entire finite
+list $S_1\setminus S$, so $S_1\cap S_2=S$. The two characters
+agree on ideals prime to $S_1\cup S_2$ because they agree on
+all primes there.
+
+Let $\mathfrak m$ have the minimum of the two exponents at
+each finite prime. Ideals of order zero throughout $S_1\cup S_2$
+surject onto the ray groups for $\mathfrak m$ and both old
+moduli. For any one of these moduli, multiply an ideal by a
+totally positive generator congruent to one there and of the
+necessary orders at the additional primes, using simultaneous
+approximation as in \cite[\S3.3]{PeERH}. On this common group
+of ideals a kernel element for the ray group of $\mathfrak m$
+is $(x)$, with $x$ totally positive, a unit at all the primes in
+the union, and $x\equiv1\bmod\mathfrak m$. Choose a totally
+positive $a$ with
+\[
+         a\equiv1\bmod\mathfrak m_1,\qquad
+         a\equiv x\bmod\mathfrak m_2.
+\]
+These local requirements are compatible by the minimum exponent
+condition. Both $a$ and $x/a$ are units throughout the union.
+The first character kills $(a)$ and the second kills $(x/a)$.
+The common character therefore descends to $\mathfrak m$.
+By the surjections to both old ray groups it pulls back to each
+old character, so agrees with the Frobenius value at any prime
+outside $S$, including one omitted by just one old modulus.
+Nontriviality is preserved. The trivial case uses modulus one.
+This proves the exact Euler identity without dividing by missing
+factors on $\Re s=0$.
+
+Now apply the continuation and nonvanishing theorems of
+\cite[\S4]{PeERH} for arbitrary finite ray data and the Euler
+logarithm on the open half-plane. The qualitative growth bound
+there allows the constant to depend on the full finite data.
+The fields, ramified sets, two moduli, finite ray groups and maps
+can be supplied simultaneously as number tables by \cite[\S\S3,4,6]{PeERH}, and the descent
+uses finite homomorphisms. Its \S4 gives the simultaneous
+regularized analytic tables for those inputs.
+\end{proof}
+
+\subsection{The orders away from the open strip}
+
+We give the parity calculation using the completed products over
+a cyclic group. Fix a cyclic $N/F$ with group $U$ of order $h$,
+and take all $\xi\in\widehat U$, each realized by
+Lemma~\ref{al:ray} using its own faithful quotient. At a real
+place $v$ let $\epsilon_v(\xi)\in\{0,1\}$ be the parity of its
+ray character in the principal ideal formula of
+\cite[\S4.1]{PeERH}. For the trivial character all these parities
+are zero. For each $\xi$ set
+\[
+ b_\xi(n)=r_2(F)+\#\{v\text{ real in }F:
+                         \epsilon_v(\xi)\equiv n\bmod 2\},
+                           \qquad n\ge0,
+\]
+where $r_2$ counts complex conjugate pairs. Orders at zeros are
+positive and orders at poles negative.
+
+\begin{lemma}\label{al:parity}
+If $c_v\in U$ is the complex conjugation at a real place $v$,
+with $c_v=1$ in the split case, then
+$(-1)^{\epsilon_v(\xi)}=\xi(c_v)$ and
+\begin{equation}\label{al:orders}
+ \operatorname{ord}_{-n} L(s,\xi,N/F)
+          = b_\xi(n)-e_\xi\mathbf1_{n=0}\qquad(n\ge0).
+\end{equation}
+The linear functions have no other zeros on $\Re s\le0$.
+\end{lemma}
+
+\begin{proof}
+For $\xi\ne1$, the product of the ray series with its archimedean
+factors
+\[
+     \prod_{v\ \mathrm{real}}\Gamma_{\R}(s+\epsilon_v(\xi))
+                         \,G_{\C}(s)^{r_2(F)},\qquad
+  \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2),\quad
+  G_{\C}(s)=(2\pi)^{-s}\Gamma(s),
+\]
+is entire. Indeed in the split Mellin identity in the proof of
+continuation in \cite[\S4.3]{PeERH} both zero-mode constants vanish
+for a nonprincipal ray character, including a nontrivial ordinary
+class character. The reciprocal gamma product of its \S4.2 has
+simple zeros for $1/\Gamma$ precisely at the nonpositive integers.
+This gives the lower bound in \eqref{al:orders} for $\xi\ne1$.
+For $\zeta_F$ there is equality including the correction at zero.
+The completed Dedekind function is nonzero at $\Re s\le0$ away
+from its simple pole at zero by reflection to $\Re s\ge1$,
+the Euler product and nonvanishing from \cite[\S4]{PeERH}.
+This applies also to $\zeta_N$.
+
+For each $v$ the map $\xi\mapsto(-1)^{\epsilon_v(\xi)}$ is a
+homomorphism. Indeed inflate the ray characters to a common
+multiple of the moduli. On all retained primes they are evaluations
+at the same Frobenius in $U$, so the multiplication identities
+hold on the entire ray group. The common modulus contains the
+ramified support of $N/F$ since there is a faithful character of
+$U$. Test on a generator congruent to one at the common finite
+modulus, negative only at $v$ among the real places, obtainable by
+simultaneous approximation.
+
+If $v$ splits into real places in $N$, all parities at $v$ vanish.
+Take a generator upstairs negative at just one of these real
+places, positive at every other real place, and sufficiently close
+to one at the primes over the common finite modulus. Its norm is
+negative only at $v$ and congruent to one at that modulus. For the
+congruence one may impose one modulo the entire extended ideal
+upstairs and use the product of all conjugates. The norm ideal
+has trivial character on each $\xi$. In fact an upper prime over
+any retained prime contributes that lower prime to the power of
+its residue degree, the order of the Frobenius element. This
+proves the assertion.
+
+By the regular representation and Lemma~\ref{al:factor},
+\[
+             \prod_{\xi\in\widehat U}L(s,\xi,N/F)=\zeta_N(s).
+\]
+The identity holds throughout by continuation. At $-2$ the
+lower bounds for the orders sum to at least $r_1(N)+r_2(N)$,
+where $r_1$ counts real places. Indeed each complex place of
+$F$ contributes $h$, each split real place contributes $h$,
+and a nonsplit real place contributes at least $h/2$ since a
+homomorphism into $\{\pm1\}$ has at least half its values one.
+There are precisely $h/2$ complex places over such a real place.
+The top Dedekind order is exactly $r_1(N)+r_2(N)$. Therefore
+each nonsplit real place has a nontrivial parity homomorphism.
+For a cyclic group of even order there is exactly one such
+homomorphism on its character group, evaluation at the unique
+involution, here $c_v$. This proves the parity formula.
+
+For every $n$ the lower bounds now sum to the exact top
+Dedekind order. For even $n$ the same count applies with just
+one subtraction at zero. For odd $n$ the split real places
+contribute zero, giving $r_2(N)$. Thus equality holds
+individually. Elsewhere on the closed left half-plane the top
+zeta is nonzero and all factors are holomorphic, proving the
+last assertion.
+\end{proof}
+
+\begin{theorem}[Meromorphic continuation]\label{al:continuation}
+For any $L/K,V$ above, $L(s,V,L/K)$ continues meromorphically
+to $\C$. Let $m=\dim V^G$. Its regularization
+$(s-1)^m L(s,V,L/K)$ is nonzero and holomorphic on $\Re s\ge1$
+and has no pole on $\Re s\le0$. Its orders at all points are
+signed integer sums of the orders of the regularized linear
+functions of Lemma~\ref{al:ray}.
+\end{theorem}
+
+\begin{proof}
+Write $\psi=\sum_i a_i I_{H_i,\xi_i}$ by
+Theorem~\ref{fa:brauer}. By \eqref{fa:hom} and reciprocity
+$m=\sum_i a_i e_{\xi_i}$. Moving negative summands to the
+other side gives equal characters of actual modules, hence
+isomorphic modules. Direct sum and induction give
+\begin{equation}\label{al:product}
+        (s-1)^m L(s,V,L/K)=\prod_i F_{H_i,\xi_i}(s)^{a_i}
+\end{equation}
+on $\Re s>1$. This defines the continuation by a quotient of
+entire functions, neither identically zero. Equality after
+cross multiplication and the identity principle give uniqueness,
+including independence of the decomposition. The assertion for
+$\Re s\ge1$ follows by Lemma~\ref{al:ray}. Orders in a product
+add by the local power series factorization.
+
+For the left half-plane we may pass to an ambient normal
+$M/\Q$ containing $L$, first inflating to
+$\operatorname{Gal}(M/K)$ and then inducing to
+$\operatorname{Gal}(M/\Q)$. By Lemma~\ref{al:factor} and
+reciprocity both the function and $m$ are unchanged. Write
+$V'$ for the resulting module. Fix an embedding of $M$ in
+$\C$ and its complex conjugation $c$, possibly the identity.
+For a linear character of a subgroup $H\le\operatorname{Gal}(M/\Q)$
+the cosets $xH$ index the embeddings of $F=M^H$ by restriction.
+The fixed cosets of $c$ correspond to real places and its pairs
+to complex places. On a fixed summand of the induced module the
+action is $\xi(x^{-1}cx)$, the value on the complex conjugation
+in the faithful cyclic quotient. On each pair the action has
+one eigenvalue of each sign, by the exchange and $c^2=1$.
+By Lemma~\ref{al:parity}, $b_\xi(n)$ therefore equals the
+dimension of the $(-1)^n$-eigenspace of $c$ in the induction.
+This dimension adds in direct sums, or can be computed from
+the character $\chi$ as
+$(\chi(1)+(-1)^n\chi(c))/2$. Applying \eqref{al:orders} in
+\eqref{al:product} for $V'$ gives
+\[
+ \operatorname{ord}_{-n} L(s,V,L/K)
+           =\dim (V')^{c=(-1)^n}-m\mathbf1_{n=0}\ \ge0 .
+\]
+At zero the full invariant space lies in the plus eigenspace.
+At every other point of $\Re s\le0$ outside these integers all
+the factors are units.
+
+For the arithmetic content, write positive and negative parts
+as two finite products with repetitions. On a given disk their
+Taylor coefficients are finite convolutions and their bounds
+come from products of bounds on slightly larger disks, as in
+\cite[\S2.5]{PeERH}. This gives common tables even when the
+number of factors or the exponents are variable. Finite zero
+lists with orders on compact disks are obtained there for any
+nonzero entire denominator. Near such a zero of order $k$, omit
+the first $k$ vanishing coefficients of the denominator and
+invert the resulting series on a smaller disk. The same omission
+in the numerator gives a regular quotient when the numerator
+order is at least $k$. Otherwise the order difference records a
+pole.
+
+More explicitly, the table of local expansions of the regular
+quotient when all orders permit cancellation can be made on
+successively larger disks centered at zero. For each integer
+radius take a larger rational radius with zero-free boundary
+by avoiding the finite zero list in the next larger disk.
+The Cauchy integrals of the quotient on this circle supply
+one table of coefficients and bounds at the center. They give
+the local quotient throughout the disk, by the circle formula
+after the indicated local cancellations. One can cover the disk
+by neighborhoods of those finitely many canceled points and
+zero-free disks for the denominator. A positive minimum on
+the boundary and the circle estimates justify all divisions
+and convergence. The resulting expansions agree by cross
+multiplication. Thus the existence of an entire continuation
+is exactly the absence of negative orders, without successive
+choices of new predicates over the zeros.
+\end{proof}
+
+\subsection{The differentiability convention}\label{al:differentiable}
+
+The target in \cite[statement \texttt{ArtinHolomorphy}]{AAC}
+asks for a complex differentiable map on $\C$. With continuous
+maps given by tables as in \cite[\S2.2]{PeERH} this agrees with
+the entire functions just used. The forward implication from
+series holds by termwise differentiation. For the converse let
+$f$ be differentiable at every point. For any triangle let $I$
+be the integral of $f$ on its oriented boundary. Divide it into
+four triangles by the side midpoints and choose one with largest
+absolute boundary integral. Iterating gives nested triangles of
+diameter $2^{-j}D$ and perimeter $2^{-j}P$ at step $j$, where
+$D,P$ are the original values. The absolute integral there is
+at least $4^{-j}|I|$ by edge cancellation. All subtriangles
+have number indices, so the integrals form one table and these
+choices use number recursion on comparisons. At the common point
+$z_0$ given by the Cauchy limit, subtract the affine polynomial
+$f(z_0)+f'(z_0)(z-z_0)$, whose integral is zero. For every
+$\varepsilon>0$ the remaining integral is at most
+$\varepsilon 4^{-j}DP$ in modulus for large $j$. Hence $I=0$.
+
+The conclusion also holds for a continuous function differentiable
+except possibly at one point $w$. If $w$ belongs to the triangle,
+join it to the vertices and cut off arbitrarily small similar
+triangles at $w$. The other pieces triangulate away from $w$ and
+the small boundaries cost at most their lengths times a common
+bound. Degenerate triangles have zero integral by additivity.
+Apply this to $(f(z)-f(w))/(z-w)$ filled in by $f'(w)$.
+Local enclosures at $w$ follow from the derivative definition.
+For instance bounds for its difference from $f'(w)$ on a punctured
+disk can be tested weakly on rational points there, searching
+over rational radii for a bound of half the requested tolerance.
+Continuity away from $w$ extends the bound to the punctured disk.
+Thus polygonal approximation and the circle calculation of
+\cite[\S\S2.3,2.5]{PeERH} give Cauchy's formula for $f(w)$
+on any circle enclosing $w$. Now the integrals of $f$ on the
+integer circles about zero give a single table of Taylor
+coefficients and bounds as in that calculation. This uses no
+simultaneous choice of derivatives at arbitrary points.
+
+% ===== critical.tex =====
+\section{Class residues and a bound on disks}\label{ac:section}
+
+Fix a finite Galois extension $M/\Q$ with group $G$, $d=|G|$.
+Write $D=|\operatorname{disc}M|$. We use the cyclic calculation
+of \cite[\S7.2]{PeERH}, keeping its per-element normalization.
+We spell out the placement of the inverse in the class residue,
+since the quadratic form will be evaluated at one fixed height.
+
+\subsection{The class series}
+
+Take a finite exceptional set $S$ of rational primes containing
+the ramified primes. For $p\notin S$ choose an arithmetic
+Frobenius $\sigma_p$. For a conjugacy class $C$ write
+$F_C=\mathbf1_C/|C|$ and
+\begin{equation}\label{ac:series}
+ D_C(s)=\sum_{p\notin S}\sum_{j\ge1}
+           F_C(\sigma_p^j)(\log p)p^{-js}\qquad(\Re s>1).
+\end{equation}
+For a character $\psi$, termwise differentiation of
+\eqref{al:log} gives
+\[
+ -\frac{(L^S)'(s,\psi,M/\Q)}{L^S(s,\psi,M/\Q)}
+             =\sum_{g\in G}\psi(g)D_{[g]}(s),
+\]
+where the superscript deletes all factors over $S$.
+The analogous superscript for functions on intermediate fields
+deletes all primes over $S$. A deleted prime multiplies the
+continued function by a polynomial of \eqref{al:local} at
+$(Nv)^{-s}$, a unit for $\Re s>0$. Thus orders there do not
+change.
+
+For $g\in U$ with $U\le G$ cyclic, one has
+\[
+ F_{[g]}=\frac1d\sum_{\xi\in\widehat U}
+                  \overline{\xi(g)} I_{U,\xi}.
+\]
+Indeed the character sum for $xU$ forces $x^{-1}\sigma x=g$
+at the argument $\sigma$, contributing $|U|$ in that case.
+This counts all conjugators once by commutativity of $U$.
+Use \eqref{al:induction} and write
+$L_{U,\xi}(s)=L(s,\xi,M/M^U)$. Then
+\begin{equation}\label{ac:cyclic}
+ D_{[g]}(s)=-\frac1d\sum_{\xi\in\widehat U}
+          \overline{\xi(g)}\frac{(L^S_{U,\xi})'(s)}{L^S_{U,\xi}(s)} .
+\end{equation}
+Taking $U=\langle g\rangle$ gives meromorphic continuation to
+$\Re s>0$. All formulas with larger cyclic subgroups then hold
+there too by uniqueness. At one the residue is $1/d$ from the
+trivial character. Elsewhere on $\Re s\ge1$ there are no poles
+by Lemma~\ref{al:ray}.
+
+For $\rho$ with $0<\Re\rho<1$, define
+\[
+     n_\psi(\rho)=\operatorname{ord}_\rho L(s,\psi,M/\Q),
+  \qquad r_C(\rho)=\operatorname{res}_{s=\rho} D_C(s),\qquad
+          m_M(\rho)=\operatorname{ord}_\rho\zeta_M .
+\]
+Take the residue as zero at a regular point. The residue of
+$-L'/L$ is minus the order by factoring the local series.
+Thus
+\begin{equation}\label{ac:residue}
+ n_\psi(\rho)=-\sum_{g\in G}\psi(g)r_{[g]}(\rho)
+             =-\sum_C |C|\,\psi(C)r_C(\rho).
+\end{equation}
+Formula \eqref{ac:cyclic} shows that all poles are at most simple and
+\begin{equation}\label{ac:diag}
+ -d\, r_{[g]}(\rho)=
+      \sum_{\xi\in\widehat U}\overline{\xi(g)}
+                         \operatorname{ord}_\rho L_{U,\xi}
+     \qquad(g\in U).
+\end{equation}
+At $g=1$ this sum is $m_M(\rho)$ by the cyclic product.
+Its coefficients $\operatorname{ord}_\rho L_{U,\xi}$ are
+nonnegative integers. Consequently
+\begin{equation}\label{ac:inverse}
+ r_{[g^{-1}]}(\rho)=\overline{r_{[g]}(\rho)},\qquad
+ |r_{[g]}(\rho)|\le m_M(\rho)/d,\qquad
+ r_{\{1\}}(\rho)=-m_M(\rho)/d .
+\end{equation}
+In particular the inversion identity keeps $\rho$ fixed. For
+comparison with \cite[\S3, orders over a fixed top field]{ERH},
+the character $\sum_\psi n_\psi(\rho)\psi$ there, summed over
+irreducibles, takes the value $-d\,r_{[g]}(\rho)$ at $g^{-1}$.
+Indeed on restriction to $U$, its coefficient at $\xi$ is the
+order for $I_{U,\xi}$ by reciprocity and additivity, hence the
+order in \eqref{ac:diag}. This proves the comparison without a
+choice of orientations for the set of complex irreducibles.
+
+\begin{lemma}\label{ac:transfer}
+For every subgroup $H\le G$ and linear $\xi$ of $H$ the order
+at a strip point of $F_{H,\xi}$ of \eqref{al:product} is between
+zero and $m_M(\rho)$. The only possible poles of $D_C$ in the
+open strip are zeros of $\zeta_M$.
+\end{lemma}
+
+\begin{proof}
+For a subgroup $J\le G$, using \eqref{ac:residue} for $I_{J,1}$
+gives
+\[
+ \operatorname{ord}_\rho\zeta_{M^J}
+      =-\frac d{|J|}\sum_{g\in J}r_{[g]}(\rho)
+      \le m_M(\rho)
+\]
+by summing over fixed cosets and applying \eqref{ac:inverse}.
+For $J=\ker\xi$ the linear function belongs to the cyclic
+product for $M^J/M^H$. Each factor has nonnegative order in
+the strip, so this proves the first assertion. The second
+follows from \eqref{ac:inverse} and simplicity of the possible
+poles.
+\end{proof}
+
+\subsection{The critical order criterion}
+
+We use the number theorem in \cite[\S1]{PeERH} in the same
+expansion as our present proof. All field codes in the expansion
+are covered by that number theorem. Applying its \S\S2--5
+constructions to the current tables, an off-line zero of the
+Dedekind zeta of any one of the fields in the open strip yields
+a bad number record there by its \S5. This is impossible. In
+particular we have ERH for the analytic functions in use at
+every point available in the expansion. Lemma~\ref{ac:transfer}
+therefore excludes strip orders of the linear factors away
+from the line, and excludes poles of $D_C$ on $\Re s>1/2$
+other than at one.
+
+\begin{proposition}\label{ac:reduction}
+The assertion of entire continuation in the question of
+\cite[statement \texttt{ArtinHolomorphy}]{AAC} is equivalent
+in these tables to
+\begin{equation}\label{ac:goal}
+ n_\psi(1/2+i\gamma)\ge0
+\end{equation}
+for every finite Galois $M/\Q$, every nontrivial irreducible
+character $\psi$ of its group and every real $\gamma$. When
+this holds, for arbitrary $L/K,V$ the regularization of
+Theorem~\ref{al:continuation} is entire and all its zeros in
+$\Re s>0$ are on the line.
+\end{proposition}
+
+\begin{proof}
+The local existence and product assertions have been proved in
+Section~\ref{al:section}. A nontrivial irreducible has no
+invariants since the invariant space would otherwise be the
+entire module. Thus an entire continuation for every such module
+over $\Q$ implies \eqref{ac:goal} by uniqueness. Conversely,
+after inflation and induction as in Theorem~\ref{al:continuation}
+a general module has an actual direct sum decomposition over
+$\Q$. At every point on the line its order is the sum of those
+of the constituents, all nonnegative by \eqref{ac:goal} and
+the trivial case $\zeta_{\Q}$. In the rest of the strip use
+\eqref{al:product} and Lemma~\ref{ac:transfer} with ERH.
+The remaining points and the simultaneous removals are covered
+by Theorem~\ref{al:continuation}. This gives the assertion for
+the regularization and in particular the required entire
+function when the module has no invariants.
+\end{proof}
+
+\subsection{A numerical bound for all the linear factors}
+
+The checker below uses the same rational bound for each monomial
+summand. The explicit disk estimate in \cite[\S4.4]{PeERH}
+is for a Dedekind zeta function. We convert it to one for the
+linear functions using the locations and upper multiplicities
+of their zeros, the qualitative bound \eqref{al:growth} and
+the Euler series at the center. This bypasses any need for the
+checker to find a ray modulus.
+
+\begin{lemma}[Disk bound]\label{ac:hadamard}
+Let $H\le G$, let $\xi$ be linear on $H$ and write $F=F_{H,\xi}$
+for $L=M$ in Lemma~\ref{al:ray}. For $T\in\R$ set
+\[
+ c=2+iT,\qquad A=D+4d+(d+1)(8+|T|),\qquad
+                          B=2^{2^{16}\lceil A\rceil}.
+\]
+On $|s-c|\le9/4$ one has $|F(s)|\le B$.
+\end{lemma}
+
+\begin{proof}
+We use
+\[
+ A_0=\log D+4d+(d+1)\log(8+|T|),
+                 \qquad 4(d+1)\le A_0\le A .
+\]
+For an entire function $P$ with $P(c)\ne0$, on a circle of
+radius $R$ about $c$ free of zeros write
+\begin{equation}\label{ac:blaschke}
+ \frac{P(c+w)}{P(c)}=\exp b_R(w)
+    \prod_{|\alpha|<R}
+       \frac{1-w/\alpha}{1-\bar\alpha w/R^2},\qquad b_R(0)=0,
+\end{equation}
+where $P(c+\alpha)=0$, with repetitions. Indeed the compact
+zero list of \cite[\S2.5]{PeERH} gives these factors. On the
+closed disk each denominator is nonzero and the quotient after
+division by the factors is a unit on a neighborhood of the disk.
+Take its logarithm by integrating its logarithmic derivative.
+The integrals are path independent on a disk by the triangle
+rule, and differentiating the exponential identity with the
+value at zero verifies it. On the circle each factor has modulus
+$R/|\alpha|$. With $M_R=\log(\max_{|w|=R}|P(c+w)|/|P(c)|)$
+we have
+\begin{equation}\label{ac:jensen}
+ \sum_{|\alpha|<R}\log(R/|\alpha|)\le M_R,\qquad
+                    |[w^k]b_R|\le 2M_R/R^k\quad(k\ge1).
+\end{equation}
+The mean of $\Re b_R$ is zero, giving the first bound.
+The nonnegative function $M_R-\Re b_R$ on the circle has mean
+$M_R$ and its $k$th Fourier coefficient for $k\ge1$ is
+$-R^k[w^k]b_R/2$, giving the second.
+
+First apply \eqref{ac:jensen} to $(s-1)\zeta_M(s)$ at
+$c+ij$, $j\in\Z$. Its modulus at that center is at least $2^{-d}$
+by the Euler logarithm. On radius $9/4$ the upper bound is
+$D\,3^d(7+|T+j|)^{d+1}$ by \cite[\S4.4]{PeERH}.
+The portion of the open strip with $|\Im s-(T+j)|\le1/2$
+lies in radius $17/8$. Choose a radius between $35/16$ and
+$9/4$ avoiding the finite list of zeros, so each zero there
+contributes at least $\log(35/34)\ge1/35$. Its count, with
+multiplicities, is at most
+\[
+              35\big(A_0+2(d+1)\sqrt{|j|}\big),
+\]
+using $\log(1+u)\le2\sqrt u$ for $u\ge0$.
+
+By Lemmas~\ref{al:parity} and \ref{ac:transfer} the zeros of
+$F$ are covered by those counted in the open strip and at most
+$d$ at each nonpositive integer, using also nonvanishing on
+$\Re s\ge1$. For zeros $c+\alpha$ in band $j$,
+$|\alpha|^{-2}\le1$ and for $j\ne0$ we can use $4/j^2$.
+Thus
+\begin{equation}\label{ac:squares}
+ S_2=\sum_{F(c+\alpha)=0}|\alpha|^{-2}
+ \le 2d+35\big(17A_0+48(d+1)\big)\le 1024 A_0.
+\end{equation}
+Indeed $\sum_{j\ge1}j^{-2}\le2$ and
+$\sum_{j\ge1}j^{-3/2}\le3$ by integral comparison, and the
+nonpositive integers are at distance at least $2+n$ for $-n$.
+The bound applies to each finite list and then by exhaustion.
+The tail bounds use the same two convergent series.
+
+Use \eqref{ac:blaschke} now for $P=F$. For $R\to\infty$
+avoiding the zeros we have $M_R=O_{F,c}(R\log R)$ by
+\eqref{al:growth}. By \eqref{ac:jensen} the terms of $b_R$ of
+degrees at least two tend uniformly to zero on $|w|\le9/4$,
+bounded by $2M_R(9/(4R))^2/(1-9/(4R))$. The linear term of
+the logarithm of the right side of \eqref{ac:blaschke} at zero
+equals $F'(c)/F(c)$. Hence, setting $z=w/\alpha$,
+$u=\bar\alpha w/R^2$, the individual factors after moving all
+linear terms into that single exponential are
+\[
+           (1-z)e^z\,\frac{e^{-u}}{1-u}.
+\]
+We have $|(1-z)e^z|\le\exp(|z|^2/2)$ by
+$|1-z|^2=1-2\Re z+|z|^2$ and $1+t\le e^t$.
+For $R>5$, $|u|\le 1/2$ and
+$|-\log(1-u)-u|\le2|u|^2$ by the convergent series.
+Since $|u|\le|z|$, taking the bound and letting $R$ increase gives
+\[
+ |F(c+w)|\le |F(c)|
+       \exp\big(|w|\,|F'(c)/F(c)|+3|w|^2 S_2\big).
+\]
+Only finite products were used. In particular radii can be
+chosen by a rational search avoiding the zero list in the
+next integer disk, and the error tends to zero for each fixed
+input without a numerical growth constant for its ray function.
+
+Finally $|F(c)|\le(1+|T|)2^d$ and $|F'(c)/F(c)|\le1+2d$.
+For the latter, the Euler derivative costs at most
+$d\sum_{n\ge2}(\log n)n^{-2}\le2d$. Indeed above each prime
+the residue degrees sum to at most $d$ and the local powers
+are bounded by the corresponding powers over $\Q$. Use
+$\log n\le\sqrt n$ and integrate $t^{-3/2}$ from one.
+Therefore the positive log of the last displayed majorant is
+at most
+\[
+      A_0+\tfrac94(1+2d)+
+                 3(9/4)^2\,1024 A_0 \ \le\ 2^{15} A_0 .
+\]
+This implies the stated bound since $\log2>1/2$.
+\end{proof}
+
+% ===== certificates.tex =====
+\section{A rational test for a pole}\label{az:section}
+
+We turn the order criterion into a single number sentence. The
+test uses a signed list of induced characters and counts zeros
+of every regularized linear function on \emph{one common disk}.
+This permits cancellations at coincident zeros of arbitrary orders.
+In particular it requires no test of equality of computed zeros.
+
+\subsection{The record}
+
+Use the finite list codes of \cite[\S\S1--2]{PeERH}.
+For precision, the pair code of $x,y\in\N$ is
+$(x+y)(x+y+1)/2+y$. A list of length $l$ is the pair of its
+length and a pair $(b,c)$ with $b>0$ divisible by $1,\ldots,l$.
+Its entry at $j$ for $0\le j<l$ is
+$c\bmod(1+(j+1)b)$, required to be less than $b$.
+Code an integer $z$ by $2z$ if nonnegative and $-2z-1$
+otherwise, a rational by a pair of an integer numerator code
+and a positive natural denominator. Fractions need not be reduced.
+All ordered tuples below except the indicated pairs use list codes.
+A complex rational during a computation is a pair of rationals.
+Use the convention $0^0=1$.
+
+\begin{definition}\label{az:bad}
+The predicate $\operatorname{ArtinBad}(w)$ uses a record
+\[
+             (f,\mathbf t,\mathcal D,T,r,J,L,U,W,V).
+\]
+Malformed records and failures of any requirement give false.
+Here $T,r$ are rational, $0<r<1/8$, and $J,L,U,W,V$ are
+positive natural numbers. The following are the data and tests.
+
+\smallskip
+\noindent\textbf{The field and the character.}
+Use for $f$ the integer coefficient list in increasing order of
+a monic irreducible polynomial in $\Z[X]$ of degree $d\ge1$.
+Put $M=\Q[X]/(f)$, $\vartheta=X\bmod f$. The list $\mathbf t$
+must give $d$ distinct roots of $f$ in $M$, each specified by
+$d$ rational coordinates on $1,\vartheta,\ldots,\vartheta^{d-1}$.
+Use the resulting automorphisms $g$ sending $\vartheta$ to
+these roots as the ordered group $G$, with multiplication by
+composition.
+
+The nonempty list $\mathcal D$ has entries
+$(a_i,H_i,t_i,k_i)$. Use signed integers $a_i$, a list of
+$d$ membership bits for a subgroup $H_i$ and a list $t_i$
+of $d$ residues in $\{0,\ldots,d-1\}$, zero off $H_i$,
+giving a homomorphism $H_i\to\Z/d\Z$ on the subgroup.
+Require $0\le k_i\le J$. Put $e_i=1$ if $t_i$ is zero on
+$H_i$ and $e_i=0$ otherwise. For $i,j$ let $m_{ij}$ count
+double cosets $H_i xH_j$ such that
+$t_i(b)=t_j(x^{-1}bx)$ for every $b\in H_i\cap xH_jx^{-1}$.
+Require
+\begin{equation}\label{az:character}
+    \sum_i a_i [G:H_i]>0,\qquad
+    \sum_i a_i e_i=0,\qquad
+    \sum_{i,j}a_i a_j m_{ij}=1 .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Local lists.}
+Compute the integral basis and absolute discriminant $D$ of $M$
+as in \cite[\S3.1]{PeERH}. For each rational prime $p\le L^4$
+take the finite ring $\OO_M/p\OO_M$. List its proper prime
+ideals by subsets, using the multiplication table. Choose the
+first one, representing $Q$ over $p$. Compute its stabilizer
+$\Delta$ in $G$, the subgroup $I$ of $\Delta$ acting trivially
+on the residue field, and the first $\sigma\in\Delta$ inducing
+the $p$th power there.
+
+For each $i$ and each $\Delta$-orbit on $G/H_i$ choose a
+representative $xH_i$. Let $l$ be the number of $I$-orbits
+inside that orbit. If $t_i$ vanishes on $x^{-1}Ix\cap H_i$,
+choose $b\in I$ with $h=x^{-1}b\sigma^l x\in H_i$ and
+include in the list for $i$ one entry
+\[
+                          (p^l,t_i(h)).
+\]
+Otherwise include nothing for this orbit. Keep separate entries
+even when equal. In these instructions any finite selection can
+use the least code or first representative in the specified
+orders. Failed selections give false.
+
+For $1\le n\le L^4$, $0\le h<d$, let $A_{i,n,h}$ count
+tuples of exponents $0\le b_j\le n$ on the list
+$(N_j,t_j')$ for $i$, satisfying
+\[
+              \prod_j N_j^{b_j}=n,\qquad
+              \sum_j b_j t_j'\equiv h\pmod d.
+\]
+The empty product is one and the empty sum zero.
+
+\smallskip
+\noindent\textbf{Rational approximations.}
+Put $c=2+T\sqrt{-1}$ and $y=1/2+T\sqrt{-1}$. Form $B$ of
+Lemma~\ref{ac:hadamard} and the following rationals and complex
+rationals. In sums with no lower limit start the index at zero.
+\begin{align*}
+ x_n&=\frac{n-1}{n+1},&
+ u_n&=2\sum_{j<U}\frac{x_n^{2j+1}}{2j+1},&
+ b_n&=\frac{2x_n^{2U+1}}{(2U+1)(1-x_n^2)},\\
+ \pi_W&=4\sum_{j<W}\frac{(-1)^j}{2j+1},&
+ t_{n,h}&=2\pi_W h/d-Tu_n,&
+ E_{n,h}&=\sum_{j<V}\frac{(\sqrt{-1}\,t_{n,h})^j}{j!},\\
+ \eta_{n,h}&=\frac{8}{2W+1}+|T|b_n+\frac{|t_{n,h}|^V}{V!}.
+\end{align*}
+For each list index $i$ separately put $w_{-1}=b'_{-1}=0$.
+For $0\le j\le J$ compute
+\begin{align*}
+ w_j&=\sum_{n=1}^{L^4}\sum_{h=0}^{d-1}
+              \frac{A_{i,n,h}}{n^2 j!}(-u_n)^j E_{n,h},\\
+ b'_j&=\frac{4^j3^d}{L}+
+       \sum_{n=1}^{L^4}\sum_{h=0}^{d-1}
+       \frac{A_{i,n,h}}{n^2 j!}
+       \big((u_n+b_n)^j-u_n^j+u_n^j\eta_{n,h}\big).
+\end{align*}
+Form by binomial expansion the polynomial
+\[
+ P_i(s)=\sum_{j=0}^J
+  \big((c-1)^{e_i} w_j+e_i w_{j-1}\big)(s-c)^j
+          =\sum_{j=0}^J p_{i,j}(s-y)^j
+\]
+and the error allowance
+\begin{equation}\label{az:error}
+ E_i=9B(8/9)^{J+1}+
+        \sum_{j=0}^J 2^j\big((1+|T|)b'_j+b'_{j-1}\big).
+\end{equation}
+Use $|z|_\infty$ and $|z|_1$ for the maximum and sum of the
+absolute values of the real and imaginary parts. The last tests
+are
+\begin{equation}\label{az:test}
+ |p_{i,k_i}|_\infty r^{k_i}>
+        E_i+\sum_{\substack{0\le j\le J\\j\ne k_i}} |p_{i,j}|_1 r^j
+     \quad(\text{every }i),\qquad \sum_i a_i k_i<0.
+\end{equation}
+The predicate holds just when all requirements hold.
+\end{definition}
+
+Every test is primitive recursive. The field test uses the
+bounded interpolation and lattice searches of
+\cite[\S3.1]{PeERH}. The integral basis gives the group matrices
+on $\OO_M$ by rational matrix multiplication, with integer
+entries since all automorphisms preserve integrality. Reduction
+modulo $p$ therefore computes the finite actions. The local
+selection loops range over subsets of $p^d$ elements or the
+given group tables. The exponent tuples are bounded by a product
+of explicit finite ranges. The polynomial, powers, factorials,
+sums and inequalities use rational arithmetic. No roots of unity
+or transcendental values enter the verifier. Its primitive
+recursive notation can also be expanded by computation traces
+as in \cite[\S1]{PeERH}.
+
+\begin{theorem}\label{az:target}
+In the number language,
+\[
+                 \PA\ \vdash\ \forall w\ 
+                                  \neg\operatorname{ArtinBad}(w).
+\]
+\end{theorem}
+The proof of this number theorem concludes in
+Theorem~\ref{ap:final}. We first show that the test detects
+exactly the failures in question.
+
+\subsection{Exactness}
+
+\begin{proposition}\label{az:exact}
+In the arithmetic interpretation, given the Dedekind zero theorem
+of \cite{PeERH}, a record satisfying $\operatorname{ArtinBad}$
+exists if and only if some nontrivial irreducible Artin product
+over a finite Galois extension of number fields has no entire
+continuation.
+\end{proposition}
+
+\begin{proof}
+First, the group and character data are exact. The field is
+Galois over $\Q$ because $f$ splits into distinct roots in $M$,
+and the given automorphisms exhaust its group by degree.
+For $\zeta_d=\exp(2\pi\sqrt{-1}/d)$ put
+$\xi_i(h)=\zeta_d^{t_i(h)}$. Then
+$\psi=\sum_i a_i I_{H_i,\xi_i}$ is a virtual character. By
+\eqref{fa:double} and reciprocity, \eqref{az:character} asserts
+positive degree, no trivial constituent and norm squared one.
+Since its coefficients on the simple characters are integers,
+exactly one coefficient is nonzero, equal to $1$ or $-1$.
+Positive degree gives $1$. Conversely every nontrivial simple
+character over a normal field is represented by such data by Theorem~\ref{fa:brauer},
+and the normal field can always be put in the indicated format.
+
+In the local lists the choices of $Q$ correspond to primes by the
+quotient map, and the inertia and residue power tests use their
+full residue fields. Lemma~\ref{al:factor}, including the return
+map on an inertia orbit, gives a reciprocal Euler factor
+$(1-\zeta_d^{t_i(h)}(p^l)^{-s})^{-1}$ for exactly the recorded
+orbits. Each $N_j$ is the norm of the corresponding prime of
+$M^{H_i}$. Expanding the geometric series, the coefficient of
+$n^{-s}$ in $L(s,\xi_i,M/M^{H_i})$ for $n\le L^4$ is
+\[
+                      \sum_{h=0}^{d-1} A_{i,n,h}\zeta_d^h .
+\]
+No larger prime or exponent is needed since $N_j\ge2$.
+The sum of the counts over $h$ is at most the number of
+integral ideals of norm $n$ in $M^{H_i}$ by ideal factorization.
+The same bound holds for the absolute values of all the series
+coefficients, including the tail.
+
+Write $F_i=F_{H_i,\xi_i}$. We verify
+\begin{equation}\label{az:bound}
+             |P_i(s)-F_i(s)|\le E_i\qquad(|s-c|\le2).
+\end{equation}
+The logarithm expansion gives $0\le\log n-u_n\le b_n$ by
+bounding the positive tail geometrically. Integration of the
+finite geometric expansion for $(1+x^2)^{-1}$ on $[0,1]$
+gives $|\pi-\pi_W|\le4/(2W+1)$. Consequently the true phase
+$2\pi h/d-T\log n$ differs from $t_{n,h}$ by at most
+$8/(2W+1)+|T|b_n$. The complex exponential of an imaginary
+argument is Lipschitz with constant one on the real parameter,
+and its Taylor remainder of order $V-1$ is bounded by
+$|t_{n,h}|^V/V!$ by the integral remainder. Hence $\eta_{n,h}$
+bounds the phase factor error.
+
+The degree-$j$ coefficient at $c$ of the unregularized series
+has terms
+\[
+       \frac{(-\log n)^j}{n^2 j!}
+                    \exp\big(\sqrt{-1}(2\pi h/d-T\log n)\big)
+\]
+for each occurrence of a phase $h$. First replace the power
+of $\log n$ keeping the true phase, then replace the phase
+with $E_{n,h}$. This costs at most the summand of $b'_j$ per
+occurrence. For $n>L^4$ use
+$(\log n)^j/j!\le4^j n^{1/4}$ and
+$n^{-7/4}\le L^{-1}n^{-3/2}$. The ideal bound of
+\cite[\S4.1]{PeERH} gives
+$\zeta_{M^{H_i}}(3/2)\le3^d$. Thus $w_j$ has error at most
+$b'_j$. After multiplication by $(s-1)^{e_i}$ the coefficient
+error through degree $J$ is at most
+$(1+|T|)b'_j+b'_{j-1}$. The remaining exact Taylor terms of
+$F_i$ have sum of absolute values at most $9B(8/9)^{J+1}$
+on radius two by Cauchy's estimate on radius $9/4$ from
+Lemma~\ref{ac:hadamard}. This proves \eqref{az:bound}.
+
+Suppose \eqref{az:test} holds. On $|s-y|=r$ we have
+$|s-c|\le3/2+r<2$. Thus
+\[
+ |F_i(s)-p_{i,k_i}(s-y)^{k_i}|
+                     < |p_{i,k_i}(s-y)^{k_i}|.
+\]
+By the boundary comparison of \cite[\S2.5]{PeERH} this gives
+exactly $k_i$ zeros in the disk, counted with multiplicities,
+and none on its boundary. This includes $k_i=0$. By
+\eqref{al:product} and the last inequality of \eqref{az:test}
+the sum of the local orders of $L(s,\psi,M/\Q)$ in the disk
+is negative. Indeed one may use the union of the finite zero
+lists of all $F_i$, deleting repeated points and using order
+zero for units. At least one order is negative, proving that
+there is no entire continuation.
+
+Conversely, by Proposition~\ref{ac:reduction} a failure gives a
+nontrivial simple character over a normal $M/\Q$ and a point
+$\rho=1/2+\sqrt{-1}\,\gamma$ with negative order. Take its
+finite character data above. Put $k_i=\operatorname{ord}_\rho F_i$
+and write $f_{i,j}(z)$ for the degree-$j$ Taylor coefficient of
+$F_i$ about $z$. Then $\sum_i a_i k_i<0$. Choose a rational
+$0<r<1/8$ simultaneously so small that
+\[
+ |f_{i,k_i}(\rho)|_\infty r^{k_i}
+           -\sum_{j\ne k_i}|f_{i,j}(\rho)|_1r^j>0
+                         \qquad(\text{every }i).
+\]
+Terms below $k_i$ vanish and the higher tail is $O_i(r^{k_i+1})$
+by Cauchy's bound on radius one. For centers within $1/4$ of
+$\rho$ the same geometric bound on coefficients with one
+common constant follows by bounding the functions on radius
+two about $\rho$. Each coefficient is continuous there. Thus
+the sums are continuous and a rational $T$ close enough to
+$\gamma$ gives these same inequalities at $y$, with a common
+positive rational margin $\delta$. All choices are from finite
+lists of comparisons or geometric tail bounds using the tables
+of the given functions. In particular the order of these choices
+leaves $T,r$ fixed before using $B$ in the precision search.
+
+Now make all $E_i<\delta/5$. First increase $J$ beyond all
+$k_i$ to control the geometric tail. Then increase $L$ to
+control the finite sum of the terms with $1/L$. For the
+now fixed finite lists take $U,W$ large for the logarithm and
+arctangent errors and finally $V$ large for the exponential
+remainders. The powers of $u_n$ remain bounded for these fixed
+lists and the factorial remainder tends to zero by the ratio
+bound. This gives one choice for all the inequalities.
+
+On $|s-y|\le2r$ the error is still bounded by $E_i$ by
+\eqref{az:bound}. Extend the coefficient list of $P_i$ by
+zeros beyond $J$. Cauchy's estimate gives
+\[
+     \sum_{j\ge0}|p_{i,j}-f_{i,j}(y)|_1 r^j
+                      \le \sqrt2 E_i\sum_{j\ge0}2^{-j}
+                      = 2\sqrt2 E_i.
+\]
+The loss in the margin, including the extra $E_i$ in the
+verifier, is at most $(1+2\sqrt2)E_i<\delta$. Thus every test
+in \eqref{az:test} holds. Finite list coding produces the
+required number record.
+\end{proof}
+
+% ===== interval.tex =====
+\section{An estimate for intervals at different embeddings}\label{ap:boxes}
+
+We derive a scalar consequence of the comparison for filtered
+jets \cite{Jets}. We use the cyclotomic carry of
+\cite[\S9.2]{H} in the scalar construction of
+\cite[\S4]{Liu}. We give the proof including the dependence
+of the error on the heights. The point is that its constant
+can be fixed \emph{before} prescribing the number, separation
+and heights of the intervals.
+
+\begin{theorem}[Fixed length boxes]\label{ap:interval}
+Let $M/\Q$ be a finite Galois extension, $G=\operatorname{Gal}(M/\Q)$,
+$d=|G|$ and $D_M=d^{-1}\log|\operatorname{disc}(M)|$.
+Omit a finite set $S$ of rational primes containing the
+ramified primes. Let $b_p$ be uniform probability on the arithmetic
+Frobenius class at $p\notin S$. Fix $\beta=1/8$.
+Give any finite list of triples $(\tau_i,t_i,n_i)$ with
+$\tau_i\in G$, $t_i\in\R$ and $n_i\ge0$. The intervals
+$[t_i,t_i+\beta)$ with the same label must have disjoint
+interiors. Set
+\[
+       f_\tau(y)=\sum_{i:\,\tau_i=\tau}
+                   n_i\mathbf1_{[t_i,t_i+\beta)}(y).
+\]
+For a constant $C_M$ depending only on $M$ one has
+\begin{equation}\label{ap:inequality}
+ \begin{split}
+  &\sum_{p\notin S}\sum_{j\ge1}(\log p)
+       \sum_{c\in G} b_p(c)\sum_{\tau\in G}
+       \int_\R f_\tau(y-j\log p)f_{c^j\tau}(y)e^{-y}\,dy\\
+  &\quad\le
+       \frac1d\left(\sum_\tau\int_\R f_\tau(y)\,dy\right)
+              \left(\sum_\tau\int_\R f_\tau(y)e^{-y}\,dy\right)
+           + C_M\sum_i n_i^2 e^{-t_i}.
+ \end{split}
+\end{equation}
+Only finitely many terms on the left can be nonzero for a
+given list.
+\end{theorem}
+
+\subsection{The comparison to be used}
+
+We recall the conventions of \cite{Jets} so the constants can
+be checked directly. On a totally imaginary Galois field $E/\Q$
+of degree $e$ take slots $(g,u)$, $g\in\operatorname{Gal}(E/\Q)$,
+$u>0$. For step profiles $q$ of compact support use $B(q)$
+and $R(q)$ for summation over the labels and integration against
+$du/u$ and $du/u^2$ respectively.
+At $v\mid p$ let $e_v$ be the ramification index,
+$I_v$ inertia and $\Phi_v$ an arithmetic Frobenius lift.
+Write $n_v=[E_v:\Q_p]/e$, $\nu_v(p)=\log p$,
+and take a local uniformizer $\pi_v$. The contact form $C_E(q)$
+is the sum with weights $n_v$ of the following two expressions,
+integrated against $du/u^2$ and summed over $g$:
+\begin{equation}\label{ap:contacts}
+ \begin{split}
+ &\tfrac12\sum_{1\ne\sigma\in I_v}
+       \nu_v(\sigma\pi_v-\pi_v)q(g,u)q(\sigma g,u),\\
+ &\sum_{j\ge1}\frac{\log p}{e_v}
+       \sum_{\sigma\in\Phi_v^j I_v}q(g,u/p^j)q(\sigma g,u).
+ \end{split}
+\end{equation}
+These are unordered contacts. The second line specifies
+the higher frequency, so it has no factor of one half.
+In the base interval $1\le u_0<p$, $u=p^a u_0$,
+one has $du/u^2=p^{-a}du_0/u_0^2$. Thus the coefficients
+agree with the base-interval normalization of \cite{Jets}.
+
+In reciprocal coordinates $z=1/u$ let $A_\Gamma$ be the
+quadratic form with single-piece coefficient
+\begin{equation}\label{ap:single}
+ \frac12\big[Y\log Y-X\log X-(Y-X)\log(Y-X)
+                   -(\gamma_{\rm E}+\log(2\pi))(Y-X)\big]
+\end{equation}
+on $[X,Y]$, where $\gamma_{\rm E}$ denotes Euler's constant.
+For two distinct pieces the coefficient of the product of
+their values is minus one half the integral of
+$1/|z-z'|$ for the same label or $1/(z+z')$ for conjugate
+labels, and zero otherwise. Average over embeddings when
+testing conjugation. Put
+\[
+ \mathcal W(q)=A_\Gamma(q)+\tfrac12 D_E R(q^2)
+                   +B(q)R(q)/e-C_E(q).
+\]
+The following two proved statements of \cite{Jets},
+\emph{Order comparison} and \emph{Null profiles}, are needed.
+
+\begin{enumerate}
+\item Start with lines $q_i$ each given by the sum of $Z$
+binary profiles $d_{il}$, with $Z\ge2$ a common power of two.
+Combine two independent constructions by replacing their selected
+lines with the pointwise minimum and maximum, selecting one and
+setting aside the other. Write $F$ for the final selected line
+and $z_h$ for all lines set aside. For a constant $L_k$ depending
+only on the number $k$ of input lines,
+\begin{equation}\label{ap:comparison}
+ \begin{split}
+ C_E(F)\le{}& B(F)R(F)/e+\tfrac12 D_E R(F^2)
+       +\sum_i\left(Z\sum_l\mathcal W(d_{il})-\mathcal W(q_i)\right)\\
+    &+\sum_h\mathcal W(z_h)
+       +\sum_i A_\Gamma(q_i)-\sum_h A_\Gamma(z_h)
+       +L_k\sum_i R(q_i).
+ \end{split}
+\end{equation}
+Here all shares are $1/Z$. No dependence on $Z$ or the
+sizes of the supports is allowed in $L_k$.
+\item Let $E=E_0(\zeta_\ell)$ with $E_0$ totally imaginary
+and normal over $\Q$ and $\ell$ an odd prime unramified in
+$E_0$. Write $g(\zeta_\ell)=\zeta_\ell^{h(g)}$.
+Given $U,V>0$, $c$ integral, define a binary profile
+\[
+ D(g,u)=\lfloor(U+V)u+\theta_g\rfloor
+           -\lfloor Uu+\theta_g\rfloor-\lfloor Vu\rfloor,\qquad
+ \theta_g=\{ch(g)/\ell\}.
+\]
+With $D_X=D\mathbf 1_{u<X}$ one has
+$\mathcal W(D_X)\to0$ and
+$\mathcal W(D_X+w)-\mathcal W(w)\to0$
+for every fixed compactly supported step profile $w$.
+In particular the associated bilinear pairing with $w$
+tends to zero.
+\end{enumerate}
+
+\subsection{Making each height with a common number of leaves}
+
+\begin{proof}[Proof of Theorem~\ref{ap:interval}]
+Discard zero heights, and suppose the list is nonempty.
+Write $E_0=M(i)$ where $i^2=-1$, and use the fields $E$
+above, of relative degree $s=[E:M]$, so $e=sd$.
+There are arbitrarily large eligible $\ell$ by primality
+outside a finite set. The translated cyclotomic polynomial is
+Eisenstein at a place over $\ell$ in $E_0$, so $[E:E_0]=\ell-1$.
+Every label over $M$ has $s$ lifts to $E$. Set
+\[
+ I_i=[A_i,B_i)=[e^{t_i},e^{t_i+\beta}),\qquad
+ S_{ig}(g',u)=\mathbf1_{g'=g}\mathbf1_{I_i}(u)
+                        \quad(g|_M=\tau_i).
+\]
+Choose $0<u_-<u_+$ enclosing all intervals. We may assume
+$(\ell-1)u_->2u_+$. At a positive integer scale $N$ put
+$w_i=\lfloor N n_i\rfloor$ and let $Z$ be the smallest power
+of two at least $\max(2,\max_i w_i)$. Thus $Z=O(N)$ with
+constant independent of $\ell$. The letters $i$ used as
+indices below are independent of the square root of $-1$.
+
+Fix $(i,g)$, abbreviate $S_{ig}$ by $S_0$, and take
+\[
+   U=1/(\ell B_i),\qquad U+V=1/(\ell A_i),\qquad
+                 c h(g)\equiv -1\pmod\ell.
+\]
+If $j$ is the representative of $-c h(g')$ in
+$\{1,\ldots,\ell-1\}$ then $\theta_{g'}=1-j/\ell$.
+The first two floors jump first at $jA_i,jB_i$, then at
+$(j+\ell)A_i,(j+\ell)B_i$. The third first jumps at
+$1/V>\ell A_i$. In particular $D_X$ vanishes below $u_-$
+and dominates $S_0$ for $X>u_+$. Below $(\ell-1)u_-$ it is
+exactly $\mathbf 1_{I_i}$ on $g$ and zero at every conjugate
+label of $g$ under complex conjugation at an embedding.
+Indeed complex conjugation reverses the cyclotomic exponent.
+These statements also follow directly from the fractional-part
+formula for the carry.
+
+For an integer $J\ge1$ set
+\[
+ a_j=Z-\lfloor j(Z-w_i)/J\rfloor\quad(0\le j\le J),\qquad
+ \Delta_j=a_{j-1}-a_j\quad(1\le j\le J).
+\]
+Start with $Z S_0$ and combine successively with $a_jD_X$,
+retaining the minimum. Each line of the form $aD$ for a
+binary $D$ uses $a$ copies of $D$ and $Z-a$ zero leaves.
+At step $j$ the retained and discarded lines are
+\[
+ a_jS_0,\qquad z_j=a_jD_X+\Delta_j S_0.
+\]
+The initial line contributes zero to the parentheses in
+\eqref{ap:comparison}. Each further input contributes
+$a_j(Z-a_j)\mathcal W(D_X)$, tending to zero as $X\to\infty$
+with all other parameters fixed. In that limit the discarded
+lines contribute
+$\mathcal W(S_0)\sum_j\Delta_j^2$ in total to the sum of
+their energies. Its absolute value is bounded by
+\[
+       |\mathcal W(S_0)|\,J(1+Z/J)^2.
+\]
+
+We need an estimate uniform in $J$ on the separate change
+in the archimedean terms. For two input functions $a,b$ let
+$r=a-b$. At a pair of slots $\xi,\xi'$ the sum of the two
+products for the outputs minus the sum for the inputs is
+\[
+      \tfrac12\big(|r(\xi)r(\xi')|-r(\xi)r(\xi')\big).
+\]
+At one slot the squares are preserved. At step $j$ the
+difference of the inputs is
+$\Delta_j S_0-a_j(D_X-S_0)$, with disjoint supports of its
+two summands. An interaction contributing to the above
+difference must join $S_0$ to $D_X-S_0$ at the same or a
+conjugate label. The frequency $v$ at that other end is
+at least $(\ell-1)u_->2u$ for $u\in I_i$. Changing the
+two reciprocal measures to $du/u$ and $dv/v$ gives the kernels
+$1/(2|v-u|)$ and $1/(2(v+u))$. Their sum is at most $2/v$.
+The input archimedean terms minus the output terms are
+therefore at most
+\[
+       2a_j\Delta_j\int_{I_i}\frac{du}{u}
+                  \int_{(\ell-1)u_-}^\infty\frac{dv}{v^2}
+          =O(a_j\Delta_j/\ell)
+\]
+with a constant independent of the extension. We used at most
+one conjugate label at each embedding. Since $\sum_j\Delta_j
+=Z-w_i$, the total is $O(Z^2/\ell)$ for this construction.
+Small individual changes of order alone would not suffice
+without the separation of frequencies.
+
+\subsection*{Combining the intervals and descending}
+
+Combine all the retained lines by successive maxima.
+They have disjoint supports by hypothesis, so the additional
+minima vanish and $F=\sum_{i,g}w_i S_{ig}$. In the
+archimedean sum of \eqref{ap:comparison} the contributions
+before these maxima telescope to $\sum_{i,g}w_i^2 A_\Gamma(S_{ig})$
+up to the total error just bounded. Here one retains the sum
+on the separate lines. Replacing it by $A_\Gamma(F)$ would
+introduce cross terms. All input lines vanish below $u_-$ and
+are at most $Z$, so $R(q_i)\le eZ/u_-$ independently of $X$.
+
+Divide \eqref{ap:comparison} by $sN^2$. First take $X$ to
+infinity, then $N$ to infinity, then $J$ to infinity, at
+fixed $\ell$. The last term disappears because the number of
+lines depends on the list, $\ell,J$ only. For the discarded
+energies the remaining bound after the first two limits is
+$O_\ell(1/J)$. The archimedean error is $O(1/\ell)$ with
+constant allowed to depend on the original list, independent
+of $J$. The profile $F/N$ converges on its fixed partition
+to $q(g,u)=f_{g|_M}(\log u)$. The forms on this partition
+are finite quadratic polynomials. We obtain
+\begin{equation}\label{ap:lifted}
+ \frac{C_E(q)-D_E R(q^2)/2}{s}
+  \le\frac{B(q)R(q)}{es}
+      +\frac1s\sum_{i,g}n_i^2 A_\Gamma(S_{ig})+O(1/\ell).
+\end{equation}
+
+At each $p\notin S$ retain the second line of
+\eqref{ap:contacts}. At a place $v$ over $w$ of $M$ all
+$e_v$ elements of $\Phi_v^j I_v$ restrict to the same
+arithmetic Frobenius power at $w$. This remains true if
+$p=\ell$. The $e_v$ choices cancel the denominator, and
+the $s$ lifts of each label cancel the divisor $s$.
+The weights above $w$ sum to $[M_w:\Q_p]/d$, and these weights
+distribute Frobenius uniformly over its class. Putting $y=\log u$
+therefore gives exactly the left side of \eqref{ap:inequality}.
+Here $S$ is the exceptional set downstairs, fixed before
+varying $\ell$.
+
+At \emph{every} prime retain the equal-frequency terms for
+$1\ne\sigma\in I_v\cap\operatorname{Gal}(E/M)$, which preserve
+the value of $q$. The relative different calculation in
+\cite{Jets} gives
+\[
+ \sum_{p}\sum_{v\mid p} n_v
+    \sum_{\substack{1\ne\sigma\in I_v\\\sigma|_M=1}}
+         \nu_v(\sigma\pi_v-\pi_v)=D_E-D_M .
+\]
+Thus these terms pay exactly $(D_E-D_M)R(q^2)/(2s)$ on
+the left of \eqref{ap:lifted}. Every omitted contact has
+nonnegative sign. Write $b=e^{-\beta}$ and $m=1-b$. Then
+$R(q^2)/s=m\sum_i n_i^2 e^{-t_i}$, and
+$B(q)R(q)/(es)$ is the product in \eqref{ap:inequality}.
+By \eqref{ap:single} the remaining single-piece terms
+$A_\Gamma(S_{ig})$ equal $e^{-t_i}a_\beta$ for
+\[
+ a_\beta=\tfrac12\big(-b\log b-m\log m
+                            -(\gamma_{\rm E}+\log(2\pi))m\big).
+\]
+Letting $\ell$ tend to infinity proves the result, for
+example with $C_M=|a_\beta|+D_M m/2$. The dependence on the
+list in the term $O(1/\ell)$ has disappeared. Every limit
+used a fixed collection of numerical parameters before
+the indicated variable was sent to infinity, with no
+interchange of a field limit and a truncation.
+\end{proof}
+
+% ===== laplace.tex =====
+\section{The sign at a specified height}\label{ap:line}
+
+Here we use the scalar interval estimate
+(Theorem~\ref{ap:interval}). Our argument combines the
+class quadratic form of \cite{AAC} with the Laplace method of
+\cite[\S2]{Chen}. For a related use of separated random cells
+see \cite[\S\S7--8]{Liu}. Positive boxes of a single fixed length suffice.
+Averaging separated boxes first will preserve every term at
+a prime power. This avoids estimating the cost of subdividing a
+smooth test into shorter and shorter intervals.
+
+Fix a Galois field $M/\Q$, write $G=\operatorname{Gal}(M/\Q)$
+and $d=|G|$, and take the finite exceptional set and class
+weights of Theorem~\ref{ap:interval}. Write
+\[
+ D_a(s)=\sum_{p\notin S}\sum_{j\ge1}(\log p)
+                  p^{-js}\sum_{c\in G} b_p(c) a(c^j)
+               \qquad(\Re s>1)
+\]
+for any function $a$ on $G$. Here $b_p$ is the uniform probability
+on the arithmetic Frobenius class. The power of a uniformly
+distributed conjugate is uniform in its own class, by the
+constant size of the fibers. Thus $D_a=\sum_{g\in G}a(g)D_{[g]}$,
+in the notation of Section~\ref{ac:section}. We use $D_1$
+for $a$ identically one, so $D_1$ includes all classes,
+with their sizes as coefficients of the individual class series.
+In particular, with $\rho=\tfrac12+i\gamma$ and
+$r_{[g]}=r_{[g]}(\rho)$,
+\begin{equation}\label{ap:dirichlet}
+ \operatorname{res}_{1}D_a=\frac1d\sum_g a(g),
+ \qquad
+ \operatorname{res}_{\rho}D_a=\sum_g r_{[g]}a(g).
+\end{equation}
+The residues are zero at regular points. By the cyclic formula
+and ERH the only possible pole in $\Re s>1/2$ is the one
+indicated at $1$, and all the indicated poles are at most simple.
+The finite exceptional set can be enlarged without changing
+these assertions since each removed series converges in $\Re s>0$.
+
+\subsection{Putting boxes on separated cells}
+
+For a tuple $F=(F_g)_g$ of bounded piecewise continuous real
+functions of log frequency with compact support write
+\[
+ \begin{split}
+ P(F)&=\sum_{p\notin S}\sum_{j\ge1}
+          \frac{\log p}{p^{j/2}}\sum_c b_p(c)\sum_g
+                 \int_{\R} F_{c^jg}(y)F_g(y-j\log p)\,dy,\\
+ Q(F)&=\frac1d
+       \left(\sum_g\int_{\R} e^{y/2}F_g(y)\,dy\right)
+       \left(\sum_g\int_{\R} e^{-y/2}F_g(y)\,dy\right).
+ \end{split}
+\]
+For the substitution $f_g(y)=e^{y/2}F_g(y)$ in
+Theorem~\ref{ap:interval} these are its prime sum and its
+product respectively. Put $\beta=1/8$ and
+$h(u)=\mathbf 1_{[0,\beta)}(u)e^{-u/2}$.
+
+\begin{lemma}[The averaged inequality]\label{ap:average}
+Let $u_g$ be nonnegative continuous functions bounded by $C$
+on $[0,T]$, $T>0$, for example the trigonometric polynomials
+used below. Set
+\[
+ F_g(y)=\int_0^T h(y-s)u_g(s)\,ds .
+\]
+Then $P(F)-Q(F)\le C'(1+T)$ with $C'$ depending only on
+$C$ and the field and exceptional data.
+\end{lemma}
+
+\begin{proof}
+Use cells $[j\beta,(j+1)\beta)$, $0\le j<\lceil T/\beta\rceil$.
+For each label put an independent fair bit on each cell and
+one on a preceding cell. Retain a cell precisely if its bit is
+one and the immediately preceding bit zero. Independently choose
+a uniform point $s$ in each cell. Discard those with $s\ge T$.
+For each retained point at $g$ put a box at $[s,s+\beta)$
+with height $4\beta e^{s/2}u_g(s)$. No two boxes at the
+same label meet, because their cell indices differ by at
+least two and points avoid the right endpoints. Zero boxes
+may be dropped. Denote the sum on $g$ by $f_g^*$, and put
+$F_g^*(y)=e^{-y/2}f_g^*(y)$.
+
+The retention probability $1/4$ gives $\E F_g^*=F_g$.
+At $y$ the only possibly contributing cells meet the interval
+$(y-\beta,y]$, and their preceding bits suffice together with
+their own data. At two arguments separated by more than $3\beta$
+these sets of data are disjoint, even at the same label. Indeed
+a shared bit would require two possible starts at distance at
+most $2\beta$. Since $\log2>3\beta$,
+$\E P(F^*)=P(F)$. For $Q$ the error in replacing the
+expectation of a product by the product of expectations is
+supported on $|y-y'|\le3\beta$ in the square
+$[0,T+\beta]^2$. The kernel there is bounded by $e^{3\beta/2}$
+and $|F_g^*|\le4\beta C$, giving a total error $O(1+T)$.
+The sum of squared heights times $e^{-s}$ is at most
+$16\beta^2 C^2d\lceil T/\beta\rceil$. Taking expectations in
+Theorem~\ref{ap:interval} gives the assertion.
+
+The calculation only requires averages of single boxes and of
+pairs. Equivalently put the points on uniform midpoint grids
+in the cells, use finite product averages for bits and points,
+then refine. Each integral for a pair has endpoints given by
+maxima and minima of affine functions, with an empty
+intersection interpreted as zero. The cut at $T$ adds just
+a coordinate hyperplane. On a compact box a mesh covering the
+finitely many cuts has volume tending to zero, while continuity
+on each closed piece gives convergence off those cuts. All prime
+powers involved have logarithm at most $T+\beta$. Thus all these
+passages use only arithmetic tables for finite products, elementary
+integration and limits. In particular for a lower and an upper
+box with respective starts $t_i,t_l$ and heights $n_i,n_l$,
+the overlap integral in \eqref{ap:inequality} at shift $x=j\log p$
+is
+\[
+ n_i n_l\left(e^{-\max(t_i+x,t_l)}
+              -e^{-\min(t_i+x+\beta,t_l+\beta)}\right)_+ .
+\]
+All sample inequalities are comparisons on a single table of
+real numbers. Their sum uses arithmetic induction on this
+table, with no simultaneous choice of auxiliary systems
+for the volume comparison.
+\end{proof}
+
+\subsection{The two frequencies}
+
+Take $\phi:G\to\C$ with $\sum_g\phi(g)=0$, a real number
+$A\ge\max_g|\phi(g)|$, and $\gamma\in\R$. For
+$\xi\in\{1,i,-1,-i\}$ use the lemma with
+\[
+ u_g(s)=A+\Re\big(\xi\phi(g)e^{-i\gamma s}\big).
+\]
+Let $V(T)$ be the average of $P(F)-Q(F)$ over these four
+choices. In particular $V(T)\le C'(1+T)$ at all positive $T$.
+Define
+\[
+ a(c)=\sum_g\phi(cg)\overline{\phi(g)},\qquad
+ K(w)=\int_0^\beta\int_0^\beta h(u)h(v)e^{w(u-v)}\,du\,dv .
+\]
+Then $a(c^{-1})=\overline{a(c)}$, $\sum_c a(c)=0$ and
+\begin{equation}\label{ap:kernel}
+ K(i\gamma)=\left|\frac{1-e^{(-1/2+i\gamma)\beta}}
+                               {1/2-i\gamma}\right|^2>0.
+\end{equation}
+For a meromorphic function $L$ write $L^\#(z)=\overline{L(\bar z)}$.
+Set $J(z)=K(z+i\gamma)D_a(1/2+z+i\gamma)$.
+For $\Re z>1/2$ the Laplace transform of $V$ satisfies
+\begin{equation}\label{ap:transform}
+ \begin{split}
+ z^2\int_0^\infty e^{-zT} V(T)\,dT
+ ={}&d A^2 K(z)D_1(1/2+z)
+              +\tfrac14\big(J(z)+J^\#(z)\big)\\
+ &-4d A^2 K(1/2)z^2
+       \left(\frac1{z-1/2}+\frac1{z+1/2}-\frac2z\right).
+ \end{split}
+\end{equation}
+
+To check this formula take $x=j\log p$, and write $u,v$ for
+the offsets from the start in the later and the earlier box
+respectively. The two starts in the correlation differ by
+$x-u+v>0$. The possible later starts have total length
+$(T-x+u-v)_+$. Averaging over phases gives the constant
+$d A^2$ and the additional term
+$\tfrac12\Re\big(a(c^j)e^{-i\gamma(x-u+v)}\big)$ after
+summing over $g$. The Laplace transform of
+$(T-b)_+$ for $b>0$ is $e^{-zb}/z^2$. This gives the
+two terms on the first line, including both conjugate terms
+even at nonreal $z$. For $Q$ the oscillation drops out before
+multiplication. Its value is
+\[
+ d A^2 K(1/2)\,4(e^{T/2}+e^{-T/2}-2).
+\]
+All exchanges follow by absolute majorization, using the same
+triangle integral with $\Re z$ and
+$\sum_{n\ge2}(\log n)n^{-1/2-\Re z}$.
+The terms in this argument, and their derivatives on smaller
+open half-planes, are elementary convergent series of the
+arithmetic model. In particular multiplying by any fixed power
+of $T$ at $z=1$ is permitted by leaving a margin in $\Re z$.
+
+\begin{theorem}[Critical sign]\label{ap:semidefinite}
+At every $\rho=\tfrac12+i\gamma$ the form
+\[
+ -\sum_{c,g} r_{[c]}(\rho)\,\phi(cg)\overline{\phi(g)}
+\]
+is nonnegative on all complex functions on $G$. In particular
+$n_\psi(\rho)\ge0$ for every nontrivial irreducible character
+$\psi$.
+\end{theorem}
+
+\begin{proof}
+Let $L(z)$ be the right side of \eqref{ap:transform}.
+It is holomorphic on $\Re z>0$. Indeed $J$ and $J^\#$ have
+no pole there by \eqref{ap:dirichlet}. The possible residue
+$d A^2 K(1/2)$ at $1/2$ cancels exactly. Consequently
+\[
+ U(z)= C'(1/z+1/z^2)-L(z)/z^2
+\]
+is holomorphic there. In the disk $|1-z|<1$ its power series
+in $1-z$ has nonnegative coefficients. The coefficient of
+degree $m$, computed at the center, is
+\[
+ \int_0^\infty e^{-T}\frac{T^m}{m!}\big(C'(1+T)-V(T)\big)\,dT
+ \ \ge\ 0 .
+\]
+For each $0<x<1$ evaluate the Taylor expansion on a circle
+centered at $1$ of radius strictly between $1-x$ and $1$.
+This gives $U(x)\ge0$ without identifying any unevaluated
+improper integral at $x$.
+
+The function $D_1$ is regular at $1/2$. In fact
+$\zeta_\Q(1/2)\ne0$ since multiplication by $1-2^{1-s}$
+gives the alternating Dirichlet series, strictly positive at
+$1/2$ by grouping consecutive pairs. The identification holds
+in $\Re s>0$ by locally uniform convergence of the grouped
+series, using a derivative estimate on each pair. Removed
+Euler factors are nonzero there. Multiply $U(x)\ge0$ by
+$x^3$ and let $x$ decrease to zero. By \eqref{ap:dirichlet}
+and \eqref{ap:transform} this gives
+\[
+ 0\le -\tfrac12 K(i\gamma)\Re\sum_c r_{[c]}(\rho)a(c).
+\]
+The sum is real by the inversion identity for class residues
+and the conjugation identity for $a$. Equation~\eqref{ap:kernel}
+proves the assertion on mean-zero functions.
+
+Constants are orthogonal to this subspace for the form, by
+translation invariance of the sum over $g$. On constants the
+scalar $-\sum_c r_{[c]}(\rho)$ is the order of $\zeta_\Q$
+at $\rho$, hence nonnegative. Apply Lemma~\ref{fa:positive}
+with $\theta(c)=-r_{[c]}(\rho)$. Its sum of the inequalities
+for the entries of unitary matrices gives
+$n_\psi(\rho)\ge0$ by \eqref{ac:residue}.
+\end{proof}
+
+% ===== ending.tex =====
+\section{Conclusion}\label{ap:conclusion}
+
+\begin{theorem}\label{ap:final}
+For every $L/K,V$ of Section~\ref{al:section} in the arithmetic
+interpretation, $(s-1)^{\dim V^G} L(s,V,L/K)$ is entire,
+is nonzero on $\Re s\ge1$ and has all its zeros in $\Re s>0$
+on the critical line. In particular Artin holomorphy holds
+there. The number assertion of Theorem~\ref{az:target} is
+provable in $\PA$.
+\end{theorem}
+
+\begin{proof}
+In a given model as in the introduction, the PA number
+theorem of \cite[\S1]{PeERH} holds. The argument preceding
+Proposition~\ref{ac:reduction} applies its exactness proof
+to the analytic functions constructed in this very model.
+The volume comparison and its scalar consequences from
+\cite{Jets} apply to the same tables. Thus
+Theorem~\ref{ap:interval} and Theorem~\ref{ap:semidefinite}
+give \eqref{ac:goal} at each point under consideration.
+Proposition~\ref{ac:reduction} and
+Theorem~\ref{al:continuation} now prove all the assertions
+about the regularization. For a nontrivial irreducible module
+$\dim V^G=0$. The existence and independence of the local
+factors, the product assertion and the differentiability
+convention are verified in Section~\ref{al:section}.
+
+If the asserted number theorem had no proof in $\PA$, the
+model construction of \cite[\S2.1]{PeERH} would give a
+countable recursively saturated model of $\PA$ with a number
+$w$ satisfying $\operatorname{ArtinBad}(w)$. In its arithmetic
+expansion Proposition~\ref{az:exact} would give a failure of
+entire continuation, contrary to what we have just proved.
+This proves Theorem~\ref{az:target}.
+\end{proof}
+
+\begin{remark}
+For the ordinary mathematical reading of the number sentence,
+the exactness argument also works with ordinary finite data and
+complex functions. It only needs the Dedekind zero theorem,
+which follows in this setting from the number theorem and the
+record construction of \cite[\S\S1--5]{PeERH}. In particular the
+finite test captures the usual analytic question. The model
+argument for provability uses no assertion within $\PA$ about
+the truth of all its own theorems.
+\end{remark}
+
+% ===== bibliog.tex =====
+\begin{thebibliography}{9}
+
+\bibitem{AAC}
+L.~Alp\"oge, Anonymous and Claude,
+\emph{Lean proofs, readable edition},
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/14-l-function-zeros/src/P}{project~14, zeros of L-functions}
+and
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/ArtinHolomorphy.lean}{the statement of Artin holomorphy},
+revision 91ea0fd9 (2026).
+
+\bibitem{Chen}
+W.~Chen,
+\href{https://hexagonmath.org/pdf/2612.02619v1}{\emph{Artin holomorphy from a spectral height inequality}},
+preprint, version 1 (16 December 2026).
+
+\bibitem{Liu}
+B.~Liu,
+\href{https://hexagonmath.org/pdf/2612.02665v1}{\emph{Two alternative proofs of Artin holomorphy and applications}},
+preprint, version 1 (2026).
+
+\bibitem{ERH}
+OpenAI,
+\OpenAIPaper{The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{The extended Riemann hypothesis for Dedekind zeta functions},
+preprint, December 11, 2026.
+
+\bibitem{H}
+OpenAI,
+\OpenAIPaper{Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}{Absolute spectral height inequalities on the projective line},
+preprint, December 14, 2026.
+
+\bibitem{PeERH}
+Peano proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.24.0/erh.tex}{\emph{The extended Riemann hypothesis in Peano arithmetic}},
+version 1.24.0 (2026).
+
+\bibitem{Jets}
+Peano proofs, \emph{Filtered jets and tensor heights in Peano arithmetic},
+companion article (2026).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,246 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.20in,textheight=8.91in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Act}{\operatorname{Act}}
+\begin{document}
+\title{Triangular extraction in the four-site test}
+\author{}
+\date{17 December 2026}
+\maketitle
+\noindent
+This note separates an algebraic simplification of the test
+from the open height and transport questions for three
+exponentiations. It uses the price rules in the four-level
+working paper, Sections 7 and 8, at the hashes in the
+accompanying source record. The two outside sites initially
+have no information about the distinguished position.
+
+\section{AR3-X07. Taking the diagonal after the test}
+
+Use sites $A,L,M,T_0$, of width $w>0$, and geometric prices on
+arrays. In characteristic zero the proof needs monotonicity
+under local restrictions, additivity under tensor product, and
+the inequality
+\[
+ H\Big(\sum X_j\Big)\le w\log\sum \exp(H(X_j)/w).
+\]
+The value of zero is $-\infty$. In the application over $\F_p$
+we write $H_p$ and allow the errors of the residue lemma
+in the subsection \emph{A common comparison over a prime field}
+of the four-level text. We use that comparison for each fixed
+finite list of operations separately. The input dimensions
+can be polynomial in $p$ with a fixed exponent.
+
+\begin{lemma}\label{diag}
+Suppose an array $Y$ has locally readable integer grades on
+its indices, with total grade in $[0,K]$ wherever the coefficient
+is nonzero. Let $Y_0$ retain just the entries of total grade
+zero. Then $H(Y_0)\le H(Y)$ in characteristic zero. Over
+$\F_p$, for any prescribed $\epsilon>0$ and fixed $K$
+independent of $p$, the corresponding upper bound is
+$H_p(Y)+\epsilon+o(1)$ provided the common comparison is taken
+with sufficiently large fixed format exponent and sufficiently
+large $p$.
+\end{lemma}
+
+\begin{proof}
+For $a\ne0$ scale each site index by $a$ to the power of its
+local grade. Negative powers are allowed. The resulting tensor
+is a polynomial in $a$ of degree at most $K$, with constant
+coefficient $Y_0$. Its $l$-th tensor power has degree at most
+$lK$. By scalar interpolation at $lK+1$ distinct nonzero
+field elements, $Y_0^{\otimes l}$ is an ordinary sum of
+$lK+1$ local restrictions of $Y^{\otimes l}$, absorbing a
+scalar at any one site. For nonzero $Y_0$ this gives
+\[
+             H(Y_0)\le H(Y)+\frac{w\log(lK+1)}{l}.
+\]
+Use arbitrarily large integers $l$. Over $\F_p$ first take
+$l$ with the error term below $\epsilon$. Take a format
+exponent admitting all these tensor powers and sums, then use
+$p>lK+1$ in the common comparison, with all operation errors
+as small as required for this fixed calculation. This proves
+the stated version, including the trivial zero case.
+\end{proof}
+
+Suppose $U$ is the helper stack and $C$ the insertion, padded
+to common format. Put
+\[
+ X_m=\sum_{k=1}^m e_k^{(M)}
+        \otimes U^{\otimes(k-1)}\otimes C
+        \otimes U^{\otimes(m-k)} .
+\]
+A wire on $AT_0$ supplies the test position $j$ to those two
+sites. Apply a linear test $\Act$ to factor $j$ only. Retain
+the position indices at all three sites, move the tested output
+indices at $T_0$ last, and denote the result by $Y$. All
+parameters except the certificate prime and the residue test
+spaces can be fixed before the common comparison.
+
+\begin{proposition}\label{after}
+Suppose the output of $\Act(C)$ has a tag $h$ at $M$ and
+a tag $b$ at $T_0$, both in $0,\ldots,K$, with support in
+$h\ge b$. Its diagonal equals $C_{\rm id}+E$.
+Assume all indices of the $m-1$ untouched factors are retained
+and the grades $h,-b$ can be read locally on the tested factor
+using $k$ at $M$ and $j$ at $T_0$ whenever $j=k$. Denote by
+$Y_*$ the result keeping $j=k$ and using $C_{\rm id}$ there.
+For $m\ge2$ put
+\[
+ \begin{split}
+  V_{\rm off}&=H_p(X_{m-1})+H_p(\Act(U))+w\log m,\\
+  V_{\rm diag}&=(m-1)H_p(U)+H_p(E)+w\log m.
+ \end{split}
+\]
+Then
+\[
+ H_p(Y_*)\le
+ w\log\!\left(
+      e^{H_p(Y)/w}+e^{V_{\rm off}/w}+e^{V_{\rm diag}/w}\right)
+                   +\epsilon+o(1).
+\]
+The same estimate holds in characteristic zero without errors.
+\end{proposition}
+
+\begin{proof}
+For each fixed $j$ all summands with $k\ne j$ are a single
+array obtained from $X_{m-1}\otimes\Act(U)$ by local
+reorderings and insertion of fixed tags. Namely, identify the
+remaining positions in increasing order with those other than
+$j$ and apply the same relabeling to the $M$-position.
+Hence the price of the array with unequal positions is
+bounded by $V_{\rm off}+o(1)$. Subtract this whole array.
+On what remains, the local grades of the proposition have
+nonnegative total. By Lemma~\ref{diag} passage to grade zero
+costs at most $\epsilon+o(1)$. The array containing $E$ in
+these grade-zero summands has price at most
+$V_{\rm diag}+o(1)$ by the product and sum rules. Subtract it
+and combine the three exponential sums. All added fixed tags
+are rank-one operations. In particular the subtraction used no
+restriction selecting equal positions between remote sites.
+\end{proof}
+
+If the diagonal is a product with a full wire of size $K+1$
+on $MT_0$, it retains that entire factor in the direct sum.
+There is no extra charge of $w\log(K+1)$ from taking the
+diagonal. The proposition requires the error estimate on helpers
+and the diagonal error estimate. It supplies neither the
+entropy estimate nor the upper bound on $H_p(Y)$.
+
+\section{AR3-X08. Coefficients along a curve}
+
+Here is one way the hypothesis on grades arises. The algebra is
+over any field. Let $r$ be a probe row index and $W(t)$ a
+polynomial or a series through order $K$ with values in
+the mask arrays. Write $W(t)=\sum_a W_a t^a$.
+Let $z(t)$ be an ordinary curve in the label variables with
+$X'(t)=d+t$ in one distinguished variable $X'$. For probe rows
+given by polynomials $Q_r(Z')$, use insertion columns
+\[
+ C_h=[t^h]\ W(t)\otimes \big(Q_r(z(t))\big)_r,
+                 \qquad 0\le h\le K,
+\]
+tagged by $h$ at $M$. Suppose the test for output $b$ pairs
+the probe with the coefficient list of
+\[
+             (X'-d)^b\,G(Z')
+\]
+in the $Q_r$ basis, including dependence on the packet inputs
+in the coefficients. This means the contraction over $r$ is
+exactly evaluation of the displayed polynomial at $z(t)$ for
+each packet argument. It suffices that these identities hold
+through order $K$. Every packet transformation apart from this
+contraction is fixed as $t$ varies, though it can depend on
+the actual mask indices.
+
+By linearity the tested coefficient $(h,b)$ is obtained by
+applying the test with $G$ alone at order $h-b$ in $t$.
+Consequently it is zero for $h<b$, and the diagonal uses
+only $W_0$, $z(0)$ and $G$. This is true also on the
+exceptional packet inputs. For example if the diagonal test
+has residual $E_0$ on one copy, the diagonal residual consists
+of $E_0$ tensored with the full identity on the tags. There
+is no derivative bound required for $\Act$ on $W_a$,
+$a>0$, for this step. If on all helper columns the original
+tested difference has zero product jet through the required
+order, multiplication by the ordinary $(X'-d)^b$ preserves
+it by the product rule. One must enlarge the row sets to
+contain the multiplied polynomials. This may alter the height
+bounds.
+
+For instance take a radix $d$, a digit polynomial $P$, and an
+integer recorded value $v=P(d)$. The curve
+\[
+                X'=d+t,\qquad E'=v-P(d+t)
+\]
+keeps $P(X')+E'$ constant. A factor depending only on this
+constant, such as a marked divisor when all the recorded
+values are kept fixed, remains a factor in every coefficient.
+If $P$ has degree at most $k$, coefficient sum at most $B$
+and $|d|\ge1$, the sum norm in $t$ satisfies
+\[
+      \|v-P(d+t)\|_1\le |v|+B(1+|d|)^k.
+\]
+Thus a row containing $(X')^i (E')^j$ has coefficient
+bounds at most $(1+|d|)^i(|v|+B(1+|d|)^k)^j$. The transport
+$W(t)$ is a separate factor in this estimate. Even a single
+entry $(E')^a$ contributes $(-P'(d))^a$ at order $a$ when
+$a\le K$. Thus a bound for the transport at $E'=0$ alone
+is insufficient.
+
+\section{AR3-X09. Charging a moving factor to its row}
+
+A possible accounting device can be stated without asserting
+existence of transport. Let $W(X,E)=\sum_{\ell=0}^D
+W_\ell(X)E^\ell$ be a polynomial array over the rationals.
+Let $\mathcal E(t)=v-P(d+t)$, $X(t)=d+t$, and choose
+$0\le i\le K_0$ to denote an integer row cost. Take Laurent
+tags $w^{-q}$ for $0\le q\le L$, $L\ge K_0$, with the row of
+cost $i$ multiplied by $w^{L-K_0+i}$. For any polynomial row
+$S_i(t)$ independent of $w$, the entry
+\[
+ [w^0]\, w^{-q} W(X(t),w\mathcal E(t))\otimes
+                              w^{L-K_0+i} S_i(t)
+\]
+is zero unless $\ell=q-L+K_0-i$ belongs to $[0,D]$.
+In that case it is
+\[
+              W_\ell(X(t))\mathcal E(t)^\ell\otimes S_i(t),
+                          \qquad \ell+i\le K_0 .
+\]
+This follows by collecting exponents. Thus if
+$\|W_\ell(X(t))\|_1\le B_0$,
+$\|\mathcal E(t)\|_1\le e^\lambda$,
+$\|S_i(t)\|_1\le e^{i\lambda}$ for $\lambda\ge0$, the
+coefficient bound is $B_0 e^{K_0\lambda}$. The sum norms
+here are entrywise. The same calculation holds for many
+residuals scaled by $w^{b_j}$ with integer $b_j>0$,
+coefficient bounds $e^{b_j\lambda}$ and corresponding total
+weight for $\ell$, provided the bound on the $W$ coefficients
+also includes summing over tied multidegrees.
+
+One can perform the displayed extraction by finite interpolation
+on more than $D+2L$ distinct nonzero scalars in characteristic
+zero. After multiplication by $w^L$ the powers lie between
+zero and $D+2L$. In the case of several residuals take the
+maximum $w$-degree in place of $D$. If all sample indices are
+at $M$, the indicated map is local there. At a helper the
+actual residual is scaled by $w$, so that the unscaled
+quantity would require recovery of $w^{-1}$ in the full Witt
+ring for this approach. The cost of representing the inverse
+and the existence of a polynomial transport with the declared
+degree and with the required packet errors are unresolved.
+The calculation only bounds an extraction.
+
+All coefficient and interpolation operations here are on finite
+lists. The choice of $l$ in Lemma~\ref{diag} can be made by
+ordinary integer search with strict upper bounds for
+$\log(lK+1)/l$ tending to zero. The order of choices in
+positive characteristic is essential because the allowable
+format exponent in the common comparison must be chosen before
+using that comparison.
+\end{document}

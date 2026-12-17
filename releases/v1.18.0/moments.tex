@@ -1,0 +1,363 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Large coefficients on a lattice sphere]{Large Fourier coefficients of lattice points on a sphere in three dimensions}
+
+\begin{abstract}
+Let $A$ be a nonempty set of $N$ integer points on the sphere of radius $R$ centred at the origin in three dimensions. We bound the thirty-second moment of its normalized exponential sum and the number of boxes of side $1/R$ needed to cover the frequencies at which the sum is large. The exponent in the energy estimate is a special case of a result of Mudgal. We give explicit constants and a proof using finite polynomial bisection. For the points on the partition surface we project the intersections with the incident spheres to plane curves, keeping every incidence and every nonincidence in the finite configuration.
+\end{abstract}
+\maketitle
+
+\section{The estimates}
+
+Let $R\ge 2$ and let $A$ be a nonempty subset of $\{x\in\mathbb Z^3: |x|=R\}$, where $|\cdot|$ is Euclidean length. In particular $R^2$ is an integer. Write $N=|A|$ and
+\[
+ F_A(\alpha)=\frac1N\sum_{x\in A}e^{2\pi\mathrm i \alpha\cdot x},
+         \qquad \alpha\in\mathbb T^3=\mathbb R^3/\mathbb Z^3 .
+\]
+Let $E_s(A)$ count the tuples $(x_1,\ldots,x_{2s})\in A^{2s}$ such that the sums of the first and last $s$ points are equal. Integrals on the torus use probability measure. All logarithms are binary.
+
+\begin{theorem}\label{mo:main}
+For each integer $v\ge16$,
+\begin{equation}\label{mo:variable}
+ \frac{E_{16}(A)}{N^{32}}=\int_{\mathbb T^3}|F_A|^{32}
+ \le 2^{2^{30}} v^{2^{v+8}} R^{9/(2v)} N^{-5/2+1/1000}.
+\end{equation}
+In particular, for $R\ge 2^{2^{664}}$ the right side may be replaced by
+\begin{equation}\label{mo:special}
+           2^{2^{40}} R^{3/400} N^{-5/2+1/1000}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{mo:cover}
+For $0<\delta\le1$ and $R\ge 2^{2^{664}}$, the set of $\alpha\in[0,1)^3$ with $|F_A(\alpha)|\ge\delta$ meets at most
+\begin{equation}\label{mo:box}
+  2^{2^{42}}\delta^{-35} R^{3+3/400} N^{-5/2+1/1000}
+\end{equation}
+boxes of the grid of side $1/R$ with origin zero, using half-open boxes. For any $R\ge2$ the same conclusion holds with the right side of \eqref{mo:variable} multiplied by $2^{60}\delta^{-35} R^3$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{mo:cover}]
+In each occupied box choose one such point. Throughout the cube about that point of half-side $\delta/(32R)$, the modulus is at least $\delta/2$, since the Lipschitz constant in the maximum norm is at most $2\pi\sqrt3 R$. Each cube lies in $[-1,2]^3$ and the multiplicity is at most eight, by counting grid intervals in each coordinate. Integration gives a bound of
+\[
+              8\cdot27\cdot 16^3\cdot 2^{32}
+                      \delta^{-35} R^3\int_{\mathbb T^3}|F_A|^{32}
+\]
+for the number of boxes. This proves both assertions.
+\end{proof}
+
+Mudgal \cite[Theorem~1.3]{Mu} proved an estimate with exponent $2s-5/2+3^{2-s}/2$ on $N$ and an arbitrarily small power of the squared radius. We follow the incidence approach to higher energies of that work. Our purpose is to bound the constants for use in a finite construction. For example, if $N$ is comparable with $R$, the exponent on $R$ in \eqref{mo:box} is $0.5085$ at fixed $\delta$. The proof below supplies the incidence estimate, including the dependence on the maximum number of lattice points on a common circle. We use the polynomial partitioning method of Guth and Katz \cite{GK} and work with strict sign patterns throughout.
+
+\section{Polynomial partitions}
+
+We first recall the finite bisection argument, including the parity assertion it uses. A strict sign pattern of polynomials is a list of signs $+,-$ attained at a point where none of the polynomials vanishes. All points with that pattern form one part, possibly disconnected.
+
+\begin{lemma}\label{mo:bisect}
+For $d=2,3$, a finite set $P\subset\mathbb R^d$ and a power of two $r\ge2$, there are polynomials with nonzero product $G$ of degree at most $32r$ such that each strict sign pattern contains at most $|P|/r^d$ points of $P$. There are at most $r^d$ patterns. The points on $G=0$ are left aside.
+\end{lemma}
+
+\begin{proof}
+For $m$ finite sets of points in $\mathbb R^d$ choose $m+1$ distinct monomials of degree at most $\lceil 3m^{1/d}\rceil$. This is possible by counting monomials. A nonzero linear combination bisects all $m$ sets, in the sense that on each set each strict sign occurs at most half the time.
+
+Indeed let $c$ be the vector of coefficients on the boundary of the unit ball for the $\ell^1$ norm on $\mathbb R^{m+1}$. For the corresponding polynomial $g_c$, sum
+\[
+                \max(-1,\min(1,n g_c(x)))
+\]
+over each set separately. This gives a continuous odd map to $\mathbb R^m$. Such a map has a zero, as recalled below. Let $n$ tend through the positive integers and take a convergent subsequence of the corresponding zeros. At its limit every point with strictly positive value eventually contributes one and every point with strictly negative value eventually contributes minus one. The bisection property follows.
+
+Here is the parity argument for the zero. In the absence of a zero, label the vertices of a sufficiently fine iterated barycentric subdivision of the boundary by the signed index of a largest absolute coordinate of the image, breaking ties by least index. Labels at opposite vertices are opposite, and no edge has opposite labels. Indeed the maximum norm of the image has a positive minimum and the map is uniformly continuous. The mesh tends to zero since a subdivision in dimension $m$ reduces it by a factor at most $m/(m+1)$, by comparing the averages of the vertices of nested faces. The labelling gives an antipodal simplicial map to the boundary of the unit $\ell^1$ ball in $\mathbb R^m$, sending a signed label to the corresponding signed basis vector.
+
+Work over $\mathbb F_2$ with antipodal involution $\iota$. In the domain let $C_j$ be the sum of the $j$-simplices of the hemisphere in the first $j+1$ coordinates with last of these coordinates nonnegative, $0\le j\le m$. Thus $C_0$ is a point and
+\[
+                    \partial C_j=C_{j-1}+\iota C_{j-1}
+                           \qquad (j\ge1).
+\]
+Interior facets occur twice and equatorial facets once. The images $D_j$ of these chains satisfy the same identities, sending collapsed simplices to zero. When exactly two vertices have the same image the two surviving facets cancel, and with more identifications all facets collapse. On the target let $a_0$ be the indicator of one vertex of each opposite pair. Inductively choose cochains $a_j$ with
+\[
+              a_j+\iota^*a_j=\mathrm d a_{j-1}
+                               \qquad(1\le j\le m),
+\]
+where $\mathrm d$ is the coboundary. The right side is invariant since $\mathrm d1=0$ on vertices and $\mathrm d^2=0$. No simplex is fixed by $\iota$, so one can assign each value on just one of the two simplices. Consequently
+\[
+        (a_j+\iota^*a_j)(D_j)
+         =a_{j-1}(\partial D_j)
+         =(a_{j-1}+\iota^*a_{j-1})(D_{j-1}).
+\]
+This is one at $j=0$ and zero at $j=m$, since the target has dimension $m-1$. This proves the assertion.
+
+Apply simultaneous bisection at stage $i$ to the $2^i$ parts left by the previous strict tests, allowing empty sets. Stop after $d\log r$ stages. The product has degree at most
+\[
+             \sum_{0\le i<d\log r}4\cdot 2^{i/d}<32r ,
+\]
+as required.
+\end{proof}
+
+\begin{lemma}\label{mo:signs}
+Let the product $G$ of a list of polynomials in two variables be nonzero and of degree at most $D\ge1$. There are at most $1+4D^2$ strict sign patterns. On the zero set of a nonzero polynomial of degree $e\ge1$ there are at most $2e^2+4eD$ such patterns. On a sphere in three dimensions a list of polynomials of total degree sum at most $D$ has at most $2+16D^2$ strict sign patterns.
+\end{lemma}
+
+\begin{proof}
+Two coprime real plane polynomials of positive degrees $a,b$ have at most $2ab$ distinct real common zeros. For completeness, project to the first coordinate after a linear change making the leading coefficients in the second coordinate nonzero constants. The Sylvester determinant is a nonzero polynomial of degree at most $2ab$ in the first coordinate. Indeed the map $(U,V)\mapsto Uf+Vg$ with degrees in the second variable below $b,a$ respectively is square and injective over the field of rational functions by coprimality. Coprimality persists on passage to this field by clearing denominators and removing contents. The product of primitive polynomials is primitive, as is seen by reduction modulo each irreducible factor of a content. Each determinant term uses $b$ coefficients of $f$ and $a$ of $g$. A common zero makes the image at its first coordinate consist of polynomials vanishing at its second coordinate. For any chosen finite set of common zeros the projection can also separate these points, since only finitely many directions are excluded. This proves the bound, and the case of one nonzero constant has no common zeros.
+
+For the first sign bound choose a representative of each pattern and a small $\epsilon>0$ with $|G|>\epsilon$ there. Assume $G$ is nonconstant. Choose a centre $(a,b)$ such that
+\[
+                L_G=(x-a)G_y-(y-b)G_x
+\]
+is nonzero as a polynomial. By reducing $\epsilon$ if necessary we may assume that $G\pm\epsilon$ are both coprime to $L_G$, since the different level polynomials have no common factors. Minimize squared distance to the centre on each pattern with $|G|\ge\epsilon$. Each such region is closed. Except at the centre the minimum occurs on a level $G=\pm\epsilon$ with $L_G=0$, by differentiation along the level, including singular points where both derivatives vanish. The preceding common-zero bound proves the first assertion.
+
+For the second assertion replace the defining polynomial of the curve by its square-free part $f$. Choose a centre with $f,L_f$ coprime. For each irreducible factor of $f$ at least one of $f_x,f_y$ is nonzero modulo that factor, so the forbidden centres form a finite union of proper affine subspaces. Choose $\epsilon$ as before, now with $G\pm\epsilon$ coprime to $f$. For minima on the curve use either $L_f=0$ or $G=\pm\epsilon$. This gives the second bound. Finally stereographic projection identifies the sphere off one point with the plane, with inverse coordinates of degree at most two over a common positive quadratic denominator. If a restriction vanishes identically there is no strict pattern. Otherwise apply the first assertion to the numerators and add one for the omitted point.
+\end{proof}
+
+\section{Incidences on and off a surface}
+
+Let $P$ be a set of $m$ points in $\mathbb R^3$ and let $\mathcal S$ be a set of $n$ distinct spheres of positive radii. Write $I(P,\mathcal S)$ for the number of incident pairs. Suppose any two points of $P$ lie together on at most $L$ of the spheres and any two spheres contain at most $L$ common points of $P$, where $L\ge1$. Throughout we use both estimates
+\begin{equation}\label{mo:cs}
+              I(P,\mathcal S)\le n+m\sqrt{Ln},
+       \qquad I(P,\mathcal S)\le m+n\sqrt{Lm}.
+\end{equation}
+For the first, sum $\max(k-1,0)^2$ over the spheres, where $k$ is the number of points on a sphere. Each summand is at most $k(k-1)$, so the sum is at most $Lm^2$. Use Cauchy--Schwarz and then interchange the sides.
+
+\begin{lemma}\label{mo:surface}
+Suppose $1\le m,n$, $m\le n^2$ and $n\le m^2$. For any nonzero polynomial $F$ of degree at most $D\ge1$,
+\begin{equation}\label{mo:zerobound}
+ I(P\cap\{F=0\},\mathcal S)
+       \le 2^{20}D^2 L^{3/5}m^{4/5} n^{3/5}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $m^2/n\le L$. By \eqref{mo:cs} the number of incidences is at most $n+m\sqrt{Ln}$. Here $n\le m^{4/5}n^{3/5}$, and
+\[
+       m\sqrt{Ln}
+          =m^{4/5}n^{3/5}\sqrt L\,(m^2/n)^{1/10}
+          \le L^{3/5}m^{4/5}n^{3/5}.
+\]
+We can therefore suppose $m^2/n>L$, so that
+\begin{equation}\label{mo:smallclasses}
+              Ln\le L^{3/5}m^{4/5}n^{3/5}.
+\end{equation}
+
+We may assume $F$ is nonconstant. A sphere on which $F$ vanishes identically contributes at most $m$. There are at most $D$ such spheres. Indeed the monic quadratic equation for the sphere divides $F$, by division in the last variable and evaluation of the linear remainder at the two distinct heights over an open disk. Distinct sphere equations are relatively prime, since their difference is affine and the quadratic part is positive definite.
+
+For each remaining sphere $S$, project the intersection of $S$ and $F=0$ along a common line direction to a plane. We claim that there are nonzero plane polynomials $f_S$ of degrees at most $4D$ such that the projection is injective on $P_0=P\cap\{F=0\}$ and
+\begin{equation}\label{mo:exact}
+         f_S(\operatorname{pr} x)=0\quad\Longleftrightarrow\quad x\in S
+                         \qquad(x\in P_0).
+\end{equation}
+We give the details since new incidences under projection could invalidate \eqref{mo:cs}.
+
+Take the resultant in $t$ of the sphere equation and $F$ on a line $y+tv$. Require the top homogeneous part of $F$ to be nonzero at $v$. The leading coefficients are then nonzero constants in $y$, and the determinant gives degree at most $4D$ in the planar base point $y$. For fixed $v$ the resultant is not identically zero, since otherwise the polynomials in the line coordinates would have a common factor, by the same determinant argument as in Lemma~\ref{mo:signs}. The sphere polynomial is irreducible, by its positive definite quadratic part, and does not divide $F$.
+
+For each $x\in P_0$ off a sphere of centre $c$ and radius $b$, the resultant on $x+tv$ is a polynomial in $v$ which is not identically zero. Indeed for $z\in S$ the other intersection on the line through $x,z$ is
+\[
+               z'=x+\frac{|x-c|^2-b^2}{|z-x|^2}(z-x).
+\]
+This is an involution of the sphere. The zero set of $F$ on $S$ has empty relative interior, by stereographic projection. One may therefore take both $F(z)$ and $F(z')$ nonzero, avoiding tangency. The same holds on an open set of line directions, so one may also impose the leading coefficient condition. Thus finitely many nonzero polynomial conditions on $v$ suffice, including separation of the projected points. They can be met simultaneously. This proves \eqref{mo:exact}.
+
+Put $t=(m^2/n)^{1/3}\ge1$ and choose a power of two $r\ge2$ with $t\le r\le2t$. Apply Lemma~\ref{mo:bisect} in the plane to the projected points and call the product $G$. Ignore constant $f_S$, which have no incidences. For each strict pattern let $m_i$ count its points and $n_i$ the number of curves $f_S=0$ incident with at least one of these points, counting the original indices $S$. Then
+\[
+       m_i\le m/r^2,\qquad
+       \sum_i n_i\le (32D^2+512Dr)n\le 2^{10}D^2 rn
+\]
+by Lemma~\ref{mo:signs}. By \eqref{mo:cs} the incidences on these patterns number at most
+\[
+           2^{10}D^2rn+32Dm\sqrt{Ln/r}.
+\]
+Both $tn$ and $m\sqrt{n/t}$ equal $m^{2/3}n^{2/3}$.
+
+On $G=0$, first consider an irreducible factor of $G$ containing more than $L$ of the projected points. It can divide at most one $f_S$ by \eqref{mo:exact}. The at most $32r$ exceptional spheres obtained in this way give at most $m+32r\sqrt{Lm}$ incidences by \eqref{mo:cs}. Here $t\sqrt m\le m^{2/3}n^{2/3}$ since $m\le n^2$. For each remaining $f_S$, all common factors with $G$ together contain at most $4DL$ points, by counting its distinct factors. After removing these factors with their multiplicities from $f_S$, the other intersections number at most $2\cdot4D\cdot32r$ by the determinant bound. The same conclusion holds if $G$ is constant, in which case there is nothing to count on its zero set. Use \eqref{mo:smallclasses} for $4DLn$, and $\sqrt L\le L^{3/5}$ for the two applications of \eqref{mo:cs}. Adding all contributions proves \eqref{mo:zerobound}, since $m,n\le m^{2/3}n^{2/3}\le m^{4/5}n^{3/5}$.
+\end{proof}
+
+\begin{proposition}\label{mo:inc}
+With the two common incidence bounds above, put
+\[
+       a=\tfrac45+2^{-14},\qquad b=\tfrac35,\qquad C=2^{2^{26}} .
+\]
+Then
+\begin{equation}\label{mo:incbound}
+             I(P,\mathcal S)\le CL^{3/5}m^a n^b+2\sqrt L(m+n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Induct on $m$, including the empty sets. If $n\ge m^2$ or $m\ge n^2$, use \eqref{mo:cs}. Otherwise use Lemma~\ref{mo:bisect} in three dimensions with
+\[
+                     r=2^{2^{19}},\qquad D=32r .
+\]
+As before let $m_i,n_i$ count the points and the incident spheres in each strict pattern. By restricting the polynomials to each sphere and applying Lemma~\ref{mo:signs},
+\[
+            m_i\le m/r^3,\qquad
+            \sum_i n_i\le(2+16D^2)n\le2^{16}r^2n.
+\]
+By concavity and the bound $r^3$ on the number of patterns,
+\[
+ \sum_i m_i^a n_i^b
+   \le m^a r^{-3a}(r^3)^{1-b}(2^{16}r^2n)^b
+   \le 2^{16} r^{-3\cdot2^{-14}}m^a n^b\le m^a n^b/4 .
+\]
+Thus the first terms in the inductive estimates cost at most one quarter of the first term in \eqref{mo:incbound}. The linear terms and the points on the partition surface, by Lemma~\ref{mo:surface}, cost at most
+\[
+       L^{3/5}\left(2m+2^{17}r^2n+2^{20}D^2 m^{4/5}n^{3/5}\right)
+                   \le CL^{3/5}m^a n^b/2 ,
+\]
+using $m,n\le m^{4/5}n^{3/5}$. This proves the proposition.
+\end{proof}
+
+\section{Circles through lattice points}
+
+\begin{lemma}\label{mo:circle}
+Two distinct spheres of radius $R$ with centres in $\mathbb Z^3$ have at most
+\[
+        L=8\max_{1\le n\le 108R^3}\tau(n)
+\]
+common lattice points, where $\tau$ counts positive divisors. For any integer $v\ge16$,
+\begin{equation}\label{mo:L}
+                      L\le v^{2^{v+4}} R^{3/v}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Translate one centre to zero and call the other $h$. We can assume $0<|h|\le 2R$. Put $H=|h|^2$. For a common lattice point $x$ its reflection $h-x$ in the midpoint gives an integral difference $y=2x-h$ satisfying
+\[
+                 h\cdot y=0,\qquad |y|^2=4R^2-H.
+\]
+There exists a nonzero integral $e$ perpendicular to $h$ with $E=|e|^2\le27R$. Indeed put $q=\lceil2\sqrt R\rceil$ and take the scalar products with $h$ on $\{0,\ldots,q\}^3$. Their range has length at most $\sqrt3 q |h|\le2\sqrt3 q R$. Since $(q+1)^3>2\sqrt3 qR+1$, some difference $e$ works, and $E\le3q^2\le27R$.
+
+Now $a=e\cdot y$ and $b=(h\times e)\cdot y$ determine $y$, hence $x$. Orthogonality gives
+\[
+               H a^2+b^2=H E(4R^2-H).
+\]
+If $4R^2=H$ there is at most one point. Otherwise write $H=Dj^2$ with $D$ square-free. As $H\mid b^2$, necessarily $Dj\mid b$. On putting $b'=b/(Dj)$ and dividing by $H$ we obtain
+\[
+               a^2+D(b')^2=E(4R^2-H)=n\le108R^3 .
+\]
+It suffices to count all representations of $n$ by this last form.
+
+First take primitive representations of a positive integer $m$ by this form. For $m>1$ we have $\gcd(b,m)=1$, and $a/b\bmod m$ is a root of $z^2\equiv-D\bmod m$. For an odd prime power dividing $m$ there are at most two roots. If the prime divides $D$, only exponent one is possible and the root is zero. Otherwise the derivative is a unit at a root and there is only one lift per root at each stage, by the linear term in the new digit. For a power of two there are at most four roots. The case $2\mid D$ is as before. If $D$ is odd and $x,y$ are roots modulo $2^j$, $j\ge3$, then $2^j$ divides $(x-y)(x+y)$ and one of the factors is twice an odd number. Thus $y\equiv\pm x\bmod 2^{j-1}$. The smaller exponents are immediate.
+
+It follows that there are at most $2\cdot2^{\omega(m)}$ classes by the Chinese remainder theorem, with $\omega$ the number of prime divisors. In one class the determinant of any two pairs is divisible by $m$ and has absolute value at most $m/\sqrt D$. Indeed the vectors $(a,\sqrt D b)$ have length $\sqrt m$. Any two are parallel or perpendicular, so there are at most four possibilities per class. The same upper bound $8\cdot2^{\omega(m)}$ for the count holds for $m=1$. Summing over the common divisor gives
+\[
+               8\sum_{g^2\mid n}2^{\omega(n/g^2)}=8\tau(n).
+\]
+Both sides after division by eight are multiplicative, and at $p^l$ the sum is $l+1$.
+
+For $p\ge 2^v$, bound $j+1$ by $p^{j/v}$. For smaller primes,
+\[
+          (j+1)p^{-j/v}\le (j+1)2^{-j/v}\le v ,
+\]
+since on $kv\le j<(k+1)v$ the last expression is at most $(k+1)v 2^{-k}$. Thus $\tau(n)\le v^{2^v} n^{1/v}$.
+ This proves \eqref{mo:L}, including the factors $8$ and $108^{1/v}$.
+\end{proof}
+
+For any finite sets of integer points $P,Q$, apply Proposition~\ref{mo:inc} to $P$ and the spheres of radius $R$ with centres in $Q$. Both incidence bounds hold with the $L$ of Lemma~\ref{mo:circle}, by interchanging points and centres. Thus
+\begin{equation}\label{mo:discrete}
+ \#\{(x,y)\in P\times Q:x-y\in A\}
+              \le CL^{3/5}|P|^a|Q|^b+2\sqrt L(|P|+|Q|).
+\end{equation}
+
+\section{The moment}
+
+Write $f_s$ for the law of a sum of $s$ independent uniformly chosen elements of $A$ and put $J_s=\sum_x f_s(x)^2$. For a nonnegative finitely supported probability $f$ let
+\[
+      m_f(t)=\#\{x:f(x)>t\},\qquad J=\sum_x f(x)^2 .
+\]
+Then $\int_0^\infty m_f(t)\,dt=1$. For $c=a,b$ we have
+\begin{equation}\label{mo:layers}
+   \int_0^\infty m_f(t)^c\,dt
+   \le\int_0^J t^{-c}\,dt+\int_J^\infty J^c t^{-2c}\,dt
+   =\left(\frac1{1-c}+\frac1{2c-1}\right)J^{1-c}
+   \le 8J^{1-c}.
+\end{equation}
+Indeed $m_f(t)\le\min(1/t,J/t^2)$ at $t>0$.
+
+For $x\ne0$, at most $L$ ordered pairs of $A$ have sum $x$, by Lemma~\ref{mo:circle} at centres $0,x$. At zero there are at most $N$ such pairs. Hence $J_2\le(1+L)/N^2$, using the mass bound for $f_2$ away from zero. Also
+\begin{equation}\label{mo:infty}
+                 \|f_j\|_\infty\le(1+L)/N^2\qquad(j\ge3),
+\end{equation}
+since at most one of $x-y$, $y\in A$, is zero. Averaging translates contracts both the supremum and the square norm.
+
+\begin{proof}[Proof of Theorem~\ref{mo:main}]
+For $s\ge4$ we have
+\[
+      N J_s=\sum_{x-y\in A}f_s(x) f_{s-1}(y) .
+\]
+Apply \eqref{mo:discrete} to the two sets above independent thresholds, integrating up to the respective suprema. By \eqref{mo:layers} and \eqref{mo:infty},
+\begin{equation}\label{mo:rec}
+             N J_s\le64 CL^{3/5} J_s^{1-a}J_{s-1}^{1-b}+8L^{3/2}/N^2.
+\end{equation}
+The linear terms each contain one supremum because the other layer count has integral one.
+
+Set $t_3=2$, $t_s=(1+(1-b)t_{s-1})/a$ and $K=(128CL^{3/5})^{5/2}$. Then
+\[
+                  J_s\le K N^{-t_s}\qquad(3\le s\le16).
+\]
+For $s=3$ use the bound on $J_2$. If the last term in \eqref{mo:rec} accounts for at least half the left side, use $16 L^{3/2} N^{-3}$ and $t_s\le5/2$. Otherwise
+\[
+              J_s^a\le(128CL^{3/5}) K^{1-b}N^{-1-(1-b)t_{s-1}}
+                      \le K^a N^{-a t_s},
+\]
+since $(5/2)(a+b-1)\ge1$. The recursion has fixed point $t_*=(a+b-1)^{-1}$ and ratio $(1-b)/a<1/2$. Thus
+\[
+           t_{16}\ge t_*-(t_*-2)2^{-13}>5/2-1/1000 .
+\]
+Orthogonality identifies $J_{16}$ with both expressions on the left of \eqref{mo:variable}. Substitution of \eqref{mo:L} proves the first estimate. For the second take $v=640$. The exponent contributed by the factor $v^{2^{v+8}}$ as a power of $R$ is at most $10\cdot2^{-16}$, and $9/1280+10\cdot2^{-16}<3/400$.
+\end{proof}
+
+\section{Arithmetic scope}
+
+For the lattice application the argument has a uniform interpretation in $\mathrm{ACA}_0$. In Lemma~\ref{mo:bisect} the maps for each $n$ have moduli of continuity from the finite point lists. Fine subdivisions give an approximate zero at each precision, since otherwise the labelling in the proof would be possible. A convergent subsequence in a bounded finite-dimensional cube gives an actual zero. To find a subsequence use nested dyadic cubes containing infinitely many terms, an arithmetical condition. The limiting argument for bisection is of the same kind. With rational input one may then use rational coefficients. Impose the zero and strict sign conditions of the limiting polynomial at the input points and preserve a nonzero coefficient. The equations cut out a rational linear space, and the remaining conditions are relatively open.
+
+For induction on $m$ in Proposition~\ref{mo:inc} it suffices to assert the incidence inequality for finite rational point lists and spheres with rational centres and rational squared radii. This is arithmetical, and the lists after restriction to a sign pattern remain rational. All auxiliary uses of the sign estimates in this induction are for finite rational data.
+
+Thus one can find successive bisectors by search with a termination proof on rational points. In the projection argument one may take a rational direction and a rational transverse plane. The nonvanishing conditions exclude the zeros of one nonzero polynomial, which cannot contain a rational grid with more entries on each axis than its degree, by successive interpolation. All resultant arguments use finite polynomial operations. In Lemma~\ref{mo:signs} one may use the square-free part over the rationals for rational data. Repeated factors are detected by taking common divisors with both partial derivatives. The coprimality tests by elimination are unchanged under extension of the coefficient field. For the argument on $G=0$ in Lemma~\ref{mo:surface}, factoring plane polynomials over the rationals suffices as well. Existence of such a factorization follows by induction on degree, with reducibility expressed by quantification over finite rational lists.
+
+For the sign count on an incident sphere one can project from an incident rational point onto a rational plane. The second intersection with a line is given by a rational formula of degree at most two. In the minimum argument, strict signs with $|G|\ge\epsilon$ are equivalent to weak signs with the same extra inequality. Restrict to a bounded closed square containing a representative and all points closer to the chosen centre. Minima on the resulting closed regions follow by subdivision and compactness, using rational interval bounds for each polynomial. At a regular level one partial derivative is bounded away from zero on a small rectangle. The intermediate value and mean value theorems then give the local graph and its derivative by solving for that coordinate. At singular points the critical equation already holds. The incidence argument needs only the patterns witnessed by a finite list of points.
+
+Finally \eqref{mo:layers} integrates step functions and elementary powers. The Fourier identity is a finite sum. For the boxes one can apply the packing argument to arbitrary finite lists of witnesses. Alternatively use rational witnesses with a smaller threshold tending up to the prescribed threshold, by continuity within each half-open box. This proves the bound without any algorithm for testing equality of the modulus with an arbitrary real threshold.
+
+\begin{thebibliography}{9}
+
+\bibitem{GK}
+Larry Guth and Nets Hawk Katz,
+\emph{On the Erd\H{o}s distinct distances problem in the plane},
+Ann. of Math. (2) \textbf{181} (2015), 155--190,
+\href{https://doi.org/10.4007/annals.2015.181.1.2}{doi:10.4007/annals.2015.181.1.2}.
+
+\bibitem{Mu}
+Akshat Mudgal,
+\emph{Additive energies on spheres},
+J. Lond. Math. Soc. (2) \textbf{106} (2022), 2927--2958,
+\href{https://doi.org/10.1112/jlms.12652}{doi:10.1112/jlms.12652}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,116 @@
+% Optional external conservation argument for checks/ only.
+% Can follow p:conserve in logic.tex. This proves just the
+% result invoked at the end of the grid and verifier proofs.
+\begin{proposition}\label{p:bc-parsons}
+Let $R$ be a primitive recursive test. If $\IS$ proves
+$\forall x\exists y\,R(x,y)$, there is a primitive recursive
+$f$ for which $\mathsf{PRA}$ proves the open formula
+$R(x,f(x))$.
+\end{proposition}
+\begin{proof}
+We give the elementary proof by partial cut elimination,
+working externally on a fixed formal proof. This is the
+$\Pi_2$ conservation used in \cite[Theorem~4.1]{HS}.
+
+Use an arithmetic language with primitive recursive functions
+and tests. Bounded matrices can be replaced with atomic tests.
+For example a bounded existential is tested by a bounded search
+returning a first witness if there is one. Correctness at each
+bound follows by induction on open formulas, using, in the
+negative direction, an arbitrary proposed index as parameter.
+A finite existential block is one existential quantifier by
+tuple coding. If the convention for $\Sigma_1$ includes bounded
+universal quantification of existential formulas, collect a
+tuple of witnesses for $\forall i<b\ \exists z\,P(i,z)$ by
+induction on the assertion that a tuple verifying $P$ through
+the first $\min(j,b)$ positions exists. This assertion has one
+existential quantifier over a primitive recursive test. These
+reductions work also with extra parameters.
+
+Use one-sided classical sequents in negation normal form,
+with atomic initial sequents for logic, equality and the
+arithmetic equations, allowing arbitrary side formulas.
+Include the elementary successor axioms, using a predecessor
+function. All these initial sequents, after deleting the
+side formulas, are open theorems of $\mathsf{PRA}$. Use the
+induction inference
+\[
+   \frac{\Gamma,A(0)\qquad
+         \Gamma,\neg A(i),A(i+1)}
+        {\Gamma,A(t)},\qquad A(i)=\exists z\,P(i,z),
+\]
+where $P$ is atomic, $i$ is fresh in $\Gamma,t$ and distinct
+from the parameters. Open induction uses a dummy existential
+variable. The inference proves the usual induction axiom by
+putting its negated hypotheses among the side formulas.
+Conversely this presentation suffices for every proof in
+question by the preceding reductions and first-order logic.
+In particular one may start with a derivation of
+$\exists y\,R(x,y)$ with $x$ free.
+
+Here are the details of the cut bound. Count connectives
+and quantifiers, so that the induction formula has rank one.
+For $r>1$, two derivations with cuts of rank $<r$, ending in
+$\Gamma,B$ and $\Delta,\neg B$ for $B$ of rank $r$, give a
+derivation of $\Gamma,\Delta$ with the same cut bound. Use
+sets of formulas, weakening freely. Induct on the sum of
+the two heights. If either cut formula already belongs to
+the proposed conclusion, weaken the corresponding derivation.
+At an initial sequent the cut formula can only be a side
+formula. A last inference for which the cut formula is a
+side formula passes to its premises, with the opposite
+derivation fixed, after renaming eigenvariables. Reapply the
+inference to the resulting premises. This includes induction
+and cuts of smaller rank.
+
+If both formulas are principal, they were introduced by
+logical rules. In case the principal formula was also kept
+in a premise as a side formula, remove that occurrence by
+the height induction with the opposite derivation, keeping
+all the other side formulas. For a conjunction against its
+dual disjunction this leaves, with the joint context, proofs
+of each conjunct separately and a proof with both negated
+conjuncts. Use two smaller cuts. For the quantifiers,
+substitute the witnessing term for the fresh eigenvariable
+in the resulting universal premise and cut on the matrix.
+All the new cuts have rank $<r$. Applying this reduction
+from the premises towards the conclusion removes rank $r$
+when $r$ is maximal. Decrease $r$ down to two. In the
+resulting proof every formula is open or has one quantifier
+over an atomic matrix. This follows going up the proof from
+the conclusion, since the cut formulas, induction instances
+and their duals have these forms.
+
+For each remaining sequent, give one input $u_i$ for each
+universal formula $\forall z\,B_i(z)$. For each existential
+formula $\exists z\,C_j(z)$ compute a witness $v_j$ by
+primitive recursive terms in the free variables and these
+inputs. We claim that the resulting open sequent, with
+$B_i(u_i),C_j(v_j)$ in place of those formulas, is provable
+in $\mathsf{PRA}$. Induct externally on this finite derivation.
+An initial sequent permits arbitrary witnesses. Open logical
+rules are verified by the corresponding propositional inference.
+A universal inference substitutes its input for the eigenvariable.
+An existential inference uses its witnessing term. For several
+copies of an existential formula keep the first proposed witness
+passing its atomic test, or zero if all fail. Universal copies
+use the same input. These conventions justify the structural
+rules and merging contexts. At an open cut combine the two
+proofs with the same inputs. At a cut on an existential,
+compute its witness on the existential side and supply that
+value as the corresponding input to the universal side. The
+two atomic instances now cancel by propositional logic.
+
+At the induction inference keep a tuple of witnesses for
+$\Gamma$ and $A(j)$. Start with the first premise. If the
+instantiated side disjunction already holds, keep its witnesses
+and give $A(j+1)$ a dummy witness. Otherwise supply the witness
+for $A(j)$ to the input for $\neg A(j)$ in the step premise
+at $i=j$, and keep the outputs of that premise. This is a
+primitive recursion on tuples. Its invariant is the open
+disjunction of the instantiated side formulas and $P(j,v)$
+for the current witness $v$. Open induction proves the
+invariant through $t$. This gives the claim at the last
+remaining rule. The final sequent has no universal inputs
+and gives exactly the asserted witness and open proof.
+\end{proof}

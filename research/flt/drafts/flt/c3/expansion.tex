@@ -1,0 +1,117 @@
+\section{The finite expansion}\label{ex:section}
+
+This section is an ordinary mathematical argument about the
+existence of proofs. We use $b,d$ for ordinary natural numbers
+of the surrounding mathematics. The box assertion at
+$\num b,\num d$ is a single sentence of arithmetic.
+
+\begin{lemma}[Expansion on numerals]\label{ex:lemma}
+Suppose that, for every ordinary prime $5\le p\le d$
+and positive ordinary integers $x,y,z\le b$, one has
+$x^p+y^p\ne z^p$. Then
+\[
+                 \PA\vdash \BoxedF(\num b,\num d).
+\]
+\end{lemma}
+
+\begin{proof}
+We describe the proof for the given $b,d$. All uses of primitive
+recursive notation have the elimination described in
+Section~\ref{nt:codes}.
+
+\paragraph{Closed equations.}
+For a fixed primitive recursive definition $f$, evaluation
+on ordinary numbers supplies a derivation
+\[
+ \PA\vdash f(\num{a_1},\ldots,\num{a_j})=\num{f(a_1,\ldots,a_j)} .
+\]
+For the initial functions take their defining equations.
+For compositions first generate the equations for the
+arguments, then one for the outer function and use substitution.
+For a recursion first evaluate its initial function. At each
+successor instantiate the step equation, substitute the previous
+numeral equality and evaluate the step function. Concatenate
+the derivations up to the specified ordinary argument. These
+instructions are justified by induction on the fixed definition
+and, at a recursion, by ordinary induction on the number of steps.
+For distinct numerals a proof of their inequality strips the
+common successors by injectivity until one side is zero. For
+order tests one may either use a characteristic function or
+apply the same stripping to the two-sided comparison.
+
+\paragraph{The leaves.}
+Use four nested lists in the order $p,x,y,z$, from zero
+through $d,b,b,b$, respectively. At a tuple of numerals
+test the antecedent of \eqref{bd:box}. When a bound or
+primality test fails, use its evaluated value to prove the
+negation of that conjunct, hence the implication. Otherwise
+generate the equalities for $x^p+y^p$ and $z^p$ as above.
+The hypothesis of the lemma says that their two output
+numerals differ. Prove their inequality and substitute the
+evaluations. This gives the implication at the tuple.
+These rules specify a proof at every leaf.
+
+\paragraph{The case splits.}
+For any ordinary $m$ one can form a proof
+\begin{equation}\label{ex:cases}
+      \PA\vdash u\le\num m\ \longrightarrow\
+                      \bigvee_{i=0}^{m}u=\num i .
+\end{equation}
+For zero use $u+w=0\Rightarrow u=0$. For the step
+$u+w=S\num m$ split the witness $w$ into zero or a successor.
+In the former case $u=S\num m$, and in the latter case
+$u\le\num m$ by successor injectivity. Append one disjunct
+using the preceding derivation. This constructs the finite
+disjunction with a separate equality for each numeral.
+
+Given proofs of $\phi(\num i)$ for all $i\le m$, take a
+fresh variable $u$. Use equality substitution in each branch
+of \eqref{ex:cases}, combine by disjunction elimination and
+generalize to get $\forall u\le\num m\ \phi(u)$.
+Apply this rule from the last coordinate towards the first.
+After the four rounds the conclusion is the asserted box
+sentence.
+\end{proof}
+
+The description specifies a finite generator. One can make it
+total on arbitrary cutoffs by returning the first failing tuple
+if a leaf with true antecedent has equal output numerals. For
+fixed test definitions its loops, the numeral evaluations, and
+the operations on finite derivation lists are primitive
+recursive. It suffices to use a fixed proof template for each
+defining equation, substitution, case split and generalization.
+The lengths of the numeral evaluations at the leaves are bounded
+by primitive recursions on the same arguments, as is the
+concatenation at each of the four rounds. The proof of
+Lemma~\ref{ex:lemma} specifies the branch that succeeds when
+its hypothesis holds. We make no assertion that $\PA$ can
+infer that hypothesis from its own proof predicate.
+
+\begin{lemma}[The standard box]\label{ex:wiles}
+For every pair of ordinary natural numbers $b,d$,
+$\PA\vdash\BoxedF(\num b,\num d)$.
+\end{lemma}
+
+\begin{proof}
+In the surrounding mathematics fix $b,d$, an ordinary prime
+$5\le p\le d$ and ordinary positive integers $x,y,z\le b$.
+If $x^p+y^p=z^p$, take the rational numbers
+\[
+                       u=x,\qquad v=y,\qquad w=-z .
+\]
+The prime $p$ is odd, so $u^p+v^p+w^p=0$ and $uvw\ne0$.
+This contradicts \cite[Theorem~0.5]{Wiles}, with the odd-prime
+convention on p.~447 there. See also \cite{TaylorWiles} for the
+companion result used in the published proof. Lemma~\ref{ex:lemma}
+applies.
+\end{proof}
+
+The distinction between the two universal assertions is
+important. Lemma~\ref{ex:wiles} gives a proof for each pair
+of ordinary bounds. Nothing in this step introduces a
+universally quantified arithmetic bound into the conclusion.
+All the leaves are proved by arithmetic calculation. The
+published theorem is used only in establishing, externally,
+that the calculation always produces unequal output numerals
+at the leaves with true antecedent.
+

@@ -1,0 +1,2101 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.20in,textheight=8.91in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deep}{HTML}{17354F}
+\definecolor{accent}{HTML}{006A60}
+\definecolor{soft}{HTML}{4F6276}
+\usepackage[unicode,colorlinks,linkcolor=deep,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{bookmarksdepth=2,pdftitle={Multiplicity and variable lifts},pdfsubject={A uniform first-order proof for integer triples},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{soft}Multiplicity and variable lifts}
+\fancyhead[R]{\small\color{soft}Peano arithmetic}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\parindent}{1.4em}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\linespread{1.038}
+\setlength{\parskip}{0.11em plus 0.07em minus 0.03em}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PR}{\mathsf{PR}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\la}{\lambda}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\en}{en}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\tow}{tow}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Norm}{N}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Mat}{Mat}
+\newcommand{\OpenAIPaper}[2]{\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1}{\emph{#2}}}
+
+
+\begin{document}
+\title{Multiplicity and variable lifts in the rational abc construction}
+\begin{abstract}\normalsize
+A simple polynomial argument using the difference of Frobenius
+and the identity yields nonvanishing at a lift of a prescribed
+regular base. This permits a shorter list of records if the
+lift is free at the test prime. We also give a test-prime argument under the earlier five-level
+bound and show how to use non-split residue fields in the
+local calculations. No assertion about a prescribed
+lift or a new abc bound is made here.
+\end{abstract}
+\maketitle
+\section{Conventions}\label{sec:arithmetic}
+This is a working reduction, in the arithmetic interpretation
+of \cite[\S2]{E} and the four-level Peano abc article.
+We use that article's conventions on elementary estimates
+and on comparisons of arithmetically supplied real numbers.
+Write $\tow_0(x)=x$ and $\tow_{j+1}(x)=2^{\tow_j(x)}$,
+and write $\rad(v)$ for the product of distinct rational primes
+in a positive integer. For convenience the Witt formulas and
+the auxiliary polynomial proof below are the corresponding
+sections of the four-level article. In the array observations
+a stack at $M$ means adjoining a disjoint sum of the blocks
+along a single index at $M$ and retaining the common shapes
+of the other indices.
+\section{Witt coordinates in finite arithmetic}\label{sec:witt}
+
+There are two polynomial rings in the argument. A ring polynomial
+in vectors uses addition and multiplication of those vectors. A
+scalar polynomial uses their individual coordinates as ordinary
+indeterminates. We need control of both degree and order of vanishing
+in passing from one description to the other. We give the
+calculations underlying \cite[\S\S2.1, 2.3]{W} and
+\cite[\S\S3.1, 6.2]{V}, including their use with a variable length.
+
+\subsection{Integral laws and reduction}
+
+Fix a prime $p$ and an integer $s\ge1$. Set $P=p^{s-1}$.
+Write $X=(X_0,\ldots,X_{s-1})$, calling $X_i$ slot $i$ and $X_0$
+the base. For weight and energy use respectively $p^i$ and $ip^i$
+on slot $i$. Extend by addition on products of variables, counting
+multiplicities, and take the maximum over the nonzero terms of a
+polynomial. A degree bound on a scalar polynomial refers to this
+weight, unless the ordinary degree is specified. Zero satisfies every
+upper bound. Over a domain the weight of a product of nonzero
+polynomials is the sum of the weights, by multiplying the highest
+homogeneous parts. The same holds for energy, even with base
+variables of energy zero.
+
+\begin{lemma}\label{wt:ring}
+There are integral polynomial operations of a commutative ring on
+slot tuples, with zero $(0,\ldots,0)$ and unit $(1,0,\ldots,0)$,
+for which the ghost polynomials
+\begin{equation}\label{wt:ghost}
+            w_j(X)=\sum_{i=0}^j p^i X_i^{p^{j-i}},
+                      \qquad 0\le j<s ,
+\end{equation}
+preserve both operations. Truncation to a shorter length preserves
+them as well. Denote this ring on tuples over a coefficient ring
+$R$ by $W_s(R)$.
+
+For sums and negatives slot $j$ is homogeneous of weight $p^j$,
+and for products it has that weight separately in each factor.
+Slot $j$ of a sum equals $X_j+Y_j$ plus a polynomial in the
+earlier slots. Write $[a]=(a,0,\ldots,0)$ and $V$ for shift up one
+place, inserting zero and dropping the last slot. In characteristic
+$p$,
+\begin{equation}\label{wt:pure}
+  V^i[a]\,V^j[b]=V^{i+j}[a^{p^j}b^{p^i}],\qquad
+  pX=V\big((X_i^p)_i\big).
+\end{equation}
+In particular the kernel of the base map has $s$th power zero,
+and the integer map induces $\Z/p^s\Z\simeq W_s(\F_p)$.
+\end{lemma}
+
+\begin{proof}
+Work first in the integral polynomial ring in the input slots.
+Let $C_j$ be the desired result on ghosts for a sum, negative
+or product. Solve for successive output slots $F_j$ by
+\[
+ p^j F_j=C_j-\sum_{i<j}p^iF_i^{p^{j-i}} .
+\]
+To check exact division, let $\phi$ replace every input slot
+by its $p$th power and fix the integer coefficients. For $j>0$,
+$C_j\equiv\phi(C_{j-1})\pmod{p^j}$ by \eqref{wt:ghost}.
+For any integral $F$ we have $\phi(F)\equiv F^p\bmod p$ by
+the binomial formula, including on constants by induction.
+Raising a congruence modulo $p^a$ with $a\ge1$ to the $p$th power
+gives a congruence modulo $p^{a+1}$ by the same formula. Hence,
+given all earlier slots,
+\[
+ \phi(C_{j-1})
+   =\sum_{i<j}p^i\phi(F_i)^{p^{j-1-i}}
+   \equiv\sum_{i<j}p^i F_i^{p^{j-i}}\pmod{p^j}.
+\]
+This proves integrality. In the integral polynomial ring triangular
+recovery from the ghosts is unique, proving the ring laws as
+polynomial identities before specialization. The recursion proves
+the weight, truncation and triangular assertions.
+
+For a shifted tuple, the ghost in position $h\ge1$ is $p$ times
+the old ghost in position $h-1$, and the zeroth ghost is zero.
+Hence $V$ is additive and
+$X=\sum_{i=0}^{s-1}V^i[X_i]$ by the ghost formula. Also
+$([a]X)_j=a^{p^j}X_j$. For \eqref{wt:pure} it suffices over
+the integer polynomial ring that corresponding ghosts at $h$
+agree modulo $p^{h+1}$. Indeed if all preceding slots agree
+modulo $p$, their contributions to ghost $h$ agree modulo
+$p^{h+1}$ by the power congruence. Cancelling $p^h$ gives the
+next slot congruence. For the product in \eqref{wt:pure} the
+ghosts agree exactly for $h\ge i+j$ and are multiples of
+$p^{i+j}$ below that index. For $pX$ their difference is
+$p^{h+1}X_h$. This proves both formulas after reduction.
+
+Products of $s$ vectors of base zero vanish by the pure-slot
+expansion. Thus a vector is invertible exactly when its base
+is invertible, by lifting an inverse and applying a finite
+geometric sum. Finally the second identity in \eqref{wt:pure}
+shows that the additive order of $1$ over $\F_p$ is $p^s$,
+the size of the tuple space. This gives the integer map assertion.
+\end{proof}
+
+We will also use a formal consequence of the multiplication law.
+Over characteristic $p$, for $j\ge1$ the dependence of the product
+slot on the new pair $X_j,Y_j$ is
+\begin{equation}\label{wt:top}
+       X_0^{p^j}Y_j+Y_0^{p^j}X_j
+           +\text{a polynomial in earlier slots}.
+\end{equation}
+Indeed truncate at length $j+1$ and use the expansion into pure
+slots. A last slot interacts only with the other base. Adding a
+last-slot tuple simply adds its last coordinate, by triangularity
+and the zero law. In particular slot $j$ of a ring power $X^e$
+for $e\ge1$ has coefficient $eX_0^{(e-1)p^j}$ on $X_j$ and
+otherwise depends only on earlier slots.
+
+\subsection{Substitution and jets}
+
+\begin{lemma}\label{wt:energy}
+Over characteristic $p$, substituting ring polynomials of ordinary
+degree at most $a\ge1$ into a scalar polynomial of degree at most
+$D$ and energy at most $E'$ gives bounds $aD$ and $E'$ respectively.
+More precisely a scalar monomial with weights $D_i$ in the separate
+vectors, under ring substitutions of degrees at most $a_i$, gives
+degree at most $\sum_i a_iD_i$.
+\end{lemma}
+\begin{proof}
+Use the homogeneities of Lemma~\ref{wt:ring} first on a product of
+ring variables and constants and then on their sums. In slot $j$
+each occurrence of a variable in the product costs at most $p^j$
+in degree. For energy, the addition and negative polynomials at
+slot $j$ use only slots of indices at most $j$, hence cost at most
+$jp^j$. In a product distribute over the pure-slot expansions.
+In \eqref{wt:pure} a nonzero pure term from slots $i,j$ has
+energy at most
+\[
+       p^j(ip^i)+p^i(jp^j)=(i+j)p^{i+j}
+\]
+in its output slot. Summing preserves the individual slot bounds.
+This argument can be iterated, since substitution of expressions
+of energy at most the assigned energy of each slot preserves any
+monomial energy bound. Constants cost zero.
+\end{proof}
+
+\begin{definition}\label{wt:jet}
+In a tuple $X$ of Witt variables let $\Xi$ be a tuple of formal
+increments. Write
+\[
+   \partial^{[\alpha]}F(X)=[\Xi^\alpha]F(X+\Xi),\qquad
+   \wt(\alpha)=\sum_{i,j} p^j\alpha_{ij}.
+\]
+The addition uses the Witt law. The jet through weight $u\ge0$
+at $z$ is $F(z+\Xi)$ in the quotient by monomials of weight
+$>u$ in $\Xi$. The index $\ind_z F$ is the least weight with a
+nonzero coefficient there, using the full expansion for this
+minimum and assigning $+\infty$ to zero. We compare matrices
+entrywise on jets.
+\end{definition}
+
+\begin{lemma}\label{wt:motion}
+Translation by a constant tuple does not raise degree. The invariant
+derivative $\partial^{[\alpha]}$ lowers degree by at least
+$\wt(\alpha)$ and index by at most $\wt(\alpha)$. The product
+rule sums the products of derivatives over all splittings of
+$\alpha$. A composite of derivatives is a linear combination
+of invariant derivatives of the summed weight. Substitution of
+ring polynomials $U$ preserves equality on jets of a given order
+at $U(z)$ on pulling back to $z$.
+\end{lemma}
+\begin{proof}
+Addition preserves the joint weight in both tuples. For composition
+compare coefficients in $F(X+(\Xi+\Xi'))$. A coefficient of
+$\Xi^\alpha(\Xi')^\beta$ uses only terms of weight
+$\wt(\alpha)+\wt(\beta)$ in the inner sum. This also proves the
+index assertion on setting $X=z$ and extracting just one of the
+two coefficients. The product rule is ordinary multiplication of
+the translated expressions.
+
+For the last assertion expand the Witt difference
+$U(z+\Xi)-U(z)$ in the ring. Each summand after expansion contains
+an increment factor. Its slot $j$ has minimum increment weight at
+least $p^j$ by homogeneity in that factor. The same bound survives
+addition of the summands by joint homogeneity. Thus terms discarded
+in the original jet still have excessive weight after substitution.
+It is essential here to take the difference in the ring before
+extracting slots. For instance in length two the carry in the sum
+contains $-z_0^{p-1}\Xi_0$, of increment weight one even though
+it occurs in slot one.
+\end{proof}
+
+For arithmetic coding, represent ordinary polynomials by finite lists
+of coefficient and exponent tuples, collecting equal terms and
+deleting zeros. Products, substitutions, and extraction of
+coefficients can all be made by loops on these lists. The recursion
+for the integral laws uses an exact division test on each coefficient
+and a single list of all earlier polynomials. Identities above are
+equalities of collected lists. In particular they hold with
+indeterminate coefficients by doing the calculation in further
+variables and substituting afterwards. Quotients used for jets simply
+delete a specified upper set of exponents, so the ideal property and
+the validity of further products follow by addition of exponents.
+These descriptions use number induction with the arity, prime and
+slot length as parameters.
+\section{Places for a list of real roots}\label{sec:roots}
+
+The following two elementary facts allow us to use a single
+variable for a real root of an integer. We use the field, place
+and embedding codes of \cite[\S3]{E}. In particular a finite
+place over a rational prime $\ell$ is normalized by
+$|\ell|_v=\ell^{-1}$ and its weight is the product of its
+ramification index and residue degree divided by the field
+degree. A real or complex embedding uses its usual absolute
+value, and the weights of all infinite places sum to one.
+
+\begin{lemma}\label{root:sim}
+Let $k$ be a power of three, $v_1,\ldots,v_f$ integers and
+$K=\Q(v_1^{1/k},\ldots,v_f^{1/k})$, taking the real roots.
+Then $[K:\Q]\le k^f$. For every prime $\ell\equiv2\bmod 3$
+dividing none of the nonzero $v_i$, there is an unramified
+place $\mathfrak l$ of $K$ over $\ell$ of residue degree one.
+Its weight is at least $k^{-f}$. For every $b\ge1$,
+\[
+               \Z/\ell^b\Z \ \simeq\
+                    \cO_K/\mathfrak l^b
+\]
+via the integer map. The image of each nonzero root is the
+unique $k$th root of its radicand in that ring.
+\end{lemma}
+
+\begin{proof}
+Omit zero entries. Adjoin real cube roots successively,
+using the required number for each entry. At one step the
+degree is one or three. Indeed the field so far is real,
+and a reducible cubic has a root there. In the degree-one
+case this is the prescribed root by uniqueness over the
+reals. This proves the total degree bound, and all the roots
+are algebraic integers and units at the places over $\ell$.
+
+Here are details ensuring simultaneous reduction at a single
+place. Over $\Z_{(\ell)}$, the ring of rationals with denominator
+prime to $\ell$, keep a free basis for the integral closure
+in the field so far. Its trace pairing will have unit determinant.
+Start with 1. At a degree-three step with $\gamma^3=u$ take
+the old basis times $1,\gamma,\gamma^2$. The relative trace
+pairing has matrix
+\[
+   \begin{pmatrix}3&0&0\\0&0&3u\\0&3u&0\end{pmatrix}
+\]
+by direct multiplication, with determinant a unit. In fact $u$
+is a unit since some power of it is the preceding nonzero rational
+integer, prime to $\ell$. Products of the old trace-dual basis
+and the relative trace-dual basis give the new dual basis by
+the trace in stages, which also follows by writing multiplication
+in blocks. Thus the span has integral dual basis. If $z$ is
+integral over $\Z_{(\ell)}$, each trace of $z$ times a member
+of this dual basis is integral and rational and hence belongs
+to $\Z_{(\ell)}$. Here integrality of a trace follows by summing
+conjugates, and an integral rational has no factor $\ell$ in
+its reduced denominator by its monic equation. These traces
+are the coordinates of $z$. This proves the integral-closure
+assertion. At a degree-one step the given integral root is already
+in this span.
+
+Reduction modulo $\ell$ at a degree-three step therefore adjoins
+a root of $X^3-\bar u$ with just this relation. Starting with
+$\F_\ell$, the reduced algebra remains a product of fields,
+by factoring this separable polynomial on each previous factor
+and using the polynomial remainder theorem. A selected
+$\F_\ell$ factor always has a successor of the same kind,
+since cubing is bijective there by $3\nmid\ell-1$ and
+Fermat's identity. This gives the desired place. There is no
+ramification because the reduced algebra has no nonzero
+nilpotents. Equivalently in the prime factorization of
+$\ell\cO_K$ a factor with exponent greater than one would
+supply such a nilpotent by the remainder theorem. Localizing
+away from $\ell$ does not affect this quotient. The integer
+map in the display is injective by ramification index one,
+and both rings have size $\ell^b$ by residue degree one.
+Finally a unit root modulo $\ell^h$ lifts uniquely to a root
+modulo $\ell^{h+1}$ by adding $\ell^h t$ and solving the
+linear equation for $t\bmod\ell$ using the unit derivative
+$kX^{k-1}$. The selected zero roots, if any, are simply zero.
+\end{proof}
+
+\begin{lemma}\label{root:cert}
+For every finite list of number fields there are unboundedly
+many rational primes $p$ splitting completely in all of them.
+At every place over such a prime, reduction to precision $s$
+in integral elements is a ring map to $W_s(\F_p)$ extending
+the integer map.
+\end{lemma}
+
+\begin{proof}
+Form a common finite normal extension $F$ and take an integral
+primitive element $\theta$, with monic minimal polynomial $f$.
+For clarity, successive adjunction of all conjugates gives a
+normal extension. In a separable field generated by two elements
+$a,b$, a combination $a+i b$ separates all its embeddings for
+some nonnegative integer $i$ no greater than the number of pairs
+of embeddings. Each pair excludes at most one such integer.
+There are as many distinct embeddings as the degree by extending
+an embedding over the distinct roots of each separable minimal
+polynomial, starting with $\Q$. Separation therefore makes the
+combination primitive. Iterate and clear a denominator to make
+it integral.
+
+Exclude the primes dividing the nonzero discriminant of $f$.
+For any finite excluded set choose $a\in\Z$ with $c=f(a)\ne0$
+and a positive multiple $m$ of all excluded primes. Then
+$f(a+cmT)/c$ is a nonconstant integer polynomial with
+constant term 1 and all other coefficients divisible by $m$.
+Its absolute value exceeds one at an integer argument, for
+example by the root count applied to the three possible values
+$-1,0,1$. A prime divisor $p$ at that argument is outside the
+excluded set and $f$ has a root modulo $p$. All primes up to
+any given bound can be excluded.
+
+To check splitting at this prime, the power basis of $\theta$
+is a basis of the integral closure over $\Z_{(p)}$ by the
+unit trace determinant argument in Lemma~\ref{root:sim}.
+Reduction at the root therefore gives a map to $\F_p$ on all
+integral elements. Every conjugate of $\theta$ belongs to $F$
+and is integral. Their images are distinct because their squared
+differences have product, up to sign, the discriminant.
+Consequently $f$ splits with distinct roots modulo $p$.
+The power basis and remainder theorem give complete splitting
+in $F$, hence also in the subfields by multiplicativity of
+ramification indices and residue degrees at places in a tower.
+The same integer map as in Lemma~\ref{root:sim} now identifies
+the quotient of precision $s$ with $\Z/p^s\Z$. Apply
+Lemma~\ref{wt:ring}.
+
+All lists of fields and elements in these arguments are finite
+codes. The assertions about bases, trace tests, factorizations
+and reductions refer to finite field arithmetic as in
+\cite[\S3]{E}. For the two inductions one may keep the entire
+preceding sequence of bases and multiplication tables, or of
+field generators and embedding lists, as a number. The splitting
+condition is an arithmetic test, and no bound for finding a
+certificate prime enters the height threshold.
+\end{proof}
+\section{A homogeneous auxiliary polynomial}\label{sec:aux}
+
+We turn to the arithmetic construction. A contact will mean the
+divisibility of one of $a_0,b_0,a_0+b_0$ by a power of an integer.
+High powers at the three marks will give us a polynomial with many
+forced factors. We first treat the three marks as linear forms, with
+no point yet prescribed.
+
+Fix an integer $N\ge2$ and set
+\begin{equation}\label{aux:scales}
+ \begin{gathered}
+ u_0=4N,\qquad s=2^{u_0},\qquad E=s,\qquad L=2^{s^2},\\
+ \tau=600s^2,\qquad i_0=\tau/6,\qquad \Lambda=2.68\tau,\\
+ D=\left\lceil\tau(\log s+7/4)\right\rceil,\qquad
+ A=D+\Lambda/2,\qquad c_{\rm der}=(2E+s)(3s+1).
+ \end{gathered}
+\end{equation}
+All terminating decimals in the argument are exact rationals.
+These parameters are integers, with the ceiling taken as in
+\S\ref{sec:arithmetic}. We have $s\ge256$,
+$D\le u_0\tau$ since $\log2<0.7$, and
+$A\le720u_0 s^2\le s^4$. The last comparison starts at $u_0=8$
+and persists on doubling $s$ and increasing $u_0$ by one.
+
+For any prime $p$ let $P=p^{s-1}$. Use two Witt variables
+$X=(X_1,X_2)$ of length $s$ with bases $x=(x_1,x_2)$.
+By a mark system we mean either of the first two ordered pairs
+or the last pair in
+\begin{equation}\label{aux:systems}
+     (X_1,X_2),\qquad (X_2,X_1),\qquad (X_1+X_2,X_2).
+\end{equation}
+Denote such a system by $(M(X),V(X))$. All three changes and their
+inverses are integral linear in the ring. For $1\le e\le 2E$ put
+\[
+           b_e=\max\{0,(e-1)D-c_{\rm der}\}.
+\]
+
+\begin{proposition}\label{aux:main}
+For all sufficiently large $p$ depending only on $s,A$, there is
+a homogeneous scalar polynomial $F\ne0$ of degree $2AP$ over
+$\F_p$ with the following properties. Put
+$F_\alpha=\partial^{[\alpha]}F$ for $\wt(\alpha)\le3sP$.
+\begin{enumerate}
+\item In each monomial of $F_\alpha$, let $d_j$ be its degree
+in vector $X_j$ plus the weight of the part of $\alpha$ in
+that vector, for $j=1,2$. Then
+\[
+          d_1,d_2\ge DP,\qquad d_1+d_2=(2D+\Lambda)P .
+\]
+\item In any mark system, set
+$M(X)=G^e Y+\Delta$, leaving $V(X)$ free. In $F_\alpha$ so
+expressed, every coefficient of $\Delta$-weight at most $P$ is
+divisible by $G_0^{b_eP}$. Here $G,Y,\Delta$ are independent
+Witt variables.
+\item There are scalar polynomials $R_\alpha$ of degree at most
+$LP$ and a nonzero ordinary homogeneous binary form $B_{\rm el}$
+of degree $L$, all over $\F_p$, with
+\begin{equation}\label{aux:identity}
+ B_{\rm el}(x_1^P,x_2^P)
+   =\sum_{\wt(\alpha)\le3sP}R_\alpha(X) F_\alpha(X).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+We will need the bound $L$ before selecting the prime. To get it we
+separate existence of some equation in the bases from the issue of
+degree. The arguments below combine the contact and last-slot methods
+of \cite[\S3]{W} and \cite[\S6, Appendix A]{V} with two ideas from
+\cite{A}, weighting equations by energy and removing a large
+multiplicity from an elimination determinant. We include the algebra
+over finite coefficient lists, with two rational function fields used
+temporarily in the proof.
+
+\subsection{A weighted count with finite sums}\label{aux:count}
+
+Consider \emph{all} scalar monomials of weight $2AP$.
+In each system \eqref{aux:systems} impose both conditions below on
+a linear combination $F$ of these monomials.
+\begin{enumerate}
+\item In coordinates $(M,V)$ keep only monomials of $M$-degree
+at least $(D+i_0)P$.
+\item For every $1\le e\le2E$, put $M=G^e$. Require order
+at least $(e-1)DP$ in $G_0$.
+\end{enumerate}
+In the first condition set to
+zero every coefficient at a prohibited position. For the second,
+use only prohibited positions that can be reached from terms left by
+the first. This is a fixed list of linear equations. Once the first
+conditions hold, no other position can violate the second.
+
+Give each input monomial and each coefficient position the weight
+$r^{\en}$ with $0<r<1$ specified below. The exponent is its energy
+in its own coordinates. If the weighted count of inputs exceeds that
+of equations then a nonzero solution exists. Indeed, each equation
+can use only inputs of energy at least its own, by
+Lemma~\ref{wt:energy}. There must be some cutoff $u$ for which the
+ordinary counts through energy $u$ have the same strict inequality.
+Otherwise summing those cumulative counts with the positive
+coefficients $r^u-r^{u+1}$, and $r^{u_{\max}}$ at the last cutoff,
+would give the opposite weighted inequality. Restrict the unknowns to
+inputs through this cutoff. All higher equations vanish and elementary
+linear elimination leaves a free variable.
+
+\paragraph{Positive slots.}
+Put $m=s-1$, $w_j=p^j$ for $1\le j\le m$, and
+\[
+ t=\tau P,\qquad r=1-1/t,\qquad
+ q_j=r^{jw_j},\qquad h_m=\sum_{j=1}^m 1/j .
+\]
+Take an integer $R>(2E+1)2AP+4t^2$. Independently in
+each positive slot take an exponent $I_j$ with probabilities
+\[
+   \Pr(I_j=h)=
+     \begin{cases}
+        (1-q_j)q_j^h&0\le h<R,\\
+        q_j^R&h=R .
+     \end{cases}
+\]
+For one list write $W=\sum_jw_j I_j$, $\mu=\E W$. We need
+\begin{equation}\label{aux:mean}
+      \mu\ge t h_m-3P,\qquad
+      \Pr(W>g)\le m\exp(-g/t)\quad(g\ge0).
+\end{equation}
+In fact $v_j=q_j/(1-q_j)$ satisfies
+\[
+       t/(jw_j)-1\le v_j\le t/(jw_j),\qquad
+                         q_j^R\le t/(Rjw_j).
+\]
+Use $(1-1/t)^a\ge1-a/t$ and $(1-1/t)^{-a}\ge1+a/t$
+for nonnegative integers $a$. Summing the tails gives
+$\E I_j=v_j(1-q_j^R)$. The losses from $th_m$ are at most
+$\sum_j w_j\le2P$ and $\sum_j t^2/(Rj^2)\le2t^2/R$,
+using telescoping for the second sum.
+
+To bound the probability, first condition on all exponents
+except $I_1$. With $Y=\sum_{j\ge2}w_j I_j$, the conditional
+probability of $w_1 I_1>g-Y$ is at most $r^{g-Y}$,
+including when $Y>g$. For $j\ge2$,
+\[
+    \E r^{-w_j I_j}
+       \le\frac{1-r^{jw_j}}{1-r^{(j-1)w_j}}
+       \le\frac{j}{j-1}.
+\]
+For the first inequality sum the geometric progression and
+include the terminal mass contribution $r^{(j-1)w_j R}$,
+using that the displayed ratio is at least one. For the second,
+the average of the first $j$ terms of a decreasing geometric
+progression is at most the average of its first $j-1$ terms.
+Independence and telescoping give $mr^g\le m\exp(-g/t)$,
+proving \eqref{aux:mean}.
+
+\paragraph{Counting the bases.}
+Use two independent positive-slot lists. Every considered
+input or output has exponents strictly below $R$ since the
+total degree after substitution is at most $2A(2E+1)P$.
+Thus multiplying all weighted counts by $\prod_j(1-q_j)^2$
+converts them into expectations of counts of admissible
+base exponents. In particular the normalized input count is
+\[
+     \E(2AP+1-W_1-W_2)_+\ge 2AP+1-2\mu,
+       \qquad x_+=\max(x,0).
+\]
+In one mark system the normalized first exclusion count is at most
+\[
+ \begin{aligned}
+  \E\big((D+i_0)P-W\big)_+
+     &=(D+i_0)P-\mu\\
+     &\quad+\sum_{h\ge0}\Pr(W>DP+i_0 P+h).
+ \end{aligned}
+\]
+Indeed the number of choices of the marked base exponent
+is bounded by the positive part and the other base exponent
+is then fixed. The sum of probabilities is finite by the cap.
+
+For the power substitution put $M=G^e$ and let $W$ count
+the positive-slot weight of $G$ instead. Every original marked
+degree left by the first condition is $(D+i_0)P+h$ for some
+integer $h\ge0$. By separate homogeneity in
+Lemma~\ref{wt:ring}, the exponent of $G_0$ in the output
+must equal
+\[
+                e\big((D+i_0)P+h\big)-W .
+\]
+The complementary base exponent is fixed by the total input
+degree $2AP$ and its own positive list. Thus for each pair of
+positive lists and each $h$ there is at most one such position,
+and a violation requires $W>DP+e(i_0P+h)$. This counts the
+allowed base exponents with their congruence modulo $e$.
+The case $e=1$ imposes no power exclusion. Use its displayed
+tail for the first exclusion count above.
+
+Combining these tails gives an upper bound on the normalized
+exclusion count in one system of $(D+i_0)P-\mu+T_{\rm tail}$,
+where, by \eqref{aux:mean},
+\[
+ \begin{aligned}
+ T_{\rm tail}
+   &=m\exp(-D/\tau)
+       \sum_{e=1}^{2E}\frac{\exp(-ei_0/\tau)}{1-\exp(-e/t)}\\
+   &\le t\exp(-7/4)\left[-\log(1-\exp(-1/6))+6/t\right].
+ \end{aligned}
+\]
+The first line bounds finite progressions in $h$ by using
+their geometric denominators. For the second, use
+$m\exp(-D/\tau)\le\exp(-7/4)$ and
+$1/(1-\exp(-y))\le 1+1/y$ for $y>0$.
+For $x=\exp(-1/6)$,
+$\sum_{e=1}^{2E}x^e\le 1/(\exp(1/6)-1)\le 6$,
+and $\sum_{e=1}^{2E}x^e/e\le-\log(1-x)$ by comparing
+derivatives from zero.
+
+\paragraph{Strict margin.}
+We use
+\[
+ \begin{gathered}
+ h_m>\log s+0.56,\qquad \exp(-7/4)<0.174,\\
+  -\log(1-\exp(-1/6))<1.88,\qquad 0.69<\log2<0.7 .
+ \end{gathered}
+\]
+For the first inequality,
+$1/j-\log(1+1/j)\ge1/(2j(j+1))$ by differentiating
+$x-\log(1+x)-x^2/(2(1+x))$ from zero. Keeping the
+exact differences at $j=1,2$ gives
+\[
+    h_m-\log s\ge\frac{m}{2(m+1)}+\frac76-\log3>0.56
+\]
+since $s\ge256$ and $\log3<1.1$. With
+$S_7(y)=\sum_{d=0}^7 y^d/d!$, direct rational comparisons give
+\[
+ \begin{gathered}
+ S_7(1.1)>3,\qquad 0.174 S_7(7/4)>1,\qquad
+ S_7(1/6)^{-1}+S_7(1.88)^{-1}<1,\\
+             S_7(0.7)>2,\qquad S_7(0.69)+2(0.69)^8/8!<2 .
+ \end{gathered}
+\]
+These suffice by the series bound in \S\ref{sec:arithmetic}.
+Hence
+\[
+ \begin{aligned}
+ \frac{DP+3i_0P+3T_{\rm tail}-\mu}{t}
+    &< 1.75+0.5-0.56+4/\tau+3(0.174)(1.88+6/t)\\
+    &< 2.68 .
+ \end{aligned}
+\]
+Here $4/\tau$ covers the rounding in $D$ and the losses in
+the mean. Since $2A=2D+\Lambda$, this yields
+\[
+      3\big((D+i_0)P-\mu+T_{\rm tail}\big)<2AP+1-2\mu .
+\]
+The count therefore gives a nonzero $F$ satisfying all
+the conditions. By the first two directional lower bounds
+each term has degree at least $DP$ in both vectors.
+In $F(X+\Xi)$ these degrees are preserved if each vector is
+counted together with its own increments. This gives part 1
+of the proposition.
+
+\subsection{Keeping the contact through differentiation}\label{aux:contact}
+
+Take $p>2E$. The bound on the order in $G_0$ under $M=G^e$
+continues to hold under $M=G^eY$ for an indeterminate Witt
+variable $Y$. Indeed set $Y=R'^e$ for a further Witt variable
+$R'$. This is equivalent to replacing $G$ by $GR'$ in the
+first substitution, which replaces $G_0$ by $G_0R'_0$.
+The substitution on the $Y$ variables is injective. On the base
+it sends $Y_0$ to $(R'_0)^e$. On each further slot its coefficient
+on the newest variable is the nonzero polynomial
+$e(R'_0)^{(e-1)p^j}$ by \eqref{wt:top}. Take the highest power
+of that variable and proceed by induction. The injection holds on
+coefficients of powers of $G_0$ as well, so the bound follows in
+the original variables.
+
+To differentiate, in $F(X+\Xi)$ set $M(X)=G^eY+\Delta$,
+keeping $V(X)$ independent. Replace the two increments $\Xi,\Delta$
+by $c\Xi,c\Delta$ in the ring, where $c=[G_0]^{2E+s}$.
+There is a polynomial Witt vector $W'$ with $c=G^eW'$.
+In fact $G-[G_0]$ has $s$th power zero by Lemma~\ref{wt:ring},
+so the binomial expansion of $(G-(G-[G_0]))^{2E+s}$ retains
+at least $e$ copies of $G$ in every term. The first coordinate
+after scaling is therefore
+\[
+      G^e\big(Y+W'(\Delta+M(\Xi))\big).
+\]
+The complementary coordinate is unrestricted. Thus the
+$G_0$-order bound still holds in this expression.
+By the pure-slot scaling formula, removing the scaling on the
+coefficient of $\Xi^\alpha\Delta^\beta$ costs exactly
+$(2E+s)(\wt(\alpha)+\wt(\beta))$ in powers of $G_0$
+for a nonzero coefficient. For the indices under consideration
+this is at most
+\[
+          (2E+s)(3s+1)P=c_{\rm der}P,
+\]
+which proves part 2 by the definition of $b_e$.
+
+\subsection{A qualitative equation in the bases}\label{aux:qual}
+
+We now prove part 3. In this subsection and the rest of the proof,
+ideal membership means a finite polynomial linear combination.
+The product rule and composition in Lemma~\ref{wt:motion} imply
+that differentiating an element of the ideal generated by the
+$F_\alpha$ through weight $b$ yields an element of the corresponding
+ideal through weight $b+c$ for a derivative of weight $c$.
+These statements include all polynomial multipliers.
+
+Let $\mathcal U$ be the list of derivatives of $F$ through weight
+$3(s-1)P$. We first show that $(\mathcal U)$ contains a nonzero
+polynomial in $x_1,x_2$. This step permits a very large prime
+without increasing the bound eventually used for the equation.
+Form $2(s-1)+1$ integers by starting at $a=2A$ and iterating
+$a\mapsto a(1+a)$. Take $p$ larger than their sum.
+
+At a current length $d\ge2$, put $P'=p^{d-1}$. Starting with
+a nonzero polynomial of degree at most $aP'$, remove the two
+last slots one at a time. For a last slot $y$ with penultimate
+slot $z$, the first differential operator from a penultimate
+increment is
+\[
+          T=\partial_z-z^{p-1}\partial_y,\qquad T^p=\partial_y .
+\]
+Indeed the addition in these two slots is the length-two law
+when the increment has lower slots zero. This follows by
+decomposition into pure slots and additivity of the shift.
+In length two the coefficient of the first power of the base
+increment in the carry is $-z^{p-1}$ by \eqref{wt:ghost}.
+The $p$th iterate is a derivation by the product rule and the
+binomial formula modulo $p$. Its values on all variables prove
+the identity, using $-(p-1)!=1$ in $\F_p$ by inverse pairing.
+
+If the current polynomial $G$ has $y$-degree $r\le a<p$, then
+\[
+                    G,TG,\ldots,T^rG
+\]
+are independent over the fraction field of the remaining
+variables. Otherwise at the first dependence the span of the
+preceding terms is stable under $T$, since $T$ restricts to
+a derivation on the coefficient field by the quotient rule.
+The span therefore contains $\partial_y^iG$ for $0\le i\le r$,
+which are independent by their distinct degrees and $r<p$.
+This is impossible. Form the coefficient determinant on the
+columns $1,y,\ldots,y^r$. It is nonzero, independent of $y$,
+and belongs to the ideal of the displayed polynomials. For the
+last assertion add each column $i>0$ times $y^i$ to the first
+column and expand on it. The degree is at most $(r+1)aP'$,
+so advance $a$ to $a(1+a)$. The cost in additional derivative
+weight is at most $rP'/p$. Thus the two removals together cost
+at most $P'$, and the second does not reintroduce the first
+slot.
+
+Let $H$ be the resulting nonzero polynomial on the shorter
+tuple $Z$ of length $d-1$ in each vector. Write
+\[
+              H(Z)=\sum_I Z^I H_I(Z)^p,\qquad 0\le I_i<p .
+\]
+This groups the exponents modulo $p$, with coefficients in
+$\F_p$. Modulo the individual $\Xi_i^p$, the monomials
+$(Z+\Xi)^I$ in the Witt sum form a basis over the old
+variables. Indeed the ordinary coordinate differences
+$(Z+\Xi)_i-Z_i$ are triangular in the increments with
+diagonal one and zero constant term. They and their triangular
+inverse preserve the indicated ideal by Frobenius. Ordinary
+translation of these differences by the $Z_i$ gives an
+invertible triangular matrix on the bounded monomial list.
+In the same quotient $H_I(Z+\Xi)^p=H_I(Z)^p$. Hence every
+$H_I^p$ belongs to the ideal of invariant derivatives of $H$
+through weight
+\[
+                2(p-1)(1+p+\cdots+p^{d-2})=2(P'-1).
+\]
+These derivatives also act in the longer tuple since lower
+slots are independent of the last slots.
+
+Continue with one nonzero $H_I$ of degree at most $aP'/p$
+for the updated factor $a$. On raising an identity for it to
+the $p$th power, the derivative powers become
+\[
+       (\partial^{[\beta]}H_I)^p=\partial^{[p\beta]}(H_I^p).
+\]
+The cost at length $d$ is thus at most $3P'$ plus $p$ times
+the cost at length $d-1$. At length one there is no cost.
+This proves the assertion for $\mathcal U$. In particular
+$(\mathcal U)$ is the unit ideal over the fraction field in
+the bases, with the remaining slots as polynomial variables.
+
+\subsection{Reducing a list of generators}\label{aux:reduction}
+
+We give the elementary reduction that will be used twice in
+bounding the base degree. If $E'$ is a linear space in a
+polynomial ring over a field, write $(E')^j$ for the linear span
+of $j$-fold products, with $(E')^0$ the constants.
+
+\begin{lemma}\label{aux:reduce}
+Let $k\subseteq k'$ be fields with $k$ infinite. Let $\mathcal V$
+be the $k'$-span of a finite list of polynomials in $d\ge1$
+variables over $k'$. One can successively replace the earlier
+entries by themselves minus $k$-multiples of the last and drop the
+last, obtaining a list of length at most $d$ whose $k'$-span
+$\mathcal W$ satisfies, for some $n\ge1$,
+\begin{equation}\label{aux:red}
+        \mathcal V^n\ \subseteq\
+        \mathcal W\mathcal V^{n-1}+\sum_{j<n}\mathcal V^j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Stop with $n=1$ if already short enough. For a list
+$v_1,\ldots,v_b$ with $b>d$ there is a nonzero polynomial
+relation over $k'$. Indeed, with $r$ a common ordinary degree
+bound, the $(D'+1)^b$ products with each exponent at most $D'$
+lie in a space of dimension at most $(1+b r D')^d$.
+Take $D'>(1+br)^d$ and solve the linear system.
+If the relation has total degree $h$, then $h\ge1$. Its
+top homogeneous part stays nonzero as a polynomial on setting
+the last variable equal to one. Choose $c_i\in k$, $i<b$,
+at which this polynomial does not vanish. A grid of $h+1$
+values in each coordinate works, by induction using the
+univariate root bound.
+
+Write $v_i=(v_i-c_i v_b)+c_i v_b$ for $i<b$. The relation
+becomes a polynomial in $v_b$ with nonzero scalar leading
+coefficient at power $h$. After division it expresses $v_b^h$
+as a sum of products of length at most $h$ in the new entries
+and $v_b$, with a new entry present in every product of
+length $h$. Expanding all $h$-fold products by the same change
+proves \eqref{aux:red} for this one reduction with $n=h$.
+
+Reductions of indices $h,h'$ compose with index $h+h'-1$.
+Use the first repeatedly on the unreduced factors until there
+are $h'$ reduced factors in every surviving full-length term.
+Apply the second to those factors. All shorter terms are
+already in the last sum of \eqref{aux:red}. Number induction
+finishes the reductions.
+\end{proof}
+
+
+\subsection{A determinant with many low rows}\label{aux:det}
+
+Write $Y_1,\ldots,Y_m$ for the positive slots of the two vectors,
+now with $m=2(s-1)$. Let $w_i$ be their respective weights.
+Thus $w_i\mid P$. Put
+\[
+ k=\F_p(t),\qquad k'=k(x_1,x_2),\qquad R=k[x_1,x_2,Y_1,\ldots,Y_m],
+\]
+where $t$ here is a dummy indeterminate. Write $J$ for the ideal
+in $R$ generated by the $F_\alpha$ through weight $(3s-2)P$.
+Let $\tau$ translate the two Witt variables by increments with
+zero bases and positive slots $\Theta_i$, fixing $k'$ and any
+extra indeterminate $z$. By homogeneity and by setting the old
+slots to zero,
+\begin{equation}\label{aux:translate}
+ \tau Y_i=\Theta_i+\text{terms of $\Theta$-weight below $w_i$}.
+\end{equation}
+The joint weight in the old variables and $\Theta$ is unchanged.
+For $u\in\mathcal U$ the coefficients of $\tau u$ through
+$\Theta$-weight $P$ belong to $J$ by Lemma~\ref{wt:motion}.
+
+Set
+\[
+      \gamma=2AP,\qquad g=(2A+1)P,\qquad a_i=g/w_i .
+\]
+In particular $\gamma<g$. Apply Lemma~\ref{aux:reduce} over
+$k\subseteq k'$ in $m+1$ variables $Y,z$ to the ordered list
+\[
+       Y_1^{a_1},\ldots,Y_m^{a_m},\qquad zu\quad(u\in\mathcal U).
+\]
+Only trailing entries are dropped. The reduced list thus consists
+of $Y_i^{a_i}+zv_i$ and $zv_0$, with $v_i,v_0$ all $k$-linear
+combinations of $\mathcal U$. In particular the combinations use
+no coefficients in the base variables. Use $\mathcal V,\mathcal W,n$
+from \eqref{aux:red} for these lists.
+
+\paragraph{The monic relation.}
+In $k'[Y,\Theta,z]$ put
+\[
+             G_i=\Theta_i^{a_i}+z\tau v_i\quad(1\le i\le m),
+      \qquad G_0=z\tau v_0,\qquad I=(G_0,\ldots,G_m).
+\]
+We show that the quotient by $I$ is a finite module over
+$k'[Y]$. Define $\mathcal F_b$ as the $k'[Y]$-span of the terms
+\begin{equation}\label{aux:filtration}
+ \Theta^\sigma\prod_{j=1}^h z\tau u_j,\qquad
+ u_j\in\mathcal U,\qquad \wt(\sigma)+gh\le b .
+\end{equation}
+These modules are increasing with
+$\mathcal F_b\mathcal F_c\subseteq\mathcal F_{b+c}$.
+Their union is the full polynomial ring. In fact
+$\sum_u A_u u=1$ over $k'[Y]$ by \S\ref{aux:qual}.
+Thus $z=\sum_u(\tau A_u)z\tau u$ lies in some $\mathcal F_b$,
+and the same holds for every variable.
+
+Consider the images modulo $I$. We have
+$\tau\mathcal V\subseteq\mathcal F_g$ and
+$\tau\mathcal W\subseteq\mathcal F_{g-1}$ in the quotient.
+For the second inclusion use \eqref{aux:translate} to see that
+$\tau(Y_i^{a_i})-\Theta_i^{a_i}$ has $\Theta$-weight less
+than $g$. Hence \eqref{aux:red} gives
+\[
+                     (\tau\mathcal V)^n\subseteq\mathcal F_{ng-1}
+                     \pmod I .
+\]
+If $b\ge(n+m)g$, a term in \eqref{aux:filtration} of assigned
+weight exactly $b$ contains at least $n$ blocks of the forms
+$z\tau u$ or $\Theta_i^{a_i}$, since taking remainders of the
+exponents modulo $a_i$ leaves $\Theta$-weight below $mg$.
+One can replace each of the latter blocks by $\tau(Y_i^{a_i})$
+at the cost of terms of strictly smaller assigned weight.
+The inclusion just proved then puts the original term in
+$\mathcal F_{b-1}$ modulo $I$. This proves stabilization and
+hence finite generation.
+
+Take a finite generating family including $1$ and a matrix over
+$k'[Y]$ expressing multiplication by $z$ on its entries.
+The adjugate of $z$ times the identity minus this matrix shows
+that its monic characteristic polynomial annihilates all the
+entries, in particular $1$. This works even if the generators
+are dependent. Clear the base denominators in both the
+characteristic polynomial and its ideal representation. We get
+\begin{equation}\label{aux:monic}
+ M(z)\in R[z]\cap (G_0,\ldots,G_m)R[\Theta,z],
+ \qquad 0\ne\operatorname{lc}_z M\in k[x_1,x_2] .
+\end{equation}
+
+\paragraph{A free quotient.}
+Now use the quotient of $R[z,\Theta]$ by $G_1,\ldots,G_m$ alone.
+It is free over $R[z]$ with basis
+\[
+             \Theta^\sigma,\qquad 0\le\sigma_i<a_i .
+\]
+Indeed replace any block $\Theta_i^{a_i}$ by $-z\tau v_i$.
+The rule strictly lowers $\Theta$-weight because $\gamma<g$,
+and it does not raise joint weight in old slots and increments.
+Uniqueness of the reduced expression follows by induction on
+$\Theta$-weight. For one monomial, if two different indices are
+available, the indicated blocks are disjoint. Replacing both in
+either order gives the same polynomial before further reduction.
+Apply induction to each first replacement and extend by linearity.
+The resulting linear reduction fixes each indicated basis element
+and kills every monomial multiple of a defining relation, proving
+the assertion.
+
+Let $D'=\prod_i a_i$ and $N(z)$ be the determinant of multiplication
+by $G_0$ on this free quotient. By \eqref{aux:monic}, there $M(z)$
+is a multiple of $G_0$. Taking determinants shows that $N(z)$
+divides $M(z)^{D'}$ in $R[z]$. Thus $N(z)$ is nonzero and
+\[
+        R_*=\operatorname{lc}_z N\in k[x_1,x_2]\setminus\{0\},
+\]
+by additivity of total $Y$-degree on products of nonzero leading
+coefficients. The matrix entry in column $\sigma$ and row
+$\sigma'$ has old-slot degree at most
+$\gamma+\wt(\sigma)-\wt(\sigma')$, by the joint weight bound
+on reduction. The weight differences cancel in a permutation
+term, giving $\deg R_*\le\gamma D'$.
+
+All entries in a row of weight at most $P$ lie in $J[z]$.
+Indeed the low coefficients in $G_0\Theta^\sigma$ do, and
+the same holds in every multiple of every defining relation,
+since $g>P$ and each $v_i$ is a $k$-linear combination of
+$\mathcal U$. Thus reduction preserves the assertion.
+In particular
+\begin{equation}\label{aux:many}
+ R_*\in J^u,\qquad
+ u=\#\{\sigma\in\N^m:\wt(\sigma)\le P\}
+                   \ \ge\ \prod_i\frac{P}{m w_i}.
+\end{equation}
+Here all these exponents satisfy $\sigma_i<a_i$, and for the
+lower bound one may take $\sigma_i\le P/(m w_i)$ independently.
+From $D'=\prod_i g/w_i$ we conclude
+\begin{equation}\label{aux:bound}
+            \deg R_*\le c_1 P u,\qquad
+                  c_1=2A\,[m(2A+1)]^m .
+\end{equation}
+
+\subsection{Removing the multiplicity}\label{aux:slice}
+
+We now use Lemma~\ref{aux:reduce} over $k$ itself in the
+$m+3$ variables $x_1,x_2,Y,z$, on $z$ times the generators
+of $J$. All entries have $z$-degree exactly one or are zero.
+If the reduction index is $n'$, retain the coefficient of
+$z^{n'}$ in \eqref{aux:red}. This removes all shorter products
+and gives
+\[
+                 J^{n'}=J'J^{n'-1},
+\]
+where $J'$ is generated by at most $m+3$ $k$-linear
+combinations of the generators of $J$. Indeed we have the
+inclusion from left to right on the products of the generators,
+and $J'\subseteq J$. Iterating shows
+$J^{h+j}\subseteq(J')^j$ for $h=n'-1$ and all $j\ge0$.
+
+Take a power $q$ of $p$ greater than $h+u$ and let
+$l=\lfloor(m+4)q/u\rfloor$. Since $lu\ge h+(m+3)q$,
+\eqref{aux:many} yields
+\[
+ R_*^l\in(J')^{(m+3)q}
+    \subseteq
+     \big(F_\alpha(x^q,Y^q):\wt(\alpha)\le(3s-2)P\big).
+\]
+Here and below powers on a tuple of slots are componentwise.
+The inclusion holds since a product of $(m+3)q$ generators
+has at least $q$ copies of one of them. Its $q$th power is
+a $k$-linear combination of the indicated polynomials, using
+$F_\alpha$ over $\F_p$.
+
+Choose a class of exponent tuples modulo $q$ containing a
+nonzero term on the left. Project each side onto the terms
+with exponents in that class and send $\sigma+q\nu$ to $\nu$
+for the chosen least residues $\sigma$. Under this $k$-linear
+operation a factor $F_\alpha(x^q,Y^q)$ outside the projection
+becomes a factor $F_\alpha(x,Y)$ after it, by addition of
+exponents. No coefficient roots in $k$ are required. Hence
+$J$ contains a nonzero base polynomial of degree at most
+\[
+          \frac{l\deg R_*}{q}\le (m+4)c_1P
+\]
+by \eqref{aux:bound}. Clear $t$ denominators and take a
+coefficient of $t$ for which the base polynomial is nonzero.
+This gives the same membership over $\F_p$.
+
+Retain a nonzero homogeneous part of this polynomial and the
+matching terms in its representation, since each $F_\alpha$
+is homogeneous when nonzero. Among the pairs of residues
+modulo $P$ of the base exponents occurring on the left,
+take one, $\sigma$, maximal for the componentwise order.
+Apply the invariant derivative with this pair of base indices
+and zero other indices. On a polynomial in the bases this
+uses ordinary translation. By Frobenius a term of exponents
+$P\nu+\sigma'$ with $0\le\sigma'_i<P$ can survive only when
+$\sigma'\ge\sigma$, hence only when $\sigma'=\sigma$.
+It then simply loses the exponent $\sigma$ with coefficient
+unchanged. Thus the result is a nonzero homogeneous form
+$B_0(x^P)$ of degree at most $(m+4)c_1P$ in the bases.
+On the right the derivative cutoff rises by at most $2(P-1)$,
+so the new cutoff is at most $3sP$.
+
+For the parameters \eqref{aux:scales}, $(m+4)c_1\le L$.
+Indeed $m\le2s$ and $A\le s^4$ give
+$(m+4)c_1\le(6s^5)^{2s+1}$. Its binary logarithm
+is at most $(2s+1)(3+5u_0)\le s^2$, starting at $s=256$
+and doubling $s$ as $u_0$ increases by one.
+Writing $d=\deg B_0$, homogeneous projection in the identity
+bounds all multipliers by $dP$. Multiply through by
+$x_2^{(L-d)P}$ to get \eqref{aux:identity} and the asserted
+bound $LP$. This completes the proof of Proposition~\ref{aux:main}.
+
+All reductions used here are finite arithmetic. A rational function
+is represented by a pair of polynomial lists with nonzero denominator
+and equality by cross multiplication. The dummy variable gives as many
+distinct elements of $k$ as needed, for instance its distinct powers.
+Linear spans, ideals and filtered modules are used only via assertions
+that finite lists of coefficients or multipliers give the required
+identity. Finitely many such witnesses may be collected by number
+induction. This applies also to stabilization in
+\S\ref{aux:det} and to the two reductions with indices computed
+from the input lists. The prime may be arbitrarily large after
+\eqref{aux:scales} and the data of the next sections are fixed.
+No bound on those reduction indices is used in choosing it.
+\section{Representatives with a prescribed lift}\label{sec:glue}
+
+We give an arithmetic construction allowing arbitrary
+sufficiently accurate contact with a set of algebraic equations
+after passing to a certificate prime. We will use exact equations
+in the Witt ring. This construction makes no assertion that
+its output is impossible.
+
+Suppose $a_0+b_0=c_0$, $1\le a_0\le b_0$ and $\gcd(a_0,b_0)=1$.
+For $H=\log c_0$ assume
+\begin{equation}\label{glue:failure}
+ H\ge e^{100 X},\qquad
+ \log\rad(a_0b_0c_0)<(1-1/N)H,\qquad N\ge2 .
+\end{equation}
+Use \eqref{aux:scales} and set
+\begin{equation}\label{glue:scales}
+ \begin{gathered}
+ R=2^{140}s^{20},\quad B\ge 2^{24}R^6,\quad k=3^{RB},\quad
+ Q=2^6s^2,\quad n=Q^{60},\quad X=n B,\\
+ \delta=1/4,\qquad C=L^{30},\qquad
+ C_*=C+4,\qquad \rho=\zeta=L^{-50}.
+ \end{gathered}
+\end{equation}
+In particular
+\begin{equation}\label{glue:room}
+           k>L^{1000},\qquad Q\log k<X/10,\qquad k^{100}<H.
+\end{equation}
+Here $B$ is an integer. Indeed $RB>1000s^2$, $40 Q R<n$
+and $X\ge2^{1224+960N}$. The height inequality is available
+at the minimum $B$ for $c_0>\tow_3(2100N+4000)$ by
+$X^2+1<2^{2100N+4000}$ at that value. One may also take
+$B=\lfloor\log H/(100n)\rfloor$ in this range by the same
+calculation. Then $100X\le\log H<101X$.
+Write $w_v=\log^+|v|/H$ for an integer $v$, taking $w_0=0$.
+The following weights will be used in ordinary degree tests.
+They can be found by comparisons of integer powers,
+\begin{equation}\label{glue:weight}
+      \omega_v=s^{-10}\max\{1,\lceil s^{10}w_v\rceil\},
+       \qquad w_v\le\omega_v\le w_v+s^{-10}.
+\end{equation}
+
+\subsection{The contacts}
+
+At $x=(a_0,b_0)$ in ordinary integers consider the marked forms
+$x_1,x_2,x_1+x_2$. A prime dividing the radical occurs in just
+one of them by coprimality. For its exponent $v>0$ take
+\[
+       j=\max(1,\lfloor v/E\rfloor),\qquad e=\lfloor v/j\rfloor .
+\]
+Then $1\le e\le 2E$. Group the primes by the form and by $e$,
+using only nonempty groups. At a group $\nu$, write $g_\nu$ for
+the product of the $j$th powers of its primes, with the individual
+$j$ for each prime. With $M_\nu$ its form, put
+\begin{equation}\label{glue:marks}
+    M_\nu(x)=g_\nu^{e_\nu}y'_\nu,\qquad
+     b_\nu=b_{e_\nu},\qquad
+     d=\prod_\nu g_\nu^{b_\nu},\qquad
+     D_d=\sum_\nu b_\nu w_{g_\nu}.
+\end{equation}
+There are at most $6E$ groups and $\sum_\nu b_\nu\le12E^2A<L$.
+In passing from $v-1$ to $j(e-1)$ the loss is zero if $j=1$
+and at most $2j\le2v/E$ otherwise. Since
+$\log(a_0b_0c_0)\le3H$, \eqref{glue:failure} gives
+\[
+   \sum_\nu (e_\nu-1)w_{g_\nu}
+       \ge w_{x_1}+w_{x_2}+1/N-6/E,\qquad
+   \sum_\nu e_\nu w_{g_\nu}\le3 .
+\]
+Passing to $b_\nu$ costs at most $3c_{\rm der}$ after
+multiplying the first lower bound by $D$, since
+$\sum_\nu w_{g_\nu}\le3$. This gives
+\begin{equation}\label{glue:gain}
+  D(w_{x_1}+w_{x_2})+\Lambda+0.03\tau < D_d\le 3D .
+\end{equation}
+In detail, $D/N\ge\tau(4\log 2+1.75/N)$ and
+$6D/E\le0.4\tau/N$ by $24N^2\le0.4\cdot2^{4N}$,
+starting at $N=2$ and using induction. Also
+$3c_{\rm der}<0.047\tau$ for $s\ge256$.
+Hence $D/N-6D/E-3c_{\rm der}>(2.68+0.03)\tau$
+using $\log 2>0.69$.
+We also take integer B\'ezout coefficients
+\begin{equation}\label{glue:bezout}
+       \sum_\nu q_\nu P_\nu=1,\qquad
+       P_\nu=\prod_{\mu\ne\nu}g_\mu^{b_\mu}.
+\end{equation}
+A prime divisor of one $g_\nu$ divides no other, so the $P_\nu$
+have gcd one. For $h$ positive integers at most $Y$ with gcd
+one, coefficients of absolute value at most $(2Y)^h$ suffice.
+Combine successive gcds by the two-integer identity. At each
+step, after division by the gcd, take an inverse modulo the
+other number in least residues and solve for the remaining
+coefficient, using the trivial identity if one input is one.
+Each step uses coefficients of size at most $2Y$. Thus here
+$\log^+|q_\nu|\le 6E(3AH+\log 2)$.
+
+\subsection{One linear modulus and a list of residues}
+
+Take $w_1',w_2'$ with
+$w_1'b_0-w_2'a_0=1$, $|w_1'|\le a_0$, $|w_2'|\le b_0$.
+For $a_0>1$ take an inverse modulo $a_0$ and solve for the other
+coefficient. For $a_0=1$ use $(0,-1)$. For the moment take
+any $j\in\{0,\ldots,L\}$ and put
+\begin{equation}\label{glue:linear}
+ t=x_2+jx_1,\quad u=-w_2'-j w_1',\quad
+                    u x+t w'=(1,-j).
+\end{equation}
+Then $e^H/2\le t\le(L+1)e^H$ and $|u|\le(L+1)e^H$.
+For each of the $1+2(s^2+1)$ expressions
+\begin{equation}\label{glue:list}
+            d u^L,\qquad x_i^{2^h}\quad(i=1,2,\ 0\le h\le s^2)
+\end{equation}
+write
+\begin{equation}\label{glue:res}
+                 V=r_V+t q_V,\qquad 0\le r_V<t .
+\end{equation}
+The residues are small even though the quotients may be
+large. It is only the residues that will be charged to the
+first representative. Powers through $L=2^{s^2}$ can be
+recovered using this list because the binary expansion of
+each exponent uses at most $s^2+1$ places.
+
+Call $x_1,x_2,w_1',w_2'$, the three entries $g_\nu,y'_\nu,q_\nu$
+of each group, and the residues and quotients in \eqref{glue:res}
+our recorded integers. We record occurrences separately even
+if the integers happen to be equal. Their number is at most
+$4+18s+2+4(s^2+1)< 5s^2$. The ratios $w_v$ of all of them
+are at most $4L$. Indeed $\log d\le3D H$, the forms defining
+$y'_\nu$ at the target are at most $c_0$, and the bound on the
+B\'ezout coefficients is smaller than $LH$. In \eqref{glue:list}
+all expressions have absolute value at most $e^{(3D+2L)H}$.
+Dividing with remainder by the positive $t$ proves the assertion.
+In particular
+\[
+ \omega_v\le5L,\qquad \omega_{x_i}\le1+s^{-10},\qquad
+ \omega_{r_V}\le2.
+\]
+
+\subsection{The entry polynomials}
+
+Use two variables for each occurrence $v$, with polynomial
+\begin{equation}\label{glue:root}
+          v(Z)=Z_{v,1}^{\,k}+Z_{v,2}.
+\end{equation}
+The target label $z_*$ takes the values $(v^{1/k},0)$
+with real roots. Thus the common field $K$ of its entries is
+as in Lemma~\ref{root:sim}, with
+\begin{equation}\label{glue:lab}
+            f\le Q,\qquad [K:\Q]\le k^Q<e^{X/10},
+\end{equation}
+where $f$ is the total number of variables. A label is a
+tuple of integral elements for which the entry polynomials
+satisfy the integer identities
+\[
+  M_\nu(x)=g_\nu^{e_\nu} y'_\nu,\qquad
+  \sum_\nu q_\nu P_\nu=1,\qquad
+  w_1'x_2-w_2'x_1=1,\qquad
+  V=r_V+tq_V.
+\]
+The last equation ranges over \eqref{glue:list}.
+In these equations $t,u,d,P_\nu$ always denote the indicated
+polynomial expressions. We impose no inequalities on labels
+other than the target.
+
+Give variable $(v,1)$ weight $\omega_v$ and $(v,2)$ weight
+one, always using the data at the target. Write $\deg_\omega$
+for the ordinary degree with these weights. On Witt variables
+use $\omega_v p^a$ on slot $a$ of $(v,1)$ and $p^a$ there
+for $(v,2)$. Continue to use the original unweighted degree
+and energy of \S\ref{sec:witt} for estimates on the eventual
+test matrix. Unless indicated, jets always use the original
+unweighted increment degrees. Put
+\[
+                      m_0=t d,\qquad D_0=1+D_d .
+\]
+The independent variable pairs and the bounds above give
+\begin{equation}\label{glue:modulus}
+ \begin{gathered}
+    \deg_\omega m_0\le k(D_0+1/s^2),\qquad
+    \log m_0(z_*)\ge D_0 H-\log2,\qquad
+              \|m_0\|_1\le 2(L+1)2^L .
+ \end{gathered}
+\end{equation}
+Here $k\omega_v>1$, $\sum b_\nu\le12s^2 A$ and
+$(12s^2 A+1)s^{-10}\le 1/s^2$. Use the sum of absolute
+coefficients for the last norm, expanding the two-term
+polynomials and using $\sum b_\nu\le L$. Each weighted degree
+in this calculation persists modulo any prime larger than the
+nonzero coefficients. Degrees multiply additively on nonzero
+products by taking highest parts after clearing the common
+denominator of the weights.
+
+\subsection{Division on jets}
+
+Fix a prime $p$ splitting completely in $K$, a place over it
+and $P=p^{s-1}$. Use $Z$ for the tuple of $f$ Witt variables,
+and $U=Z_0^P$ for the ordinary tuple of $P$th powers of
+their bases. Interpret \eqref{glue:root} at $Z$ by Witt ring
+operations and at $U$ by ordinary ones, so $v(Z)_0^P=v(U)$.
+Write $\equiv$ for equality on jets through weight $P/2$ at
+every tuple in $W_s(\F_p)^f$ satisfying the label equations
+in this ring. These include the reductions of integral labels
+when the relevant fields split completely.
+Since $U$ at a label $z$ with Witt increments $\xi$ becomes
+$\bar z+\xi_0^P$, where $\bar z$ is ordinary reduction,
+all label equations at $U$ hold on these jets.
+
+\begin{lemma}\label{glue:div}
+For every derivative of Proposition~\ref{aux:main} put
+$f_\alpha=F_\alpha(x(Z))$. There are scalar polynomials
+$L_\alpha$ with
+\begin{equation}\label{glue:f}
+ \begin{gathered}
+  f_\alpha\equiv d(U)L_\alpha,\qquad
+  \deg_\omega f_\alpha\le k(D_d-17s^2)P,\qquad
+  \en f_\alpha\le 2AsP,\\
+  \deg_\omega L_\alpha\le k L^5P,\qquad
+                         \en L_\alpha\le L^2P .
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a monomial of $F_\alpha$ use the separate degrees $d_i$
+including the increment weights, as in \ref{aux:main}. Under
+\eqref{glue:root} the weighted contribution of variable $i$
+is at most $k\omega_{x_i}d_i$ by slot homogeneity. Hence the
+sum is bounded by
+\[
+   kP\big(D(w_{x_1}+w_{x_2})+\Lambda+2As^{-10}\big)
+                      \le kP(D_d-17s^2)
+\]
+by \eqref{glue:gain}, since $0.03\tau=18s^2$. The energy
+bound follows from Lemma~\ref{wt:energy}.
+
+For group $\nu$ write $V_\nu$ for the other coordinate of its
+system \eqref{aux:systems}. In the expansion of $F_\alpha$
+with $M_\nu=G^{e_\nu}Y+\Delta$ and $V_\nu$ free, retain terms
+through weight $P$ in $\Delta$. Before substitution the
+result is divisible by $G_0^{b_\nu P}$ by
+Proposition~\ref{aux:main}. Divide out that factor and substitute
+in the ring
+\begin{equation}\label{glue:defect}
+ \begin{gathered}
+ G=g_\nu(Z),\qquad Y=y'_\nu(Z),\qquad
+          V_\nu=V_\nu(x(Z)),\\
+ \Delta=M_\nu(x(Z))-g_\nu(Z)^{e_\nu}y'_\nu(Z).
+ \end{gathered}
+\end{equation}
+The Witt difference in \eqref{glue:defect} vanishes at every
+label by the integer equation. Its slot $j$ consequently has
+increment weight at least $p^j$ there, by the substitution
+argument of Lemma~\ref{wt:motion}. All omitted terms therefore
+vanish through weight $P$. Without truncation or division we
+would obtain $f_\alpha$. Thus for the substituted quotient
+$L_{\alpha\nu}$ we have
+\[
+                  f_\alpha\equiv g_\nu(U)^{b_\nu}L_{\alpha\nu}.
+\]
+Multiply by $q_\nu(U)P_\nu(U)$ and sum. Equation
+\eqref{glue:bezout} on the jets gives \eqref{glue:f} with
+$L_\alpha=\sum_\nu q_\nu(U)L_{\alpha\nu}$.
+
+For the bounds, before \eqref{glue:defect} the expansion
+has degree at most $2AP(2E+1)\le LP$ by ring substitution.
+Truncation and division preserve this bound, so the energy
+is at most $sLP$. The expressions of \eqref{glue:defect}
+have ordinary ring degree at most $(2E+2)k$, hence weighted
+degree at most $5L(2E+2)k$. Substitution does not increase
+the energy. The extra factor $q_\nu(U)$ has weighted degree at
+most $5LkP$ and energy zero. This proves the asserted estimates.
+\end{proof}
+
+\subsection{A low representative modulo the linear factor}
+
+\begin{lemma}\label{glue:reduce}
+For each multiplier in \eqref{aux:identity} write
+\[
+ T_\alpha=d(U)u(U)^L R_\alpha(x(Z)).
+\]
+There are polynomials $A_\alpha,C_\alpha$ satisfying
+\[
+     T_\alpha\equiv A_\alpha+t(U)C_\alpha,\qquad
+     \deg_\omega A_\alpha\le6s^2 kP,\qquad
+     \deg_\omega C_\alpha\le k L^5P,
+\]
+with both energies at most $sLP$.
+\end{lemma}
+\begin{proof}
+Expand $R_\alpha(x(Z))$. Its unweighted degree is at most
+$kLP$ and its energy at most $sLP$. The unweighted degree
+in all slots of the two second variables $Z_{x_i,2}$ together
+is at most $LP$, since with the first variables held fixed
+the substitution is ring linear up to an additive constant.
+
+In each monomial extract from the exponent of the base of
+$Z_{x_i,1}$ all multiples of $kP$. Each extracted block is
+\[
+                  x_i(U)-U_{x_i,2}.
+\]
+At most $L$ blocks are extracted altogether. The remaining part
+has weighted degree at most $4kP+2sLP+LP$, counting the two
+unextracted bases, the positive slots of the first variables
+by their energies, and the two second variables separately.
+After binomial expansion the additional second variables
+contribute at most $LP$ in degree. These parts together cost
+at most $5kP$.
+
+The other factors are $d(U)u(U)^L$ and powers $x_i(U)^{h_i}$
+with $0\le h_i\le L$. Write each exponent in binary and apply
+\eqref{glue:res} at $U$ to every resulting factor, including
+$d(U)u(U)^L$. This is legitimate for the jet congruence.
+There are at most $2s^2+3$ replacements. In expanding their
+product retain the terms using no $t(U)$ for $A_\alpha$,
+and remove a single factor $t(U)$ in all the other terms
+for $C_\alpha$. Every residue costs at most $2kP$, so the
+degree of the first sum is at most
+\[
+                   (5+2(2s^2+3))kP\le6s^2 kP .
+\]
+Even using quotients the contribution at each replacement is
+at most $(2+5L)kP$, proving the other bound. Everything
+replaced or added after the first expansion uses only bases.
+\end{proof}
+
+\begin{proposition}\label{glue:reps}
+One can choose $j$ and an unbounded arithmetic family of primes
+$p$ splitting completely in $K$ such that at \emph{every}
+place above each such $p$ the following holds.
+Take any $\tilde z_*\in W_s(\F_p)^f$ satisfying the label
+equations with base equal to the reduction of $z_*$.
+There are scalar polynomials $F_a,F_b$ over $\F_p$ satisfying
+\begin{equation}\label{glue:reps-eq}
+ \begin{gathered}
+      F_a\equiv F_b,\qquad F_a(\tilde z_*)=F_b(\tilde z_*)\ne0,\\
+      \deg_\omega F_a\le k(D_0-\delta)P,\qquad
+      m_0(U)\mid F_b,\qquad \deg_\omega F_b\le kCP,\\
+      \max(\en F_a,\en F_b)\le CP .
+ \end{gathered}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Construct the target fields for all the finitely many $j$
+before using Lemma~\ref{root:cert}. On the resulting unbounded
+set of primes take $p$ sufficiently large for \ref{aux:main},
+for the degree at \eqref{glue:modulus} and to avoid all nonzero
+values $m_0(z_*)$ in this finite list. Also take $p>L$.
+For each $p$, $B_{\rm el}(1,-T)$ is a nonzero polynomial of
+degree at most $L$ by homogeneity, so
+$V=B_{\rm el}(1,-j)\ne0$ for at least one $j\in\{0,\ldots,L\}$
+by division by linear factors. Some fixed $j$ works on an
+unbounded family. Otherwise the arithmetic predicate testing
+the finite witnesses for each prime and $j$ would have a
+last bound for each $j$, hence a common bound by number
+induction. Keep that $j$ and family. In particular the other
+labels can now be chosen independently of the certificate
+prime. We may also prescribe any finite list of number fields
+with each candidate $j$ to be included in the splitting
+requirement by taking all of them in Lemma~\ref{root:cert}.
+The marked values at $z_*$ are rational integers,
+so this test made no choice of a place.
+
+At a retained prime and place, if some $f_\alpha(\tilde z_*)\ne0$ use
+$F_a=t(U)f_\alpha$, $F_b=m_0(U)L_\alpha$. All the claims
+follow from \eqref{glue:f}. Otherwise expand the polynomial
+\[
+       W=\frac{B_{\rm el}(ux+t w')-B_{\rm el}(ux)}t
+\]
+before making any evaluation. The numerator has a factor $t$
+term by term in this difference, so this formula is a polynomial
+even for labels where $t=0$. Equation \eqref{glue:linear}
+at $U$ and the elimination identity give
+\[
+      d(U)V-m_0(U)W(U)
+                   \equiv\sum_\alpha T_\alpha f_\alpha .
+\]
+Use Lemma~\ref{glue:reduce} and \eqref{glue:f} to put
+\begin{equation}\label{glue:pair}
+ \begin{aligned}
+       F_a &= d(U)V-\sum_\alpha A_\alpha f_\alpha,\\
+       F_b &= m_0(U)\left(W(U)+\sum_\alpha C_\alpha L_\alpha\right).
+ \end{aligned}
+\end{equation}
+The two jets agree and the target constant is $d(\bar z_*)V\ne0$.
+The first weighted degree bound uses
+$\deg_\omega d\le k(D_d+1/s^2)$ and
+$6s^2+D_d-17s^2\le D_0-\delta$. In $W(U)$ each of $t,u,x_i,w_i'$
+costs at most $2kP$, giving degree at most $4LkP$. Together
+with \eqref{glue:modulus}, the other bounds of the two lemmas
+therefore give $\deg_\omega F_b\le kCP$ and energies at most
+$2L^2P\le CP$.
+\end{proof}
+\section{A shorter certificate for a freely prescribed target base}
+\label{ag:lang}
+
+This section studies a different freedom of choice for the
+higher coordinates of a target. A lift may be chosen after
+the test prime. We show what this freedom gives. We do not
+change the fixed-lift requirement of the earlier transport
+problem.
+
+\subsection{Weighted multiplicity at some lift}
+
+For $s\ge2$, let $V$ be the subgroup of $W_s$ with zero base,
+in characteristic $p$. Its coordinates $Y_j$, $1\le j<s$,
+have weights $p^j$. We use one or more copies of this group.
+For a polynomial $A$ on $V^r$ we measure order at $y$ by
+the smallest weight of a nonzero monomial of $A(y+\Xi)$
+using group translation.
+
+\begin{lemma}\label{ag:multiplicity}
+A nonzero polynomial $A$ of weight at most $d$ on $V^r$
+over $\F_p$ has order at most $d/p$ at some point of
+$V^r(\F_p)$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal L(Y)=\mathrm{Fr}(Y)-Y$ for the group
+difference of the slotwise $p$-th power and the identity.
+It is a homomorphism since addition is given by polynomials
+over $\F_p$. In each coordinate of weight $a=p^j$, the highest
+part of $\mathcal L$ is $Y_j^p$, of weight $pa$,
+and the lowest is $(-Y)_j$, of weight $a$, using group
+negation. In fact the addition polynomials are homogeneous
+of weight $a$ before replacing one operand by $\mathrm{Fr}(Y)$.
+Any term involving both operands has strictly intermediate
+weight, and setting either operand to zero recovers the other.
+These facts include the same calculation on a product.
+
+Write $\mathcal L^\beta$ for a product of powers of its
+coordinate polynomials. There is a unique expansion
+\[
+          A(Y)=\sum_\beta A_\beta(Y)\mathcal L(Y)^\beta
+\]
+in which each individual exponent in $A_\beta$ is less
+than $p$. Indeed the leading monomials of
+$Y^\gamma\mathcal L^\beta$ with $\gamma_i<p$ are the distinct
+$Y^{\gamma+p\beta}$. Subtracting multiples of them in decreasing
+weight terminates, proving existence and uniqueness and
+$p\wt(\beta)\le d$ for the terms used.
+
+Take $\beta$ of least weight $b$ with $A_\beta\ne0$.
+At some $y$ over $\F_p$ this coefficient is nonzero, by
+the one-variable root bound successively in each variable.
+Now $\mathcal L(y+\Xi)=\mathcal L(\Xi)$. The part of
+weight $b$ of the translated polynomial is
+\[
+       \sum_{\wt(\beta')=b} A_{\beta'}(y)(-\Xi)^{\beta'}.
+\]
+It is nonzero since group negation is an invertible
+substitution and the monomials before negation are distinct.
+This proves the assertion.
+\end{proof}
+
+\subsection{Removing one factor at a regular base}
+
+Keep only parts 1 and 2 of Proposition~\ref{aux:main}.
+Those parts and their proof do not require the elimination
+identity. In particular take $p>2A$. Let $a,b\in\F_p$ with
+$ab(a+b)\ne0$. Use $X=(X_1,X_2)$ and
+$x_j=X_{j,0}$ for the bases.
+
+\begin{lemma}\label{ag:remove}
+There are a homogeneous polynomial $F'$ of degree at most
+$2AP$ and an index $\alpha$ of weight at most $2AP/p<P$,
+using increments only in the positive slots, such that
+\[
+                 f=\partial^{[\alpha]}F'
+\]
+is nonzero at a point with bases $(a,b)$ and positive slots
+in $\F_p$. In each mark system,
+$f|_{M=G^eY+\Delta}$ has coefficients divisible by
+$G_0^{b_eP}$ through $\Delta$-weight $P$. If the weights
+on the two Witt variables are multiplied by nonnegative
+constants $\eta_i$, then the weighted degree of $f$ is at
+most the corresponding weighted degree of $F$.
+\end{lemma}
+
+\begin{proof}
+Take $\lambda=b x_1-a x_2$ and divide $F$ by the largest
+power of $\lambda$ which divides it, obtaining $F'$.
+It is homogeneous. Its restriction to bases $(a,b)$ is
+a nonzero polynomial. Otherwise every coefficient on the
+monomials in the positive slots, homogeneous in the bases
+by itself, would be divisible by $\lambda$ by univariate
+division after dehomogenizing at $x_2\ne0$.
+
+Translate the pair of Witt variables by a fixed lift of
+$(a,b)$ and restrict the increment to $V^2$. The result
+is still nonzero, since translation identifies $V^2$ with
+the fiber over this pair of bases by inverse translation.
+Its weight does not increase by homogeneity of addition.
+Lemma~\ref{ag:multiplicity} therefore supplies a point there
+and a nonzero translated coefficient of weight at most
+$2AP/p$. This is the desired index $\alpha$ and gives
+the stated nonvanishing of $f$. For degree, taking highest
+weighted parts shows additivity in the product by the power
+of $\lambda$. The separate homogeneity of addition then
+bounds the degree of the derivative as asserted.
+
+Write $F=\lambda^h F'$. The derivative used has no base
+increments, so $\partial^{[\alpha]}F=\lambda^h f$.
+In each of the three mark systems first substitute
+$M=G^eY+\Delta$ on the two sides. The constant coefficient
+of $\lambda$ in $\Delta$, reduced modulo $G_0$, is respectively
+$-a V_0$, $b V_0$, $-(a+b)V_0$, with $V$ here the
+complementary coordinate. Each is a nonzero polynomial.
+Consequently the constant coefficient of the factor
+$\lambda^h$ is coprime to $G_0$ in the sense of having
+$G_0$-order zero. Induct on $\Delta$-weight at most $P$.
+All terms involving smaller coefficients of $f$ are already
+divisible by $G_0^{b_eP}$. The desired divisibility follows
+by cancellation of the constant coefficient in this order,
+using part 2 of Proposition~\ref{aux:main}. Reduction modulo
+$G_0$ is in a polynomial domain, which proves this cancellation
+one factor at a time.
+\end{proof}
+
+\subsection{A construction without a linear modulus}
+
+Use the grouped factors and weights of \eqref{glue:marks}
+and \eqref{glue:gain}. In this subsection retain just
+$x_1,x_2$ and $g_\nu,y'_\nu,q_\nu$ as records. Use the
+two-coordinate representation \eqref{glue:root} of the
+basic version, with independent variables for the recorded
+occurrences. Impose only
+\[
+        M_\nu(x)=g_\nu^{e_\nu}y'_\nu,\qquad
+             \sum_\nu q_\nu P_\nu=1.
+\]
+Put $C'=s^{30}$ and use the ordinary weights from the
+two-coordinate representation. Assume $k>s^{100}$.
+Require $p$ to avoid all nonzero $x_1,x_2,x_1+x_2$ and
+the nonzero $g_\nu$ at the target, with the same
+interpretation of reduction as in the basic version.
+
+\begin{proposition}\label{ag:pair}
+At any such prime, sufficiently large for parts 1 and 2
+of Proposition~\ref{aux:main}, one may take the following
+two representatives satisfying the equations through
+weight $P/2$ on jets of every Witt label:
+\[
+ \begin{gathered}
+        F_a\equiv F_b,\qquad d(U)\mid F_b,\\
+ \deg_\omega F_a\le k(D_d-17s^2)P,\qquad
+ \deg_\omega F_b\le k C'P,\qquad
+ \max(\en F_a,\en F_b)\le C'P .
+ \end{gathered}
+\]
+At \emph{some} Witt label with the given target base these
+representatives have common nonzero value. Here
+$U=Z_0^P$. The remaining target slots used for this
+conclusion may depend on $p$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{ag:remove} at the target bases of $x_1,x_2$.
+Choose the positive slots of those two records as in the
+lemma. This can be done on the label: choose any lift of
+the first member of the pair, and take the second member
+to be the desired record minus the $k$-th power of the
+first. The second member has the required zero base.
+Take any lifts of the $g_\nu$ with the correct base. They
+are units, so set $y'_\nu=M_\nu(x)/g_\nu^{e_\nu}$ in the
+Witt ring. For $q_\nu$ lift every record but one arbitrarily
+with the prescribed bases and solve the linear equation for
+the last, using the unit $P_\nu$. Each specified record has
+the right base and can be realized by its own pair in the
+same fashion. This is an existence argument at the target.
+No such divisions will be made on arbitrary helpers.
+
+Set $F_a=f(x(Z))$. By the weighted degree conclusion of
+Lemma~\ref{ag:remove}, part 1 of Proposition~\ref{aux:main}
+for $F$ itself, and \eqref{glue:gain}, its weighted degree
+is at most
+\[
+        kP\big(D(w_{x_1}+w_{x_2})+\Lambda+2A s^{-10}\big)
+             \le kP(D_d-17s^2).
+\]
+Its energy is bounded by $2AsP$ using the energy rule for
+ring substitutions. For each $\nu$ take the expansion of $f$
+in the indicated mark system with $M=G^{e_\nu}Y+\Delta$.
+Truncate through weight $P$ in $\Delta$ and divide by
+$G_0^{b_\nu P}$, using Lemma~\ref{ag:remove}. Substitute
+the record expressions as in \eqref{glue:defect}, obtaining
+$L_\nu$. Every omitted term vanishes through weight $P$
+at every allowed label since the defect vanishes there.
+Thus $F_a\equiv g_\nu(U)^{b_\nu}L_\nu$.
+Use the equation on the $q_\nu$ at the bases raised to $P$
+and put
+\[
+           F_b=d(U)\sum_\nu q_\nu(U)L_\nu .
+\]
+Agreement on the prescribed jets follows immediately,
+and the first choice of lifts ensures nonvanishing.
+
+For completeness the remaining bounds can be polynomial
+in $s$. Every retained record has rounded ordinary weight
+at most $s^7$, since $A,D\le s^4$ and the elementary
+coefficient bound in the paragraph after \eqref{glue:bezout}
+is $6s(3AH+\log2)$ on the logarithm. The unweighted degree
+before substituting \eqref{glue:defect} is at most
+$2A(2E+1)P\le s^6P$. Truncation and division do not
+increase it. Hence the energy after substitution is at most
+$s^7 P$ by the ring substitution rule. Each substituted
+entry has weighted ring degree at most
+$(2E+2)ks^7\le k s^9$. It follows that
+$\deg_\omega L_\nu\le k s^{15}P$.
+The two extra factors have zero energy and combined
+weighted degree at most $kP(1+12s^2 A)s^7\le k P s^{15}$.
+These estimates give the asserted bounds.
+\end{proof}
+
+The proposition uses the freedom to prescribe the positive
+slots separately at each prime. A fixed list of integers
+in characteristic zero does not automatically have that
+property. In particular the argument alone cannot replace
+the elimination step for a prescribed Witt lift.
+\section{A family of test primes}\label{ag:family}
+
+The following arithmetic observation is independent of
+Proposition~\ref{ag:pair}. It uses only the previous five-level
+bound \cite[Theorem 1.1]{ABC}, without any new estimate for
+integer triples.
+
+\begin{proposition}\label{ag:nw}
+Let $A_1,A_2$ be distinct coprime positive integers,
+$r=A_1/A_2$ and $j\ge1$. There are arbitrarily large
+primes $p\nmid A_1 A_2$ such that
+\[
+      j\mid\ord_p(r),\qquad
+               v_p(r^{p-1}-1)=1.
+\]
+Here $\ord_p$ is multiplicative order in $\F_p^\times$.
+In particular $p\equiv1\bmod j$.
+\end{proposition}
+
+\begin{proof}
+Inverting $r$ leaves all these tests unchanged, so suppose
+$A_1>A_2$. Put $b=\rad(2j)$ and $m=b^h$ with $h\ge1$.
+For $t\ge1$ put $N_t=A_1^t-A_2^t$. Then
+\[
+ t\log A_1+\log(1-A_2/A_1)\le\log N_t\le t\log A_1 .
+\]
+Set $\gamma=\prod_{l\mid b,\ l\ {\rm prime}}(1-1/l)>0$.
+Choose an integer $n>8/\gamma$.
+For $A_1^m>\tow_5(10^7 n)$ apply the earlier inequality
+to $N_m+A_2^m=A_1^m$. The summands are coprime,
+and the radical on that side divides
+$A_1 A_2\rad(N_m)$. Consequently
+\begin{equation}\label{ag:cost}
+ \log N_m-\log\rad(N_m)\le
+            m(\log A_1)/n+\log(A_1 A_2).
+\end{equation}
+The sum of $v_q(N_m)\log q$ over primes with $v_q(N_m)\ge2$
+is at most twice the right side, since $v\le2(v-1)$ for
+$v\ge2$.
+
+For a squarefree $d$ use $\mu(d)=(-1)^u$ when it has
+$u$ prime factors. Inclusion and exclusion give
+\[
+   \sum_{d\mid b}\mu(d)\log N_{m/d}
+       \ \ge\ \gamma m\log A_1
+                   -2^{\#\{l\text{ prime}:l\mid b\}}
+                          \log\big(1/(1-A_2/A_1)\big).
+\]
+We check the prime contributions explicitly. Only divisors of
+$N_m$ can occur. A prime $q\mid N_m$ has $q\nmid A_1 A_2$.
+Suppose first that $q\nmid b$. When $q$ divides $N_{m/d}$
+its valuation there equals that in $N_m$, since the second
+factor in the difference of $d$th powers reduces to the unit
+$d A_2^{(d-1)m/d}$ modulo $q$. The divisors $d\mid b$ in
+question are precisely those dividing $m/\ord_q(r)$ as well.
+Their signed sum is zero unless $\ord_q(r)=m$, in which
+case it is one. This uses the fact that every prime factor
+of $m$ divides $b$. Orders exist and divide $q-1$ by the
+permutation proof of Fermat's identity and division by the
+least positive exponent.
+
+For $q\mid b$ the absolute contribution to the signed sum
+is bounded by a constant times $1+h$, with the constant
+depending only on $A_1,A_2,b$. Indeed every prime valuation
+in the sum is at most $v_q(N_m)$. For odd $q$ use
+$t=\ord_q(r)$ if $q\nmid A_1A_2$. When $t\mid m$, writing
+$m=t u$ gives
+\[
+                  v_q(N_m)=v_q(N_t)+v_q(u).
+\]
+Taking a power prime to $q$ preserves the valuation by
+the difference-of-powers calculation above. Taking the
+$q$th power increases it by one by binomial expansion,
+since the linear term has precisely that valuation and the
+higher terms have strictly larger valuation. For $q=2$
+and both integers odd start instead at $t=2$, with
+$v_2(N_2)\ge2$, so the same binomial argument applies.
+The bound now follows from $v_q(m)=h$. Cases in which
+$q\nmid N_m$ contribute zero.
+
+Combining these estimates with \eqref{ag:cost}, for all
+sufficiently large $h$ there must be a $p\nmid b$ of
+order $m$ with $v_p(N_m)=1$. In detail the signed sum after
+discarding the primes dividing $b$ and the repeated primes
+is bounded below by
+$(\gamma-2/n)m\log A_1$ minus a fixed constant times $1+h$,
+which is positive eventually since $b\ge2$ and
+$2^h\ge\binom h2$. For these $p$ we have $p>m$.
+Writing $p-1=m v$ with $p\nmid v$ preserves the valuation
+one. For large $h$ also $j\mid m$. All the choices use
+number comparisons and finite lists. In particular the
+previous tower only enters the lower bound on $h$, which
+may be chosen after every threshold on the test prime.
+\end{proof}
+
+For length at least two, at any of these primes the first
+positive Witt slot of the rational number $r$ is nonzero.
+Indeed $[\bar r]^{p-1}=1$ by the pure-slot product, and
+the prime-ring isomorphism in Lemma~\ref{wt:ring} shows
+that a zero slot at index one would make $r^{p-1}=1$
+modulo $p^2$. This gives one nonzero slot of a fixed ratio.
+It does not prescribe its value or the later slots, and the
+proposition makes no claim of simultaneous splitting in a
+specified number field.
+
+\section{Using a residue field of arbitrary degree}\label{ag:extension}
+
+Here we give the precise local changes needed for the
+polynomial and rank calculations when dropping a splitting
+condition at the \emph{certificate} prime. No change to the
+simulation places of Lemma~\ref{root:sim} is proposed.
+
+\subsection{The last ghost}
+
+Fix an unramified place $v$ of a number field $K$ over $p$,
+with local ring $\cO_v$ and finite residue field $k_v$.
+Use the ordinary localization, so $p$ generates its maximal
+ideal. Only rational primes outside a fixed finite list are
+needed for a fixed field. Indeed the separable power basis
+argument of Lemma~\ref{root:cert} gives unramified reduction
+outside the discriminant of an integral primitive generator.
+It is unnecessary to require the minimal polynomial to
+split over the prime field.
+
+\begin{lemma}\label{ag:ghost}
+For $P=p^{s-1}$ the formula
+\[
+       \chi(Z)=\sum_{i=0}^{s-1}p^i
+             \widehat Z_i^{\,p^{s-1-i}}\bmod p^s ,
+           \qquad Z\in W_s(k_v)
+\]
+defines a ring isomorphism to $\cO_v/p^s\cO_v$ for
+\emph{any} lifts $\widehat Z_i\in\cO_v$. Its residue is
+$Z_0^P$.
+\end{lemma}
+\begin{proof}
+The power congruence in the proof of Lemma~\ref{wt:ring}
+with $a\ge1$ applies in this ring, so a change in the lift of
+slot $i$ contributes zero modulo $p^s$. Using the integral
+Witt polynomials on the lifts for addition and multiplication
+now proves these laws for $\chi$ by the last ghost identity.
+To solve for a preimage, go in order $i=0,\ldots,s-1$.
+Subtract the earlier summands and divide by $p^i$ modulo $p$.
+The equation for slot $i$ is a power of Frobenius, bijective
+because $k_v$ is a finite field. Terms of later index vanish
+at this precision, proving existence and uniqueness. Reduction
+modulo $p$ gives the last assertion.
+\end{proof}
+
+Reduce integral labels and masks by $\chi^{-1}$, and ordinary
+matrices by the usual residue homomorphism. In the notation
+of \S\ref{sec:glue} the scalar tuple $U$ at a lifted label
+$z$ is now exactly $\bar z$. Thus its variation in Witt
+increments is still $\bar z+\xi_0^P$. All the polynomial
+equalities for the two representatives and the transfer of
+base powers to ordinary variables apply with this convention.
+For example in the product of the two jet rings, with
+$Z'=\bar z+u$, one still has $U-Z'=\xi_0^P-u$, so a product
+of more than $2J$ such differences vanishes when the two
+cutoffs are $\rho TP$ and $J=\lfloor\rho T\rfloor$.
+When using Proposition~\ref{glue:reps} in this version,
+first fix any unbounded arithmetic family of rational
+primes and form the fields for all candidate $j$. Discard
+the ramified primes in these fields and the finitely many
+other exclusions in the proof there. The same finite
+pigeonhole argument selects a single $j$ for an unbounded
+subfamily, since $B_{\rm el}(1,-j)$ is tested in $\F_p$.
+At each place over one of those primes allow any target lift
+satisfying the equations with the prescribed $P$th powers
+of its bases. Then the comparison using the two cases
+of that proof holds unchanged with $\equiv$ tested on
+$W_s(k_v)$ labels satisfying the equations.
+The coefficients of an inverse at a target jet may now
+belong to $k_v$. Powers used in the derivative ideal and
+the choice of $B_{\rm el}$ are unchanged, as these
+polynomials were first constructed over $\F_p$.
+In Proposition~\ref{ag:pair} only the $x$-bases must lie
+in the prime field to apply Lemma~\ref{ag:multiplicity}
+as written. They do at the specified rational pair.
+Unit division and selection of the remaining slots then
+take place in $W_s(k_v)$ by \eqref{wt:pure} and nilpotence
+of the kernel of the base map.
+
+\subsection{Interpolation}
+
+We detail a potential extra Frobenius in the line
+calculation of the four-level paper, \S6. Retain its upper
+unitriangular masks, normal form $N$, and packets
+$\mathcal B_{g}$ over $k_v$. Each element in the packet at
+$ge(x)$ has the form $v(x)$ for a vector polynomial
+$v(T)$ of degree at most $L_0qP$, where $e$ is an elementary
+first-step direction, the base of its argument in the mask
+is indicated, and $x\in k_v$. More precisely, the vector
+polynomial is a linear combination of the dual evaluations
+\[
+       f\longmapsto [\Delta^I]f(N(ge([T])\Delta)),
+                       \qquad \wt(I)\le a qP
+\]
+in the defining polynomial space of step-weighted degree at
+most $L_0 qP$. Here $a,q,L_0$ are the aperture, integer
+scale and degree factor of that calculation. The packet
+depends on the first-step argument only through its base,
+since the other slots give a right factor in the normalizing
+subgroup. The tests of packet membership, the step grading
+and independence of the testing columns are polynomial
+identities and unitriangular matrix calculations, valid over
+$k_v$. In particular
+\[
+ [u^d]v(y+u)\in\mathcal B_{ge(y)}(a+d/(qP))
+                        \quad(0\le d\le qP/4).
+\]
+Indeed the difference $[y+u]-[y]-[u]$ has base zero.
+Conjugating the increment by its first-step mask preserves the
+lower weight $p^j$ of slot $j$ in the increment alone,
+since each off-diagonal entry in a conjugate of $I+\Delta'$
+minus $I$ is linear in $\Delta'$ in the Witt ring.
+Multiplying by $e([u])$ maintains that lower bound counting
+$u$ with weight one. Dropping the remaining right factor
+in the normalizing subgroup proves the displayed bound by
+coefficient extraction.
+
+Set $C(T)=(T-x)^{P-1}v(T)$ and
+$w(Z)=\sum_{i\ge0}[T^{iP+P-1}]C(T)Z^i$. Then
+\[
+    [u^h]w(y^P+u)=[u^{hP+P-1}]C(y+u),\qquad w(x^P)=v(x).
+\]
+In fact in $C(T)=\sum_{j<P}T^j C_j(T^P)$ only $j=P-1$
+can contribute to the indicated exponent, and
+$(y+u)^P=y^P+u^P$. Thus $\deg w\le L_0q$, and for
+$(h+1)/q\le1/4$ the corresponding sample at $y^P$ belongs
+to the packet at $ge(y)$ enlarged to aperture $a+(h+1)/q$.
+This follows because the degree of the scalar factor
+$ (T-x)^{P-1}$ is $P-1$. The scalar interpolation node
+for a first-step motion of base $y$ is indeed $y^P$
+by Lemma~\ref{ag:ghost}. Ordinary integer offsets are fixed
+by this power. In particular the repeated-node interpolation
+at $j$ and $j+\bar t$ uses precisely the packets for the
+moves by $j$ and $j+t$ when $t\in\cO_v$.
+No assumption on the residue degree has been made.
+The formal polarization of the four-level paper, \S5,
+also extends, since its map over $\F_p$ is defined by linear
+coefficients and has an equivariance identity in formal
+indeterminates. Extending those coefficient lists gives
+the same identity including all degree restrictions over
+$k_v$.
+
+\subsection{Selecting the joint price}
+
+Here is the finite-place selection check from \S7 of
+the four-level argument, with the normalization made explicit.
+Keep the prices of \cite[\S\S8.3--8.4]{E} and a fixed number field $K$.
+Fix the width bound $W'\ge1$, the format bound $p^{D'}$
+on the number of entries with $D'\ge1$, and a list of nonzero
+arrays over $K$ of arbitrary fixed sizes, all before $p$.
+For an unbounded arithmetic family of rational primes one may
+prescribe one unramified place $v$ above each sufficiently
+large member, or use an arithmetic family of such pairs
+with unbounded $p$. Then there are arbitrarily large members
+for which one residue price approximates the global price on
+the list, with the same arbitrarily small additive errors
+in finite geometric calculations as in that argument.
+
+For clarity let $Y$ be the product of the fixed arrays,
+take charge $\theta=W'D'+2$ and denote the global price by
+$\mathcal H$. For any finite set of these places with
+distinct rational primes beyond the denominators and
+divisors of a nonzero entry per array, take attaining prices
+$\mathcal P_v$ for $Y$ by the finite comparison
+\cite[\S\S8.3--8.4]{E}. Include the denominator places in that
+comparison. The gaps $\mathcal H(Z)-\mathcal P_v(Z)$ on
+the list entries are nonnegative since their entry norms
+are one. Products add these gaps, so the sum of the gaps
+over all entries and all selected places with weights $n_v$
+is at most
+\[
+                 \theta \sum_u n_u\log^+F_u(Y),
+\]
+using the same upper bound at the denominators and the
+Euclidean array norms at infinity. This is a fixed finite
+bound. Each selected weight is at least $1/[K:\Q]$.
+Thus at some arbitrarily large prime all the gaps are
+arbitrarily small, by taking sufficiently many primes.
+
+At such a place lift each residue array entry by any
+fixed rule to an integral element at $v$ in $K$, for
+example enumeration of the residue representatives.
+Put $H_v$ equal to $\mathcal P_v$ on these lifted arrays,
+with the zero array lifted to zero. For a nonzero residue
+array each lift has price at least zero by extracting a
+unit entry. The difference of two lifts has price at most
+\[
+                     -\theta\log p+W'D'\log p
+                          \le-\log p .
+\]
+Indeed each entry difference is divisible by $p$ at
+this unramified place, and a sum of at most $p^{D'}$
+single-entry arrays costs at most $W'D'\log p$ beyond
+the maximum. Thus the two lift prices differ by at most
+$W'\log(1+p^{-1/W'})$ by the ordinary sum inequality
+in both directions, also covering width zero. This tends
+to zero. Applying operations to actual lifts, then using
+the same estimate on each resulting nonzero output,
+gives the product, sum, direct sum and restriction rules
+within this error. Linear maps over the residue field
+have integral lifts. In particular both restrictions for
+a rank test can be lifted, and a lifted matrix need not
+itself have the desired rank.
+
+For the rectangle bound apply joint convexity on one lift
+using the two configurations collapsing the rectangle,
+and apply the preceding rank tests there. For copying a
+common index choose the lift preserving the equalities
+of indices and use the integral copying argument of
+\S7 of the four-level paper. Its local maps use entries
+$0,1$, equalities of ordinary indices and lists on the
+same fixed field. They are integral at $v$ independently
+of the size of those lists. For finite calculations the
+sum of the finitely propagated errors tends to zero in
+the stated sense, with a prescribed number of uses before
+choosing $p$. This construction does not approximate
+the price on a list of characteristic-zero arrays varying
+with $p$.
+
+In particular one can use the primes of Proposition~\ref{ag:nw}
+for these local steps without asking whether any of them
+splits in $K$. These steps do not supply the missing simultaneous
+transport, and a nonzero first slot of a ratio alone has not
+been shown sufficient for the target nonvanishing condition.
+\begin{thebibliography}{9}
+\bibitem{A}
+Levent Alp\"oge, Anonymous and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups}{\emph{Lean proofs, project 11}},
+readable edition by Andrew V. Sutherland, December 2026.
+See in particular the modules on rational abc and
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/DerivativeIdealElimination}{derivative ideal elimination}.
+
+\bibitem{W}
+OpenAI, \OpenAIPaper{The-abc-conjecture-December-11-2026}{The abc conjecture},
+preprint, December 11, 2026.
+
+\bibitem{V}
+OpenAI, \OpenAIPaper{Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 11, 2026.
+
+\bibitem{S}
+Peano proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.23.0/schanuel.tex}{\emph{Primitive Recursive Schanuel in Peano arithmetic}},
+version 1.23.0, 2026.
+
+\bibitem{E}
+Peano proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.24.0/erh.tex}{\emph{The extended Riemann hypothesis in Peano arithmetic}},
+version 1.24.0, 2026.
+\bibitem{ABC}
+Peano proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.25.0/abc.tex}{\emph{An explicit abc inequality in Peano arithmetic}},
+version 1.25.0, 2026.
+\end{thebibliography}
+\end{document}

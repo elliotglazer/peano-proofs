@@ -1,0 +1,515 @@
+\section{Exact seeds on all proper supports}\label{po:section}
+
+The construction in this section covers ordered tensors, and
+also every position symmetry in degree at least three. We use
+a single sign for simultaneous estimates over uniform exteriors.
+For individual pairs we give a probability law on such signs.
+The law can preserve many joint label distributions exactly.
+
+\subsection{Retaining prescribed probabilities}
+
+\begin{lemma}\label{po:prescribe}
+Let $L$ independent labels have finite laws, each positive atom
+of mass at least $b>0$. Let $1\le h\le L$. If an event $E$
+has failure probability less than
+\[
+                   \frac12\left(\frac b{L+1}\right)^h ,
+\]
+there is a law supported on $E$ with the original joint
+distributions on every set of at most $h$ labels. For rational
+input laws it can be taken rational.
+\end{lemma}
+\begin{proof}
+Use only the positive atoms. Let $Y$ be a sum of functions each
+depending on at most $h$ labels, centered for the original law.
+Expand each term using, in each of its coordinates, the sum of the averaging operator
+and its complement in the identity. Collect components $Y_J$ with
+the second operator on precisely $J$. Each depends only on $J$
+and has mean zero in every one of its coordinates. Thus these
+components are orthogonal by averaging a coordinate of the
+symmetric difference. The empty component vanishes. At any
+assignment,
+\[
+ |Y|\le\sum_{1\le |J|\le h}b^{-|J|/2}\|Y_J\|_2
+   \le\left(\frac{L+1}b\right)^{h/2}\|Y\|_2.
+\]
+The number of sets is at most $(L+1)^h$ by sorted lists with
+padding. If $Y\ne0$ then
+\[
+ \|Y\|_2^2\le\|Y\|_\infty\E|Y|
+               \le2\|Y\|_\infty^2\Prob(Y>0).
+\]
+So every such nonzero $Y$ is positive at some point of $E$.
+
+Use the vector of all point indicators on at most $h$ labels.
+If its mean lies outside the convex hull of its values on $E$,
+a strict separating linear functional, centered and signed
+towards the mean, contradicts the preceding conclusion.
+For example take the direction from the nearest hull point
+to the mean and compare along every segment from that point.
+All vectors and convex combinations here have finite dimension.
+For rational data the desired weights solve a finite weak
+rational linear system. One can eliminate one variable at a time
+by comparing its upper and lower bounds, then choose rational
+values in the resulting intervals on back substitution.
+\end{proof}
+
+\subsection{The components of the graph}
+
+For $n\ge d\ge2$ write $k_s$ for the number of orbit bits on
+any given support of size $s$. This is independent of the
+support by relabeling, and $k_1=1$. Write
+\[
+ l_b=\sum_{s=1}^d k_s\left(\binom ns-\binom bs\right),
+ \qquad
+ T_b=\sum_{s=1}^d (k_s-1)\left(\binom ns-\binom bs\right).
+\]
+When the interior on $b$ sites is prescribed, $l_b$ bits
+are free. Put $l=l_0$, $T=T_{n-1}$. Write $\Delta_B$ for the
+binary vector toggling all orbit bits with support contained
+in $B$. The graph on $\Omega_n$ joins the two endpoints of
+each legal pair, whose difference is $\Delta_B$.
+
+Call a support mixed at $x$ if its bits take both values.
+Take the upward closure of the mixed supports in the nonempty
+sets of size at most $d$, including the mixed supports themselves.
+Denote by $c(x)$ the resulting family together with all the
+bits on its members.
+
+\begin{lemma}\label{po:components}
+The connected components are exactly the fibers of $c$.
+Each support outside the recorded family carries one freely
+variable common bit within the component. The record $c$
+is invariant under the toggle $\Delta_B$ precisely when $B$
+contains no mixed support.
+\end{lemma}
+\begin{proof}
+A legal move cannot contain a mixed support, since the
+entire interior being toggled is constant. Thus the mixed
+supports and all bits on their upward closure are fixed.
+For a support $J$ outside this family, all bits at each
+nonempty subset of $J$ agree within that subset. We may
+toggle the common bit of $J$ alone by a path of legal moves,
+by induction on $|J|$. First use the earlier toggles to
+make all proper nonempty subsets have the current common
+bit of $J$. Toggle the entire interior on $J$, and restore
+the proper subset bits by the earlier toggles. This proves
+connectivity and the free choices. The toggle preserves the
+mixed supports. It changes a recorded bit exactly when $B$
+contains one of those supports.
+\end{proof}
+
+\subsection{An optimal incidence map}
+
+\begin{lemma}\label{po:seed}
+There is a linear map $g:\Omega_n\to\mathbb F_2^T$ with
+$g(\Delta_B)=0$ for every $B$. Prescribing arbitrary bits
+inside $B^d$ for any proper $B\subsetneq[n]$ leaves $g$ exactly
+uniform under independent fair exterior bits. Every seed
+invariant on legal pairs and uniform after all such
+prescriptions has at most $2^T$ values, including nonlinear
+seeds.
+\end{lemma}
+\begin{proof}
+For each support $J$ of size $s$, number its bits from $1$ to
+$k_s$ and use
+\[
+                  x_{J,j}+x_{J,1},\qquad 2\le j\le k_s .
+\]
+These differences are invariant under every toggle $\Delta_B$.
+Fix a distinguished site $o$. For each $s,j$ use a separate
+output block with coordinates indexed by the $(s-1)$-sets
+avoiding $o$. In that block multiply the difference at $J$
+by the binary column of its $(s-1)$-subsets avoiding $o$,
+and sum over $J$.
+
+The columns for all $J$ containing any fixed site $i$ form a
+basis of this block. For $i=o$ they are exactly the coordinate
+vectors. For $i\ne o$, those with $o\in J$ give all coordinate
+vectors whose indexing sets contain $i$. Modulo their span
+the remaining columns give the other coordinate vectors, one
+per $J\setminus\{i\}$. Choose $i\notin B$. The corresponding
+bits are all exterior, and the differences are independent
+fair bits even conditional on the first bit of each such
+support and on every bit at supports avoiding $i$.
+The total output length is $\sum_s(k_s-1)\binom{n-1}{s-1}=T$.
+
+Conversely, with $B=[n]\setminus\{i\}$ and all-zero interior,
+the component with no mixed supports has probability $2^{-T}$.
+Indeed all the displayed differences on the remaining supports
+must vanish. By Lemma~\ref{po:components} an invariant seed is
+constant there, proving the upper bound.
+\end{proof}
+
+Ordered squares have $k_2=2$ and $T=n-1$. For $d\ge3$ even
+full symmetry leaves at least $d-1$ coordinates on each pair
+of sites, distinguished by the multiplicity of the first site.
+Thus $T\ge n-1$ except for symmetric squares. In that case
+$T=0$ and a different argument is necessary.
+
+\subsection{A finite probability estimate}
+
+We shall use the whole component as seed. It retains all
+the invariant differences, and also the bits on the supports
+that cannot be changed. The latter will improve the number of
+polynomial tests.
+
+Put $u=T+1$. Assume
+\begin{equation}\label{po:range}
+ n\ge192,\qquad 2\le d\le n,\qquad T\ge n-1,\qquad
+               2^{-n/8}\le\epsilon<1 .
+\end{equation}
+Then $l\le u^3$. Indeed $T_0\le nT/2$ by comparing binomial
+coefficients and using $k_1=1$. If $d\ge3$, $k_s\ge2$ for
+$2\le s<d$, by distinguishing a repeated site. Hence
+$\sum_{s=1}^d\binom ns\le n+(1+n/d)T_0$ using the term
+at $s=d-1$ to bound the last one. Add $T_0$ to get the
+claim. For $d=2$ use $l\le n^2$.
+
+\begin{lemma}\label{po:budget}
+Give each component an independent finite label sampled from
+a law with minimum positive atom at least $2^{-nd-1}$. One
+may impose simultaneously up to $2^{3+n+2l}(l+1)$ instances
+of Lemma~\ref{pr:net} with error $\eta=\epsilon/32$ and with
+parameters $t,R$ in place of $T,R$ satisfying
+\begin{equation}\label{po:size}
+           T\le t\le l,\qquad
+           2^{22}(t+1)R\le\epsilon^2 2^t .
+\end{equation}
+Here each used label has part mass at most $2^{-t}$ in that
+instance, and constant dummy labels may also be used.
+The failure probability is below the bound of
+Lemma~\ref{po:prescribe} for all component labels with
+$h=\lfloor2^{u/2}\rfloor$.
+\end{lemma}
+\begin{proof}
+There are at most $2^l$ components and at least $2^T$ by
+Lemma~\ref{po:seed}. The mesh parameter of Lemma~\ref{pr:net}
+is at most $2^{11}R/\epsilon\le2^{t+1}$. Write
+$X_t=\epsilon^2 2^{t-15}$. Then the base-two logarithm of
+the number of grid tests is at most $X_t/128$, and
+$n+2\le X_t/4$. Thus \eqref{pr:tail} is at most $2^{-X_t/2}$.
+Indeed $X_t\ge X_T\ge 2^{3u/4-16}$ and $e^{-X_t}\le 2^{-X_t}$.
+After summing the failure bound is less than
+\[
+               2^{-X_T/4}<2^{-1-h(nd+l+2)} .
+\]
+For both comparisons use $nd\le u^2$, $l\le u^3$ and
+$2^{u/4-18}\ge4u^3$ for $u\ge192$, first by direct
+comparison and then by successive ratios. The last estimate
+suffices in Lemma~\ref{po:prescribe}.
+\end{proof}
+
+\subsection{The simultaneous law}
+
+A subcube $Z$ fixes some of the orbit bits. Let $l_Z$ be the
+number of free bits and $w_Z(c)$ the probability of a component
+at a uniform point in $Z$. Say that $Z,m$ pass the test if
+there is an integer $t$ satisfying \eqref{po:size} with
+\begin{equation}\label{po:parts}
+ R=\sum_{j=0}^{\min(m,l_Z)}\binom{l_Z}j,\qquad
+           \Prob_{x\in Z}(w_Z(c(x))>2^{-t})\le\eta .
+\end{equation}
+Here and below $m$ is a positive integer.
+If $Z$ prescribes just the interior of $b<n$ sites, every
+component has mass at most $2^{-T_b}$ there by independence
+of the differences on all remaining supports. Thus the test
+holds whenever \eqref{po:size} does at $t=T_b$, with $l_Z=l_b$.
+
+\begin{theorem}\label{po:ordered}
+Under \eqref{po:range} there is a rational probability
+law on signs $S$ invariant in law under $S\mapsto-S$.
+Each sign is balanced even within every component. For each
+$Z,m$ passing the test, each sign, each nonempty $B$
+containing no mixed support at any point of $Z$,
+$s,t'\in\{-1,1\}$ and every real polynomial $P$ of degree at
+most $m$ on the free bits,
+\begin{equation}\label{po:joint}
+ \left|\E_{x\in Z}
+ \left(\ind_{\{S(x)=s,\ S(x+\Delta_B)=t'\}}
+              -\frac{1+st'\lambda_{n,d}}4\right)\ee(P(x))\right|
+                        \le\epsilon/4.
+\end{equation}
+In particular the phase correlation of $S$ on such a $Z$
+is at most $\epsilon$. For $A=\{S=1\}$ and every nonempty
+proper $B$,
+\[
+ \left|C_B(A)-\alpha_{n,d}/2\right|\le\epsilon/4,\qquad
+ \left|\E_z S(x^0(B,z))S(x^1(B,z))-\lambda_{n,d}\right|
+              \le\epsilon .
+\]
+At every individual legal pair, the law gives exact joint
+probabilities $(1+st'\lambda_{n,d})/4$. Moreover, the sign
+pairs are jointly independent on any specified list of at
+most $\lfloor2^{u/2}\rfloor$ legal pairs in distinct components.
+
+Alternatively one can require $S(\mathbf0)=-S(\mathbf1)$
+for every sign, so $C_{[n]}(A)=0$. All the above statements
+hold with just the following change to the individual-pair
+probabilities. In the component with no mixed supports,
+replace $\lambda_{n,d}$ by $-1$ on the full support and by
+\begin{equation}\label{po:exception}
+                \lambda^*_{n,d}
+                =2\frac{2^{n-d}-1}{2^n-2}-1
+\end{equation}
+on proper supports.
+\end{theorem}
+
+\begin{proof}
+At each component $c$ draw an ordered list of $d$ linearly
+independent binary linear forms on $\mathbb F_2^n$, uniform
+among such lists, and an independent fair sign $\rho_c$.
+These labels are independent across components.
+Use Lemma~\ref{pw:rank} to realize \eqref{pw:full} by a mask
+$M_c$ with one prescribed representative per support. Put
+\[
+                   S(x)=\rho_{c(x)}\chi_{M_{c(x)}}(x).
+\]
+For the second law only, in the component with no mixed supports
+condition the list on its common kernel missing the all-ones
+vector. This is possible by taking the first $d$ coordinate
+forms. The minimum positive probability of a list together
+with its sign is at least $2^{-nd-1}$ in either version.
+
+Some coordinate vector has a nonzero value under one of these
+forms. The singleton bit there therefore occurs in $M_c$ by
+\eqref{pw:full}. Toggling it preserves $c$ and negates $S$.
+This proves exact balance within each component for every
+choice of labels.
+
+For fixed $x$ and $B$ as in the statement, the two signs
+read the same label. By the mask identity \eqref{pw:product}
+their product is $1$ exactly when $\ind_B$ lies in the chosen
+kernel. The identity holds for the toggle even if the interior
+is not constant, by linearity. Without the extra condition
+the probability is $\alpha_{n,d}$ by Theorem~\ref{pw:sharp}.
+With the extra condition in the stated component it is zero
+for $B=[n]$. Every other nonzero vector has the same inclusion
+probability there since independent pairs extend to bases.
+Counting gives $(2^{n-d}-1)/(2^n-2)$. The common fair sign
+gives the stated probabilities for each pair event.
+Write $p_{B,c}(s,t')$ for these probabilities.
+
+Apply Lemma~\ref{po:budget} for each $Z,m,B,s,t'$ in the
+statement, using one witnessing $t$ per $Z,m$. On uniform
+$Z$ use the centered variable
+\[
+ \ind_{\{w_Z(c(x))\le2^{-t}\}}
+ \big(\ind_{\{S(x)=s,\ S(x+\Delta_B)=t'\}}
+                         -p_{B,c(x)}(s,t')\big).
+\]
+To apply Lemma~\ref{pr:net}, obtain $x$ by overwriting the
+fixed bits of a uniform ambient word. The part masses for
+the used labels are at most $2^{-t}$. Split the unused
+parts into singleton parts with constant dummy labels.
+The variable is bounded by one in absolute value and centered
+at every word. Only monomials on the free bits are needed.
+There are at most $3^l$ subcubes, and $m$ can be truncated
+at $l$ on binary inputs. This gives at most
+$4\cdot 2^n3^l(l+1)$ instances in total.
+
+One can select the successful assignments by a finite rational
+test with slack. On the coefficient grid of Lemma~\ref{pr:net}
+with tolerance $\eta$, approximate each correlation magnitude
+within $\eta/8$ and test it against $9\eta/8$. Every failure
+of this test witnesses a correlation exceeding $\eta$.
+Every success gives a bound $2\eta$ for all real coefficients,
+since rounding changes the exponential by at most $\eta/4$.
+Restoring the omitted part in \eqref{po:joint} costs at most
+$\eta$ by \eqref{po:parts}. Replacing $p_{B,c(x)}(s,t')$ by
+$(1+st'\lambda_{n,d})/4$ on the used part costs at most
+$2^{-t}$ since any change is confined to a single component.
+The total is less than $\epsilon/4$.
+
+By Lemma~\ref{po:prescribe} put a rational law on successful
+assignments retaining the original joint laws of at most
+$\lfloor2^{u/2}\rfloor$ component labels. In particular this
+retains the exact individual-pair probabilities and gives
+the stated independence across distinct components. Averaging
+also with simultaneous reversal of the fair signs preserves
+these joint label laws and the estimates, since it exchanges
+$(s,t')$ with $(-s,-t')$ in the joint tests.
+
+Summing \eqref{po:joint} with weights $s$ gives the phase
+estimate, since a singleton $B$ is always available. For the
+proper-support assertions use $Z$ fixing the interior on $B$
+to zero. Already $m=1$ passes at $t=T$, by $l+1\le u^3+1$
+and $2^{u/4-18}\ge4u^3$. Take the constant phase and then
+also sum with weights $st'$.
+\end{proof}
+
+Thus in the first law every distribution on legal pairs has
+exact expected product $\lambda_{n,d}$ and exact expected
+indicator count $\alpha_{n,d}/2$, including weights depending
+on the whole exterior. In the second law the expected product
+is at most $\lambda^*_{n,d}\le\lambda_{n,d}+\epsilon$.
+The expectations here are over signs from the indicated law.
+Every member already meets the simultaneous phase and
+proper-support tests.
+
+The exceptional value \eqref{po:exception} is optimal for the
+worst individual proper pair among constructions using a Walsh
+mask and an overall sign chosen separately on each component,
+with the full prescription. Indeed in the component containing
+zero the support polynomial's zero set must omit the all-ones
+vector. By the weight bound in the proof of
+Theorem~\ref{pw:sharp} it has at least $2^{n-d}-1$ nonzero
+points, all proper. Average the products starting at the
+all-zero word over the $2^n-2$ nonempty proper supports, then
+average over the assignments.
+
+\subsection{Linear degree on every exterior}
+
+Write $H_2(\gamma)=-\gamma\log_2\gamma-(1-\gamma)\log_2(1-\gamma)$
+and set
+\[
+ \theta_*=
+ 2^{-\sum_{s=2}^d (k_s-1)\binom{d-1}{s-1}},
+ \qquad
+ \theta_0=
+ 2^{-\sum_{s=2}^d (k_s-1)\binom{d}{s}} .
+\]
+Use $\theta_{*,<d}$ and $\theta_{0,<d}$ for the same powers
+with both sums stopped at $s=d-1$.
+\begin{corollary}\label{po:degree}
+Fix $d,\Gamma$ except for symmetric squares, and $0<\epsilon<1$.
+For $0<\gamma<1/2$ suppose first that
+\[
+ H_2(\gamma)<1-\theta_*/k_d
+       \quad\text{or}\quad 2\gamma<1-\theta_{*,<d}/k_d.
+\]
+Then for all sufficiently large $n$ the laws in the proof of
+Theorem~\ref{po:ordered} have the stated estimates simultaneously with degree $\lfloor\gamma l_b\rfloor$
+on every subcube prescribing the interior on $b$ sites,
+for $0\le b<n$, including every choice of the prescribed bits.
+Here the joint estimates use the same condition on $B$
+as in Theorem~\ref{po:ordered}.
+
+Independently, suppose that
+$H_2(\gamma)<1-\theta_0/k_d$ or $2\gamma<1-\theta_{0,<d}/k_d$.
+Then for some fixed $\xi>0$ and all large $n$
+the same laws give tests in degree $\lfloor\gamma l\rfloor$ on all
+these subcubes with $b\le\xi n$, including the whole cube.
+The threshold $1-\theta_*/k_d$ is $3/4$ both for ordered
+squares and for symmetric tensors of degree three.
+\end{corollary}
+\begin{proof}
+First use the entropy conditions. For each prescription,
+the component mass of a word in $Z$ is
+\[
+                 w_Z(c(x))=2^{r(x)-l_b},
+\]
+where $r(x)$ counts the supports touching the exterior that
+are outside the recorded upward closure. This follows from
+Lemma~\ref{po:components} since exactly those common bits
+are free. Put $D_b=\binom nd-\binom bd$. For each $d$-set
+touching the exterior, the probability of being counted is
+at most $\theta_*$. Choose one exterior vertex on the set.
+Every subset of it containing this vertex must have equal
+bits within its support, which for a subset of size $s$ has
+probability $2^{1-k_s}$. These are independent requirements.
+At $b=0$ all subsets may be used.
+
+Write $Y$ for the number of counted $d$-sets. Indicators for
+two sets meeting in at most one site are independent, since
+singleton supports are never mixed and the prescription is
+fixed. Thus
+\[
+ \frac{\operatorname{Var}(Y)}{D_b^2}
+ \le\frac{\binom d2\binom{n-2}{d-2}}{D_b}
+ \le \binom d2\frac{d-1}{n-1}.
+\]
+Here $D_b\ge\binom{n-1}{d-1}$. The lower sizes contribute
+$o(D_b)$ uniformly, since
+\[
+       \binom ns-\binom bs
+             \le(n-b)\binom{n-1}{s-1},
+       \qquad
+       dD_b\ge(n-b)\binom{n-1}{d-1}.
+\]
+Consequently $l_b=(k_d+o(1))D_b$. For every fixed rational
+$\beta$ strictly between $H_2(\gamma)$ and $1-\theta_*/k_d$,
+Chebyshev's inequality gives
+\[
+            \Prob_Z(l_b-r(x)<\beta l_b)=o(1)
+\]
+uniformly in the prescription. Use $t=\lfloor\beta l_b\rfloor$
+or $T$ if larger. In the latter case every component already
+has probability at most $2^{-T}$. This proves \eqref{po:parts}
+for all large $n$. The exceptional part is measured separately
+inside each subcube. The union bound over subcubes applies to
+the random labels, not to these exceptional word sets.
+
+At degree $\lfloor\gamma l_b\rfloor$ the sum of binomial
+coefficients is at most $2^{H_2(\gamma)l_b}$ by expanding
+$(\gamma+1-\gamma)^{l_b}$ and lower bounding the weights up
+to this degree. Since $t+1\le l_b+1$ and $l_b$ grows uniformly,
+\eqref{po:size} follows.
+
+For the assertion with $\theta_0$, choose $\gamma'$ slightly
+larger than $\gamma$ and then $\xi>0$ sufficiently small that
+\[
+     \xi\le1/(2d),\qquad
+     \gamma\le(1-\xi)\gamma',\qquad
+     H_2(\gamma')<1-(\theta_0+2d\xi)/k_d,\qquad
+     \gamma'<1/2 .
+\]
+For $b\le\xi n$ at most $d\xi\binom nd$ of the $d$-sets
+meet the prescribed sites, by summing over one such site.
+Their proportion among those touching the exterior is at
+most $2d\xi$. On the others the $\theta_0$ calculation applies,
+giving the same proof with $\theta_0+2d\xi$ and $\gamma'$.
+Since $\binom bs/\binom ns\le b/n$ for all sizes present,
+$l_b\ge(1-\xi)l$.
+
+For the other conditions use the subcubes of the proof of
+Theorem~\ref{pt:locked}, with the given interior already
+prescribed. Here is the full argument. Fix all bits at
+supports of size less than $d$. Let $Y'$ count the $d$-sets
+touching the exterior with no mixed proper subset. At these
+sets also fix the first bit. The remaining subcube has
+\[
+                    l'=k_dD_b-Y'
+\]
+free bits and distinct components at distinct points. Indeed
+all bits at the other exterior $d$-sets are recorded. At a set
+counted by $Y'$ the within-support differences, determined by
+the component, suffice together with the fixed first bit.
+
+The preceding expectation and variance bounds for $Y$ hold
+for $Y'$ using $\theta_{*,<d}$, or $\theta_{0,<d}+2d\xi$
+in the small-interior case. Choose rational $r$ strictly
+between $2\gamma$ and $1-\theta_{*,<d}/k_d$ in the first case.
+In the second take $\gamma'>\gamma$ and small $\xi>0$ as
+above with $2\gamma'$ in place of $H_2(\gamma')$ and
+$\theta_{0,<d}$ in place of $\theta_0$, then $r$ strictly
+between $2\gamma'$ and $1-(\theta_{0,<d}+2d\xi)/k_d$.
+Except on subcubes of total relative mass $o(1)$ inside
+each $Z$, one has $l'\ge rl_b$ by Chebyshev's inequality.
+We also need $l'\ge T$. For $d=2$ we have $l'=D_b\ge T$.
+For $d\ge3$ the upper bounds on $\E Y'/D_b$ may both
+be taken strictly below one, shrinking $\xi$ further if
+needed, since $k_2\ge2$. Thus except on mass $o(1)$ we
+have $l'\ge T$ by
+$T=(k_d-1)\binom{n-1}{d-1}+O_d(n^{d-2})$ and
+$D_b\ge\binom{n-1}{d-1}$.
+
+Use $t=l'$ on these good subcubes. At the asserted degree
+$m$ the ratio $m/l'$ is at most $\gamma/r$ or $\gamma'/r$,
+respectively, strictly below $1/2$. Thus \eqref{po:size}
+holds by the binomial estimate, and \eqref{po:parts} follows
+from distinctness. The test on each such subcube already
+occurs in Theorem~\ref{po:ordered}, with bound at most
+$4\eta$ in the proof. Restriction keeps the same admissible
+toggle and does not raise degree. Average over all these
+fixings and charge the excluded mass at most $\eta$,
+still giving \eqref{po:joint} with the claimed tolerance.
+
+For rational parameters all comparisons in the
+finite test are numerical, and one can check the strict
+entropy gaps by raising to common positive powers. The
+thresholds use the displayed rational variance bound,
+binomial ratios and a geometric progression dominating a
+linear function. Arbitrary strict real degree fractions
+follow by first increasing them slightly to rational ones.
+\end{proof}

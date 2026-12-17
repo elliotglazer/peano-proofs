@@ -1,0 +1,1854 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Short arcs and unit-distance graphs]{Short arcs, colour agreement and unit-distance graphs}
+
+\begin{abstract}
+We give a local criterion for transferring a lower bound on the probability of colour agreement at unit distance in the plane to a finite graph. Partition each circle in a product of circles into short arcs and compare the resulting conditional translations with the edges of the graph. For $k$ labels, any fixed operator norm error strictly below $1/k$ suffices if the arcs and cells are sufficiently small. For general graphs this threshold is optimal whenever the agreement bound is positive. It suffices to test pairs of sets with no edge between them. For an arc of length $H$ and a mesh of side $\tau$ the error from cell averaging has order $\min(1,\sqrt\tau/H)$ in the worst orientation, independently of the number of factors. For arbitrary assignments to the cells of one or two planes, an error of $1/50$ is impossible for graphs realized at unit distance in the plane when $\tau\le2^{-1024}$ and the arc lengths are at most $2^{-38}\sqrt\tau$. The proof uses a configuration forcing two points to coincide. If one coordinate of the realization agrees approximately with an affine function of the cell positions, we obtain a restriction with a larger error and arbitrarily many factors.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A periodic grid colouring is a labelling of the half-open squares of side $1/p$ in the coordinate grid of $\mathbb R^2$, repeated with period $T$ in each coordinate, where $p,T$ are positive integers. Write $\mu_k$ for the infimum, over these colourings with $k$ labels, of the probability that $x$ and $x+y$ have the same label. Here $x$ is uniform modulo the periods and $y$ is independent and uniform on the unit circle.
+
+Benjamin Przybocki \cite[\S1 and Appendix~A]{Prz} used rotation averages and translated grids to construct a finite six-chromatic unit-distance graph. For $k\ge2$ one can start from a labelled Fourier certificate of normalized gap at least $2^{-e}$. In the simplex normalization of \cite[Proposition~5]{RG} this gives $\mu_k\ge2^{-e}$. The same conclusion holds for the matrix normalization in \cite[\S9]{PC}, taking the sole length to be one, the cost matrix to be the identity and the gap to be $g/a$. The transfer in \cite[Theorem~1]{PC} uses a global comparison of characters with accuracy proportional to the gap.
+
+Our first result is a sufficient comparison, conditional on its realization. We assign vertices to grid cells with the same total probability in every cell. The assignment may use several copies of the plane, for example one at each real embedding of a number field. The geometric realization of the edges, when required, is always in a single plane. Theorem~\ref{ln:main} applies to any vertex assignment. The allowed local error can approach $1/k$ independently of the lower bound on $\mu_k$ and the number of planes. To see why, select a most frequent colour in each coarse cell and keep exactly a fraction $1/k$ of the cell mass in that colour. For each arc separately one can restrict the comparison to those sites where the selected colours could agree. Averaging the two endpoint masses after this restriction gives a first power of $1/k$, whereas the agreement probability has a factor $1/k^2$. A complete multipartite graph shows that their ratio is optimal in this generality.
+
+The second question is whether a planar unit-distance graph can satisfy such local comparisons. The width of an arc and the side of a cell matter separately. In Theorem~\ref{ar:loss} we estimate the error due to spatial averaging on the angular scale. For the upper bound we charge the loss in each planar factor to the decrease in squared norm caused by averaging in that factor. This removes any dependence on the number of planes. For the lower bound a character of mean zero on every cell is almost constant in phase near a stationary direction.
+
+Theorem~\ref{ar:affine} treats a single coordinate of a planar realization. Suppose it agrees up to a small multiple of $\sqrt\tau$ with a prescribed affine function on most vertices, where $\tau$ is the mesh. When the angular width is sufficiently small compared with $\sqrt\tau$, unit edges would force an oscillation of correlations which cannot arise from grid functions. This argument uses one binary partition of the other coordinate, on which there is no alignment hypothesis.
+
+In Theorems~\ref{lc:main} and \ref{lc:product} we impose no relation whatsoever between the realization and the assigned cells. On a narrower angular scale a test on a single pair of cells has enough mass to force large atoms in the images of certain conditional measures. We use a three-dimensional partition and a sequence of overlapping equilateral triangles.
+
+On wider arcs a single cell may receive very little of the translation probability. Theorem~\ref{fr:main} gives a lower bound for the error at every mesh in one plane. Theorems~\ref{fs:main} and \ref{ft:main} reach the tolerance $1/50$ on the scale $H\ll\sqrt\tau$ for one and two planes. We first average in the direction perpendicular to a unit displacement. For most positions and directions these averages vary little in squared norm over a shorter interval along the displacement. One can then use a finite configuration in which two specified points are forced to coincide by their unit distances to the other points. In particular, this yields a restriction at the same power of $\tau$ as the projection estimate of Theorem~\ref{ar:loss}.
+
+These restrictions apply to the local comparison only. The global transfer of \cite[Theorem~1]{LR} remains available without any of the hypotheses on local errors.
+
+\section{The local operator criterion}
+
+Use integers $k,d\ge1$, $e\ge0$, and put
+\begin{equation}\label{ln:param}
+ \begin{aligned}
+ \epsilon&=2^{-e},& b&=\lceil\log_2 k\rceil,& m&=\lceil\log_2 d\rceil,\\
+ T&=2^{e+m+6},& r_0&=2^{-2(e+2b+m+16)},&
+               h_0&=2^{-e-m-10}r_0 .
+ \end{aligned}
+\end{equation}
+
+The domain $D=[0,T)^{2d}$ consists of $d$ real planes restricted to a box. Use volume divided by $T^{2d}$ on this box. Let $\mathcal Q_s$ be its partition into half-open cubes of side $s$ in the coordinate grid, for any dyadic power $s$ dividing $T$. We use a coarse side $r\le r_0$, an angular parameter $h\le h_0$ with $h\le r$, and a fine side $\tau\le h$, all powers of two.
+
+For a tuple of angles $t$ write
+\[
+         W(t)=(U(t_1),\ldots,U(t_d)),\qquad U(v)=(\cos v,\sin v).
+\]
+Define $Sg(x)=\mathbb E_t g(x+W(t))$, where the angles are independent uniform on a full turn and functions on $D$ are extended by zero. In particular there is no wrapping in $S$. Partition each angular circle into $8/h$ equal half-open arcs starting at zero and use the resulting product boxes $B$. Write $S_B$ for the same operator conditional on $t\in B$, using probability one in that box. We have
+\begin{equation}\label{ln:arc}
+ S=\mathbb E_B S_B,\qquad
+           \|W(t)-W(t')\|_\infty\le h\quad(t,t'\in B),
+\end{equation}
+with all boxes equally likely.
+
+Let $G$ be a finite simple graph with vertex set $V$ and a strictly positive probability $\lambda$ on $V$. Give each vertex a fine cell so the mass there is $(\tau/T)^{2d}$ in every cell. Write $V_Q$ for the vertices in any fine or coarse cell $Q$. Define $\mathcal I:L^2(V,\lambda)\to L^2(D)$ by taking conditional means on the fine cells and extending as constants there. It is a contraction by Jensen's inequality. Its adjoint puts at each vertex the mean on its fine cell. Matrices act by $(Af)(v)=\sum_w A_{vw}f(w)$, so that $\lambda$ enters in the inner product. A matrix is supported on edges if it vanishes at every ordered pair that is not an edge.
+
+\begin{theorem}\label{ln:main}
+Suppose $\mu_k\ge\epsilon$. Let $\sigma=2^{-a}$ with an integer $a\ge0$, and let
+\begin{equation}\label{ln:range}
+ 0\le\delta\le(1-\sigma)/k,\qquad
+ r\le\sigma^2r_0,\qquad h\le 2^{-e-m-b-10}\sigma r .
+\end{equation}
+For every angular box $B$ suppose there is a real matrix $A_B$ supported on edges and an entrywise nonnegative matrix $R_B$ such that
+\begin{equation}\label{ln:norm}
+       \|\mathcal I^*S_B\mathcal I+R_B-A_B\|_{2\to2}
+                                \le\delta .
+\end{equation}
+Then $\chi(G)>k$. More precisely, for every labelling $c:V\to\{1,\ldots,k\}$ one has
+\begin{equation}\label{ln:weighted}
+  \mathbb E_B\sum_{v,w:\,c(v)=c(w)} \lambda(v)(A_B)_{vw,+}
+                                     \ \ge\ \frac{7\sigma\epsilon}{8k^2},
+\end{equation}
+where $z_+=\max(z,0)$. Neither symmetry nor positivity of $A_B$ is required.
+
+At the coarser parameters $r=r_0$, $h=h_0$ the same conclusion holds with $\delta=1/(2k^2)$ and right side $\epsilon/(3k^2)$ in \eqref{ln:weighted}.
+\end{theorem}
+
+For the chromatic conclusion alone it suffices to test all pairs $A,C$ of \emph{unjoined} vertex sets. This means that no edge has one end in $A$ and one end in $C$. Overlap is permitted. The required inequality in each box is
+\begin{equation}\label{ln:unjoined}
+     \langle\mathcal I1_A,S_B\mathcal I1_C\rangle
+                   \le\delta\sqrt{\lambda(A)\lambda(C)}+\eta .
+\end{equation}
+Here $\eta\ge0$ can be any number such that $k\eta$ is strictly less than the corresponding lower bound in the theorem. Condition \eqref{ln:norm} implies \eqref{ln:unjoined} with $\eta=0$, by the sign of the surplus and Cauchy--Schwarz.
+
+There is no assumption relating the map to the cells to any geometric realization of $G$. In particular, if the vertices are mapped to algebraic points of the plane so that each edge has length one, the image requires more than $k$ colours. Indeed any proper colouring of the image would pull back to one of $G$. This allows coincidences of nonadjacent vertices and gives an obstruction on at most $|V|$ vertices. Adding all unit pairs and taking a minimal induced subgraph still requiring more than $k$ colours gives chromatic number exactly $k+1$, by deleting and then restoring one vertex. The weights in \eqref{ln:weighted} can instead be summed on unordered edges and normalized by their total mass. For example, if $R_B=0$ and $A_B$ is nonnegative, its operator norm is at most $1+\delta$, so the total mass is at most $1+\delta$.
+
+\subsection{A product of circle measures}
+
+\begin{lemma}\label{ln:product}
+Any labelling by $k$ colours on the coarse cells of $D$, with indicator functions $m_i$, satisfies
+\[
+               M:=\sum_{i=1}^k\langle m_i,S m_i\rangle
+                                     \ge\mu_k-2d/T.
+\]
+\end{lemma}
+
+\begin{proof}
+Extend the labelling periodically with periods $T$. Choose a uniform translation $X$ modulo these periods in the product, and independent uniform planar rotations $O_1,\ldots,O_d$. Pull the labelling back to the plane by
+\[
+                  z\longmapsto X+(O_1 z,\ldots,O_d z).
+\]
+On a square $[0,L)^2$, with $L$ an integer larger than two, this is a finite polygonal partition up to line segments. On periodizing that square the agreement probability is at least $\mu_k$, since the partition can be approximated in area by grid colourings. Indeed only cells meeting a boundary line segment need be lost, and both endpoints in the periodic square have uniform marginals. Without periodizing the square, using the pullback on the whole plane and starting uniformly on the square, the change is at most $2/L$. Now average over $X$ and all rotations. Given the starting point and unit direction in the plane, the image modulo the periods is uniform by $X$, independently of the image directions, which are independent uniform by the rotations. Thus the periodic product agreement is at least $\mu_k-2/L$ for every such $L$. Let $L$ increase and remove wrapping in the product, at a cost of at most $2d/T$ by the union bound over coordinates.
+\end{proof}
+
+\subsection{A projection estimate}
+
+Write $P_r$ for averaging on the coarse cells. We give details of the Fourier estimate to keep the dependence on the number of factors explicit.
+
+\begin{lemma}\label{ln:smooth}
+If $g_i\ge0$ are finitely many rectangular step functions on $D$ and $\sum_i g_i\le1$, then
+\[
+    \left|\sum_i\langle P_r g_i,S P_r g_i\rangle
+                         -\sum_i\langle g_i,S g_i\rangle\right|
+                    \le512 d^{1/4}\sqrt r.
+\]
+\end{lemma}
+
+\begin{proof}
+Extend by zero to the torus of side $2T$, represented in $[-T/2,3T/2)^{2d}$ with measure $dx/T^{2d}$. Extend the partition by the same grid and take the circle convolutions there. This preserves both pairings.
+
+A circle integral at a frequency of norm $v>0$ in turns has modulus at most $\min(1,32/\sqrt v)$. For $v\ge1$ rotate the angle so the phase in turns is $v\cos t$. Remove the parts within $v^{-1/2}$ of $0,\pi$ modulo $2\pi$. On the remainder divide into at most six intervals where the derivative has constant sign and is monotone. Its absolute value is at least $2\sqrt v/\pi$. Integration by parts with the reciprocal derivative bounds each integral before normalization by $3/(4\sqrt v)$, and the removed length is at most $4/\sqrt v$.
+
+At a nonzero frequency $\xi\in(2T)^{-1}\mathbb Z^{2d}$ one of the planar components has norm at least $|\xi|/\sqrt d$. The multiplier of $S$ is a product and therefore has modulus at most $32 d^{1/4}/\sqrt{|\xi|}$. On frequencies above $1/r$ this gives
+\[
+                    \|(I-P_r)S\|\le32 d^{1/4}\sqrt r.
+\]
+On the remaining frequencies $\|\nabla S\|\le64\pi d^{1/4}/\sqrt r$ by Parseval. The estimate $\|f-P_r f\|_2\le r\|\nabla f\|_2$ follows by Cauchy--Schwarz on each coordinate interval and the orthogonality of the successive projection differences. Thus the unrestricted operator norm of $(I-P_r)S$ is at most $256d^{1/4}\sqrt r$. The energy difference for $g_i$ is, up to sign, the pairing of $g_i-P_rg_i$ with $S(g_i+P_rg_i)$, by symmetry. Insert $I-P_r$ on this last factor and sum by Cauchy--Schwarz using $\sum_i\|g_i\|_2^2\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ln:main}]
+Fix a labelling $c$. In every coarse cell $Q$ choose a colour $i_Q$ of maximal conditional mass $p_Q$. Then $p_Q\ge 1/k$. Write $D_i$ for the union of cells choosing $i$, and $m_i=1_{D_i}$. Use $M$ as in Lemma~\ref{ln:product}. For $v\in V_Q$ put
+\[
+ f_i(v)=\frac{1_{\{c(v)=i=i_Q\}}}{kp_Q},\qquad
+                    g_i=\mathcal I f_i .
+\]
+Thus $0\le f_i\le1$, $\sum_i g_i\le1$ and $P_r g_i=m_i/k$. Lemma~\ref{ln:smooth} gives, with $C_r=512d^{1/4}\sqrt r$,
+\begin{equation}\label{ln:energy}
+                     \sum_i\langle g_i,Sg_i\rangle\ge M/k^2-C_r .
+\end{equation}
+We also need the corresponding one-sided bound
+\begin{equation}\label{ln:mixed}
+                     \sum_i\langle g_i,S m_i\rangle\le M/k+C_r .
+\end{equation}
+Indeed subtract $P_r g_i$ on the left. This inserts $I-P_r$ on $S m_i$ and the operator estimate in the same proof applies, since $\sum_i\|m_i\|_2^2=1$.
+
+Fix $B$. For each $i$ consider the pairs $x,y\in D_i$ with $y=x+W(t)$ for some $t\in B$. Let $E_{i,B}$ consist of the entire fine cells containing any first endpoint of such a pair, and $F_{i,B}$ the corresponding union for the second endpoints. Both are contained in $D_i$. Restrict $f_i$ to the vertices over $E_{i,B}$ and $F_{i,B}$ respectively, obtaining $a_{i,B}$ and $b_{i,B}$. By construction
+\[
+     \langle g_i,S_Bg_i\rangle
+         =\langle\mathcal I a_{i,B}, S_B\mathcal I b_{i,B}\rangle .
+\]
+For either choice $u_{i,B}=a_{i,B},b_{i,B}$ we have
+\begin{equation}\label{ln:active}
+       \mathbb E_B\sum_i\|u_{i,B}\|_1\le M/k+C_r+8dh/r .
+\end{equation}
+In fact for any $x\in E_{i,B}$ and $t\in B$, the point $x+W(t)$ is within sup distance $h+\tau\le2h$ of $D_i$. If it is outside $D_i$ then some coordinate is within $2h$ of $r\mathbb Z$, including when it leaves $D$. For fixed $t$ a uniform $x\in D$ has probability at most $8dh/r$ of this boundary event by the union bound. Since the sets $E_{i,B}$ are disjoint across $i$ and $g_i\le1$, it follows that
+\[
+          \sum_i\int_{E_{i,B}}g_i
+             \le\sum_i\langle g_i,S_Bm_i\rangle+8dh/r .
+\]
+The left side is $\sum_i\|a_{i,B}\|_1$. Average and use \eqref{ln:mixed}. Reverse the displacement for the second estimate, using $S^*=S$ after averaging.
+
+Apply \eqref{ln:norm} on the two restricted inputs and discard the nonnegative pairing with $R_B$. The total error, averaged over boxes, is at most
+\[
+ \begin{aligned}
+ \delta\mathbb E_B\sum_i\|a_{i,B}\|_2\|b_{i,B}\|_2
+  &\le\delta\mathbb E_B\sum_i
+                   \sqrt{\|a_{i,B}\|_1\|b_{i,B}\|_1}\\
+  &\le\delta(M/k+C_r+8dh/r)
+ \end{aligned}
+\]
+by Cauchy--Schwarz and \eqref{ln:active}. The remaining pairings with $A_B$ are bounded above in sum and average by the left side of \eqref{ln:weighted}. Indeed the two inputs select vertices of the same colour, with values at most one. Combining with \eqref{ln:energy} gives the lower bound
+\begin{equation}\label{ln:formula}
+     (k^{-2}-\delta/k)(\epsilon-2d/T)
+                         -(1+\delta)C_r-8\delta dh/r .
+\end{equation}
+Under \eqref{ln:range} we have $2d/T\le\epsilon/32$,
+$C_r\le\sigma\epsilon/(128k^2)$ and
+$8\delta dh/r\le\sigma\epsilon/(128k^2)$. These prove \eqref{ln:weighted}. At the coarser parameters the three bounds hold with $\sigma=1$, while $k^{-2}-\delta/k\ge1/(2k^2)$. This proves the last assertion. A proper colouring would make every summand in \eqref{ln:weighted} vanish.
+
+Under \eqref{ln:unjoined} alone, suppose a proper colouring exists. The two restricted functions for each colour have unjoined supports. Write each as the integral of its superlevel indicators for levels between zero and one. Applying \eqref{ln:unjoined} and integrating, the contribution for each pair is at most
+\[
+                  \delta\sqrt{\|a_{i,B}\|_1\|b_{i,B}\|_1}+\eta ,
+\]
+by Cauchy--Schwarz in the two levels. Averaging and repeating the calculation proves that $k\eta$ is at least \eqref{ln:formula}, a contradiction.
+\end{proof}
+
+\begin{example}\label{ar:end}
+When $\mu_k>0$, the threshold $1/k$ cannot be included for arbitrary graphs. Place one vertex of each of $k$ types in every fine cell with equal masses, and join two vertices exactly when their types differ. Write $K_B=\mathcal I^*S_B\mathcal I$. Keep its entries on the edges as $A_B$ and take $R_B=0$. The omitted matrix acts separately on each type by $1/k$ times the compression of $S_B$ to cell constants. Thus \eqref{ln:norm} holds at $\delta=1/k$, yet the types give a proper colouring. This example admits a planar unit-distance realization for $k\le3$ by representing each type at one point of a unit equilateral triangle.
+\end{example}
+
+\section{Finite tests and size}
+
+The following tests involve the two mesh sizes separately. Let $\delta>0$ be rational and write $\Delta=h/\tau$, a positive integer. In each angular interval take the midpoints of $J$ equal subintervals and use the product of the uniform measures on these lists to define $S'_B$. Then
+\begin{equation}\label{ln:quad}
+               \|\mathcal I^*(S_B-S'_B)\mathcal I\|_{2\to2}
+                                      \le 4d\Delta/J .
+\end{equation}
+For a fixed translation, the compression to fine cell constants is obtained by rounding each displacement divided by $\tau$ with independent uniform offsets in $[0,1)$ before taking floors. This follows by integrating the starting point over its cell, assigning zero to shifts outside $D$. Each discrete translation is a contraction. Couple an angle with the midpoint of its subinterval. Each coordinate of the displacement changes by at most $h/J$. Using the same offsets, the chance that a rounded coordinate changes is at most $\Delta/J$, hence the chance that any changes is at most $2d\Delta/J$. The norm of a difference of two contractions is at most two. This proves \eqref{ln:quad}.
+
+Thus for \eqref{ln:norm} it suffices to use $J\ge8d\Delta/\delta$ and tolerance $\delta/2$ with $S'_B$. For real algebraic input data these comparisons are algebraic, since each midpoint angle is a rational multiple of a turn. To test the weighted operator norm of a matrix $D_0$, conjugate by the diagonal matrix of square roots of the vertex masses, obtaining $D_1$. It remains to test positive semidefiniteness of $(\delta/2)^2I-D_1^*D_1$, for example by all principal minors.
+
+For rational vertex masses there is an entirely rational sufficient test for \eqref{ln:unjoined} with $\eta=0$. Use $J\ge16d\Delta/\delta$. At each product of midpoints approximate the displacement in each coordinate by a rational within $h/J$. The coordinates are algebraic, so this takes only a finite operation. Use the resulting rounded grid translations with their rational probabilities to define $T_B$ on fine cell constants, including zero outside $D$. The same coupling bounds the compressed error by $8d\Delta/J\le\delta/2$. Test for all unjoined $A,C$ and every $B$ that
+\[
+            \langle\mathcal I1_A,T_B\mathcal I1_C\rangle^2
+                     \le \delta^2\lambda(A)\lambda(C)/4 .
+\]
+Taking square roots and adding the error from rounding gives the assertion.
+
+The numbers of fine cells and angular boxes are respectively
+\[
+                (T/\tau)^{2d},\qquad (8/h)^d .
+\]
+At $r=r_0$ and $h=h_0$ they are
+\begin{equation}\label{ln:size}
+       \Delta^{2d} 2^{2d(4e+4b+4m+48)},\qquad
+                  2^{d(3e+4b+3m+45)} .
+\end{equation}
+For fixed $d$ these are polynomial in $\Delta,k,2^e$. Equality in the two scale bounds of \eqref{ln:range} increases the exponents inside the factors $2d$ and $d$ by $3a+b$ each. With at most $N_0$ vertices per fine cell the resulting conditional order bound is $N_0(T/\tau)^{2d}$.
+
+For example let $k=5$ and $e=386391$, using \cite[Theorem~1]{AT}. To see the periodic implication directly, restrict a periodic table to a uniformly translated square of area $2^{26}$. The cited integral lower bound $2^{-386365}$ concerns pairs with both endpoints in the square. Allowing every unit step from the square and averaging over translations gives the desired lower bound after division by its area. For $1\le d\le256$, $h=h_0$, $r=r_0$ and $\tau=2^{-20-4b}h^2$ we have
+\[
+         2d\log_2(T/\tau)\le512(7e+202)<2^{31}.
+\]
+With these parameters, error $1/50$ and at most $2^{2^{2^{64398}}}$ vertices per cell, the criterion would give fewer than $2^{2^{2^{64399}}}$ vertices, since $\lfloor e/6\rfloor=64398$. This implication presupposes a graph satisfying the local tests and a planar unit-distance realization.
+
+\begin{example}\label{ar:neargraph}
+Take one vertex of equal mass per fine cell. Join two cells if their closures contain a pair whose difference is $W(t)$ for some $t$. This finite graph satisfies \eqref{ln:norm} with error zero, taking $A_B=\mathcal I^*S_B\mathcal I$ and $R_B=0$. For each box a row has at most $(\Delta+2)^{2d}$ nonzero entries. In each coordinate the starting interval has length $\tau$ and the step ranges over an interval of length less than $\Delta\tau$. The cells at the ends of an edge are distinct since $\sqrt2\tau<1$. Their centres in each plane have distance within $\sqrt2\tau$ of one. The centre assignment itself need not give unit edges.
+\end{example}
+
+\subsection{Finite interpretation of the transfer}
+
+For rational or algebraic input and the sufficient tests just given, the transfer in Theorem~\ref{ln:main} uses only elementary finite arguments and limits available in $\mathrm{ACA}_0$. One can use the lower bound for each periodic grid table as the hypothesis, with no need to select a table attaining an infimum. In Lemma~\ref{ln:product} the pullback boundaries in a fixed square are segments on finitely many lines, each cutting at most the diagonal length from the square. A mesh of width $a$ loses at most the sum of the areas of the strips of width $4a$ about them. The averaging identities can also be obtained by finite meshes. Perturbations of positions or step vectors by at most $a$ in sup norm can change a cell label only in coordinate strips of half-width $a$ about the grid boundaries. Under uniform translation the union of these strips has probability at most $4da/r$ per endpoint. The translations and rotations range over bounded boxes, and the elementary bound $|U(t)-U(t')|\le |t-t'|$ gives the corresponding position errors. Thus the averages can be evaluated with arbitrarily small rational errors before taking $L$ large.
+
+In Lemma~\ref{ln:smooth} the Fourier calculation can first be made for trigonometric polynomials. In each coordinate of the enlarged torus, rescaled to period one, use convolution with
+\[
+                   F_N(t)=N^{-1}\left|\sum_{\ell=0}^{N-1}
+                                  \exp(2\pi\mathrm i\ell t)\right|^2.
+\]
+This has integral one by finite orthogonality and is at most $1/(4Na^2)$ at circle distance at least $a$ from zero, for $0<a<1/2$, by summing the geometric series. The product convolution approximates any of the bounded step functions in squared norm. Indeed outside the small shifts use the tail bound and inside use the volume of strips at the finitely many cell boundaries, by Jensen's inequality. Take $a$ small first and then $N$ large. Both the averaging operators and the projections are contractions. These arguments justify the estimates at the indicated finite inputs. They do not provide a search bound for a graph satisfying the local tests.
+
+\section{The mesh for an angular average}\label{ar:scale}
+
+The mesh of the spatial grid and the width of an angular arc have different roles. We quantify the loss from projecting a conditioned translation onto grid functions. The constants will be independent of the number of factors.
+
+Let $T\ge64d$, $D=[0,T)^{2d}$ and suppose $T/\tau$ is an integer. Use normalized volume. Write $P_\tau$ for orthogonal projection onto functions constant on the cubes of side $\tau$. For a product $B$ of angular intervals, $S_B$ averages translation by one unit in each plane with independent uniform angles in the intervals and zero extension outside $D$.
+
+\begin{theorem}\label{ar:loss}
+Suppose every angular interval has length between $H$ and one, with $0<H\le1$. Then
+\begin{equation}\label{ar:upper}
+       \|S_B-P_\tau S_B P_\tau\|_{2\to2}
+                    \le\min(2,128\sqrt\tau/H).
+\end{equation}
+If $0<\tau\le1$ and an interval of length $H$ has zero in its closure, then
+\begin{equation}\label{ar:lower}
+       \|S_B-P_\tau S_B P_\tau\|_{2\to2}
+                    \ge\frac1{32}\min(1,\sqrt\tau/H).
+\end{equation}
+\end{theorem}
+
+We first record two bounds for a single interval $J$ of length $L\le1$. Write $U(t)=(\cos t,\sin t)$ as above. For $\xi\in\mathbb R^2$ of norm $R>0$ set
+\[
+    m_J(\xi)=\frac1L\int_J\exp(\mathrm i\,\xi\cdot U(t))\,dt .
+\]
+Thus in this section the frequency includes the factor $2\pi$.
+
+\begin{lemma}\label{ar:mult}
+With $x=RL^2$ one has
+\begin{equation}\label{ar:defect}
+       |m_J(\xi)|\le\frac8{L\sqrt R},\qquad
+       1-|m_J(\xi)|^2\ge \frac1{270}
+                                \min(\pi^2,x^2/400).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Rotate the origin of angles to put $\xi\cdot U(t)=R\cos t$.
+For $R\ge1$ the part with $|\sin t|<R^{-1/2}$ has length at most $\pi/\sqrt R$. Indeed on an interval of length $\pi$ its length is $2\arcsin(R^{-1/2})$. The rest consists of at most two intervals of monotonicity of the derivative, since $L<\pi/2$. On each, integration by parts with the reciprocal derivative gives at most $2/\sqrt R$ for the absolute integral. For $R\le1$ the first assertion follows from $|m_J|\le1$.
+
+One end quarter of $J$ has distance at least $L/4$ from all multiples of $\pi$. On it $|\sin t|\ge L/5$ and its maximum is at most $9/4$ times its minimum by the Lipschitz bound one. The map $t\mapsto R\cos t$ on this quarter has interval image of length $b\ge x/20$. The image of normalized measure on all of $J$ dominates $1/9$ of uniform probability on that image interval. By minimizing the mean square distance of $\exp(\mathrm i R\cos t)$ to a complex constant,
+\[
+    1-|m_J|^2\ge\frac19
+                    \left(1-\left|\frac{\sin(b/2)}{b/2}\right|^2\right).
+\]
+For $b\le\pi$ the parenthesis is the mean of $1-\cos(v-w)$ for independent uniform $v,w$ on the image interval. It is at least $b^2/(3\pi^2)$ by $1-\cos z\ge2z^2/\pi^2$ on $[-\pi,\pi]$. For $b\ge\pi$ it is at least $1-4/\pi^2$. This proves \eqref{ar:defect}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ar:loss}]
+Use a torus of side $4T$ in each coordinate containing $D$ well inside a fundamental cube. Extension by zero and restriction commute with its cell projections at the boundary of $D$, so the upper estimate on the torus suffices. We may assume $\tau\le H^2/16$, since otherwise the bound two follows by contraction.
+
+First work in one plane. Use $P$ for its grid projection and $A$ for the torus average on an interval $J$ of length $L\ge H$. The square error on a cell is the integral of the squared difference over pairs in that cell, divided by twice its area. Thus
+\[
+ \|(1-P)g\|_2^2
+    \le\frac{1}{2\tau^2}\int_{[-\tau,\tau]^2}
+                      \|g(\cdot+v)-g\|_2^2\,dv .
+\]
+The Fourier multiplier of the right hand quadratic form is bounded by
+\[
+                  M(R)=\min(8,2\tau^2R^2/3).
+\]
+Indeed the squared difference multiplier is at most both four and $|\xi\cdot v|^2$. We claim
+\begin{equation}\label{ar:onefactor}
+ \|(1-P)Ag\|_2^2
+          \le 2^{13}\frac{\tau}{H^2}(\|g\|_2^2-\|Ag\|_2^2).
+\end{equation}
+At $R=0$ both sides vanish on the constant mode. For $0<RL^2\le20\pi$, \eqref{ar:defect} gives
+\[
+ \frac{M(R)|m_J|^2}{1-|m_J|^2}
+       \le72000\frac{\tau^2}{L^4}\le4500\frac{\tau}{H^2}.
+\]
+For $RL^2\ge20\pi$ use $M(R)\le3\tau R$, $1-|m_J|^2\ge1/30$ and $|m_J|^2\le64/(RL^2)$. The quotient is at most $5760\tau/H^2$. This proves \eqref{ar:onefactor} by Parseval.
+
+On the product write $A_j,P_j$ for the operators acting in just the $j$th plane. Set $A=A_1\cdots A_d$ and $P=P_1\cdots P_d$. Since $1-P\le\sum_j(1-P_j)$ in the sense of quadratic forms,
+\[
+ \|(1-P)Ag\|_2^2
+ \le\sum_j\left\|(1-P_j)A_j
+                    \left(\prod_{i\ne j}A_i\right)g\right\|_2^2.
+\]
+Apply \eqref{ar:onefactor} to each term. At any frequency put $a_i=|m_{J_i}(\xi_i)|^2$. The resulting sum of Fourier multipliers, apart from $2^{13}\tau/H^2$, is
+\[
+             \sum_j(1-a_j)\prod_{i\ne j}a_i\le1,
+\]
+by expanding $\prod_i(a_i+(1-a_i))$. The same estimate holds for $A^*$ since reflection adds $\pi$ to the intervals. Finally
+\[
+                 A-PAP=(1-P)A+PA(1-P)
+\]
+has orthogonal output components. Use the adjoint estimate for the second. This gives \eqref{ar:upper}.
+
+For the lower bound place the indicated interval first. Write $R=2\pi/\tau$. The unit vector $g(x)=\exp(\mathrm i R x_1)$ on $D$ has $P_\tau g=0$. On the box $[1,T-1)^{2d}$, of relative volume at least $15/16$, the norm of $S_Bg$ pointwise is
+\[
+           H^{-1}\left|\int_{J_1}
+              \exp\big(-\mathrm i R(1-\cos t)\big)\,dt\right|.
+\]
+Use of complex functions leaves the real operator norm unchanged by splitting into real and imaginary parts. Write $J_1$ as two intervals adjoining zero, one possibly empty. If $R(1-\cos t)\le\pi/3$ everywhere, the real part gives at least $1/2$ after normalization.
+
+Otherwise take the negative imaginary part. On either interval the substitution $v=R(1-\cos t)$ gives the integral
+\[
+              \int_0^b\sin v\,w(v)\,dv,\qquad
+                  w(v)=\frac1{\sqrt{v(2R-v)}},\quad b\le R .
+\]
+It is nonnegative by pairing successive half-periods, since $w$ decreases. For the interval on which $b\ge\pi/3$, the first positive half-period, less any portion of the next negative one, contributes at least
+\[
+       \frac14\int_0^{\pi/3}\sin v\,w(v)\,dv
+          \ge\frac1{8\sqrt{2\pi R/3}}=\frac{\sqrt{3\tau}}{16\pi}.
+\]
+Indeed if the negative part occurs, on the paired portion of $[0,\pi/3]$ we have $w(v+\pi)/w(v)\le1/\sqrt2$. The later pairs also contribute nonnegatively. This proves \eqref{ar:lower} since $\sqrt{15/16}\sqrt3/(16\pi)>1/32$.
+\end{proof}
+
+\begin{corollary}\label{ar:coarsen}
+Suppose a balanced assignment to cells of side $\tau'$ is coarsened to side $\tau$, with $\tau/\tau'$ integral. Denote the two averaging maps by $\mathcal I_{\tau'},\mathcal I_\tau$. For every box of arcs of lengths at least $H$ and at most one,
+\[
+ \|\mathcal I_{\tau'}^*S_B\mathcal I_{\tau'}
+             -\mathcal I_\tau^*S_B\mathcal I_\tau\|_{2\to2}
+                         \le128\sqrt\tau/H .
+\]
+In particular if $\tau\le2^{-18}k^{-4}H^2$, the cost of this change in the norm test is at most $1/(4k^2)$.
+\end{corollary}
+
+\begin{proof}
+Use $\mathcal I_\tau=P_\tau\mathcal I_{\tau'}$ and contract on both sides in \eqref{ar:upper}.
+\end{proof}
+
+\section{An affine coordinate of a planar realization}\label{ar:vertical}
+
+We now impose an exact unit-distance realization $\phi=(X,Y):V\to\mathbb R^2$. Several vertices may have the same image. Use $T\ge64d$ and a balanced assignment of mesh $\tau$, with $T/\tau$ integral. In each plane take a finite partition of the circle into intervals of positive length at most $H$, testing all product boxes $B$. Write $x_{v,j}$ for the lower left corner of the square assigned to $v$ in plane $j$.
+
+\begin{theorem}\label{ar:affine}
+Let $M\ge1$ and
+\[
+ \tau\le2^{-80}M^{-8},\qquad H\le 2^{-38}M^{-4}\sqrt\tau,
+        \qquad \beta=2^{-28}M^{-3}\sqrt\tau .
+\]
+Fix $b\in\mathbb R$ and $a_j\in\mathbb R^2$, with
+$\sum_j|a_j|\le M$ and $\max_j|a_j|\ge1/M$. Suppose
+\begin{equation}\label{ar:near}
+   \ell(v)=b+\sum_j a_j\cdot x_{v,j},\qquad
+      \lambda\{v:|Y(v)-\ell(v)|\le\beta\}\ge127/128 .
+\end{equation}
+For some $B$ there are unjoined sets $A,C$ such that
+\[
+      \langle\mathcal I1_A,S_B\mathcal I1_C\rangle
+                    >\tfrac13\sqrt{\lambda(A)\lambda(C)}
+                            +\beta/1280 .
+\]
+There is no hypothesis on $X$. If all $a_j=0$, the result holds with $1/4$ in place of $1/3$.
+\end{theorem}
+
+In particular one may take $M=1$ and $\ell(v)$ equal to the second coordinate in any one plane. If the realization lies in the assigned squares in that plane, \eqref{ar:near} holds because $\tau\le\beta$. In this case the operator comparison in Theorem~\ref{ln:main} is impossible at every $\delta\le1/3$. This includes the whole range $\delta<1/k$ for $k\ge3$.
+
+At vertical separation near $\sin t$, a unit edge has horizontal separation close to $\pm\cos t$. Measuring the horizontal position modulo $\tau$, two parts of a narrow band of angles require opposite correlations of a single binary function. We first show that a grid function cannot sustain the resulting oscillation. For general $\ell$ we choose the frequency so that one component of the oscillation still shifts a Fourier variable by an integral number of grid periods.
+
+\begin{lemma}\label{ar:alias}
+Let $u$ be a unit vector in the first plane, $\rho=|u|_\infty$ and $U_u(t)=u\cos t+u^\perp\sin t$ where $u^\perp$ is the positive right-angle turn of $u$. Let $S_t$ be translation by $U_u(t)$ in this plane with fixed independent arc averages in the other planes. If $F$ is constant on the cells with $\|F\|_2\le1$, $0<L\le1$ and $n$ is a nonzero integer, then
+\begin{equation}\label{ar:vanish}
+ \left|\frac1L\int_0^L
+       \exp(2\pi\mathrm i n\cos t/(\rho\tau))
+                   \langle F,S_tF\rangle\,dt\right|
+                   \le16\sqrt\tau/L .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the torus of side $4T$ as in Theorem~\ref{ar:loss}, scale the zero extension to preserve the norm and correlations. Use a coordinate of $u$ with absolute value $\rho$. Group its Fourier indices modulo $M_0=4T/\tau$. For a representative $a$ with $-M_0/2\le a<M_0/2$, put $\theta=a/M_0$. The indices $a+jM_0$, $j\in\mathbb Z$, have frequencies $2\pi(\theta+j)/\tau$. For fixed indices in the remaining variables the squared Fourier coefficients in this group are proportional to
+\[
+                  p_j=\left|\frac{\sin(\pi(\theta+j))}
+                                    {\pi(\theta+j)}\right|^2,
+                   \qquad\sum_jp_j=1 .
+\]
+Use the limiting value one at zero. This follows by integrating on intervals of length $\tau$, since the endpoint phases depend only on $a$. The sum identity follows by Parseval for $s\mapsto\exp(2\pi\mathrm i\theta s)$ on $[0,1]$.
+
+The extra phase in \eqref{ar:vanish} adds $2\pi n u/(\rho\tau)$ to the planar frequency. In the chosen variable this adds $2\pi n'/\tau$ with $n'=\pm n$. If $j\ne-n'$ the new frequency has norm at least $\pi/\tau$, so the sum of absolute contributions with weights $p_j$ over these indices is at most $8\sqrt\tau/L$ by Lemma~\ref{ar:mult}. The other planes contribute factors of modulus at most one. For $j=-n'$ the weight is at most $4\theta^2$, zero if $\theta=0$. For $\theta\ne0$ the weighted contribution is at most
+\[
+            4\theta^2\frac{8\sqrt\tau}{L\sqrt{2\pi|\theta|}}
+                      \le8\sqrt\tau/L .
+\]
+Sum over the groups using the norm bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ar:affine}]
+Assume first that $A_0=|a_1|\ge1/M$, after relabelling. Choose $u$ with $u^\perp=a_1/A_0$. In each other plane choose a fixed arc containing in its closure a direction perpendicular to $a_j$, using any arc if $a_j=0$. Let $S_t$ be as in Lemma~\ref{ar:alias} with these choices and let $B(t)$ be the box obtained by using the arc containing $U_u(t)$ in the first plane. Put
+\[
+       R_0=\frac{1}{\tau A_0^2\rho},\qquad
+       f(t)=1+A_0^2(\cos t-1),\qquad L=2^{16}\sqrt\tau .
+\]
+Write $\operatorname{av}$ for the mean on $[0,L]$ and $\|s\|_{\mathbb T}$ for distance to the nearest integer. With $b_0=1/128$ let
+\[
+          w(s)=(1-\|s\|_{\mathbb T}/b_0)_+,\qquad
+          w_j(t)=w(R_0 f(t)-j/2)\quad(j=0,1).
+\]
+The Fourier coefficients of $w$ are $b_0(\sin(\pi n b_0)/(\pi n b_0))^2$, by convolution, and sum to one. Each nonzero frequency on substitution has the phase in \eqref{ar:vanish} up to a constant. Lemma~\ref{ar:mult} gives
+\[
+           \operatorname{av}(w_0+w_1)\ge 2b_0-16\sqrt\tau/L>1/80 .
+\]
+For every real cell function $F$ with $|F|\le1$ one has
+\begin{equation}\label{ar:small}
+   \left|\operatorname{av}\left((w_0-w_1)(t)
+                  \langle F,S_{B(t)}F\rangle\right)\right|<1/800.
+\end{equation}
+In fact for $S_t$ in place of $S_{B(t)}$ this expression is at most $32\sqrt\tau/L$ by Lemma~\ref{ar:alias}, since the constant terms cancel. On each complete arc in $[0,L]$ the replacement averages the correlation on the arc, or equivalently averages the weight. The change on all complete arcs costs at most $2LH/(b_0\rho\tau)$ in the mean since $R_0|f'(t)|\le L/(\rho\tau)$. The end arcs cost at most $4H/L$. The sum of the three bounds is less than $1/800$.
+
+Suppose now that \eqref{ln:unjoined} holds with $\delta=1/3$ and $\eta=\beta/1280$. Read $p(v)=R_0X(v)$ modulo one. Divide the circle of phases into two half-circles, giving a sign $c(v)=\pm1$ according to the half containing $p(v)$. By averaging the cut location choose it so that the vertices within $1/64$ of either endpoint have mass at most $1/16$. Set $F=\mathcal I c$.
+
+Fix $t\in[0,L]$ with $w_j(t)>0$. Consider the measure on vertex pairs with entries
+\[
+         \Gamma(v,v')=\lambda(v)(\mathcal I^*S_{B(t)}\mathcal I)_{vv'} .
+\]
+Its marginals are bounded by $\lambda$ and its mass is at least $1-2d/T\ge31/32$. Indeed sample a point in $D$, make the indicated random translation, discard exits, and draw vertices independently from the two conditional laws on their cells. The lower corner differences in a plane differ from its selected displacement by at most $\sqrt2\,\tau$. Consequently
+\[
+      |\ell(v')-\ell(v)-A_0\sin t|\le M(H+\sqrt2\,\tau)
+            \qquad\text{on the support of }\Gamma .
+\]
+Partition the real line of values of $\ell$ into intervals of length $\beta$ with a uniform random origin modulo $\beta$. Match these intervals to their translates by $A_0\sin t$ at the second endpoint. For some origin the mass on unmatched pairs is at most
+\[
+                      M(H+\sqrt2\,\tau)/\beta<1/128 .
+\]
+
+Call the vertices satisfying the inequality inside \eqref{ar:near} good. For any good vertices in matched intervals,
+\[
+              |Y(v')-Y(v)-A_0\sin t|\le3\beta .
+\]
+On $|y|\le ML+3\beta$ the derivative of $\sqrt{1-y^2}$ has modulus at most $2ML$. Also
+\[
+     1-A_0^2\sin^2t-f(t)^2=A_0^2(1-A_0^2)(1-\cos t)^2 .
+\]
+Both $f(t)$ and $\sqrt{1-A_0^2\sin^2t}$ exceed $1/2$. Thus for each unit edge between these vertices
+\[
+ \begin{aligned}
+   R_0\big||X(v')-X(v)|-f(t)\big|
+    &\le 6R_0 ML\beta+\frac{|1-A_0^2|L^4}{4\rho\tau}\\
+    &\le 12\cdot 2^{-12}+2^{-16}<1/128 .
+ \end{aligned}
+\]
+Since $j/2$ equals its negative modulo one and $w_j(t)>0$, the phase difference is within $1/64$ of $j/2$ modulo one. Hence when the first vertex avoids the cut margins, a unit edge requires $c(v')=(-1)^j c(v)$.
+
+Number the intervals of the starting partition consecutively and retain their numbers at the second end. Group numbers by residue modulo $\lceil4/\beta\rceil$. Good vertices in different intervals of the same residue, one at either end, have vertical separation at least $4-ML-3\beta>1$. Thus for each residue and each starting sign the following sets are unjoined. Take the good starting vertices of that sign outside the cut margins and the good ending vertices of the wrong sign, all in that residue. The starting sets are disjoint, as are the ending sets. By \eqref{ln:unjoined} and Cauchy--Schwarz the total mass on these tested pairs is at most
+\[
+                   1/3+2\lceil4/\beta\rceil\eta\le1/3+1/128 .
+\]
+With the cut margins, two exceptional sets of vertices and unmatched intervals, the mass of pairs with $c(v')\ne(-1)^j c(v)$ is at most $1/3+1/16+4/128$. It follows that
+\[
+    (-1)^j\langle F,S_{B(t)}F\rangle
+           \ge31/32-2(1/3+1/16+4/128)>1/10 .
+\]
+Multiply by $w_j(t)$, sum over $j$ and average. The result exceeds $1/800$, contradicting \eqref{ar:small}.
+
+Finally suppose all $a_j=0$. At good vertices $|Y-b|\le\beta$, so a unit edge between good vertices has horizontal separation within $4\beta^2$ of one. Give signs by the two half-circles for $X(v)/2$ modulo one. Choose the cut by averaging so that the vertices within $1/256$ of either endpoint have mass at most $1/64$. A good edge starting away from these margins must change sign. If \eqref{ln:unjoined} holds with $\delta=1/4$ and the same $\eta$, summing the two tests puts mass at most $1/4+2\eta+1/64+2/128$ on equal signs for each box. Average boxes by their angular volumes, and reduce every displacement modulo the periods of $D$ at an additional cost at most $2d/T\le1/32$. The result is strictly below $1/3$.
+
+In each plane take a common starting point, uniform modulo the periods, and its two translates by a random uniform unit direction and that direction turned through $\pi/3$. Make the choices independently across planes. Draw vertices independently conditional on the three resulting cells. Each pair has the preceding periodic product law, since every directed side is a uniform unit direction independent of its starting point. This would give probability below $1/3$ of equal signs for each pair, impossible for three binary signs.
+\end{proof}
+
+\section{Arbitrary assignments to squares}\label{ar:arb}
+
+The following obstruction requires no hypothesis on the two coordinates of the realization. We start with one plane.
+
+Let $N$ be an even integer at least $2^{20}$, let $T\ge4$ be an integer and set $\tau=1/N$. Partition $D=[0,T)^2$ into half-open squares of side $\tau$, indexed by their lower left corners in units of $\tau$. Equip $D$ with $dx/T^2$. Each square has mass
+\[
+                        q=(NT)^{-2}.
+\]
+Let $\mathcal B$ be a family of arcs of positive length at most $\pi/(4N)$ whose closures cover the circle. With the angle in radians put $U(t)=(\cos t,\sin t)$ and
+\[
+ S_Bg(x)=\frac1{|B|}\int_B g(x+U(t))\,dt \qquad (B\in\mathcal B),
+\]
+extending $g$ by zero off $D$. A finite graph $G=(V,E)$ has a positive probability $\lambda$ on its vertices. Assign the vertices to squares so that the set $V_Q$ assigned to each square $Q$ has mass $q$. Write $\mathcal I f$ for the step function equal on $Q$ to the conditional mean of $f$ on $V_Q$. Two sets are \emph{unjoined} if there is no edge with one endpoint in each set. The sets need not be disjoint.
+
+\begin{theorem}\label{lc:main}
+Suppose there is a map $\phi:V\to\mathbb R^2$ satisfying $|\phi(v)-\phi(w)|=1$ on every edge. For some $B\in\mathcal B$, distinct squares $Q,Q'$ and unjoined sets $A\subseteq V_Q$, $C\subseteq V_{Q'}$, one has
+\begin{equation}\label{lc:bad}
+ \langle \mathcal I1_A,S_B\mathcal I1_C\rangle
+                 >\delta\sqrt{\lambda(A)\lambda(C)}+\eta q .
+\end{equation}
+Either pair $(\delta,\eta)=(1/32,2^{-14})$ or $(1/50,2^{-12})$ is allowed. The map $\phi$ can identify nonadjacent vertices and can be unrelated to the square assignment.
+\end{theorem}
+
+\begin{corollary}\label{lc:op}
+For any $k\ge4$ it is impossible to choose, on every arc $B$, a real matrix $A_B$ supported on the ordered edges of $G$ and an entrywise nonnegative matrix $R_B$ with
+\begin{equation}\label{lc:optest}
+        \|\mathcal I^*S_B\mathcal I+R_B-A_B\|_{2\to2}
+                               \le 1/(2k^2)
+\end{equation}
+on $L^2(V,\lambda)$. This holds in particular for the $8N$ equal arcs starting at zero. For $k=5$ even the inequalities on unjoined sets with an additive allowance of $2^{-12}q$ per test cannot all hold.
+\end{corollary}
+\begin{proof}
+On unjoined sets the pairing with $A_B$ vanishes. The pairing with $R_B$ is nonnegative. Apply Cauchy--Schwarz to \eqref{lc:optest} and use Theorem~\ref{lc:main}.
+\end{proof}
+
+The obstruction uses no algebraic hypothesis, no bound on the size of a fibre and no assumption about measurable colourings. The chromatic number enters the corollary only through the proposed error. In particular, the theorem concerns a specific condition for realizing the comparison, independently of any conditional deduction of a chromatic bound from that condition.
+
+\section{Large atoms from unjoined sets}
+
+For two finitely supported probability measures $\mu,\nu$ in the plane, say that they are $\rho$-linked if
+\begin{equation}\label{lc:link}
+            \mu(A)\nu(C)\le\rho^2
+ \quad\text{whenever}\quad |x-y|\ne1\quad(x\in A,\ y\in C).
+\end{equation}
+An atom is called large if its mass is at least $1/4$.
+
+\subsection{A partition in dimension three}
+
+We give the elementary three-dimensional case of the Yao--Yao partition argument \cite{YY,Lehec} with the boundary convention needed for atoms.
+
+\begin{lemma}\label{lc:cones}
+Let $\sigma$ be a finitely supported probability measure in $\mathbb R^3$ and let $\mathcal L$ be a finite family of affine functionals there. There is a point $o$ and there are eight sets $P_i$ of atoms of $\sigma$, each of mass at least $1/9$, such that for each $L\in\mathcal L$ with $L(o)\ne0$ some $P_i$ is disjoint from $\{L=0\}$.
+\end{lemma}
+\begin{proof}
+First consider a probability with bounded density supported in a rectangular box, positive almost everywhere in the box. Use coordinates $X,Y,Z$. Split at the median $X_0$ of $X$. On the two halves choose a common slope $\alpha$ so that the two conditional medians of $Y-\alpha(X-X_0)$ coincide at $Y_0$. Indeed each median is continuous in the slope, the two move strictly in opposite directions and their limits as $\alpha$ goes to either infinity are opposite infinities. Here and below, restrictions to the successive sides of cuts have convex support with nonempty interior. A nonconstant linear projection has a unique median in the interior of its range. Continuity follows by uniform perturbation on the bounded support. Strict motion follows because the cutting plane at the median meets the interior, where the increment has a strict sign. The limits follow by discarding a strip about the cutting plane of arbitrarily small mass.
+
+Write $u=X-X_0$ and $v=Y-\alpha u-Y_0$. In each of the two $u$-halves, for a fixed $\beta$ vary $\gamma$ until the medians of
+\[
+                           Z-\beta u-\gamma v
+\]
+on the two $v$-halves coincide. The same argument gives a unique slope $\gamma_\pm(\beta)$ on each $u$-half. It depends continuously on $\beta$, by bracketing the root by slopes on either side. The common median lies between the two values at $\gamma=0$. As $\beta$ tends to either infinity these bounds in the two $u$-halves tend to opposite infinities. Thus some $\beta$ makes both common medians equal to a single $Z_0$. Splitting by the sign of $w=Z-\beta u-\gamma_\pm v-Z_0$ gives eight closed cones each of mass $1/8$, with common vertex $o=(X_0,Y_0,Z_0)$. Boundaries have zero mass.
+
+On one of these cones an affine functional with linear part $(a,b,c)$ is at least its value at $o$. Indeed its increment is
+\[
+         (a+b\alpha+c\beta)u+(b+c\gamma_\pm)v+cw .
+\]
+Choose the signs of $u,v,w$ in this order to make all terms nonnegative. Apply the same argument to the negative functional for the reverse inequality. In particular $o$ lies in the box, by the coordinate functionals.
+
+For $0<t<1$ spread each atom of $\sigma$ uniformly over the cube of radius $t$ in the maximum norm centred at it. Add a uniform component of mass $t$ on a fixed larger box, scaling the spread measure by $1-t$. Along a sequence $t\downarrow0$ the vertices of the resulting partitions converge to some $o$, by boundedness and passage to a subsequence. For every $L\in\mathcal L$ with $L(o)\ne0$, one of the eight cones at each sufficiently small $t$ in this sequence satisfies $|L|\ge |L(o)|/2$ throughout. Since there are finitely many functionals, choose one such $t$ small enough that variation from an atom to any point of its cube is less than $|L(o)|/2$ for every such $L$. Take for $P_i$ the atoms whose cubes meet the $i$th cone. Each set has mass at least $(1/8-t)/(1-t)\ge1/9$ for small enough $t$. All atoms of a set obtained from a cone as above avoid the corresponding plane.
+\end{proof}
+
+\begin{lemma}\label{lc:heavy}
+If $\mu$ and $\nu$ are $1/16$-linked then at least one of them has a large atom.
+\end{lemma}
+\begin{proof}
+Lift $x$ to $(x,|x|^2)$ and apply Lemma~\ref{lc:cones} to the lift of $\mu$ and the functionals
+\[
+ L_y(X,Z)=Z-2y\cdot X+|y|^2-1,\qquad y\in\operatorname{supp}\nu .
+\]
+Their zero sets on the lift correspond to unit distance. For each $P_i$ the $\nu$-mass of points having no unit neighbour among the corresponding atoms of $\mu$ is at most $9/256$ by \eqref{lc:link}. It follows that
+\[
+      \nu(C)\ge1-72/256,\qquad C=\{y:L_y(o)=0\}.
+\]
+The locus $C$ is therefore a circle, possibly reduced to a point.
+
+Suppose both measures have no large atom. Except for the centre of $C$, each $x$ has at most two unit neighbours on $C$, of total $\nu$-mass at most $1/2$. Select each atom of $\nu$ on $C$ independently with probability $1/3$, obtaining a set $C'$. Take $A$ to consist of all atoms of $\mu$ other than the centre with no unit neighbour in $C'$. For every such candidate $x$ and every nonneighbour $y$ on $C$ the probability of $x\in A,\ y\in C'$ is at least $(1/3)(2/3)^2$. Hence
+\[
+    \mathbb E\,\mu(A)\nu(C')
+       \ge \tfrac34(1-72/256-1/2)\tfrac4{27}>1/256 ,
+\]
+contradicting \eqref{lc:link}.
+\end{proof}
+
+\begin{lemma}\label{lc:triangle}
+Suppose three finitely supported planar probability measures are pairwise $2/9$-linked and one pair is $1/16$-linked. Each has a large atom. Any choice of one large atom from each gives a unit equilateral triangle.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lc:heavy} choose a large atom $x$ in a member of the more strongly linked pair. Write $\mu$ for the other member and $\nu$ for the third measure. On the unit circle $C$ about $x$ we have
+\[
+             \mu(C)\ge1-4/256,\qquad \nu(C)\ge1-4(2/9)^2
+\]
+by testing $\{x\}$ against the complement. If $\mu$ had no large atom, select its atoms on $C$ independently with probability $1/3$ and use the atoms of $\nu$ on $C$ avoiding that selection at distance one. Each point of $C$ has at most two unit neighbours in $C$. As in the preceding proof the expected product of the two masses is at least
+\[
+     \bigl(1-4(2/9)^2\bigr)(1-4/256-1/2)\tfrac4{27}>(2/9)^2 .
+\]
+Thus $\mu$ also has a large atom. Two large atoms from different measures must be at distance one, since $1/16>(2/9)^2$. Testing the two large atoms separately now puts at least $1-8(2/9)^2>1/2$ of $\nu$ on the intersection of their unit circles. This intersection has at most two points, proving the claim.
+\end{proof}
+
+\section{A sequence of triangles in the square grid}
+
+For $z=(z_1,z_2)\in\mathbb R^2$ let
+\[
+           H(z)=(1-|z_1|)_+(1-|z_2|)_+,\qquad
+           w_B(v)=\frac1{|B|}\int_B H(v-NU(t))\,dt .
+\]
+We use integer displacements $v$ of square indices. The function $H$ is $1$-Lipschitz for the sum norm.
+
+\begin{lemma}\label{lc:weights}
+There exist $F,G\in\mathbb Z^2$ with $0\le F_i,G_i\le N$, such that, writing $e_2=(0,1)$, the following bounds hold. For each listed $v$ use any $B$ containing the direction of $v$ in its closure.
+\begin{align}
+ w_B(v)&\ge3/5  &&(v=F,\ F-e_2,\ Ne_2),\label{lc:ax}\\
+ w_B(v)&\ge1/7  &&(v=G,\ G-e_2,\ G-F,\ G-F-e_2).\label{lc:diag}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put $c=\sqrt3/2$. Choose $m\in\{0,15\}$ and an integer $j$ such that
+\[
+            |j-cN-1/2-m/2|\le1/4 .
+\]
+The two choices of $m$ give the two translates of the integers by multiples of $1/2$. Take $l=0$ for $m=0$ and $l=-13$ otherwise, so $|l+cm|<1/100$, since $(1299/100)^2<675/4<13^2$. Put
+\[
+                       F=(N,m),\qquad G=(N/2+l,j).
+\]
+All four coordinates have the asserted range.
+
+Let $u=v/|v|$, $a=|v|-N$. Under the uniform measure on $B$, the variable $x=N(t-\arg v)$ is uniform on an interval of length at most $\pi/4$ whose closure contains zero, with angles unwrapped there. Writing $u^\perp$ for a positive right-angle turn, we have
+\[
+              |v-NU(t)-(a u-xu^\perp)|\le x^2/(2N).
+\]
+Take the reference direction $u_0$ to be the corresponding positive coordinate direction in \eqref{lc:ax}, and $(\pm1/2,c)$ in \eqref{lc:diag}, with sign given by the first coordinate of $v$. In every case $\Delta=v-Nu_0$ has norm below $32$, whence $|u-u_0|\le64/N$. In \eqref{lc:ax} we have $0\le a\le225/N$. In \eqref{lc:diag},
+\[
+        |u_0\cdot\Delta|\le 1/200+3c/4 .
+\]
+Indeed the second-coordinate error is $m/2+s$ for the positive sign and $-m/2+s$ for the negative sign, with $|s|\le3/4$ in both cases, while the first-coordinate error is $l$. The identity
+\[
+             a-u_0\cdot\Delta=(|\Delta|^2-a^2)/(2N)
+\]
+now gives $|a|\le2/3$, using $6/7<c<7/8$. It follows from the Lipschitz bound that in the axial case $H(v-NU(t))$ differs from $1-|x|$ by less than $1/512$, and in the diagonal case from $H(a u_0-xu_0^\perp)$ by less than $1/512$. In both estimates the error is at most $2(225+128+1)/N$.
+
+For the diagonal case we claim
+\begin{equation}\label{lc:tent}
+                   H(a u_0-xu_0^\perp)\ge 1/4-x^2/2
+                     \qquad (|a|\le2/3).
+\end{equation}
+It suffices to treat $y=|x|\le 1/\sqrt2$ and $a=\pm2/3$, since the product of the two nonnegative tent functions is log-concave in $a$ on its support. By reflection the two endpoint values are
+\[
+  (2/3-cy)(1-2c/3+y/2),\qquad
+  (1-|1/3-cy|)(1-2c/3-y/2).
+\]
+For the first value use $(2/3-7y/8)(5/12+y/2)$. For the second use $(2/3+6y/7)(5/12-y/2)$ when $cy\le1/3$, and $(4/3-7y/8)(5/12-y/2)$ otherwise. All factors used are nonnegative in their ranges. After subtracting $1/4-y^2/2$, the lower bounds become
+\[
+    \frac1{36}-\frac{y}{32}+\frac{y^2}{16},\qquad
+    \frac1{36}+\frac{y}{42}+\frac{y^2}{14},\qquad
+    \frac{11}{36}-\frac{33y}{32}+\frac{15y^2}{16}.
+\]
+The first and last quadratics have negative discriminant and the middle one has positive coefficients. This proves \eqref{lc:tent}. The means of $|x|$ and $x^2$ are at most $\pi/8$ and $\pi^2/48$, respectively. Thus \eqref{lc:ax} and \eqref{lc:diag} follow from
+\[
+    1-\pi/8-1/512>3/5,\qquad 1/4-\pi^2/96-1/512>1/7 .
+\]
+Here and below use $\pi<22/7$, obtained by integrating $x^4(1-x)^4/(1+x^2)$ from zero to one to give $22/7-\pi>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lc:main}]
+Assume the reverse weak inequality in \eqref{lc:bad} for every allowed test. Write $\mu_Q$ for the pushforward under $\phi$ of the conditional law on $V_Q$. If $Q'=Q+v$ in square indices, choose sets of atoms in $\mu_Q,\mu_{Q'}$ avoiding unit distance across the two sets and take their preimages $A,C$ within the respective squares. Put $z=\sqrt{\lambda(A)\lambda(C)}/q$. The two conditional means are constant on their squares. Computing the area of overlap under translation gives
+\[
+      \langle \mathcal I1_A,S_B\mathcal I1_C\rangle
+                        =q w_B(v)z^2,\qquad w_B(v)z^2\le\delta z+\eta .
+\]
+For either pair of errors in the theorem,
+\[
+      (3/5)(1/16)^2>\delta/16+\eta,\qquad
+      (1/7)(2/9)^2>2\delta/9+\eta .
+\]
+These quadratic inequalities with positive leading coefficients show that displacements in \eqref{lc:ax} give $1/16$-linked measures, and those in \eqref{lc:diag} give $2/9$-linked measures. The resulting relations are symmetric.
+
+Put $P_0=(N,N)$ and $P_r=P_0+r e_2$. For $P=P_r$, $0\le r<N$, use the four triples
+\begin{equation}\label{lc:list}
+\begin{aligned}
+     &(P,\ P+F,\ P+G),\\
+     &(P+e_2,\ P+F,\ P+G),\\
+     &(P+e_2,\ P+F+e_2,\ P+G),\\
+     &(P+e_2,\ P+F+e_2,\ P+G+e_2).
+\end{aligned}
+\end{equation}
+All indices lie in $D$ in square units. The first two indices of each triple have displacement $F$ or $F-e_2$, and the remaining two displacements occur in \eqref{lc:diag}. Lemma~\ref{lc:triangle} supplies a large atom in each square occurring in the list. Fix one such atom per square. Their images in the plane form unit equilateral triangles on every triple.
+
+Normalize the first two points of the first triangle to $0,1$ in $\mathbb C$ and the third to $\omega=\exp(\pi\mathrm i/3)$ by a Euclidean isometry. All subsequent points belong to $\mathbb Z+\mathbb Z\omega$. Consecutive triangles share an edge and the only possible third points are obtained by turning that edge through $\pm\pi/3$. This remains valid if a triangle is repeated or folded back. The unit vectors of this lattice are precisely
+\[
+                     \pm1,\quad\pm\omega,\quad\pm(\omega-1)
+\]
+by the norm form $a^2+ab+b^2$. Hence $a+b\omega\mapsto a+2b\bmod3$ gives three different colours on each triangle. When a single entry is changed in \eqref{lc:list}, its colour stays the same. The last triple for $P_r$ is the first for $P_{r+1}$. We conclude that $P_0$ and $P_N$ have representatives of the same colour. Their displacement $Ne_2$ occurs in \eqref{lc:ax}, so their large atoms are at unit distance by \eqref{lc:link}. This contradicts the lattice colouring.
+\end{proof}
+
+\section{Products of real planes}
+
+We now use $D=[0,T)^{2d}$ with normalized volume, fine cubes of side $1/N$ and mass $q=(NT)^{-2d}$, and the product of $d$ independent arc translations. Each factor may have its own covering family of arcs, and all products are tested. We retain the planar realization $\phi:V\to\mathbb R^2$, unrelated to any of the $d$ coordinates.
+
+\begin{theorem}\label{lc:product}
+For even $N\ge2^{84}$, the conclusion \eqref{lc:bad} holds with parameters in any row of the table
+\[
+ \begin{array}{c|c|cc}
+ d & \text{maximum arc length in each factor}&\delta&\eta\\ \hline
+ 1 & \pi/(4N)&1/18&2^{-14}\\
+ 2 & \pi/(4N)&1/32&2^{-14}\\
+ 3 & \pi/(4N)&1/50&2^{-16}
+ \end{array} .
+\]
+It also holds for every $d\ge1$, with $\delta=1/32$, $\eta=2^{-14}$ and maximum arc length $1/(100dN)$, provided $N\ge2^{84}d^6$ is even.
+\end{theorem}
+
+We first give a slight variant of the large atom argument. Lemma~\ref{lc:cones} holds with $1/8$ in place of $1/9$. Indeed take a further subsequence on which the eight sets of atoms are fixed, and use $(1/8-t)/(1-t)\to1/8$.
+
+\begin{lemma}\label{lc:three}
+Put $b=1/6$, $b'=23/100$, $\sigma=3/32$ and $\rho=2/9$. Suppose the first two of three finitely supported planar probability measures are $\sigma$-linked and the other two pairs are $\rho$-linked. Each measure has an atom of mass at least $b'$, and any selection of such atoms gives a unit equilateral triangle.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lc:heavy}, one of the first two measures has an atom of mass at least $b$. In fact the circle now has mass at least $1-64\sigma^2$, and
+\[
+              (1-b)(1-64\sigma^2-2b)\tfrac4{27}>\sigma^2 .
+\]
+Given such an atom, the second argument of Lemma~\ref{lc:triangle} yields an atom of mass at least $b'$ in the other member of this pair, since
+\[
+          (1-\rho^2/b)(1-\sigma^2/b-2b')\tfrac4{27}>\rho^2 .
+\]
+Now run the same argument in reverse, using the new atom of mass at least $b'>b$. Thus the first two measures both have atoms of mass at least $b'$. They are unit neighbours since $(b')^2>\rho^2$. At least $1-2\rho^2/b'>2b'$ of the last measure lies in the intersection of their unit circles. This gives the last assertion as well.
+\end{proof}
+
+\subsection{A choice of phase for the grid triangle}
+
+With $c=\sqrt3/2$ let $R$ be positive rotation through $\pi/3$ and write $e_1,e_2$ for the standard basis. We use the following integer approximation for a positive integer $D_0$. In the first three rows of Theorem~\ref{lc:product} take $D_0=1$, and in the last assertion take $D_0=d$.
+
+\begin{lemma}\label{lc:phase}
+Suppose $N\ge2^{84}D_0^6$ is even. There are integer vectors $F,G$ with
+\[
+ \big||F|-N\big|<\frac{1}{10000D_0},\quad
+ \left|\frac{F}{|F|}-e_1\right|<\frac{2^{-30}}{D_0^2},
+ \quad |G-RF-e_2/2|<\frac1{10000D_0}.
+\]
+Moreover $F_1\le N$ and $F_2>0$.
+\end{lemma}
+\begin{proof}
+Take the first power $P+Q\sqrt3$ of $2+\sqrt3$ with $Q\ge40000D_0$. We have $P^2-3Q^2=1$ and $Q<160000D_0$, since the recursion is $Q_{\rm next}=P+2Q\le4Q$. The points $j\sqrt3\bmod1$, $1\le j\le Q$, come within $2/Q$ of every point of the circle of circumference one. Indeed replace $\sqrt3$ by $P/Q$ at a cost less than $1/Q$ and use coprimality.
+
+Choose $l\in[1,Q]$ and an integer $z$ with $|\sqrt3(N-l)-z|\le2/Q$. Put $r=\sqrt{2Nl-l^2}$. Among the first $Q$ integers $m\ge r$ of parity $z+1\bmod2$ choose one for which $(N-l)/2-cm$ is within $2/Q$ of an integer. This uses a translate of the same list modulo one. Put
+\[
+ F=(N-l,m),\qquad G=(\text{nearest integer to }(N-l)/2-cm,\ (z+m+1)/2).
+\]
+The last error is at most $\sqrt5/Q$. Since $0\le m-r\le2Q$,
+\[
+      0\le |F|-N\le 2Q\sqrt{2Q/N}+2Q^2/N,\qquad
+      |F/|F|-e_1|\le 2(\sqrt{2Q/N}+3Q/N).
+\]
+Substitution of $Q<160000D_0$ and $N\ge2^{84}D_0^6$ gives the two remaining estimates.
+\end{proof}
+
+\subsection{Up to three factors at the original arc length}
+
+Take $D_0=1$ and choose $F,G$ as in Lemma~\ref{lc:phase}. In an active plane use \eqref{lc:list} as before. In each other plane keep the triple of indices
+\begin{equation}\label{lc:rest}
+                 (P,\ P+F+e_2,\ P+G-e_1)
+\end{equation}
+fixed. To prepare for motion in this plane, first change $P+G-e_1$ to $P+G$, then change $P+F+e_2$ to $P+F$. After the motion reverse these changes with $P$ replaced by $P+Ne_2$. Each change replaces at most one point of the full product triple.
+
+In an individual plane the first edge has displacement $F$, $F\pm e_2$, or, for the closing edge, $Ne_2$. The second and third displacements, measured towards the third point, are $G$, $G-e_2$, $G-F$, $G-F-e_2$ during the motion and its preparation, or $G-e_1$, $G-F-e_1-e_2$ at rest. We claim
+\begin{equation}\label{lc:restcost}
+    w_B(v)\ge
+     \begin{cases}
+       3/5&\text{on the first and closing edges},\\
+       1/3&\text{on the other two during motion and preparation},\\
+       21/40&\text{on the other two at rest}.
+     \end{cases}
+\end{equation}
+As always we choose the arcs containing the respective displacement directions in their closures.
+
+Here are details of the calculation. In the notation of Lemma~\ref{lc:weights}, compare to the horizontal or vertical unit vector for the first and closing edges and to $u_0=(\pm1/2,c)$ for the others. The displacements can be written as
+\[
+             v=N u_*+z+\eta_0,\qquad
+             |u_*-u_0|<2^{-28},\qquad |\eta_0|\le 1/5000,
+\]
+where $u_*$ is $u_0$ turned by the direction of $F$ except on the closing edge, for which it is $u_0$. Indeed $R-I$ is rotation through $2\pi/3$. On the first and closing edges $z$ is $0$ or $\pm e_2$, and on the other edges it is $\pm e_2/2$ during motion or preparation. At rest it is $-e_1+e_2/2$ for the positive sign of $u_0$ and $-e_1-e_2/2$ for the negative sign. Thus $|u_0\cdot z|$ is respectively $0$, $c/2$, $(1-c)/2$. We have $|u-u_0|\le2^{-28}+4/N$ and
+\[
+          |a-u_0\cdot z|\le1/5000+2^{-27}+4/N .
+\]
+These follow by normalizing and using the identity for $a$ in Lemma~\ref{lc:weights} with reference $u_*$. Replace $c$ by $c_0=433/500$ in $u_0$ and the radial term, since $0<c-c_0<1/10000$. By the Taylor and Lipschitz bounds of that lemma, the resulting tent values differ from the exact ones by less than $1/256$. This proves the axial estimate using $1-\pi/8-1/256>3/5$.
+
+For the two other estimates it remains to average the following functions over subintervals extending from zero to a point of $[0,L]$, where $L=11/14>\pi/4$. Upon reflection or reversal of the angular deviation, the two signs give the functions
+\[
+ \begin{aligned}
+ f_+(x)&=(A-c_0x)(C+x/2-(x-2c_0b)_+),\\
+ f_-(x)&=(C-x/2)(A+c_0x-2c_0(x-b/(2c_0))_+),\\
+      &\hspace{9mm} A=1-b/2,\quad C=1-c_0b,\quad
+                 b=433/1000\ \text{or}\ 67/1000.
+ \end{aligned}
+\]
+All the tent factors are positive on this interval. For either function the mean on every such subinterval is bounded below by the smaller of its value at zero and its mean on $[0,L]$. Indeed the function is log-concave there. Relative to this lower bound it is nonnegative at zero and can cross to negative only once, so its initial integrals after subtraction are nonnegative. Direct integration gives the strict lower bounds
+\[
+ \begin{array}{c|ccc}
+     b & AC & L^{-1}\int_0^L f_+ & L^{-1}\int_0^L f_-\\ \hline
+    433/1000 & .48 & .341 & .357\\
+     67/1000 & .91 & .553 & .537
+ \end{array}
+\]
+using
+\[
+ L^{-1}\int_0^L (A-Bx)(x-t)_+\,dx
+       =\frac{(L-t)_+^2}{6L}\bigl(3A-B(2L+t)\bigr)\qquad(t\ge0).
+\]
+Subtracting $1/256$ proves \eqref{lc:restcost}.
+
+For a pair of product cubes the weights in the proof of Theorem~\ref{lc:main} multiply over the planes. Thus in $d=1,2,3$ the lower bounds for the first and closing edges, and for both remaining edges, are respectively
+\[
+                     (3/5)^d,\qquad (1/3)(21/40)^{d-1}.
+\]
+For each of the first three rows of Theorem~\ref{lc:product}, if $w$ is the corresponding lower bound then $w\beta^2>\delta\beta+\eta$ with $\beta=3/32$ for the first bound and $\beta=2/9$ for the second. For $d=1$ the two differences $w\beta^2-\delta\beta$ are $1/15360$ and $1/243$ respectively, both above $2^{-14}$. Thus Lemma~\ref{lc:three} applies.
+
+Start with \eqref{lc:rest} in all factors at $P=(N,N)$. Move each plane in turn through all $N$ vertical shifts, always using \eqref{lc:rest} in the remaining planes at their current positions. All indices remain in the box, by the bounds in Lemma~\ref{lc:phase}. The same triangular lattice argument as in Theorem~\ref{lc:main} forces the first and last representatives to have the same colour. Their closing displacement is $Ne_2$ in each coordinate, a contradiction.
+
+\subsection{Arbitrarily many factors with narrower arcs}
+
+Take $D_0=d$. For planes at rest we now require all three weights to be close to one. We construct a sequence from the initial triple $(P,P+F,P+G)$ to a triple with this property. It will suffice to reverse the sequence for preparation and then apply the same order of motions as before.
+
+Consider the triples
+\[
+        (P,\ P+F+i e_2,\ P+G+j e_1+k e_2),
+\]
+where $i,j,k$ are integers. In the representation $v=N u_*+z+\eta_0$ used above, the reference radial offsets $u_0\cdot z$ on the three edges are now
+\[
+                  0,\qquad a_1=j/2+c(k+1/2),\qquad
+                          a_2=-j/2+c(k+1/2-i).
+\]
+At $i=2k+1$ the last two are opposites. Choose $1\le K\le Q$ such that the distance of $\sqrt3 K+c$ to an integer is at most $2/Q$, using the list in Lemma~\ref{lc:phase}. Thus at $k=K,\ i=2K+1$ some $j$ gives $|a_1|=|a_2|\le1/Q$.
+
+First increase $i$ to one at $k=j=0$. At each $k=0,\ldots,K-1$ begin with $i=2k+1$. Change $j$ so that $-11/20\le a_1\le-1/20$, then increase $i$ by one. Change the third index by increasing $k$ by one and choosing $j$ so that $1/20\le a_1\le11/20$. Finally increase $i$ once more. Both choices of $j$ are possible because the mesh for $a_1$ is $1/2$. In the two intermediate states with $i=2k+2$ relative to the old $k$, the value of $a_2$ is respectively $-a_1-c$ and $-a_1+c$. Thus throughout,
+\[
+                 |a_1|,\ |a_2|\le c-1/20<817/1000 .
+\]
+At $k=K$ change $j$ to the choice giving $|a_1|\le1/Q$. Each change replaces at most one point. All coefficients satisfy $0\le i\le2Q+1$, $|j|\le3Q+3$, $0\le k\le Q$, so $|z|\le10^6d$. In particular the indices stay in the box even after the vertical translation by $Ne_2$.
+
+For all these displacements, including those in \eqref{lc:list} and the closing one, $|u_*-u_0|\le 2^{-30}/d^2$ and $|\eta_0|\le1/(5000d)$. The radial identity and normalization give
+\[
+   |a-u_0\cdot z|
+       \le\frac{1}{5000d}+\frac{10^6}{2^{30}d}
+              +\frac{(10^6d+1)^2}{N}<\frac{1}{800d},
+ \qquad |u-u_0|<\frac1{10^6d}.
+\]
+On the chosen arcs $|NU(t)-Nu|\le1/(100d)$. Hence the difference of the actual and reference tent values, the latter evaluated at $(u_0\cdot z)u_0$, is at most
+\[
+          2\bigl(1/800+1/10^6+1/100\bigr)/d<23/(1000d).
+\]
+At rest each weight is therefore at least $1-1/(40d)$, as are all first and closing edge weights. In the active plane each other weight is at least
+\[
+      (1-.817/2)(1-.867\cdot.817)-.023>.149 .
+\]
+The product lower bounds are consequently $39/40$ on the first and closing edges and $.149\cdot39/40$ on the other two by Bernoulli's inequality. These give the required strict cut margins for $\sigma,\rho$ in Lemma~\ref{lc:three}, with $\delta=1/32$ and $\eta=2^{-14}$. The triangular lattice contradiction is unchanged, completing the proof of Theorem~\ref{lc:product}.
+
+\section{A lower bound at every mesh in one plane}\label{fr:sec}
+
+We retain the planar realization, the arbitrary balanced assignment and the
+notation of \eqref{ln:unjoined}, with $d=1$. Here the angular intervals
+may form any finite partition of the circle into arcs of positive lengths
+at most $H$. Put $q=\tau^2/T^2$.
+
+\begin{theorem}\label{fr:main}
+Suppose $T\ge16$, $0<\tau\le2^{-60}$ and $T/\tau$ is an integer.
+For some arc there are unjoined sets violating \eqref{ln:unjoined} with
+\[
+ \delta=2^{-90}\min(1,\sqrt\tau/H),
+ \qquad \eta=2^{-61}\delta\,\tau^{3/2}/T^2 .
+\]
+Consequently \eqref{ln:norm} is impossible with this value of $\delta$.
+\end{theorem}
+
+This obstruction applies even when the number of cells reached from a given cell on one arc is unbounded as the mesh tends to zero. To see the source of the scale, consider two points at
+distance two and a common unit neighbour. Moving the neighbour transversely
+through $s$ changes its distances from the two points by at most $s^2/2$.
+In a configuration of exact unit edges forcing the distance two, any two
+common neighbours must coincide. We will apply these observations with
+$s$ a small multiple of $\sqrt\tau$.
+
+\subsection{Products of masses}
+
+We first deduce a consequence of Lemma~\ref{lc:heavy}. If two finitely
+supported positive measures $\mu,\nu$ in the plane satisfy
+\begin{equation}\label{fr:cuts}
+    \mu(A)\nu(C)\le z
+    \qquad (|x-y|\ne1 \text{ for every }x\in A,\ y\in C),
+\end{equation}
+then
+\begin{equation}\label{fr:non}
+    (\mu\otimes\nu)\{(x,y):|x-y|\ne1\}\le256z .
+\end{equation}
+Indeed if the product of the total masses is at most $256z$ this is
+immediate. Otherwise normalize to probabilities and divide $z$ by the
+product of the masses, writing $z'$ for the result. Then $z'<1/256$,
+so, after a possible interchange, $\mu$ has an atom $x_0$ of mass at
+least $1/4$. The unit circle about $x_0$ contains all but at most $4z'$
+of $\nu$. Select its atoms on that circle independently with probability
+$1/3$ to form $C$, and take for $A$ all atoms of $\mu$ having no unit
+neighbour in $C$. Every pair at distance different from one with its
+second point on the circle has first point different from $x_0$. This
+first point has at most two unit neighbours on the circle. The pair is
+therefore counted in $A\times C$ with probability at least $4/27$.
+Averaging \eqref{fr:cuts} bounds the desired mass for the normalized
+measures by $(4+27/4)z'$, proving \eqref{fr:non}.
+
+\subsection{Translations and small rotations}
+
+For a point $p\in D$, drawing an image at $p$ means drawing a vertex with
+the conditional distribution of $\lambda$ in the cell containing $p$,
+then applying the realization $\phi$. Use independent draws at distinct
+indices of an experiment, even if two indices have the same cell or
+position. Write $R_t$ for rotation through $t$ radians and $u^\perp$ for
+the positive right-angle turn of a unit vector $u$. Set
+\[
+  s=2^{-19}\sqrt\tau,\quad m=s/\tau\ge2^{11},\quad
+  \alpha=2^{-24},\quad b=2^{-28}.
+\]
+These need not be grid parameters. In particular $m$ need not be an
+integer.
+
+\begin{lemma}\label{fr:rotate}
+Assume all the inequalities \eqref{ln:unjoined} with the constants of
+Theorem~\ref{fr:main}. Let $x$ be uniform on the axis-parallel square of
+side $s$ about $z$ and let $t$ be independent uniform on $[-s,s]$.
+Consider two positions
+\[
+  p=x+w(t),\qquad p'=p+R_{g(t)}u
+\]
+always in $D$, where $u$ is a unit vector, $|w(t)-w_0|\le3s$ for
+some $w_0$, and $|g(t)|\le3s$, $g'(t)\ge1/2$. The functions $w,g$ may
+be taken continuous and $g$ continuously differentiable. The probability
+that the two images are at distance different from one is less than
+$2^{-10}$.
+\end{lemma}
+
+\begin{proof}
+Index cells by $i,j$, with centres $c_i,c_j$. Put
+\[
+ L(v)=(1-|v_1|)_+(1-|v_2|)_+,\qquad
+ F(d)=\int_{\mathbb R} L(du+a u^\perp)\,da ,
+\]
+\[
+ d_{ij}=(c_j-c_i-u)\cdot u/\tau,\qquad
+ W_{ij}=\frac1\tau\int_{-16s}^{16s}
+        L\big((c_j-c_i-R_vu)/\tau\big)\,dv .
+\]
+The function $L$ is $\sqrt2$-Lipschitz for Euclidean distance and is
+supported on the ball of radius $\sqrt2$. Thus $F\le2\sqrt2$ and $F$
+is $4$-Lipschitz. Whenever $|c_j-c_i-u|\le12s$ we have
+\begin{equation}\label{fr:lin}
+           |W_{ij}-F(d_{ij})|\le b .
+\end{equation}
+Indeed replace $R_vu$ by $u+vu^\perp$. The new integral is $F(d_{ij})$,
+since the entire support of the linearized integrand lies in the
+integration interval. The change of argument has norm at most
+$128s^2/\tau$. The union of the two supports lies in
+\[
+         |v-(c_j-c_i)\cdot u^\perp|\le2\tau
+\]
+by the same Taylor bound. This proves \eqref{fr:lin}, since
+$4\sqrt2\cdot128s^2/\tau\le b$.
+
+For a pair occurring in the experiment, set $o=z+w_0$. We have
+\[
+ |c_i-o|\le4s,\qquad |c_j-o-u|\le8s,\qquad
+ |c_j-c_i-u|\le4s,\qquad |d_{ij}|\le2.
+\]
+For the last inequality the change of the normal component of the
+unit step is at most $9s^2/2$, and the two centre errors together
+are at most $\sqrt2\,\tau$. There are at most $2^7m^2$ choices of $i$
+by counting cells in a square of side $9s$. For each $i$ there are at
+most $2^6m$ choices of $j$, since their disjoint cells fit in a rectangle
+of sides $6\tau,10s$ along $u,u^\perp$. The probability of a particular
+pair $i,j$ is at most
+\begin{equation}\label{fr:prob}
+               m^{-3} W_{ij}.
+\end{equation}
+In fact at a fixed angle the possible starting area is bounded by
+$\tau^2L((c_j-c_i-R_{g(t)}u)/\tau)$, without restricting to the square
+of the experiment. Divide by $s^2$ and use the density bound $1/s$ for
+$g(t)$. By \eqref{fr:lin} and \eqref{fr:prob}, the total probability of
+pairs with $F(d_{ij})<\alpha$ is at most $2^{13}(\alpha+b)$.
+
+Group all first cells with $|c_i-o|\le4s$ by the intervals of length
+$b\tau$ containing $(c_i-o)\cdot u$. Group the second cells with
+$|c_j-o-u|\le8s$ in the same way, using $(c_j-o-u)\cdot u$ and the same
+intervals. Keep a pair of groups if some occurring pair $i,j$ in them
+has $F(d_{ij})\ge\alpha$. There are at most
+\[
+             (10m/b)(6/b)\le2^6 m/b^2
+\]
+such pairs of groups by the bounds on $c_i$ and $d_{ij}$. Within a kept
+pair of groups every pair of cells satisfies $|c_j-c_i-u|\le12s$, and
+$d_{ij}$ changes by at most $2b$ from the witnessing value. Thus for
+all these pairs
+\[
+          W_{ij}\ge\alpha-8b-b\ge\alpha/4 .
+\]
+The grouping by the normal projection allows this estimate. The
+tangential coordinates may vary throughout a whole interval of order $s$.
+
+For each such pair of groups push the vertex masses in each group,
+divided by $q$, to their images in the plane, giving measures $\mu,\nu$.
+Consider sets of atoms without unit distances across and take their
+preimages within the respective groups. These are unjoined. Write
+$a,c$ for the two masses in units of $q$. Apply \eqref{ln:unjoined}
+on the arcs meeting $\{R_vu:|v|\le16s\}$, multiplying by arc lengths
+and adding. The total length used is at most $32s+2H$. In the pairing
+the contribution of a pair of cells, integrated over this smaller
+interval of directions, is $q\tau W_{ij}$ times the product of the
+two conditional fractions. All other contributions are nonnegative.
+Hence
+\[
+     \tfrac14\tau\alpha ac
+         \le (32s+2H)(\delta\sqrt{ac}+\eta/q).
+\]
+Now $\delta\le2^{-70}s/(H+16s)$ and $\eta/q=2^{-42}\delta m$.
+Putting $y=\sqrt{ac}/m$ gives
+\[
+        y^2\le2^{-43}(y+2^{-42}),\qquad y\le2^{-42}.
+\]
+Thus \eqref{fr:cuts} holds for this pair of groups with $z=2^{-84}m^2$.
+By \eqref{fr:non} the product mass at distances other than one is at
+most $2^{-76}m^2$. In these units each cell has mass one, and
+$W_{ij}\le4$ by \eqref{fr:lin}. Using \eqref{fr:prob}, our total
+probability of failure is therefore at most
+\[
+      2^{13}(\alpha+b)
+       +\frac{2^6m}{b^2}\,\frac4{m^3}\,2^{-76}m^2
+         <2^{-10}.
+\]
+\end{proof}
+
+\subsection{A configuration forcing equality}
+
+We use the elementary diamond construction. A diamond consists of two
+unit equilateral triangles sharing an edge. Its two tips, opposite the
+shared edge, are always at distance zero or $\sqrt3$ if just the five
+unit edges are prescribed. Given a diamond whose two tips $E,F$ have
+distance $\sqrt3$ in the intended configuration, take a second copy
+rotated about $E$ through an angle with cosine $5/6$, and add the edge
+from $F$ to the rotated tip. The edge has length one. In every realization
+of the prescribed edges we must have $E\ne F$, since otherwise the new
+edge would have length zero or $\sqrt3$. This adds six edges and is the
+usual two-diamond construction of the Moser spindle.
+
+Put $P=0$ and let $A,C,D_0,B$ be four successive unit vectors with
+arguments increasing by $\pi/3$, starting at a unit vector $u$. Thus
+$B=-u$. Prescribe the four edges from $P$ and the three successive edges
+along the list. Use the preceding construction on both diamonds, with
+the tips $(A,D_0)$ and $(B,C)$, respectively, rotating about the first
+tip in each pair. In any realization, the three successive turns about
+$P$ are through $\pm\pi/3$. They must all have the same sign because
+$A\ne D_0$ and $B\ne C$. Thus the images of $A,B$ have distance two.
+Adding two edges from a second index $P'$ to $A,B$ forces $P'$ to have
+the same image as $P$. There are $21$ edges in all. Each position in
+the construction before adding $P'$ is within distance $1+\sqrt3$ of
+the origin.
+
+\begin{proof}[Proof of Theorem~\ref{fr:main}]
+Suppose all the stated tests hold. Fix $z\in[4,T-4]^2$ and let $x,t$ be
+as in Lemma~\ref{fr:rotate}. Rotate the configuration before adding
+$P'$ by $R_t$ and translate it by $x$. Place $P'$ at $x+a u^\perp$,
+where $|a|\le s$ is fixed. Draw the images at all indices independently
+conditional on $x,t$. We claim
+\begin{equation}\label{fr:mid}
+    \Pr\{\text{different images at }x,\ x+a u^\perp\}<1/32 .
+\end{equation}
+For the first $19$ edges the probability that the drawn images fail
+the prescribed constraint is at most $2^{-10}$ per edge by
+Lemma~\ref{fr:rotate}, since the motion of each starting offset from
+its value at zero is at most $3s$.
+
+For each of the other two edges start at $P'$. Its nominal displacement
+is $v(t)=\pm R_tu-a u^\perp$. This differs from the unit vector
+$v(t)/|v(t)|$ by at most $3s^2$, as follows on squaring the length.
+Relative to $\pm u$ the normalized vector has angle $g(t)$ with
+$|g(t)|\le3s$ and
+\[
+         g'(t)=\frac{1\mp a\sin t}{|v(t)|^2}\ge1/2 .
+\]
+Indeed the angle at zero is at most $s$ in modulus and $g'\le2$.
+Thus for this unit displacement Lemma~\ref{fr:rotate} applies. The
+change of endpoint can alter its cell with probability at most
+$12s^2/\tau$. To see this, condition on $t$ and count in each coordinate
+the strips of width $3s^2$ next to grid boundaries in an interval of
+length $s$. The change is fixed in sign and magnitude in that coordinate,
+and at most $s/\tau+2$ such strips meet the interval. One may use the
+same image draw whenever the cell stays the same. A union bound over
+the $21$ edges proves \eqref{fr:mid} since
+$21\cdot2^{-10}+24s^2/\tau<1/32$. The implication from the prescribed
+constraints to equality applies to the images, independently of the
+nominal positions.
+
+Take two independent points in the square of side $s$ about $z$.
+Pass from one to the other by changing first the horizontal coordinate
+and then the vertical coordinate. The probability of different images
+on each leg is at most $2/32$. Indeed for the horizontal leg integrate
+over the horizontal difference $a\in[-s,s]$ with measure $da/s$, with
+the initial point uniform in the square and the indicator that the
+second point is still in the square. This gives the required joint law.
+Drop the indicator for an upper bound and apply \eqref{fr:mid}, choosing
+$u^\perp$ horizontal. The vertical leg is identical. Thus the two
+independent images agree with probability at least $7/8$. As this
+probability is the sum of the squared atom masses, the law of an image
+drawn at a uniform point of this square has an atom of mass at least
+$7/8$.
+
+It is the same atom for every such $z$. Indeed two squares overlapping
+in more than a quarter of their area cannot have different such atoms,
+by summing the two exceptional masses on the overlap. Any two centres
+can be joined within $[4,T-4]^2$ by finitely many sufficiently small
+moves. Now use Lemma~\ref{fr:rotate} with $z=(T/2,T/2)$, $w=0$, $u$
+horizontal and $g(t)=t$. When $|t|\le s/2$, the translated square and
+the square about $z+u$ overlap in at least a fraction $1/2-s$ of their
+area, by $|\sin t|\le s/2$ and $1-\cos t\le s^2/8$. Except for at most
+$1/8+1/8$ of the starting area in probability, the two draws over this
+overlap yield the common atom. The probability of a pair of images
+at distance zero is at least $(1/2)(1/2-s-1/4)>2^{-10}$, a contradiction.
+\end{proof}
+
+\section{A fixed error for short arcs}\label{fs:sect}
+
+We work in one plane. The assignment of vertices to cells is arbitrary,
+subject only to the prescribed masses. In the notation of
+\eqref{ln:unjoined}, let $T\ge32$, let $T/\tau$ be an integer, and
+let the angular tests be on a finite partition of the circle into
+intervals of positive lengths at most $H$.
+
+\begin{theorem}\label{fs:main}
+Suppose
+\[
+ 0<\tau\le 2^{-1024},\qquad H\le2^{-38}\sqrt\tau .
+\]
+If the graph admits a planar realization with unit edges, then some
+arc and some unjoined sets violate \eqref{ln:unjoined} with
+\[
+   \delta=1/50,\qquad \eta=2^{-70}\tau^{3/2}/T^2 .
+\]
+In particular the norm test \eqref{ln:norm} at $1/50$ is impossible.
+\end{theorem}
+
+The issue when $H\gg\tau$ is that no single cell at the second end
+need receive much probability. We average in the direction perpendicular
+to a given unit vector. For most positions and directions the resulting
+probabilities of individual image points change very little on a much
+shorter transverse interval. A narrow strip first gives a large atom.
+On a wider strip a random selection on the unit circle about this atom
+lets us use just the mean square variation of the individual probabilities.
+We then use a finite configuration forcing two images to coincide.
+
+Throughout the proof suppose the asserted tests all hold. Use
+\[
+ \begin{gathered}
+    s=2^{-13}\sqrt\tau,\qquad D_1=2^{-10}s,\qquad
+    L=2^{-7}D_1,\qquad W=2^{32}\tau,\qquad
+    \kappa=56/125,\\
+    q=\tau^2/T^2,\qquad \eta=2^{-40}L\tau/T^2 .
+ \end{gathered}
+\]
+In particular $H\le2^{-8}L$ and $W/L\le2^{-436}$. Write $u^\perp$
+for the positive right-angle turn of a unit vector $u$ and $R_\theta$
+for rotation by $\theta$ radians. With $p$ in a cell of centre $c_i$
+let $f(p)$ be the probability vector on the finite image of the graph
+obtained by conditioning on that cell and applying the realization.
+We call a draw from this law the image at $p$. Use conditionally
+independent draws at different indices, even if their positions coincide.
+
+\subsection{Mean square variation under a normal shift}
+
+Adjoin a scalar component to form $F=(f,1)$. On each cell let
+\[
+  G(p)=2^{20}F(p)\,1_{\{|p-c_i|_\infty\le2^{-11}\tau\}} .
+\]
+Then $G-F$ has mean zero on each cell. For this subsection only use
+translations on the torus of side $T$. Write
+\[
+  J_uF(x)=\frac1L\int_{-L/2}^{L/2}F(x+t u^\perp)\,dt
+\]
+and use $\operatorname{av}_{r}$ to denote the mean over $b\in[-r/2,r/2]$.
+Define
+\begin{align*}
+ V(x,u)={}&\operatorname{av}_{W}
+    |J_uF(x+bu)-J_uF(x)|^2\\
+ &+\left|\operatorname{av}_{\kappa\tau}J_uG(x+bu)-J_uF(x)\right|^2 ,
+\end{align*}
+using Euclidean norms including the scalar component. Call $(x,u)$
+regular if $V(x,u)\le2^{-44}$.
+
+\begin{lemma}\label{fs:reg}
+For independent uniform $x$ and $u$ on the torus and the unit circle,
+\[
+       \Pr\{(x,u)\text{ is not regular}\}
+             \le 2^{129}\sqrt\tau .
+\]
+\end{lemma}
+
+\begin{proof}
+At frequency $\xi\ne0$ in turns per unit length the multiplier $m_u$
+of $J_u$ satisfies
+\[
+ |m_u(\xi)|\le\min(1,(\pi L|\xi\cdot u^\perp|)^{-1}),\qquad
+ \mathbb E_u |m_u(\xi)|^2\le4/(L|\xi|).
+\]
+Indeed $\Pr\{|\xi\cdot u^\perp|\le t|\xi|\}\le t$ for $0\le t\le1$
+by the arcsine formula. Split at $1/(L|\xi|)$ and sum over successive
+doublings of the ratio $|\xi\cdot u^\perp|/|\xi|$. Since the squared
+multiplier of the shift difference is at most $16|b||\xi|$,
+Parseval gives
+\[
+ \mathbb E_{x,u}|J_uF(x+bu)-J_uF(x)|^2
+                 \le 64 |b|\,\|F\|_2^2/L .
+\]
+Here $\|F\|_2^2\le2$ with normalized volume.
+
+Put $D_0=G-F$. Its squared norm is at most $2^{21}$. We have
+\[
+    \sum_{\xi\ne0}\frac{|\widehat D_0(\xi)|^2}{4\pi^2|\xi|^2}
+                \le\tau^2\|D_0\|_2^2 .
+\]
+Indeed its pairing with a trigonometric polynomial $g$ is unchanged
+on subtracting the cell means of $g$, so is bounded by
+$\tau\|D_0\|_2\|\nabla g\|_2$ by the projection estimate used in
+Lemma~\ref{ln:smooth}. Use finite Fourier sums with coefficients
+$\widehat D_0(\xi)/(4\pi^2|\xi|^2)$ and pass to the limit. Hence by
+Cauchy--Schwarz
+\[
+    \mathbb E_{x,u}|J_uD_0(x)|^2
+     \le\frac{8\pi\tau}L\|D_0\|_2^2 .
+\]
+Applying Jensen's inequality to the second average in $V$ and
+splitting $G=F+D_0$ now gives $\mathbb EV\le2^{41}\tau/L$.
+Markov's inequality proves the assertion.
+\end{proof}
+
+\subsection{Two rectangles and their image laws}
+
+Fix $x,u$ and set $y=x+u+\ell u^\perp$ where $|\ell|\le 2s$.
+Assume $x,y\in[1,T-1]^2$ and both $(x,u),(y,u)$ regular.
+Define probability vectors
+\[
+ \begin{gathered}
+   P_b=J_uf(x+bu),\qquad Q_b=J_uf(y+bu),\\
+   P=\operatorname{av}_{W}P_b,\qquad Q=\operatorname{av}_{W}Q_b,\qquad
+   \Gamma=\operatorname{av}_{W}(P_b\otimes Q_b).
+ \end{gathered}
+\]
+Thus the points in the two rectangles have the same normal parameter
+$b$ and independent tangential parameters. We shall prove
+\begin{equation}\label{fs:goal}
+          \Gamma\{(p,p'):|p-p'|\ne1\}<47/5000 .
+\end{equation}
+The regularity hypothesis gives
+\begin{equation}\label{fs:var}
+ \operatorname{av}_{W}|P_b-P|^2\le 2^{-44},\qquad
+ \operatorname{av}_{W}|Q_b-Q|^2\le 2^{-44}.
+\end{equation}
+
+We first obtain an atom in one of the marginal laws. Let
+$P^\sharp,Q^\sharp$ consist of the image components of
+$\operatorname{av}_{\kappa\tau}J_uG(x+bu)$ and its analogue at $y$.
+Each total mass differs from one by at most $2^{-22}$ by the scalar
+component of regularity. Each vector differs from the corresponding
+$P,Q$ in Euclidean norm by at most $2^{-21}$.
+To describe $P^\sharp$, put $K=\kappa L/\tau$ and let $w_i$ be the
+fraction of the small square
+$|p-c_i|_\infty\le2^{-11}\tau$ inside the rectangle of normal width
+$\kappa\tau$ and tangential length $L$ about $x$. Thus
+\[
+          P^\sharp=K^{-1}\sum_iw_i f(c_i).
+\]
+Use weights $w'_j$ at $y$ for $Q^\sharp$.
+
+For $w_i w'_j>0$ we have
+\[
+ |(c_j-c_i-u)\cdot u|\le .45\tau,\qquad
+ |(c_j-c_i)\cdot u^\perp-\ell|\le L+.002\tau .
+\]
+Put $\Lambda(v)=(1-|v_1|)_+(1-|v_2|)_+$.
+For
+$I=[\ell-L-4\tau,\ell+L+4\tau]$ we claim
+\begin{equation}\label{fs:tent}
+   \int_I\Lambda((c_j-c_i-R_\theta u)/\tau)\,d\theta\ge .489\tau .
+\end{equation}
+In fact replace $R_\theta u$ by $u+\theta u^\perp$. After division
+by $\tau$ the resulting integral is
+$\int_{\mathbb R}\Lambda(du+t u^\perp)\,dt$ at some $|d|\le .45$,
+since the entire support is included. This is the density at $d$ of
+$aX+bY$ where $a\ge b\ge0$ are the absolute components of $u$ in
+decreasing order and $X,Y$ are independent with density $(1-|v|)_+$.
+By symmetry take $d\ge0$. The density is bounded below by
+\[
+    \frac1a-\frac{\mathbb E|d-bY|}{a^2},\qquad
+    \mathbb E|d-bY|=d+\frac{(b-d)_+^3}{3b^2}\le .462 ,
+\]
+with the correction taken as zero at $b=0$. The expectation is increasing
+in $d,b$ and the estimate follows at $d=.45$, $b\le.708$.
+The concave quadratic $z-.462z^2$ exceeds $.49$ at both endpoints of
+$[1,\sqrt2]$. Finally, $|\theta|\le3s$ on $I$, so the Taylor replacement
+costs at most $5s^2$ in position. Both integrands vanish unless
+$|\theta-(c_j-c_i)\cdot u^\perp|\le2\tau$. The bound
+$4\sqrt2\cdot5s^2/\tau<.001$ on the normalized error proves
+\eqref{fs:tent}.
+
+Consider sets of image points $A,C$ with no unit distance across them.
+Test their preimages with vertex weights $w_i,w'_j$ at the two ends.
+The cut inequality applies also to functions in $[0,1]$ with unjoined
+supports, with their masses interpreted as integrals, by integrating
+the superlevel inequalities and using Cauchy--Schwarz. Use all arcs
+meeting $I$, measuring angles from $u$. On each such arc retain only
+the first and second cells that occur in a pair of positive weights
+with
+\[
+       |\theta-(c_j-c_i)\cdot u^\perp|\le2\tau
+\]
+for some $\theta$ in the intersection of the arc with $I$.
+For a fixed cell at either end the total length of arcs in which it
+is retained is at most $L+6\tau+2H\le1.008L$, by the range of the
+other tangential coordinate. The total length of arcs used is at most
+$3L$. Sum the cut inequalities after multiplying by arc lengths.
+The integrated contribution of the indicated cell pair over $I$ is
+at least $.489q\tau$ times the product of the two weighted conditional
+fractions, by \eqref{fs:tent}. No such contribution has been removed.
+Cauchy--Schwarz over the arcs therefore gives, for
+$z_0=\sqrt{P^\sharp(A)Q^\sharp(C)}$,
+\[
+   .489 q\tau K^2 z_0^2
+     \le1.008 L\delta q K z_0+3L\eta,\qquad
+   .489\kappa z_0^2
+     \le1.008\delta z_0+3\cdot2^{-40}/\kappa .
+\]
+In particular $z_0<.093$. Upon normalization the two measures are
+$3/32$-linked, since $.093/(1-2^{-22})<3/32$.
+The first step of the proof of Lemma~\ref{lc:three} shows that one
+normalized measure has an atom of mass at least $1/6$.
+Consequently $P$ or $Q$ has an atom of mass at least $.16$.
+
+\subsection{A selection on one circle}
+
+Put $\delta_*=1.016\delta$. We next show that for image sets $A,C$ without a unit distance across,
+\begin{equation}\label{fs:cut}
+       \Gamma(A\times C)
+         \le\delta_*\sqrt{P(A)Q(C)}+2^{-17}.
+\end{equation}
+Write $D_x,D_y$ for the two rectangles of normal width $W$ and
+tangential length $L$. In $WL^2\Gamma(A\times C)$ we integrate over
+$p\in D_x$, $\theta\in[\ell-L,\ell+L]$, retaining
+$p'=p+u+\theta u^\perp\in D_y$ and using the integrand
+$f(p)(A)f(p')(C)$. This is the change of variables from the second
+tangential coordinate to $\theta$, of Jacobian one.
+
+For each arc meeting the interval of integration, restrict the tested
+preimages to the cells containing first and second points of such
+pairs with $\theta$ in the arc. The cut test uses $p+R_\theta u$
+in place of $p'$. Their cells agree unless $p'$ is within $5s^2$ of
+a grid boundary. For each $\theta$ the area thereby lost is at most
+\[
+         20(s^2/\tau)(W+3\tau)(L+3\tau).
+\]
+Indeed the cells meeting $D_y$ fit in the rectangle enlarged by
+$3\tau$ in both side lengths, and the fraction lost in a cell is at
+most $20s^2/\tau$. Accounting for the integration length $2L$ and
+dividing by $WL^2$, the loss is less than $2^{-18}$.
+
+A cell is retained on arcs of total length at most
+$L+2\tau+2H\le1.016L$, using the tangential projection of that
+cell. The total area of cells meeting either one of the rectangles
+exceeds the area of that rectangle by at most $2^{-29}WL$. Multiplying
+the cut inequalities by arc lengths, adding and using Cauchy--Schwarz
+as before gives
+\[
+ \Gamma(A\times C)\le
+ \delta_*(1+2^{-29})\sqrt{(P(A)+2^{-29})(Q(C)+2^{-29})}
+    +3\eta T^2/(WL)+2^{-18}.
+\]
+Since $\sqrt{(a+e)(b+e)}\le\sqrt{ab}+\sqrt{2e+e^2}$ for $a,b\in[0,1]$,
+this proves \eqref{fs:cut}.
+
+Interchange the ends if necessary, using just \eqref{fs:cut} and
+\eqref{fs:var} from now on. Suppose $P$ has an atom $p_0$ of mass
+$p\ge .16$. Write $C_0$ for its unit circle and $n=Q(C_0^c)$.
+The cut $\{p_0\},C_0^c$ gives
+\[
+          pn\le\delta_*\sqrt{pn}+2^{-17}+2^{-22},
+          \qquad n<1/320 .
+\]
+Here the last error in the first inequality follows by replacing
+$P_b(\{p_0\})$ by $p$ in the integral using \eqref{fs:var}.
+
+Select each image point on $C_0$ independently with probability $1/3$,
+obtaining a set $C$. Take $A$ to consist of the image points other
+than $p_0$ having no unit neighbour in $C$. Put $Z=\mathbb E[P(A)Q(C)]$
+for this selection. We claim
+\begin{equation}\label{fs:cov}
+    Z\le \mathbb E\Gamma(A\times C)+n/3+2^{-22}.
+\end{equation}
+Indeed the difference is the expectation of
+$\operatorname{av}_W P_b(A)(Q(C)-Q_b(C))$. In the factor in parentheses
+write each Bernoulli variable as its mean plus its centred part.
+The mean contributes $(Q_b(C_0^c)-n)/3$, so after multiplication
+and averaging its upper contribution is at most $n/3$. The expected
+absolute value of the centred sum for fixed $b$ is at most
+$|Q_b-Q|$ by independence and Cauchy--Schwarz. Since $P_b(A)\le1$,
+\eqref{fs:var} proves \eqref{fs:cov}. This step avoids any assumption
+of small total variation of the image distributions.
+
+By \eqref{fs:cut} and \eqref{fs:cov},
+\[
+  Z\le\delta_*\sqrt Z+2^{-17}+n/3+2^{-22},\qquad Z<1/500 .
+\]
+Every pair at distance different from one with second point on $C_0$
+has first point different from $p_0$. That first point has at most
+two unit neighbours on $C_0$, so the pair belongs to $A\times C$ with
+probability at least $4/27$. The desired left side of \eqref{fs:goal}
+is therefore at most
+\[
+    n+\tfrac{27}4\mathbb E\Gamma(A\times C)
+     \le n+\tfrac{27}4(\delta_*\sqrt Z+2^{-17})<47/5000 .
+\]
+
+\subsection{Concentration on squares}
+
+Use the configuration with $21$ edges in Section~\ref{fr:sec}. Recall
+that it has $12$ indices, with a midpoint $P$ between two opposite
+unit vectors and a second index $P'$ joined to those two vectors.
+Any assignment satisfying the $21$ prescribed distances has the same
+image at $P$ and $P'$.
+
+Call $z\in[5,T-5]^2$ good if the law of the image at a uniform point
+of the axis-parallel square $Q_z$ of side $s$ about $z$ has an atom
+of mass at least $3/4$.
+We prove
+\begin{equation}\label{fs:bad}
+    T^{-2}|\{z\in[5,T-5]^2:z\text{ is not good}\}|
+             \le 2^{144}\sqrt\tau .
+\end{equation}
+
+Choose two independent uniform points $p,p+a$ of $Q_z$. Thus in the
+variables $p,a$ the density is $s^{-4}$ on
+\[
+     a\in[-s,s]^2,\qquad p\in R_{z,a}=Q_z\cap(Q_z-a).
+\]
+Except on the null set $a=0$, orient the initial configuration with
+its two opposite unit vectors perpendicular to $a$, using the positive
+right-angle turn of $a/|a|$ for the first of them. Keep the same
+orientation convention, including the choice of rotations for the two
+diamonds, for every $a$. Rotate the configuration other than $P'$ through
+an independent uniform angle $t\in[-D_1,D_1]$, translate it by $p$,
+and use $p+a$ for $P'$. Draw images at all indices.
+
+Fix an edge and direct it from $P'$ if incident with that index.
+The two positions can be written
+\[
+   p_1=p+w(t),\qquad p_2=p_1+R_tu+\ell_0u^\perp ,
+\]
+where $u$ is a fixed rotation of $a/|a|$ for this edge.
+Here $|w(t)-w(0)|\le3D_1$, $|w(0)|\le3$, and $\ell_0=0$
+except for the edges starting at $P'$, where $w(t)=a$ and
+$\ell_0u^\perp=-a$. In estimating the failure probability replace
+$p_2$ by
+\[
+         p_1+u+(\ell_0+t)u^\perp .
+\]
+The cell can change with probability less than $2^{-35}$ in the
+experiment for a fixed $z$. Indeed for fixed $a,t$ the displacement
+error has norm at most $D_1^2/2$. Enlarge the starting rectangle to
+$Q_z$ and count the strips along grid boundaries in both coordinates,
+as in the proof of Theorem~\ref{fr:main}. With measure $dp/s^2$ the
+loss is at most $2D_1^2/\tau$. The mass of $[-s,s]^2$ for $da/s^2$
+is four.
+
+We detail the averaging needed to use \eqref{fs:goal} on these edges.
+At fixed $z,a$ change variables from $p,t$ to the three coordinates
+\[
+     r=p_1\cdot u,\quad v=p_1\cdot u^\perp,\quad
+             v'=v+\ell_0+t .
+\]
+This preserves volume, by translating $p$ for each $t$ and then
+replacing $t$ by $v'$. The two positions after linearization are
+$ru+vu^\perp$ and $(r+1)u+v'u^\perp$. Average over rectangular boxes
+in $r,v,v'$ of respective side lengths $W,L,L$. For a box with centre
+$r_0,v_0,v'_0$ put $x=r_0u+v_0u^\perp$ and $\ell=v'_0-v_0$.
+Its mean probability of failure is exactly the left side of
+\eqref{fs:goal}.
+
+For an upper bound on the original integral of this nonnegative
+probability we may integrate the box means over all centres with
+\begin{equation}\label{fs:enlarge}
+  x\in R_{z,a}+w(0)+[-4D_1,4D_1]^2,\qquad
+          |\ell-\ell_0|\le D_1+L .
+\end{equation}
+Indeed every triple $r,v,v'$ in the original region is covered by
+boxes whose centres have total volume $WL^2$, all inside this
+enlargement. Use Fubini and $dx\,d\ell=dr_0\,dv_0\,dv'_0$.
+Throughout it $|\ell|\le2s$ and $x,y=x+u+\ell u^\perp$ are in
+$[1,T-1]^2$, using the initial radius bound $1+\sqrt3$ of the
+configuration. In the measure
+\[
+           \frac{da}{s^2}\,\frac{dx\,d\ell}{2D_1s^2}
+\]
+the total volume of \eqref{fs:enlarge}, integrated over the possible
+$a$, is
+\[
+          (1+L/D_1)(1+16D_1/s)^2<1.04 ,
+\]
+by the side lengths $s-|a_i|$ of $R_{z,a}$.
+
+Let $B_e(z)$ be the measure in this enlargement, for the edge $e$,
+of centres for which $(x,u)$ or $(y,u)$ is not regular. We have
+\begin{equation}\label{fs:bev}
+     T^{-2}\int_{[5,T-5]^2}B_e(z)\,dz\le16\cdot2^{129}\sqrt\tau .
+\end{equation}
+In fact for fixed $a$, fixed $x-z$ and $\ell$, both $x$ and $y$
+are translates of $z$. Integrating each exceptional indicator over
+$z$ is bounded by its integral on the torus for this $u$. The volume
+for $x-z,\ell$ including the normalization is at most
+$(1+L/D_1)(1+8D_1/s)^2<1.04$. The distribution of $u$ from $da/s^2$
+has density at most $2\pi$ relative to uniform angular probability,
+by enlarging the square of possible $a$ to the disk of radius $\sqrt2s$.
+This proves \eqref{fs:bev} by Lemma~\ref{fs:reg} separately at both ends.
+In particular we did not need a bound uniform in the direction at a
+fixed centre.
+
+A union bound over the edges shows that the probability of different
+images at $p,p+a$ is at most
+\[
+        21(1.04\cdot47/5000+2^{-35})+\sum_e B_e(z) .
+\]
+If $z$ is not good, this probability is greater than $1/4$, since the
+agreement probability is the sum of squared atom masses of the image
+law on $Q_z$. Consequently $\sum_e B_e(z)>1/32$ at such $z$.
+Using \eqref{fs:bev} proves \eqref{fs:bad}.
+
+\subsection{Passing to a longer displacement}
+
+At each good centre $z$ let $a_z$ denote the unique atom of mass at
+least $3/4$. For two such centres $z,z'$ we claim
+\begin{equation}\label{fs:exact}
+      \big||z-z'|-1\big|\le s/8 \quad\Longrightarrow\quad
+                 |a_z-a_{z'}|=1 .
+\end{equation}
+Choose an arc containing the direction of $z'-z$ in its closure.
+For each step on the arc the translation of $Q_z$ overlaps $Q_{z'}$
+on at least a fraction $1-\sqrt2(1/8+H/s)>4/5$ of its area.
+Use the preimages of the two atoms restricted to cells meeting the
+respective squares. Their pairing is at least
+$(4/5-1/4-1/4)s^2/T^2$ by subtracting both exceptional masses. If
+the two atoms were at distance different from one, the cut test
+would bound this by $\delta(s+2\tau)^2/T^2+\eta$, a contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{fs:main}]
+Let $N=\lceil4/\sqrt s\rceil\le2^{13}\tau^{-1/4}$ and let $e_2$ be
+the vertical unit vector. At each of
+$z+j e_2/N$, $0\le j<N$, place the configuration used above with
+that point at $P$, with the two opposite vectors horizontal and
+with $P'$ at $z+(j+1)e_2/N$. The two prescribed distances from $P'$
+differ from one by at most $1/(2N^2)<s/8$ and all other prescribed
+distances equal one.
+
+Take $z$ in $[8,T-8]^2$. All the centres just specified are in
+$[5,T-5]^2$. To see the upper vertical bound even at the last step,
+note that the tips about which we rotate the two diamonds are
+horizontal from $P$, so every offset has vertical component at most
+$\sqrt3$ in absolute value. The possible $z$ occupy a fraction at
+least $1/4$ of the full box. Those where any of the at most $12N$
+centres is not good occupy at most
+\[
+       12N\,2^{144}\sqrt\tau <1/4
+\]
+of the full box by \eqref{fs:bad}. Thus some $z$ has all centres good.
+By \eqref{fs:exact} the atoms realize all the prescribed distances
+exactly. The midpoint constraint gives $a_z=a_{z+e_2}$. Applying
+\eqref{fs:exact} to these two centres contradicts this equality.
+\end{proof}
+
+\section{The norm test on a product of two planes}\label{ft:prod}
+
+In this section $D=[0,T)^4$ contains two planes and every step consists
+of a unit vector in each. The two angular partitions may differ and all
+their products are used. The realization of the graph still takes
+values in just one plane.
+
+\begin{theorem}\label{ft:main}
+Suppose $T\ge32$, $T/\tau$ is integral, $\tau\le2^{-1024}$ and both
+angular partitions have maximum length at most $2^{-38}\sqrt\tau$.
+For an arbitrary balanced assignment admitting a planar realization
+with unit edges, the norm test \eqref{ln:norm} at $1/50$ is impossible.
+In fact some angular box admits nonnegative functions $a,c$ on the
+vertices with unjoined supports and
+\begin{equation}\label{ft:weighted}
+ \langle\mathcal I a,S_B\mathcal I c\rangle>
+    \tfrac1{50}\|a\|_2\|c\|_2+
+    2^{-100}\frac{\tau^3}{T^4}\|a\|_\infty\|c\|_\infty .
+\end{equation}
+\end{theorem}
+
+In two planes we use \eqref{ft:weighted} with functions taking values other than zero and one. The norm test
+would imply the reverse inequality even without the last term by
+Cauchy--Schwarz and nonnegativity of the surplus.
+
+\begin{proof}
+Assume the reverse weak inequalities in \eqref{ft:weighted}. Use
+$s,D_1,L,W$ from Section~\ref{fs:sect} and put
+\[
+      q=\tau^4/T^4,\qquad K=(L/(2\tau))^2,\qquad
+      \eta=2^{-40}(L\tau)^2/T^4 .
+\]
+We give the changes to that proof in detail. A direction $u=(u_1,u_2)$
+consists of two unit vectors, uniform independently when randomized.
+Use normal and tangential coordinates separately in each plane. Thus
+$J_u$ now averages on the product of the two tangential intervals,
+and the average of width $W$ is over both normal coordinates.
+
+Replace the function supported on small squares by
+\[
+    G(p)=F(p)\prod_{j=1}^2
+        4\Lambda\big(2(p_j-c_{ij})/\tau\big)
+\]
+on the cell of centre $c_i=(c_{i1},c_{i2})$, where
+$\Lambda(v)=(1-|v_1|)_+(1-|v_2|)_+$.
+In $V$ replace $\operatorname{av}_{\kappa\tau}J_uG(x+bu)$ by
+$J_uG(x)$. The bound of Lemma~\ref{fs:reg} is unchanged.
+Indeed $G-F$ has zero integral on every cell and squared norm at most
+$32$, since the scalar multiplier has mean one and is at most $16$.
+The mean squared Fourier multiplier of $J_u$ is at most
+$4\sqrt2/(L|\xi|)$ by using a planar component of frequency norm at
+least $|\xi|/\sqrt2$. The length of a normal shift is at most
+$W/\sqrt2$. The proof of that lemma therefore gives
+\[
+     \mathbb EV\le 128W/L+8\pi\sqrt2\cdot32\tau/L
+              \le2^{41}\tau/L .
+\]
+
+Take $x,y$ as in the two-rectangle argument with
+$y_j=x_j+u_j+\ell_j u_j^\perp$, $|\ell_j|\le2s$. Use $P,Q,\Gamma$
+as there with the indicated product averages and assume both ends
+regular. The measures $P^\sharp,Q^\sharp$ are now the image
+components of $J_uG$ at the two ends. The scalar and vector error
+bounds $2^{-22}$ and $2^{-21}$ are unchanged.
+
+\medskip
+\noindent\emph{A weighted comparison on the narrow strips.}
+For a single planar unit vector $v$ put
+\[
+      M_v(d)=\int_{\mathbb R}\Lambda(dv+t v^\perp)\,dt .
+\]
+This even function is bounded by $2\sqrt2$ and satisfies
+\begin{equation}\label{ft:log}
+     M_v(d-d')\ge \sqrt{M_v(2d)M_v(2d')} .
+\end{equation}
+For completeness, the integrand as a function of $(d,t)$ is
+log-concave, since each tent factor is log-concave. For the two slices
+at $2d,-2d'$ suppose both integrals positive and normalize the slices
+to probability densities $g,h$. On the interiors of their interval
+supports the increasing map $R$ equating the two distribution functions
+is differentiable and satisfies $R'=g/(h\circ R)$. In the middle
+slice integrate over $t=(r+R(r))/2$. After division by the geometric
+mean of the original integrals, log-concavity bounds this integral
+below by
+\[
+        \int\sqrt{g(r)h(R(r))}\,(1+R'(r))/2\,dr
+           \ge\int g(r)\,dr=1 .
+\]
+This proves \eqref{ft:log}, including zero integrals by nonnegativity.
+
+Write $P^\sharp=K^{-1}\sum_i w_i f(c_i)$. Here $w_i=w_{i1}w_{i2}$
+is obtained by integrating the two tents. In component $j$ divide the
+integral of $4\Lambda$ along the tangential segment by $2\tau$.
+Changing variables gives
+\[
+     0\le w_{ij}\le M_{u_j}(2d_{ij}),\qquad
+     d_{ij}=(c_{ij}-x_j)\cdot u_j/\tau .
+\]
+If $w_{ij}>0$, the absolute normal and tangential distances of
+$c_{ij}$ from $x_j$ are at most $\tau/\sqrt2$ and $L/2+\tau/\sqrt2$,
+respectively. The corresponding cells fit in a rectangle of sides
+$4\tau,L+3\tau$. There are at most $5L/\tau$ such planar cells,
+hence at most $100K$ product cells of positive weight.
+Use $w'_k,d'_{kj}$ at the other end.
+
+Consider $w_iw'_k>0$. For each component integrate the cell overlap
+tent over $I_j=[\ell_j-L-4\tau,\ell_j+L+4\tau]$ in angular coordinates
+relative to $u_j$. The same computation as in \eqref{fs:tent}, now
+using \eqref{ft:log}, shows that after division by $\tau$ the result
+is at least
+\[
+ M_{u_j}(d'_{kj}-d_{ij})-2^{-21}
+           \ge\sqrt{w_{ij}w'_{kj}}-2^{-21}.
+\]
+Indeed the complete linearized support lies in $I_j$ by the above
+tangential bounds and $4\sqrt2\cdot5s^2/\tau<2^{-21}$. By
+nonnegativity and the upper bound $3$ for each square root, the
+product of the normalized integrals is at least
+$\sqrt{w_iw'_k}-6\cdot2^{-21}$.
+
+For image sets $A,C$ with no unit distance across use as test functions
+the two preimage indicators multiplied by $\sqrt{w_i},\sqrt{w'_k}$.
+Retain cells separately on each box by the same active restrictions
+as in the proof of \eqref{fs:tent} in each plane. A given cell is
+retained on boxes of total angular area at most $(1.008L)^2$, since in
+each plane the interval of possible angles has length at most
+$L+6\tau$ before adding the two end arcs. The total area tested is at
+most $9L^2$. Put $z_0=\sqrt{P^\sharp(A)Q^\sharp(C)}$. The integrated
+lower bound for the pairing is
+\[
+       q\tau^2K^2(z_0^2-600\cdot2^{-21}z_0).
+\]
+For the error term here use
+$\sum_i\sqrt{w_i}f(c_i)(A)\le10K\sqrt{P^\sharp(A)}$
+by Cauchy--Schwarz and the cell count, and likewise at the other end.
+In the upper bound from \eqref{ft:weighted}, the squares of the
+weights of the two functions give exactly $w_i,w'_k$. The product
+of their supremum norms is at most nine. Cauchy--Schwarz over boxes
+gives the upper bound
+\[
+       \delta q K(1.008L)^2 z_0+81L^2\eta ,
+         \qquad \delta=1/50 .
+\]
+Consequently
+\[
+ z_0^2\le(4\delta(1.008)^2+600\cdot2^{-21})z_0+1296\cdot2^{-40},
+ \qquad z_0<.082 .
+\]
+The normalized measures are again $3/32$-linked and give an atom of
+mass at least $.16$ in $P$ or $Q$.
+
+\medskip
+\noindent\emph{The wider rectangles.}
+Use indicators in \eqref{ft:weighted}. In deriving \eqref{fs:cut},
+the relative excess volume from whole cells and the relative excess
+angular area for a fixed cell are at most
+\[
+ [(1+3\tau/W)(1+3\tau/L)]^2-1,\qquad
+ [1+2\tau/L+2H/L]^2-1 ,
+\]
+bounded by $2^{-29}$ and $.016$, respectively. The change of cells from angular linearization
+costs at most $4\cdot40(s^2/\tau)(1+2^{-29})<2^{-18}$ after
+normalization, using four spatial coordinates and two angular
+intervals of length $2L$. The additive cost is at most
+$9\eta T^4/(WL)^2$. Thus \eqref{fs:cut} still holds with error
+$2^{-17}$ and $\delta_*=1.016\delta$. The proof from \eqref{fs:var} and \eqref{fs:cut} through
+the random selection on the unit circle uses the planarity of the
+\emph{image} only, so \eqref{fs:goal} follows unchanged.
+
+\medskip
+\noindent\emph{Two uses of the midpoint configuration.}
+Use two independent copies of the experiment with $p,p+a$ in the two
+planes, pairing the same indices across planes and drawing each
+index's image from its product cell. Each prescribed edge has the
+same form as before in both planes, with independent choices of the
+two small rotations. The linearization error is at most
+$4^2\cdot4D_1^2/\tau<2^{-35}$. The cover by boxes in the three
+coordinates per plane is a product, so the total volume factor in
+\eqref{fs:enlarge} is less than $1.04^2$. In estimating
+\eqref{fs:bev} the two angular densities give a factor $(2\pi)^2$,
+and $2\cdot1.04^2(2\pi)^2<128$. The two ends are still translates
+of the common centre $z$ for fixed relative coordinates. Thus
+\[
+    T^{-4}\int_{[5,T-5]^4}B_e(z)\,dz\le128\cdot2^{129}\sqrt\tau .
+\]
+As $21(1.04^2\cdot47/5000+2^{-35})+1/32<1/4$, the fraction of the full box
+occupied by centres in $[5,T-5]^4$ that fail to have an atom of
+mass at least $3/4$ in the side-$s$ cube is at most
+$32\cdot21\cdot128\cdot2^{129}\sqrt\tau<2^{146}\sqrt\tau$.
+
+Given two good centres at distances within $s/8$ of one in both
+planes, use the box of the two directions in the proof of
+\eqref{fs:exact}. The cube overlap fraction exceeds $(4/5)^2$.
+After subtracting $1/4+1/4$ this still exceeds
+$\delta(1+2\tau/s)^4+\eta T^4/s^4$. Thus the two atoms have unit
+distance in the realization. Finally use the chain of $N$ configurations
+from Theorem~\ref{fs:main} in both planes, moving vertically at the
+same time in each. The initial region $[8,T-8]^4$ occupies at least
+$1/16$ of the full volume, and $12N\cdot2^{146}\sqrt\tau<1/16$.
+A translate with every centre good gives the same equality and unit
+distance contradiction.
+\end{proof}
+
+\section{What the comparison tests}
+
+The quantitative distinction is visible for five colours. Take $T=2^{e+6}$ and $N=2^{3e+54}$ for a nonnegative integer $e$. The square mass is $q=2^{-8e-120}$. A separate error $1/50$ in \eqref{lc:optest} is impossible for every $e$, as is the unjoined-set test with that error and an additive term $2^{-8e-132}$. The argument does not exclude an additive allowance of order $2^{-e}$. For smaller cells of side $\tau\le 2^{-1024}$, keeping the original arcs of length $H=\pi/(4N)$, Theorem~\ref{fs:main} still rules out a norm error of $1/50$ whenever $\tau\ge 2^{76}H^2$. In the two-plane statement the lengths play the same role. For $\tau\ll H^2$ these results leave open the existence of such comparisons.
+
+The construction in \cite[\S\S6.3, 7.2--7.3]{LR} uses, on a finite set $W$, the correlations
+\[
+ C_c(w)=|W|^{-1}\sum_{x\in W:\,x+w\in W}1_{c(x)=c(x+w)} .
+\]
+For a fixed labelling $c$ the comparison bounds the absolute value of the mean of a signed difference $C_c(w)-C_c(w^*)$. Here the two steps depend on the sampled rotation and rounding variables, and the sum over translates in $C_c$ precedes the comparison. In \eqref{lc:bad} the two sets may instead be selected after specifying the arc and the two squares. The proof of \cite[Theorem~1]{LR} requires neither \eqref{lc:optest} nor such a family of tests on unjoined sets.
+
+One must also distinguish auxiliary coordinates that are averaged independently at the two endpoints from additional planes translated by their own unit vectors. In the first case the comparison on a single plane is recovered by conditional averaging. For instance, if the comparison on a product uses $S_B\otimes\Pi$, with $\Pi$ the mean on the remaining factors, taking the conditional means of the vertex indicators gives exactly the pairing in Theorem~\ref{lc:main}. For a product of independent angular displacements on several planes the corresponding operation is generally different. The two conditional means can both vary with the other spatial coordinates. Marginalizing the starting point does not replace those translations by $\Pi$.
+
+\begin{thebibliography}{99}
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{RG}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/d4cc89a5ff80-radicals.pdf}{companion paper}, 2026.
+
+\bibitem{PC}
+\emph{Finite character averages and multiquadratic unit-distance graphs},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.8.0/phases.pdf}{companion paper}, 2026.
+
+\bibitem{AT}
+\emph{Angular transport and monochromatic unit pairs in five-colourings of the plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/ad3280eb78c3-transport.pdf}{companion paper}, 2026.
+
+\bibitem{Lehec}
+Joseph Lehec,
+\emph{On the Yao--Yao partition theorem},
+\href{https://arxiv.org/abs/1011.2123}{arXiv:1011.2123}, 2010.
+
+\bibitem{LR}
+\emph{Reflection parity and the size of finite unit-distance graphs},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/c6021bdfed44-reflection.pdf}{companion paper}, 2026.
+
+\bibitem{YY}
+Andrew C.~Yao and Frances F.~Yao,
+\emph{A general approach to $d$-dimensional geometric queries},
+\href{https://doi.org/10.1145/22145.22163}{Proceedings of the Seventeenth Annual ACM Symposium on Theory of Computing}, 1985, 163--168.
+
+\end{thebibliography}
+
+\end{document}

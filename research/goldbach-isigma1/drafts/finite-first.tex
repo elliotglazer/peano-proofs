@@ -1,0 +1,112 @@
+\section{A finite cover by three primes}\label{tg:cover}
+
+This part uses only integers.  We split the target into a residue and
+a quotient.  One prime accounts for the residue.  The two other
+primes are both $1$ modulo the same power of two, so one verification
+for the quotient works for every residue.  Small targets are covered
+by repeating the construction twice with smaller powers of two.
+
+\begin{lemma}\label{tg:finite}
+In $\IS$, every odd integer from $7$ through
+$132\,216\,273\,240\,065$ is a sum of three primes.
+\end{lemma}
+\begin{proof}
+Write $W=2^{18}$ and $C=2^{13}$.  Fix a row $(h,t,B)$ of the
+following table.  The modulus $h$ is a power of two greater than one.
+\begingroup\setlength{\arraycolsep}{3.5pt}
+\[
+\begin{array}{rrrrrrr}
+\toprule
+ h&t&B&K&\text{shifts}&\text{first odd}&\text{last odd}\\
+\midrule
+ 2&2&5&1&493&9&2\,621\,441\\
+ 1\,024&2\,048&9&20&1\,291&2\,117\,635&2\,415\,919\,105\\
+ 1\,048\,576&2\,048&481&97&103\,304&2\,249\,195\,523&132\,216\,273\,240\,065\\
+\bottomrule
+\end{array}
+\]
+\endgroup
+The two numerical checks in each row are
+\begin{enumerate}
+\item for each odd $a$ with $1\le a<h$ there is an $s\le K$
+with $a+hs$ prime, and
+\item each $u$ with $t\le u<BW$ is $i+j$ with
+$1+hi$ and $1+hj$ both prime.
+\end{enumerate}
+Here and below the indices are nonnegative.  Grant these checks
+and take an odd $n$ in
+\[
+             h(t+K)+3\ \le n\le\ hBW+1 .
+\]
+Write $n-2=a+hv$ with $0\le a<h$.  Then $a$ is odd and
+$t+K\le v<BW$.  Apply the first check to $a$ and the second to
+$u=v-s$.  The identity
+\[
+            n=(a+hs)+(1+hi)+(1+hj)
+\]
+proves the assertion on this interval.  The last two columns give
+its endpoints.  Successive intervals overlap, and $7=2+2+3$.
+
+Here are the full finite instructions for the table.  For a power
+of two $g\ge2$ let $A(g,m)$ be a bit vector with indices $0\le i<m$.
+Set all bits except bit zero to one and bit zero to zero.  For
+every odd integer $d\ge3$ with $d^2\le1+g(m-1)$, put
+\[
+       l=\left\lceil(d^2-1)/g\right\rceil,\qquad
+       i_0=l+\big((-g^{-1}-l)\bmod d\big)
+\]
+where the inverse is taken modulo $d$.  Clear the bits at
+$i_0,i_0+d,\ldots$ below $m$.  This clears precisely the terms
+divisible by $d$ that are at least $d^2$.  No prime is cleared.
+Every odd composite has a divisor in the indicated range, by
+taking the smaller factor of a proper factorization.  Hence
+$A(g,m)_i$ is exactly the prime test on $1+gi$.
+
+For the first check use $A(2,64h)$ and take the maximum over
+$a$ of the first $s<128$ with bit $(a-1)/2+(h/2)s$ set.
+The results are the column $K$, with a successful search in
+every class.  For the second check let $A=A(h,BW)$ and form
+\[
+                  S=\sum_{0\le i<W+C} 2^i A_i .
+\]
+All rows have $W+C\le BW$.  For $0\le b<B$ do the following.
+Initialize a set of missing positions $D=[t,W)$ if $b=0$ and
+$D=[0,W)$ otherwise, using integer half-open intervals.  In order
+for $0\le c<C$, until $D$ is empty, use this rule.
+\[
+\begin{array}{ccl}
+\toprule
+ b& j & \text{word to use if } A_j=1\\
+\midrule
+ 0 & c & 2^c S\\
+ b>0 & bW-c & \lfloor S/2^c\rfloor\\
+\bottomrule
+\end{array}
+\]
+Skip $A_j=0$.  Remove from $D$ every set-bit position of the word,
+numbering from zero at the least significant bit.
+For $b=0$ removal of $x$ certifies $x=(x-c)+j$.
+For $b>0$ it certifies $bW+x=(x+c)+j$.  In each case the
+first index is in $[0,W+C)$ and has bit one in $S$.
+All $495$ sets end empty.  The shifts column counts uses of the
+word in each row, summed over its blocks.  There are $105\,088$
+uses altogether.
+
+\smallskip
+\noindent\emph{Arithmetic status of the computation.}
+All loops above are bounded.  The inverse can be found by searching
+$0,\ldots,d-1$ since $d$ is odd.  Finite sets use binary words,
+with digit $i$ given by division by $2^i$ followed by reduction
+modulo two.  The invariants for the sieve and the removal rule
+are bounded statements with primitive recursive definitions.
+Induction on the loop indices proves that success suffices.
+The computation of success itself is closed, with the displayed
+numerals as inputs.  A proof can be expanded by evaluating the
+primitive recursions on numerals, using the defining equations
+at each step.  This is the elementary, external proof by finite
+calculation, with no inference in arithmetic from the soundness
+of a program or theory.  The accompanying \texttt{sieve.py}
+performs this calculation.  The alternative \texttt{cover.py}
+and \texttt{replay.cpp} check the same intervals using a different
+selection of primes and an explicit addition of indices.
+\end{proof}

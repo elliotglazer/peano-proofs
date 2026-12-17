@@ -1,0 +1,564 @@
+\section{Arithmetic methods}\label{sec:foundations}
+
+Two separate difficulties occur with arbitrary dimensions.
+An argument may call for an unbounded succession of predicates
+when the existence principle constructs only one predicate at
+a time. Also, induction on the length of a construction may
+implicitly quantify over all its possible real data. The first
+difficulty already occurs for numerical operations on spaces
+used for tensor comparison. The second occurs for the
+multiplicity test on products.
+
+\subsection{Numbers and tables}\label{fo:numbers}
+
+We use the method of the Peano papers
+\cite[AC-1 and AC-2]{Pe} and \cite[\S2]{PePS}.
+Write $\PA$ for classical first-order Peano arithmetic with
+induction for every formula of the number language. Use primitive
+recursive notation by definition. For example one codes
+$a_0,\ldots,a_{n-1}$ by $n,b,c$ with entries
+$c\bmod(1+(i+1)b)$. Choose $b$ a positive multiple of $n!$
+larger than all entries. A common prime divisor of two moduli
+would divide the index difference and be prime to $b$.
+Euclidean division, B\'ezout's identity and induction give
+$c$ by successive congruences. One can thus recode an old list
+to append an entry. Induction on the argument of a recursion
+gives the trace by appending the next entry at each step.
+A second induction proves uniqueness of its entries. This
+justifies the notation by ordinary induction on the definition
+of a primitive recursive function.
+
+In a model $M$ of $\PA$ use as tables all relations defined
+by ordinary arithmetic formulas in $M$ with number parameters.
+A subset of the numbers represents a table by coding tuples.
+The definition of a new table can contain earlier tables
+and arbitrary number quantifiers. Substitution of the earlier
+definitions gives a number formula. This gives arithmetical
+comprehension and arithmetic induction with any given finite
+list of table parameters, the rules of $\ACA$. A sequence of
+tables can be given by a single relation with an additional
+index. Finite means finite in $M$. A finite list of integers
+can therefore have a number code even when its length exceeds
+every standard integer. A family of reals indexed by that list
+still requires a table.
+
+Here is an extra uniformity rule. We give the model argument,
+in the spirit of Jon Barwise and John Schlipf \cite{BS}. An
+arithmetic predicate can have free table variables, but its
+bound variables are numbers.
+
+\begin{lemma}[Uniform witnesses]\label{fo:uniform}
+In proving a number sentence in $\PA$ one may use the preceding
+interpretation with the following rule. For a fixed arithmetic
+predicate $R(i,U)$ with fixed parameters, suppose that for
+each number $i$ in an arithmetically given domain there is a
+table $U$ satisfying $R(i,U)$. One can then use a single
+table with columns $U_i$ satisfying all these requirements.
+\end{lemma}
+\begin{proof}
+If the sentence has no proof, start with a countable model of
+its negation and $\PA$. Here and in the next step we use
+ordinary first-order compactness. To recall the argument, in
+a countable consistent theory successively decide sentences
+on a consistent side and give existential sentences on the
+positive side a new witness constant. Fresh constant
+generalization verifies consistency at the witness step.
+Include all sentences in the enlarged language as the
+construction proceeds. Identify closed terms by the resulting
+equalities. The truth lemma follows by induction on ordinary
+formulas, using the witnesses at existential quantifiers.
+This also gives a model of a countable theory each finite part
+of which has a model, since a proof of contradiction uses only
+finitely many axioms.
+
+Take elementary extensions so as to realize every effectively
+listed family of number conditions in one variable with a
+fixed finite tuple of parameters that is finitely satisfiable.
+Indeed, at each stage name all elements of the present structure
+and retain all sentences true of those names. For every such
+family over the structure introduce one new constant with
+its conditions. There are countably many families and any
+finite list of the new requirements can be met in the present
+structure. Compactness gives a countable elementary extension.
+The union of the chain of length $\omega$ is elementary over
+each stage by induction on formulas, considering any new
+existential witness in a stage containing it. A family over
+the union has its parameters in one stage, and finite
+satisfiability there follows by elementarity. Use the union
+as $M$.
+
+Substitute definitions for fixed table parameters and
+enumerate the ordinary number formulas $\phi(t,y)$ where
+$y$ can code a tuple. Take as conditions on $i$ the domain
+predicate and, for each $\phi$, the condition
+\[
+                    \neg\exists y\,R(i,\phi(-,y)).
+\]
+The second notation denotes ordinary syntactic substitution
+for membership in $U$. This is an effectively listed family
+with fixed number parameters. If every finite part could be
+satisfied, the realizing $i$ would contradict the hypothesis
+since every available table has some such definition. Thus
+an ordinary finite list of formulas suffices. Choose the least
+witness code consisting of a formula index in this list and
+a number parameter, using empty columns off the domain. The
+corresponding finite disjunction defines membership in each
+column of the required table.
+\end{proof}
+
+We can consequently work in such an expansion of a putative
+countermodel. The argument about definability and elementary
+extensions is in ordinary mathematics. It requires no internal
+truth test. Lemma~\ref{fo:uniform} concerns independent
+requests with an arithmetic test on a proposed answer, including
+any auxiliary tables in that answer. It gives no induction on
+a table existence assertion. Nor does it authorize a recursion
+which at each step can require a new truth predicate on the
+preceding table.
+
+\subsection{Real and compact data}\label{fo:compact}
+
+For a real use rational approximations to within $2^{-j}$
+on request $j$. A strict inequality has a witness in sufficiently
+accurate approximations. Equality is absence of either strict
+inequality. Arithmetic operations have the resulting names by
+rational error bounds, searching for a positive lower bound
+before division by a nonzero number. Given a table of bounded
+reals take the supremum by successive rational tests for an
+entry strictly larger than a threshold. For a Cauchy sequence
+search for a tail of diameter at most $2^{-j-1}$ and approximate
+one entry of that tail within $2^{-j-1}$. Both constructions
+work on families given in one table.
+
+We often use the ordered field generated by a specified
+sequence of reals. Its elements are values of rational
+expressions on finitely many generators. Evaluate numerator
+and denominator as polynomials and exclude zero denominators.
+On a bounded box use the sum of the absolute coefficient bounds
+times monomial derivative bounds as a Lipschitz bound. One
+table compares all these values. We may then use number codes,
+deleting duplicate names by least index. The same construction
+with pairs works over the complex numbers. More generally
+one may use a fixed list of continuous operations on expressions
+of variable finite depth when there are numerical rules for
+domain and error control. Supply errors at the outputs, propagate
+them backwards and compute forwards. For a partial operation
+such as division, include a domain certificate with rational
+slack in the trace. If comparisons enter a computation, one
+can first consider the traces for all proposed finite decisions
+and then test those decisions on the named values. This last
+procedure requires names for the values before forming the
+comparison table.
+
+Our basic compact space is a countable product of closed
+intervals with metric
+\[
+              \sum_{i\ge0}2^{-i-1}\min(1,|x_i-y_i|).
+\]
+Rescale bounded intervals to $[0,1]$ and compactify $\R$
+by two endpoints using $x\mapsto x/(1+|x|)$. Finite
+products of input length are allowed. A closed set is given
+by a list of rational open boxes to be avoided, each on
+finitely many coordinates. At level $j$ subdivide the first
+$j$ coordinates into dyadic closed intervals of length
+$2^{-j}$ and discard boxes already excluded by the first
+$j$ tests. It suffices to discard a box contained strictly
+inside one forbidden open box, with relative interiors at
+the ends, and all its descendants. A path gives a point
+since any strict violation eventually excludes the path.
+Conversely each point has a path. If there are nodes at
+every level, a node with arbitrarily long extensions has
+a child with the same property, by taking the largest of
+finitely many putative bounds. Choosing the first such
+child uses one arithmetic test and gives a path. This also
+works for finitely branching trees with given finite
+successor lists.
+
+We record several consequences.
+\begin{enumerate}
+\item Emptiness of a coded closed set, also after imposing
+additional closed boxes, is a number test. A countable
+cover by coded open sets of a coded compact set has a finite
+subcover. Choose a point in every nonempty closed box
+intersection by the tree rule for a dense list. Strict
+continuous inequalities give enumerated opens from values
+on a dense list and moduli. Local rules on a covering by
+rational boxes give uniform moduli on compact sets by finite
+subcovers. For the last step shrink the boxes before taking
+the finite subcover and choose a mesh smaller than the
+minimum of the resulting positive clearances.
+\item A continuous real function on a nonempty compact set
+attains its supremum. Compute the supremum on the dense
+sequence, then impose equality as a closed constraint. A
+sequence of points admits a convergent subsequence by
+successively taking subboxes visited arbitrarily late and
+choosing increasing visit indices. This works on countably
+many lists simultaneously. For bounded equicontinuous
+functions take the values on a countable dense set and use
+finite nets.
+\item For a list of closed sets we can pass to a subsequence
+on which emptiness and all incidences with basic closed
+boxes stabilize, one coordinate at a time. Apply the
+subsequence rule to their bits. For a nonempty tail the
+limit set excludes all open interiors of closed boxes
+with eventual bit zero. A surviving point has arbitrarily
+small closed box neighborhoods met eventually. Taking such
+points at successive accuracies gives a sequence approaching
+it. Conversely any limit of a subsequence of points survives.
+Finite covers give Hausdorff convergence. These arguments
+include countably many lists of closed sets.
+\item For finitely many closed and open restrictions in a
+fixed table, exclusion of points in their intersection is
+a number test. Replace open conditions by closed boxes
+contained in the enumerating opens and take the union over
+those boxes. Finite lists of such choices are number codes.
+In particular induction that no spectrum meets a specified
+region is arithmetic when the region at each stage is given
+by these operations. To code the closure of a sequence
+exclude all open boxes missed by it. A projection of a
+closed subset of a compact product has closed code by
+excluding interiors of boxes with empty closed inverse
+image.
+\end{enumerate}
+
+Over a field of named real constants finite systems of weak
+or strict linear inequalities can also be treated by
+elimination. At one variable compare every lower with every
+upper bound, keeping a strict comparison if either bound
+is strict. Retain the inequalities independent of that
+variable. One-sided lists impose no further condition.
+Back substitution takes an intermediate point or a common
+permitted endpoint. This uses one field table, including
+when the number of variables is an input. Consider pieces
+separately for piecewise linear data. In a bounded closed
+intersection of half spaces every point is a convex
+combination of vertices. Unless the active normals span,
+move in a direction annihilating them to the two endpoints
+of its chord, increasing the active rank. The finite
+decomposition terminates by the dimension bound. The
+choices use only linear algebra.
+
+\subsection{Calculus on given tables}\label{fo:calculus}
+
+Here are details about the elementary analysis used below.
+They apply with parameters, for instance with a field degree
+in $M$. The reals in use satisfy the ordered field laws by
+rational approximation. Each is bounded by an integer of
+$M$, and each positive one exceeds some positive rational.
+Bisection proves the intermediate value property for a
+continuous function with opposite signs at the endpoints.
+In particular positive real roots of integer order are
+available. The sign choices in bisection are on the one
+table at dyadic parameters. An interior extremum of a real
+differentiable function has derivative zero by taking the
+two one-sided difference quotients. Applied after subtracting
+a chord this gives the mean value theorem. For a vector
+estimate project on the direction of its endpoint difference.
+
+We define $\exp$ by its series. On $|z|\le B$ the remainder
+from index $n>2B$ is at most $2B^n/n!$. For convergence
+one can start at $\lceil2B\rceil+1$ and halve terms thereafter.
+The same tests justify termwise differentiation by the
+integral rule below. The addition law follows by the binomial
+theorem, since the product of the two absolute majorants
+bounds the reordering tails by the sum with at least one
+index large. Positivity on the real line follows by
+halving and invertibility. The function is increasing and
+unbounded by the series, and $\log$ is its inverse. The
+derivative of an inverse here follows by dividing
+differences. Alternatively for $|x|<1$ integration of the
+geometric series gives
+$\log((1+x)/(1-x))=2\sum_{j\ge0}x^{2j+1}/(2j+1)$.
+The real and imaginary parts of $e^{it}$ are cosine and
+sine. Their squares sum to one. On $[0,2]$ the sine is
+positive away from zero by $t-t^3/6>0$, and cosine has
+opposite signs at the ends by its alternating bounds.
+Define $\pi/2$ by its unique zero there. The addition law
+and monotonicity on the first quadrant give the circle
+parametrization with period $2\pi$, traversed once
+counterclockwise. These series, inversions, and periodic
+reductions give numerical names with bounds on every
+specified compact parameter range.
+
+For clarity we describe our integration rules. On a box
+approximate a continuous function by rectangular sums.
+Two sums with oscillation at most $\epsilon$ on the cells
+differ by at most $2\epsilon$ times the volume, by taking
+a common refinement. In a product use product grids.
+Consequently integration in either order gives the same
+value, also over a product of a variable number of factors.
+In that case use one sum indexed by the whole grid. The
+same procedure proves the product rule for functions of
+disjoint blocks of coordinates. Polytopes can be cut out
+by indicators. In a bounded box discard the cells meeting
+a boundary hyperplane with nonzero normal. Their total
+volume is at most a constant times the mesh by slicing
+parallel to a coordinate with nonzero coefficient. For
+a finite list of faces add these bounds. Thus boundaries
+can be assigned on either side. For step functions, the
+equalities for translations, diagonal changes of scale,
+permutations and shears follow by slicing, the last by
+translation of each fiber. Rectangular approximation gives
+the linear substitution rule with the absolute determinant
+by elimination, with a finite list of bounds for the entire
+change of coordinates.
+
+The integral of a continuous real function over a variable
+interval has derivative the function by the oscillation
+bound, which together with the mean value theorem proves
+the fundamental theorem. It gives integration by parts,
+the one-dimensional change of variable formula, and
+Taylor's estimate with integral remainder by integrating
+successively. The latter iteration can also be proved
+by induction on the identity for the integrals with the
+specified polynomial kernels, all on one table. For
+differentiation of a parameter integral on a box use the
+uniform oscillation of the derivative to estimate the
+difference quotient. Uniform limits commute with integration
+by the volume bound. If derivatives converge uniformly
+and values converge at one point, integration along a line
+segment gives the derivative of the limit. On an exhaustion,
+all such passages require tail bounds, on the derivatives
+as well when differentiated. For nonnegative continuous
+sums the supremum of all finite sums of box integrals is
+independent of their order, by cofinality. For absolutely
+convergent sums use this observation for the absolute
+majorant. In particular reordering a lattice sum or an
+Euler product below can be justified by first restricting
+all indices to finite boxes. A positive summable majorant
+permits passage to a limit by first making its tail small
+and then using convergence on the finite part.
+
+We will also integrate on the plane in polar coordinates.
+For a sector of angle $\theta\le2\pi$ and radius $r$,
+inscribed and circumscribed triangles on $h$ equal
+subangles give the area between
+$hr^2\sin(\theta/h)/2$ and $hr^2\tan(\theta/(2h))$
+for large $h$. Both approach $r^2\theta/2$.
+The same inner and outer polygons give the existence
+of the integral of the indicator by the preceding face
+bound. Differences give annular sectors. Approximation
+on a polar grid now gives the factor $r\,dr\,d\theta$.
+This proves the substitution also for nonnegative integrals
+on increasing disks. Arc length on the unit circle is
+$d\theta$ by the chord formula and the same limit. For
+curves we integrate a parametrized function against the
+derivative, adding the expressions for the finitely many
+smooth arcs. Polygonal approximation is valid for a
+continuous integrand on a rectifiable piecewise smooth
+curve with the given length bound. On each subarc subtract
+the value at its initial point, which integrates equally
+on the arc and chord, and use the modulus of continuity
+times the sum of their lengths.
+
+Here and below the symbols $O$ and $o$ in a limiting
+argument have their quantified meanings in $M$. Bounds
+involving fixed data can depend on all those data even
+when the data have nonstandard size. For example, for
+$a,b>0$ fixed, $x^a e^{-bx}\to0$ follows by taking an
+integer $n>a+1$ in one positive term of the exponential
+series. Substitution $x=\log t$ compares fixed powers of
+$\log t$ with any positive power of $t$. If an estimate
+is needed on a finite list with a uniform rule for the
+cutoff, the maximum of the cutoffs is available by
+number induction. No limit with one parameter held fixed
+gives a rate in another parameter without such an argument.
+
+\subsection{Fourier calculations}\label{fo:fourier}
+
+The normalization we use for a real frequency $u$ has
+kernel $\exp(-2\pi iux)$. On the line
+\[
+ \int_{\R}e^{-\pi x^2}\,dx=1,\qquad
+ \int_{\R}e^{-\pi x^2}e^{-2\pi iux}\,dx=e^{-\pi u^2}.
+\]
+Indeed the square of the first integral, by the polar rule,
+is $\int_0^\infty2\pi r e^{-\pi r^2}\,dr=1$. Differentiate
+the second integral in $u$ and integrate in $x$ by parts
+to obtain $f'(u)=-2\pi u f(u)$. The boundary term vanishes.
+All polynomial multiples have integrable tails by comparison
+with a decreasing exponential. This proves the formulas,
+including their scaled and differentiated versions. Product
+grids give the corresponding identities in every finite
+dimension.
+
+On $\R^n/\Z^n$ a continuous function with all Fourier
+coefficients zero vanishes. In one variable use
+\[
+            K_N(t)=N^{-1}\left|\sum_{0\le j<N}
+                      e^{2\pi ijt}\right|^2 .
+\]
+Its integral over a period is one by the integral of an
+exponential. For distance at least $0<\eta\le1/2$ from
+the integers it is at most $1/(N\sin^2(\pi\eta))$ by
+the geometric sum. The product kernel has integral one,
+and mass at most $n/(N\sin^2(\pi\eta))$ off the coordinate
+$\eta$-neighborhood of zero. By continuity the convolutions
+converge uniformly to the function, and each is zero by
+finite expansion. A linear change of variable gives the
+same conclusion for a full lattice. In particular an
+absolutely uniformly converging trigonometric expansion
+with the prescribed coefficients gives the desired function.
+
+For a continuous integrable function $f$ on Euclidean space,
+if its transform is absolutely integrable, the inversion
+formula at a point of continuity follows by first multiplying
+the transform by $e^{-\pi\epsilon^2|u|^2}$. Interchange
+integrals using the product majorant and use the Gaussian
+formula. The answer is convolution with
+$\epsilon^{-n}e^{-\pi|x|^2/\epsilon^2}$. Inside any fixed
+neighborhood use continuity. Outside, the supremum of
+the rescaled kernel tends to zero and its mass there tends
+to zero by scaling. On the transform side use truncation
+on a large box and uniform convergence on that box.
+For smooth compactly supported data, the required decay
+with any specified polynomial weight follows by integration
+by parts sufficiently often in a coordinate of largest
+absolute frequency, using a table of the indicated partial
+derivatives. This also gives inversion of derivatives by
+multiplication on the transform side.
+
+\subsection{Holomorphic functions and counting zeros}\label{fo:complex}
+
+Our functions are given on open sets by local converging
+power series with bounds on smaller closed disks, or by
+limits of such functions with estimates for uniform
+convergence on compact boxes. These descriptions include
+integrals obtained by approximating the integrands locally
+uniformly by exponential sums. For clarity we give the
+rules justifying these uses, including the finiteness of
+the lists of residues.
+
+A power series bounded termwise at radius $R$ by
+$|a_j| R^j\le B$ converges absolutely on any smaller
+concentric disk by the geometric series. The same is true
+with any specified finite number of derivatives, using
+the powers of $j$ from differentiation and one intermediate
+radius. Termwise integration gives a local primitive.
+One can change center by the binomial formula whenever
+the distance moved plus the new radius is less than $R$,
+by the same absolute bound. A nonzero value admits a
+reciprocal series nearby by the geometric expansion,
+shrinking the disk so the sum of absolute values of the
+nonconstant terms is smaller than half the modulus of
+the constant. These operations work in tables with the
+order of the requested coefficient as a number argument.
+In particular if the first nonzero coefficient is of
+index $k$, one can divide locally by the $k$th power of
+the centered coordinate and the remaining factor is a
+unit on a smaller disk.
+
+For a function locally given by such expansions the
+integral on the boundary of a triangle in its domain
+vanishes. Cover the triangle by disks of primitives
+and subdivide into sufficiently small triangles by a
+uniform mesh. Integrate each side by the primitive and
+cancel the common edges. One may first do this for
+any given finite triangulation, using the compactness
+rule to choose the mesh, and then use polygonal
+approximation. It applies in particular to rectangles
+and disks. For $w$ inside a circle, apply this argument
+to $(f(z)-f(w))/(z-w)$, filling the removable point
+by its series. Integrating $1/(z-w)$ on the positive
+circle gives $2\pi i$ by geometric expansion about the
+center. This proves Cauchy's formula, and expanding
+the kernel gives, on the disk of center $z_0$ and
+radius $R$,
+\[
+ a_j=\frac{1}{2\pi i}\int_{|z-z_0|=R}
+                    \frac{f(z)}{(z-z_0)^{j+1}}\,dz,\qquad
+ |a_j|\le R^{-j}\max_{|z-z_0|=R}|f(z)|.
+\]
+The closed disk is to be in the domain. These formulas
+pass to uniform limits by the length bound. They give
+inner power series for the limits and all differentiated
+limits. In applications where we remove a pole or
+integrate in an extra variable, the same circle
+formulas supply the values and derivatives at once.
+
+For the identity principle suppose some point has all
+coefficients zero. Along a polygonal path to a point
+of nonvanishing choose by compactness a common positive
+radius of disks in the domain. Use a subdivision with
+strictly shorter links. Vanishing of all coefficients
+at a subdivision point implies vanishing at the next
+by the formula just proved. This is induction on a
+number predicate concerning the table of coefficients.
+It proves the contradiction. Thus the zeros of a
+nonidentically zero function in a polygonally connected
+open region have finite order and are isolated. The
+same argument applies to a function minus a constant.
+At an interior maximum of positive absolute value
+one cannot have a first nonconstant term of degree
+$k$. Choose an angle making that term point along the
+constant and take the radius so small that the subsequent
+terms have less than half its modulus. This proves
+maximum modulus, the case of maximum zero being immediate.
+
+A compact rectangle or closed disk inside a region
+as above has a finite list of all zeros. To check the
+coding, enumerate smaller open rational boxes whose
+closures are in the region and contain at most one
+zero. This last test is arithmetic. Exclude two zeros
+at distance at least $2^{-j}$ by the compact test on
+pairs, for every $j$. These boxes cover by isolation
+and continuity. Take a finite subcover of the compact
+set. In each closed box meeting the zero set use the
+tree rule to choose the unique zero. Remove duplicates,
+test membership in the original compact set and search
+for the first nonzero coefficient at each remaining
+point by the comparison table. This gives the list and
+orders without induction on an assertion quantifying over
+sets. For a finite product of analytic factors of input
+length, on any one disk the convolution coefficients of
+the product and the product of the absolute majorants
+work uniformly. They are computed by finite sums over
+tuples of indices. One can thus use the same argument
+for the product without a new limit construction per
+factor.
+
+For a meromorphic function with given isolated poles
+and no pole on the boundary of a rectangle or circle,
+subtract the finite principal parts in the interior.
+The regular part integrates to zero. The higher negative
+powers have primitives, and the simple-pole term gives
+$2\pi i$ times its coefficient, by integrating on a
+small circle about the pole. For a rectangle one can
+compare the boundaries by subdividing the region between
+an inner polygon and the outer boundary, then passing
+to the circle. More explicitly for a convex outer polygon
+and a pole inside it, join that pole to the vertices,
+and inscribe in the small circle a polygon with those
+radial directions and arbitrarily many intermediate
+directions. The intervening trapezoidal pieces split into
+triangles avoiding the pole. Their oriented boundary
+integrals cancel in the required pairs.
+
+Taking $f'/f$ gives the zero count with multiplicity
+for a holomorphic function nonzero on the boundary,
+by its factorization at the zeros. In particular if
+$|f-g|<|g|$ there, the family $g+t(f-g)$ for
+$0\le t\le1$ has the same count at both ends.
+Indeed the uniform positive boundary separation gives
+a common modulus for continuity of the integrals of
+the logarithmic derivatives in $t$. After division by
+$2\pi i$ these are integers. Use a mesh with consecutive
+changes less than $1/2$ and induction on the resulting
+number list. This is the form of Rouch\'e's theorem
+used below. It tolerates multiple roots.
+
+For later algebra we note one more consequence. A nonconstant
+complex polynomial has a root. At large absolute value its
+leading term gives a lower bound exceeding the value at zero,
+so the absolute value has a minimum in the plane. If this is
+positive, take the first nonconstant term at the minimum in
+the direction opposite the constant, as in the maximum
+argument. This is impossible. Dividing by the bounded
+list of linear factors furnished by the zero list in a
+sufficiently large disk leaves a constant by the same
+argument. Here all divisions can be made by finite
+algebraic expressions on the single list, with multiplicities.
+Alternatively apply the zero count on a large circle on
+which the leading monomial dominates. Both give the degree
+as the total multiplicity.
+

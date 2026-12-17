@@ -1,0 +1,25 @@
+# Fourth assembly and verification
+
+17 December 2026. Protocol A research record for the [paper](goldbach-isigma1.pdf). The initial [project](../PROJECT.md), [sources](../SOURCES.md), [issues](../FINDINGS.md) and [earlier reading](../v3/CHECKS.md) supply the history. This stage concerns the first-order reduction in Theorem 1.1 and Appendix A. The proof of ERH is a separate [proposal](../../isigma1/erh-isigma1.pdf).
+
+## TG-A4.1. What was reused
+
+The [assembly recipe](combine.py) specifies the changes to the [third source](../v3/goldbach-isigma1.tex). The [line inventory](components.json) records eight inputs. The core arithmetic, analytic preparation and implication from absence of a numerical record to the needed zero statement remain in §§3–5. For §6 one needs the conjugate-paired estimate with $1\le d,r\le t$ and constant $.595$. We checked that the hypotheses in [the revised range argument](components/ranges.tex) cover both the principal applications and the smaller auxiliary scales in Appendix A. The [earlier gamma proof](../extras/window-review/narrow.tex) supplies its critical-line estimate.
+
+In §7 the odd sum takes the place of the all-prime-powers sum. See the [source of the odd-character estimates](../extras/odd/short.tex), the [reader's check](../extras/odd-finite/odd-read.md), the [even companion](../extras/lower/lower.tex), its [common schedule for the five ranges](../extras/lower/notes/common.md) and the [comparison of that schedule with the two-piece proof](../extras/odd-finite/next/lower-read.md). The hash `a9834993c8c21a51376fa95402962e472d622ee056c79c757d32a676d4f50a40` in the [earlier ledger](../extras/lower/checks/ledger.md) is the first 7,326 bytes of this last comparison. Later entries were appended.
+
+The transfer in §8 concerns the number sentence with $n$ quantified in the theory and a single finite record in the conclusion. It does not require a set selecting witnesses for each $d$. The conclusion of Corollary 1.2 uses an external application of modus ponens with the proposed ERH theorem. No claim about its soundness follows merely from the finite calculations.
+
+## TG-A4.2. New calculations
+
+- The [finite lemma](../extras/odd-finite/next/finite28.tex) uses $B=31000$, $h=30030$ and 8,938 blocks. The two programs [cover28](../extras/odd-finite/next/cover28.py) and [verify28](../extras/odd-finite/next/verify28.py) checked success including the final partial block. For the smaller calculation with $B=16384$ and $h=16170$ see [the six-page argument](../extras/odd-finite/smaller/smaller.pdf), [its calculation](../extras/odd-finite/smaller/checks/cover.py) and [its second check](../extras/odd-finite/smaller/checks/confirm.py).
+- [TG-RF01–08](../extras/four-review/first.md) checks the [first assembly](drafts/first/goldbach-isigma1.tex). In particular the reader independently recomputed the strict margins in the five ranges and the count left after discarding proper powers. The [transcript](../extras/four-review/replay.out) records this computation.
+- [TG-RF09](../extras/four-review/supplement.md) checks the two additional ranges. The [early checker](../extras/odd-finite/smaller/drafts/01-margins.py) missed the nonzero intercept of the final affine segment in the energy calculation. The [corrected checker](../extras/odd-finite/smaller/checks/margins.py) and the [reader's separate calculation](../extras/four-review/appendix.py) give $11777/5687500$ and $4931/2250000$, both greater than $.002$. The printed inequalities survive the correction.
+- [TG-RF10](../extras/four-review/supplement.md) verifies the optional $12n$ bound with the revised lattice and harmonic comparisons. It is excluded from the main paper's claims. The [additional transcript](../extras/four-review/harmonic.out) includes these tests.
+
+## TG-A4.3. Final comparison
+
+The [reader's final comparison](../extras/four-review/final.md) gives the three editorial changes and the exact addition of Appendix A. I reran the [driver](checks/replay.py) on the assembled directory with CPython 3.9.6. It checked the complete selected outputs, the reconstruction in a temporary directory, the exact difference from the earlier text, all eight input hashes and the appendix as printed. The [transcript](checks/replay.txt) records the hashes of the compared outputs. Computations use ordinary Python with assertions enabled. They supplement the mathematical proofs of inequalities over unbounded ranges.
+
+I rebuilt the standalone TeX in a fresh directory with Tectonic 0.17.0, cached resources and `SOURCE_DATE_EPOCH=1797490800`. This reproduced the PDF byte for byte. The 36 pages have 190 internal links and five external links. I checked source references and rendered sample pages including the main theorem, the lattice argument and the opening of Appendix A. The source and PDF digests are `2addd64df5085ad439dbe1dadf8b9e05b09f23cb0dcf291d54a047cb7e9f49cc` and `72db23523fea2ac3a3b2ff641c0339568463c8bc56d4fb51233ecfa98f114cef`. The [directory inventory](../SHA256SUMS) also includes the earlier drafts.
+

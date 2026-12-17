@@ -1,0 +1,1989 @@
+\section{Reflection and the filtered power}\label{sec:reflection}
+
+We construct the individual contributions used in
+\S\ref{sec:assembly}. The method is that of
+\cite[\S\S15--18]{ERH}. It combines two uses of a permutation.
+As a label at the points controlling it, the permutation permits
+an ordinary multiplication to be distributed over two pairs of
+factors with separated directions. As an unknown ordering at a
+different point, it supplies an increment in $J$ that can be
+estimated by planar reflection. The same label must serve both
+roles. We work throughout with the fixed $H,J$ and the regular
+data of Definition~\ref{pr:regular}. Only regularity is needed
+here.
+
+\subsection{The data delivered to the two digit constructions}
+\label{rf:contract}
+
+We keep $j,R,\tau,F$ as in \eqref{as:digitprecision} and
+\eqref{as:F}. Bounds by $\operatorname{poly}(R)$ and
+$\operatorname{polylog}(R)$ allow fixed powers of $R$ and
+$1+\log R$ respectively, with constants depending on the
+fixed data, including $q$. For a closed interval $I$ of
+slopes put
+\[
+        C(I)=\{(s,r):s>0,\ r/s\in I\}.
+\]
+The interior refers to the strict inequalities on the slopes.
+A packet will be an integral signal with a specified holding
+polytope and a sector assigned to it. We include $O$ in
+every holding polytope. For vectors the polytope and sector
+are common to the coordinates. Width estimates for
+integral signals are log widths as in \S\ref{pr:widths}.
+
+\begin{definition}[High seed]\label{rf:seed}
+For $N/2\le j<N$ we require a centered label tensor $T$ with
+$n\ge1$ lanes and a vector $o$ of $\OO_K$-valued signals of
+log width $\operatorname{polylog}(R)$. Impose the initial
+value and residue read requirements of
+Definition~\ref{as:full} without any low signals. Thus
+$T_*=T$ and the low allowance is zero. In addition require
+the following data.
+\begin{enumerate}
+\item Write $o$ as a sum with fixed signs of at most
+$\operatorname{poly}(R)$ vectors. Each is a packet $w$,
+possibly with its lanes reordered by a permutation depending
+on the label and held on a polytope containing $1000D$ and
+$-1000D$.
+\item Each $w$ comes with two factor packets $x,y$.
+All three have entries in $\OO_K$ of log width
+$\operatorname{polylog}(R)$ and holding polytopes of QP
+radius and vertex count. Attach closed intervals
+$I_x,I_y,I_w$ of positive length. For every triple of
+slopes $a_z\in I_z$,
+\[
+ a_x<a_w<a_y,\qquad
+ \frac1{2q}\le\frac{a_y-a_w}{a_y-a_x}\le\frac2q .
+\]
+Writing $d_{xy}=\dist(I_x,I_y)$, each interval has length
+at most $d_{xy}/q^2$. A common $M$ between $1000q$ and
+$\operatorname{poly}(R)$ bounds all $1/d_{xy}$ and the
+absolute values of all endpoints.
+\item The holding support for $x$ or $y$ is at least
+$M^{10}\norm P$ off its sector. In $1/2\le s\le2$ the
+support for $w$ is at least $100$ off the interior of
+$C(I_w)$. Write $xy-w$ as an exact sum of integral vectors
+with support of their respective holding polytopes at
+least $100$ on the part of $C(I_w)$ in that strip. Products
+here are coordinatewise.
+\item Use one list of first factors with their intervals
+and polytopes. Counting each list entry just once across
+all lanes and uses, require
+\[
+                     \sum_x\int_{C(I_x)}s\,d\mu\le 2.
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Filtered powers]\label{rf:pulse}
+For fixed $q\ge10000$ and all sufficiently large $X$, each allowed profile $F$ admits full digit circuits of
+Definition~\ref{as:full} at every $m\le j<N/2$ and high seeds
+of Definition~\ref{rf:seed} at every $N/2\le j<N$. The
+estimates are uniform in $j$ and $F$. For any given finite
+family of such inputs the constructions work simultaneously
+at every sufficiently large common lane count. The data
+can be supplied by a table over the scales.
+\end{theorem}
+
+In both assertions the residue read at $\tau F$ will have
+normalized increment per lane at least
+$\tau\Delta\log q-O(1/R)$. We first give the two constructions
+used to prove the theorem.
+
+\subsection{Exact splitting with a common increment bound}
+\label{rf:packets}
+
+For polytopes let $U\vee A$ denote the convex hull of their
+union. At each computation include the points needed to decode
+the inputs, making extra copies within their holding polytopes
+by Corollary~\ref{psr:reveal}. One can thus use a common subpolytope
+of all the input polytopes. All include $O$, which retains the
+full label. Every computed copy at the point of computation is
+free by a local map and its left inverse on the given terms.
+We use the increment convention of \S\ref{as:birth}. The interval
+for a new step is the same for $H$ and $J$ and in every old
+context in which the indicated inputs are retained.
+
+\begin{lemma}[Integral split]\label{rf:split}
+In $\Z$ or $\OO_K$ let $x$ have log width at most $h\ge0$ and
+be held on $U$. Given polytopes $A,B$ and $u\ge1$, one can
+adjoin a fresh label and copies so that
+\[
+         x=x_A+x_B
+\]
+exactly, with the two summands held on $U\vee A,U\vee B$ and
+of log width at most $h+u+C$. The increment error is at most
+\begin{equation}\label{rf:spliterror}
+ C(h+u)\int(\min(h_A,h_B)-h_U)_+\,d\mu
+                    +Ce^{-u}\operatorname{rad}(B),
+ \qquad \operatorname{rad}(B)=\max_{b\in B}\norm b .
+\end{equation}
+Here $C$ depends only on the lattice and its fixed basis.
+\end{lemma}
+
+\begin{proof}
+Use the $d'$ coordinates in that basis. Each coordinate of
+$x$ is bounded in modulus by $Ce^h$, by the inverse embedding
+matrix. Choose an integer $L$ strictly between $e^{h+u}$ and
+$4e^{h+u}$. Let $x_A$ run independently over the coordinate
+box $[0,L)^{d'}\cap\Z^{d'}$, and put $x_B=x-x_A$. Both
+have the stated widths. Write $p_L=d'\log L$.
+
+We take $p_L W(U\vee A\vee B)$ as the bottom of the increment
+interval. Indeed reduce the new indices modulo $L$ while
+preserving the entire label at $O$. Given the old label the
+result runs once through every sharing into two summands of
+the residue of $x$ in $(\Z/L\Z)^{d'}$. The two-share baseline
+of Theorem~\ref{psr:read} is the displayed bottom, and the
+normalized increment is nonnegative. Reduction here acts on
+basis indices, independently of the field of coefficients.
+
+For the upper bound first adjoin the independent diagonal of
+$x_A$ on $U\vee A$, of value $p_L W(U\vee A)$. Compute $x_B$
+on $U$. Its alphabet has log size at most
+$p_L+O(e^{-u})$ by the side bound $L+O(e^h)$. Extending to
+$B$ costs at most this log size times $W(U\vee B)-W(U)$ by
+Corollary~\ref{psr:reveal}. The width difference is at most
+$\pi\operatorname{rad}(B)$ since $h_U\ge0$. In the coefficient
+of $p_L$ the excess of the upper bound over the bottom is
+\[
+ W(U\vee A)+W(U\vee B)-W(U)-W(U\vee A\vee B)
+       =\int(\min(h_A,h_B)-h_U)_+\,d\mu
+\]
+by the formula for the maximum of supports. This proves the
+claim, including its independence of any older copies.
+\end{proof}
+
+\begin{corollary}[Fan split]\label{rf:fan}
+Partition the circle into $b\ge2$ arcs of positive length,
+with an antipodal pair among the endpoints. For $D_0\ge1$,
+$0<\epsilon\le1$ and any $H_0\ge h$, put
+\[
+                         Q=(2+H_0)bD_0/\epsilon .
+\]
+Split $x$ as an exact sum of $b$ integral packets with
+total increment error at most $\epsilon$. One can arrange
+log widths at most $h+C\log(b+1)\log Q$. For each packet
+use the convex hull of $U$ and at most $C\log(b+1)$ new
+points of norms at most $Q^C$. Its support is at least
+$D_0\norm P$ outside the assigned open sector, including
+the boundary rays. Common input bounds and partition allow
+common choices of the added points.
+\end{corollary}
+
+\begin{proof}
+Cut first along the antipodal pair. On each of the two lists
+of arcs cut between the middle groups, with their sizes
+differing by at most one, until reaching single arcs. Each
+current region is contained in a semicircle, so the indicated
+cut through $O$ gives precisely the two desired sublists.
+Each final open sector is the intersection of its successive
+open sides. There are $b-1$ cuts and depth at most
+$1+\lceil\log_2 b\rceil$.
+
+For a cut take a tangent $t_0$ with
+$\norm{t_0}_\infty=1$ and $n_0$ its quarter turn.
+Their Euclidean lengths are equal and in $[1,\sqrt2]$.
+For the positive side take the additional points
+$-L_0 n_0\pm 2D_0t_0$, and for the negative side take
+$L_0 n_0\pm 2D_0t_0$. Use their respective hulls with $O$
+in Lemma~\ref{rf:split}, with $L_0\ge2D_0$. On the wrong
+closed side the support is
+$L_0|n_0\cdot P|+2D_0|t_0\cdot P|$. Hence at least one
+pair of inherited points proves the promised support
+outside any final open sector. On the circle the smaller
+added support equals
+\[
+                 (2D_0|t_0\cdot P|-L_0|n_0\cdot P|)_+.
+\]
+The set of positivity lies in two arcs of total length
+at most $4\arctan(2D_0/L_0)$. The minimum is bounded by
+$2\sqrt2D_0$, so its integral is $O(D_0^2/L_0)$,
+independently of the smallest arc of the partition.
+
+Take $L_0=Q^a$, $u=2a\log Q$. For the box in
+Lemma~\ref{rf:split} use the running log width bound
+starting at $h$, increasing by $u+C$ per step. Only
+the wall parameters use $H_0$. Thus at all nodes the log
+width is at most $h+Ca\log(b+1)\log Q$. The sum of
+\eqref{rf:spliterror} is at most
+\[
+ C b Q^{-a}\big((h+Ca\log(b+1)\log Q)D_0^2+1\big).
+\]
+Since $Q\ge4$ dominates $h,b,D_0,\epsilon^{-1}$, a fixed
+sufficiently large integer $a$ makes this at most $\epsilon$.
+Thus the widths can be bounded in advance and the construction
+uses only numerical lists. The choice of each fresh box length
+can be made by strict approximation.
+\end{proof}
+
+
+\subsection{A permutation controlled below the horizontal axis}
+\label{rf:pages}
+
+We give the spectral argument for one read. The two copies of
+the plane used here have separate parties except at the stated
+shared points. In calculations on the original plane, coincident
+indices are grouped. We use the support and angular normalization
+of \S\ref{pc:geometry}.
+
+\begin{theorem}[Reflection estimate]\label{rf:mirrorbound}
+Let $T_0\ge1$ and let $K_0,K_1,S$ be finite holding sets,
+with $K_0\subseteq K_1$ and $O\in K_0\cap S$. Suppose that
+\begin{enumerate}
+\item $K_0$ is in the upper closed half-plane and
+$h_{K_0}=0$ for $s>0$, $r\le-s$,
+\item $h_{K_1}=h_{K_0}$ for $s>0$, $r\ge-T_0s$,
+\item $S$ is in the lower closed half-plane and the interval
+spanned by its points on the axis contains $[-T_0,T_0]$ and
+the horizontal projection of $K_0$.
+\end{enumerate}
+Take independent diagonals on $K_1$ and $S$, with labels
+$Y\in\F_q^n$ and $\pi$ in the full symmetric group of $n$
+letters, respectively. Put $b=\pi Y$, with
+$b_{\pi(i)}=Y_i$. If $C_n$ is the increase in $J$ from
+copying $b$ at $V=(-1,1)$, then
+\begin{equation}\label{rf:mirror}
+ \lim_n\frac{C_n}{n\log q}
+ \ \ge\ \int_{s>0,\ s<r\le T_0s}(r-s)\,d\mu
+ =\frac12\left(\sqrt2-\frac{T_0+1}{\sqrt{T_0^2+1}}\right).
+\end{equation}
+The limit exists. The estimate also applies to polytopes
+by taking finite generating sets with the indicated inclusions
+and adding copies in their hulls.
+\end{theorem}
+
+We will use only the single increment in this theorem.
+The geometric tools are those of \cite[\S\S2--5]{EG}
+in the arithmetic form of \ref{pc:spectrum} and
+\ref{pc:cat}. We give the selection and tangent details
+for this application of \cite[\S16]{ERH}.
+
+\subsubsection{Fitting a finite family of bounds}\label{rf:fit}
+
+For the moment take a finite list of at least two parties
+over $\F_q$. Use spectral points $\varphi$ of
+\ref{pc:spectrum} on this list and scaled log evaluations
+$w\log\varphi$, $w\ge0$, on nonzero tensors. Write $W$ also
+for the width determined by such evaluations. The width of
+a subset is the price of its binary diagonal divided by
+$\log 2$. On the entire list it is $w$. A sublist of
+positive width again carries a spectral point on dividing
+by its width and exponentiating, and at zero width all
+nonzero tensors have value zero. Pair widths are distances.
+In particular the sum of the widths of the edges of any
+spanning tree is at least the full width. Widths are
+monotone, and the increment
+\[
+                  W(A\mid B)=W(A\cup B)-W(B)
+\]
+decreases under enlargement of the nonempty base $B$ by
+\eqref{psr:submod}. Single points can be used in place of
+singletons.
+
+\begin{lemma}\label{rf:fitfinite}
+Prescribe finitely many upper and lower bounds for log values
+of nonzero tensors. Include among the upper tests binary wires
+forming a connected graph. For any products $L,U$ of the
+lower and upper tests respectively, with repetitions and
+empty products allowed, assume the following implication.
+If a full direct sum multiplicity $C$ gives restrictions
+\[
+                    L^{\otimes h}\le C\,U^{\otimes h}
+                     \qquad(h=1,2,\ldots),
+\]
+the sum of the lower bounds used in $L$ is at most the sum
+of the upper bounds used in $U$.
+Then some finite nonnegative combination of log spectral
+points meets all the prescribed bounds.
+\end{lemma}
+
+\begin{proof}
+On the list of $d'$ tests form the vector $v(\varphi)$ of
+log values with lower coordinates negated. Negate their
+bounds as well and write $z$ for the vector of desired
+upper bounds. Consider the cone of finite positive
+combinations of these vectors plus the nonnegative orthant,
+allowing the empty combination. At most $d'$ spectral
+vectors suffice. In a longer list take a linear dependence,
+orient it to have a positive coefficient and subtract a
+multiple from the weights until a weight first vanishes.
+The initial list is given together on one table. Row
+reduction, ratio comparisons and the successive subtractions
+use only arithmetic over its generated ordered field. Thus
+eliminating a variable number of weights is number recursion.
+
+The sum of the designated wire coordinates is at least
+$\log 2$ for every $v(\varphi)$. Thus in a fixed bounded
+ball there is a common upper bound on the total weight.
+All log coordinates lie in fixed bounds from the tensor
+dimensions, so the orthant summand is bounded too. The
+part of the cone in the ball is therefore a projection of
+a compact set, by the compact presentation of the spectra.
+
+If $z$ lies outside the cone, minimize its distance on
+the cone, which only requires the ball of radius
+$2\norm z+1$. Write $y$ for the nearest point. The
+linear functional with vector $y-z$ is nonnegative on
+the cone and negative at $z$, by comparison along chords
+and the ray through $y$. All its coefficients are
+nonnegative. Add a sufficiently small positive multiple
+of the wire sum. Its evaluations on $v(\varphi)$ now
+have a common positive lower bound, while the evaluation
+at $z$ is still negative. Rational approximation and
+clearing denominators retain both strict inequalities.
+This gives products with $\varphi(U)>\varphi(L)$ for
+all spectral points and the reverse strict inequality
+on prescribed bounds. Strict comparison
+\ref{pc:spectrum} and the hypothesis exclude this.
+Hence $z$ lies in the cone.
+\end{proof}
+
+Here is how exact old prescriptions are retained. For a
+sublist $A$ with given old functional $J_A$ and positive
+width $w_A$, include both bounds for its binary diagonal.
+For each desired exact test $X$ on $A$ include both
+bounds for $X$ and also for $X\oplus_A 1$. The direct
+sum here is formed at every site of $A$, with trivial
+legs appended outside $A$ afterwards. Write the fitted
+combination as $\sum_i c_i\log\varphi_i$, $c_i>0$,
+and put
+\[
+   u_i=W_{\log\varphi_i}(A),\qquad \lambda_i=u_i/w_A .
+\]
+Then $\sum c_i\lambda_i=1$. With weights $c_i\lambda_i$
+on the positive $u_i$ the numbers $\log\varphi_i(X)/u_i$
+average to $J_A(X)/w_A$. Their images under
+$f(t)=\log(1+e^t)$ average to the image of that average,
+by the additional exact test and the direct sum formula.
+Strict convexity, or comparison with the tangent to $f$
+at the average, gives
+\begin{equation}\label{rf:proportion}
+            \log\varphi_i(X)=\lambda_iJ_A(X)
+\end{equation}
+at every index, including those with $u_i=0$. This
+applies simultaneously on the given finite list. We
+will choose one index with $\lambda_i>0$ and divide
+its log evaluation by $\lambda_i$.
+
+To fit a countable diagram we use the preceding calculation
+on each finite subsystem, including the auxiliary tests for
+all exact coordinates of that subsystem. In the applications,
+the selected evaluations have explicit bounds on every fixed
+coordinate after rescaling, from the old distances, the new
+distance bounds, and the estimate by the width times the log
+product of leg dimensions. We impose just the spectral
+diagram rules and the resulting old and new prescriptions.
+No weights or ratios occur in these closed tests. For
+instance the direct sum operation
+at width tending to zero extends by the maximum, since the
+difference is at most the width times the log number of
+summands. Consequently a single compact calculation yields
+the simultaneous diagram. A plane in it uses a dense rational
+grid together with the specified finite points. All old
+distances and values extend by the movement inequality.
+Coincident points may be identified. This argument uses
+finite combinations only and makes no selection of measures
+on varying spaces.
+
+\subsubsection{Width in a planar region}\label{rf:flat}
+
+We use \ref{pc:cat} in a geodesic spectral diagram. On an
+isometric copy of a convex region of the Euclidean plane
+the width of a finite set equals the integral of its
+support on the circle against half arc length. We verify
+the local version needed below.
+
+By uniqueness the Euclidean segments give geodesics.
+Width is unchanged on adjoining a point on a segment
+between old points, by convex motion from endpoint to
+endpoint of an extra copy. Thus one may use convex hulls
+of finite sets. The support integral of a polygon is half
+its perimeter. Indeed integrate each supporting vertex
+against $(\cos t,\sin t)/2$ on the arc of its outer normals.
+At an edge normal the two endpoint contributions together
+are half the edge length, by the primitive
+$(\sin t,-\cos t)/2$. A segment contributes its length.
+
+For the upper bound on a triangle, on the three edges put
+wires of dimension $n$. For an unbounded sequence of $n$
+one can extract a diagonal on the three vertices with
+log dimension at least $(2-o(1))\log n$, as in
+\cite[\S4, The value of a common index]{PePS}. For
+completeness take $n=3((2m)^m+1)$ and use the integers
+with $m$ digits below $m$ in base $2m$. Take a most
+frequent sum of squared digits, and shift the resulting
+set by one. Its size is at least $m^m/(1+m^3)$ and its
+members lie in $[1,n/3]$. It has no nonconstant
+three-term arithmetic progression by absence of carries
+and strict convexity of the squared norm. At the three
+vertices restrict successive pairs of edge indices
+$i,j,k$ so that $j-i,k-j,(k-i)/2$ belong to this set.
+The three differences so specified must agree. Each
+vertex therefore knows the whole triple, and every
+$i\in[1,n/3]$ and common difference occurs. The
+restriction uses just the indicated coordinate subsets,
+in every characteristic. Taking ratios gives the
+semiperimeter upper bound. Triangulate a convex polygon
+from one vertex and use submodularity on the common
+edges to obtain the same bound.
+
+For the lower bound choose the origin in the interior of
+the polygon, the segment and point cases being immediate.
+For each finite configuration $A$ in the whole plane put
+\[
+                   w_0(A)=\lim_{u\downarrow0}W(uA)/u .
+\]
+Here $uA$ is inside the region for small $u$. Convexity
+from collapse makes the ratios nondecreasing in $u$, and
+a spanning tree bounds them. The limit retains joint
+convexity, submodularity, the upper bound, and Euclidean
+distances. It is homogeneous and translation invariant,
+since its change under translation along a line is convex
+and bounded by a common spanning tree bound. It is
+subadditive under Minkowski addition. Apply joint
+convexity to the midpoint configurations indexed by all
+pairs of vertices and rescale by two. For $Z=[0,z]$,
+\[
+ l\norm z\le w_0(A+lZ)
+     \le w_0(A)+l\big(w_0(A+Z)-w_0(A)\big).
+\]
+Indeed at the successive steps unite $A+(i-1)Z$ with
+the translate of $A+Z$ by $(i-1)z$, using their common
+translate of $A$. This proves equality with the segment
+length for the first increment, by letting $l$ increase
+and applying subadditivity. In particular $w_0$ has the
+asserted value on sums of segments. The polygon
+$A+(-A)$ is a sum of segments up to translation. Its
+opposite edges agree in length and a segment for one
+edge of each opposite pair has, in the sum, precisely
+these boundary contributions. This follows by adding
+the exposed faces at each normal. Since the support
+integral of this sum is twice that for $A$, the upper
+bound and subadditivity force equality for $A$ too.
+The original width dominates $w_0(A)$ by convexity
+when $A$ is the original centered polygon.
+
+The limit calculation needs no family of choices depending
+on the polygon. For the given finite data take rational
+coordinates and their translates and sums with the
+finitely many vertex coordinates in a single list.
+A scalar infimum over small rational $u>0$ gives all
+limits in one table. Movement extends the calculation
+to arbitrary arguments by continuity. One may also
+start with a single table of names for additional
+finite configurations.
+
+
+\subsubsection{Vectors selected by a common label}
+\label{rf:capacity}
+
+Let $S$ contain $O$, have positive diameter and lie in
+the lower closed half-plane. Put $a=(0,1)$. For arbitrary
+integers $m'\ge1,d'\ge2$ take vectors $v_i\in\F_q^{d'}$
+and the tensor
+\[
+       X=\sum_{i=1}^{m'}\bigotimes_{p\in S} e_i
+                      \otimes v_i ,
+\]
+where the last leg is at $a$. With the supremum over these
+finite data giving $X\ne0$, we claim
+\begin{equation}\label{rf:capacityone}
+       M_*=\sup\frac{J(X)-W(S)\log m'}{\log d'}=1 .
+\end{equation}
+The left side is in $[0,1]$. Constant nonzero vectors give
+the lower endpoint and sending a vector from $O$ on a wire
+gives the upper. Thus we may replace each negative ratio
+by zero and take a single bounded supremum over numbers.
+
+Extend the old plane by one point $o$, prescribing
+\[
+                 W(o\mid S)=0,\qquad d(o,a)\le M_* .
+\]
+To see these prescriptions are feasible, start with finite
+old lists containing $S,a$. Apply Lemma~\ref{rf:fitfinite}
+with exact old tests and upper tests on the binary diagonal
+on $S\cup\{o\}$ and binary wire on $\{o,a\}$ of
+$W(S)\log 2$ and $M_*\log 2$ respectively. Include exact
+tests for the binary diagonal on $S$ and all old wires.
+In the product condition, the lower tensor has
+no leg at $o$ except a trivial one. On each of the $C$
+copies on the supply side, the linear map at $o$ is
+therefore a functional. In power $h$ it contracts the
+two new tensors, say with dimensions $m'^h,d'^h$, to
+precisely a family of the displayed kind on the old sites.
+When $d'=1$ this is a local map on a diagonal. Each nonzero
+resulting summand, including its old factors and subsequent
+local maps, has price at most $h$ times the sum of the
+upper bounds, by the definition of $M_*$. The ordinary
+sum costs at most the old full width times $\log C$ more.
+Dividing by $h$ and taking the limit proves the required
+implication.
+
+In the fitted combination, the diagonal upper test and
+monotonicity force zero increment over $S$ in each term.
+By \eqref{rf:proportion} at least one term has
+$\lambda_i>0$ and distance at most $M_*\lambda_i$,
+since the weighted sum of the distances is at most $M_*$
+and $\sum_i c_i\lambda_i=1$. Rescale this term and use
+the \hyperref[rf:fit]{simultaneous diagram construction},
+with distances from $o$ bounded via $a$. Then use
+\ref{pc:cat} to include segments. The old plane remains
+isometric and has its old values.
+
+Write $\rho(A)=d(o,A)$ for $A$ in the old plane. We show
+that $\rho$ is nondecreasing along each upward vertical
+above the axis. It is convex and $1$-Lipschitz. If it
+decreased on any such segment, a fixed strictly negative
+forward vertical secant would persist on some open box
+strictly above the axis with $\rho>0$. There is a point
+$A$ in that box where $\rho$ is differentiable. Here is
+a direct verification. Inside a smaller box and for a
+coordinate direction, choose a small rational step and a
+rational center so the forward and backward secant slopes
+differ by less than a prescribed positive tolerance. On
+an equally spaced long grid their differences telescope
+to at most two by convexity and the Lipschitz bound.
+The strict inequality persists in a still smaller closed
+rational box. Repeat for both coordinates and tolerances
+$1/j$ in nested boxes with diameters tending to zero.
+At the limiting point the two coordinate derivatives
+exist. Convexity bounds the increment for $(u,v)$ above
+by the average of the increments for $(2u,0),(0,2v)$,
+and below by the negative of the analogous average for
+$(-u,-v)$. This proves differentiability. The selection
+uses strict tests on the one table of old distances.
+At $A$ we have $\partial_y\rho(A)<0$.
+
+Take $b_1=(1,0)$ and $b_2=(1/2,\epsilon)$ with small
+$\epsilon>0$. Then
+\begin{equation}\label{rf:grad}
+ D_{b_2/\norm{b_2}}\rho(A)<D_{b_1}\rho(A).
+\end{equation}
+Set $B=A+\delta b_1$, $C=A+\delta b_2$, $\delta>0$.
+The directions in which $C$ raises the support of
+$\{A,B\}$ have $r>0$ and $|s|<2\epsilon r$. By further
+decreasing $\epsilon$ we can ensure $A$ dominates all
+of $S$ there, since each point of $S$ is strictly below
+$A$. The planar formula gives
+\[
+             W(C\mid A,B)=W(C\mid A,B,S).
+\]
+Let $Z(u)$ be the unit speed segment from $A$ toward $o$.
+Over $A,S$ it costs zero to add $o$, hence also to add
+any $Z=Z(u)$, by convexity and submodularity. Thus the
+right side is unchanged on adjoining $Z$ to its base.
+Removing $S$ again can only increase that increment, to
+at most its original left side. Computing the joint
+increment of $C,Z$ in the two orders now gives
+\begin{equation}\label{rf:tangentwidth}
+         W(Z\mid A,B)=W(Z\mid A,B,C)\le W(Z\mid A,C).
+\end{equation}
+
+We spell out the first variation needed in this inequality.
+Magnify about $A$ by $1/\delta$ with $\delta\downarrow0$,
+using $Z=Z(\delta t)$. Keep the three rays at rational
+parameters and the interpolations between them by the
+countable pointed diagram construction. Explicitly choose
+$\delta=1/j$, keep each point once it is defined, and
+take the simultaneous subsequence of bounded distances
+and evaluations on all finite lists of these points.
+Include rational geodesic combinations by the same procedure.
+There are individual bounds by movement and spanning trees.
+For a finite term of depth $d$ with leaves within distance
+$R\ge1$ of the base point, all intermediate points stay in
+this ball by convexity. Approximate each parameter by a
+dyadic within $\varepsilon/((d+1)(1+2R))$ and evaluate the
+resulting midpoints on the common diagram. By joint convexity
+of distance, input errors pass to their maximum at each
+node. Changing its parameter adds at most $2R$ times the
+parameter error. Thus the total error is below $\varepsilon$,
+also for variable $d$.
+For any two rays the limiting separation at equal parameter
+$u$ is linear in $u$, since separation divided by parameter
+is nondecreasing by convexity and has a limit at zero.
+By the two-ray assertion of \ref{pc:cat} the triangle of
+their origin and any two indicated ray points is in a
+Euclidean sector, possibly degenerate. The comparison on
+bounded triangular pieces suffices. These pieces are
+consistent as the bound grows by uniqueness of segments.
+
+For $b=b_1,b_2$ the limiting squared distance from
+$A+\delta b$ to $Z(\delta t)$ in this scale consequently
+has the form
+\[
+                       \norm b^2+t^2+2t e_b
+\]
+with one $e_b$ for all $t$. We claim $e_b=D_b\rho(A)$.
+Put $\rho_0=\rho(A)>0$ and $v=\delta t/\rho_0$. By
+squared-distance convexity the original squared distance
+is at most
+\[
+ (1-v)\delta^2\norm b^2+
+    v\rho(A+\delta b)^2-v(1-v)\rho_0^2 .
+\]
+Dividing by $\delta^2$ gives $e_b\le D_b\rho(A)$.
+The original distance is at least
+$\rho(A+\delta b)-\rho_0+\delta t$. Thus
+$\sqrt{\norm b^2+t^2+2t e_b}\ge D_b\rho(A)+t$.
+Letting $t$ tend to infinity gives the reverse inequality.
+
+By the \hyperref[rf:flat]{local width formula},
+\eqref{rf:tangentwidth} in the limit compares the two
+expressions
+\[
+        \sqrt{\norm b^2+t^2+2tD_b\rho(A)}-\norm b
+\]
+with the expression for $b_1$ at most that for $b_2$.
+Indeed the common side of length $t$ cancels from the
+semiperimeters. At $t=0$ both vanish. Their right
+derivatives contradict \eqref{rf:grad}. This proves
+vertical monotonicity, extending to the axis by continuity.
+For $0<u<1$ squared-distance convexity on $[O,a]$ gives
+\[
+ \rho(O)^2\le \rho(ua)^2\le
+ (1-u)\rho(O)^2+u\rho(a)^2-u(1-u).
+\]
+Hence $M_*^2\ge\rho(a)^2\ge\rho(O)^2+1-u$. This proves
+\eqref{rf:capacityone}.
+
+
+\subsubsection{Twisting two copies of the plane}\label{rf:twist}
+
+Take two copies of the plane, called pages, sharing the
+points of $S$. For a tensor $U$ on these parties, form
+$U^{\otimes n}$ and permute its $n$ slots by the same
+$\pi$ at all unshared parties of page two. Sum over $\pi$,
+putting the permutation label on $S$. Finally put both
+pages on the original plane, keeping all local factors.
+Denote this tensor by $\mathcal T_n(U)$ and set
+\[
+      t_n(U)=J(\mathcal T_n(U))-W(S)\log(n!).
+\]
+For $U\ne0$ each labeled summand is nonzero. They cannot
+cancel because the index on $S$ distinguishes them. We
+show that
+\begin{equation}\label{rf:twistlimit}
+       t(U)=\lim_n t_n(U)/n=\sup_{n\ge1}t_n(U)/n
+\end{equation}
+is finite, monotone for restriction and subadditive on
+products. A factor supported on just one page contributes
+exactly its price on that page.
+
+First, the powers of local maps commute with the corresponding
+permutations. At coincident image points use separate maps
+on the factors. This proves monotonicity at each $n$. A
+factor supported on page one separates. On page two we
+may complete its permutation on the shared sites using the
+available label, so simultaneous permutation of equal copies
+again separates it. This gives the asserted exact contribution,
+multiplied by $n$ at finite $n$.
+
+If a sum of $l$ tensors of common price $p$ carries the
+summand index on $S$, it has price at least $p+W(S)\log l$.
+Indeed reveal that index on the entire finite set of
+parties, obtaining the full direct sum. Subtract the upper
+cost of this reveal by Corollary~\ref{psr:reveal}. In particular
+one can replace the full set of permutations in the twist
+by any nonempty list with repetitions, recording the list
+index on $S$ and subtracting the corresponding $W(S)$
+times log length. The result is at most $t_n(U)$. To see
+this, concatenate all left translates of the list. Each
+translate has the original price by a fixed permutation
+of the designated slots. The sum estimate shows that
+concatenation cannot lower the adjusted price. Every
+permutation now occurs with multiplicity the old list
+length, which gives just an independent diagonal on $S$.
+The singleton list gives $t_n(U)\ge0$.
+
+Using all permutations preserving two consecutive blocks
+gives $t_{m+l}(U)\ge t_m(U)+t_l(U)$. There is a linear
+upper bound by sending every leg from $O$ along its
+own page, since $U$ is a restriction of the product of
+these wires. Taking equal blocks with a bounded remainder
+proves \eqref{rf:twistlimit}. In the product of two
+independent twists separate the labels by
+$\theta=\pi_2\pi_1^{-1}$. For each fixed $\theta$ undo
+$\theta$ on the designated slots of the second factor.
+The group has exactly the price of a common twist of
+the product. Apply the sum estimate to the $\theta$
+label on $S$ to obtain
+\[
+               t_n(U_1\otimes U_2)\le t_n(U_1)+t_n(U_2).
+\]
+Passing to the limit proves the claims.
+
+\begin{lemma}\label{rf:wire}
+For a wire $E_D$ of dimension $D$ between the two copies
+of $a$, one has $t(E_D)=2\log D$.
+\end{lemma}
+
+\begin{proof}
+The route through $O$ gives the upper bound and settles
+$D=1$. For $D>1$, choose $X$ as in \eqref{rf:capacityone}
+with
+\[
+        J(X)\ge W(S)\log m'+(1-\epsilon)\log d' .
+\]
+Powers are again of that form, so $d'$ can be arbitrarily
+large at fixed $\epsilon>0$. Group $b_0$ lanes together,
+where $b_0$ is the least integer with $L=D^{b_0}\ge2d'$.
+
+Use the explicit matching of
+\cite[\texttt{Reflection/Mirror/TwistMatching}, \texttt{systems}]{LeanERH}.
+Write $\mathcal A$ for all $d'\times d'$ matrices over
+$\F_q$. On a block indexed by $A\in\mathcal A$ at the
+first end use the map $L_A=[I,A,0]$ of size $d'\times L$.
+At the second end use $R_B=[B^{\mathsf T},I,0]$ on the
+block of index $B$. The last zero blocks have $L-2d'$
+columns. Each letter $i$ gives an involution
+\[
+ \sigma_i(A)=v_i v_i^{\mathsf T}-A,\qquad
+ L_A R_{\sigma_i(A)}^{\mathsf T}
+                   =A+\sigma_i(A)=v_i v_i^{\mathsf T}.
+\]
+This also covers $v_i=0$. The local maps depend only
+on the block positions. Only their pairing will depend
+on the letters.
+
+At fixed $m',d'$ let $l$ increase. Split $X^{\otimes l}$
+by counts of the $m'$ labels in the word of length $l$.
+There are at most $(l+1)^{m'}$ such types. By the
+ordinary sum estimate some nonzero type tensor $X_0$
+has
+\[
+ J(X_0)\ge l\big(W(S)\log m'+(1-\epsilon)\log d'\big)
+                              -O_{X,S}(\log(l+1)).
+\]
+Use $l$ blocks of $b_0$ lanes for each $A\in\mathcal A$
+at each end. Independently choose a word of that type
+for each of these $2|\mathcal A|$ lists of blocks. If
+the first end has matrix $A$ and letter $i$, match
+the block to one of matrix $\sigma_i(A)$ and the same
+letter at the second end, in occurrence order. The type
+counts and bijectivity ensure a pairing of all blocks.
+Preserving order within blocks gives a permutation on
+$n=b_0 l|\mathcal A|$ lanes.
+
+In the list twist use the full product of word choices,
+even if permutations repeat. Apply the respective fixed
+matrices on all blocks. Each matched pair becomes
+$v_i\otimes v_i$, by the matrix identity. The index on
+$S$ still labels every word choice at both ends. Hence
+the restriction gives $X_0^{\otimes 2|\mathcal A|}$
+on the original plane. The list has length at most
+$(m')^{2l|\mathcal A|}$, so
+\[
+     t_n(E_D)\ge2|\mathcal A|
+          \big(l(1-\epsilon)\log d'-O_{X,S}(\log(l+1))\big).
+\]
+Divide by $n$ and take $l$ large first. As $d'$ increases,
+$(\log d')/b_0$ tends to $\log D$. Finally decrease
+$\epsilon$ to zero.
+\end{proof}
+
+
+\subsubsection{Joining the two planes}\label{rf:unfold}
+
+Fix a nonzero $U$ on the two pages. We need one diagram with
+the original plane values on each page, price of $U$ at most
+$t(U)$, and distance two between the two copies of $a$.
+For finite sublists containing $S$, both copies of $a$ and
+the sites of $U$, prescribe the page values exactly. Include
+the \hyperref[rf:fit]{exact tests}, in particular the wires and the
+binary diagonal on $S$ on both pages. Prescribe the upper
+test on $U$ and a lower test of $2\log 2$ on $E_2$.
+For a product of lower tests, the $t$-value is exactly
+their sum, since a power of $E_2$ is another wire and
+one-page terms add exactly. This also holds on taking
+powers of the product. For upper tests the value is at
+most the sum. Apply monotonicity to a restriction in
+Lemma~\ref{rf:fitfinite}. The full multiplicity $C$ has
+bounded cost independent of $h$, by subadditivity with
+the full $C$-diagonal. Dividing by $h$ proves the product
+condition.
+
+In \eqref{rf:proportion} the factors on both pages agree
+because the $S$-diagonal has positive old price. In each
+term the distance across the two copies of $a$ is at most
+$2\lambda_i$ via $O$. Its weighted sum is at least two,
+so each term attains equality. Since $\log\varphi_i(U)\ge0$,
+there is an index with $\lambda_i>0$ and
+$\log\varphi_i(U)\le\lambda_i t(U)$. Divide by $\lambda_i$
+and complete the \hyperref[rf:fit]{simultaneous diagram}.
+Distances are bounded via $O$. Use \ref{pc:cat} again.
+
+Let $I$ be the interval spanned by the axis points of $S$.
+The two copies of $I$ coincide by uniqueness of geodesics.
+Write $p_j(x,y)$ for the points on the respective pages.
+On $I\times[0,\infty)$ the function
+\[
+            d(p_1(x,y),p_2(x,y))-2y
+\]
+is convex and nonpositive. It vanishes at $(0,1)$,
+an interior point by the hypothesis on $I$. By extending
+the segment from any point through that interior point
+a little further we get equality everywhere. In particular
+the two upward rays at any $x\in I$ form a line through
+their common base, since their points at equal heights have
+distance twice the height.
+
+Reflect the second upper strip into the lower strip.
+This gives an isometric Euclidean strip. Indeed write
+$z(u)$ for the joined line at $x$ with $u\ge0$ on page
+one, and let $p=p_1(x_0,y_0)$ be in the first upper strip.
+By squared-distance convexity
+\[
+          d(p,z(u))^2-(x-x_0)^2-(u-y_0)^2
+\]
+is convex in $u$. It vanishes on the positive ray, so it
+is nonnegative for $u<0$. The Euclidean segment to the
+reflected point crosses the axis within $I$, giving the
+opposite bound from its two pieces.
+
+\begin{proof}[Proof of Theorem~\ref{rf:mirrorbound}]
+Use the diagram just constructed for $U$ the $q$-diagonal
+on $K_1$ on page one and $V$ on page two. Its twist is
+exactly the label tensor with the new copy. Thus
+\[
+      \lim_n\frac{C_n}{n\log q}
+          =\frac{t(U)}{\log q}-W(K_1)\ge W(V\mid K_1),
+\]
+where the last width is in the diagram. The extra
+points of $K_1$ need not lie in the upper strip. Instead
+introduce the shared point $D_*=(T_0-1,0)$ in $I$.
+Monotonicity and submodularity give
+\[
+ W(V\mid K_1)\ge W(D_*\mid K_1)-W(D_*\mid K_1,V)
+                  \ge W(D_*\mid K_1)-W(D_*\mid K_0,V).
+\]
+Use the first plane for the first term and the joined
+strip with $V$ at $(-1,-1)$ for the second. By
+the \hyperref[rf:flat]{local width formula} this last difference integrates
+\[
+ ((T_0-1)s-h_{K_1})_+
+       -((T_0-1)s-\max(h_{K_0},-s-r))_+
+\]
+against $\mu$. The expression vanishes for $s\le0$.
+When $s>0$ it vanishes for $r\ge-s$, equals $-s-r$
+for $-T_0s\le r<-s$, and is nonnegative for $r<-T_0s$.
+Reflect $r$ and write $u=r/s$ on the contributing arc.
+The integral of the lower bound is
+\[
+      \frac12\int_1^{T_0}\frac{u-1}{(1+u^2)^{3/2}}\,du
+       =\frac12\left[\frac{-1-u}{\sqrt{1+u^2}}\right]_1^{T_0}.
+\]
+This proves \eqref{rf:mirror}. Extending the upper limit
+to infinity changes it by at most $1/(2T_0)$.
+\end{proof}
+
+In particular a strict lower test below the right side
+of \eqref{rf:mirror} can be met by a finite lane count.
+The price table on finite inputs and the movement estimate
+allow a search for such an $n$. There is no need for
+a common rate of convergence or a choice of the auxiliary
+spectral diagrams for all $n$.
+
+
+\subsection{Construction on the angular partition}\label{rf:circuit}
+
+We now prove Theorem~\ref{rf:pulse}. In this construction
+$A$ will denote a fresh vector and $B$ a local integer scale
+in the parameters of \cite[\S17]{ERH}. For each
+digit put
+\[
+ k=\begin{cases}m&j<N/2,\\q&j\ge N/2.\end{cases}
+\]
+Thus $k$ is always a power of $q$. Choose a fixed integer
+$C_0\ge1$ and take $R^{C_0}<B<2R^{C_0}$. We can suppose
+$B\ge R\ge k$ and in the low case
+\[
+         \max L\le B,\qquad
+         \dist(L^\circ,\R\setminus L)\ge B^{-1}.
+\]
+Indeed the low value of $R$ is $m^{100}$, and we take
+$C_0$ large enough for the polynomial bounds in regularity.
+In the high case $R\ge(\log m)^{20}$. Consequently $B$
+increases without bound uniformly in the digit, and is
+at most polynomial in $m$. In particular all comparisons
+requiring powers of $B$ to dominate fixed powers of $q$
+hold eventually. The bound on $q$ can be taken before
+the bands. The use of $q>6400$ in \eqref{dg:interior}
+will be needed when completing the high digits. We use
+\[
+\begin{array}{lll}
+ T_0=B^{120},& U=B^{130},& W_0=B^{5000},\\
+ g=B^{-200},& w_f=B^{-250},& \chi=B^{-12},\\
+ \eta=B^{-2},& \omega=B^{-60},& \sigma=B^{-45},\\
+ \zeta=B^{-40}.&&
+\end{array}
+\]
+The first two rows fix the geometry. The last two
+specify a convex pressure comparison over an interval
+of length $\omega\sigma=B^{-105}$.
+
+\paragraph{Initial holdings.}
+Use polytopes
+\[
+\begin{aligned}
+ K_{\rm com}&=\operatorname{conv}\{O,W_0(-1,0),W_0(-T_0,-1)\},\\
+ K_0&=\operatorname{conv}\{O,W_0(-1,0),W_0(1,1)\},\\
+ K_{\rm in}&=K_0\vee K_{\rm com},\\
+ S&=[-B^{6000},B^{6000}]\times[-B^{6000},0].
+\end{aligned}
+\]
+For $s>0$ the input support is
+$W_0\max(0,s+r,-T_0s-r)$. The hypotheses of
+Theorem~\ref{rf:mirrorbound} hold for $K_0,K_{\rm in},S$
+since $K_0$ lies in the upper strip and the extra support
+vanishes for $s>0$, $r\ge-T_0s$. Use generating sets
+including $O$ and the old points of $K_0$ in the input
+set. Introduce the independent permutation $\pi$ on $S$
+and the independent vector $Y$ on $K_{\rm in}$, with
+letters represented by integers $0,\ldots,q-1$. Choose
+$n$ by the strict finite test after \eqref{rf:mirror},
+allowing a further loss $B^{-120}$ in the ratio there.
+For low digits introduce another independent vector $A$
+with the same alphabet and locations as $Y$.
+
+For a high digit use integral arithmetic with input $Y$.
+For a low digit use polynomials over $\Z$ in a formal
+variable $z_0$, with input $A+z_0Y$. Assign degree one
+to the input. Add only at equal assigned degree, add
+degrees on multiplication, and keep degrees on splits
+and permutations. A split at degree $i$ splits all $i+1$
+coefficients with separate fresh labels, even for a zero
+coefficient. The leading coefficient means the coefficient
+of the assigned degree. Its calculation uses just the
+leading coefficients of operands. We describe the circuit
+using these leading signals, so its input is denoted by $Y$
+in both cases. All the operations apply to the entire
+polynomials for low digits, including the first permutation.
+
+\paragraph{Two kinds of splits.}
+For the ordinary fan cut at both vertical directions.
+On $s>0$ divide the slopes in $[-U,U]$ into $2U/w_f$
+equal closed intervals, called regular bins. Include
+the two remaining arcs of this half-plane and the
+opposite semicircle. Use Corollary~\ref{rf:fan} with
+$D_0=W_0$, $\epsilon=B^{-900}$ and $H_0=B^4$.
+All lanes and
+coefficients use the same points for the given split.
+Each packet thus has the old holdings and a support
+at least $W_0\norm P$ outside its open sector.
+
+Also use the two-way split of Lemma~\ref{rf:split}
+with $u=500\log B$, adjoining to $K_{\rm com}$,
+respectively, the tips
+\[
+                  B^{210}(3g,-1),\qquad B^{210}(3g,1).
+\]
+Call the outputs up and down according to the slopes at
+which their support can be small. For $s>0$ the up
+support is at least $B^{10}s$ on $r/s\le2g$. The down
+support has the same lower bound on $r/s\ge-2g$.
+We call this the gap split.
+
+\paragraph{Multiplications.}
+Form $b=\pi Y$ and make the gap split $b=u+a$ into up
+and down respectively. Put $v_1=u$. The identity behind
+each further stage is
+\[
+ u v=\pi\big(Y(\pi^{-1}v)\big)-a v .
+\]
+In the two products the first factor carries a support
+that is large at positive slopes. This separates it
+from a suitable up factor. At stage $2\le i\le k$ use
+two branches with the indicated factors
+\[
+\begin{array}{ccc}
+          &1&i-1\\ \midrule
+ \mathrm{I}&Y&\pi^{-1} v_{i-1}\\
+ \mathrm{II}&a&v_{i-1}.
+\end{array}
+\]
+Make a fan split of each of the four factors. Accept
+as first packets $x$ those with regular bin
+$I_x\subset[-U,-g]$. Accept as second packets $y$ those
+with regular bin $I_y\subset[g,U]$. In each branch take
+every accepted pair $x,y$ and split its product $xy$
+by the fan. Retain the outputs $w$ with regular bin $I_w$
+for which
+\begin{equation}\label{rf:filter}
+ \left|\frac{a_y-a_w}{a_y-a_x}-\frac1i\right|\le\chi
+     \qquad\text{for some }a_x\in I_x,\ a_y\in I_y,\ a_w\in I_w .
+\end{equation}
+This is a finite linear feasibility test after multiplying
+by $a_y-a_x>0$. Form
+\begin{equation}\label{rf:R}
+      R_i=\pi\left(\sum_{\mathrm{I}}w\right)
+                        -\sum_{\mathrm{II}}w ,
+\end{equation}
+with empty sums zero. For $i<k$ use the gap split
+$R_i=v_i+d_i$ with $v_i$ up and $d_i$ down. Set $v_k=R_k$
+and take $o=v_k$.
+
+Here every signal has at least $K_{\rm com}$ for its
+holding polytope. Use just this polytope before splitting
+$xy$, before the gap splits, and for the outer permutation.
+For the four fan inputs retain $K_{\rm in}$ for $Y$, and
+the respective gap extensions of $K_{\rm com}$ for $a$
+and $v_{i-1}$. The up tip $(3B^{10},-B^{210})$ and
+$K_{\rm com}$ both lie in $S$. Thus the up extension is
+available also for $\pi^{-1}v_{i-1}$. These holdings use
+the permutation and its inverse only where supplied.
+Record every indicated copy in the tensor, including the
+packets discarded from the sums. No label depending on a
+test prime is introduced.
+
+\paragraph{Low signals and the output over $\OO_K$.}
+Let $T$ contain the above data. At a low digit take the
+coordinates of $A+\alpha Y$ on $K_{\rm in}$, including their
+copies explicitly, as low signals with
+\[
+          S_i=L/k,\qquad s_i=m^{-\xi}/k,\qquad V_i=10kD .
+\]
+This band is a fundamental domain up to endpoints, with the
+same logarithmic measure and the required lower bound.
+All low log widths are $O_{K,\alpha,q}(1)$, and the left
+side of \eqref{ad:budget} is $O(nm^{1+\xi})$ because
+$\int s_+\,d\mu=1$. This is at most $nm^{1+10\xi}$ for
+large $m$. From the last polynomial $\sum_{e=0}^k C_e z_0^e$
+with $C_k=o$, set
+\begin{equation}\label{rf:z}
+       z=\frac{\beta_j}{\alpha^k}\sum_{e=0}^k C_e\alpha^e
+         =\beta_j o+\sum_{e<k}\beta_j\alpha^{e-k}C_e .
+\end{equation}
+The coefficients multiplying $C_e$ are integral, since
+$(\beta_j)=(\alpha^j)$ and $j\ge k$. For high digits there
+are no low signals and we use $o$ alone.
+
+\subsubsection{Uniform costs and holdings}\label{rf:costs}
+
+Put $b_f=2U/w_f+3=O(B^{380})$. There are four factor
+fans and at most $2b_f^2$ product fans per stage. Even
+including all polynomial coefficients, at most
+$O(k^2 b_f^2)=O(B^{762})$ scalar fans are used per lane.
+While log widths at split inputs are at most $B^4$,
+their $Q$ in Corollary~\ref{rf:fan} is $O(B^{6284})$.
+Each fan thus adds $O(\log^2 B)$ to the width and uses
+points of polynomial norm. The gap split adds $O(\log B)$.
+Products with the degree-one factor use at most two
+summands per coefficient. The sums in \eqref{rf:R}
+use at most $2b_f^3$ terms, adding $O(\log B)$ to the
+width. Along one stage a path crosses a bounded number
+of splits. Consequently every value formed up to and
+including stage $i$ has log width at most $C i\log^2 B$,
+by induction starting with the bounded letters. This
+argument up to a first violation of the $B^4$ bound
+excludes any violation, since $i\le B$. The polytopes
+have polynomially bounded radii and vertex counts in
+$B$. In particular the QP bounds hold in $m$. In the
+low case \eqref{pr:balanced} and \eqref{rf:z} give
+\[
+       \log|\sigma'(z)|\le j\log(q)/d+O(m\log^2 m)
+\]
+at every embedding $\sigma'$ and in each lane. Here the
+extra powers of the fixed $\alpha$ cost $O(k)$ in log
+width and the sum costs $\log(k+1)$.
+
+The fan errors sum to $O(B^{-138})$ per lane. For a
+gap split, the two extra supports are simultaneously
+positive only for $s>0$, $|r|<3gs$, and their minimum
+on the circle is then at most $3B^{10}$. By
+\eqref{rf:spliterror} each error is at most
+\[
+           O(B^4 B^{10}g+B^{-500}B^{210})=O(B^{-186}).
+\]
+There are $O(k^2)$ such splits per lane. Thus all the
+increment errors together are $O(nB^{-120})$.
+
+For low digits the additional residue copies in $T_*$
+are precisely copies of $A$ up to bijections, since the
+$q$ integer letters reduce bijectively modulo $\alpha$.
+These copies can also be made before the splits. The
+independent diagonals have equal prices under $H,J$,
+and copying $A$ then costs exactly
+\[
+       n(\log q)\int (10ks-h_{K_{\rm in}})_+\,d\mu
+         =\mathcal B_{\rm low}.
+\]
+All further steps have the same nominal increment with
+or without those copies. The identical comparison without
+$A$ holds in the high case. This proves
+$J(T_*)\ge H(T)+\mathcal B_{\rm low}-O(nB^{-120})$.
+Likewise make the copy of $b$ at $V$ before the splits.
+It depends only on the independent initial labels, with
+the $A$ factor separate. By our choice of $n$ and the
+same increment errors, its cost in $T_*$ satisfies
+\begin{equation}\label{rf:mirrorbudget}
+ \frac1n\big(J(T_*,b\text{ at }V)-J(T_*)\big)
+   \ge (\log q)\int_{\Gamma_+}(r-s)\,d\mu-O_q(B^{-120}),
+       \qquad \Gamma_+=\{s>0,\ r>s\}.
+\end{equation}
+
+For a retained output of degree $i$ the estimate
+\eqref{rf:filter} holds with $2\chi$ for every triple
+of slopes in the closed bins. The witnessing ratio
+lies in $[0,1]$. Varying the slopes changes it by at
+most $4w_f/d_{xy}$ by subtracting the fractions,
+where $d_{xy}\ge2g$. This is $O(B^{-50})$. At the last
+stage of a high digit $i=q$, so these bounds imply the
+strict ordering and both ratio bounds in
+Definition~\ref{rf:seed}. Take $M=B^{210}$. Then
+$U,1/d_{xy}\le M$, $w_f\le d_{xy}/q^2$ and
+$W_0\ge M^{10}$. The three open-sector bounds for
+$x,y,w$ follow from their added points. On a closed
+retained sector every other product packet in that
+split is outside its open sector, hence has support
+at least $100$ when $s\ge1/2$. Together those packets
+give $xy-w$ exactly. There are at most $2b_f^3$ signed
+terms, with log widths $O_q(\log^2 R)$ and the only
+outer permutation held on $S$. Finally the first
+factors are drawn from two fans at this last stage.
+Within each fan their interiors are disjoint. Two
+copies of $\int s_+\,d\mu$ give the asserted common
+list bound. This checks the high-seed geometry before
+any probe is used.
+
+
+\subsection{Propagation of three estimates}\label{rf:bands}
+
+Call the input and the following outputs main nodes.
+A sum, sign change, permutation and ordinary split are
+single operations, with all outputs included. Multiplying
+an accepted pair, making the fan split of its product
+and keeping the retained outputs count as one operation.
+Only the retained outputs are main in this last operation.
+The other product packets remain available by their
+copies. Define the height $d_z$ of a main node $z$ to
+be one plus the largest height of its operands, starting
+at zero for the input and using zero for an empty maximum.
+The heights are $O(k)$ since each stage has bounded
+sequential length. Write $h_z$ for the support of its
+holding polytope.
+
+\paragraph{Horizontal contributions.}
+At any split and $s\ge B^{-2}$, at most one output can
+have support below $B^4$. The gap supports give at
+least $B^{10}s$ for one output, and at a fan all but
+at most one open sector are missed. For a retained
+$w$ at stage $i$ and $s\ge B^{-2}$ with $r/s\in I_w$,
+we claim
+\begin{equation}\label{rf:pin}
+ \begin{gathered}
+ P=P_x+P_y,\qquad h_x(P_x),h_y(P_y)\le B^4
+ \\ \Longrightarrow\qquad
+ \left|\frac{s(P_x)}s-\frac1i\right|\le 3\chi .
+ \end{gathered}
+\end{equation}
+If a summand has slope in its open sector take that
+slope. Otherwise its norm is at most $B^4/W_0$ and
+we may take any slope in its bin. With these choices
+\[
+        r=s(P_x)a_x+s(P_y)a_y+O((1+U)B^4/W_0).
+\]
+The denominator $a_y-a_x$ is at least $2g$.
+The bound for all triples after \eqref{rf:mirrorbudget}
+therefore applies with additional error at most
+$O((1+U)B^4/(W_0 g s))=o(\chi)$.
+
+For the tag test we use only the prescribed countable
+compactification of \S\ref{ad:space}. Include the two
+coordinate forms, all the bin normals and all the holding
+vertices in its initial direction field. The split
+assertion holds also for compactified momenta with
+finite $s\ge B^{-2}$, by taking approximating finite
+momenta and using the strict margins. At a retained
+output with $h_w(P)\le B^4$ such a momentum is finite
+and belongs to its closed regular sector. Indeed finite
+approximants of support at most $2B^4$ must eventually
+be in the open sector, so their vertical coordinates
+stay bounded. A point of the compactification with both
+coordinates finite agrees with the ordinary momentum
+on all listed forms. To use \eqref{rf:pin} for an
+addition in the compactification approximate the triple
+by finite additions with both operand supports at most
+$2B^4$. The two horizontal coordinates are bounded
+below by $-2B^4/W_0$, so both are bounded above as
+well. Bounded slopes in the regular sectors and the
+norm bound outside them bound the two vertical
+coordinates. Thus the operands are finite and the
+ordinary estimate applies. This uses no choice of
+approximations to new directions at infinity.
+
+\begin{lemma}[Propagation]\label{rf:prop}
+Let $I\subset[B^{-2},q]$ be a closed interval. At
+a main node $z$ of degree $i$ require the indicated
+estimate on the band
+\[
+       \inf I+d_z B^{-8}\le s/i\le\sup I-d_z B^{-8}.
+\]
+Each of the following estimates propagates from the
+input to every main node in every lane.
+\begin{enumerate}
+\item For low digits evaluate at $z_0=\alpha$, apply $h$
+and reduce in a tag test. The resulting value passes
+tag $i$ on the band.
+\item For low digits every coefficient of order less
+than $i$ is known modulo $\alpha^N$ on a finite read
+profile at least one throughout the band.
+\item In $T_*$ over $\F_q$, after any fixed list of
+probes, the leading signal reduced modulo $q$ has
+depth at least
+\begin{equation}\label{rf:depth}
+                         \omega i\psi(s/i)
+\end{equation}
+on the band, where $\psi:I\to[0,q]$ is a fixed
+convex $2$-Lipschitz PL function.
+\end{enumerate}
+A profile assertion uses one derived profile on the
+whole indicated set. The two profile conclusions can
+always include domination of the holding support on
+the entire plane.
+\end{lemma}
+
+\begin{proof}
+Fix the test algebra for the first assertion and the
+probe list for the third. The second assertion uses
+the cyclic additive group $\OO_K/(\alpha^N)$ of
+\eqref{pr:digits}. We use Theorem~\ref{psr:knowledge}
+and the depth rules of Definition~\ref{psr:probe-def}.
+At every node the holding support is also a bound for
+the signal by itself. In a profile calculation always
+take the maximum with this bound, using a minimum to
+combine bounds on different terms of a sum. The two
+profile targets are at most $B^2$. Signed sums preserve
+the assertions and for an empty sum use the empty
+spectra of zero and, for example, a sufficiently large
+multiple of $s_+$ on the band.
+
+For an ordinary split, outside at most one packet the
+holding support already gives everything, since
+$B^4>3/4$ in the tag test. The potentially exceptional
+packet is the input minus the remaining packets.
+Explicitly, from an input profile $f$ use
+\[
+      \max\{h_w,\min(f,\min_{w'\ne w} h_{w'})\}
+\]
+for packet $w$. The support estimate for the other
+packets holds even on cut boundaries.
+
+For a permutation or its inverse, each lane is a sum
+of products of old entries with zero-one entries of
+a controller matrix. The latter have holding support
+\[
+                    h_S(P)=B^{6000}(|s|+(-r)_+).
+\]
+In $P=P_0+P_1$ with $h_S(P_0)\le B^4$,
+$|s(P_1)-s|\le B^{-5996}$. This remains true in the
+compactified addition relation since $s,s(P_0)$ are
+finite. Thus the operand is in its band. For tags use
+the product rule of Definition~\ref{ad:axioms} on
+the two last spectra. The operand supplies the whole
+required tag, even in a case of the maximum rule.
+For profiles use convolution with $h_S$. A lower
+coefficient remains known to depth one on the band.
+The loss in \eqref{rf:depth} from the horizontal
+change is at most $2\omega|s(P_0)|$, covered by
+$h_S(P_0)$. A controller contribution above $B^4$
+is sufficient by itself.
+
+Finally consider a retained product output $w$.
+Only points of $h_w(P)\le B^3$ require estimation
+by the product, since elsewhere its own copies suffice.
+There the other product packets have support at least
+$B^4$. Subtract them from the unsplit product as
+above. In every decomposition with both operand
+supports at most $B^4$, \eqref{rf:pin} shows that
+\[
+ \max\{|s(P_x)-s/i|,\ |s(P_y)/(i-1)-s/i|\}
+        \le 3\chi s\le 3q B^{-11}<B^{-8}.
+\]
+Both horizontal coordinates are strictly positive
+and both operands are in their respective bands.
+In the last spectra the tags $1$ and $i-1$ may
+therefore be added. In each term of a lower
+coefficient one factor is below its assigned degree,
+so its profile contributes at least one, the other
+at least zero. For the leading term use convexity,
+\[
+    \psi(s(P_x))+(i-1)\psi(s(P_y)/(i-1))\ge i\psi(s/i).
+\]
+These bounds hold for the infima in the profile
+convolutions. A larger operand support either excludes
+the decomposition from the tag test or supplies the
+entire depth. This proves all the steps.
+
+For clarity about induction, the tag assertion for
+a given term is emptiness of its closed spectrum at
+the stated tag intersected with two closed horizontal
+inequalities. It is a number test on the common compact
+presentation, uniformly in the node and lane. If the
+emptiness test fails, the compact calculation gives
+a witnessing momentum. Thus the implications just proved
+give arithmetic induction on the height. The other two
+assertions use finite derivation records. Their profile
+operations and all the inequalities on polyhedra are
+numerical calculations by Lemma~\ref{psr:PL}. We
+induct on the records of the computed profiles, using
+the given parameters at every stage.
+\end{proof}
+
+\paragraph{Low-digit consequences.}
+Take $k=m$ and $I=[1/k-B^{-4},1/k+B^{-4}]$. For
+$l\in L^\circ$ and $s\in I$,
+\[
+                |ksl-l|\le k l B^{-4}\le B^{-2}.
+\]
+By the trim we have $sl\in\operatorname{int}(L/k)$,
+and $10ks>3/4$. Thus \eqref{ad:lowtag} supplies the
+input estimate for the first assertion. The total loss
+of interval at either end is $O(kB^{-8})=O(B^{-7})$,
+so $1/k$ is still in the output band in the variable
+$s/k$. The first assertion and the integral scalar in
+\eqref{rf:z} give tag $m$ for $h(z)$ at all $s=1$,
+with a zero scalar also allowed.
+
+In $T_*$ the copies of $A$ at $10kD$ supply the input
+lower coefficient on $10ks_+$, at least one on the
+initial band. The second assertion proves knowledge
+of each lower output coefficient on a homogeneous
+profile at least one at $s=1$, for every $r$. By
+homogeneity and nonnegativity these profiles dominate
+$s_+$, hence $F$. Multiplication by each integral
+scalar $\beta_j\alpha^{e-k}$ is additive on the
+quotient. Applying Theorem~\ref{psr:knowledge} to
+\eqref{rf:z} proves free correction, with the required
+persistence under extension.
+
+
+\subsection{Control near an affine piece}\label{rf:tangent}
+
+We work over $\F_q$ with the leading coefficients in
+$T_*$. They are rational integer signals reduced modulo
+$q$, equivalently modulo $\alpha$. Following the
+localization method of \cite[\S18]{ERH}, define $\psi$
+by linear interpolation of
+\[
+                  Q(t)=(1-3q\eta)t+\eta t^2
+\]
+on a regular mesh of $[1,q]$ of spacing at most $B^{-50}$.
+This function is convex and $2$-Lipschitz, and
+$(1-3q\eta)t\le\psi(t)\le t$ there. Probe each entry of
+$Y$ at $X_0(P)=\omega\psi(s)$ for $1\le s\le q$, with
+linear taper to zero on intervals of length $\omega$ at
+both ends and zero elsewhere. This is a bounded PL
+probe, vanishing on a neighborhood of the origin. Call
+the probe list $\mathcal X$.
+
+By Lemma~\ref{rf:prop} every main node of degree $i$
+has depth \eqref{rf:depth} whenever
+\begin{equation}\label{rf:good}
+              1+\eta/2\le s/i\le q-\eta/2
+\end{equation}
+because $O(kB^{-8})=o(\eta)$. Also $b=\pi Y$ has the
+full profile $X_0$. Indeed the global Lipschitz constant
+of $X_0$ as a function of $s$ is at most $2q$, so
+$h_S*X_0=X_0$ by direct comparison in the convolution.
+Since $b$ is genuine and $k$ a power of $q$, $b^k=b$.
+The depth rule for powers therefore gives
+\begin{equation}\label{rf:base}
+        \text{depth of }b\ \ge\ \omega k\psi(s/k)
+                         \quad (1\le s/k\le q).
+\end{equation}
+
+\begin{lemma}[Extra depth]\label{rf:transfer}
+After the input probes $\mathcal X$, the difference
+$o-b$ has depth at least
+\[
+ \omega(1+\sigma)k\psi(s/k)
+ \quad\text{for}\quad 1+2\eta\le s/k\le q-2\eta,
+                 \qquad 1+2\omega\le r/s\le T_0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Until the end of this proof use units of $\omega$ for
+depth. Multiplication of all profile bounds by $\omega$
+recovers the actual derivations, since minimum, maximum,
+convolution, the split rule and power scaling respect
+this change of units. A copy of support $h$ supplies
+at least $h$ in the new units because $\omega\le1$.
+
+\paragraph{Affine comparison.}
+Take a closed mesh cell $[a_0,b_0]$ meeting the indicated
+horizontal range, and $t_0$ in that intersection.
+The affine line $A_0t+C_0'$ through the endpoints of
+the interpolated graph on this cell satisfies
+$|A_0|\le2$, $C_0'=-\eta a_0 b_0$. It supports $\psi$.
+For $t\in[1,q]$ with $|t-t_0|\ge w_0=B^{-15}$,
+\begin{equation}\label{rf:gap}
+ \psi(t)-A_0t-C_0'\ge\eta(t-a_0)(t-b_0)
+          \ge\eta(B^{-15}-B^{-50})^2>\zeta .
+\end{equation}
+Put $\kappa=\sigma/T_0$ and, for every degree $i\ge0$,
+\[
+            l_i(P)=A_0s+i C_0'-\kappa(2T_0s+r).
+\]
+Thus $l_i(P)+l_j(P')=l_{i+j}(P+P')$ exactly.
+Tilting by the last term will confine the positive
+slopes without costing more than $3qk\sigma$ on the
+target. Negative slopes have the common support
+$W_0(-T_0s-r)_+$.
+
+We describe the arithmetic of the comparison so that
+a loss of $\zeta$ is paid only once. Work in a polynomial
+algebra over the genuine signal algebra $\F_q^E$, where
+$E$ is the finite label set. A symbol added by the split
+rule is an indeterminate. Call an expression of degree
+assignment $i$ bounded if accompanied by a nonnegative
+derived PL profile $f\ge l_i$ everywhere. Call it an
+error at that degree if $f\ge l_i+\zeta$. These are
+statements about the accompanying records, and we may
+improve a record by a second derivation for the same
+expression. A linear combination of bounded expressions
+of the same degree is bounded, and a linear combination
+of errors is an error, by taking minima. Linear combinations
+here have coefficients in $\F_q$. Multiplication by a
+coefficient depending on the label requires a product
+estimate. Products of bounded expressions are bounded at the sum of the
+degrees, and an error times a bounded expression is an
+error there, by convolution and the displayed additivity.
+For bounded expressions write $x\equiv_i y$ when
+$x-y$ is certified as an error, coordinatewise. These
+rules give substitution under sums and products by
+telescoping, with the same $\zeta$ at every step.
+
+Call a specified profile $f\ge l_i$ shallow at $P$ when
+$f(P)<l_i(P)+\zeta$. If a convolution is shallow, choose
+a decomposition whose sum of profiles is strictly below
+the same threshold. Each factor is shallow at its own
+argument because the separate excesses are nonnegative.
+This also applies to any finite number of factors. For
+a sum, if no term is shallow then the minimum profile
+already supplies the error bound there. It suffices
+to give a second expression for the same sum with
+profile at least $l_i+\zeta$ where a term could be
+shallow. Take the maximum of the two derived profiles.
+
+\paragraph{Formal representatives.}
+For each main signal $z$ of degree $i$ take a profile
+$f_z$ dominating $h_z$ everywhere and $i\psi(s/i)$
+on \eqref{rf:good}. Split $z=z^*+z^\circ$ symbolically
+with respective profiles
+\begin{align}
+ f_z^*(P)&=f_z(P)+B^{20}(|s/i-t_0|-B^{-3})_+ ,
+          \label{rf:star}\\
+ f_z^\circ(P)&=f_z(P)+B^{20}(B^{-3}-|s/i-t_0|)_+ .
+          \label{rf:rem}
+\end{align}
+Their minimum is $f_z$, as required by the split rule.
+Use separate variables for the different entries.
+The remainder has depth at least $B^4$ when
+$|s/i-t_0|\le B^{-3}/2$.
+
+We claim $f_z^*\ge l_i$ globally, and at any shallow
+point
+\begin{equation}\label{rf:local}
+ |s/i-t_0|<w_0,\qquad s\ge1,\qquad |r/s|<U,\qquad
+            h_z(P)<l_i(P)+\zeta\le B^2 .
+\end{equation}
+Indeed
+\[
+       l_i(P)+\zeta\le C_q(|s|+i)+\kappa(-T_0s-r)_+ .
+\]
+For $|s/i-t_0|\ge2B^{-3}$ the addition in
+\eqref{rf:star} is at least $B^{20}|s/i-t_0|/2$,
+covering the first term since $i\le B$ and $t_0\le q$.
+The common support covers the second term. Inside that
+window \eqref{rf:good} holds and $s\ge i$. At slopes
+below $-2T_0$ the common support exceeds $W_0 T_0 s$
+and covers both terms. Else
+\[
+       l_i(P)\le i\big(A_0(s/i)+C_0'\big)
+                         \le i\psi(s/i)\le f_z^*(P).
+\]
+Shallowness now forces $|s/i-t_0|<w_0$ by \eqref{rf:gap}
+and $\kappa(2T_0s+r)<\zeta$. Thus
+$-2T_0\le r/s<\zeta/\kappa=B^{125}<U$. Finally
+$l_i+\zeta\le iq+\zeta<B^2$, proving \eqref{rf:local}.
+For an up packet a shallow point has slope $>2g$,
+for a down packet slope $<-2g$, and for a fan packet
+the slope is in its open sector.
+
+
+\paragraph{Linear combinations and permutations.}
+A true linear relation of genuine main nodes of degree
+$i$ remains true up to $\equiv_i$ on starring the entries.
+Indeed the starred combination equals the negative
+remainder combination. If any starred term is shallow,
+\eqref{rf:local} places every remainder in its inner
+window by the common $i,t_0$. Thus all the remainders
+supply $B^4$ there, more than $l_i+\zeta$. Taking the
+maximum proves the assertion, including the identities
+for splits with every output main.
+
+For either permutation matrix $C$ the genuine entries
+in degree zero are bounded. In fact
+\[
+       h_S-l_0\ge (B^{6000}-3)|s|
+                      +(B^{6000}-\kappa)(-r)_+ .
+\]
+If $h_S$ is shallow then $|s|\le B^{-5000}$ and
+$l_0\le1$. We show that for $y=Cx$,
+\[
+                         y^*\equiv_i Cx^* .
+\]
+If a term of $y^*-Cx^*$ is shallow, use
+\eqref{rf:local} and, for a product, a decomposition
+with both profiles shallow. Then
+$|s/i-t_0|<2w_0$ and $l_i(P)+\zeta\le2B^2$. On this
+set write the expression as $Cx^\circ-y^\circ$.
+The second term supplies $B^4$. For the first term,
+in any decomposition whose controller support is
+at most $B^4$, the horizontal shift is at most
+$B^{-5996}$, keeping the operand within its inner
+remainder window. A larger controller support gives
+the same bound directly. This proves the claim.
+
+\paragraph{Input packets.}
+At stage $i$ and in either branch, write $X,Y'$ for
+the two factors before their fan splits. Then
+\[
+       X^*\equiv_1\sum_{\rm accepted} x^*,\qquad
+       (Y')^*\equiv_{i-1}\sum_{\rm accepted} y^* .
+\]
+The full identities follow by linearity. For a packet
+to be shallow it must have a regular bin by
+\eqref{rf:local} and the fan support. In the first
+branch the old support $W_0(s+r)_+$ forces a shallow
+point of a first packet to have slope below $-2g$,
+since $s\ge1$ and $h_z<B^2$. For $a$ in the other
+branch this follows from its down tip. The second
+factor in either branch retains the up tip, so its
+shallow slopes exceed $2g$. Since $w_f<g$, all such
+bins are accepted, proving both congruences.
+
+\paragraph{Product packets.}
+For each accepted pair we now verify
+\begin{equation}\label{rf:mul}
+               \sum_{w\ \mathrm{retained}}w^*
+                                 \equiv_i x^* y^* .
+\end{equation}
+If a profile on the left or the product profile on
+the right is shallow, then
+\begin{equation}\label{rf:near}
+ \begin{gathered}
+    |s/i-t_0|<w_0,\qquad l_i(P)+\zeta\le2B^2,\\
+    r/s\in I_w\ \text{for at least one retained bin}.
+ \end{gathered}
+\end{equation}
+For a left term this is already known. For the
+product use a shallow decomposition and put
+$t_x=s(P_x)$, $t_y=s(P_y)/(i-1)$ and $\bar t=s/i$.
+The first two numbers are within $w_0$ of $t_0$ and
+so is their weighted average. The affine bounds add,
+and the slopes are in the respective bins with both
+horizontal coordinates positive. Since $\bar t\ge1$,
+\[
+    \left|\frac{s(P_x)}s-\frac1i\right|
+       =\frac{(i-1)|t_x-t_y|}{i^2\bar t}
+       \le w_0/2<\chi .
+\]
+The weighted mean of the slopes with first weight
+$s(P_x)/s$ is $r/s$. It belongs to $[-U,U]$ and
+every regular closed bin containing it is retained
+by \eqref{rf:filter}. This includes a tie at a cut.
+
+On \eqref{rf:near} use the following second expression
+for the discrepancy, including every packet of this
+product split,
+\[
+ \sum_{w\ \mathrm{retained}} w^*-x^*y^*
+     =-\sum_{w\ \mathrm{retained}}w^\circ
+       -\sum_{w\ \mathrm{discarded}}w
+       +x^\circ y+x^*y^\circ .
+\]
+The retained remainders have inner-window depth at
+least $B^4$. The genuine discarded packets have the
+same bound by their copies, since a point of a closed
+retained bin misses each discarded open sector.
+For the last two products all profiles dominate their
+respective factor supports. When both supports are at
+most $B^4$, \eqref{rf:pin} gives for each operand,
+of degree $i'$ and horizontal coordinate $s'$,
+\[
+       |s'/i'-t_0|\le w_0+3\chi s
+                   \le B^{-15}+3qB^{-11}<B^{-3}/2.
+\]
+Here $\bar t$ stays in $[1,q]$ by the margins at
+$t_0$. Each product therefore uses a remainder with
+the same $B^4$ bound. A larger support needs no
+localization. This proves \eqref{rf:mul} by taking
+the maximum of the two profiles. The smaller window
+made the product of the representatives enter a
+retained bin. The larger one covered every possible
+decomposition of a point in that bin.
+
+\paragraph{The power identity.}
+We claim
+\begin{equation}\label{rf:power}
+                   v_i^*\equiv_i (u^*)^i
+                            \qquad(1\le i\le k).
+\end{equation}
+Take the same representative for $v_1=u$. In either
+branch every pair of accepted packets occurs. Sum
+\eqref{rf:mul} and use the input identities to obtain
+the product of the two representatives. By the linear
+and permutation comparisons this gives
+\[
+ \begin{aligned}
+   R_i^*&\equiv_i
+     \pi\big(Y^*(\pi^{-1}v_{i-1}^*)\big)-a^*v_{i-1}^*\\
+     &=(\pi Y^*-a^*)v_{i-1}^*
+          \equiv_i u^*v_{i-1}^*\equiv_i(u^*)^i .
+ \end{aligned}
+\]
+The middle equality uses the genuine permutation
+matrix. Its row entries are orthogonal idempotents
+with sum one, so it preserves coordinatewise
+multiplication even in the polynomial extension.
+We used also $b=\pi Y=u+a$.
+
+At $i=k$ this proves \eqref{rf:power} since $v_k=R_k$.
+Otherwise $v_i^*+d_i^*\equiv_i(u^*)^i$ by the gap
+identity. A shallow point of $d_i^*$ has $s>0$ and
+slope below $-2g$. There $v_i^*$ cannot be shallow.
+The $i$-fold convolution of the up profile for $u^*$
+cannot be shallow either. Otherwise each argument of
+a shallow decomposition has positive horizontal
+coordinate and slope above $2g$, which their sum
+would retain. On this region write $d_i^*$ as the
+difference of the power and $v_i^*$ plus the certified
+error. Taking the maximum with its own profile proves
+$d_i^*\equiv_i0$. This completes the induction.
+
+All relations just proved append finite derivations
+to a record. Polynomial identities are tested as
+identities in the indeterminates with coefficients
+functions on the label set. The bounds are tested on
+the finite PL lists by Lemma~\ref{psr:PL}. Induction
+in \eqref{rf:power} is thus on a numerical statement
+about these records. In particular it involves no
+quantifier over arbitrary sets of depth profiles.
+
+\paragraph{Return to genuine signals.}
+In characteristic $q$ raising to $k$ is additive.
+It fixes $u$, since $u$ is genuine. We therefore have
+\[
+ \begin{aligned}
+             (u^*)^k&=u-(u^\circ)^k ,\\
+       o-b&=\big(o^*-(u^*)^k\big)+o^\circ-(u^\circ)^k-a .
+ \end{aligned}
+\]
+A formal representative itself need not be fixed by
+the power map. For $P$ in the target region with
+$s/k\in[a_0,b_0]$, the remainders $o^\circ$ at $P$
+and $u^\circ$ at $P/k$ supply at least $B^4$ by
+the cell width. For $(u^\circ)^k$ use the power
+depth rule giving $k f_u^\circ(P/k)$. The down
+holding of $a$ supplies at least $B^{10}s$. For
+the first difference, \eqref{rf:power} supplies
+\[
+     l_k(P)+\zeta
+        =k\psi(s/k)-\kappa(2T_0s+r)+\zeta
+        \ge (1+\sigma)k\psi(s/k),
+\]
+since $4qk\sigma<\zeta$ for large $B$. Taking the
+minimum proves the result on this cell after restoring
+$\omega$. Perform the calculation for every cell
+meeting the target, taking for $t_0$ the leftmost
+point in the intersection and using fresh symbols
+for each calculation. All conclusions concern the
+same genuine $o-b$, so their maximum gives a single
+derived profile on the full region. This proves the
+lemma.
+\end{proof}
+
+
+\subsection{The increment in the aperture}\label{rf:gain}
+
+It remains to show how the small gain in the depth comparison
+produces a full residue contribution. This step keeps the
+radial average of the interpolant unchanged on the two sides
+of a difference quotient.
+
+\paragraph{Profiles and integrals.}
+Set $\Gamma_-=\{s>0,\ r<-s\}$. Write
+\[
+   D_0=\left(\int_{\Gamma_+}s\,d\mu\right)
+                    \int_1^q\psi(t)\,\frac{dt}{t^2},
+   \qquad D_+=(\log q)\int_{\Gamma_+}s\,d\mu .
+\]
+Then $0\le D_+-D_0\le3q\eta D_+$. On a ray of unit
+direction $\theta$ with $s(\theta)>0$, writing
+$P=u\theta$ and $t=s(P)/a$ gives
+\[
+          \frac{du}{u^2}=\frac{s(\theta)}a\,\frac{dt}{t^2}.
+\]
+The measure $d\Lambda$ uses this radial factor times
+$d\mu(\theta)$. The integrations here are scalar
+ones. On the right half-circle with slope $v$,
+$s(\theta)\,d\mu(\theta)=dv/(2(1+v^2)^{3/2})$,
+with primitive $v/(2\sqrt{1+v^2})$. On an affine
+piece $At+C$ the radial primitive for
+$\psi(t)/t^2$ is $A\log t-C/t$. In particular all
+mesh integrals are computed by a single list of
+endpoint evaluations.
+
+Extend $\psi$ constantly outside $[1,q]$. Define
+$\Phi$ as the minimum of $k\psi(s/k)$ and $q/\eta$
+times each of the following four functions,
+\[
+ (s-k(1+\eta))_+,\quad(k(q-\eta)-s)_+,\quad
+ (r-(1+2\omega)s)_+,\quad(T_0s-r)_+ .
+\]
+It is a bounded nonnegative PL profile, zero near
+the origin. It vanishes outside
+$1+\eta\le s/k\le q-\eta$ and
+$1+2\omega\le r/s\le T_0$, and equals $k\psi(s/k)$
+throughout
+\begin{equation}\label{rf:target}
+ 1+2\eta\le s/k\le q-2\eta,\qquad
+           1+2\omega+\eta\le r/s\le T_0-\eta .
+\end{equation}
+For $\lambda>0$ let $\mathcal O(\lambda)$ probe
+each entry of $o$ at $\lambda\Phi$. Use the increments
+of Theorem~\ref{psr:prules} over $T_*$ and put
+\[
+            E(\lambda)=\frac1n C(\mathcal X,\mathcal O(\lambda)).
+\]
+It is nonnegative and convex.
+
+\paragraph{Upper test.}
+In any order that adds the input probes to a previous
+list, their joint cost divided by $n$ is at most
+\begin{equation}\label{rf:inputcost}
+           \int(X_0-h_{K_{\rm in}})_+\,d\Lambda
+                            \le\omega D_0+O_q(B^{-120})
+\end{equation}
+by \eqref{psr:probe-increment}. On $\Gamma_-$ use
+the whole of $X_0$. Reflection gives the same integral
+of $s(\theta)$ there as on $\Gamma_+$, and the radial
+substitution with $a=1$ gives $\omega D_0$ away from
+the tapers. The two taper intervals of length $\omega$
+cost $O_q(\omega^2)$. Outside $\Gamma_-$ a positive
+integrand has $s\ge1-\omega$ and
+$-1\le r/s\le-1+O_q(\omega/W_0)$, by the support
+$W_0(s+r)$. This costs $O_q(\omega^2/W_0)$.
+After $\mathcal X$ the output probes at $\omega\Phi$
+are free by \eqref{rf:good} and \eqref{rf:depth},
+so
+\[
+                   E(\omega)\le\omega D_0+O_q(B^{-120}).
+\]
+
+\paragraph{Completion at the next test.}
+After $\mathcal X,\mathcal O(\omega(1+\sigma))$,
+the genuine signal $b=o-(o-b)$ has depth at least
+$\omega(1+\sigma)k\psi(s/k)$ on \eqref{rf:target} by
+Lemma~\ref{rf:transfer}. Take the maximum of the
+resulting profile, the profile of \eqref{rf:base} and
+the holding support of $b$ on $K_{\rm com}$.
+Apply the completion estimate \eqref{psr:completion}
+to the $n$ entries at $V=(-1,1)$ with shell
+\[
+   1\le\rho(P)\le q,\qquad
+   \rho(P)=k^{-1}\max\{s,T_0^{-1}\norm P_\infty\}.
+\]
+This gauge is homogeneous PL and positive off zero.
+The residue of $b$ determines the entire copy since
+its entries are the $q$ chosen letters.
+
+For $s\le0$, a positive deficit requires
+$r>(W_0-1)|s|$ by the support $-W_0s$. This part
+costs $O_q(1/W_0)$ per entry. Indeed the angular
+length is $O(1/W_0)$ and the integral of $(r-s)_+$
+along a shell ray is at most $\sqrt2\log q$ by the
+radial ratio. For $s>0$ the zero-depth cost per
+entry is
+\[
+                  (\log q)\int_{\Gamma_+}(r-s)\,d\mu .
+\]
+From this cost subtract the following two savings.
+
+For $1+2\omega\le r/s\le T_0$ the shell is precisely
+$1\le t=s/k\le q$. Here $r-s\ge2\omega s$ covers
+the depth in \eqref{rf:base}, even with factor
+$1+\sigma$. The radial formula with $a=k$ gives
+base saving at least
+\[
+                   \omega D_0-O_q(\omega^2+\omega/T_0)
+\]
+because the omitted slope arcs have lengths
+$O(\omega+1/T_0)$. On \eqref{rf:target} add
+$\omega\sigma k\psi(s/k)$ pointwise. Its integral
+is at least $\omega\sigma(D_+-O_q(\eta))$.
+Indeed the radial intervals removed have length
+$O(\eta)$, the angular loss is
+$O(\omega+\eta+1/T_0)$, and in this additional
+term $D_0$ differs from $D_+$ by at most $3q\eta D_+$.
+
+Compare the resulting completion bound with
+\eqref{rf:mirrorbudget}. The zero-depth term cancels,
+giving
+\[
+ E(\omega(1+\sigma))
+     \ge \omega D_0+\omega\sigma(D_+-O_q(\eta))
+                                        -O_q(B^{-120}).
+\]
+Subtract the upper bound on $E(\omega)$ before
+replacing any remaining occurrence of $D_0$, since
+$\eta$ is larger than $\sigma$. The secant slope is
+at least $D_+-O_q(B^{-2})$ as
+$\omega\sigma=B^{-105}$. Convexity and
+$E(\omega)\ge0$ imply for $\lambda\ge\omega(1+\sigma)$
+\[
+             E(\lambda)\ge(\lambda-\omega)
+                                  (D_+-O_q(B^{-2})).
+\]
+Putting the input probes last and using
+\eqref{rf:inputcost} now gives
+\begin{equation}\label{rf:probe}
+ \frac{C(\mathcal O(\lambda))}{n}
+       \ge \lambda D_+-O_q(\lambda B^{-2}+\omega)
+                              \qquad(\lambda>0),
+\end{equation}
+where for smaller $\lambda$ the assertion follows
+from nonnegativity.
+
+
+\begin{proposition}[Joint residue estimate]\label{rf:jointcone}
+Let $\bar o$ be the residue vector at $(\alpha)$ and
+$y_1,\ldots,y_{d'}$ the values of affine forms on
+$\F_q^n$ at $\bar o$, with independent linear parts,
+$1\le d'\le n$. For finite read profiles $f_a$ let
+$J_y(f_1,\ldots,f_{d'})$ denote the joint normalized
+increment of reading these values over $T_*$.
+For every $\lambda>0$,
+\[
+ \frac{J_y(f_1,\ldots,f_{d'})}n
+    \ge \frac{\log q}{n}\sum_{a=1}^{d'}
+           \int_{\Gamma_+}\min(f_a,\lambda s)\,d\mu
+                              -O_q(\lambda B^{-2}+\omega).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the common homogeneous profile $\lambda G$ with
+\[
+       G(P)=\min\{s_+,(r-s)_+/(2\omega),
+                                  ((T_0+1)s-r)_+\}.
+\]
+It vanishes off $\Gamma_+$ and equals $s$ on the
+slope range of $\Phi$, so $G\ge\Phi$. By
+Theorem~\ref{psr:prules}, the finite reads of all
+entries of $\bar o$ on $\lambda G$ have joint
+increment at least $C(\mathcal O(\lambda))$.
+Here we used \eqref{pr:digits} at $j=1$ and the fact
+that $o$ is an integer vector.
+
+Complete the given forms by row reduction to an
+invertible affine coordinate system $A\bar o+v$,
+and put $f_a=0$ for the new coordinates. At the
+common profile, realize all $n$ reads with the
+same list of polytopes. On their share vectors
+apply $u_1\mapsto Au_1+v$, $u_i\mapsto Au_i$ for
+$i>1$. This is a bijection of the tuples with the
+required sums, applied locally also on the vertices
+and at $O$. The baselines do not change. Thus
+\eqref{rf:probe} gives the same lower bound for
+the new coordinates. Additional reads at zero
+profile are free. By changing profiles one at a
+time from $f_a$ to $\lambda G$, the increase above
+the normalized increment with the $f_a$ is at most
+\[
+                 (\log q)\sum_{a=1}^n
+                      \int_{\Gamma_+}(\lambda s-f_a)_+\,d\mu
+\]
+by Theorem~\ref{psr:read}. Subtracting this from
+the common-profile estimate proves the result.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{rf:pulse}]
+Use the $n$ coordinate forms, $\lambda=\tau$ and
+$f_a=\tau F$. On $\Omega$ each minimum is $\tau s$,
+and $\Omega\subset\Gamma_+$. Thus the angular integral
+per lane is at least
+\[
+   \tau\Delta
+     =\frac{\tau}{2}
+           \left(\frac3{\sqrt{10}}-\frac2{\sqrt5}\right).
+\]
+The error per lane is $O_q(1/R)$ by
+$\tau=R^{-1/2}$ and $B\ge R$. This proves the
+required residue bound. The initial values, log widths,
+geometric conditions, and the low tag and correction
+properties were proved in \S\S\ref{rf:circuit}--\ref{rf:bands}.
+
+We detail simultaneous choice. The regular data, $H,J$
+and the finite parameters precede the lane choice.
+The spectral diagrams of \S\ref{rf:pages} enter a
+proof of existence of strict numerical witnesses.
+The list of acceptable witnesses is obtained just
+by testing finite price inequalities with the given
+table. One can take the first success in a search
+through pairs of lane counts and approximation stages.
+For a common count, as in
+\cite[\texttt{Resonance/Contract}]{LeanERH}, use the limit
+in \eqref{rf:mirror} for each of the finitely many tests.
+Having a specified numerical threshold beyond which the
+strict test always succeeds is arithmetic on the price
+table. Take the maximum of the least such thresholds,
+also when the index set of digits is internally large.
+Alternatively search through the pairs for simultaneous
+success, since that maximum proves termination.
+All fresh labels and polynomial signals are then
+finite arrays. At the indicated wall scale the uniform
+width bounds can be rounded upwards by a bounded
+amount at each step. The split boxes can be chosen
+using strict inequalities with these running bounds,
+paying that rounding in the constant per split. Thus
+the constructed arrays use no nested selection of
+new slope or price tables.
+
+For the directions one can generate the ordinary bins
+by the integer subdivisions of \S\ref{rf:circuit}
+and perform every fan calculation by signed field
+operations with the sup-normalized tangent. For
+several inputs collect the vertices and cut normals
+as one list, including any extra copies and cuts in
+subsequent uses of the construction. The ordered
+field of rational expressions in this list, the
+other specified data and rational coordinates uses
+one vanishing table as in \S\ref{psr:finite}.
+Take it before the spectral extraction. The tag
+argument applies for every such list and every
+admissible algebra over the resulting system of
+directions. Neither the geometry used to find the
+lane count nor the probe derivations require new
+tag directions after this choice.
+
+Finally the pressure limits used in
+Theorem~\ref{psr:prules} concern a fixed circuit,
+fixed finite lists of profiles, and their finite
+derivations. For instance, in \eqref{rf:inputcost}
+the increments for the prefixes of the probe list
+come from the same arithmetic rule of that theorem,
+each applied directly to its prefix. Telescoping
+therefore uses induction on numbers with one price
+table. In particular the proximity of the
+two scales $\omega,\omega(1+\sigma)$ is fixed at
+that step. The subtraction in \S\ref{rf:gain}
+uses the resulting inequalities, with no choice
+of rates uniform in the number of labels, gates or
+powers. All the estimates of the theorem therefore
+hold with the stated order of quantifiers.
+\end{proof}
+

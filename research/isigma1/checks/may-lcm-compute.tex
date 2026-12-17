@@ -1,0 +1,192 @@
+% Append after Proposition p:lc in ideals.tex C2ED5ACB884D.
+% Uses the original Grid(f,M) throughout.
+\subsection{Computing the integer test}\label{ss:er-lc-time}
+
+Write $b_f=|\operatorname{disc} f|$, the absolute
+discriminant of the input power basis. For any integer
+$D'\ge D$ put
+\[
+ B'_m=L(D')+(d+1)L(m),\qquad
+ W'_n=2^{28}\lceil\sqrt n\rceil L(n)B'_n,\qquad
+ Y'_M=2^{1024 M B'_M}.
+\]
+Write $\operatorname{LC}_{D'}(f,n)$ for \eqref{e:lc} with
+$W'_n$ in place of $W_n$.
+
+\begin{proposition}\label{p:lc-time}
+Proposition~\ref{p:lc} holds with $\operatorname{LC}_{D'}$
+and $Y'_M$ for every fixed $D'\ge D$, with the original
+grid. In particular one can take $D'=b_f$. On valid
+monic irreducible inputs the resulting test is deterministic
+polynomial time in the bit length of the dense polynomial
+and the \emph{value} of $n$. The algorithm computes
+$P_K(n)$ exactly.
+\end{proposition}
+\begin{proof}
+The forward implication follows by increasing $W_n$.
+In the reverse proof use $A'=L(D')+d+1$, $B'_m$ and
+$Y'_M$. The same bounds for $E$ now hold with $A'$.
+The local log modulus bound is at most $3B'_M/2$
+since the actual discriminant is at most $D'$.
+We still have $10\le B'_M\le A'L(M)$ for $M\ge5$.
+Thus the bounds on the canceled logarithmic derivative
+and on the product around a putative zero apply unchanged,
+with $Q=32B'_M$ and $Y'_M=2^{4b}$ for $b=4Q/\eta$.
+The conclusion concerns the original zero-free disk
+and hence the original grid. These are again implications
+with primitive recursive matrices, with $D'$ as an
+additional number parameter.
+
+\paragraph{Computing at a rational prime.}
+Put $S=\mathcal O_K$, $\theta=X\bmod f$, $A=\Z[\theta]$.
+We have $A\subseteq S\subseteq b_f^{-1}A$ and
+$b_f=D[S:A]^2$. Starting with $B=A$, keep a basis of
+an order $A\subseteq B\subseteq S$. At a prime $p$ let
+\[
+ J=\sqrt{pB},\qquad B_1=\{x\in K:xJ\subseteq J\}.
+\]
+By the characteristic polynomial of multiplication on $J$,
+$B_1$ is an order contained in $S$. Since $p\in J$,
+$pB_1\subseteq B$. More precisely multiplication by $p$
+identifies $B_1/B$ with
+\[
+ \ker\big(B/pB\longrightarrow
+                \operatorname{End}_{\F_p}(J/pJ)\big),
+\]
+as $vJ\subseteq pJ$ is precisely the test for $v/p\in B_1$.
+
+This kernel vanishes exactly when $p\nmid[S:B]$.
+Indeed if $p\mid[S:B]$, Smith reduction shows that the
+module $(S/B)[p]$ of classes killed by $p$ is nonzero.
+The elements of a basis of $J/pB$ act on it by commuting
+nilpotents. Starting with a nonzero vector, replace it
+for each operator in turn by the last nonzero vector in
+its sequence of iterates. Commutativity preserves earlier
+annihilations. This gives $x+B\ne0$ with $xy\in B$
+for $y\in J$. Multiply the degree $d$
+monic integral equation of $x$ by $y^d$ to obtain
+$(xy)^d\in yB$. Hence $xy\in J$ and $x\in B_1\setminus B$.
+The converse follows from $pB_1\subseteq B$.
+
+All these calculations use finite matrices. On $B/pB$ the
+Frobenius $F$ is linear, and $J/pB=\ker F^d$ since the
+kernels of the iterates stabilize by dimension $d$.
+For a basis of this subspace reduced to have identity
+pivot rows, lift the entries to $[0,p-1]$ and adjoin $p$
+times the coordinate vectors of the nonpivot rows.
+This gives a basis of $J$. Express multiplication by
+the basis elements of $B$ in this basis of $J$ and reduce
+the resulting integers modulo $p$ to find the displayed
+kernel. For this second kernel do the same lifting and
+divide the resulting basis by $p$ to get a basis of $B_1$.
+
+Repeat each strict enlargement until the kernel vanishes.
+Process the primes $p\le n$ in turn. No earlier prime
+can reenter the index, and the total number of strict
+enlargements is at most $\frac12\log_2 b_f$ since the
+index in $S$ drops by a factor at least two each time.
+At the end of the calculation at $p$ the inclusion gives
+$B/pB\simeq S/pS$ by coprimality of $[S:B]$ to $p$.
+
+\paragraph{Recovering the exponents.}
+Let $c_h$ count primes of $S$ over $p$ of residue degree $h$.
+By the Chinese remainder theorem, modulo its nilradical
+$S/pS$ is the product of the residue fields. As $F^t-1$
+is invertible on the nilradical, every fixed vector in the
+quotient lifts uniquely to a fixed vector. Consequently
+for $1\le t\le d$,
+\[
+ \dim_{\F_p}\ker(F^t-1)
+   =\sum_{h=1}^d c_h\gcd(t,h)
+   =\sum_{j\mid t}\varphi(j)\sum_{\substack{h\le d\\j\mid h}}c_h .
+\]
+Indeed in the cyclic group of order $p^h-1$ there are
+$\gcd(p^t-1,p^h-1)=p^{\gcd(t,h)}-1$ nonzero fixed elements.
+The last equality in the display uses
+$\sum_{j\mid a}\varphi(j)=a$ for Euler's totient. Ascending in $t$ gives the
+inner sums, then descending in $j$ gives each $c_j$.
+In particular no separability of $f\bmod p$ is assumed.
+
+For each prime ideal $\mathfrak p$ its largest exponent
+in an ideal of norm at most $n$ is the largest $k$ with
+$(N\mathfrak p)^k\le n$, attained by $\mathfrak p^k$.
+Intersection takes the maximum of these exponents.
+Thus for $a_p=\max\{a:p^a\le n\}$ the exponent of $p$
+in $P_K(n)$ is
+\[
+       \sum_{h=1}^d h c_h\lfloor a_p/h\rfloor\le d a_p ,
+\]
+since $\sum_h h c_h\le d$. It follows that
+$P_K(n)\mid\operatorname{lcm}(1,\ldots,n)^d$.
+The latter integer is at most $4^{d(n-1)}$. Indeed for
+$n\ge2$ the quotient of the least common multiples at
+$n$ and $\lceil n/2\rceil$ divides $\binom n{\lfloor n/2\rfloor}$.
+There is at most one power of each prime in
+$(\lceil n/2\rceil,n]$. In the factorial valuation formula
+$v_p(k!)=\sum_{e\ge1}\lfloor k/p^e\rfloor$ from counting
+multiples, the corresponding term of the binomial valuation
+equals one and every other term is nonnegative.
+The binomial coefficient is at most $4^{\lfloor n/2\rfloor}$
+by the binomial sum, using the two middle terms for odd $n$.
+Induction starting at $n=1$ gives the bound.
+
+\paragraph{Bit bounds.}
+Let $H$ be the maximum of two and the absolute coefficients
+of $f$. Put $s=2d(2L(d)+L(H))$ and $R=s+L(n)+L(D')$.
+Then $b_f<2^s$ by expanding the Sylvester determinant
+of $f,f'$ of size $2d-1$ with entries bounded by $dH$.
+Indeed division by the monic $f$ reduces this determinant,
+up to sign, to that of multiplication by $f'$ modulo $f$,
+whose eigenvalues are the derivatives at the roots.
+
+Store the columns of $b_f B$ in the power basis. They
+start at $b_f$ times the identity. Each enlargement
+multiplies the maximum entry modulus by at most $d$,
+since all coefficients in the basis change have modulus
+at most one. The columns remain integral by $B_1\subseteq S$.
+Thus the entries have modulus at most $b_fd^s$, and those
+for $b_f J$ at most $dp b_fd^s$. Both bounds are below
+$2^{4R^2}$. The powers $\theta^i$ for $i<2d$ have
+coefficients bounded by $(1+H)^{2d}$ by successive
+multiplication. Products and changes of coordinates
+therefore use determinants of size at most $2d$ with
+entries below $2^{12R^2}$ in modulus, by Cramer's rule
+with the common denominator cleared. Every minor has
+$O(R^3)$ bits by expansion. Gaussian elimination with
+reduced fractions has the same bit bound, since each
+remaining entry is a bordered minor divided by the
+preceding pivot minor, after any row exchanges.
+
+There are at most $n+s$ order tests. All Frobenius
+matrices use repeated squaring and reduction modulo $p$,
+and the primes up to $n$ can be listed by trial division.
+Finally each side of the two comparisons has at most
+\[
+            T_0=1+2d(n-1)+n^2 L(n)+W'_n
+\]
+bits. All roundings are by integer comparisons. For
+instance a bound in bit operations is
+\[
+ O\big(n^2 R^2+(n+s)R^{16}+(n+1)R^2 T_0^2\big).
+\]
+The first term allows trial division. Each order test
+uses $O(d^3)$ determinants for both multiplication
+tables, and $O(R^7)$ arithmetic operations suffice
+including the modular powers and ranks. With school
+arithmetic even reduction of fractions takes $O(R^9)$
+bit operations by the Euclidean algorithm. The last
+term allows binary powering and multiplication of the
+prime contributions and the final integers.
+For $D'=b_f$ this needs
+no integer factorization of $b_f$. The calculations have
+primitive recursive bounds, using the stated loop bounds
+and rejecting invalid intermediate data. The identities
+with the ideal calculation are first proved in $\T$ and
+transfer as in Proposition~\ref{p:lc}.
+\end{proof}
+
+If the actual field discriminant is desired, one can
+also process every prime dividing $b_f$. The resulting
+order is $S$, and the product of the enlargement indices
+is $[S:A]$. Trial division of $b_f$ adds at most
+$2^{O(s)}$ bit operations.

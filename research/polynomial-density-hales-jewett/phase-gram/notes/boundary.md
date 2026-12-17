@@ -1,0 +1,26 @@
+# PG analysis · boundary labels and block lengths
+
+Edited working note on [gram](../gram.tex), lines 232–476. The row method of [draft 03](../drafts/03/gram.tex) and the frequency argument of [draft 04](../drafts/04/gram.tex) are retained. This note also records a second elementary route to the disk inequality.
+
+## Finite law and boundary signs
+
+The finite-group input is the disk centered at \(t=2^{-d}\), radius \(1-t\), for a normalized phase at degree \(d\). The normalized difference in direction \(y\) has mean \(M_y/\zeta_y\) for \(\zeta_y=f(y)\), \(M_y=\mathbb E_x f(x+y)\bar f(x)\). Averaging \(\Re(M_y-2t\zeta_y)\le1-2t\) gives the disk by completing the square. The detailed finite gap and boundary arguments are the R38 inputs `pb:stable` and `pw:equality`. They are applied to individual phases.
+
+For an alternative check on the inequality, the count construction of R37 Theorem 15.1 before its final conjugation gives a coupling with
+\[
+ \mathbb E[zF_b(v)\mid a]=h_a\overline{F_a(v)}.
+\]
+Averaging \(v\) by independent Følner counts and testing by bounded invariant functions of \(a\) gives
+\(\mathbb E[z h_b\mid\mathcal I_a]=|h_a|^2\). For this step one may test each projection in the joint extension because placement averages of a function of one array are unchanged there. Taking \(v=\varnothing\) gives \(\mathbb E[z\mid a]=h_a\). Thus a pointwise disk at degree \(d-1\) gives \(|h_a|^2-2t\Re h_a\le1-2t\). This calculation by itself does not give a PA induction on arbitrary input laws or classify equality. The actual R38 proof uses the finite data of R37 Theorem 16.3 and finite-table induction. Degree two also has the separate direct proof.
+
+On the negative boundary, descend to \(V=\mathbb F_2^d\) by the finite equality theorem. If \(\pi(H_2)\) contained a nonzero vector, one could complete it to a basis with lifts from \(H_1\). In the resulting mixed difference of the phase \(P\) the base point can be taken to be zero. Each nonzero vector has value \(1/2\), unchanged by either sign in the difference. There are \(2^d-1\) of these, so the difference is \(1/2\). Its weight is \(2+(d-1)>d\). Thus the asserted vanishing in R37 forces all higher faces to die in the quotient.
+
+Inverting the remaining sign on sums gives a negative sign for a face precisely at independence, since the number of nonzero subset sums counted with multiplicity is \(2^{|I|}-2^{|I|-\mathrm{rank}}\). For any finite list take one maximal independent sublist. The independence tests on sublists obtained by replacing one basis vector recover each entry's binary coordinates. This also works if the list spans a proper subspace or is empty. Finite sign-product tests determine every finite sign-pattern law, so a common uniform basis change is the only ambiguity for the law of the labels. A separate basis change for each label would usually change the pair signs.
+
+## Spanning and the order of the limits
+
+An early route used minimality of the finite representation in R37. Should the projected singleton labels lie in a proper subspace, their lifts could be restricted to the preimage in \(G_1\). Since all higher grades project to zero, this strictly shrinks the feasible \(G_1\) in the minimal tuple. This reasoning uses pointwise feasibility. The uniform block conclusion alone should not be reapplied after an arbitrary selection of an extension.
+
+The final argument uses the original invariant event with \(h=\lambda_d\). Frequencies \(\nu(v)\) are limits of empirical counts. Sampling with replacement instead of without costs at most \(\binom l2/N\) on \(l\) draws from \(N\) sites. It gives product-law marginals mixed by \(\nu\). The probability of remaining forever in a fixed subspace \(T\) is \(\lim_k\mathbb E\nu(T)^k=\Pr(\nu(T)=1)\). For a random count \(K\), a character coefficient is the mean of \(b^K\), \(b=\sum_v\nu(v)\chi(v)\). Multiplication by \(1-b\) bounds the result by twice the one-step total variation distance. Even \(b=-1\) is handled. Only the characters trivial on \(\operatorname{supp}\nu\) survive in the limit, a fraction equal to the reciprocal of the size of its span. Thus equality at \(2^{1-d}-1\) forces full span almost surely. At count two, the excess is \(2\mathbb E\sum_v(\nu(v)-t)^2\), so exact count-two equality forces independent uniform labels.
+
+For a fixed disjoint layout, multiplying the coefficients of all physical faces meeting just a specified subset of blocks gives the coefficient on that logical face. Testing unions of blocks first shows that the new labels are the sums on the blocks. Fix \(r\), mix the lengths independently and then pass to the length limit. In each product component of the labels, character inversion costs at most \(\tfrac12\sum_{\chi\ne1}\min(1,2/((N+1)(1-b_\chi)))\) for a single uniform length in \([N,2N]\). Telescope \(r\) factors before averaging. This convergence is pointwise in the generating label law. A family with probability \(1-\epsilon\) at zero and the remaining mass spread over a spanning set takes arbitrarily long to mix. A common length need not even work at a fixed law, as seen for a coset of a hyperplane. See PG-M3. The exact rank loss for iid uniform labels is \(1-\prod_{j=0}^{d-1}(1-2^{j-r})\) for \(r\ge d\), by exposing the independent rows of a uniform binary matrix. The article only needs the union bound.

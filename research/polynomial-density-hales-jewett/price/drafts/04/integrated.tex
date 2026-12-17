@@ -1,0 +1,992 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\D}{\mathbb D}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ml}{\left\langle}
+\newcommand{\mr}{\right\rangle}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\title[Square changes in binary arrays]{Square changes in binary arrays and the conditional system on repeated blocks}
+\date{17 December 2026}
+\setlength{\emergencystretch}{2.4em}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For a binary array change a nonempty principal square
+from all zeros to all ones, leaving a common exterior.
+We give one proof in Peano arithmetic that a family of density
+at least 333 per thousand contains such a
+pair in every sufficiently large dimension.
+The statement is uniform, with arbitrary prescribed
+divisibility and lower size cutoffs for the moving set.
+We give a finite conversion of the two-point test to complex
+matrices and obtain a uniform sampler by classifying the nonzero
+averages that persist on increasingly divisible sizes.
+An example attains the negative spectral constant for the
+single-square test. A joint comparison on sixty-four simultaneous
+fillings and a Boolean inequality give the stronger density bound.
+\end{abstract}
+\maketitle
+\section{A common-exterior test}
+
+Let $\mathcal X_N=\{0,1\}^{[N]^2}$ with the uniform law. For
+$\varnothing\ne B\subset[N]$ let $x[B:t]$ put the bit $t$ on
+$B\times B$ and keep all other entries. For a real function $g$
+put
+\[
+ C_B(g)=\E_x g(x[B:0])g(x[B:1]),\qquad
+ C_k(g)=\E_{|B|=k} C_B(g).
+\]
+Both evaluations use exactly the same outside entries.
+We also use the symmetric model with independent bits on the
+loops and on the unordered pairs, writing both orientations of
+each pair with its one bit.
+
+\begin{theorem}\label{th:main}
+For positive integers $M,K_0$ and rational $0<\epsilon<1$ one can
+find a rational probability $\pi$ of finite support on multiples
+$k$ of $M$ with $k\ge K_0$, and $N_0\ge\max\operatorname{supp}\pi$,
+such that for either model, every $N\ge N_0$ and every rational
+$g$ with $|g|\le 1$ satisfy
+\[
+          \sum_k\pi(k) C_k(g)\ \ge\
+                       -\tfrac12 \E g^2-\epsilon.                 \tag{1}
+\]
+The same choices can ensure for every indicator $f$ of mean $\delta$
+that
+\[
+          \sum_k\pi(k) C_k(f)\ \ge\
+                       \delta^2-\tfrac12\delta(1-\delta)-\epsilon.
+                                                                    \tag{2}
+\]
+These uniform arithmetic statements admit proofs in PA.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+In either model, for each rational $\delta_0>1/3$ and positive
+integers $M,K_0$, all sufficiently large $N$ have the following
+property. Every family of density at least $\delta_0$ in
+$\mathcal X_N$ (respectively in the symmetric model) contains a pair
+$x[B:0],x[B:1]$ for some $|B|\ge K_0$ divisible by $M$.
+\end{corollary}
+\begin{proof}
+For $\delta_0\le1$ use $\epsilon<\delta_0(3\delta_0-1)/2$ in (2).
+A positive average gives a positive summand. For $\delta_0>1$
+the density condition is impossible.
+\end{proof}
+
+\noindent
+Sections 8--9 improve the density cutoff to $333/1000$, including
+the endpoint. They use the same finite comparison for a
+matrix of joint tests, retaining all common assignments.
+
+The complex two-point method and the use of quadratic Gauss sums
+come from Ryan Alweiss's preprint \cite[\S\S2--3 and Appendix A]{Al},
+where the underlying graph problem has no loops. We give proofs of
+all the steps used here. A vertex factor for the loop changes the
+progressions and the linear part of the quadratic sum. In the ordered
+model the two bits on an unordered pair require additional care.
+Our proof uses finite matrices only and avoids an infinite
+representation of randomly relabelled arrays. The density estimate does not establish the all-density
+polynomial density Hales--Jewett statement or a result with
+independently variable letters in several degrees.
+
+For a finite probability space $V$, a symmetric complex matrix
+$W$ indexed by $V$, and a complex vector $v$ on $V$, write
+\[
+ t_k(W,v)=\E_{u_1,\ldots,u_k\in V}
+       \prod_{i<j}W(u_i,u_j)\prod_i v(u_i).
+\]
+Here and throughout such samples are independent, with replacement.
+In particular $W$ is specified also for equal arguments, and $v$
+represents a different factor. Unless otherwise indicated both
+take values in the closed complex unit disk $\D$.
+Our two steps are the finite comparison below and a simultaneous
+lower bound on a mixture of the $\Rea t_k$ in
+Theorem~\ref{th:kernel}. The latter will provide an explicit
+terminating finite search for $\pi$.
+
+\section{From binary arrays to finite matrices}
+
+\begin{lemma}\label{lem:convert}
+Given $K\ge1$ and rational $\eta>0$ there is a computable $n_0$
+such that for $N\ge n_0$ and rational $|g|\le1$ as above there is a finite
+probability law on pairs $(W,v)$ in $\D$ satisfying, simultaneously
+for $1\le k\le K$,
+\[
+           |C_k(g)-(\E g^2)\E t_k(W,v)|\le\eta.                    \tag{3}
+\]
+The vertex laws and the entries may all be taken rational
+(real and imaginary parts separately).
+\end{lemma}
+
+\subsection{A four-outcome experiment}
+Let $d$ be the number of independent bits and $a=\E g^2$.
+For $a=0$ the assertion is immediate. Otherwise index the
+coordinates of a real unit vector $\psi$ by all bit strings, with
+$\psi_x=2^{-d/2}g(x)/\sqrt a$. Use one tensor index for each loop
+and each unordered pair. On a loop take the two basis vectors
+$0,1$. On an ordered pair of bits take the two vectors $00,11$ as
+the \emph{eligible} subspace and the other two basis vectors as
+its orthogonal complement. In the symmetric model a pair is itself
+a bit and the whole two-dimensional space is eligible.
+
+Here is the finite probability rule. A list of positive semidefinite
+matrices at an index summing to the identity gives possible outcomes
+at that index. Matrices $F_i$ chosen at the different indices have
+joint probability
+$\ml\psi,(\bigotimes_i F_i)\psi\mr$. These are nonnegative and sum
+to one, by finite matrix multiplication or by taking the product
+of square factors $F_i=B_i^* B_i$. An unobserved index uses the
+identity. An initial observation of the eligible subspace is just
+the two orthogonal projections. At an eligible index the refined
+matrices for $\xi=1,-1,\mathrm i,-\mathrm i$ are
+\[
+              F_\xi=\tfrac14
+                \begin{pmatrix}1&\overline\xi\\ \xi&1\end{pmatrix}.
+\]
+Extend them by zero on the complement. They sum to the eligible
+projection, so this description really is a refinement. The complex
+outcome $Z$ is $h\xi$, where $h=4$ for an ordered off-diagonal pair
+and $h=2$ for a single bit. On the complement the outcome is zero.
+We have $\sum_\xi h\xi F_\xi=h|0\rangle\langle1|$ in the indicated
+eligible basis. Given the eligibility test and any previous
+observations at other indices of positive joint probability, the
+conditional mean of the refined outcome has modulus at most $h/2$.
+Indeed the remaining quadratic functional on the eligible matrix
+is given by a positive semidefinite two-by-two matrix of trace one,
+by contracting the other indices and normalizing. Its off-diagonal
+entry has modulus at most one half.
+
+Write $Z_{ij}=Z_{ji}$ for pair outcomes, setting $Z_{ii}=0$ in
+this matrix, and $z_i$ for loop outcomes. Expanding in the standard
+basis gives, for each $B$,
+\[
+        a\,\E\prod_{i<j\in B}Z_{ij}\prod_{i\in B}z_i=C_B(g).       \tag{4}
+\]
+The active factors replace the all-one assignment by the all-zero
+assignment including both orientations. Their scalar product is
+$2^{d_B}$ for $d_B$ active independent bits, converting $2^{-d}$
+to the uniform exterior weight. Every identity at an inactive
+index identifies the two outside coordinates. This proves (4)
+without multiplying independent endpoint means.
+
+\subsection{Cut estimates}
+For a matrix $A$ on a finite probability space use
+\[
+ \|A\|_\square=\max_{S,T}
+        \left|\E_{i,j}\ind_S(i)\ind_T(j)A(i,j)\right|.
+\]
+In comparing two $t_k$'s with identical vertex vector, all entries
+bounded by 4, a change of edge matrix by cut norm $\tau$ costs at
+most $16 b_k4^{b_k}\tau$, where $b_k=k+\binom k2$.
+Telescope one pair at a time. With all other vertices fixed the
+remaining factors separate into a function of each of its two
+arguments times a scalar. A unit-bounded complex factor is a
+linear combination of indicators of total absolute coefficient
+at most 4, by resolving positive and negative real and imaginary
+parts into level sets. This proves the estimate on finite spaces.
+
+On $[N]$ first observe all eligibilities, writing $S_{ij}$ for
+their indicator on off-diagonal pairs. Then expose all pair
+outcomes in a fixed order. Write $Z'_{ij}$ for their one-step
+conditional means, with the same symmetry and zero diagonal.
+Finally expose the loop outcomes, with one-step conditional
+means $z'_i$. Thus $|Z'_{ij}|\le2S_{ij}$ in the ordered case
+and $|Z'_{ij}|\le1$ in the symmetric case, while $|z'_i|\le1$.
+The conditional means are predictable and may depend on the
+previous outcomes.
+
+For $0<\tau<1$ the following failures have total probability
+multiplied by $a$ at most
+\[
+                 8\cdot4^N\exp(-\tau^2N^2/2048).                 \tag{5}
+\]
+They are $\|Z-Z'\|_\square>\tau$ and, in the ordered case,
+$\|2S-1\|_\square>\tau$ with the latter matrix set to zero on
+the diagonal. For the second bound, the eligibility law is the
+law of the equality pattern of the bits under density $g^2/a$.
+Before this weighting the off-diagonal signs $2S-1$ are
+independent unbiased signs on unordered pairs. For the first
+bound the differences have conditional mean zero. Each
+unnormalized rectangle sum uses each unordered pair with
+multiplicity at most two. Thus each real or imaginary increment
+has absolute value at most 16. A mean-zero real variable bounded
+by 16 in absolute value has exponential moment at $t$ at most
+$\cosh(16t)\le\exp(128t^2)$ by convexity and the power series.
+Apply this conditionally at each of at most $N^2$ steps and use
+the upper-tail bound for the exponential at threshold
+$\tau N^2/2$, optimizing $t$. Taking both signs, both
+components and the $4^N$ rectangles gives (5).
+
+
+\subsection{A partition chosen before exposing the loops}
+
+Fix $0<\gamma<1$ rational. For each realized edge history,
+partition $[N]$ into at most
+\[
+                      R=4^{\lceil4/\gamma^2\rceil+1}
+\]
+parts so that the block averages $Z''$ of $Z'$ satisfy
+$\|Z'-Z''\|_\square\le\gamma$. Start with one part. If the
+assertion fails refine by membership in both sets of a violating
+rectangle. The new block average and the old differ in squared
+$L^2$ distance by more than $\gamma^2$, by testing on that
+rectangle. Orthogonality of the averaging residual to block
+constants shows that this squared distance is the increase of
+squared norm, bounded in total by 4. This proves termination
+with the stated bound. All choices can be first choices in
+finite lists, depending only on the exposed history.
+
+Outside the failures in (5), clipping the blocks of $Z''$ radially
+to the unit disk costs at most $R^2\tau$ in $L^1$. Indeed the
+mass of a block times its excess over one, if positive, is at most
+the corresponding rectangle of $2S-1$ by the bound on $Z'$.
+The diagonal contributes no positive excess. In the symmetric
+model there is no excess. Call the result $W$. Replacing $W$ by
+rational points still in the disk to accuracy $\gamma$ costs
+at most another $\gamma$. Such a replacement can be made by
+rounding each component toward zero. We use the rational version
+below. Then
+\[
+               \|Z-W\|_\square\le(1+R^2)\tau+2\gamma.
+\]
+For $W$ constant on the blocks, $t_k(W,z)$ depends on $z$ only
+through the averages over the parts. The expected $L^1$ difference
+of those averages for $z$ and $z'$ is at most $3\sqrt{R/N}$.
+Indeed condition on the edge history. On a part $C$ the sum
+of $z_i-z'_i$ has second moment at most $9|C|$ since the cross
+terms vanish by successive conditioning. Sum the square roots
+over the parts and divide by $N$. This argument explains why the
+partition must already have been fixed. We take $v=z'$ and may
+use vertices $[N]$ with the uniform law. Both $v$ and the outcome
+probabilities are rational by the finite matrix formulas.
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:convert}]
+Averages in (4) over distinct sites differ from the corresponding
+with-replacement averages by at most $2\cdot4^{b_k}\binom{k}{2}/N$
+after multiplication by $a$, using the collision probability.
+Use the cut estimate for the edge replacement, and telescope
+the loop factors after taking the part averages. In total, an
+upper bound for the left side of (3) for all $k\le K$ is
+\[
+ 4^{b_K}\left(
+ \frac{K^2}{N}+16 b_K((1+R^2)\tau+2\gamma)
+ +3K\sqrt{R/N}
+ +16\cdot4^N\exp(-\tau^2N^2/2048)
+ \right).
+\]
+On failures one can instead use zero matrices, at cost bounded
+by the last term. Choose $\gamma$ small first, then $\tau$ small
+given $R$, and finally $n_0$ large for all remaining terms.
+For example, once $\tau^2 N/2048\ge4$ the last exponential
+including $4^N$ is at most $2^{-N}$. All cutoffs can therefore
+be chosen by rational inequalities.
+\end{proof}
+
+\section{Persistence of products of rows}
+
+We prove an elementary concentration lemma for sequences of finite
+data. It will be applied once to rows modulo scalar phase and once
+to ordinary phases. All subsequences and limits below are of
+numerical tables. The coding details, including the selection of a
+bounded number of separated classes, are given in
+\S\ref{sec:coding}.
+
+For each $n$ take random unit-modulus functions $F$ on a finite
+probability space $V_n$ of positive atom weights. The law of $F$
+has finite support. Identify functions differing by a constant
+unit factor, writing $[F]$ for the class. Use multiplication and
+the translation-invariant distance
+\[
+  d([F],[G])=\min_{|\lambda|=1}\|F-\lambda G\|_2
+             =(2-2|\E F\overline G|)^{1/2}.
+\]
+We allow also an ordinary unit circle in place of this projective
+group, with the chordal distance. The laws and the spaces may
+vary with $n$. Write $P_{n,m}$ for the law of the product of $m$
+independent draws divided by another independent such product, with
+$P_{n,0}$ the identity mass. Set
+\[
+ \Phi_h(z)=
+ \begin{cases}
+    |\E F|^{2h} & z=[F],\\
+    |(1+z)/2|^{2h}& z\text{ on the ordinary circle}.
+ \end{cases}
+\]
+The expression $|\E F|$ uses the vertex variable, with $F$ fixed.
+Write $1$ for the group identity.
+
+\begin{lemma}\label{lem:persistence}
+Suppose that for each $m\ge0$ the numbers
+\[
+           R_m=\lim_{h\to\infty}\lim_{n\to\infty}
+                        \E_{z\sim P_{n,m}}\Phi_h(z)
+\]
+exist and are bounded below by one common $c>0$.
+After passing to a subsequence, there are a finite abelian group
+$H$ of size at most $1/c$, and centers $z_{n,j}$ indexed by $j\in H$
+with $z_{n,0}=1$ and distinct centers uniformly separated, such that
+\[
+    d(z_{n,i}z_{n,j},z_{n,i+j})\longrightarrow0 .
+\]
+For every fixed $m$, the distance of a $P_{n,m}$ sample to the
+set of centers tends to zero in probability. Each center is
+approached with positive mass for at least one fixed $m$, meaning
+that every fixed-radius ball there eventually has mass bounded
+below by one positive number independent of the radius.
+\end{lemma}
+
+\begin{proof}
+For fixed $m,h$ put $L_{n,m,h}(s)=\E_{z\sim P_{n,m}}\Phi_h(z/s)$.
+Then $0\le L(s)\le L(1)$. Indeed $\Phi_h$ is an average of
+characters, by expansion using $h$ sampled arguments and $h$
+conjugate arguments, or by expanding the circle formula. Integration
+against $P_{n,m}$ multiplies each coefficient by a nonnegative
+number, the squared modulus of an $m$-fold character average.
+Consequently $R_{m+l}\le R_m$ by averaging $s$ with law $P_{n,l}$.
+
+For any fixed $l$ and $0<\rho<1$, we claim that eventually
+$P_{n,l}$ has mass at least $1-\rho$ in at most
+$D=\lceil 2/c\rceil$ balls of radius $\rho$.
+Choose $m$ with $R_m-R_{m+l}<c\rho/32$. For all large $h$ and
+then all large $n$, $L(1)>7c/8$ and
+\[
+              \E_{s\sim P_{n,l}}(L(1)-L(s))<c\rho/16.
+\]
+Except for probability at most $\rho$, $L(s)>3c/4$.
+Off the ball of radius $\rho/3$ about $s$ the integrand is
+uniformly below $c/4$ by taking $h$ large. Hence each such
+ball has $P_{n,m}$ mass greater than $c/2$. Choose a maximal
+$\rho$-separated list from this good part of the finite support.
+The smaller balls are disjoint and the larger ones cover the
+good part, proving the claim.
+
+Moreover suppose finitely many centers are uniformly separated,
+each approached with positive mass for some fixed $l_i$ as
+described in the statement. Their number is at most $1/c$.
+In fact for any small $\epsilon>0$ take $m$ so large that the
+differences $R_m-R_{m+l_i}$ are all smaller than
+$\epsilon$ times a common lower bound on those masses. Choose
+a fixed radius less than one fifth of the separation. For large
+$h$ and then large $n$, in the ball at each center there is an
+$s$ with $L(s)\ge c-3\epsilon$. As above the $P_{n,m}$ mass
+in the doubled ball is at least $c-4\epsilon$. Sum and let
+$\epsilon$ tend to zero. This argument also works on every
+subsequence.
+
+Take a largest such list on any subsequence, including $1$ from
+$P_{n,0}$, and pass to that subsequence. If $P_{n,l}$ for any
+fixed $l$ had a fixed positive amount of mass a fixed positive
+distance away from all centers along a further subsequence, the
+covering claim at radii tending to zero would give another center.
+Indeed one ball has at least that positive amount, less the
+uncovered error, divided by $D$, in the distant set. A support
+point there can be taken as center upon doubling the radius.
+This proves concentration. The product of two listed centers is
+approached with positive mass under $P_{n,l_i+l_j}$ by independent
+sampling, and the inverse under $P_{n,l_i}$ by symmetry.
+Consequently all such products and inverses have distance tending
+to zero from the list. Their nearest indices are eventually unique,
+and along a further subsequence we can take every index operation
+fixed. The group axioms follow from the exact operations, the
+triangle inequality, translation invariance and separation.
+\end{proof}
+
+
+\section{The contribution of one sequence of matrices}
+
+\begin{proposition}\label{prop:limit}
+Let $(W_n,v_n)$ be a sequence of finite pairs such that
+$t_k=\lim_n t_k(W_n,v_n)$ exists for every $k\ge1$. Then
+\[
+        c_*=\lim_{r\to\infty}\lim_{L\to\infty}
+                        \frac1L\sum_{j=1}^L t_{r!j}                  \tag{6}
+\]
+exists and $\Rea c_*\ge-1/2$. A nonzero value is a normalized
+quadratic sum on a finite abelian group with nondegenerate
+polar form.
+\end{proposition}
+
+\begin{proof}
+If the upper Ces\`aro mean of $|t_k|$ is zero, it is also zero on
+each fixed progression and we are done. Otherwise pass to a
+subsequence where the averages of $|W_n|$ and $|v_n|$ have limits.
+Both limits equal one. For $v_n$ use the bound
+$(\E|v_n|)^k$, and for $W_n$ keep a matching to get the bound
+$(\E|W_n|)^{\lfloor k/2\rfloor}$. Replacing the two arrays by
+their phases, with phase one at zero, thus changes each fixed
+$t_k(W_n,v_n)$ by a quantity tending to zero, by telescoping
+in $L^1$.
+
+\smallskip
+\noindent\emph{Projective rows.}
+Apply Lemma~\ref{lem:persistence} to the row $W_n(u,\cdot)$ of
+a random vertex, modulo scalars. Take a subsequence on which the
+inner limits in that lemma exist simultaneously. The limits in
+$h$ then exist by monotonicity. For $k>m$, separate the first
+$m$ vertices in $t_k(W_n,v_n)$ and apply Cauchy--Schwarz in
+the remaining $k-m$ vertices. Expanding the square in two
+independent copies of the first $m$ vertices gives
+\[
+  |t_k(W_n,v_n)|^2
+    \le \E_{[F]\sim P_{n,m}}|\E_x F(x)|^{k-m}.
+\]
+In the expansion, each of the last $k-m$ vertices contributes
+the same mean of the ratio of products of rows. Internal factors
+from the first vertices have modulus one. For every $h$ and
+$k\ge m+2h$ this is bounded by $\E_{P_{n,m}}\Phi_h$.
+We may take any rational $c>0$ below $\limsup_k|t_k|^2$.
+This is the needed common bound.
+
+After the resulting extraction write $H$ for the group and
+$d=|H|$. For each $n$ one can translate the centers by the
+same row so that the random row class is concentrated near
+the translated list. Indeed the expected distance to the list
+after division by an independent row tends to zero by the
+conclusion for $P_{n,1}$. Choose a dividing row attaining at
+most this expectation. Assign the nearest index to every row,
+and take a subsequence on which each label probability converges.
+Ignore the labels of limiting probability zero by reassigning
+their rows to a remaining label. Translate the indices to make
+one of the positive limiting labels $0$, changing the reference
+class by the corresponding center. The approximate multiplication
+law preserves the claimed approximation. Write $S\subset H$
+for the resulting list, with label $i(x)$ at vertex $x$.
+Then $0\in S$ and $S$ generates $H$. In fact any fixed
+product ratio of sampled rows is asymptotically concentrated
+at centers indexed by sums of label differences, whereas each
+center of $H$ is approached by such products with positive mass.
+
+For clarity we derive the symmetric form of the approximation.
+For each $i\in S$ choose a unit-modulus function representing
+the translated center. For each row choose a scalar $a_n(x)$
+of modulus one so that the squared distance from the row
+to $a_n(x)$ times that function is minimized. The mean squared
+error tends to zero. Thus
+$W_n(x,y)/(a_n(x)a_n(y))$ is close in $L^2$ to a function
+constant on the classes of $x$ for every $y$. By symmetry it
+is close to one constant on the classes of $y$ for every $x$.
+The two averaging projections commute and are contractions.
+Their product therefore approximates the matrix in $L^2$.
+Replace the resulting block averages by phases, increasing
+the error by at most a factor two, and extract convergent entries.
+The resulting symmetric phase matrix $C$ satisfies
+\[
+ W_n(x,y)=a_n(x)a_n(y)C_{i(x),i(y)}+o_{L^2}(1).
+\]
+Replace $a_n(x)$ by $a_n(x) C_{i(x),0}/\sqrt{C_{00}}$
+with one fixed square root, and $C$ by
+$C'_{ij}=C_{ij}C_{00}/(C_{i0}C_{0j})$.
+
+There is a nondegenerate symmetric pairing $B:H\times H\to\Q/\Z$
+such that $C'_{ij}=\ee(B(i,j))$ on $S\times S$, where
+$\ee(x)=\exp(2\pi\mathrm i x)$. To verify this, compare a
+representative row in each positive class with one in class zero,
+choosing rows whose two preceding approximation errors tend to
+zero, possible by the positive limiting weights. Their projective
+ratios approach both the centers $z_{n,i}$ and the vectors
+$C'_{i,i(\cdot)}$. A fixed product of the latter vectors is
+projectively constant precisely when the corresponding sum
+of indices is zero in $H$, by separation and convergence of
+the weights to positive values. Since column zero is one, such
+a constant is one. Thus the rows realize the subgroup they
+generate as a copy of $H$. Evaluation on a column gives a
+character, symmetry gives the identical relations in the other
+argument, and only the identity row pairs trivially with all
+columns. This proves the assertion. It suffices in this check
+to take exponents modulo $d$ after first checking the $d$-th
+powers. The fixed finite group now controls all products.
+
+\smallskip
+\noindent\emph{Ordinary scalar phases.}
+The product of the entries of $C'$ on a clique is a function of
+the counts of the labels modulo $2d$. This follows by counting
+cross pairs by $m_i m_j$ and within-class pairs by $\binom{m_i}{2}$.
+Finite Fourier expansion on $(\Z/(2d))^S$ therefore gives
+\[
+      t_k=\sum_{\lambda} c_\lambda
+       \left(\lim_n\E_x a_n(x)^{k-1}v_n(x)
+                        \zeta_\lambda(i(x))\right)^k,             \tag{7}
+\]
+where the $\zeta_\lambda(i)$ are roots of unity. Indeed each
+character factors over the vertices by its value on the
+corresponding unit vector, and replacing $W_n$ by the preceding
+approximation costs $o(1)$ for fixed $k$. Take a further
+subsequence for all the scalar limits.
+
+Some term has positive upper Ces\`aro mean of the absolute
+value of its $k$-th powers. Write $z_k$ for its inner limit,
+without the $k$-th power. Thus there is $c'>0$ such that for
+every $m$ the upper Ces\`aro mean of $|z_k|^{2m}$ exceeds $c'$,
+by considering $k\ge2m$. Apply Lemma~\ref{lem:persistence}
+in the ordinary circle to the law of $a_n(x)$. Here are the
+details of the return estimate. Choose all inner subsequence
+limits for this application too. For fixed $m,L$, expansion of
+$|z_k|^{2m}$ gives
+\[
+    \frac1L\sum_{k=1}^L|z_k|^{2m}
+     \le\limsup_n\E_{z\sim P_{n,m}}
+                  \left|\frac1L\sum_{k=1}^L z^{k-1}\right|.
+\]
+All other factors in the expansion have modulus one.
+Outside $|1-z|<\tau$ the last integrand is at most
+$2/(L\tau)$. Inside, for any fixed $h$ and any $\sigma>0$,
+we have $1\le\Phi_h(z)+\sigma$ by taking $\tau$ small.
+Let $L$ tend to infinity, then $\sigma$ to zero, then $h$
+to infinity. This gives $R_m\ge c'$ as needed.
+
+In the ordinary circle the finite centers after one more
+subsequence converge to a finite group of roots of unity,
+by the group equations. Divide by a reference phase as in the
+row argument and extract its limit $\alpha$. Thus after
+assigning a nearest root $\rho_n(x)$ in this finite group,
+\[
+                        a_n(x)=\alpha\rho_n(x)+o_{L^1}(1).
+\]
+There is also a fixed phase $\beta$ and a labelling by roots
+of unity $\xi_n(x)$ from a fixed finite list with
+$v_n(x)=\beta\xi_n(x)+o_{L^1}(1)$. Indeed $|z_k|$ now
+depends only on $k$ modulo the order of the finite group.
+If every such modulus were below one, the selected term
+in (7) would have vanishing mean. At a fixed $k$ with modulus
+one the limiting mean of
+$v_n(x)\rho_n(x)^{k-1}\zeta_\lambda(i(x))$
+has modulus one. The mean square distance from this unit
+constant tends to zero, yielding the assertion.
+
+\smallskip
+\noindent\emph{The average on progressions.}
+Refine the classes by both root labels, extract limiting
+proportions, and retain only positive limiting proportions.
+We now have the exact formula for the limits
+\[
+   t_k=\alpha^{k(k-1)}\beta^k
+     \E\prod_{j<l}\ee(B(a_j,a_l))
+               \prod_{j=1}^k\rho_j^{k-1}\xi_j,                    \tag{8}
+\]
+where $(a_j,\rho_j,\xi_j)$ are independent with the fixed
+finite law of the refined classes and $a_j\in S$. The expectation
+is periodic in $k$ up to an error tending to zero. This follows
+by Fourier expansion on the counts modulo a common multiple of
+$2d$ and the orders of the roots. Each resulting character has
+one-step average of modulus less than one, or its values on
+the support are a single root of unity.
+
+If $\alpha$ is not a root of unity, the scalar prefactor has
+mean zero on every fixed progression. On such a progression,
+for the values $w_j$ of that factor, replace $w_j$ by the mean
+of $w_{j+l}$ for $1\le l\le h$, at cost at most $2h/L$ in
+the length-$L$ average. The squared modulus of that new average
+is at most the mean of the squared moduli of these short averages.
+The cross terms tend to zero by the geometric series bound,
+since their ratios are nonzero integer powers of $\alpha$
+with nonzero exponents. This gives an upper limit $1/h$ for
+the squared modulus, for every $h$. If only $\beta$ fails to
+be a root of unity, split into residues for the period of
+$\alpha^{k(k-1)}$ and use geometric progressions directly.
+Splitting into residue classes for the periodic factor in (8)
+proves the inner limits in (6) vanish in either case.
+When both are roots of unity, those limits exist by periodicity
+up to an error tending to zero.
+
+
+For large $r$, $k$ a multiple of $r!$ kills both scalar
+factors and leaves vertex weights $\xi_j/\rho_j$. Use one
+refined class with $a=0$ as reference. Divide the vertex weights
+by its weight, which has no effect on the product for such $k$.
+Index the other classes by $i\in J$, writing $a_i$ for their
+labels and $\ee(\lambda_i)$ for their adjusted weights.
+Take $b$ a common multiple of $2d$ and the orders of all these
+weights. The count vector of the other classes tends to uniform
+on $U=(\Z/b)^J$ since the reference contributes zero and each
+unit vector has positive probability, so all the nonconstant
+character averages decay geometrically. The reference has no
+effect on the pairing. Consequently (6) is the average over
+$U$ of $\ee(Q(m))$ for
+\[
+ Q(m)=\sum_i m_i\lambda_i+
+        \sum_i\binom{m_i}{2} B(a_i,a_i)
+        +\sum_{i<j}m_i m_j B(a_i,a_j).
+\]
+The polar form is $B(Lm,Lm')$ with $Lm=\sum_i m_i a_i$
+onto $H$. On the kernel $Q$ is additive and translation
+by a kernel element multiplies the integrand by its character
+there. Unless this character is trivial the answer is zero.
+Otherwise $Q$ descends to $q:H\to\Q/\Z$ with $q(0)=0$ and
+polar form $B$, and
+\[
+    c_*=\frac1d\sum_{a\in H}\ee(q(a)),\qquad
+    |c_*|^2=\frac1{d^2}\sum_{b\in H}\ee(q(b))
+                           \sum_{a\in H}\ee(B(a,b))=\frac1d.
+\]
+The inner sum vanishes for $b\ne0$ by translation by a generator
+on which the character is nontrivial. For $d\ge4$ the absolute
+bound suffices. For $d\le3$ the term at zero and the bound $-1$
+for each other real part give a lower bound at least $-1/3$.
+All claimed limits concern the original scalar sequence $t_k$,
+which was unchanged by the extractions.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+If $\Rea c_*=-1/2$, the group in the proof has order four
+and $q$ equals $1/2$ on its three nonzero elements.
+The group is $(\Z/2)^2$.
+\end{corollary}
+\begin{proof}
+Equality requires $d=4$ and equality in the elementary lower
+bound $(1-(d-1))/d$. Thus all three terms are $-1$. In a cyclic
+group of order four the generator $a$ would have $B(a,a)=1/2$
+by $q(2a)-2q(a)$, contrary to nondegeneracy. Hence every nonzero
+element has order two, and any two distinct ones are a basis.
+\end{proof}
+
+\section{A finite sampler}
+
+The iterated limit in (6) concerns one sequence of matrices.
+We next prove the uniform version needed for (1).
+
+\begin{theorem}\label{th:kernel}
+For rational $\eta>0$ and positive $M,K_0$, one can find a
+finitely supported rational probability $\pi$ on multiples of
+$M$ at least $K_0$ for which all finite pairs $(W,v)$ in
+$\D$ satisfy
+\[
+                   \sum_k \pi(k)\Rea t_k(W,v)\ge-1/2-\eta .         \tag{9}
+\]
+For the search and proof of termination one can use rational
+vertex laws and entries. The bound then holds also for real
+vertex laws and complex entries by continuous approximation.
+\end{theorem}
+
+\subsection{From finite mixtures to one sequence}
+
+Suppose there were a sequence of finite laws on finite pairs
+with
+\[
+ \limsup_n \E_{\text{law }n}\Rea t_k(W,v)\le-1/2-\sigma
+       \qquad(k\in\mathcal K)                                    \tag{10}
+\]
+for some rational $\sigma>0$, where $\mathcal K$ denotes all
+the allowed sizes. Take $r_0$ so large that $r!j\in\mathcal K$
+for every $r\ge r_0$, $j\ge1$. For each $r\ge r_0$ and $L\ge1$
+record the bit of the test
+\[
+ \frac1L\sum_{j=1}^L\Rea t_{r!j}(W,v)\le-1/2-\sigma/2.
+\]
+For any fixed such bit its lower limiting probability is at
+least $\sigma/4$, by (10) and the range $[-1,1]$. Take a
+subsequence with limits for the probabilities of all finite
+bit conditions. Denote the events that the bits are one by
+$B_{r,L}$.
+
+We detail the simultaneous choice of bad tests. The limiting
+probabilities give a nonnegative finitely additive mass of
+total one on the algebra of finite bit conditions. In the
+distance given by mass of symmetric difference use Cauchy
+limits of these events, identifying distance zero.
+Complements, intersections and unions extend by the triangle
+inequality. The union of a sequence of such events is the
+limit of its finite unions, since the masses increase boundedly
+and differences of nested sets have the corresponding mass
+difference. Countable intersections are given by complements.
+With these conventions put
+\[
+             E_r=\bigcap_a\bigcup_{L\ge a}B_{r,L},
+ \qquad      F=\bigcap_b\bigcup_{r\ge b,\ r\ge r_0}E_r.
+\]
+Both $E_r$ and $F$ have mass at least $\sigma/4$, by taking
+nested limits. Starting with $F$, maintain positive mass
+after intersecting it with finitely many $E_r$'s and finitely
+many bit tests. One can add a new $E_r$ with $r$ as large
+as desired, because $F$ lies in every corresponding tail
+union. Likewise for each already selected $r$ one can add
+$B_{r,L}$ with $L$ as large as desired. These assertions use
+only continuity of intersection with the current event and
+the positive mass of some term of a countable union of
+positive mass.
+
+At each stage choose a new increasing $r$ and then for each
+selected $r$ one new increasing $L$. The finite conjunction of
+the bit tests by itself has positive limiting probability.
+Choose a pair of finite matrices realizing this conjunction
+from a sufficiently late finite law. Pass in the resulting
+sequence of pairs to limits for all $t_k$. Every chosen test
+persists by its non-strict inequality. The iterated limits
+in (6) thus have real part at most $-1/2-\sigma/2$, contradicting
+Proposition~\ref{prop:limit}. This rules out (10). In particular
+we did not interchange either limit in (6) with minimization
+over the pairs.
+
+\subsection{A search using rational inequalities}
+
+It suffices to prove the assertion for $0<\eta<1$.
+Try successive $K$ with
+$\mathcal K\cap[1,K]\ne\varnothing$. For each $K$, choose
+an integer $p$ with $K^2/p<\eta/4$, and a rational grid in
+the disk fine enough that rounding complex entries into the
+disk changes each product of at most $b_K$ unit-bounded
+numbers by less than $\eta/4$. For instance use both
+coordinates on a mesh below $\eta/(8b_K)$ and round toward
+zero. List all symmetric matrices and vertex vectors on $p$
+equally weighted sites with entries on this grid. Every pair on
+any finite space has its list of moments up to $K$ within
+$\eta/2$ in each coordinate of a convex combination of this
+finite list. Sample $p$ independent vertices to form the
+induced pair, keeping also the diagonal values of $W$.
+The repeated-index error in the expectation of a moment is
+at most $2\binom K2/p$ by conditioning on whether all sampled
+indices in $[p]$ are distinct. Then round.
+
+Write $a_0=-1/2-\eta/2$. Test whether the convex hull of the
+real moment vectors on the allowed coordinates meets the
+orthant $\{x:x_i\le a_0\ \forall i\}$. This is a finite rational
+test. To see both alternatives directly, write $b$ for a convex
+combination of the listed vectors minimizing
+$\sum_i(b_i-a_0)_+^2$. On each choice of the active coordinates
+this is a quadratic minimization on a rational polytope.
+Existence follows from the finite simplex by compactness, or
+by taking limits of minimizing mesh combinations. If the
+value is positive put $p_i'=(b_i-a_0)_+$. The one-sided
+derivative toward each listed vector $x$ gives
+$\sum_i p_i' (x_i-b_i)\ge0$. Normalizing $p'$ to sum one
+gives an average strictly above $a_0$ on every vector, and
+the weights may be approximated by rationals preserving
+this strict inequality. If the minimum is zero the weak
+linear inequalities have a rational solution. To find it, eliminate one
+variable at a time by comparing all lower and upper bounds,
+then choose any rational between the resulting bounds,
+including a common endpoint. These alternatives give the
+test and the separating weights, for example by searching
+for the two types of rational witnesses in parallel.
+
+If the intersection occurs for all $K$ its rational witnesses
+supply exactly the sequence in (10), with $\sigma=\eta/2$.
+Therefore some $K$ gives the separating probability. The
+$\eta/2$ approximation above proves (9) for this same
+probability.
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Choose $\eta<\epsilon/5$ in Theorem~\ref{th:kernel} and
+Lemma~\ref{lem:convert}, using the largest sampled size for
+$K$. They give (1) with error $2\eta$. Apply this to $f-\delta$,
+which has squared norm $\delta(1-\delta)$. For each $k\le K$
+and $t=0,1$ the mean
+$\E_{|B|=k,x} f(x[B:t])$ differs from $\delta$ by at most
+\[
+                         \frac{2^{k^2/2}}{\sqrt{\lfloor N/k\rfloor}}.
+\]
+Indeed take a uniform list of $\lfloor N/k\rfloor$ disjoint
+$k$-sets. Conditional on the list, the normalized indicators of
+the respective constant assignments have mean one, variance
+at most $2^{k^2}$, and are independent under the uniform cube
+law. Their average differs from one in $L^2$ by at most the
+displayed bound. Pair with $f$ and average the list. Increase
+$N_0$ to make these errors at most $\eta$. Expanding the
+centered products now gives (2) with error at most $4\eta$.
+The arithmetic justification is given next.
+\end{proof}
+
+
+\section{Arithmetic implementation}\label{sec:coding}
+
+We give the details relevant to uniformity in this argument.
+A statement about the ordered or symmetric cube uses one code
+for a finite table of rationals or bits, with integers, ordered
+pairs and finite lists coded by numbers. The sampler is a finite
+list of sizes and rational weights. Thus Theorem~\ref{th:main}
+has an arithmetic conclusion, including its quantifiers over
+tables. We use number induction and arithmetical comprehension,
+with a fixed list of kinds of auxiliary tables. For clarity, a
+proof with these tables can be read in PA itself by successively
+substituting the defining number formulas, starting with the
+last-defined table. The following checks specify why this does
+not require a new comprehension step for each vertex, class,
+or comparison precision.
+
+\subsection{Finite calculations and real tables}
+
+The loops in the finite search use integer and rational
+arithmetic. The finite exponential estimates in
+\S2 can equivalently be checked on the usual rational series
+with a geometric bound on the tail once the ratio is at most
+$1/2$. Only the elementary cutoffs at the end of that section
+are used in the algorithm. A complex number in the limit arguments
+is a pair of Cauchy names with prescribed errors. Sums and
+products of variable finite length use error propagation or
+telescoping with an integer bound for the factors. Nonnegative
+square roots use interval bisection. Angles in finite Fourier sums
+can be replaced by roots of unity. For example one can take
+$\exp(2\pi\mathrm i/b)$ by the elementary sine and cosine
+series, or define the $b$-th roots algebraically. The only facts
+used are the cyclic list of these roots and the finite geometric
+sum formula. For a series proof, the exponential addition rule
+follows by absolute convergence and the binomial formula.
+The first positive zero of cosine is found by bisection in
+$[0,2]$, since its derivative is minus sine and the alternating
+series bounds give $\sin x>0$ for $0<x\le2$ and $\cos 2<0$.
+At this zero sine is one by the addition rule. Four times
+the zero is therefore a period, with no return earlier by
+the signs on its successive quarters. This gives $b$ distinct
+roots and they exhaust a degree-$b$ equation. Relations among
+the finite roots are tested by integer residues. Equality and
+order of general real names, and whether a unit phase has
+some finite order, are arithmetic predicates. An arithmetic
+comparison need not be a decidable step of the rational search.
+
+Here is the scalar compactness operation used in the proof.
+For countably many uniformly given bounded scalar sequences,
+pass to limits in all coordinates on one subsequence. Use finite
+dyadic partitions of their bounded ranges. At stage $l$ keep
+one refinement cell for the first $l$ coordinates at precision
+$2^{-l}$ visited at arbitrarily large indices inside the previously
+kept conditions. Choose the first qualifying finite cell,
+and the next larger witness. The single table answering the
+infinite occurrence test for every finite list of such conditions
+is arithmetic in the starting data. The stage construction is
+number recursion relative to that table. This works also
+for a list of finite but input-dependent dimension, including
+the finite simplex in the separation argument. The operation
+is used a fixed number of times, for instance for the inner
+limits with all $m,h$ in each of the two applications of
+Lemma~\ref{lem:persistence}. Monotone limits are given by
+rational cuts with a boundedness proof, using the same
+kind of table for all parameters.
+
+\subsection{Variable finite classes}
+
+For the largest list in Lemma~\ref{lem:persistence} use the
+following number predicate on $d\ge1$. There exist positive
+rational separation and mass bounds and integers $l_1,\ldots,l_d$
+such that at every positive integer $j$ there is an $n\ge j$
+with a separated list including $1$, the $i$-th center having
+$P_{n,l_i}$ mass above the fixed bound within radius $1/j$.
+Require the first center to be $1$ with $l_1=0$. All other
+centers can be taken from the indicated finite supports by
+moving to a point in the ball, first shrinking the requested
+radius and separation if necessary. Thus this is arithmetic
+in the initial sequence. A list satisfying the predicate gives
+a witness sequence by successive finite choices with increasing
+$n,j$. Conversely an asymptotic list in the proof gives the
+predicate with slightly weakened bounds. The packing proof
+bounds $d$ in terms of $c$, and $d=1$ is available. Take the
+greatest $d$ by number induction. The argument extending a
+nonconcentrated list uses the same predicate along a further
+subsequence. The multiplication table is one of finitely
+many tables and is fixed by an infinite-occurrence test.
+All phase choices at zero may be set to one, and nearest classes
+can use the first minimizer. Thus the passage to a group of
+unknown size never requires a choice over arbitrary sets.
+
+Every use of a large common index for a variable finite list
+follows from the same first-order rule. Given $\forall i<d\
+\exists n\,P(i,n)$ for a number formula, induction on $j\le d$
+codes a list of witnesses through $i<j$, appending one
+witness at the successor step. Take the maximum when the
+predicates are tail bounds. This applies to lower bounds on
+limiting probabilities of all retained labels, to products
+realizing the group equations and to the finitely many decays
+in a Fourier expansion, using the relevant real comparisons
+as number formulas. For example for positive label masses use
+positive rational lower bounds and take their minimum, then
+choose an index beyond which all bounds hold at once.
+Thus the estimates apply also when $d$ depends on the input.
+
+\subsection{Simultaneous bad tests}
+
+For the selection preceding (9), the limiting masses on all
+finite bit formulas form one scalar table. In forming countable
+unions use the Cauchy names of the finite unions. A modulus can
+be chosen by the number condition that all later masses differ
+from the chosen one by less than a specified tolerance.
+Approximate the chosen finite union by a finite bit formula
+to that tolerance, using the input names. Complements and
+finite intersections of names use ordinary finite error sums.
+The formation of $F$ needs just four alternating layers of
+countable operations, including all $r,L$ in the tables at once.
+The later recursive selections use only positive mass tests
+on finite intersections of the already named events. They
+do not iterate the formation of $F$. An arithmetic predicate
+tests every such intersection. Induction on the list of choices
+therefore applies even when the required list length is an
+input. The only identities needed for those operations are
+the finite Boolean identities, the triangle inequality for
+mass of symmetric difference, and continuity for the nested
+limits just defined.
+
+These constructions use a fixed finite chain of number formulas
+with earlier tables as parameters. Substitution preserves the
+induction instances, which involve only numbers with these
+parameters. In particular the contradiction proving termination
+of the sampler search works for arbitrary input codes. No
+hypothesis about termination inferred from an infinitary density
+theorem enters the argument.
+
+\section{A sharp test and its scope}
+
+For comparison with (1), label sites independently by
+$0,a,b$ with probabilities $1/3$ each. Use the character
+of the array indexed by the loops of the two nonzero classes
+and by the cells from class $a$ to class $b$. In the symmetric
+model take the corresponding unordered pairs. On changing
+a square its product at the two endpoints is
+\[
+            (-1)^{u+v+uv}=2\ind_{\{u=v=0\}}-1 ,
+\]
+where $u,v$ are the counts modulo two in the nonzero classes
+inside the square. This is the parity test of \cite{Parity}.
+For fixed $k$ the mean over the labels is
+\[
+         -\tfrac12+\tfrac12\big(2\cdot3^{-k}+(-1/3)^k\big).
+\]
+It follows by averaging the three nontrivial characters of
+$(\Z/2)^2$. The mean tends to $-1/2$, and for any distribution
+on sizes at least $K_0$ and any choice of the blocks there
+is a sign test with mean at most $-1/2+(3/2)3^{-K_0}$.
+The same example realizes the group of
+Corollary~\ref{cor:sharp} on taking the loop signs and the
+cross signs as its vector and matrix. Thus allowing arbitrarily
+large lower cutoffs in (1) precludes replacing $-1/2$ by a
+larger constant. This example establishes no matching
+lower bound for the density in Corollary~\ref{cor:main}.
+The restriction from signs to indicators is important for
+any further improvement.
+
+\input{cubes.tex}
+\input{switches.tex}
+\input{hierarchy.tex}
+\input{extreme.tex}
+
+\begin{thebibliography}{9}
+\bibitem{Reduction}
+Ryan Alweiss,
+\emph{Polynomial density Hales--Jewett},
+Hexagon preprint 2612.02600v1, 13 December 2026,
+\href{https://hexagonmath.org/pdf/2612.02600v1}{version 1},
+Lemma~1.3.
+\bibitem{Al}
+Ryan Alweiss,
+\emph{Ordered clique differences in dense families of graphs},
+Hexagon preprint 2612.02213v1, 12 December 2026,
+\href{https://hexagonmath.org/pdf/2612.02213v1}{version 1}.
+\bibitem{Parity}
+\emph{A universal negative direction for legal square-pair averages},
+Peano research handoff, 17 December 2026,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/polynomial-density-hales-jewett/pair-spectral-obstruction-2026-12-17.md}{original note}.
+\end{thebibliography}
+\end{document}
+

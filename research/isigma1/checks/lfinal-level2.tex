@@ -1,0 +1,338 @@
+% Suggested immediately after lfinal-level3.tex. Uses the scalar
+% estimates from the current paper with the fixed-radius observation
+% in kfinal-grid.tex. No separate grid insertion needed.
+\subsection{Simultaneous elimination and a bound at level three}
+\label{subsec:sc-two}
+
+For a further improvement we bound all the projections at
+one dimension by elementary functions. A useful precaution
+is to bound the formula passed to the next projection
+separately from the search used to construct it.
+
+\begin{lemma}\label{lem:sc-project}
+Consider Boolean combinations of polynomial zero tests in
+at most $r$ variables over fields of characteristic zero.
+Take integral coefficients and work in an algebraically
+closed extension. Include parameters among the variables.
+Let $h\ge\max(8,r)$ bound the formula length, number of
+polynomials, total degrees and coefficient bit lengths.
+Eliminating one variable gives a formula with the same
+types of bounds at most $h^{100(r+1)}$. In particular
+eliminating a list of variables has elementary cost at
+the original size, including the temporary calculations.
+\end{lemma}
+
+\begin{proof}
+Write $p_1,\ldots,p_n$ for the atoms' polynomials and
+$d\ge1$ for their degree bound. A constant formula needs no
+calculation. For $S\subseteq\{1,\ldots,n\}$ form
+$P_S=\prod_{i\in S}p_i$. List these products in order of
+decreasing cardinality, retaining a product if independent
+over $\Q$ of its predecessors. If $S$ is the set of
+nonzero entries at any tuple in any such field, $P_S$
+does not vanish there and all preceding products do.
+Consequently every realizable support is retained. There
+are at most $(nd+1)^r$ retained products by the dimension
+of the polynomial space. Keep those supports on which the
+Boolean formula is true.
+
+For each such support put $G=P_S$, with empty product one,
+and let $p_i$, $i\notin S$, be the equations, viewed in the
+last variable $X$. At a specialization of the parameters,
+failure to realize this conjunction is equivalent to
+\[
+               G^d\in(p_i:i\notin S)
+\]
+in the univariate polynomial ring. Indeed if all equations
+vanish identically, failure means $G=0$ as a polynomial.
+Otherwise the gcd of the nonzero equations has degree at
+most $d$. All its roots are zeros of $G$ precisely when
+it divides $G^d$, including the case of a constant gcd.
+Success gives exactly the same lifting test as in
+Proposition~\ref{prop:sw-requests}, by taking the squarefree
+part and removing its gcd with $G$.
+
+For membership it suffices to test whether the coefficient
+column of $G^d$ is spanned by the columns of
+\[
+      X^j p_i,\qquad i\notin S,\qquad 0\le j\le n(d^2+d).
+\]
+Combine successive gcds with two B\'ezout multipliers of
+degree at most $d$ at each step, by Euclidean division.
+The representation of the last gcd has multiplier degrees
+at most $nd$. The final quotient has degree at most $nd^2$.
+Use zero columns or an empty matrix when appropriate.
+All columns are formed before specialization.
+
+Compare the ranks of the matrix and its augmentation.
+For each size of minor of each matrix, retain a basis
+over $\Q$ of the minors as polynomials in the parameters,
+choosing from the original minors. Simultaneous vanishing
+of this basis is equivalent to simultaneous vanishing
+of all those minors at every tuple. Thus the strict rank
+increase is detected by a disjunction over sizes, using
+only these basis polynomials. Take the disjunction over
+the retained supports. Complements give universal
+elimination as well.
+
+Both matrices have dimensions at most $h^5$ and entries
+of degree at most $h^3$. Their coefficient sums are at
+most $2^{h^5}$, by multiplying at most $nd$ polynomials
+with sums at most $2^h(d+1)^r$. Expanding a minor gives
+degree and bit lengths at most $h^{14}$. The selected
+minors of each size therefore number at most $h^{15r}$.
+There are at most $h^{3r}$ supports after the first
+selection. Even writing dense lists of the selected
+polynomials on every occurrence, the stated bound follows.
+One can treat any fixed scalar parameters as additional
+indeterminates and substitute them at the end.
+
+In this argument $r$ is the original variable count.
+After at most $r$ projections the size is bounded by
+$h^{(100(r+1))^r}$. For the temporary calculations one
+may enumerate all subsets and all minors at this last
+bound. The two basis selections are rational rank tests
+by minors of coefficient arrays, still elementary. None
+of those auxiliary minors enter the next formula. With
+variable numbers of projections use the same finite-algebra
+lifting argument as in Proposition~\ref{prop:sw-requests}
+on the resulting formulas. The support and rank identities
+above hold on every field summand. Thus this change uses
+no additional closure assumption on the fields.
+\end{proof}
+
+\begin{corollary}\label{cor:sc-two}
+Under the hypotheses of Corollary~\ref{cor:sc-growth},
+the exponent may be taken to be
+\[
+                              F_3(K_2(D+1))
+\]
+for a standard positive integer $K_2$, also for
+\eqref{eq:sc-extra}.
+\end{corollary}
+
+\begin{proof}
+Use $I=I_2(X)$ at infinite $X$. We refine the three
+calculations in the proof of Corollary~\ref{cor:sc-three}
+which had a variable number of level two updates.
+
+\paragraph{All requests on a chart.}
+We check that each of the four groups at a fixed
+projection dimension has an elementary bound in its
+own starting size. For the first and fourth groups use
+Lemma~\ref{lem:sc-project}, also for the exclusion by
+symmetric difference. The generic algebras, discriminant
+tests, linear forms, factorization over $\Q(z)$ and
+nonvanishing tests of Corollary~\ref{cor:sc-growth}
+use elementary batches. Squarefree parts and univariate
+gcds in the fixed field use strings of length polynomial
+in the given degrees, hence have the elementary bound
+of Corollary~\ref{cor:sc-three}. Perform the calculations
+for all projections of a given dimension independently.
+
+In the second group take $t$ including the generic field
+and the ambient rows. Covariant differentiation in a
+given coordinate uses ordinary quotient derivatives and
+the fixed connection and multiplication matrices, with
+the derivative of the primitive root given by its simple
+equation. For orders through $m$ one may list all ordered
+strings of coordinate indices, at most $(t+1)^{m+1}$
+for each initial entry. On a string the field and matrix
+sizes in the operation count are fixed. The scalar string
+estimate of Corollary~\ref{cor:sc-three}, which also
+allows a first derivative per operation, therefore bounds
+the entire array by an elementary function. Take its
+minors for the initial adapted bases.
+
+After including these outputs in a new $t$, the numbers
+$J,D',M'$, the word ranks, arc lists and initial slots
+of Corollary~\ref{cor:sc-growth} are elementary in $t$.
+Use the full coefficient recurrence of
+Corollary~\ref{cor:sc-three} through $M'+1$. Write
+each truncated input with a common denominator in the
+chart field. For a bound $b$ including these arrays, the
+primitive equation and the degrees and number of variables,
+all initial binomial expansions and the finite geometric
+expansion with remainder in \cite[\S18]{PSPA} have
+elementary length. For example expanding a monomial of
+degree at most $b$ about the left variables uses at most
+$2^b$ terms. The geometric expansion uses products of at
+most $m'+1$ differences of the given denominator, with
+its final right inverse retained as a factor.
+
+For the subsequent rewrite, list the terms of the one
+primitive equation expanded about the left tuple once.
+If there are $B$ terms, each live replacement of one
+root difference has at most $B$ children. Each path has
+length at most $(m'+2)^2$. Hence there are at most
+$(B+1)^{(m'+2)^2+1}$ occurrences per initial term,
+even without collecting identical terms. Exponents on
+a path increase by at most the original polynomial
+degree per replacement. A discarded term needs only
+one expansion into separated factors after retaining
+$m'+1$ differences. These are elementary counts of
+terms and field operations before doing any arithmetic
+on their coefficients. The graph approximations use
+binomial coefficients through $M'+1$. Each commutator
+has at most $2^{m'+1}$ occurrences and each discrepancy
+requires at most $M'+1$ multiples and $M'$ windows
+of at most $2^{m'+1}$ entries. The quotient used to
+witness divisibility adds no new rewrite. Finally clear
+the denominators on all right factors and take rational
+dependencies by the power basis, monomial coefficients
+and minors. This proves the elementary bound for the
+requests, including the sums over vectors and losses.
+
+\paragraph{The whole diagram on a chart.}
+In the third group expand and distribute before computing
+any of the new bases. With $a$ nodes and arities at most
+$a$, duplication has at most $(a+1)^{a+1}$ vertices
+and there are at most $a^{(a+1)^{a+1}}$ lists of choices
+at sums, taking $a\ge2$. The full flag used for a gauge
+reset is a fresh presentation using a single jump and
+a shift through the largest required index. Its index is
+bounded before any pivot tests by adding the absolute
+indices at the leaves through tensor products and taking
+maxima at sums and subquotients. The total count of
+inverse factors before cancellation suffices for a common
+twist. Inserting that many ordinary loop factors on each
+term is still elementary.
+
+Include all resulting leaves, occurrences, arities, index
+moduli, ranks of the basic spaces and sizes of the central
+maps in $a'$ before traversal. All ambient dimensions in
+the tree are then elementary in $a'$. Indeed for a direct
+sum or tensor product the dimension, raised to at least
+two, is at most the product of the input dimensions each
+raised to at least two. Subquotients do not increase
+dimension. Thus $(a'+2)^{a'+1}$ suffices when copies
+are counted separately and all additional summands have
+been included. The same count covers the absolute index
+sums after enlargement by the original maximum. This
+bounds all matrix dimensions at each vertex independently
+of the sizes of intermediate coefficients.
+
+Use the formal branch calculation of
+Corollary~\ref{cor:sc-three} on this \emph{entire} tree.
+At each vertex the number of scalar instructions for
+ranks and candidate bases is elementary in the prescribed
+dimensions, independent of the degree or bit length of
+the incoming entries. Include every formal pivot and its
+inverse-frame calculation, writing rational pairs over the
+same chart field in the same original transport symbols.
+In particular the choice of a row minor of least order
+is a branch, and the graph entries on that branch are
+ratios of minors. No coefficient of an as yet unevaluated
+series is needed in order to write these ratios.
+Thus an elementary number of vertices gives a string
+of elementary length on each branch. Its degrees and
+bit lengths, and the number of branches, are elementary
+by the string estimate. Compute the orders and leading
+coefficients of \emph{all} recorded tests in one batch,
+using the original transport equations. No new transport
+system built for an order test is used as input for a
+subsequent order test.
+
+The only specialization of a loss graph is the reduction
+of that whole graph before its last projection. These
+reductions are independent for the different losses.
+The projections, intersections and sums on their outputs
+use ordinary linear algebra over the chart field.
+Consequently the foregoing formal calculation followed by
+a second calculation on the reduced bases covers the entire
+diagram. In particular the procedure does not repeatedly
+pass from a system of transport equations to a system for
+its minors and then to one for minors of that system.
+
+For the integer bases work first in the rational spaces
+of the original leaves. Represent a subquotient by
+$B\subseteq A\subseteq\Q^n$ there, with lattice
+\[
+                      (A\cap\Z^n)/(B\cap\Z^n).
+\]
+A further saturated subspace or quotient uses preimages
+in $A$. Direct sums use the summed pairs. For a tensor
+product use the tensor of upper spaces modulo the sum
+of products with one lower space. The lattice assertion
+for this rule follows from bases of the leaf lattices
+adapted to the two nested saturated subspaces in each
+factor. Thus all the pairs and the central rational maps
+on them can be computed by ordinary rational linear
+algebra in the preceding dimension bounds, before any
+integer completion. Compute the adapted integer bases
+on these pairs independently by
+Corollary~\ref{cor:sc-three}. The induced matrices between
+them use the original rational maps and the chosen bases
+at their two ends. If a specified lattice is reached by
+an isogeny, use the cleared map and its image as in
+Section~\ref{sec:sc-sheet}. The same calculation gives its
+index and the marking allowance. This avoids successively
+using the integer multipliers from one reduction as the
+size input to a new reduction.
+
+It follows that a projection dimension, including the
+excluded conditions for the next one, uses a fixed number
+of elementary bounds. With $t_{i+1}=E^{[h]}(t_i)$ and
+the original ambient dimension plus one as length bound,
+\eqref{eq:sc-list} gives level two for the entire descent.
+
+\paragraph{Grid and flag lists.}
+Keep the radius $P$ fixed when using the proof of
+Proposition~\ref{prop:ssurf-budget} at a larger current
+input $v$. The number of path extensions is $20(P+2)$,
+and the number of edges is less than $64(P+1)$. The
+repetition parameter and sweep mesh enter the solved
+recurrences and the precision, with the same sweep
+comparison at the mesh points. The numbers of elementary
+squares, rectangle pastes and diagonal transports use
+only $P$. All band queries are simultaneous. Thus the
+stage count in that proof is at most $2^{40}(P+1)^8$.
+With the path allowance, the $518$ local exponentiations
+and the mesh update, the scalar cost on the current input
+is at most $E^{[J(P)]}(v)$ for
+$J(P)=2^{60}(P+1)^{10}$. Larger speed, localization
+and band parameters affect $v$.
+
+Let $x$ include the initial maximum of the radii and the
+prepared lists of Proposition~\ref{prop:ssurf-flags}.
+Its $E^{[6]}(x)$ dependent comparisons, even with the
+grid charged anew at each comparison, require at most
+\[
+     l=4(E^{[6]}(x)+2)(J(x)+2^{40}+2)\le E^{[7]}(x)
+\]
+exponentiations for preparation and both passes. For
+infinite $u\ge x$ we have $F_2(u)>u+l$, so
+$E^{[l]}(u)\le F_2^{[2]}(u)$. Take $u=x$ for the
+forward bounds. All scalar requests use one path at
+the strongest of these input requirements. There are
+only a fixed number of further lists, including those
+for the auxiliary exponent and trial intervals.
+
+\paragraph{Induction and the auxiliary scales.}
+The remaining lists of Corollary~\ref{cor:sc-three}
+already have level two. Use \eqref{eq:sc-list} only
+with $s=1$, with a bound on the length before each
+traversal. For example the comparison of filled columns
+uses $E^{[6]}$ per reverse step through $L+10$ steps.
+It is followed by one simultaneous flag calculation at
+the resulting precision. In the sample estimates first
+bound the numerical list at $b\in I$ and only then choose
+the common cap by saturation. In every error induction
+use the finite table of inequalities with its numerical
+thresholds. Even an implication on $I_1(a)$ followed by
+the smaller-cut induction of \S\ref{subsec:sc-cuts} would
+require an extra level. The explicit recurrences replace
+that alternative throughout.
+
+The saturation argument for $u_*$ now uses all standard
+iterates of $F_2$ in place of those of $F_3$. Its finite
+parts still hold in $I$. The protected data and the
+primitive recursively closed cuts above $k$ are unchanged
+as in Corollary~\ref{cor:sc-three}. In particular the
+finite traces for transport at arbitrary inner precision,
+the powers of the sample rows and the thresholds of
+Lemma~\ref{lem:sc-back} are not bounded in $I$.
+The step argument thus applies with $C=F_2^{[P]}(X)$
+for infinite $P$. It gives a standard $P$ uniformly
+as before, and the same induction yields $K_2=2(P+1)$.
+\end{proof}

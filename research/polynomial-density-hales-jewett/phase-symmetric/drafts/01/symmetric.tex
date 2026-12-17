@@ -1,0 +1,175 @@
+\section{One balanced set for all supports}\label{ps:section}
+
+The following construction works even with a single bit per
+multiset. It uses a few majority votes to select a long string of
+independent bits. This gives many seeds while keeping the same
+seed at the ends of most small moves. We also control the loss from
+removing large monochromatic sets, conditionally at each smaller
+support.
+
+\begin{theorem}\label{ps:uniform}
+Fix $d\ge2$ and rational $0<\epsilon<1$. Put $j=\lceil\log_2 n\rceil$
+and let $K$ be the least positive integer with
+$K^{d-1}\ge 3d!\,j$. For all sufficiently large $n$, for every
+position subgroup, there is a set $A\subseteq\Omega_n$ of density
+exactly $1/2$ with
+\[
+        C_B(A)\le\alpha_{n,d}/2+\epsilon
+                     \qquad(\varnothing\ne B\subseteq[n]).
+\]
+In fact $C_B(A)=0$ for $|B|\ge K$. For $0<|B|<K$ and each
+$a,b\in\{0,1\}$ we have, with $f=\ind_A$,
+\begin{equation}\label{ps:outcomes}
+ \left|\Prob_z\big(f(x^0(B,z))=a,\ f(x^1(B,z))=b\big)
+                          -p_{ab}\right|\le\epsilon,\qquad
+ p_{ab}=\begin{cases}
+       \alpha_{n,d}/2 & a=b,\\
+       (1-\alpha_{n,d})/2 & a\ne b .
+      \end{cases}
+\end{equation}
+Here the common exterior $z$ is uniform. Simultaneously all phase
+correlations of $S=2f-1$ are at most $\epsilon$ through an integer
+degree $m$ satisfying
+\begin{equation}\label{ps:degree}
+       m\ \ge\ c_d\,\frac{\epsilon n^d}
+               {j^{d/(d-1)}\lceil\log_2(j+1)\rceil},
+       \qquad c_d>0 .
+\end{equation}
+The threshold for $n$ may depend on $d,\epsilon$.
+\end{theorem}
+
+\begin{lemma}\label{ps:seed}
+On $N$ independent binary coordinates let $k,L,T$ be positive
+integers with $L$ odd and $kL+2^kT\le N$. There is a deterministic
+uniform $T$-bit seed with the following property. Fix any $h<L$
+coordinates, and compare setting all of them to zero or all to one,
+with uniform common remaining bits. Off a set of probability at most
+\begin{equation}\label{ps:bad}
+             h\sqrt{2/(L-h+1)}+h2^{-k}
+\end{equation}
+the seed is the same for every filling of the $h$ coordinates.
+On this good event the mass at any specified seed, measured in the
+original exterior distribution, is at most $2^{-T}$.
+\end{lemma}
+\begin{proof}
+Use $k$ disjoint batches of $L$ bits to form a $k$-bit selector by
+strict majority. Divide $2^kT$ further bits into $2^k$ blocks of
+length $T$. Use the entire block indexed by the selector as the
+seed. Under uniform input the selector is uniform and independent
+of all the blocks. Thus the seed is uniform.
+
+A batch with $a$ altered bits can change its vote only at $a$
+possible counts of ones in the other $L-a$ places. For $t$ fair bits
+the largest binomial probability is at most $\sqrt{2/(t+1)}$.
+Indeed at $t=2s$ the central probability is at most
+$1/\sqrt{s+1}$ by induction with ratio $(2s+1)/(2s+2)$.
+Adding one further bit cannot increase the maximum.
+Summation gives the first term of \eqref{ps:bad}. When the endpoint
+votes agree, monotonicity fixes the selector under every filling.
+The mass of any specified selector on these stable paths is at
+most $2^{-k}$ by completing the altered bits uniformly. At most
+$h$ of the data blocks are touched, giving the second term.
+On the remaining paths the seed is fixed under every filling, so
+the same completion argument gives its asserted mass bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ps:uniform}]
+Let $N_t$ be the number of orbits of addresses on $t$ sites, so
+$t^d/d!\le N_t\le t^d$. Write $N=N_n$. Put $\delta=\epsilon/16$
+and assume $n$ large enough that $2\le K\le n$.
+
+\paragraph{Deleting monochromatic sets.}
+Let $D_*$ consist of the words with some $K$-set of sites on which
+all addresses have the same bit. Its uniform mass and its probability
+at either endpoint of any fixed support of size less than $K$ are
+at most $\delta$ for large $n$. To prove both claims take
+$0\le |B|<K$ and allow $B=\varnothing$ for the first.
+A $K$-set meeting $B$ in $l$ sites has $N_K-N_l$ free bits.
+We have $N_l\le (l/K)N_K$ by choosing a uniform $l$-subset of
+the $K$-set. The mean number of contained orbits is $N_l$ and
+each orbit requires at least its first chosen site to be included.
+There are at most
+$\binom{|B|}{l}\binom{n-|B|}{K-l}\le n^{2(K-l)}$
+choices. With $N_K\ge3Kj$ the union bound is at most
+\begin{equation}\label{ps:rare}
+             2\sum_{u=1}^K 2^{-uj},\qquad u=K-l .
+\end{equation}
+In particular the bound holds right up to $|B|=K-1$.
+
+\paragraph{Random labels on deterministic seeds.}
+Use $H=K^d$, the least $k$ with $2^k\ge 2H/\delta$, the least odd
+$L\ge16H^2/\delta^2$, and $T=\lfloor(N-kL)/2^k\rfloor$.
+Take $T>0$ and $2^{-T}\le\delta$. At each support of size less
+than $K$ the number $h$ of altered orbit bits is at most $H$.
+Here $H\le L/2$, so \eqref{ps:bad} is at most $\delta$.
+
+Apply Lemma~\ref{ps:seed}. At each seed draw independently one
+mask as in Theorem~\ref{pw:sharp} and an independent fair sign.
+Let $S_0(x)$ be the signed character using the label of the seed
+at $x$. It is centered at every input. For each fixed good exterior
+at a nonempty support of size less than $K$, the two inputs use
+the same label. By \eqref{pw:product} their signs agree with
+probability $\alpha_{n,d}$. The common sign makes their indicator
+pair, with indicator $(1+S_0)/2$, have probabilities $p_{ab}$.
+
+For each such support and outcome take the mass of the outcome
+on good exteriors only. It is a sum over seeds of independent
+terms in $[0,2^{-T}]$. There are at most $4\cdot2^n$ tests.
+When \eqref{pr:tail} at tolerance $\delta$ is less than one,
+Lemma~\ref{pr:net} gives a realization with every such mass within
+$\delta$ of $p_{ab}$ times the good probability, and with all
+phase correlations of $S_0$ through degree $m$ at most $\delta$.
+In particular the constant phase bounds the density error of
+$A_0=\{S_0=1\}$ by $\delta/2$.
+
+\paragraph{Exact balance.}
+Remove $D_*$ from $A_0$. The remaining density error in absolute
+value is at most $3\delta/2$. Among the words outside $D_*$ each
+sign still occupies mass at least $1/2-3\delta/2\ge3/8$. Take
+the $\lceil4\delta 2^T\rceil$ seeds containing the most mass of
+the sign to be changed outside $D_*$. Their share of all seeds is
+between $4\delta$ and $5\delta$. By averaging they contain enough
+of this sign to correct the density exactly by changing individual
+words there. This is a finite choice since $|\Omega_n|$ is even.
+Call the result $A$. Its sign differs from $S_0$ on mass at most
+$\delta+3\delta/2$, so all the stated phase correlations are at
+most $6\delta$.
+
+No endpoint at a support of size at least $K$ belongs to $A$.
+For a smaller support the untested bad exteriors cost at most
+$\delta$ in comparing an outcome probability with $p_{ab}$.
+On the good exteriors the deletion costs at most $2\delta$ by
+\eqref{ps:rare} applied to both endpoints. The correction costs
+at most $5\delta$ by the last assertion of Lemma~\ref{ps:seed},
+even though the seeds for this correction were chosen after the
+random labels. With the original testing error $\delta$ this proves
+\eqref{ps:outcomes}.
+
+\paragraph{Degree and arithmetic bounds.}
+For fixed $d,\epsilon$ we have $H=O_d(j^{d/(d-1)})$ and
+$k=O_d(\log_2(j+1))$ for sufficiently large $n$. The latter
+estimate absorbs the fixed $\log_2(1/\delta)$ once $j$ is large.
+Thus $kL\le N/2$ eventually. Since $2^k<4H/\delta$, for all
+sufficiently large $n$
+\[
+       T\ge N/2^{k+2}>\delta N/(16H).
+\]
+Take $m=\lfloor T/(8(k+4))\rfloor$, which gives
+\eqref{ps:degree}. For large $n$ we have $m\ge T/(16(k+4))$,
+so $N/m\le 2^{k+6}(k+4)$. The exact monomial count satisfies
+\[
+ R=\sum_{i=0}^m\binom Ni
+     \le (N/m)^m(1+m/N)^N\le(4N/m)^m\le2^{T/4}.
+\]
+The first bound follows by weighting with $(m/N)^i$ and the last
+by $k+4\le 2^k$ for $k\ge3$. Hence
+$\log_2\lceil32 R/\delta\rceil\le T/2$ eventually and $T\ge n$
+eventually. In \eqref{pr:tail} the base-two logarithm of the
+prefactor is then at most $5+T+2^{T/4}T$, less than
+$\delta^2 2^T/32$ for large $T$. This verifies the required strict
+inequality. All size thresholds use only domination of fixed
+powers by geometric progressions on $2^{j-1}<n\le2^j$, directly
+by the ratio test with rational bounds. The labels, choices and
+corrections are finite, and the phase comparison uses precisely the
+numerical margins of Lemma~\ref{pr:net}.
+\end{proof}

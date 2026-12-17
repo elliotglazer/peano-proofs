@@ -1,0 +1,207 @@
+% ERH arithmetic working manuscript. Modified 16 December 2026.
+% Includes adapted portions of OpenAI, The extended Riemann hypothesis
+% for Dedekind zeta functions (11 December 2026), Apache License 2.0.
+% Changes include a new numerical statement, arithmetic foundations and
+% number theory, a countable spectral construction, replacements for
+% compactness and differentiation, and additional tensor arguments.
+% See the source note and accompanying LICENSE-OpenAI.txt.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm,array,booktabs,needspace,xcolor,tikz,xurl}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{tealblue}{HTML}{066767}
+\definecolor{rust}{HTML}{A04424}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={The extended Riemann hypothesis in Peano arithmetic},pdfauthor={},pdfsubject={Working manuscript on the arithmetic of the Dedekind zeta argument}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{convention}[theorem]{Convention}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\PR}{\mathsf{PR}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\OpenAIPaper}[2]{\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1}{\emph{#2}}}
+\renewcommand{\descriptionlabel}[1]{\hspace\labelsep\upshape\bfseries #1}
+\renewcommand{\thepart}{\Roman{part}}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\newcommand{\nextpart}{\par\clearpage}
+\newcommand{\erblock}[2]{\setcounter{section}{#1}%
+\renewcommand{\thesection}{#2\arabic{section}}%
+\renewcommand{\theHsection}{er.\arabic{part}.#2\arabic{section}}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{3em}
+\title[ERH in Peano arithmetic]{The extended Riemann hypothesis\\ in Peano arithmetic}
+\date{Working manuscript, 16 December 2026}
+\begin{document}
+\begin{abstract}
+A zero of a Dedekind zeta function off the critical line in the open
+strip can be detected by a finite calculation with rational numbers.
+We give such a test, including the converse for zeros of arbitrary
+multiplicity, and investigate the rejection of all records by a single
+proof in Peano arithmetic. We adapt the arithmetic and geometric
+comparison of OpenAI to this question. The new arguments concern
+cyclic reciprocity, strict prime excess, tensor comparison, spectral
+cuts and the pressure of powers. They use countable tables to keep
+the complexity of comprehension independent of the degree of the
+number field and the lengths of the constructions.
+This is a working proof. The verification of the assembled argument
+is incomplete.
+\end{abstract}
+\maketitle
+
+\section{The arithmetic assertion}\label{er-intro}
+
+Let $K$ be a number field. For $\Re s>1$ put
+\[
+ \zeta_K(s)=\sum_{n\ge1}a_n n^{-s}
+           =\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1},
+ \qquad a_n=\#\{\mathfrak a\subseteq\mathcal O_K:N\mathfrak a=n\}.
+\]
+Here $\mathfrak a$ runs through nonzero integral ideals and
+$N\mathfrak a=[\mathcal O_K:\mathfrak a]$. Write
+$H_K(s)=(s-1)\zeta_K(s)$, continued to the plane. The problem is to
+give one first-order proof with the field itself as input. The
+ordinary formulation mentions arbitrary complex numbers, meromorphic
+continuation and an unbounded strip. We first replace it by a question
+about finite disks.
+
+\begin{definition}\label{er-target}
+A record consists of a monic integer polynomial, three rational numbers
+$T,a,r$ and five positive integers $J,k,L,U,V$.
+Write $\operatorname{Bad}(w)$ for the test in
+Section~\ref{er-test} on these data, with malformed records rejected.
+The sentence under consideration is
+\begin{equation}\label{er-sentence}
+                 \forall w\ \neg\operatorname{Bad}(w).
+\end{equation}
+\end{definition}
+
+We use ordinary finite sequence coding. The test involves primitive
+recursive predicates only. In the language of arithmetic one can
+universally quantify also over a trace purporting to accept the
+record, checking its bounded local equations. Thus \eqref{er-sentence}
+has a $\Pi^0_1$ presentation. We seek to establish the following
+statement by an argument in $\ACA$.
+\begin{theorem}[Analytic target]\label{r:main}
+For every number field $K$, if $0<\Re s<1$ and $\zeta_K(s)=0$, then
+$\Re s=1/2$.
+\end{theorem}
+Proposition~\ref{er-test-correct} identifies this statement with
+\eqref{er-sentence}. The transfer to $\PA$ concerns the single sentence
+\eqref{er-sentence}. Neither an index for a computable zero nor a
+separate proof for each standard field is needed.
+
+\subsection{How the two bounds meet}\label{r:curve}
+The argument follows the comparison in \cite{OAI}. The following
+elementary polynomial identity is useful for explaining why the
+calculation keeps both exact values and residues. In $\F_Q[t]$,
+\begin{equation}\label{r:line-factorization}
+        \prod_{a\in\F_Q}(t-a)^r=(t^Q-t)^r.
+\end{equation}
+Indeed the monic polynomials before taking the power have the same
+$Q$ distinct roots. Substitution at rational points identifies $t^Q$
+and $t$. Keeping them distinct in the polynomial ring records the
+order of vanishing as well.
+
+In the number field argument the analogue of this distinction is the
+difference between reading a signal and reading its reduction at a
+prime. A zero first gives a normal field, a Frobenius class and an
+excess of primes in a family of multiplicative bands. One band must
+serve many dilations at once. A large split prime $q$ is fixed before
+the bands, and the multiplicity is $m=q^u$. A comparison at the finite
+places bounds the cost of reading exact output labels in terms of
+reading low residues. More precisely, let $H$ be a log tensor
+functional in characteristic zero and $J$ its geometric specialization
+at the chosen prime above $q$. With the notation introduced in
+Section~\ref{r:challenge}, the excess per output is
+\begin{equation}\label{r:outline-excess-price}
+   e(T)=\frac{J(T^+)-H(T)-\mathcal B_{\rm low}}{n}.
+\end{equation}
+Here $T$ is a placed label tensor with $n$ outputs, $T^+$ includes the
+additional copies, and $\mathcal B_{\rm low}$ is the allowed cost
+of the low residues. The arithmetic estimate is $e(T)\le o(1)$.
+
+One source of powers is the translation matrix
+\begin{equation}\label{r:translation-intro}
+ [Y^{\ell-k}](Y+z)^\ell=\binom{\ell}{k}z^k,\qquad 0\le k\le\ell.
+\end{equation}
+Taking many copies and fixing the two total degrees keeps the total
+exponent of $z$ fixed. The logarithm of the largest sector, with the
+appropriate degree weights, gives a pressure. Finite-place
+congruences lower the intercepts in its comparison with the
+characteristic-zero pressure. Spectral cuts organize multiplication
+of signals so that these savings add with multiplicity.
+
+The construction proving the opposite bound uses the very same pair
+$H,J$. Independent digits of a scaled signal still contribute after
+the residue reads and the corrections dictated by the congruences.
+The lower bound grows as a positive constant times
+$\lfloor\sqrt{\log m}\rfloor$. The order of the choices matters.
+In particular, the tensors may depend on the common prices. The
+arithmetic bound has to apply to the resulting family with those
+prices still fixed.
+
+\subsection{Sources and scope}
+Sections~4--20 retain the numbering, notation and substantial passages
+of the proof in \cite{OAI}, with modifications throughout. This
+manuscript is a derivative work. The original text is by OpenAI,
+distributed under the Apache License, Version 2.0. A copy accompanies
+the source. The numerical test, the treatment of arithmetic
+comprehension, the number-theoretic reductions, the countable spectral
+argument and the additional proofs of the comparison and geometric
+steps are changes for the present problem. The sections with prefixes
+N, P and the supplementary sections develop these arguments. The
+plane calculation uses the corresponding arguments in the review
+manuscript \cite{PS}. We need no Schanuel assertion. References to
+preprints locate the mathematical arguments being adapted. Each
+application needs a justification in the system used here.
+
+We consider only the assertion for Dedekind zeta functions in the open
+strip. The final reduction describes how the bounds would give the
+arithmetic assertion. The remaining checks in this working version
+concern the proofs of the bounds and their uniformity. No formal
+derivation or independent verification is claimed.
+\clearpage
+\tableofcontents
+\clearpage

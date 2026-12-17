@@ -1,0 +1,19 @@
+# Direct audit of the same-representative reduction in (41)
+
+This checks the bookkeeping in [§6.3](308-smith-toda.md#L580-L639) and [§10.1](308-smith-toda.md#L1182-L1220). It builds on the [lens algebra check](308-audit-lens-coefficient-identity-2026-12-16.md). The conclusion below is a dependency reduction, not a reproof of the local program comparison of §2.
+
+## Which suspension comparison needs to be invertible
+
+Write R_N=F_N(K^∧N) and λ_N:R_N→S. On the two-pair source W∧R_N∧R_N, let σ swap the last two factors. The map W∧λ_N∧λ_N is fixed by σ, before any comparison of admitted maps into the target. Consequently, if precomposition with that map (with the prescribed extra positive support) is surjective on the ordinary program π₀, every program π₀ on the double source is σ-invariant. This applies to f on the first copy times λ_N on the second, and gives a path to f on the second times λ_N on the first. Only the ordinary program path is required here. It is not necessary to assert that σ is the identity map in an equivariant stable category, or to divide by a group order.
+
+Use a common word with positive free support for the two endpoints. The ordinary fixed-color comparison must be both injective on actual π₀ and give the path by the relative finite-program rule. If it does, the resulting path has endpoints in the same positive level and can be powered directly. Write evaluation at a simplex parameter t by f_t. On a p-fold input the formula is multiplication of f_t on each block with the same t; the simplex diagonal commutes strictly with both endpoint restrictions and with permutations of the p blocks. This is an actual path in the equivariant test, not an attempt to infer equality of unlocalized powers from their common image after inverting Euler.
+
+A new neutral pair inserts F_P(K^∧P)→S, the full permuted pair. The Euler-stage direction instead inserts the composite with the reduced diagonal K→K^∧P. Split the target on the underlying complex permutation representation as C⊕V_C by coordinate average and sum-zero vector. The second composite restricts to the identity on S^C smashed with the zero section into S^V_C. The determinant of the split map is a nonzero complex determinant, so this uses no p-local division of coefficients or sign cancellation assumption. In particular dropping the diagonal from the Euler-stage arrow is not permitted, but it is also not needed for the whole-pair path.
+
+## Opposite virtual shifts
+
+For x_j in cohomological degree 2b with b=−m_j, let A=V_C−C^(p−1). After the permutation smash the virtual source is −bρ_C. Correcting by bA moves it to ordinary source −pb, since ρ_C=C⊕V_C. The target index s_j in (39) then reintroduces exactly m_jA=−bA. These two stable Thom orientations are multiplicative up to a normalized unit over the same finite lens; no Euler class has been inverted. On the same representative the restrictions to the lens and the correction/counter-correction therefore compare with the literal permuted map. Algebra maps from the positive resolution to the local coefficient model commute with the simplex formula. This accounts for all the shifts in (41); it does not require comparing a separately chosen representative of the power in the localized target.
+
+## Remaining input to audit
+
+The argument is valid if §2 supplies the positive relative path at a common ordinary free level and the full permuted augmentation comparison on the free parameter with the prescribed support, including compatibility of the retained pairs with the finite lens map (19). A comparison on each isolated finite skeleton without a single program on the required free resolution would not supply this input. Likewise a path in the Euler-stage colimit alone would not suffice. I found no contrary class or broken equality in the swap, diagonal, or twist accounting. This narrows the outstanding audit to the actual relative lifting/program statement and its uses in (19) and (24).

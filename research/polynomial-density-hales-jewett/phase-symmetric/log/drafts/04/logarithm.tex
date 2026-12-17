@@ -1,0 +1,131 @@
+\section{The logarithmic threshold for symmetric squares}
+\label{ps:threshold}
+
+Put $R=2^{29}$, $J=2^{37}$, $P_0=4^{J-1}$ and $\nu=1/128$.
+Use $L$ from Lemma~\ref{ps:code} and put
+\[
+      C_*=16P_0(L+12),\qquad
+      j=\lceil\log_2 n\rceil,\qquad m=\lceil C_* n^2/j\rceil .
+\]
+No effort is made to minimize the constants.
+
+\begin{theorem}\label{ps:logarithm}
+For all sufficiently large $n$ in the fully symmetric square,
+there is a common distribution on support sizes $h$ for which,
+for every probability law on signs $F$,
+\begin{equation}\label{ps:threshold-law}
+    \E_{h,F} b_h(F)\le-\frac12+\frac1{2R}
+          \quad\Longrightarrow\quad
+    \E_F\rho_m(F)>\frac1{32}.
+\end{equation}
+Here $h$ is independent of $F$. All sizes used are bounded
+above and below by positive absolute multiples of $\log_2 n$.
+In particular, if a single balanced sign has $\rho_m(F)\le1/32$,
+its positive set $A$ satisfies
+\begin{equation}\label{ps:high-count}
+             C_B(A)>\frac18+\frac1{16R}
+\end{equation}
+for some support $B$ of one of these sizes.
+\end{theorem}
+
+\begin{proof}
+Take the largest integer $k$ with $2^{2k}\le n$. Put
+$t_1=\lfloor k/(4P_0)\rfloor$, $t_{i+1}=4t_i$ for $i<J$.
+Choose $i$ uniformly from $[J]$ and $h$ uniformly in the integer
+interval $[t_i,2t_i]$. Then $k\ge4t_J$ and for all sufficiently
+large $n$
+\[
+ t_1\ge4,\qquad
+ 8\le v:=2t_1\le\sqrt n,\qquad
+ v\ge k/(4P_0)\ge j/(16P_0).
+\]
+Thus the asserted range of sizes holds. Put $\eta=1/(4R)$.
+The hypothesis of Lemma~\ref{ps:measurement} holds since $q$
+there grows quadratically in $k$ while $n\ge 2^{2k}$.
+
+Assume the premise in \eqref{ps:threshold-law}. The disk
+products in \eqref{ps:product} then have average real part
+at most $-1/2+1/(2R)+\eta<-1/2+1/R$. By
+Theorem~\ref{pt:finitephase} the sampled signs of the disk
+array give rank at most two on a uniform $v$-set with
+probability at least $1/16$. Ignoring the singleton signs and
+testing this event, the second assertion of
+Lemma~\ref{ps:measurement} gives
+\[
+        \E_F\sum_M\widehat F(M)^2 P_v(M)\ge1/16-\eta .
+\]
+Indeed the two successive independent restrictions amount
+to a uniform restriction on $v$ sites in the original cube.
+Now $m\ge (L+12)n^2/v$. Applying \eqref{ps:decode-sine} to each
+sign and averaging gives
+\[
+ \E_F\rho_m(F)\ge\tfrac34\left(\tfrac1{16}-\eta-\nu\right)
+                     -\tfrac1{256}=\tfrac{19}{512}-\tfrac34\eta
+                     >\tfrac1{32}.
+\]
+
+For the count assertion take the law concentrated at $F$.
+At each used size, the mean of $F$ at either endpoint differs
+from its ambient mean by at most $1/(8R)$ for all sufficiently
+large $n$. To see this directly, write the endpoint mean as
+$\E_x F(x)W(x)$, with $W$ the average over $h$-sets of
+$2^{s(h)}$ times the indicator that all their interior bits
+have the prescribed value. Thus $\E W=1$. In $\E W^2$ two
+sets meeting in $u$ sites give $2^{s(u)}\le2^{ku}$. Their
+probability of at least $u$ common sites is at most $(k^2/n)^u$
+by choosing $u$ positions of one sample to lie in the other.
+Consequently
+\[
+     \Var W\le\sum_{u=1}^h (2^k k^2/n)^u\longrightarrow0
+\]
+uniformly. Apply Cauchy--Schwarz. Since $F$ is balanced, if
+\eqref{ps:high-count} fails everywhere on the tested sizes,
+expanding $(1+F(x^0))(1+F(x^1))$ gives
+\[
+       \E_h b_h(F)
+             \le 4\left(\tfrac18+\tfrac1{16R}\right)-1
+                      +\tfrac2{8R}
+             =-\tfrac12+\tfrac1{2R}.
+\]
+This contradicts \eqref{ps:threshold-law}.
+\end{proof}
+
+\begin{corollary}\label{ps:order}
+Fix rational $0<\epsilon\le1/(16R)$. The largest integer degree
+for which one can simultaneously have exact density $1/2$,
+$\rho_m(F)\le\epsilon$, and
+$C_B(A)\le\alpha_{n,2}/2+\epsilon$ for all nonempty $B$
+in the fully symmetric square has order
+$\Theta_\epsilon(n^2/\log_2 n)$. The same order holds if
+one requires two-sided approximation within $\epsilon$
+at all proper supports, with $C_{[n]}(A)=0$.
+\end{corollary}
+\begin{proof}
+The lower bounds, including a choice of zero bits at the
+two constant words, are \cite[Theorem ps:uniform]{R38}.
+For the upper bounds use $\alpha_{n,2}/2\le1/8$ and
+\eqref{ps:high-count}, whose support has size less than $n$.
+\end{proof}
+
+There is a corresponding order statement for laws as in
+\cite[Theorem pt:weighted]{R38}. Suppose every realized
+sign has phase correlations at most $\epsilon$ through
+a common degree and the expected product at each legal
+pair is within $\epsilon$ of $\lambda_{n,2}$. At degree
+$m$ above this is impossible by \eqref{ps:threshold-law},
+since $\lambda_{n,2}\le-1/2$. The cited theorem supplies
+the matching order even with sign symmetry and exact
+balance of each realization.
+
+The choices here are numerical. For instance $k$ is found
+by a power comparison, and a fixed power of $k$ is
+dominated by $2^k$ by the binomial lower bound
+$2^k\ge\binom{k}{u+1}$ for comparison with $k^u$.
+The overlap estimate can be required with a strictly smaller
+error than displayed. The coding proof uses finite lists,
+and the maxima over phase coefficients can be tested with
+arbitrarily fine rational meshes as in \cite[Lemma pr:net]{R38}.
+Equivalently, for rational laws the lower bound on the list mass
+and Lemma~\ref{pt:sine} give individual rational polynomial
+witnesses on the finite list of signs, with the displayed strict
+slack in the final conclusion.

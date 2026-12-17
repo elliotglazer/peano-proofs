@@ -1,0 +1,21 @@
+# Sources, permissions and scope of the archive
+
+[Verification](README.md) · [Application records](../papers.md) · [Gaps in the record](gaps.md) · [Changes by file](changes.tsv)
+
+The proofs and the mathematical source records identify which theorems are used, their hypotheses, and the version consulted. Some references describe the origin of an argument or a comparison with another method. A preprint cited for that purpose does not supply an unproved input to an unconditional result. See the [source-access qualifications](gaps.md#source-access) and [work by subject](../../RESEARCH.md). Use the bibliographies of the individual papers when citing their antecedents.
+
+## Material with separate notices
+
+* **Dedekind ERH.** The [source account](../../research/erh/RESEARCH.md) identifies the OpenAI preprint, the substantial adaptation in §§4–20 and the earlier versions. See the [source inventory](../erh/sources.md), the [restricted-induction sources](../../research/isigma1/SOURCES.md) and the Apache License 2.0 texts for the [PA](../../research/erh/LICENSE-OpenAI.txt) and [restricted-induction](../../research/isigma1/LICENSE-OpenAI.txt) projects.
+* **Ternary Goldbach.** The [input register](../../research/goldbach-isigma1/SOURCES.md) identifies the Palomar material. Its [notice](../../research/goldbach-isigma1/sources/palomar/NOTICE), [licence](../../research/goldbach-isigma1/sources/palomar/LICENSE) and [third-party notices](../../research/goldbach-isigma1/sources/palomar/THIRD_PARTY) accompany the files. Reading Lean sources is distinct from checking a compiled theorem.
+* **Planar graphs.** The [certificate guide](../../research/hn-distance/README.md) credits Ákos Dúcz and Dániel Varga, identifies the Lean transcription and describes its conversion to [integer rows](../../research/hn-distance/g29.csv). See the [Apache licence](../../research/hn-distance/LICENSE.txt). The separate [direction-set record](../directions.md) explains an optional comparison with three external coordinate files.
+* **Three-dimensional estimates.** Ali Uyar supplied the two arrays and the two upstream programs in [the certificate directory](../../research/hn-dimension/inputs/uyar/README.md). The [code notice](../../research/hn-dimension/inputs/uyar/LICENSE-CODE) is MIT. For the associated data see the [archived work](https://doi.org/10.5281/zenodo.25132596) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The four files retain their source bytes. The project’s [six-shell argument](../../research/hn-dimension/editor/six/SIX.md), checks and interpretation are separate.
+* **Prime gaps.** The [source register](../../research/prime-gaps-156/SOURCES.md) and [computational record](../../research/prime-gaps-156/COMPUTATIONS.md) distinguish the external verification archive, selected numerical inputs, project programs and independently proved estimates. The [external ZIP](https://jihaoliu.org/papers/prime-gaps-156-verification.zip) and external build products are outside this distribution.
+
+The above notices retain their respective scopes. This edition adds no collection-wide licence.
+
+## Attribution and omitted inputs
+
+Benjamin Przybocki’s unpublished manuscript *A finite construction of a six-chromatic unit-distance graph* is the antecedent of the planar construction and rotation method. See the [editorial note](rotations.md), [planar paper](../../releases/v1.28.0/double.pdf) and [verification](../double.md). The papers give the estimates they need. The manuscript itself is omitted.
+
+The [historical catalogue](../../research/history/catalogue.md) and [reading copies](revisions.md) retain mathematical arguments, drafts, corrections and unsuccessful approaches. Source identifiers for confidential inputs, private workspace details, raw conversations and unrelated records are excluded. The [coverage report](gaps.md) distinguishes missing files, edited extracts, reconstructed passages and calculations retained only by report. Background texts and published sources remain with the institutions and authors identified in the bibliographies. Earlier working instructions describe the circumstances of a particular draft. For reproduction of the public edition use [these commands](replay.md).

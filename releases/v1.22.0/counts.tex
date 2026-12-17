@@ -1,0 +1,976 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\eph}{\mathrm e}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{d_{\rm TV}}
+\begin{document}
+\title[Counts for polynomial recurrence]{Counts for polynomial recurrence in finite abelian groups}
+
+\begin{abstract}
+For two quadratic shifts in a finite abelian group we give an explicit
+uniform recurrence bound at every density $\delta>11/23$. At density
+$1/2$ a single positive time in the stated window gives at least
+$|G|/128$ origins. A Laurent polynomial identity with eight translates
+bounds the defect of a period. A common distribution of dilations
+compares this defect with a pair correlation in the original pattern.
+We also prove a uniform lower bound at every primitive isotropic step
+for corners in sets defined by a Gram matrix over a sufficiently rough
+modulus. In dimension three the joint phase distribution can nevertheless
+have total variation distance arbitrarily close to one from uniform.
+Finally we derive finite counting consequences of coefficient-uniform
+recurrence and give a separate conditional calculation for a cubic
+configuration on intervals.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We take density thresholds in $(0,1]\cap\QQ$. Write groups
+additively. Put $[N]=\{1,\ldots,N\}$ and use
+$\EE$ for normalized sums. Given a finite abelian group $G$ and
+$p_1,p_2,q_1,q_2\in G$, let
+\[
+ P(n)=np_1+\binom n2p_2,\qquad Q(n)=nq_1+\binom n2q_2 .
+\]
+For $A\subseteq G$ write $f=1_A$, $\alpha=|A|/|G|$ and
+\[
+ T(n)=\EE_{x\in G} f(x) f(x+P(n)) f(x+Q(n)) .
+\]
+The count is normalized by the number of possible origins. Coincident
+positions are allowed. The binomial basis includes every shift
+$an+bn^2$, with $p_1=a+b$ and $p_2=2b$.
+
+For rational $0<\varepsilon<1$, define
+\begin{align}
+ \tau&=\varepsilon/4,\qquad J=\lceil 1/\tau\rceil,\qquad
+ R=\lceil 4/\tau^2\rceil,\qquad C=(16R)^8,\notag\\
+ F&=14\operatorname{lcm}(1,\ldots,4R),\qquad
+ B=\lceil 896 C F/\tau\rceil,\notag\\
+ N_j&=(100R)^4 B^{J-j}\quad (1\le j\le J),\notag\\
+ W(\varepsilon)&=8N_1 .\label{window}
+\end{align}
+
+\begin{theorem}\label{quadratic}
+If $11/23<\delta\le1$ is rational and $\alpha\ge\delta$, then
+\[
+ \max_{1\le n\le W(\varepsilon)}T(n)
+ \ \ge\ \frac{\delta(23\delta-11)}{32},
+ \qquad \varepsilon=\frac{\delta(23\delta-11)}{48}.
+\]
+The bound is uniform in the group and in the four coefficients.
+In particular $\alpha\ge1/2$ gives a time with $T(n)\ge1/128$.
+Peano arithmetic proves the assertion with all the finite data as
+variables.
+\end{theorem}
+
+The general recurrence theorem \cite[Corollary~2]{SZ} applies at
+every positive density without an evaluated height. A quantitative
+argument at densities slightly below $1/2$ was given in \cite{Q}.
+There the indicator of $A$, regarded as a function over $\FF_2$, is a
+sum of $7\,235$ translates of three-term sums. We first express a
+\emph{difference} of two translates of $f$ in just eight such terms.
+The displacement is a quadratic with the two coefficients rescaled
+by different factors. We choose dilations so that the pair count for
+this new displacement nearly agrees with the pair count for $P$.
+This permits a cancellation in an inequality among real probabilities.
+
+Section~\ref{certificates} gives shorter identities for $f$ itself,
+including one with $27$ terms. Section~\ref{counts} deduces statements
+about many positive times from recurrence at one time. For a class
+of phase weights, Sections~\ref{grids} and~\ref{phases} obtain a lower
+bound at \emph{each} primitive isotropic step. The proof uses the
+action of an isometry on a hyperbolic plane. Section~\ref{cubic} treats
+$x,x+t,x+2t,x+q^2t^3$ on intervals.
+
+\section{Comparison of quadratic phases}\label{comparison}
+
+Write $\eph(u)=\exp(2\pi\ii u)$ and let $\|u\|$ be the distance to
+the nearest integer. We give the inverse estimate from
+\cite[Lemma~4]{Q} to specify its constants.
+
+\begin{lemma}\label{inverse}
+If $N\ge(100R)^4$ and
+$\left|\sum_{x=1}^N \eph(\lambda x^2+\mu x)\right|\ge\tau N$,
+then some integer $1\le q\le4R$ satisfies
+\[
+ \|q\lambda\|\le C/N^2,\qquad \|q\mu\|\le C/N .
+\]
+\end{lemma}
+
+\begin{proof}
+The inequalities $4\|u\|\le |1-\eph(u)|\le8\|u\|$ follow from the
+chord and tangent bounds on the sine in the first quadrant. A geometric
+sum of length $m$ has modulus at most $m$ and, at a nonintegral
+increment $u$, at most $1/(2\|u\|)$. Let $M$ count those
+$1\le h<N$ for which $\|2\lambda h\|\le R/N$.
+Squaring the given sum and grouping by the difference $h$ gives
+\[
+ \tau^2 N^2\le N+2MN+N^2/R .
+\]
+Thus $M\ge N/R$ since $\tau^2\ge4/R$. Two of the $M$ indices
+differ by $d\le 2R$, $d>0$. Put $q=2d$ and
+$q\lambda=a+\theta$, with $a$ integral and $|\theta|\le2R/N$.
+At each of the $M$ indices, $|\theta h|\le2R$ and
+$\|\theta h\|\le dR/N$. One nearest integer occurs at least
+$M/(4R+1)\ge N/(5R^2)$ times. Two such indices differ by at least
+$N/(12R^2)$, so $|\theta|\le48R^4/N^2$.
+
+If $\|q\mu\|>0$, partitioning into residue classes modulo $q$ bounds
+every partial sum of $\eph(ax^2/q+\mu x)$ by $q/(2\|q\mu\|)$.
+The sum of absolute successive differences of $\eph(\theta x^2/q)$
+is at most $8|\theta|N^2/q$. Summation by parts yields
+\[
+ \|q\mu\|\le(q+384R^4)/(2\tau N)\le C/N .
+\]
+The last bound uses $1/\tau\le\sqrt R$. The case $\|q\mu\|=0$
+is immediate.
+\end{proof}
+
+Choose $j$ uniformly in $[J]$, then $x$ uniformly in $[N_j]$, and
+set $m=F^{j-1}x$. All averages over $m$ below use this one law.
+For real $\lambda,\mu$ put
+\[
+ L_{a,b}=\EE_m \eph(a\mu m+b\lambda m^2).
+\]
+
+\begin{lemma}\label{comparisonlemma}
+For all $\lambda,\mu$ we have
+\[
+ \operatorname{Re} L_{1,1}\ge-\varepsilon,\qquad
+ |L_{1,1}-L_{2,14}|\le\varepsilon .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the two pairs $(a,b)=(1,1),(2,14)$. Let $j$ be the first index
+for which either conditional mean has modulus at least $\tau$.
+At earlier indices their difference has modulus at most $2\tau$,
+which also suffices if there is no such $j$. At index $j$ apply
+Lemma~\ref{inverse} to the successful pair with
+$\mu_j=\mu F^{j-1}$ and $\lambda_j=\lambda F^{2j-2}$.
+We obtain $q\le4R$ with
+\[
+ \|qa\mu_j\|\le C/N_j,\qquad \|qb\lambda_j\|\le C/N_j^2.
+\]
+For $i>j$ and $x\in[N_i]$, $y=F^{i-j}x$ is divisible by both
+$qa$ and $qb$. Also $y/N_j\le(F/B)^{i-j}\le F/B$. For \emph{either} pair
+$(a',b')$ this gives
+\[
+ \|a'\mu_j y+b'\lambda_j y^2\|
+ \le14 C\bigl(y/N_j+(y/N_j)^2\bigr)\le\tau/32 .
+\]
+Thus both phases at every later sample lie within $\tau/4$ of $1$.
+The exceptional index contributes at worst $-1/J$ to the real part
+and at most $2/J$ to the difference. The two asserted bounds follow
+from $\tau+1/J\le\varepsilon$ and $2\tau+2/J\le\varepsilon$.
+\end{proof}
+
+Put $\gamma(h)=\EE_{x\in G}f(x)f(x+h)$ and $s=2m$. Since
+$P(2m)=m(2p_1-p_2)+m^2(2p_2)$, the displacement of interest is
+\[
+ P^*(m)=2m(2p_1-p_2)+14m^2(2p_2).
+\]
+
+\begin{lemma}\label{pair}
+For every integer $t\ge1$ and $H=P,Q,Q-P$ we have
+\[
+ \EE_m\gamma(H(st))\ge\alpha^2-\varepsilon,\qquad
+ \left|\EE_m\bigl(\gamma(P^*(m))-\gamma(P(s))\bigr)\right|
+ \le\varepsilon .
+\]
+\end{lemma}
+
+\begin{proof}
+For $g=|G|$, the group $K=(\ZZ/g\ZZ)^G$ maps onto $G$ by sending
+the coordinate indexed by $h$ to $h$. This is well defined since
+the cyclic subgroup of $h$ partitions $G$ into cosets of equal size.
+The fibres of the surjection have equal size. Lift the coefficients
+to $K$ and pull back $f$ to $\tilde f$. For $r\in K$ let
+$\chi_r(z)=\eph(r\cdot z/g)$ and
+$\widehat f(r)=\EE_z\tilde f(z)\overline{\chi_r(z)}$.
+For a lift $w$ of $h$,
+\[
+ \gamma(h)=\sum_{r\in K}|\widehat f(r)|^2\chi_r(w).
+\]
+Indeed on expanding the right hand side the sum over $r$ vanishes
+unless the two arguments of $\tilde f$ differ by $w$, by geometric
+summation coordinate by coordinate. At $w=0$ the weights sum to
+$\alpha$. The constant frequency has weight $\alpha^2$.
+
+Each lifted $H(2mt)$ is a polynomial in $m$ with integral multipliers
+and zero constant term. Thus the first comparison of
+Lemma~\ref{comparisonlemma} applies at every frequency. For $P(2m)$
+and $P^*(m)$ take the same lifts of $2p_1-p_2$ and $2p_2$.
+The second comparison then applies term by term. The sum of weights
+is at most one, including for the trivial group.
+\end{proof}
+
+\section{A period from eight translates}
+
+Work in the Laurent ring in $X,Y,Z,W$ over $\FF_2$. Put
+\[
+ D_t=1+X^t Z^{t^2}+Y^t W^{t^2},\qquad
+ a=X^2Z^2,\quad b=Y^2W^2,\quad U=XZ^7,\quad V=YW^7 .
+\]
+We have $D_1^2=1+a+b$, $D_3=1+aU+bV$ and
+$D_4=1+aU^2+bV^2$. Expanding these expressions gives
+\begin{equation}\label{eight}
+ a(1+U^2)=D_3^2+bV^2D_1^2+(1+a)D_4 .
+\end{equation}
+The right hand side uses three translates of each of $D_3,D_1$ and
+two of $D_4$.
+
+\begin{proof}[Proof of Theorem~\ref{quadratic}]
+For fixed $m$ substitute for $X,Y,Z,W$ the translations on
+$\FF_2$-valued functions by
+\[
+ m(2p_1-p_2),\quad m(2q_1-q_2),\quad 2m^2p_2,\quad 2m^2q_2
+\]
+respectively, with translation by $h$ sending $f(x)$ to $f(x+h)$.
+They are commuting bijections. Under this substitution $U^2$
+translates by $P^*(m)$ and $D_t f$ is the parity of the occupancy
+of the three slots at $st$. Let $\omega(n)$ be the probability of
+odd occupancy at time $n$. The support of a sum modulo two lies
+in the union of the summands' supports. Applying \eqref{eight} gives
+\begin{equation}\label{defect}
+ 2(\alpha-\gamma(P^*(m)))\le 3\omega(s)+3\omega(3s)+2\omega(4s).
+\end{equation}
+The left side counts the symmetric difference with a translate.
+
+Put $S(n)=\gamma(P(n))+\gamma(Q(n))+\gamma(Q(n)-P(n))$.
+For $M=0,1,2,3$ the identity
+$1_{\{M\ {\rm odd}\}}=M-2\binom M2+4\,1_{\{M=3\}}$ gives
+\[
+ \omega(n)=3\alpha-2S(n)+4T(n).
+\]
+It counts indices even when positions coincide. Write
+$T_*=\max_{n\in[W(\varepsilon)]}T(n)$. Every time in \eqref{defect}
+lies in this window since $F^{j-1}N_j\le N_1$. On averaging and rearranging,
+\[
+ \EE_m\bigl(3S(s)+3S(3s)+2S(4s)-\gamma(P^*(m))\bigr)
+ \le 11\alpha+16T_* .
+\]
+Of the $24$ positive terms on the left, pair one copy of
+$\gamma(P(s))$ with the negative term. Their average difference
+is at least $-\varepsilon$ by Lemma~\ref{pair}. Each of the other
+$23$ contributes at least $\alpha^2-\varepsilon$. Thus
+\[
+ 16 T_*\ge\alpha(23\alpha-11)-24\varepsilon .
+\]
+Both factors are positive and increasing on the indicated density
+range. The value of $\varepsilon$ in the theorem proves the bound.
+
+The input consists of finite group and membership tables, four elements
+and a rational threshold. The distribution is a finite array with
+rational weights and the window uses only integer operations and
+ceilings of rationals. All phases in Lemma~\ref{pair} have rational
+arguments. For the arithmetic interpretation of the chord bounds and
+the addition law we use \cite[Lemma~7 and Section~5]{Q}. Its factorial
+series have tails bounded by twice the next absolute term past twice
+the argument, and its bisection of the first cosine zero uses a positive
+lower bound for sine on $[1,2]$. Thus the estimates have rational
+approximants of arbitrary prescribed precision. Comparisons of these
+finite sums, including the test for the first large conditional mean,
+are arithmetical formulas on the approximants. The test enters only
+the proof of an inequality for a given frequency. No such test enters
+the definition of the sampling law. The proof therefore uses induction
+on numbers with arithmetical formulas uniformly in the given data.
+\end{proof}
+
+\section{Laurent identities for the constant polynomial}\label{certificates}
+
+One can also use \eqref{eight} to express $1$ itself as a linear
+combination of the $D_t$. We record three formulas, since two of
+them permit a direct comparison with the earlier sparse data.
+
+\begin{proposition}\label{constant}
+There exist identities $\sum_t C_t D_t=1$ with the following supports.
+The second column lists the times in increasing order.
+\[
+\begin{array}{rll}
+ \sum_t|\supp C_t| & t & |\supp C_t|\\ \hline
+ 143 & 1,3,4,7 & 84,42,14,3\\
+ 113 & 1,3,4,7 & 42,42,26,3\\
+  27 & 7,10,14,17,30,40,42,51,56,68 & 3,3,3,3,3,2,3,3,2,2
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+There is a second form of \eqref{eight},
+\begin{equation}\label{alternate}
+ a(1+U^2)=D_3^2+(1+aU^2)D_1^2+bD_4 .
+\end{equation}
+The difference between the two right sides is
+$D_4 D_1^2+D_1^2 D_4=0$. Multiply either formula by
+$a^{-1}\sum_{j=0}^6 U^{2j}$. This gives $1+U^{14}$.
+Add its counterpart interchanging $(X,Z)$ with $(Y,W)$ and then
+add $D_7^2=1+U^{14}+V^{14}$. This gives $1$.
+Formula~\eqref{alternate} gives the first row of the table and
+\eqref{eight} gives the second.
+
+For the last row let a subscript $r$ on $U$ denote the image of $U$
+under $(X,Y,Z,W)\mapsto(X^r,Y^r,Z^{r^2},W^{r^2})$. Thus
+$U_r=X^rZ^{7r^2}$. Under the same map $D_t$ goes to $D_{rt}$.
+Write $E_r=1+U_r^2$ using the image of \eqref{eight} divided by
+the image of $a$. Since
+\[
+ 10+14-17=7,\qquad 10^2+14^2-17^2=7,
+\]
+we have $U_{10}U_{14}=U^7 U_{17}$. Consequently
+\begin{equation}\label{twentyseven}
+ 1=V^{-14}\bigl(D_7^2+E_{10}+U_{10}^2 E_{14}+U^{14} E_{17}\bigr).
+\end{equation}
+The three sets $\{r,3r,4r\}$ are disjoint from one another and
+from $\{7\}$. This gives $3+3\cdot8=27$ terms.
+
+Here are details of the integer check on the expansions. Use signed
+exponents in order $X,Y,Z,W$ and reduce each multiplier modulo two.
+In either four-time formula start with $C_7=D_7$ and the other
+multipliers empty. For $0\le j\le6$ add to $(C_1,C_3,C_4)$
+the respective triple below times $a^{-1}U^{2j}$, together with
+its image under interchange of the two coordinate pairs.
+\[
+ \bigl((1+aU^2)D_1,D_3,b\bigr),\qquad
+ \bigl(bV^2D_1,D_3,1+a\bigr).
+\]
+Each addition is symmetric difference of supports. This yields
+the displayed support sizes. In the second calculation the two
+constant terms of $C_4$ cancel. For every exponent $z$ left in $C_t$,
+increment the integer multiplicity at
+\[
+ z,\qquad z+(t,0,t^2,0),\qquad z+(0,t,0,t^2).
+\]
+The multiplicity counts, including the identical calculation from
+\eqref{twentyseven}, are
+\[
+\begin{array}{r|rr|rrrr}
+ &\text{additions}&\text{distinct}&1&2&3&4\\ \hline
+143&429&212&0&209&1&2\\
+113&339&168&1&165&0&2\\
+27 &81 &41 &1&40 &0&0
+\end{array}
+\]
+The only odd multiplicity is at the origin in each case. The
+supplementary program \texttt{check\_parity\_supplement.py} performs
+these operations and compares the entire second list with
+\texttt{quadratic-parity-113.json}. The latter uses $x,y,u,v$
+as the names for $X,Y,Z,W$.
+\end{proof}
+
+\begin{corollary}\label{basic}
+Let $L$ be any row total in Proposition~\ref{constant} and $h$ its
+last time. For $\delta>1/2-1/(6L)$, $\delta\le1$ rational, put
+$\varepsilon=\delta(6\delta-3+1/L)/12$. If $\alpha\ge\delta$, then
+\[
+ \max_{1\le n\le h W(\varepsilon)/4}T(n)
+ \ \ge\ \frac{\delta(6\delta-3+1/L)}8 .
+\]
+The strict cutoffs are respectively $214/429,169/339,40/81$. At half
+density the lower bounds are $1/2288,1/1808,1/432$.
+\end{corollary}
+
+\begin{proof}
+The same translation substitution now gives
+$\alpha\le\sum_t |\supp C_t|\omega(st)$ for every sampled $s$.
+Divide by $L$ and average over $m$. By Lemma~\ref{pair} each of
+the three pair means is at least $\alpha^2-\varepsilon$. Writing
+$T_*$ for the maximum in the corollary, we obtain
+\[
+ \alpha/L\le3\alpha-6\alpha^2+6\varepsilon+4T_* .
+\]
+The formula follows by the indicated choice of $\varepsilon$.
+\end{proof}
+
+\section{From one return to many}\label{counts}
+
+Fix $k,d\ge0$. Denote by $H(d,k,\rho)$ any positive integer with
+the following property. For every finite abelian group $G$, every
+$P_i(n)=\sum_{b=1}^d n^b g_{ib}$ with $g_{ib}\in G$ for $1\le i\le k$,
+and every set of density at least $\rho$, there is a translate of
+the list $P_0(n),\ldots,P_k(n)$ in that set for some
+$n\in[H(d,k,\rho)]$, where $P_0=0$. Such integers exist by
+\cite[Theorem~1 and Corollary~2]{SZ}. In that theorem one uses a
+lattice of rank $kd$ and distinct basis vectors for the $kd$ formal
+coefficients. The homomorphism assigning them to $g_{ib}$ is chosen
+after the bound.
+
+\begin{proposition}\label{many}
+Suppose $A\subseteq G$ has density at least $\delta>0$ and set
+$H=H(d,k,\delta/2)$. For
+$C_A(n)=\EE_x\prod_{i=0}^k 1_A(x+P_i(n))$ and $N\ge2H$,
+\[
+ \frac1N\sum_{n=1}^N C_A(n)
+ \ge\frac{\delta\lfloor N/H\rfloor}{2HN}
+ \ge\frac{\delta}{4H^2}.
+\]
+At least $\lfloor N/H\rfloor/H$ distinct $n\in[N]$ have
+$C_A(n)>\delta/(2H)$.
+\end{proposition}
+
+\begin{proof}
+For each integer $s\ge1$ the coefficients of $P_i(st)$ as a
+polynomial in $t$ are $s^b g_{ib}$. The same $H$ works.
+Remove from $A$ every origin of a configuration for $t\in[H]$
+at this dilation. Removing at most $\delta |G|/2$ would leave a set
+of density at least $\delta/2$ and hence a surviving configuration,
+a contradiction. Therefore $\sum_{t=1}^H C_A(st)>\delta/2$.
+As $s$ runs to $\lfloor N/H\rfloor$, every $n=st$ occurs at most
+$H$ times. This proves the average estimate. Choosing one
+$t$ with $C_A(st)>\delta/(2H)$ for each $s$ proves the other claim.
+\end{proof}
+
+For a weight $0\le f\le1$ of mean at least $\delta$, the set
+$\{f\ge\delta/2\}$ has density at least $\delta/2$.
+Apply Proposition~\ref{many} at that density, using
+$H(d,k,\delta/4)$, and multiply both count bounds by
+$(\delta/2)^{k+1}$. This gives the corresponding statements for
+$\EE_x\prod_{i=0}^k f(x+P_i(n))$. The times here belong to intervals
+beginning at one.
+
+\section{A finite grid bound}\label{grids}
+
+For use in two different applications we give explicit constants in
+the elementary graph argument. A signed corner in $[n]^2$ is a
+triple $(i,j),(i+u,j),(i,j+u)$ with $u\ne0$.
+For $0<\rho\le1$ let
+\begin{align}
+ \eta&=\rho/1000,\quad J_0=\lceil3/\eta^5\rceil,\quad
+ K_0=1,\quad K_{i+1}=K_i2^{2K_i}\quad(0\le i<J_0),\notag\\
+ b(\rho)&=\eta^6/(2K_{J_0}^3),\qquad
+ n(\rho)=\lceil 1/b(\rho)\rceil .\label{grid}
+\end{align}
+
+\begin{lemma}\label{corner}
+If $n\ge n(\rho)$ then any $D\subseteq[n]^2$ of density at least
+$\rho$ has at least $4b(\rho)n^3$ signed corners. If $L\ge n(\rho/2)$,
+every subset of $[L]$ of density at least $\rho$ contains at least
+$b(\rho/2)L^2$ pairs $(x,t)$ with $t>0$ and $x,x+t,x+2t$ in the set.
+\end{lemma}
+
+\begin{proof}
+Consider a tripartite graph with three parts of size $m=2n$.
+A pair of nonempty classes in different parts is regular if every
+subpair retaining at least an $\eta$ proportion of each class has
+edge density within $\eta$ of that of the pair. Start with one class
+in each part. For each pair of classes $A,B$ in different parts,
+let $d(A,B)$ be its density. Use as energy the sum over all such
+unordered pairs of $|A||B|d(A,B)^2/m^2$. It is at most $3$.
+
+While the sum of $|A||B|$ over irregular pairs exceeds $\eta m^2$,
+choose one offending subpair for each and split all classes by
+the indicated subsets. If each part had at most $K_i$ classes,
+each old class is split by at most $2K_i$ subsets. Empty classes
+are discarded. Within an old pair the energy increase is the
+weighted variance of the new densities. On its offending subpair
+the average density differs by more than $\eta$, on weight at
+least $\eta^2$ relative to the old pair. By the squared mean bound
+each such pair contributes at least $\eta^4|A||B|/m^2$ to the
+increase. Other contributions are nonnegative. Each refinement
+thus gains more than $\eta^5$, so the procedure stops within $J_0$
+steps.
+
+Delete edges incident to classes of size below $\eta m/K_{J_0}$,
+edges of irregular pairs and edges of pairs of density below $2\eta$.
+At most $(6+1+6)\eta m^2$ edges are deleted. Hence if there are
+at least $\rho n^2$ edge-disjoint triangles, one survives. Its three
+classes $A,B,C$ are pairwise regular with densities at least $2\eta$.
+All but at most $2\eta |A|$ vertices of $A$ have at least
+$\eta |B|$ and $\eta |C|$ neighbours in $B,C$, respectively.
+Otherwise the set of deficient vertices on one side contradicts
+regularity. The two neighbourhoods of each such vertex have
+mutual density at least $\eta$. This gives at least
+\[
+ (1-2\eta)\eta^3 |A||B||C|\ge b(\rho)m^3
+\]
+triangles in the original graph.
+
+Take all three parts to be copies of $[2n]$. For each $(i,j)\in D$
+put in the triangle with vertices $i,j,i+j$. Any two vertices of a
+listed triangle recover its third, so these triangles are edge-disjoint.
+A triangle with vertices $i,j,z$ gives the corner with $u=z-i-j$
+unless $u=0$. There are at most $n^2$ exceptions. Since
+$n\ge1/b(\rho)$, the number of signed corners is at least
+$8b(\rho)n^3-n^2\ge4b(\rho)n^3$.
+
+For $A\subseteq[L]$ use
+$D=\{(i,j)\in[2L]^2: i-j\bmod 2L\in A\}$. Its density is at least
+$\rho/2$. A signed corner gives the residues $r,r+u,r-u$ in $A$.
+Their representatives in $[L]$ form an ordinary three-term progression
+since the two endpoints' sum minus twice the middle has absolute value
+less than $2L$. The difference is nonzero as $0<|u|<2L$.
+An increasing progression has at most $8L$ preimages, allowing
+two orientations, two representatives for the signed increment and
+$2L$ choices for the base with fixed difference. Dividing the corner
+bound by $8L$ proves the stated estimate with room to spare.
+\end{proof}
+
+\section{Isotropic steps over rough moduli}\label{phases}
+
+Let $M>1$ be odd, $R_M=\ZZ/M\ZZ$ and $S$ an invertible symmetric
+$d$ by $d$ matrix over $R_M$. Write $\langle x,y\rangle=x^{\mathsf T}Sy$
+on $R_M^d$. Call $h$ primitive if its entries generate the unit ideal
+and isotropic if $\langle h,h\rangle=0$. Given $f$ on $R_M^d\times R_M^d$
+write
+\[
+ \Lambda_h(f)=\EE_{x,y} f(x,y) f(x+h,y) f(x,y+h).
+\]
+We consider weights depending only on the three entries
+$\langle x,x\rangle,\langle x,y\rangle,\langle y,y\rangle$
+of the symmetric Gram matrix of $(x,y)$.
+
+\begin{theorem}\label{isometry}
+Let $d\ge2$ and let $f$ be such a weight taking values in $[0,1]$
+and of mean at least $\delta>0$. If every prime divisor of $M$ is at
+least $n(\delta/4)$, then at every primitive isotropic $h$,
+\[
+ \Lambda_h(f)\ \ge\ \delta^4 b(\delta/4)/16 .
+\]
+The bound is independent of $d,S,M$.
+\end{theorem}
+
+\begin{proof}
+The functional $x\mapsto\langle x,h\rangle$ is onto by primitivity
+and invertibility. Choose $k$ with $\langle k,h\rangle=1$ and replace
+$k$ by $k-\frac12\langle k,k\rangle h$. Now $k$ is isotropic and
+the pairing remains one. Every vector has a unique expression
+\[
+ x=\langle x,k\rangle h+\langle x,h\rangle k+x^\perp,
+ \qquad \langle x^\perp,h\rangle=\langle x^\perp,k\rangle=0.
+\]
+For every unit $u$ the map taking $h$ to $uh$, $k$ to $u^{-1}k$
+and fixing the perpendicular summand is an invertible isometry.
+Applying it to both arguments of $f$ gives
+\begin{equation}\label{equaldirections}
+ \Lambda_{uh}(f)=\Lambda_h(f).
+\end{equation}
+
+Take $n=n(\delta/4)$. For uniform $x,y$, the random subset
+\[
+ \{(i,j)\in[n]^2:f(x+ih,y+jh)\ge\delta/2\}
+\]
+has expected density at least $\delta/2$. Hence on a fraction at
+least $\delta/4$ of the samples its density is at least $\delta/4$.
+Each such sample contributes at least $4b(\delta/4)n^3$ signed
+corners. Sum the corresponding threefold products of $f$ over all
+possible triples $(i,j,u)$ with $(i,j),(i+u,j),(i,j+u)\in[n]^2$
+and $u\ne0$. The expected sum is at least
+$(\delta/4)(\delta/2)^3 4b(\delta/4)n^3$.
+
+There are at most $2n^3$ choices. The expected summand equals
+$\Lambda_{uh}(f)$ by translation. Every $0<|u|<n$ is a unit, so
+\eqref{equaldirections} proves the bound.
+\end{proof}
+
+For $d\ge3$ let $h(t)=(t,\ldots,t^d)$. Take $S$ supported on the
+antidiagonal, with all entries there equal to one except the central
+entry $1-d$ for odd $d$, or the central pair $1-d/2$ for even $d$.
+Their sum is zero, so $\langle h(t),h(t)\rangle=0$. If every prime
+divisor exceeds $d$, the matrix is invertible. Each unit $t$ gives a
+primitive $h(t)$. Thus Theorem~\ref{isometry} applies in particular
+when $d=3$ and all prime factors are large and congruent to $1$
+modulo $3$.
+
+\subsection{The marginal of two phases}
+
+Hereafter let $d\ge3$ and write
+\[
+ A=\tfrac12\langle x,x\rangle-\langle x,y\rangle,\qquad
+ B=\tfrac12\langle y,y\rangle-\langle x,y\rangle,\qquad z=(A,B).
+\]
+For a fixed primitive isotropic $h$ put $X=\langle x,h\rangle$,
+$Y=\langle y,h\rangle$, $w=(X-Y,-Y)$ and
+$L(r,s)=(s-r,-r)$. The three phase values in the corner are
+$z,z+w,z+Lw$. The following calculation explains why conditioning
+on a regular pair of increments can give a poor bound for the
+unconditional count.
+
+\begin{proposition}\label{marginal}
+Suppose all primes dividing $M$ exceed an integer $R_0>3$.
+For independent uniform $x,y$ let $\nu$ be the law of $z$ and
+$\sigma$ the uniform law on $R_M^2$. Then
+\[
+ \TV(\nu,\sigma)\le 2/R_0+\frac12\sqrt{3/(R_0-3)} .
+\]
+Conditional on $X^2-XY+Y^2$ being a unit, $z$ is uniform and
+independent of $w$. Under that conditioning $w$ is uniform on
+the image of the indicated unit locus.
+\end{proposition}
+
+\begin{proof}
+First work modulo a prime $p\mid M$. For a nonzero pair
+$(\lambda,\mu)$ the matrix of the derivative of $\lambda A+\mu B$
+as a linear function of the input is
+\[
+ \begin{pmatrix}
+ \lambda & -(\lambda+\mu)\\
+ -(\lambda+\mu)&\mu
+ \end{pmatrix}\otimes S .
+\]
+The determinant of the small matrix is
+$-(\lambda^2+\lambda\mu+\mu^2)$. Thus the rank is $2d$ except on
+at most two projective directions where it is $d$. The rank formula
+follows by invertible row and column operations on the two blocks.
+For a quadratic form of rank $r$ the squared absolute mean of its
+additive character equals $p^{-r}$. Indeed, on squaring and taking
+the difference of the inputs, the average in the remaining variable
+vanishes off the radical and equals one on the radical. The radical
+has relative size $p^{-r}$.
+
+For a law $\nu_p$ on the phase pair modulo $p$, write
+$\chi^2(\nu_p)=p^2\sum_z\nu_p(z)^2-1$. Expanding in characters,
+as in Lemma~\ref{pair}, gives the sum of squared absolute character
+means off zero. For the law just computed this is bounded by
+\[
+ p^2p^{-2d}+2(p-1)p^{-d}\le3/p^2 .
+\]
+The probability that the phase map has derivative of rank less than
+two is at most $(p+1)p^{-d}$. In fact some projective combination
+of the two derivatives must vanish, and each kernel has codimension
+at least $d$.
+
+For a prime power $p^a$ and a fixed input residue of full rank,
+conditioned on that residue the remaining output digits are uniform.
+At each lift from $p^j$ to $p^{j+1}$, $j\ge1$, the new output digit
+is an affine function of the new input digit with that same
+surjective linear part modulo $p$. Every target has $p^{2d-2}$
+preimages. Replacing all higher digits by independent uniform ones
+therefore costs at most $(p+1)p^{-d}$ in total variation, while
+the resulting law has the same $\chi^2$ as $\nu_p$.
+
+Reduction to the prime powers is a bijection by the coprimality
+of the factors, using the inverse of $M/p^a$ modulo each $p^a$
+for reconstruction. Both input and output laws factor accordingly.
+Changing one factor at a time adds at most $2/R_0$ in total
+variation since $\sum_{n>R_0}n^{-2}\le1/R_0$. The quantities
+$1+\chi^2$ multiply on products by the sum of squares formula.
+Their product is at most $(1-3/R_0)^{-1}$ by expansion and comparison
+with a geometric series. The total variation distance to uniform
+is at most $\sqrt{\chi^2}/2$ by Cauchy--Schwarz. This proves the
+first assertion.
+
+Finally $X,Y$ are independent uniform, and $w$ is an invertible
+linear change of this pair. At fixed $X,Y$, translation of $x,y$
+by $ih,jh$ preserves the input law on the fibre. The change in $z$
+is given by
+\[
+ \begin{pmatrix}X-Y&-X\\-Y&Y-X\end{pmatrix}
+ \binom ij.
+\]
+Its determinant is $-(X^2-XY+Y^2)$. On the stated locus these
+translations act transitively on $z$, proving the conditional law.
+That locus is nonempty since it contains $(1,0)$.
+\end{proof}
+
+For $f(x,y)=F(z)$ with mean at least $\delta$, if the right side of
+Proposition~\ref{marginal} is at most $\delta/2$, the mean of $F$
+under $\sigma$ is at least $\delta/2$. This follows by summing the
+positive and negative parts of $\nu-\sigma$ separately, since
+$0\le F\le1$. Under the conditioning in that proposition the
+translations in the proof of Theorem~\ref{isometry} preserve the
+event. The isometry sends $(X,Y)$ to $(u^{-1}X,u^{-1}Y)$ and also
+preserves the event. Thus with primes at least $n(\delta/8)$, the
+conditional corner count is at least $\delta^4 b(\delta/8)/256$.
+The unconditional conclusion of Theorem~\ref{isometry} requires
+no estimate of the probability of this event.
+
+\subsection{An obstruction to joint uniformity}
+
+\begin{proposition}\label{split}
+For $d=3$ and squarefree $M$ composed of primes $p\equiv1\bmod 3$,
+the distance of the law of $(z,w)$ from uniform on $R_M^4$ is at least
+\[
+ 1-\prod_{p\mid M}\bigl(1-(p-1)^2/p^3\bigr).
+\]
+This can be arbitrarily close to one with all prime factors above
+any prescribed cutoff.
+\end{proposition}
+
+\begin{proof}
+Work modulo one such prime. The equality $X^2-XY+Y^2=0$ with
+$(X,Y)\ne(0,0)$ holds for $2(p-1)$ pairs. Indeed $-X/Y$ must
+be one of the two nonidentity cube roots of unity. These exist
+because $3$ divides $p-1$ and the polynomial $t^{p-1}-1$ has all
+the nonzero residues as roots, by multiplying those residues by
+any unit and taking their product.
+
+For each such pair choose a nonzero row $(\lambda,\mu)$ annihilating
+the translation matrix in Proposition~\ref{marginal}. Its two equations
+say that the small symmetric matrix in that proof kills $(X,Y)$.
+This matrix has rank one. Use the decomposition by $h,k$ from
+Theorem~\ref{isometry}. After removing the $h$ components of
+$x,y$ by translation, the $k$ components contribute zero to
+$\lambda A+\mu B$. On the two remaining coordinates in the
+one-dimensional orthogonal complement we have a nonzero form of
+rank one. The restricted bilinear form is nondegenerate since the
+whole form and the hyperbolic plane are. Completing the square in
+one nonzero diagonal entry shows that the output lies in a nonzero
+multiple of the set of squares. This set has $(p+1)/2$ elements
+because nonzero square roots occur in pairs.
+
+Impose that support restriction at the chosen pairs, with no
+restriction elsewhere. The actual law satisfies it surely.
+Under the uniform law, $w$ determines $(X,Y)$ and the independent
+linear combination of $z$ is uniform. The restriction thus holds
+with probability $1-(p-1)^2/p^3$. Intersect over the prime factors
+and use the product decomposition.
+
+Here is an elementary verification that these products can tend to
+zero. Put $\chi(n)=0,1,-1$ on residues $0,1,2\bmod 3$, respectively,
+and $r(n)=\sum_{d\mid n}\chi(d)$. The function $r$ is multiplicative
+and nonnegative by its prime-power values. For $H_N=\sum_{j=1}^N1/j$,
+\[
+ \tfrac12 H_N\le\sum_{n\le N}\frac{r(n)}n
+ \le 3\prod_{\substack{p\le N\\p\equiv1\ (3)}}(1-1/p)^{-2}.
+\]
+The first bound follows by summing $m^{-1}\sum_{d\le N/m}\chi(d)/d$
+over $m$. Every inner sum is at least $1/2$ by grouping consecutive
+residues. For the other bound allow all powers of primes up to $N$.
+The local factor at $3$ is $3/2$, those at primes $2\bmod3$ have
+product at most $\prod_{n=2}^N(1-1/n^2)^{-1}<2$, and those at primes
+$1\bmod3$ sum $\sum_{a\ge0}(a+1)p^{-a}=(1-1/p)^{-2}$.
+For $p\ge7$ we have
+$(1-(p-1)^2/p^3)^2\le1-1/p$. The claimed limit follows since
+$H_N$ tends to infinity by grouping in dyadic blocks and discarding
+any fixed initial set of primes changes the bound by a constant.
+\end{proof}
+
+\section{A cubic configuration on intervals}\label{cubic}
+
+Let $q\ge1$ be an integer. Consider
+\begin{equation}\label{configuration}
+ x,\quad x+t,\quad x+2t,\quad x+q^2t^3,\qquad t\ge1 .
+\end{equation}
+For fixed density the dependence on $q$ in the interval threshold
+can be read off from coefficient-uniform recurrence.
+
+\begin{proposition}\label{interval}
+Let $H=H(3,3,\delta/2)$. Every subset of $[N]$ of density at least
+$\delta$ contains \eqref{configuration} with $1\le t\le H$ provided
+$N\ge\max(2H,q^2 H^3)$. The order $q^2$ is necessary for fixed
+$\delta$.
+\end{proposition}
+
+\begin{proof}
+Embed the set in $\ZZ/(2N)\ZZ$ at density at least $\delta/2$.
+Apply the defining property of $H$ with the three shifts in
+\eqref{configuration}. Each integer displacement is at most $N$.
+Writing residues in $[2N]$, no sum starting in $[N]$ passes $2N$,
+so all four integers lie in the given set. The entire interval
+$[q^2]$ contains no such configuration.
+\end{proof}
+
+In a finite abelian group the shifts $tv,2tv,q^2t^3v$ are already
+covered by Section~\ref{counts}. Requiring $t$ to be a multiple of an
+integer $s\ge1$ amounts to using direction $sv$, parameter $sq$ and
+writing $t=su$. Indeed $(sq)^2u^3(sv)=q^2(su)^3v$. When $s\ge2$,
+the four integer indices in the new pattern are distinct. For example,
+take $H$ as in Proposition~\ref{interval} and set
+$N=\max(2H,(sq)^2H^3)$. Average the density of
+$\{j\in[N]:a+j(sv)\in A\}$ over $a\in G$ and apply that proposition
+to a word of density at least $\delta$. If $sv$ has order at least
+$N$, the four images are distinct too. On the integer line
+multiplication of the indices by any nonzero integer preserves their
+distinctness.
+
+\subsection{A bound from integer density increments}
+
+One may instead start with a numerical density increment. We give
+the calculation to specify exactly what constants it requires.
+A set is $r$-free if it avoids \eqref{configuration} with $q=r$,
+including the case of coincident slots. Assume that for a fixed
+$0<\delta\le1$ there are supplied integers $C\ge1,E\ge2$ with the
+following property for all $r,n\ge1$.
+
+\medskip
+\noindent\textbf{Increment hypothesis.}
+For an $r$-free $A\subseteq[n]$ of density $\alpha\ge\delta$, either
+$n\le E r^C$, or there is a progression $a+d[m]$ with
+\begin{equation}\label{inc}
+ 1\le d\le E r^C,\qquad n\le (E r^C m)^3,\qquad
+ \frac{|A\cap(a+d[m])|}{m}\ge\alpha+1/E .
+\end{equation}
+\medskip
+
+This is the integer form suggested by \cite[Lemma~7.4]{BGS}.
+Only the displayed hypothesis is used in the next result.
+
+\begin{proposition}\label{iteration}
+Under the increment hypothesis, define
+\begin{align*}
+ u_0&=q,\qquad u_{i+1}=E u_i^{C+1},\qquad A_i=E u_i^C
+                  &&(0\le i<E),\\
+ B_E&=1,\qquad B_i=(A_iB_{i+1})^3 &&(i=E-1,\ldots,0).
+\end{align*}
+Then $N=B_0+1$ suffices at density $\delta$ for
+\eqref{configuration} on every interval of length at least $N$.
+For fixed $C,E$ this bound is polynomial in $q$, of degree
+$3C\sum_{i=0}^{E-1}[3(C+1)]^i$.
+\end{proposition}
+
+\begin{proof}
+If a set on $[n_i]$ with $n_i>B_i$ is $r_i$-free and $r_i\le u_i$,
+the small-size alternative is impossible since $B_i\ge A_i$.
+Use \eqref{inc} and pull back along $j\mapsto a+dj$.
+The new set on $[m]$ is $r_i d$-free, since the last displacement
+in the original coordinates is
+$d(r_i d)^2t^3=r_i^2(dt)^3$. Also $r_i d\le u_{i+1}$ and
+$n_i\le(A_i m)^3$ implies $m>B_{i+1}$. Starting at $r_0=q$,
+after $E$ increments the density would be at least $\delta+1$.
+Finally $u_i$ has degree $(C+1)^i$, and the recursion for the
+degree of $B_i$ is $3C(C+1)^i+3\deg B_{i+1}$.
+\end{proof}
+
+Given the constants for density $\delta/2$, take $N$ from
+Proposition~\ref{iteration} at that density and let $H'$ be the
+largest integer with $q^2(H')^3\le N-1$. This is positive since
+$N-1\ge(Eq^C)^3$. In a set of density at least $\delta$ on $[N]$
+more than $\delta N/2$ origins work for some $1\le t\le H'$, by
+deleting all such origins and applying the proposition to the
+remainder. In a finite abelian group the same conclusion with
+$|G|$ replacing $N$ holds for shifts $tv,2tv,q^2t^3v$.
+Indeed a set of density at least $\delta/2$ gives such a
+configuration by averaging its length-$N$ words in direction $v$.
+Now apply the same deletion argument. In either setting the normalized
+mean over origins and $[H']$ exceeds $\delta/(2H')$.
+
+\subsection{A sufficient rational inverse estimate}
+
+For completeness we reduce the increment hypothesis to a single
+explicit assumption on rational arrays. We make no assertion here
+that the constants of an inverse theorem have been computed.
+Let $n_0=n(\delta/8)$, $b_0=b(\delta/8)$ from \eqref{grid}, and
+$\kappa=\delta^3 b_0/32$. For $A\subseteq[n]$ put
+$\alpha=|A|/n$, $g=1_A-\alpha1_{[n]}$ on $\ZZ$, and let
+$M$ be the largest nonnegative integer with $r^2M^3\le n$.
+Assume that integers $D\ge2,c\ge1$ have the following property
+whenever $n>D r^c$ and $M\ge1$. If
+\begin{equation}\label{input}
+ \left|\sum_{x\in\ZZ}\sum_{t=1}^M
+ 1_A(x)1_A(x+t)1_A(x+2t)g(x+r^2t^3)\right|\ge\kappa nM,
+\end{equation}
+there are integers $d,H\ge1$ satisfying
+\begin{equation}\label{output}
+ d\le D r^c,\qquad n\le(D r^c H)^3,\qquad
+ \sum_{x\in\ZZ}\left|\sum_{j=1}^H g(x+dj)\right|\ge nH/D .
+\end{equation}
+This choice of test functions corresponds to
+\cite[Theorem~6.1]{BGS}. Both sums have finite support in $x$.
+
+\begin{proposition}\label{rational}
+Under \eqref{input} $\Rightarrow$ \eqref{output}, the increment
+hypothesis holds with
+\[
+ C=3c,\qquad
+ E=\max\left\{\left\lceil32n_0/\delta\right\rceil^3,
+                    (16D^2)^3\right\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $A$ be $r$-free, $\alpha\ge\delta$ and $n>E r^C$.
+Then $M\ge32n_0/\delta$. Put $L=\lfloor\delta M/8\rfloor$,
+so $L\ge\delta M/16\ge n_0$. Split $[n-r^2L^3]$ into intervals of
+length $L$, discarding a final incomplete interval. Keep those of
+density at least $\delta/4$. Their total length is at least
+$\delta n/2$, since $r^2L^3\le\delta n/8$, $L\le\delta n/8$
+and the discarded full intervals have total $A$-mass at most
+$\delta n/4$.
+
+Lemma~\ref{corner} gives at least $b_0 L^2$ three-term progressions
+of positive difference on each retained interval. Their last cubic
+position $x+r^2t^3$ lies in $[n]$. For every term of \eqref{input}
+with the first three indicators one, the fourth factor is either
+$-\alpha$ or zero by freeness. Thus the absolute value in
+\eqref{input} is at least
+$\alpha b_0 L\delta n/2\ge \kappa nM$.
+
+Take $d,H$ from \eqref{output}. Put
+$K=\lfloor\min(H,n/d)/(8D)\rfloor$. The minimum before division
+is at least $n^{1/3}/(D r^c)$. Since $n>(16D^2)^3r^{3c}$, we obtain
+\[
+ K\ge n^{1/3}/(16D^2 r^c),\qquad K\le H/(8D),\qquad dK\le n/(8D).
+\]
+Partition each residue class modulo $d$ in $[n]$ into consecutive
+blocks of $K$ points with possibly one shorter block. Write
+$G(P)=\sum_{z\in P}g(z)$ on these blocks. A block lies wholly in
+at most $H$ of the progressions $x+d[H]$. Each point lies in at
+most $2K$ such progressions that cut its own block, since its index
+in the progression must then be within $K$ places of an endpoint.
+Consequently
+\[
+ nH/D\le H\sum_P|G(P)|+2nK .
+\]
+The block sums add to zero, so their positive parts total at least
+$3n/(8D)$. Shorter blocks account for at most $dK\le n/(8D)$.
+Some full block has average $g$ at least $1/(4D)$. This gives
+\eqref{inc} with $m=K$ and the stated constants.
+\end{proof}
+
+All parameter tests in this deduction reduce to integer comparisons
+by clearing denominators and cubing nonnegative quantities.
+The partitions and the searches can be performed by finite induction.
+For instance, in \eqref{output} the left sum is unchanged by restricting
+$x$ to $[1-dH,n-d]\cap\ZZ$. If a bound for the search in $H$ is
+desired, for $dH\ge n$ and fixed $d$ each residue class contributes
+an affine function of $H$ to that sum. Indeed a window of length $H$
+on the corresponding list of length $\ell\le n$ contains the full
+list $H-\ell+1$ times when $H\ge\ell$, and all other nonempty windows
+are its proper prefixes or suffixes. For $H\ge n$ one may therefore
+solve a single rational linear inequality. The conditional reduction
+uses only the rational inverse assumption. Proposition~\ref{interval}
+uses instead the qualitative height from \cite{SZ}.
+
+\begin{thebibliography}{BGS}
+\bibitem{BGS}
+B. Bychawski, B. G\l owacki and I. Spyrydonov,
+\emph{Further bounds in the polynomial Szemer\'edi theorem},
+\href{https://arxiv.org/abs/2610.12032v1}{arXiv:2610.12032v1} (2026).
+\bibitem{Q}
+\emph{A uniform recurrence bound for two quadratic shifts in finite
+abelian groups}, Peano Proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.0.0/parity.tex}{v1.21.2},
+Sections 3--5.
+\bibitem{SZ}
+\emph{The polynomial Szemer\'edi theorem in Peano arithmetic},
+Peano Proofs,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/verification/r43/previous/releases/v1.0.0/sz.tex.txt}{v1.21.2},
+Theorem 1 and Corollary 2.
+\end{thebibliography}
+\end{document}

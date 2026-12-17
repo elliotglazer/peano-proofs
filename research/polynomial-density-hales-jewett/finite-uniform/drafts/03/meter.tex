@@ -1,0 +1,607 @@
+\section{A rank count for arithmetic tables}\label{fu:meter}
+
+To apply Theorem~\ref{fu:reflection} we keep track of the
+height of \emph{definitions} and the largest numerical tests
+in the proof. Merely knowing that a particular arithmetical
+sentence has a PA proof would not provide the required bounds.
+Here we give the rules with which we will read the arithmetic
+arguments.
+
+\subsection{Queries and traces}
+
+A table is a family of numbers indexed by finite number data.
+Use programs on natural numbers with increment, decrement with
+zero test, jumps and a halt instruction. Registers have numerical
+contents. A program can also branch on a query of a specified
+predicate of a number. Finite lists, rationals and tuples of
+inputs have numerical codes. A level zero computation has only
+the original numerical data. At level $j$ we have in addition
+the tables $J_1,\ldots,J_j$. Here $J_{j+1}$ tests whether a
+given program with input halts at level $j$. The query includes
+both the program and its input. A name at level $j$ is a total
+program at this level giving the requested table. A test has
+Boolean values. We also use this description relative to given
+tables, allowing queries to predicates on the given data already
+at the initial level. If the given predicates are computable at
+level $a$, the relative levels $j$ are available at $a+j$.
+Indeed substitute simulations for the original queries and, at
+a new halting query, ask about the program with those substitutions.
+
+Here are details of the cost in ordinary arithmetic. Pair
+numbers by $(x+y)^2+x$. For a list of length $l$ use
+$(l,(w,b))$ with binary fields of common width $w\ge1$ and
+$b<2^{lw}$. For $i<l$ its $i$th entry $v<2^w$ is read by
+\[
+       b=q2^{(i+1)w}+v2^{iw}+u,\qquad
+       q\le b,\quad u<2^{iw}.
+\]
+All checks on the format, range and a specified entry are
+bounded formulas. Division with remainder follows by induction
+with the next remainder either increased by one or reset to zero.
+Lists can therefore be appended to, repacking first if necessary.
+One can use the least width and a fixed dummy for malformed
+inputs.
+
+Use a list of instructions with addresses for instructions
+and registers. A program on a single input starts with that
+input in register zero and other registers zero. Its output
+is register zero at halt. Branches may read one register as
+a query code, with a tag in the instruction for the level
+of the predicate. A finite trace is a list of configurations
+(program position and register list) beginning at the indicated
+input, advancing by the prescribed transitions and ending in
+a halt. All unused registers can be omitted beyond the largest
+address in the program, filling a list through that address
+initially. The trace test is bounded, apart from the predicate
+queries themselves. In detail, check the program format and
+addresses, the initial configuration, and for every two
+successive positions of the trace read the instruction at
+the earlier program position. Compare the new position and
+all registers with the specified update, testing the query
+on the stored old value for a branch instruction. Disallow
+an earlier halt. All decoded entries, addresses and ordinals
+of positions have bounds given by the respective codes and
+the register-list length. The program and input, and any proposed
+output, are further parameters. All uses of a lower predicate
+in this test are on number variables read by bounded tests.
+A case split over the allowed tags takes a finite disjunction.
+
+Writing $J_{j+1}$ by existence of a halting trace thus costs
+one more unbounded quantifier on the longest branch. Its
+rank is at most $j+1$. The graph of a level $j$ program,
+including a specified output, has rank at most $j+1$.
+Totality is expressed by a universal input test followed by
+existence of a successful trace. Outputs are unique by
+induction comparing successive positions of two traces.
+
+The following rules apply to the indicated concrete families
+of names. They have their usual content also when the length of
+a finite passage is a number variable.
+\begin{enumerate}
+\item Finite numerical calculation, composition, Boolean tests,
+finite loops and first search proved successful cost no new
+level on already decidable inputs. At each composition
+concatenate the two computations, with a copy of the first
+output for input to the second and new registers as necessary.
+For a loop append one more computation to the previous finite
+list of traces. For an unbounded first search use the same
+proof up to a successful index. These give the trace existence
+proofs by number induction. The same proof applies to a list
+of witnesses for $\forall i<b\,\exists y\,P(i,y)$ when testing
+$P$ is available. In particular a finite maximum can be taken
+even when no bound on the individual witnesses was given.
+\item An unbounded number quantifier on a test at level $j$
+costs at most one level. Ask whether the search for a
+successful input halts, using the complement for a universal
+quantifier. A successful trace contains a successful input,
+and a successful input gives a trace by the preceding rule.
+A simultaneous list of existential variables costs one level
+by packing. The same holds for universals by negation.
+This use of packing is for a block of like quantifiers.
+\item Programs for these operations can use earlier programs
+as numerical parameters. To see the uniformity, execute an
+input program one configuration at a time by the bounded
+transition rule above, branching on the same oracles.
+The data in a configuration are numerical lists, and the
+loop runs to the first halt. For a query asking about an
+execution with given parameters one may always use the code of
+a fixed interpreter together with the parameters as input.
+Coding, decoding and manipulation of finite strings use the
+same finite operations (addition by successive increments,
+multiplication and powering by repeated products or sums,
+and bounded trials). Thus the size of a coded input or program
+is not charged to the expression for its graph.
+\end{enumerate}
+
+\subsection{Rank of the reasoning}
+
+We spell out how we use these rules in a paper argument. They
+permit direct reasoning with tables in the finite interpretation
+of Theorem~\ref{fu:reflection}. A quantified assertion about
+numbers with named tests can itself be retained as the output
+of a Boolean program. This is done one operation at a time
+by the preceding rules. A statement that a name has specified
+properties uses the numerical program index and the tests of
+those properties, including any required totality conditions.
+All statements about programs used in the proof concern such
+specified operations. There is no general instruction to
+produce a program witnessing quantification over arbitrary
+tables.
+
+\begin{lemma}\label{fu:rules}
+Suppose the numerical tests used in an arithmetic argument,
+including tests used in inductions and in constructing auxiliary
+tables, are implemented by the preceding rules through level
+$u\le 480$. Count each unbounded numerical quantifier on
+a test as in rule 2, including quantifiers used to express
+assumptions or conclusions. One can use these rules, ordinary
+number induction on the tests, and classical reasoning with
+them in the finite validity interpretation of
+Theorem~\ref{fu:reflection}, with
+\[
+                   r=512,\qquad B=2^{40}.
+\]
+Here elementary bounded tests, including terminal tests,
+may alternatively be written out with tree height and number
+of variables below $2^{24}$. Numerical arguments can include
+free variables, universally read. Reusing a previously
+verified implication does not add its verification costs again.
+\end{lemma}
+
+\begin{proof}
+Use the graph with output $1$ for a decidable assertion.
+In using a new test verify that its program terminates and
+returns the truth of the defining operation. For Boolean
+operations this is inspection of the traces of the operands.
+For a finite list take the table of the individual traces by
+induction on its length and test the indicated Boolean operation
+on the output list. For an existential test use the two
+implications about a search trace in rule 2. These verifications
+are made \emph{before} replacing each assertion by its test.
+They apply for arbitrary numerical inputs under the stated
+totality assumptions. In particular, for an existential test
+the statement compared with the new output bit is an actual
+existential quantifier on the old output bit.
+
+Here is a more detailed account of local proof costs. All
+lists of inputs use one code. One invocation of a program
+has the existential trace formula of rank at most $u+1$.
+Totality and uniqueness, comparison of two outputs and
+composition use at most an input quantifier, a block for
+proposed traces and outputs, and a block for the resulting
+trace over the transition tests. A comparison of traces
+through an intermediate position uses bounded indices in
+the traces. For loop induction the assertion at length $l$
+is existence of an accumulated trace and a list of the
+first $l$ intermediate results. Local checks on this list
+use bounded indices and reading of subtraces supplied
+in the list. To take one further step, use the totality
+hypothesis at the last input and append its trace by the
+same list rule. If the assertion also records an invariant
+on the entries of the list, the invariant is the already
+available numerical test and one can include its traces.
+Searching up to a witness and checking the converse by
+reading the trace take at most one more witness block.
+In any of the preceding checks there are at most eight
+additional unbounded positions on a branch, allowing
+also for the input, output and code of the interpreter
+and a block for the loop length. Tuple coding can be
+used directly in these checks. Extraction of the fields
+of a supplied tuple is bounded, and existence of a code
+for given entries uses the elementary pairing operations.
+
+There is a small point about the program constants in these
+instructions. One must not take the numerical code of a
+large fixed program as an input automatically below $a_1$.
+Here is a way to use only small syntax. Use registers with
+indices given by variables in the construction rules.
+A one-instruction template has just an opcode and the
+fields for the addresses, branch targets or a query tag.
+Each can be packed by the elementary pair and list rules,
+with existence of the result proved for all given fields.
+For a sequence of instructions use the list append rule.
+For a composition use two disjoint ranges of register names,
+copy the input or intermediate answer, and relocate the
+instruction addresses by addition, replacing the intermediate
+halt by transfer to the next part. Similarly a loop uses an
+exit test, reinitializes scratch registers and jumps back.
+Verification for relocation compares register entries and
+the program position through a trace by number induction.
+These constructions have implications of the form
+\[
+ \text{input code hypotheses}\quad\Longrightarrow\quad
+ \exists e\ \text{(operation code with the stated trace rule)} .
+\]
+An expression with many fixed components can use these
+implications successively. The interpreter itself only
+requires list reads and updates, a finite case dispatch,
+one query branch for each allowed tag, and the loop on
+positions until a halt. List reads and updates are made
+from the increment, decrement and branch templates by the
+finite loops for arithmetic and division described above.
+Alternatively keep an interpreter and its numerical
+arguments as a pair when building new query programs.
+The only fixed fields needed at an elementary construction
+step are the small opcodes, zero and one, and levels through
+$512$. A further fixed integer can be obtained by successive
+doubling and addition of a bit, introducing its value as
+a new number witness at each step.
+
+Apply each trace rule with the new index as a free parameter
+under its construction hypotheses. Discharge it using the
+existential implication when the conclusion no longer
+mentions that index. To carry a list of codes use a single
+tuple witness and append a field at each step. The finite
+record of elementary construction conditions can be checked
+by bounded reads of the fields and of the stored finite
+work for the construction (including all relocations).
+The properties used in a calculation are proved by the
+local trace rules, not assumed for a record by virtue of
+its length. In particular the existence assertions for
+successive lists are proved as separate lines, without
+nesting an existential for every previous line in the
+current formula. Numerical tables other than programs
+are handled by the same witness convention.
+
+For clarity about proof rules, write temporary assumptions as
+the antecedent of an implication, accumulating their Boolean
+conjunction by rule 1 when needed. An assumption discharged by
+introducing a universally quantified variable uses the extension
+of validity to the next parameter interval in
+Theorem~\ref{fu:reflection}. An existential assumption may
+likewise be used with a fresh witness and discharged when
+the resulting conclusion is independent of it. For example
+the validity of $A\wedge P(x)\to C$, with $x$ absent from
+$A,C$, gives that of $A\wedge\exists x\,P(x)\to C$ by this
+extension. A term instance can be used at a later cutoff as
+in that theorem. A computed instance instead uses a trace
+as witness, then its value as the number variable. For
+induction with fixed hypotheses use their validity off
+the induction variable and the same induction rule on the
+test at the successive inputs. Thus we need only the local
+comparisons of a new numerical test with one defining
+operation, with at most the two immediate operands and
+the stated hypotheses. When replacing one equivalent test
+inside such an operation, use the verified equivalence at
+the indicated arguments. In particular under a quantifier
+one uses a fresh variable and generalizes before using the
+quantified assertion. No rule of substitution into arbitrary
+contexts is needed. These implications and their induction,
+application to a computed input and generalization use
+fewer than eight further unbounded positions above the
+local assertions. This is within the reserve of $32$ even
+including the existential graph tests. One can also read
+the argument conditionally on any specified elementary
+bounded test by leaving that test as a common hypothesis.
+
+We give size details to separate the two bounds in the lemma.
+The bounded transition test above can be built with height
+below $2^{13}$ before inserting lower predicates. A pair
+test has height below $10$ and a list read below $64$
+by the displayed formula. Use one bounded block for the
+program, input, position, two configurations, instruction,
+addresses and their contents (fewer than $64$ individual
+numbers), and bounded scans of addresses and positions.
+Each read can use its own variables as a separate conjunct.
+At most $16$ nested reads suffice even if the input pair,
+configuration pair and instruction fields are unpacked
+separately. The extra tag list has length at most $513$.
+Each insertion of a lower predicate is on a variable, so
+the height through $512$ such steps is below $2^{24}$.
+Keep numerical operations on programs by the graph rule and
+use a parameter for each earlier program index. A new
+operation or connective needs only its own local formulas.
+In particular an arbitrary finite Boolean expression may
+be assembled by repeated binary comparisons. The local
+trace checks use at most the four groups of input, previous
+computations, new computation and verification just listed,
+using one read per field and the graph as a separate formula.
+Even $2^{10}$ nested copies of the height $2^{24}$ tests
+would leave room below $B$, including the bounded terminal
+test. The extra free variables may always be kept as fields
+of one finite list. Newly bound names can be recycled across
+branches. This gives the same variable bound. These are
+bounds for the local rules themselves, independent of
+program lengths and of the number of applications.
+\end{proof}
+
+\subsection{Naming the analytic operations}\label{fu:names}
+
+Use the following charges \emph{above} the level of the input
+names. Multiple families available on the same level may be
+used together. In a chain one adds charges. In parallel one
+takes the maximum. A test using a number-indexed family of
+names takes that family in one program, with the index as
+part of the input.
+
+\begin{enumerate}
+\item A real or complex scalar is given by rational
+approximations at all errors $2^{-k}$. Finite sums and
+products, absolute values, nonnegative square roots,
+and inversion at a promised nonzero input cost zero.
+Use an initial integer upper estimate, a strict lower
+estimate when needed by search in the approximations, and
+error propagation or bisection. A strictly positive real
+is detected by a successful search for an approximation
+larger than its error. Exact comparisons thus cost one
+level. There is no extra level for the dimension of a
+finite system of calculations and comparisons of these
+types. Keep for each computed real an expression in the
+\emph{original} inputs recording only the operations
+along the selected branches. When a new comparison is
+required, the approximating program for its two arguments
+needs no tests of the earlier branches, which are supplied
+in the expressions. Its search therefore uses just the
+original level. Termination on expressions with valid domain
+guards follows by induction on their finite lists of
+operations. This applies also to elimination with pivot
+selection.
+
+Rational series with the explicit geometric tails in
+\cite[\S6]{R34} are operations of cost zero. For root
+phases, bisection at a zero can use the first rational
+bracket of the required length with strictly opposite
+signs. Existence follows there by the addition formula,
+the derivative sign and the endpoint signs. Comparisons
+of the roots in finite groups can use their integer labels.
+In particular no arbitrary real solution to a family of
+equations is taken as a free input.
+
+\item A limit of a Cauchy list with distances given by
+real names costs one level. Ask if there exist two later
+indices at distance strictly greater than a specified
+positive rational. This is a halting test at the next
+level, including when the trial starting index varies.
+Once a suitable index has been found make one further
+approximation. This also treats bounded monotone limits.
+A bounded upper limit of reals costs at most two by
+testing for arbitrarily late visits above rational
+thresholds, or by taking successive monotone limits.
+Here and throughout the application, a tail test is used
+only after proving the indicated boundedness or convergence.
+
+\item Simultaneous compact subsequences of a list of
+uniformly named bounded scalar sequences cost at most
+three. Given the integer bounds, use successive dyadic
+cells as in \cite[\S6]{R34}, retaining the first refinement
+on a finite prefix having arbitrarily late visits. Membership
+in cells costs at most one, and two more quantifiers test
+arbitrarily late visits for \emph{every} finite list of
+conditions in one table. The recursive choices then have
+no further charge. The chosen witnesses give a modulus
+for every coordinate of the limit. If a bound has first to
+be obtained for each coordinate of a bounded sequence, one
+extra level suffices by testing for a strict violation.
+The same three-level operation works for finite alphabets
+and for simultaneous extraction from countably many lists
+separately, by including the list index as an input.
+
+A finite-dimensional compact extremum on a closed numerical
+domain in a bounded box will only be used with a finite
+mesh description. For example, to maximize a norm of a
+matrix on unit vectors, search successively finer grids
+and normalize nearby nonzero vectors. A bound on the matrix
+norm gives explicit errors. Approximate maximizers then
+give an exact maximizer by one compact subsequence, valid
+also when there is a tie. This procedure works for all the
+matrices in a table at once. No successive limiting choices
+of eigenvectors are needed.
+\end{enumerate}
+
+\subsection{Probabilities, including relative tests}\label{fu:prob}
+
+Here are the costs of the rules in \cite[\S10]{R34}. A law
+is named by its consistent scalar probabilities of cylinders
+in finite-alphabet observations. Events have approximations
+by cylinders with given errors in symmetric-difference mass.
+An $L^p$ name uses simple rational cylinder functions with
+given errors in the norm of integer order $p\ge1$. Use a
+table at once for all the orders required. From these names
+masses, distances, norms and integrals of the indicated
+vectors are available at the same level. Finite Boolean
+operations on events cost zero, by subdividing the error.
+Products of any finite length in $L^p$ likewise cost zero
+given the higher norm names used for H\"older. Take integer
+upper estimates for the needed norms, approximate the factors
+and telescope. The finite inequalities used here follow by
+the equal-weight averaging and padding proof in \cite[\S10]{R34}
+and passage to names. Approximating each input at a finer
+precision does not require a new table.
+
+\begin{lemma}\label{fu:lifts}
+The following charges suffice. The charges for using names
+are separate from the quantifiers in assertions about them.
+\begin{enumerate}
+\item[(a)] Countable union or intersection of named events
+costs one level. The same holds for a Cauchy limit of norm
+names or of event names.
+\item[(b)] Consider an arithmetic calculation relative to
+a random predicate given by event names. The events that
+a program of relative level $j$ has specified output cost
+at most $j+1$ above the level of these names. This includes
+branches and input values depending on earlier results.
+One can use a numerical proof of the corresponding tests
+on these events, with an additional allowance of $32$
+levels for local checks of the event interpretation.
+\item[(c)] Conversion between names in $L^p$ and real
+names on the random data costs at most four levels in
+either direction, assuming the indicated finite moments.
+In the latter description the names are given by the events
+of the values of the rational approximations. The integral
+of a nonnegative variable in this description, if finite,
+costs at most four levels. Clipping and rounding a finite
+vector at a prescribed norm error, including the probabilities
+of all the finite outcomes, costs at most eight levels
+on the norm names.
+\item[(d)] For a joint prefix law of two lists, a conditional
+law of the second given the first costs at most eight levels.
+For a given kernel, making a joint law with conditionally
+independent copies costs at most eight levels, including
+conversion of the names of its bounded coordinates if needed.
+All copies at a step are made together.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), the finite unions are Cauchy since the increasing
+masses are bounded. Take their limit by the distance test
+above. Intersections use complements. Inclusion in the
+limit is tested by zero mass of the difference.
+
+For (b), a basic query on a fixed number is a named event.
+For each fixed proposed trace, read the event of obedience
+to its instructions. All arguments of the queries are
+entries of the trace. This takes finite Boolean operations
+on the lower query events. Taking a union over trace codes
+therefore gives the event of a halting query of relative
+level $j+1$ at cost $j+1$ by induction on the fixed levels.
+The same proof treats the specified output. For a total
+program almost surely, these output events are disjoint
+modulo null sets and exhaust the space. Substituting a
+random natural number given by its events into a named
+test takes at most one further level by union over its
+values. One can instead include the calculation giving
+the input in the trace.
+
+For precision about the proof cost, the event of a numerical
+test can be implemented on a constant input, with free
+variables ranging over all number values. The Boolean and
+quantifier rules use event equality and inclusion modulo
+null sets. A countable union has the least upper bound
+property for inclusion, by the finite unions and their
+limit. Intersection with a fixed event commutes with that
+limit. For induction use the intersection of the initial
+event with all the step implications. Its inclusion in the
+event at each index follows by number induction on the
+index, then take the intersection over all indices. This
+is the pointwise rule of \cite[\S10]{R34}. In verifying a
+search or computation rule on events one may compare the
+union over all successful traces with the union over
+successful inputs. The two inclusions follow by restriction
+to the cells of the finite calculations in rule 1, using
+number induction on the length for a loop. In particular
+one does not introduce an independent choice of an infinite
+sample satisfying all the tests.
+
+Here the tests being lifted include the auxiliary tests of
+the numerical calculation. The local trace and proof checks
+in Lemma~\ref{fu:rules} used at most sixteen unbounded positions
+above a program graph. Reading each as one event operation,
+including intersections for universals, costs at most sixteen
+above the cost of the graph. Bounded tests on fixed number
+values use finite Boolean operations. One extra layer
+suffices for a random input tuple, two for the intersections
+in induction, one for testing zero difference, and a
+universal block to make each check on all inputs. With
+these included the allowance of $32$ suffices. If a proof
+is used on events inside a further conditional calculation
+the same allowance may be charged again. There is never
+an iteration of this allowance for each inference of the
+numerical proof. Its numerical levels and local checks are
+interpreted together. The deterministic checks of all
+resulting operations still have the separate reserve in
+Lemma~\ref{fu:rules}.
+
+
+For (c) choose simple approximants to a norm name with
+successive distances at most $2^{-3j}$, $j\ge1$. With
+probability at least $1-2^{-2jp}$ the change at step $j$
+is at most $2^{-j}$. Thus a first index beyond the desired
+precision with all later changes this small exists almost
+surely. The test for each such index is a countable
+intersection, and the test of a specified output is a union
+over possible first indices. On failure one can use the
+constant zero. The exceptional event is null by the tail
+of the geometric series. This gives rational approximations
+almost surely. The norm bounds pass to the limit by the
+nonnegative lower limit inequality, obtained from monotone
+convergence on the tail infima as in \cite[\S10]{R34}.
+
+Conversely, the event that a real with such rational names
+exceeds a threshold uses one union over precision and value.
+Finite computations on these approximations may pack all
+rational answers into the index of that union. In particular
+the same charge works for inequalities for absolute values,
+their powers, and the clipped or excess parts. The increasing
+truncated dyadic sums for a nonnegative integral therefore
+use at most one level for their masses and one more for
+their limit when finite. To approximate in $L^p$ find a
+truncation with strictly small tail by this integral test
+applied to the $p$-th power. One may use the tail
+$|z|^p\ind_{\{|z|>R\}}$ since the strict level tests at
+nonnegative thresholds are again strict comparisons.
+A strict margin can be found by searching the rational
+approximations. Round and approximate the finitely many
+cells by cylinders to errors small enough for the truncated
+range and the number of cells. This uses at most four
+levels. For the stated finite vector replacement first pass
+to random names, then take a common clipping threshold and
+a common mesh as in \cite[\S10]{R34}. Use exact half-open
+cells on the original random data. Their finite joint
+probabilities have the advertised charge. Identical scalar
+rules preserve permutation symmetries and independence
+from additional coordinates.
+
+For (d) the ratio on a finite conditioning cell with zero
+as default costs one level, including the zero test.
+The $L^2$ distance squared between two successive refinements
+is the difference of squared norms, by the finite summation
+identity. Hence the sequence is Cauchy and costs one more
+level to take its limit for all cylinders. Its testing
+identity on cylinders extends to named tests by approximation.
+The limits are bounded by one. They can be read on the base
+data by the two operations of (c) going from norm names to
+rational values. The countable normalization, range and
+summation requirements use at most two more levels, comparison
+and intersection. Use a default Dirac table on their null
+exception. In these last checks the events for a specified
+rational value can still be used, with the default cases
+added by Boolean operations. For the reverse construction
+integrate finite products of the conditional probabilities
+on a cylinder of the base. From random names first obtain
+norm names by (c). All higher moments are available by
+boundedness. These formulas define all prefix probabilities
+of the repeated samples at the same cost.
+
+For use with sections of tests, retain the testing
+identity on finite Boolean combinations of cylinders.
+At a countable union step use finite initial unions on each
+of finitely many such lists. Intersections of the unions
+then increase to their limit. Complements use inclusion
+and exclusion. Monotone convergence here follows by testing
+against a simple minorant reduced by a factor $1-\eta$,
+$0<\eta<1$, on the sets where the increasing function
+dominates that reduced minorant. The sets increase to full
+measure and dyadic approximation gives the identity.
+This proves the formula with any extra indicator from the
+base. A Cauchy name can first be written as the almost
+sure limit along fast approximations by (c). A joint null
+set has null sections almost surely, since its nonnegative
+integral is zero. Thus one can use the corresponding
+sectional calculation by (b). For multiple uses of the
+same identity, the verification at a named union,
+intersection or limit requires just the calculation at
+that stage and the identities on its immediate inputs.
+For a given finite list of copies this is applied to the
+single product table. In particular conditional independence
+on cylinders extends to the tests in this proof without
+creating a new conditional law for each test.
+\end{proof}
+
+In the applications, additional numerical assertions such
+as equality in a stated norm, an upper bound on a probability,
+or convergence of a finite table in probability will be
+charged separately above the names of all objects used.
+One real comparison costs one level. A convergence or
+Cauchy test uses, in addition, a tolerance, a proposed
+threshold and a universal list of later indices. With
+several successive limits allow four levels each, including
+a comparison for each. The same count covers a test for a
+positive lower bound along an unbounded list of indices
+by a positive rational margin followed by the two index
+quantifiers. Whenever a summable exceptional list or a
+common threshold for all entries of a finite tuple is
+used, induction is on the partial sum bound or on the
+finite list of witnesses to these same tests. Its rank is
+covered by Lemma~\ref{fu:rules}.
+

@@ -1,0 +1,271 @@
+% Private calculation, outside the companion manuscript.
+\section*{A possible reduction from four levels to three}
+
+The four-level calculation in the companion uses
+two estimates at level four. For the grid it allows a fresh
+path of the current length at every local comparison. For the
+word calculation it charges an iteration at level two for an
+individual vertex of the final diagram. Here are proposed
+replacements and the exact conditions needed to use them.
+There is no claim here about an explicit numerical constant.
+
+Write $E(x)=2^x$, $F_1=E$ and $F_{j+1}(x)=F_j^{[x]}(1)$.
+We call a bound elementary when it is bounded by
+$E^{[h]}(x)$ for a standard $h$ on infinite $x$, with all
+input lengths and reciprocal precisions included. We use
+the list estimate of the companion. For $m\le F_j^{[h]}(x)$,
+including preparation and reverse requirements,
+\[
+      F_j^{[2h(m+2)]}(x)\le F_{j+1}^{[2]}(x).
+\]
+
+\paragraph{A fixed path length.}
+The path in \cite[\S9, Simultaneous scalar precision]{PSPA}
+has $20(P+2)$ extensions for one fixed grid radius $P\le x$.
+The length entering the propagation bound
+$2048(P+1)+1$ is this original radius. The mesh denominator
+and the parameter $H_0$ in that subsection vary with the
+current tolerance. They contribute to a bound on sizes, with
+no further sequential propagation along the mesh. There are
+$L\le2^{40}(x+1)^8$ stages. Even paying the path cost anew
+at each stage gives fewer than
+\[
+  2^{60}(x+1)^{10}
+\]
+successive ordinary exponentials at the original input,
+using $518$ for the local update, an extra exponential for
+the mesh and both directions of propagation. A fixed number
+of preparatory exponentials, or an initial enlargement
+$x'=E^{[512]}(x)$ in the stage count, gives the same level.
+This costs $F_2^{[2]}$ by the list estimate, as also shown
+in Proposition~\ref{prop:ssurf-budget} of the companion. A joint flag
+comparison in \cite[\S9, Joint flag budget]{PSPA} now costs
+a fixed number of applications of $F_2$. The bound
+$E^{[6]}(x)$ on the length of a comparison list therefore
+gives $F_3^{[2]}$ per list. A lower requirement on $m'$ can
+use an auxiliary $u>I_3(X)$ with all standard $F_3$
+iterates at $u$ below the already chosen upper bounds above
+the cut, by saturation. This last observation applies to
+finitely many or a preassigned countable list of bounds,
+including the cap on trial counts and the margins of fixed
+subpower inputs.
+
+\paragraph{The order test for one node.}
+In \cite[\S18, Counting requests and pivot tests]{PSPA}
+the bounds at level two for one order test come from paying
+a whole elementary size increase per Taylor coefficient.
+Instead, keep the generating equation throughout the loop.
+The rank $b\le(t+1)^{2t+1}$ of the tensor system of a given
+polynomial in the transports is elementary at the current
+format $t$. Its degree $e$ after clearing denominators is
+elementary as well, by expansion of the polynomial, tensor
+product differentiation and multiplication of a list of
+common denominators. The order cutoff is
+$M=8(b+1)^3(e+1)$. In a regular system $D(s)Y'=A(s)Y$
+with $D(0)\ne0$, calculate
+\[
+ (i+1)D_0Y_{i+1}
+  =\sum_{j=0}^{\min(i,e)} A_j Y_{i-j}
+   -\sum_{j=1}^{\min(i,e)}(i+1-j)D_jY_{i+1-j}
+                  \qquad(0\le i<M).
+\]
+The whole coefficient test uses at most
+$100(b+e+M+2)^6$ scalar operations in the fixed finite
+chart field, allowing a full fundamental matrix and the
+final polynomial row. No matrix basis is recomputed with
+these coefficients as input. All divisions except by
+ordinary integers can use the precomputed inverse of $D_0$.
+In the fixed power basis, multiplication uses its fixed
+table, and any further inversions can use determinants by
+permutations. The total scalar count over $\Q(z)$ is
+elementary. Over this entire string of length $a$, the
+degree and bit bound $(8t')^{8^a}$ at the enlarged initial
+size $t'$ follows by the scalar recurrence
+$l\mapsto(4l)^4$. Taking all dense output lists still
+costs only elementary size. This argument also covers
+the initial Taylor lists for the requests, though saving
+a level there is unnecessary.
+
+A convenient order of preparing one node is to compute
+all ambient generating columns for every step first.
+For a restriction use the equations of the restricting
+subspace and all maximal minors for kernels. For a quotient
+apply the given projection to the generators. For a sum
+concatenate, and for an intersection use the kernel of
+the difference before projecting. A graph basis at an order
+pivot is formed with the row minor of least order. To
+adapt a basis through a whole nested flag take candidate
+columns starting at the smallest space and retain each
+when it raises rank. For a simultaneous adaptation to
+a subspace do the same on intersections and on projected
+columns, retaining lifts of the latter. For two flags
+the same procedure works on their intersections, retaining
+representatives modulo the two next smaller intersections.
+These choices can all be made from the tests on the
+unreduced matrices of candidates. Indeed a subset is
+independent exactly when some minor of the correct size
+is nonzero. Every subset and every minor can be tested
+at once. Consequently one need not iterate the formation
+of new Taylor systems through successive pivots in a
+single flag. The chosen columns, the final inverse minors,
+leading coefficients and norms cost a fixed further
+number of such batches. If a node itself is a product of
+many flags, first form the tensor bases and take all
+index sums using the given factors, with dimensions
+bounded by the product of the input dimensions.
+
+Here is another way of accounting for the intermediate
+pivots. Consider one node for which $t$ includes the
+formats of its input bases. First perform all the ordinary
+linear algebra formally, adjoining indeterminates for the
+transport entries, and branch whenever a pivot is tested.
+The graph of an elementary operation is a rational expression
+on each successful branch. Include the numerator and
+denominator of every test, whether or not an earlier pivot
+in that branch turns out to be usable. Compute the inverse
+frame in the same way. At the node the ambient dimensions
+are bounded by the sum and product of the supplied dimensions,
+and all flag labels and dimensions are bounded before the
+first pivot. For example for $l$ labels, dimensions, arities
+and lengths of input lists all $\le l$, one can first enlarge
+to $b=(l+1)^{4(l+1)}$, covering all products and index sums,
+the lists of pairs of flag steps, and the dimensions of
+intersection and quotient calculations. Even taking every
+subset of $b$ candidates, every coordinate minor and its
+Leibniz expansion at each of $b^4$ rank calculations gives
+an elementary number of arithmetic instructions on each
+branch. The number of possible branches is at most exponential
+in that number. Use the same scalar size recursion over the
+adjoined indeterminates, enlarging the variable count at
+the start. Then do the order calculation for the entire
+list on the original transport systems. The tests select the
+valid branches, and comparisons between orders give the
+minimal minors. Division by an identically zero denominator
+in a discarded branch causes no difficulty in this formal
+calculation with pairs of polynomials. The reduced graph
+bases at zero use ratios of leading coefficients of precisely
+these minors, with a zero when the numerator vanishes to
+higher order. They are input to the next node. If a final
+projection is placed at the same node, it is ordinary linear
+algebra over the chart field on these reduced bases.
+
+\paragraph{Saturated bases.}
+Here is an elementary replacement for the change of basis
+part of the Smith calculation, if desired at every node.
+Only the central rational maps are involved. Let
+$L=V\cap\Z^n$ for a rank $r$ rational space. After a
+coordinate permutation present $V$ as the graph of $C/d$
+with $C$ integral and $d>0$, by minors. The first $r$
+coordinates of $L$ lie in
+\[
+         H=\{u\in\Z^r:C u=0\bmod d\}\supset d\Z^r .
+\]
+In general any subgroup $H\subseteq\Z^r$ containing
+$d\Z^r$, with a finite table modulo $d$, has a triangular
+basis with entries of absolute value at most $d$. For
+coordinate $i$ take an element with previous coordinates
+zero, least positive $i$th coordinate and later entries in
+$[0,d)$. Such an element can be found by searching the
+finite box, since $de_i\in H$ and later entries can be
+reduced. Euclidean division shows that it clears the
+$i$th coordinate exactly after the preceding coordinates
+are cleared, by minimality. These columns are independent
+and generate. Lifting through the graph gives a basis for
+$L$ by elementary calculations.
+
+For a completion to $\Z^n$, take
+$T(u,v)=d v-Cu$. Its kernel is $L$ and its image contains
+$d\Z^{n-r}$. The image modulo $d$ is computed by listing
+all $u$ modulo $d$. Find the triangular basis of the image,
+and for each of its columns $b$ solve $-Cu=b\bmod d$ with
+$0\le u_i<d$, taking $v=(b+Cu)/d$. These lifts extend
+any basis of $L$ to a unimodular basis, by exactness. All
+entries and inverses have elementary size by the determinant
+bound. For a chain of nested saturated rational spaces one
+may first take these small bases independently, then their
+inclusions by rational minors, then the complements for
+each adjacent inclusion in the independently chosen larger
+basis. All inclusions are saturated. The first basis
+together with the successive complements, transported to
+the original coordinates using the independently chosen
+bases, is simultaneously adapted. This does not iterate
+the height bound for a completion along the chain.
+
+For an integral matrix of rank $r$ with maximum entry
+$U$, the product of the nonzero invariant factors divides
+every nonzero maximal minor. Thus a single additional
+width bounded by $\log_2(r! \max(1,U)^r)+1$ suffices for
+the kernel and image tests of \cite[\S11, Saturation at
+finite width]{PSPA}. This uses Smith form to prove the
+bound only. It does not charge the size of the coefficient
+arrays from Euclidean operations to the final diagrams.
+One can use a direct finite trace of the Euclidean
+algorithm in the ambient theory. Rank zero has no loss.
+Likewise log indices for changes of equal-rank lattices
+obey a determinant bound. These are the integral data
+used for the centers, for the saturated markings and for
+the band calculation in \cite[\S18, Width and slopes
+after choosing the bands]{PSPA}.
+
+In fact one can also compute both Smith multipliers with
+elementary size bounds. Use the bases above for the saturated
+kernel in the source and the saturation of the image in
+the target. Permuting blocks gives a nonsingular integral
+$r$ by $r$ matrix $B$ and zeros. If $r=0$ there is nothing
+to do. Put $m=|\det B|\ge1$ and choose an abstract Smith
+decomposition $U_0 B V_0=D$, with positive diagonal.
+For existence only, the repeated Euclidean row and column
+reduction with decreasing positive pivot gives such a
+decomposition by a finite trace. In particular $U_0$ is
+a product of permutations, signs and additions of one row
+to another or their inverses, writing a multiple addition
+as a repeated addition.
+
+Modulo $m$ there are at most $m^{r^2}$ matrices. A word in
+these generators representing $U_0$ modulo $m$ can be taken
+with length at most $m^{r^2}$ by deleting loops among its
+successive partial products, or by taking the shortest such
+word. Its integral evaluation $U$ is unimodular with entries
+of magnitude at most $2^{m^{r^2}}$. Both $UB\Z^r$ and
+$D\Z^r$ contain $m\Z^r$ by the adjugate identity. Their
+reductions modulo $m$ agree. Hence they are equal, and
+$V=(UB)^{-1}D$ is integral unimodular. Its entries satisfy
+the corresponding elementary adjugate bound. This includes
+$m=1$, where one may take $U=1$. One can simply search the
+bounded words and the positive diagonal entries dividing
+$m$, checking divisibility and the equations. Thus even
+the use of the actual two multipliers at several consecutive
+nodes would require only one elementary update per node.
+
+\paragraph{Resulting count and scope.}
+With this implementation each actual node of a prepared
+tree has elementary cost and a traversal has level two.
+At a fixed dimension ordinary elimination has level two
+by the per-variable update. Each further coordinate
+projection, formation and factorization of the generic
+algebra, and final complement are in a fixed succession
+of batches. The covariant derivatives, Taylor orders,
+diagonal rewrites and divisibility lists use one
+elementary operation per order or live pass, with bounds
+before each list. The requests for a vector and a loss
+are independent. The fourth batch combines the previously
+prepared open conditions. Thus for these operations
+level two suffices at a dimension, and the descent costs
+level three. All other lists in the four-level count
+already fit three levels.
+
+For the reduction to a uniform standard constant, the
+remaining induction condition must also be checked. In
+the error argument of \S\ref{subsec:sc-cuts} the implication
+at smaller cuts must use $s=1$ when $I=I_3(X)$. Thus a
+claim about convergence on $I_2(a)$ alone would require
+its own numerical recurrence, unless one could dispense
+with that auxiliary implication. The calculations above
+provide the recurrences for the two long lists. This
+note concerns the operations in the displayed chart and
+flag calculations. It does not assert an unconditional
+sharpening for the assembled companion.
+A further reduction to level two would also need a different
+bound for elimination or a simultaneous treatment of the
+dimension descent, and control of the joint flag lists
+beyond the fixed-radius observation.

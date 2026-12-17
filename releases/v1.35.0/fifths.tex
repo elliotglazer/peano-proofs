@@ -1,0 +1,2106 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.31in,textheight=8.94in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amssymb,mathtools,lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\D}{\mathbb D}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ml}{\left\langle}
+\newcommand{\mr}{\right\rangle}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\arE}{\mathbb E}
+\newcommand{\arC}{\mathbb C}
+\newcommand{\arT}{\mathbb R/\mathbb Z}
+\newcommand{\arN}{\mathbb N}
+\newcommand{\arZ}{\mathbb Z}
+\newcommand{\arSym}{\operatorname{Sym}}
+\newcommand{\artr}{\operatorname{tr}}
+\newcommand{\are}{\mathrm e_0}
+\newcommand{\arPr}{\mathbb P}
+\newcommand{\arim}{\operatorname{im}}
+\newcommand{\arord}{\operatorname{ord}}
+
+\setlength{\emergencystretch}{2.4em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+
+\let\boldsymbol\mathbf
+\title[Square changes and fifth roots]{Square changes in dense binary arrays\\
+and fourth moments of quadratic waves}
+\date{17 December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let a family of binary square arrays have density at least
+$151/500$. For all sufficiently large dimensions we give
+a probability distribution on square sizes for which
+a random principal square and a common random exterior
+give both constant fillings in the family with probability
+at least $1/20000$. The same distribution works in the
+symmetric model, with loops, and we may prescribe a minimum
+and a divisor of the sizes. The proof separates the two
+most negative quadratic components. One is binary and the
+other uses fifth roots of unity. Consistency of entire sign
+tables gives a fourth moment estimate for the second
+component. A signed comparison then accounts for the
+positive terms forced by their products.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+\phantomsection\label{pw5:intro}
+\addcontentsline{toc}{section}{Introduction}
+
+For nonempty $B\subseteq[n]=\{1,\ldots,n\}$ fill $B\times B$
+in a binary array first with zeros and then with ones. What
+proportion of common exteriors put both arrays in a given
+family? We seek one distribution on sizes giving positive
+average proportion in every family above a specified density.
+At each size the set and the common exterior are uniform.
+Opposite cells contribute two bits in the ordered model and
+one in the symmetric model. Both include the diagonal.
+
+At fixed positive density the general polynomial density
+argument in \cite{R37} gives positive frequency.
+A shorter route to numerical estimates comes from a
+decomposition of the two-point kernel. The basic quadratic
+bound at density $b$ approaches
+$b^2-b(1-b)/2$, positive above $1/3$.
+The cut estimates of \cite[Theorem 18.1]{R38}
+give a uniform positive count already for $b\ge81/250$.
+Here we extend this last method to $b\ge151/500$.
+Theorem~\ref{pw5:common} gives the explicit count
+\[
+              \frac1{20000}\left(\frac{500b}{151}\right)^2 .
+\]
+We obtain one finite distribution for both models with any
+given minimum size and divisibility condition. Its existence,
+including uniformity over all sufficiently large dimensions,
+is proved in Peano arithmetic. We give a terminating search,
+with no estimate of feasible running time.
+
+Write $\ee(t)=\exp(2\pi\mathrm i t)$. The basic obstruction
+is the quadratic sign on $\mathbb F_2^2$ that is positive
+only at zero. There is also a component of mean $-1/\sqrt5$
+coming from the quadratic $\ee(2x^2/5)$ on $\mathbb F_5$.
+By Lemma~\ref{pbw:classes}, all remaining nondegenerate
+quadratics have real mean at least $-1/\sqrt8$. We keep
+both exceptional components. Their product and their
+squares involve other classes of positive mean. We need
+bounds for the amount of energy that these classes can
+carry under projection of a sign table.
+
+Three points matter for this argument. First, the part of
+mean zero in the kernel decomposition need not itself be
+a finite quadratic. We control its projection by averaging
+successive block sizes in order. Second, weights on nearly
+identical fifth-root waves could spoil a fourth moment
+bound. We use the laws of entire sign tables under
+restriction, retaining the joint distribution of all their
+entries, to rule out such a concentration on a suitable
+sequence of sizes. This gives Corollary~\ref{pw5:fifth}.
+For general sums of waves the coefficient three is sharp
+by Proposition~\ref{prf:sharp}.
+Finally Proposition~\ref{pw5:split} uses the square of a
+sum of the two exceptional projections and keeps the signs
+in the constant and binary terms.
+Proposition~\ref{pbw:improved} performs the resulting
+weighted comparison. A finite separation argument transfers
+the answer to the original arrays.
+
+\tableofcontents
+
+\section{Quadratic waves on binary words}\label{pw5:dictionary}
+
+Write $W_n$ for the symmetric binary matrices on $n$ sites,
+including the diagonal. Each of the $s_n=n+\binom n2$ independent
+bits has value zero or one. We use the uniform probability inner
+product, conjugate linear in the first entry.
+Let $H$ be a finite abelian group and
+$P:H\to\Q/\Z$ a normalized quadratic. Thus $P(0)=0$ and
+\[
+                 B(a,b)=P(a+b)-P(a)-P(b)
+\]
+is symmetric and biadditive. We require $B$ nondegenerate,
+meaning $B(a,b)=0$ for all $b$ implies $a=0$. The trivial
+group and its zero function are included. An isometry is a
+group isomorphism preserving the quadratic.
+For a list $z=(z_1,\ldots,z_n)\in H^n$ put
+\[
+ T_z^P(x)=\ee\left(\sum_i P(z_i)x_{ii}
+                  +\sum_{i<j}B(z_i,z_j)x_{ij}\right).
+\]
+The squared norm of each wave is one. In a list of waves take
+one representative modulo simultaneous isometries, as changing
+a representative does not change the wave.
+
+Call $z$ good if at least $n^{3/4}$ of its positions are outside
+each proper subgroup of $H$. We also allow a threshold
+$c n^{3/4}$ for any fixed $c>0$. Write $\Pi_{P,n}$ for the
+orthogonal projection onto the span of the good waves for $P$
+at threshold $n^{3/4}$ unless otherwise specified.
+
+\begin{lemma}\label{pw5:rows}
+Take any fixed finite list of pairwise nonisometric
+$(H,P)$ and a fixed $c>0$. For the waves at threshold
+$c n^{3/4}$ the Gram matrix has absolute row sums off the
+diagonal tending uniformly to zero. In particular for any
+sublist, if $[u]$ denotes orthogonal projection onto the unit
+vector $u$, then
+\[
+    \left\|\sum_{T\ \mathrm{in\ sublist}}[T]
+                   -\Pi_{\mathrm{sublist}}\right\|_{\rm op}=o(1).
+\]
+Here $\Pi_{\mathrm{sublist}}$ projects onto the span.
+If $R,S$ are the synthesis operators mapping coefficient
+vectors with the counting norm to sums of their waves
+on disjoint sublists, then
+$\|R^*S\|_{\rm op}=o(1)$. These estimates also hold
+for the projections onto their two spans in the sense that
+the product has operator norm $o(1)$.
+\end{lemma}
+
+\begin{proof}
+By averaging over the bits, two waves with differing phases at
+$d$ of the cells have inner product of absolute value at most
+$\theta^d$ for a fixed $0<\theta<1$. Indeed at each difference
+$\alpha\ne0$ of phases modulo one there is a factor
+$|(1+\ee(\alpha))/2|<1$, and the possible values are finite.
+
+Fix a row given by $z\in H^n$ and compare it to a list
+$w\in G^n$ for a second quadratic $Q$ with polar $C$, possibly
+the same quadratic. Call a pair of labels frequent if it appears
+among $(z_i,w_i)$ at least
+\[
+              b=c n^{3/4}/(2|H||G|)
+\]
+times. The first projections of the frequent pairs generate
+$H$, by goodness since fewer than $c n^{3/4}$ positions have
+infrequent pairs. Likewise the second projections generate $G$.
+If two frequent pairs $(a,a'),(d,d')$, allowed to coincide,
+satisfy $B(a,d)\ne C(a',d')$, there are at least $b^2/4$
+pair cells with different phases for $b\ge2$. This uses distinct sites
+even when the types coincide. The entire contribution of such
+lists to the row sum is bounded by $|G|^n\theta^{b^2/4}$.
+
+Otherwise the correspondence on frequent pairs induces a
+polar-preserving isomorphism $F:H\to G$. In fact every integer
+relation on the first labels gives a combination of second
+labels pairing trivially with every second generator, hence
+zero. The reverse implication holds too. This proves existence
+and bijectivity, also for groups with elements of composite
+order. Each site with $w_i\ne Fz_i$ has at least $b$ pair
+discrepancies with frequent sites, since its discrepancy pairs
+nontrivially with at least one second generator. These edges
+are all distinct as we vary the mismatched site, since its
+pair is infrequent. For a fixed $F$, the sum over lists with
+$j\ge1$ such sites is therefore bounded in total by
+\[
+       \sum_{j=1}^n\binom nj |G|^j\theta^{bj}
+          =(1+|G|\theta^b)^n-1=o(1).
+\]
+At $j=0$, if the quadratics disagree under $F$, their
+difference is a nonzero additive character on $H$. Its kernel
+is proper, so the singleton phases disagree at least
+$c n^{3/4}$ times. If they agree, the representatives
+give just the diagonal. Summing over the fixed finite list of
+groups and maps proves the row estimate.
+
+For a Hermitian matrix the maximum absolute row sum bounds
+the operator norm by $2|ab|\le |a|^2+|b|^2$ in its form.
+Hence the Gram matrix differs from the identity by $o(1)$ in
+operator norm. This also bounds each rectangular off-diagonal
+block. For a synthesis operator $R$, the eigenvalues of
+$RR^*$ on its range are those of $R^*R$, since for large $n$
+the latter is invertible. This proves the assertion for the
+sum of projections. Products of projections follow by the same
+bounds on replacing each by its synthesis times its adjoint.
+\end{proof}
+
+The bounds here can be used numerically in PA.
+For instance choose a common denominator for the finite
+phase tables and choose a rational $\theta<1$ by the elementary
+cosine bound or rational approximation at every nonzero
+difference. Powers with nonintegral thresholds can be weakened
+by rounding down. Wave subspaces below always have the
+explicit synthesis approximations of Lemma~\ref{pw5:rows},
+so no effective spectral convergence assertion on growing
+Hilbert spaces is needed.
+
+\section{Dephasing on the zero component}\label{pgd:tail}
+
+We use the kernel representation for degree two in
+\cite[Corollary 14.9]{R38}. The words at $n$ sites
+have one bit on every singleton and pair, $s=n+\binom n2$
+bits in all. Suppose the event of zero invariant mean has
+positive probability. Denote its normalized kernel by
+$Q_0$, using this subscript for the event at every size.
+Take disjoint blocks of independent lengths uniform on
+$[N_i,2N_i]$, $1\le i\le n$, independent of all array data.
+Assign the logical singleton bit on a block to each physical
+bit internal to it, and the logical pair bit to every pair
+crossing between the two blocks. Write $Q_0^{\vec N}$
+for the resulting kernel on logical words averaged over
+the lengths, and put
+\[
+              R_{\vec N}=2^{-s} Q_0^{\vec N}.
+\]
+Thus $R_{\vec N}$ is a positive matrix of trace one.
+A suffix uses its own ordered list of scales.
+There is no assertion that the block pullbacks agree with
+the original kernel on the logical sites.
+
+\begin{lemma}\label{pgd:dephase}
+For fixed $n$ and fixed $N_2,\ldots,N_n$, every entry
+$R_{\vec N}(x,y)$ with $x_{\{1\}}\ne y_{\{1\}}$ tends
+to zero as $N_1\to\infty$. Partial trace over the first
+singleton bit and all pair bits incident to that site gives
+exactly $R_{(N_2,\ldots,N_n)}$ at every scale.
+\end{lemma}
+
+\begin{proof}
+This uses the fixed-word comparison in the proof of
+\cite[Lemma 18.4]{R38}, before Walsh averaging. We detail
+the scope of that argument. Fix the later lengths and take
+the later physical sites as fixed by exchangeability.
+In the positive matrix representation \cite[Lemma 14.2]{R38}
+erase the unchanged crossing pair factors incident to the first
+block in the full expectation, by the four-cycle calculation
+in \cite[Theorem 17.1]{R38}. This is an identity at each
+finite size. Replace changed off-diagonal factors by the unit
+entries $W_I$ or their conjugates, using independence given
+the local matrices. On every part of nonzero invariant mean
+both operations hold pointwise by \cite[Lemma 14.3]{R38}.
+Subtract these parts and normalize. This justifies the
+replacements on the zero part without asserting independent
+rounding under that conditioning.
+
+All entries inside the first block change in the same
+orientation. Crossings to each later site $j$ contribute the
+corresponding column with exponent $0,1$ or $-1$. Thus after
+a possible conjugation and reversal of those exponents the
+product involving the first block is the subset phase of the
+array with these marked columns multiplied into the
+singletons. The other factors give a bounded test fixed by
+all permutations of unmarked sites. The zero-mean law is
+exchangeable, and its mean remains zero by testing the
+original limit against the invariant event. The marked twist
+still has zero mean by \cite[Lemma 18.3]{R38}.
+The weak average in \cite[Theorem 15.1]{R38} against
+this fixed test thus tends to zero. In using that theorem
+one can retain the marked data and the local matrices,
+by \cite[Lemma 15.2]{R38}. Averaging the finitely
+many later lengths proves the first assertion.
+
+Partial trace sets the omitted logical bits equal in both
+arguments and sums over their values. At each fixed layout
+these bits prescribe common exterior values for restriction
+to the union of later blocks. By singleton consistency the
+resulting entry of the unscaled kernel is the suffix entry
+independently of the values prescribed. There are $2^n$
+such prescriptions, giving precisely the asserted
+normalization.
+\end{proof}
+
+\begin{proposition}\label{pgd:zero}
+Let $H$ be a finite abelian group with normalized quadratic
+$P$ of nondegenerate polar $B$. On the $n$-site words write
+\[
+ T_z^P(x)=\ee\Big(\sum_i P(z_i)x_{\{i\}}
+              +\sum_{i<j}B(z_i,z_j)x_{\{i,j\}}\Big),
+                      \qquad z\in H^n .
+\]
+Take $\Pi_{P,n}$ to be the orthogonal projection onto the
+span for lists $z$ having at least $n^{3/4}$ entries outside
+each proper subgroup of $H$. Then
+\begin{equation}\label{pgd:zeroeq}
+ \limsup_{n\to\infty}
+ \limsup_{N_n\to\infty}\cdots\limsup_{N_1\to\infty}
+                 \tr(R_{\vec N}\Pi_{P,n})=0 .
+\end{equation}
+More precisely, for any positive tolerance and all sufficiently
+large $n$, one can choose large scales backwards, with each
+$N_i$ sufficiently large given the later ones, to meet that
+tolerance. One can impose any common lower bound on the scales,
+handle finitely many fixed $(H,P)$ at once and take any
+subspaces of these spans. The same holds with
+$c n^{3/4}$ in place of $n^{3/4}$ for each fixed $c>0$.
+
+There is also a finite ordered version. Let $R$ be any
+positive semidefinite matrix of trace one on these word
+coordinates. On every nonempty suffix require the matrix
+obtained by partial trace over all omitted bits to have
+zero entries between words differing in the first loop
+of that suffix. Then, for all sufficiently large $n$,
+\begin{equation}\label{pgd:ordered}
+    \tr(R\Pi_{P,n})\le 4\cdot2^{-\lfloor c n^{3/4}/2\rfloor}
+\end{equation}
+at threshold $c n^{3/4}$. This applies in particular to
+$2^{-s}$ times a positive kernel with unit diagonal whose
+suffix marginals have this exact vanishing. One may also
+average the matrices over site permutations after imposing
+the hypothesis in the given order.
+\end{proposition}
+
+\begin{proof}
+Write $[u]$ for orthogonal projection onto a unit vector $u$.
+Use the orthonormal point basis in the uniform $L^2$ space,
+so a unit-modulus function on $s$ bits has coordinates
+$2^{-s/2}$ times its values. For ordered lists of length $m$
+with at least $b$ entries outside each proper subgroup put
+\[
+       S_{m,b}=\sum_z [T_z^P],
+\]
+taking one representative for each orbit under simultaneous
+automorphisms of $(H,P)$. The frame estimate of
+Lemma~\ref{pw5:rows} gives $\|S_{m,b}\|\le1+o(1)$ and
+$\Pi\le(1+o(1))S_{m,b}$ for the projection $\Pi$ onto its
+span, as $m\to\infty$ for $b\ge c' m^{3/4}$, $c'>0$ fixed.
+Indeed the absolute off-diagonal row sums of the Gram
+matrix are $o(1)$, so the Gram quadratic form differs from
+the identity by at most $o(1)$ in norm, by
+$2|xy|\le |x|^2+|y|^2$. This holds also on a sublist.
+For the synthesis matrix $A$, this gives
+$\|AA^*\|\le1+o(1)$. On $u=Av$ in its range we have
+$\ml u,AA^*u\mr=\|A^*Av\|^2\ge(1-o(1))\|v\|^2
+\ge(1-o(1))\|u\|^2$. Both $AA^*$ and $\Pi$ vanish on
+the orthogonal complement.
+
+Take $l=\lfloor c n^{3/4}/2\rfloor$, and at step
+$j=0,\ldots,l$ use
+$m=n-j$, $b=\lceil c n^{3/4}\rceil-j$. For all large $n$
+these thresholds are positive and at least $(c/2)m^{3/4}$.
+At $j<l$ write the first label of the current suffix as
+$a$, and the remaining list as $y$. Each $y$ meets the
+threshold $b-1$ and hence generates the group. Fix the
+chosen orbit representatives for these shorter lists first.
+For each such $y$ the possible extensions are indexed by
+a subset of $a\in H$, with no repetitions. Indeed, an
+automorphism fixing every entry of $y$ fixes $H$ pointwise.
+The corresponding vector factors over the first loop,
+its incident pairs and the remaining bits as follows.
+\[
+ T_{(a,y)}^P = u_a\otimes v_{a,y}\otimes T_y^P,\qquad
+ u_a(x)=\ee(P(a)x),\quad
+ v_{a,y}(x)=\ee\Big(\sum_i B(a,y_i)x_i\Big).
+\]
+For distinct $a,a'$ the character $B(a-a',\cdot)$ has
+proper kernel. Thus
+\[
+ |\ml v_{a,y},v_{a',y}\mr|\le\theta^{b-1}
+\]
+where $\theta<1$ bounds $|(1+\ee(\alpha))/2|$ for the
+nonzero values of $B$. For the trivial group use
+$\theta=0$ and no off-diagonal terms. Consequently
+\[
+     \sum_{a\ {\rm allowed}} [v_{a,y}]
+                  \ \le\ (1+|H|\theta^{b-1})\,I .
+\]
+This follows by bounding the Gram form by its maximal
+absolute row sum and using duality.
+
+Let $\mathcal E_1$ delete all matrix entries off the
+diagonal in the first loop coordinate alone. Since both
+coordinates of $u_a$ have modulus $1/\sqrt2$ in the point
+basis, $\mathcal E_1$ replaces $[u_a]$ by $I/2$. Applying
+the preceding row bound separately for each $y$ gives
+the positive matrix inequality
+\begin{equation}\label{pgd:push}
+ \mathcal E_1 S_{m,b}
+    \ \le\ \frac{1+|H|\theta^{b-1}}2
+                      I\otimes I\otimes S_{m-1,b-1}.
+\end{equation}
+This summation needs no comparison between the first-row
+spaces belonging to different $y$.
+
+Test \eqref{pgd:push} against the positive trace-one matrix
+on the current suffix. For the finite ordered version the
+tests on $S_{m,b}$ and on $\mathcal E_1 S_{m,b}$ agree
+exactly by the vanishing hypothesis. In the scale version Lemma~\ref{pgd:dephase} shows that
+the difference of the tests tends to zero as the first
+scale of that suffix grows, with all later scales fixed. Indeed the
+comparison at this step is only a finite sum at fixed $n$.
+The test on $I\otimes I\otimes S_{m-1,b-1}$ equals the
+test on the shorter suffix by the partial trace identity.
+After $l$ such steps the final test is at most $1+o(1)$
+by the frame bound. Using also the initial upper bound on
+the projection by a multiple of $S_{n,\lceil c n^{3/4}\rceil}$,
+both the exact ordered test and the ordered upper limit in
+\eqref{pgd:zeroeq} at fixed $n$ are therefore at most
+\[
+        (1+o(1))
+             \left(\frac{1+|H|\theta^{\lceil c n^{3/4}\rceil-l}}2
+              \right)^l
+              \ \le\ 4\cdot 2^{-l}
+\]
+for large $n$, since $l\theta^l\to0$. The projection
+onto the entire specified span is invariant under site
+permutations, proving the assertion about averaging.
+
+For the numerical reading choose $n$ large for these bounds.
+The last $n-l$ scales may be arbitrary. For $j=l-1,\ldots,0$ fix the next scale large
+enough to make the finite trace error less than any desired
+error divided by $l$. The multiplying factors in
+\eqref{pgd:push} are at most one for large $n$. Previously
+chosen suffix tests are unaffected. The same procedure
+takes the maximum of finitely many requirements at each
+step if several groups are needed. Projections onto
+subspaces give smaller tests against a positive matrix.
+Thus the successive upper limits only denote finite
+sequences of numerical choices, using one law and one
+uniform list of tests as in \cite[Theorem 18.1]{R38}.
+\end{proof}
+
+\section{Coherent laws of sign tables}\label{pw5:charts-sec}
+
+A law of sign tables through size $n$ specifies, at each
+$0\le j\le n$, the probability of each of the finitely many
+tables $s:W_j\to\{1,-1\}$. We allow all sizes as well,
+with the same definition, and $W_0$ has one word.
+Call the laws coherent if for every injection of sites,
+on assigning one arbitrary fixed common exterior to the
+omitted cells, the induced random table has the prescribed
+smaller law. This includes the mixed cells in the exterior.
+In particular the laws are exchangeable. Ordered coherence
+requires this only for increasing injections. There is no
+assumption of consistency on merging several sites into one.
+Coherence is stronger than the corresponding statement for
+the two-point matrices.
+
+Write $m$ for the common mean sign at each word, $|m|<1$,
+$v=1-m^2$, and put
+\[
+              Q_j(x,y)=\E(s(x)-m)(s(y)-m)/v .
+\]
+These are exchangeable positive kernels with diagonal one
+when the laws are coherent. Use the representation
+\cite[Corollary 14.9 and Theorem 15.1]{R38}.
+Its hypotheses hold because any fixed common exterior
+gives the required two-point restriction.
+For the given coherent family there are nonnegative weights
+$p_0$ for zero mean and $p_P$ for the nonzero quadratic
+parts indexed by isometry classes $(H,P)$ as above.
+Their sum is one and
+\begin{equation}\label{pw5:means}
+ Z=\lim_{N\to\infty}\E_{j\in[N,2N]}
+            Q_j(\boldsymbol 0,\boldsymbol 1)
+                  =\sum_P p_P\,\E_{y\in H}\ee(P(y)).
+\end{equation}
+Here and below $p_0$ denotes the remainder of mean zero.
+The trivial group has its own quadratic part of mean one.
+
+\begin{lemma}\label{pw5:charts}
+Starting from these data there is a new coherent family of
+sign tables of mean $m$ whose normalized covariance has
+the following form.
+\begin{equation}\label{pw5:chartlaw}
+     p_0\,Q^{\rm rem}_n(x,y)
+       +\sum_P p_P\,\E_{z\in H^n}
+                            \overline{T_z^P(x)}T_z^P(y).
+\end{equation}
+In the sum all labels are independent uniform.
+If present, the remaining normalized positive kernel
+$Q^{\rm rem}$ is the permutation average at each size of one
+ordered consistent family $Q^{\rm ord}$. The entries of
+$Q^{\rm ord}$ vanish
+whenever the two words differ at the first loop. In particular
+the normalized matrices $2^{-s_n}Q^{\rm ord}_n$ and their
+transposes meet the ordered hypothesis of
+Proposition~\ref{pgd:zero}, on every suffix.
+\end{lemma}
+
+\begin{proof}
+Fix a target order $m_0\ge2$ and tolerance $\epsilon=1/m_0$.
+Use a list of scales $N_1,\ldots,N_R$ of length to be chosen.
+Each increasing sublist specifies a random block layout with
+independent uniform lengths in the indicated $[N_i,2N_i]$.
+Take an original sign table on the total number of physical
+sites and put the logical bit on every physical orbit with that
+set of incident blocks. Average this random table law over the
+lengths. We also form the corresponding averaged pullbacks of
+each component kernel separately. At this stage restriction to
+a sublist with the common prescribed logical exterior gives
+exactly its own pullback, for the entire table law and for
+each component kernel. Indeed at fixed lengths this is one
+common physical exterior off the union of the retained blocks.
+The retained lengths have the stated marginal.
+
+We choose the finite list of scales so as to have both
+properties below on \emph{every} increasing nonempty sublist
+of size at most $m_0$.
+\begin{enumerate}
+\item For the weighted sum of nonzero components, every
+entry of the pullback is within $3\epsilon$ of the corresponding
+sum on the right of \eqref{pw5:chartlaw}.
+\item On the normalized zero component, if present, every
+entry with different first loop bits has modulus at most
+$\epsilon$.
+\end{enumerate}
+For the first property take a finite list of components with
+remaining nonzero weight less than $\epsilon$.
+The joint uniform label limit of
+\cite[Corollary 14.9]{R38} applies when the minimum
+scale tends to infinity, for each of the finitely many sizes
+and entries. Indeed independent lengths give joint
+F{\o}lner laws, and the pullback of the quadratic is given by
+the sums of labels on the blocks. Choose a common lower bound
+for the scales giving error at most $\epsilon$ on the list.
+For the second property choose the scales backwards, imposing
+also that lower bound and $N_i>2N_{i+1}$ when applicable.
+At step $i$ the sublists starting with $i$ have fixed later
+scales. Lemma~\ref{pgd:dephase} gives all required comparisons,
+paying the fixed factor $2^{s_j}$ to remove matrix normalization
+at size $j$. Only finitely many choices of later sublist and
+of words are tested, and the previously selected sublists
+are unchanged. This verifies both properties even for sublists
+that will be retained only after the next selection.
+
+Color each $j$-element sublist, $1\le j\le m_0$, by all
+probabilities of the pulled-back sign table, and all real
+and imaginary parts of the normalized zero-component kernel
+when present, rounding every quantity in intervals of length
+$\epsilon$. These tests depend on $j,\epsilon$ with
+a color bound independent of $R$ and of all scales.
+Choose $R$ large enough by the finite Ramsey theorem to find
+$m_0$ indices whose sublists at each such size have a common
+color for that size. For completeness the finite assertion
+follows by induction on the subset size $j$, starting with
+the pigeonhole principle. Given a required final length $b$
+and $c$ colors at size $j>1$, plan an intermediate list of
+length $t$ sufficient at size $j-1$ for $b,c$.
+After each choice of the next point of this list freeze the
+color of each newly formed $(j-1)$-subset followed by any
+future point, thinning the remaining pool successively.
+There are at most $2^t$ such freezes per choice, each
+retaining at least a $1/c$ fraction. Starting with a pool
+sufficient for $t$ choices and at least one site left at
+the end is a finite bound, obtained by iterating
+$u\mapsto 1+c^{2^t}u$ from one for $t$ steps. The induced colors
+on $(j-1)$-sets give the desired conclusion. Composing these
+finite bounds gives homogeneity simultaneously at all listed
+sizes.
+
+Use the first $j$ of these $m_0$ indices to specify the
+size-$j$ law and zero-component kernel.
+Restriction from a larger selected size by any increasing
+injection has the exact data of its sublist, hence differs
+from the chosen size-$j$ data by at most $\epsilon$ per real
+coordinate. This includes every prescribed common exterior
+simultaneously. Take coordinatewise limits along a subsequence
+as $m_0$ tends to infinity. Every fixed table restriction is
+a finite sum, so these limits are ordered coherent and have
+covariance \eqref{pw5:chartlaw} before permutation averaging.
+The zero component has the ordered consistency and exact
+first-loop vanishing because these were tested on every
+relevant sublist. Its normalized matrix on the last sites is
+the partial trace over all omitted bits, by averaging common
+exteriors. This is the assertion needed for all suffixes.
+
+Finally permute sites uniformly at each size. The induced
+relative order on any retained sites is uniform. Thus the
+averaged sign laws are coherent even for unordered injections,
+and similarly for the zero component. The nonzero terms in
+\eqref{pw5:chartlaw} are already exchangeable. We do not
+require the first-loop identity after permutation, and only
+use permutation-invariant statistics when applying it to
+the ordered kernels.
+\end{proof}
+
+In the numerical interpretation the setup of
+\cite[\S0]{R37} allows one countably indexed table of the
+original laws, limiting kernels, and finite cylinder tests.
+An increasing sublist and any prescribed entry have number
+indices. For fixed $\epsilon$ and finite $R$ the two tests
+in the proof are conditions on these entries.
+After taking a finite component cutoff they need no test of
+a variable iterated limit. One can impose strict rational
+tolerances by first decreasing the errors, and select by a
+number search at each backward step. The Ramsey construction
+uses induction on integers and finite lists. Choosing intervals
+for rounding uses finitely many comparisons or a deterministic
+rational mesh with a slightly finer spacing. The final diagonal
+subsequence is the compact-table selection of \cite[\S0]{R37}
+for these same number-indexed constraints. Thus the need for
+an entire coherent family at once causes no iteration of
+choices of laws through a variable number of levels.
+
+\subsection{Reading the component masses}
+
+All following table expectations use the new coherent family
+of Lemma~\ref{pw5:charts}. In the orthonormal point basis of
+$L^2(W_n)$ a wave has coordinates $2^{-s_n/2}T_z^P(x)$.
+For any subspace with projection $R$, the expected squared
+norm of the projected $s-m$ divided by $v$ equals the trace
+of $R$ against $2^{-s_n}$ times the transpose of the
+normalized covariance. This follows by expanding the norm,
+since the kernel convention in \eqref{pw5:chartlaw} puts
+the conjugate on its first argument. Thus a fixed nonzero
+component contributes the average of $\|R T_z^P\|_2^2$ with
+uniform independent labels. We refer to these expected
+squared norms for $s-m$, before dividing by $v$, as energies.
+
+For binary Walsh characters identify a mask with the quadratic
+function $q$ of $w\in\mathbb F_2^n$ obtained by evaluating
+its exponent on $ww^{\mathsf T}$. This is a bijection by
+\cite[Lemma 1.1]{R38}. The function has $q(0)=0$ and
+is written in its multilinear form. Use the following sets of masks, with $q_U$ and $q_C$
+computed over $\mathbb F_2$.
+\[
+\begin{array}{cl}
+\mathcal F & q_U=1+\ind_{U^\perp},\quad
+                 U\le(\mathbb F_2^n)^*,\quad\dim U=2,\\
+\mathcal L & q_C\text{ with }\dim C=1
+               \quad\text{(all nonzero linear masks)},\\
+\mathcal D_0 & 0,\\
+\mathcal D_2 & q_U+q_{U'}\text{ with }\dim(U\cap U')=1,\\
+\mathcal D_4 & q_U+q_{U'}\text{ with }\dim(U\cap U')=0 ,
+\end{array}
+\]
+where $U,U'$ in the last two lines have dimension two.
+The means of $(-1)^q$ over $\mathbb F_2^n$ on these five
+sets in order are $-1/2,0,1,1/2,1/4$, by counting the
+intersections of annihilators. The sets are disjoint.
+Write
+\[
+ P_-(x)=\frac{1-\ind_{\{0\}}(x)}2
+          \quad(x\in\mathbb F_2^2),\qquad
+ P_5(y)=2y^2/5\quad(y\in\mathbb F_5).
+\]
+These are normalized quadratics into $\Q/\Z$. Both are
+nondegenerate, by their polar matrices. Use $p_-=p_{P_-}$
+and $p_5=p_{P_5}$.
+
+\begin{lemma}\label{pw5:energies}
+For a fixed $(H,P)$ the energy of $\Pi_{P,n}$ tends to
+$v p_P$. This remains true for any sublist of the good
+orbits containing a uniform independent label list with
+probability tending to one. In particular for $P_5$ the
+threshold on the number of nonzero positions can be any fixed
+fraction of $n$ strictly between zero and $(4/5)n$, in place
+of $n^{3/4}$.
+
+The energy of the full Walsh set $\mathcal F$ tends to $v p_-$,
+and its portion outside the good waves for $P_-$ tends to zero.
+The energy of $\mathcal L$ has upper limit at most $v p_0$.
+For $j=0,2,4$ the energy of $\mathcal D_j$ has upper limit
+at most $v$ times the total mass of the components with real
+\emph{sign-valued} quadratic phases and respective mean
+$1,1/2,1/4$.
+\end{lemma}
+
+\begin{proof}
+First consider good waves. On the component for $(H,P)$,
+the sampled list has the stated inclusion probability by
+hypothesis, and in the full case by the variance estimate
+for the counts outside each of finitely many proper subgroups.
+It therefore projects with expected squared norm tending to one.
+On any other fixed component the sampled list is good for
+its own group with probability tending to one. On that event
+the norm of its projection tends uniformly to zero by
+Lemma~\ref{pw5:rows}. For $p_0$ use Proposition~\ref{pgd:zero}
+on the ordered family. The full good span is invariant under
+site permutations, so its trace is unchanged on averaging the
+order. Projection onto a sublist has no larger trace against
+a positive matrix. This proves the first assertion by truncating
+the countable mixture and using the bound one for every trace.
+
+For $\mathcal F$, a list spanning $\mathbb F_2^2$ gives
+exactly a mask $q_U$ by mapping the coordinate vectors to the
+labels and taking the two rows of the resulting map. In
+particular the good span for $P_-$ is contained in this
+projection. To prove the remaining claims we compare general
+Walsh masks to the components.
+
+On each nonzero part the Walsh probability is generated by
+independent signs given the uniform labels, with expectations
+$\Rea\ee(P(z_i))$ on loops and $\Rea\ee(B(z_i,z_j))$ on pairs.
+Indeed the coefficient of frequency $c=0,1$ of a one-bit
+unit phase $w$ has squared modulus $|1+(-1)^c w|^2/4$.
+Every mask in the five sets is a quadratic of at most four
+binary linear forms, with a fixed such expression per set.
+There are at most $5\cdot16^n$ choices. A pair of sites
+with equal columns in this expression has pair coefficient
+zero by alternation of the binary polar.
+
+If any polar phase is nonreal, then with probability tending
+to one a positive proportion of all pairs have those labels,
+including the case of a repeated label. Each of their binary
+coefficient signs has maximum point mass bounded away from one.
+Thus the probability of any single mask conditional on such
+lists is at most $\theta^{n^2}$ for some fixed $\theta<1$,
+which suffices after summing over the five sets.
+For real polar phases with $\ee(B(z,z))=-1$ at some label,
+more than sixteen occurrences of that label already preclude
+all five sets, again excluding them with probability tending to
+one. Otherwise the polar is real and alternating in phase.
+Nondegeneracy gives $2H=0$ and then $2P(z)=0$ by evaluation
+at $2z$. The phase is a sign and the list gives a deterministic
+mask. With probability tending to one the list spans $H$,
+and then its mask sign has mean exactly the component mean,
+by the surjection from $\mathbb F_2^n$ onto $H$.
+This excludes $\mathcal L$ and gives the asserted tests
+for $\mathcal D_j$. The mean $-1/2$ forces the isometry class
+$P_-$ by \cite[Theorem 13.1]{R38}, since the polar is
+nondegenerate.
+
+For the zero component only $\mathcal L$ needs to be allowed.
+Here are details for the other four sets using the ordered
+family. The Fourier probability on masks has masses
+$\E_{x,y}\chi_q(x)\chi_q(y)Q^{\rm ord}_n(x,y)$.
+The sign of its first loop is fair given all the other
+coefficients, by inversion and the vanishing of entries
+differing at that bit. Restriction of this probability to
+the last $n-l$ sites gives the exact smaller distribution, since
+testing a product of their coefficient signs flips only
+retained cells and the omitted common exterior is immaterial.
+This holds at every suffix. Consequently guessing in order
+any first $l$ loops, each from the later mask and its incident
+pairs to later sites, has simultaneous success probability
+$2^{-l}$.
+
+Use the rule from \cite[Lemma 18.4]{R38}. At each site
+take the first binary linear combination of later coordinate
+vectors with the same polar row as the current vector on all
+later sites. Predict the value by evaluating the later mask
+on this combination, using prediction zero if there is none. For the four sets the polar rank is at
+most four, and the value on its radical vanishes since the
+sign mean is nonzero. If the rank is preserved on the last
+$n-l$ sites, those sites span the quotient by the original
+radical. Thus every one of the $l$ predictions is correct, since
+all such representatives differ from the tested vector only
+in this radical.
+Put $b_n$ equal to the expectation of the polar rank capped at
+four. It is nondecreasing by restriction and bounded by four.
+A rank drop relevant to the four sets costs at least one in
+capped rank. Their probability is therefore at most
+$2^{-l}+b_n-b_{n-l}$, tending to at most $2^{-l}$ at fixed
+$l$. Take $l$ arbitrarily large. The sets are permutation
+invariant, so the result persists for $Q^{\rm rem}$.
+This proves all the upper estimates, and the assertion on
+$\mathcal F$ follows by the good lower estimate already proved.
+\end{proof}
+
+\section{A fourth moment estimate for fifth roots}\label{po5:section}
+
+Use $E=\mathbb F_5$. For $k\ge1$ let $x$ be a symmetric $k$
+by $k$ matrix with independent fair binary entries on and above
+the diagonal. The diagonal entries are included. At $z\in E^k$ put
+\[
+          T_z(x)=\ee(2z^{\mathsf T}xz/5),\qquad
+          S_k=\{z\in E^k:|z|\ge k/10\},
+\]
+where $|z|$ counts the nonzero coordinates and
+$\ee(t)=\exp(2\pi\mathrm i t)$. Norms in $x$ are probability
+norms. Norms of coefficient lists are for counting measure.
+In particular any list of vectors in which every symbol has
+frequency at least $1/10$ is admitted.
+
+\begin{theorem}\label{po5:synthesis}
+For $k\ge2^{36}$ and arbitrary complex coefficients,
+\begin{equation}\label{po5:fourth}
+ \E_x\left|\sum_{z\in S_k}a_zT_z(x)\right|^4
+       \le 2^{170}\left(\sum_{z\in S_k}|a_z|^2\right)^2 .
+\end{equation}
+If at most one representative of each pair $\{z,-z\}$ has
+a nonzero coefficient, then also
+\begin{equation}\label{po5:second}
+ \left|\E_x\left|\sum_{z\in S_k}a_zT_z(x)\right|^2
+                       -\sum_{z\in S_k}|a_z|^2\right|
+       \le \delta_k\sum_{z\in S_k}|a_z|^2 ,
+ \qquad \delta_k=16k\,2^{-k/320}<1/2 .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{po5:projection}
+With this range of $k$, let $t$ be the orthogonal projection
+of a function of $x$ onto the span of any subset of the
+$T_z$, $z\in S_k$. Then
+\[
+                    \E |t|^4\le 2^{172}(\E|t|^2)^2 .
+\]
+If the input has second moment at most one, this is at most
+$2^{172}\E |t|^2$. For a real input, the projection is real
+when the span is closed under conjugation. In particular this
+holds for the list with each of the five symbol counts at least
+$k/10$.
+\end{corollary}
+\begin{proof}
+Since $T_z=T_{-z}$ we may discard duplicate representatives.
+Apply \eqref{po5:second} to the resulting expansion of $t$,
+then \eqref{po5:fourth}. Orthogonal projection decreases the
+second moment. Conjugation sends $T_z$ to $T_{2z}$.
+\end{proof}
+
+\subsection{Counting nonzero entries}
+
+For two vectors $u,v\in E^s$ let $N(u,v)$ count $i\le j$
+with $u_i v_j+v_i u_j\ne0$. Write $t=|u|$, $d=|v|$.
+Then
+\begin{equation}\label{po5:count}
+                         N(u,v)\ge td/4 .
+\end{equation}
+Indeed among the $td$ ordered positions with $u_i v_j\ne0$,
+cancellation requires that both indices belong to the intersection
+of the supports. If the intersection has size $h$, the ratios
+$v_i/u_i$ there must be opposite for cancellation. This occurs
+on at most $h^2/2$ ordered pairs by grouping the ratios in
+opposite pairs and using $2ab\le(a+b)^2/2$. This leaves at
+least $td-h^2/2\ge td/2$ nonzero ordered positions. Each
+upper triangular index accounts for at most two.
+
+A nonzero coefficient at an independent bit in a phase with
+denominator five costs a factor at most
+\[
+             \cos(\pi/5)=(1+\sqrt5)/4<5/6<2^{-1/4}
+\]
+in the absolute expectation. The cosine formula follows by summing
+the five roots of unity and solving the quadratic for
+$2\cos(2\pi/5)$, then using the positive half-angle.
+Every entry of $zz^{\mathsf T}-yy^{\mathsf T}$ that is nonzero
+on or above the diagonal gives such a cost for $T_z\overline{T_y}$,
+since the off-diagonal multiplier four and diagonal multiplier
+two are units. Apply \eqref{po5:count} to $u=z-y,v=z+y$.
+Their symmetric product is twice the matrix just considered.
+The larger support size is at least $|z|/2\ge k/20$.
+Thus, with $j=\min(|z-y|,|z+y|)$,
+\begin{equation}\label{po5:near}
+       \big|\E T_z\overline{T_y}\big|\le2^{-kj/320}.
+\end{equation}
+In a list without duplicates there are at most
+$2\binom kj4^j$ possible $y$ at distance $j>0$.
+Since $4k2^{-k/320}<1/64$, summing a geometric progression
+shows that each row sum off the diagonal is at most $\delta_k$.
+The numerical comparison follows already from
+\begin{equation}\label{po5:scale}
+                  2^{k/40000}>1250 k\qquad(k\ge2^{36}).
+\end{equation}
+In fact $2^j>1250\cdot40000(j+1)$ for $j\ge40$ by induction,
+so use $j=\lfloor k/40000\rfloor$. Applying
+$2|a_z a_y|\le|a_z|^2+|a_y|^2$ proves \eqref{po5:second}.
+
+\subsection{A weighted rectangle sum}
+
+We will contract nonnegative functions of four vector arguments
+against a nonnegative array. The required bound is always a
+constant times the product of the four counting $\ell^2$ norms.
+Such bounds multiply over separate sets of coordinates when
+the array factors over those sets, even if the four functions
+do not factor. Indeed fix all indices outside the first set,
+apply the first bound to the restricted functions and then use
+the second bound on their four norms as functions of the
+remaining indices. Each iterated norm is the full norm.
+
+\begin{lemma}\label{po5:rectangle}
+For four nonnegative functions $f_i$ on $E^s$ we have
+\[
+ \sum_{z,u,v\in E^s}2^{-|u||v|/16}
+ f_1(z)f_2(z+u+v)f_3(z+u)f_4(z+v)
+                 \ \le\ 2^{157}\prod_{i=1}^4\|f_i\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+By symmetry of the estimate it suffices to bound the sum
+with $t=|u|\le d=|v|$ and double that bound. At $t=0$
+sum over $z,z+v$ independently. Cauchy--Schwarz in each
+gives constant one.
+
+Fix $1\le t\le d$. Independently put each coordinate in A
+with probability $t/(t+d)$ and put the others in B.
+Require $\operatorname{supp}(u)\subseteq{\rm A}$ and
+$\operatorname{supp}(v)\setminus\operatorname{supp}(u)
+\subseteq{\rm B}$. The probability for any such given rectangle
+to meet the requirements is at least
+\[
+      \left(\frac{t}{t+d}\right)^t
+      \left(\frac d{t+d}\right)^d
+             \ge [3(1+d/t)]^{-t},
+\]
+using $(1+t/d)^d\le\exp(t)<3^t$.
+
+For a fixed split keep the requirements, but drop the
+constraint on $|v|$. On B we have $u=0$, with constant one.
+On A we have $|u|=t$ and $v$ supported on $\operatorname{supp}(u)$.
+Cauchy--Schwarz pairs the first and third functions against
+the fourth and second. Indeed
+\[
+ \sum_{z,u,v} f_1(z)^2 f_3(z+u)^2
+ \le 5^t\|f_1\|_2^2\|f_3\|_2^2
+\]
+on A, because for given $z,z+u$ there are at most $5^t$
+choices for $v$. The same holds on the other side by
+starting from $z+v,z+u+v$. Thus the A bound is $5^t$.
+Multiplying, averaging over the split and paying the reciprocal
+probability bounds the constant at $t,d$ by
+\[
+                  [15(1+d/t)]^t\,2^{-td/16}.
+\]
+
+Here are explicit sums. For $1\le t\le16$ use
+$1+y\le 32\cdot 2^{y/32}$ for $y\ge1$.
+For $y\le31$ this is immediate, then up to 32 use
+$2^{31/32}>\sqrt2$, and above 32 use $1+x\le2^x$ for $x\ge1$.
+The latter follows by convexity or by the derivative at one.
+The logarithm to base two of the last bound on the constant
+is therefore at most $9t+d/32-td/16\le144-d/32$.
+This range costs at most $16\cdot64\cdot 2^{144}=2^{154}$.
+For $t\ge17$ use $1+d/t\le2^{d/t}$. The logarithm is at most
+\[
+            5t-t^2/16-(d-t)/16.
+\]
+The first two terms are at most 100 and for $t\ge96$ at
+most $-t$. Summing over $d-t$ costs at most 32, so this
+whole range costs less than $2^{113}$. These are upper
+bounds for finite sums, obtained by grouping in runs of
+32 or 16. Adding one and doubling proves the lemma.
+\end{proof}
+
+\subsection{Reduction to totally isotropic lines and planes}
+
+\begin{proof}[Proof of \eqref{po5:fourth}]
+Normalize $\sum|a_z|^2=1$, discarding the trivial zero case,
+and put $f(z)=|a_z|$ on $S_k$ and zero elsewhere. In the
+fourth moment expansion form a row
+$r_i=(z_{1i},z_{2i},z_{3i},z_{4i})\in E^4$ at each site,
+taking the final two phases conjugated. Give $E^4$ the
+symmetric form
+\[
+         \beta(y,z)=y_1 z_1+y_2 z_2-y_3 z_3-y_4 z_4.
+\]
+The absolute contribution is at most
+\[
+       \left(\prod_{j=1}^4 f(z_j)\right)2^{-N/4},
+       \qquad N=\#\{i\le i':\beta(r_i,r_{i'})\ne0\}.
+\]
+This follows from the independent bits exactly as for
+\eqref{po5:near}.
+
+Call a row type frequent if it occurs at least $k/10000$
+times, and let $L$ be the span of the frequent types.
+On every tuple with nonzero contribution, each of the four
+coordinate maps is nonzero on $L$. Indeed the total length of
+all infrequent types is at most $625k/10000<k/10$.
+If $\beta$ is nonzero on $L\times L$, two frequent types pair
+nontrivially, possibly the same type. Thus $N\ge(k/10000)^2/2$
+including diagonal entries. There are at most $5^{4k}$ tuples,
+and $f\le1$, so these together cost at most one by $k\ge2^{36}$.
+
+Otherwise $L\subseteq L^\perp$, so $1\le\dim L\le2$ by
+nondegeneracy. Fix this $L$ and the set of $m$ positions with
+row outside $L^\perp$. Each such row pairs nontrivially with
+at least one frequent type, hence with at least $k/10000$
+positions inside $L^\perp$. These give at least $mk/10000$
+distinct unordered pairs, disjoint from the internal count
+on the other $k-m$ sites. With this cost retained we may now
+drop the frequency conditions and sum freely on $L^\perp$
+on those other sites, keeping the internal cost there.
+On the $m$ positions take the trivial bound $625^m$ on
+the four-function contraction by counting all rows and
+bounding each function by its norm. By the product observation
+above, after summing over position sets the total multiplying
+factor for each fixed $L$ is at most
+\[
+     \sum_{m=0}^k\binom km625^m\,2^{-mk/40000}
+               \le 2
+\]
+by \eqref{po5:scale} and the geometric series. In particular
+this estimate accounts for the entire exceptional set before
+applying the remaining bound.
+
+For $\dim L=2$ we have $L^\perp=L$. Choose two independent
+coordinate maps on this plane. The two complementary coordinates
+also form a basis of the dual plane. Indeed, if a vector in $L$
+has zero complementary coordinates, orthogonality to all $L$
+forces its first chosen pair to vanish since that pair ranges
+freely on $L$. Thus on the product of copies of $L$ both
+coordinate pairs parametrize the rows bijectively. Cauchy--Schwarz
+between them gives constant one.
+
+For $\dim L=1$ choose its generator $p$, with all four entries
+nonzero. Rescale the $j$-th column by $p_j^{-1}$, carrying
+along its function. The four diagonal coefficients of $\beta$
+in the new variables are $p_1^2,p_2^2,-p_3^2,-p_4^2$. They
+are all $1$ or $-1$ and sum to zero in $E$. Thus exactly
+two are positive ones and two negative ones. Permute the
+columns to put them in that order. These operations preserve
+all four norms up to permutation. Now $L$ is the span of the
+all-ones vector and the rows in $L^\perp$ have precisely the form
+\[
+                      (z,z+u+v,z+u,z+v).
+\]
+The pairing of two such rows is $uv'+vu'$. By \eqref{po5:count},
+on these positions the internal cost is bounded by
+$2^{-|u||v|/16}$, now reading $z,u,v$ as vectors. Apply
+Lemma~\ref{po5:rectangle} to obtain the bound $2^{157}$.
+
+There are at most 625 lines and $625^2$ planes, by listing
+generators. The total is bounded by
+$1+2(625^2+625\cdot2^{157})<2^{170}$. This proves the claim.
+\end{proof}
+
+All bounds use finite sums. The fractional powers in the
+comparisons may be checked by clearing denominators in the
+exponents. In particular the statement does not require an
+asymptotic independence assumption on the phases. The support
+restriction matters. Taking all k coordinate vectors with
+coefficients $1/\sqrt k$, the mean of the sum has magnitude
+$\sqrt k\,|1+\ee(2/5)|/2$, which grows without bound.
+
+\section{Asymptotic fourth moments when nearby labels have small mass}
+\label{po5:sparse-section}
+
+We keep the notation and hypotheses of Theorem~\ref{po5:synthesis}
+and choose at most one representative of each pair $\{z,-z\}$
+for the nonzero coefficients. Write
+\[
+ \begin{split}
+ M&=\sum_z|a_z|^2,\qquad
+ d_*(z,y)=\min_{c\in E^\times}|z-cy|,\qquad
+ \mathcal P_J=\{(z,y): 1\le d_*(z,y)\le J\},\\
+ P_J&=\sum_{(z,y)\in\mathcal P_J}|a_z|^2|a_y|^2 .
+ \end{split}
+\]
+Here and below coefficients are zero off the chosen list.
+For integers $1\le J<k/10$ and $D\ge1$ put
+\begin{equation}\label{po5:error}
+ E_{J,D}=2^{180}
+ \left((k2^{-k/40000}+2^{-D/32})M^2
+       +2^{2D}M\sqrt{P_J+2^{-J}M^2}\right).
+\end{equation}
+The letter $D$ here denotes an independent cutoff.
+
+\begin{theorem}\label{po5:sharp}
+One has
+\begin{equation}\label{po5:sharpbound}
+        \E_x\left|\sum_z a_z T_z(x)\right|^4
+                   \le 3M^2+E_{J,D}.
+\end{equation}
+For arbitrary complex $b_{z,y}$ supported on $\mathcal P_J$
+and satisfying $|b_{z,y}|\le |a_z a_y|$ one has
+\begin{equation}\label{po5:sparse}
+       \E_x\left|\sum_{z,y} b_{z,y}T_z(x)T_y(x)\right|^2
+                   \le 2P_J+E_{J,D}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the rows and form $\beta$ in the proof of
+Theorem~\ref{po5:synthesis}. Call a tuple exact if its
+matrix $(\beta(r_i,r_j))_{i,j}$ vanishes. We first bound
+the exact contribution using nonnegative coefficients
+$f(z)=|a_z|$.
+
+The exact tuples satisfy at least one of the following pairings
+of their four columns, with an independent sign at each equality.
+\[
+ \begin{array}{ll}
+    z_3=\pm z_1,& z_4=\pm z_2,\\
+    z_4=\pm z_1,& z_3=\pm z_2,\\
+    z_2=\pm2z_1,& z_4=\pm2z_3 .
+ \end{array}
+\]
+Indeed the row span is totally isotropic. If its projection
+to the first two coordinates has dimension two, it is the
+graph of an isometry of $x^2+y^2$. The vectors of norm one
+are just the four signed coordinate vectors over $E$, so the
+isometry is a signed permutation. Otherwise the first projection
+has dimension one, since all columns in use are nonzero.
+If the first projection is an isotropic line, so is the
+second, giving the third pairing. If it is nonisotropic, the
+second projection cannot have dimension two, for then the
+isometry argument with reversed roles would apply. The row
+span is a line since equality of the nonzero norms on the two
+projected lines forces the map to the first line to be injective.
+On any generator the four entries are nonzero, so each square
+is $1$ or $-1$. Equality of the two nonzero sums of two squares
+implies they are the same sign throughout. This gives the first
+pairing.
+
+In either of the first two pairings the second pair of labels
+is determined by the first because we use single representatives.
+Each pairing contributes at most $M^2$, or at most $P_J$
+in \eqref{po5:sparse}. The third contributes at most $M^2$
+by Cauchy--Schwarz, since $[z]\mapsto[2z]$ is a permutation
+of the classes modulo sign. It contributes zero in
+\eqref{po5:sparse}, which excludes proportional pairs.
+Overlaps of these bounds only increase the estimate.
+
+For all other tuples we bound even the sum of the absolute
+contributions in the unrestricted fourth moment. In particular
+the same bound works for \eqref{po5:sparse}. Follow the
+decomposition in the proof of Theorem~\ref{po5:synthesis}.
+When the frequent span is not totally isotropic the cost is
+at most $2^{-k}M^2$, since $5^{4k}\le2^{10k}$ and
+$k^2/(8\cdot10^8)\ge11k$. For an isotropic frequent span,
+the total cost with at least one row outside its orthogonal
+is at most
+\[
+ (625^2+625\cdot2^{157})\cdot
+           1250 k\,2^{-k/40000}\,M^2.
+\]
+Indeed discard the constant term of the geometric majorant
+after \eqref{po5:scale}. If every row is in the orthogonal,
+the plane case is exact.
+
+In the line case, normalize as before to write the columns
+as $z,z+u+v,z+u,z+v$ with four rescaled functions.
+Nonexact tuples require $u\ne0$ and $v\ne0$. First bound those
+with $\max(|u|,|v|)>D$. At fixed $d=\max(|u|,|v|)$ and
+$t=\min(|u|,|v|)>0$, the proof of Lemma~\ref{po5:rectangle}
+bounds the contribution in either order by
+$[15(1+d/t)]^t2^{-td/16}M^2$.
+For $t\le16$ the base-two logarithm of the factor is at most
+$144-d/32$. For $t\ge17$, after adding $d/32$ it is at most
+\[
+       4t+d-td/16+d/32
+             \le (5+1/32)t-t^2/16 ,
+\]
+since the coefficient of $d$ is negative. The last expression
+is below 102, and at most $-t$ for $t\ge100$.
+Summing over $t$, over $d>D$ and over both orders therefore
+costs at most $2^{156-D/32}M^2$ per line.
+
+It remains to handle the two directions of size at most $D$.
+Use the scalar-invariant majorant
+\[
+        \mu(z)=\sum_{c\in E^\times} f(cz)^2 ,
+                    \qquad \sum_z\mu(z)=4M.
+\]
+After any normalization used for the four columns, every
+input function is bounded by $\sqrt{\mu}$. Take a uniformly
+random bipartition $\mathrm A,\mathrm B$ of the sites by independent
+fair bits. The probability that the supports of $u,v$ both
+lie in A is at least $2^{-2D}$. Restrict to this event and
+pay the reciprocal lower bound by nonnegativity. On B all
+four columns are a common vector $w$. Put
+\[
+  m_w=\sum_{z_{\rm B}=w}\mu(z),\qquad
+  H_w=\max_{z_{\rm B}=w}\mu(z).
+\]
+Choose a maximizer in each fiber. At least one of the four
+columns differs from the chosen vector, since the four
+columns are not identical. On A use Lemma~\ref{po5:rectangle}
+four times, once for each position where we impose this
+difference, dropping the other support restrictions.
+The norm for this position is $\sqrt{m_w-H_w}$ and the
+other norms are $\sqrt{m_w}$. For each split the bound before
+paying for the split is at most
+\[
+  4\cdot2^{157}\sum_w\sqrt{m_w-H_w}\,m_w^{3/2}
+   \le 4\cdot2^{157}\cdot4M
+       \left(\sum_w m_w^2-\sum_z\mu(z)^2\right)^{1/2}.
+\]
+Indeed $\sum_w m_w^2\le(4M)^2$ and
+$\sum_w H_wm_w\ge\sum_z\mu(z)^2$.
+
+Averaging, the mean of the expression under the square root is
+\[
+    \sum_{z\ne y}\mu(z)\mu(y)2^{-|z-y|}
+                    \le 16\big(P_J+2^{-J}M^2\big).
+\]
+For the part $1\le|z-y|\le J$ note that $z,y$ cannot be
+proportional on the support of $\mu$, since then
+$|z-y|=|z|\ge k/10$ for distinct vectors. Every scaling of
+this pair therefore belongs to $\mathcal P_J$, and there
+are sixteen possible scalings. The other part follows by
+summing all masses. Cauchy--Schwarz in the choice of the split
+now bounds these small directions for each line by
+$2^{163+2D}M\sqrt{P_J+2^{-J}M^2}$.
+There are at most 625 lines. All nonexact costs combined
+are bounded by \eqref{po5:error}. This proves both estimates.
+\end{proof}
+
+In particular for random coefficients independent of the word,
+suppose $\E M^2$ is bounded, $J\to\infty$ in range and
+$\E P_J\to0$. The error has mean tending to zero by first
+taking a large fixed $D$ and then taking $k$ large.
+Indeed the mixed term is bounded by Cauchy--Schwarz using
+$\E M^2$ and $\E P_J+2^{-J}\E M^2$. This gives the fourth
+moment upper bound $3\E M^2+o(1)$ and vanishing squared norm
+in \eqref{po5:sparse}. For a projection, \eqref{po5:second}
+allows replacement of $M^2$ by the square of its second moment
+conditional on its input. If the second column in the sparse
+sum is conjugated, replace $y$ by the representative of $2y$
+and permute the second coefficient list accordingly. This gives
+the same estimate when the coefficient magnitudes are invariant
+under this permutation, as for the unique expansion of a real
+projection onto a conjugation-stable span.
+
+\begin{proposition}\label{prf:sharp}
+The coefficient three in the asymptotic fourth moment bound
+is optimal for synthesis, even for real sums with all five
+symbol counts of each label at least $k/10$ and $P_J=0$
+for all $J<k/10$.
+\end{proposition}
+
+\begin{proof}
+Take $b=5^r\le k<5b$. Use $\lfloor k/b\rfloor$ copies of the
+list of all vectors of $E^r$, padded by zeros to length $k$.
+Choose one nonzero linear form per line in the dual space.
+Let $z_1,\ldots,z_m$ be their evaluation vectors, where
+$m=(b-1)/4$. Each nonzero form takes each value on a fifth
+of every complete copy, and complete copies occupy at least
+half the positions. For $i\ne j$ the same holds for
+$z_i-cz_j$ with any $c\ne0$, so $d_*(z_i,z_j)\ge 2k/5$.
+Use the $2m$ labels $z_i,2z_i$. On a single line these give
+two different classes modulo sign and two conjugate waves.
+Thus $P_J=0$ in the stated range.
+
+Write $Y_i=(T_{z_i}+T_{2z_i})/\sqrt{2m}$ and use independent
+fair signs $\sigma_i$ in $Y=\sum_i\sigma_iY_i$. We have
+$M=1$, and $\E_{x,\sigma}Y^2\ge1-\delta_k$ by
+\eqref{po5:second}. The $Y_i$ are real and bounded by
+$\sqrt{2/m}$ in absolute value. Expanding and retaining
+only even multiplicities gives
+\[
+ \E_{x,\sigma}Y^4
+   =3\E_x\Big(\sum_iY_i^2\Big)^2-2\sum_i\E_x Y_i^4
+   \ \ge\ 3(1-\delta_k)^2-8/m .
+\]
+Some fixed signs attain at least this value. One can enumerate
+the sign choices and maximize the fourth moment by comparing
+real algebraic numbers. As $k$ grows, $m$ tends to infinity
+and $\delta_k$ tends to zero. Taking $J=\lfloor k/20\rfloor$
+in Theorem~\ref{po5:sharp} proves the assertion.
+\end{proof}
+
+This example concerns arbitrary coefficients. It does not give
+sign tables with the consistency required below.
+
+\section{Near coincidences of spectral labels}\label{pw5:coincidences}
+
+Here use the coherent sign table laws of Lemma~\ref{pw5:charts}
+after permutation averaging. Write $E=\mathbb F_5$ and
+$T_z=T_z^{P_5}$ as in Theorem~\ref{po5:synthesis}.
+The automorphisms for $P_5$ are the two signs.
+Take one representative per sign pair in
+$S_n=\{z\in E^n:|z|\ge n/10\}$, where $|z|$ denotes
+the number of nonzero entries. For each table put
+\[
+ c_z=\ml T_z,s\mr,\qquad
+ t=\sum_{[z]\in S_n/\{\pm1\}}c_zT_z,\qquad
+ B_s=\sum_{[z]\in S_n/\{\pm1\}}|c_z|^2 .
+\]
+We use the formula for $c_z$ also at any other label, so
+$c_{-z}=c_z$ and $c_{2z}=\bar c_z$. Thus $t$ is real.
+Let
+\begin{equation}\label{pw5:collisionstat}
+ I(n)=\E_s\sum_{[z]\in S_n/\{\pm1\}}|c_z|^4.
+\end{equation}
+By Lemma~\ref{pw5:rows} both $B_s$ and $I(n)$ are at most
+$1+o(1)$, uniformly in the input for the first estimate.
+Also $\E_s B_s\to v p_5$, and
+\begin{equation}\label{pw5:margin}
+       \E_s\sum_{[z]:\,n/10\le |z|<n/5}|c_z|^2\longrightarrow0 .
+\end{equation}
+Indeed the two cutoffs in Lemma~\ref{pw5:energies} give the
+same limiting projected energy, and we can replace
+$s-m$ by $s$ in those tests. The constant is the good wave
+for the trivial group, so its contribution vanishes by
+Lemma~\ref{pw5:rows}.
+
+\begin{lemma}\label{pw5:collision}
+Let $J=\lceil n^{3/4}\rceil$ and
+$d_*(z,y)=\min_{a\in E^\times}|z-ay|$.
+Along any sequence of $n$ tending to infinity for which
+$I(n)\to\limsup_{j\to\infty} I(j)$ we have
+\[
+       \E_s\!\!\sum_{\substack{[z],[y]\in S_n/\{\pm1\}\\
+                            1\le d_*(z,y)\le J}}
+                   |c_z|^2 |c_y|^2\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $k=\lfloor n^{1/8}\rfloor$ sites uniformly without
+replacement, independently of the table. Denote their set by
+$K$. Relabel to list these sites first. Given a common
+exterior $X$ on all omitted bits, let $s_X$ be the table
+induced on the retained sites. For $u\in S_k$ put
+$F_u(X)=\ml T_u,s_X\mr$ and factor
+\[
+                  T_{(u,d)}(x,X)=T_u(x)V_{u,d}(X)
+                             \quad(d\in E^{n-k}).
+\]
+For fixed $u$ the Gram matrix of the $V_{u,d}$ on uniform
+exteriors has off-diagonal absolute row sums $o(1)$.
+In fact a difference at one omitted site changes the phase at
+every crossing to a nonzero entry of $u$, giving at least
+$k/10$ changes per site where $d$ differs. The scalar cost
+per change is at most $\theta=\cos(\pi/5)<1$. Thus the sum
+in any row is bounded off the diagonal by
+\[
+              (1+4\theta^{k/10})^{n-k}-1=o(1).
+\]
+This bound holds for all omitted lists at once. By the Gram
+bound and Cauchy--Schwarz,
+\[
+ \E_X |F_u(X)|^4 \ \ge\ (\E_X |F_u(X)|^2)^2
+          \ \ge\ (1-o(1))
+                     \bigg(\sum_d |c_{(u,d)}|^2\bigg)^2 ,
+\]
+since $\ml V_{u,d},F_u\mr=c_{(u,d)}$.
+Sum over one representative of each sign pair in $S_k$ and
+average in $s,K$. The left side is $I(k)$ by coherence of the
+\emph{whole} table law at each common prescription $X$.
+On the right we can discard all terms with full lists outside
+$S_n$. Each surviving full sign class contributes once when
+its restriction belongs to $S_k$, since a single sign puts
+that restriction at the prescribed representative.
+
+The diagonal terms of the resulting square contribute at least
+$I(n)-o(1)$ in expectation. Indeed for $|z|\ge n/5$ the
+number of nonzero coordinates retained has mean at least
+$k/5$ and variance at most $k$, by nonpositive covariance of
+the draws without replacement. Thus it reaches $k/10$ with
+probability $1-o(1)$ uniformly. The discarded range has
+negligible contribution by \eqref{pw5:margin}, since each
+$|c_z|\le1$.
+
+Take a pair in the lemma with both weights at least $n/5$.
+Choose $a\ne0$ realizing the distance. With probability
+at least $1-kJ/n=1-o(1)$ the set $K$ misses every difference
+of $z$ from $ay$. With total probability $1-o(1)$ their
+common restriction is also in $S_k$. This yields an off-diagonal
+term for the distinct full classes $[z],[ay]$ since the
+original pair was nonproportional. Its coefficient product is
+unchanged by the scalar, using the conjugation rule for $2$.
+Each ordered pair of output classes has at most two such
+preimages, since the second list was scaled modulo sign. Thus
+the off-diagonal part bounds from below $(1-o(1))/2$ times
+the expected sum in the lemma up to $o(1)$, again by
+\eqref{pw5:margin} and the uniform bound for $B_s$.
+Since $k\to\infty$, the upper limit of $I(k)-I(n)$ on
+the selected sequence is at most zero. This proves the claim.
+\end{proof}
+
+\begin{corollary}\label{pw5:fifth}
+On this sequence, averaging over the table and word,
+\[
+                  \E t^4\le 3\E_s B_s^2+o(1).
+\]
+Moreover in joint $L^2$ we have
+\begin{equation}\label{pw5:tsquare}
+                      t^2=B_s+Y_5+o(1),
+\end{equation}
+where $Y_5$ is real and lies for each table in the span
+of the good waves of $2P_5$ on $E$ and $P_5\oplus P_5$
+on $E^2$. Thus $\E Y_5^2\le2\E_s B_s^2+o(1)$.
+These two parts have means $1/\sqrt5$ and $1/5$ respectively.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{po5:sharp} with $M=B_s$, and
+Lemma~\ref{pw5:collision}. The error in \eqref{po5:error}
+tends to zero in expectation in the sense of first fixing
+the independent cutoff $D$, taking upper limits, then taking
+$D$ large. The square-root term uses Cauchy--Schwarz and
+$B_s\le1+o(1)$. This gives the fourth moment estimate and
+allows us to delete from $t^2$ the products with
+$1\le d_*(z,y)\le J$ at cost $o(1)$ in joint $L^2$.
+
+The remaining terms with $[y]=[2z]$ give exactly $B_s$.
+Those with $[y]=[z]$ are good waves of $2P_5$. For
+$d_*(z,y)>J$ the list $(z_i,y_i)$ meets the good threshold
+in $E^2$. Indeed its distance from either coordinate axis
+is at least $n/10$, and from every other line exceeds $J$.
+The products are the indicated waves of $P_5\oplus P_5$.
+Both retained lists are closed under joint conjugation with
+their coefficients conjugated, so their sum $Y_5$ is real.
+The means follow by summing at the two nonzero squares
+modulo five as in \cite[Lemma 17.2]{R38}. Finally
+$\E_x t^2=B_s+o(1)$ at each table by Lemma~\ref{pw5:rows}
+and the uniform coefficient norm bound. Subtracting the
+constant in \eqref{pw5:tsquare} and using the fourth moment
+estimate proves the last norm assertion.
+\end{proof}
+
+\section{A mixed projection inequality}\label{pw5:mixed}
+
+The sign constraint gives a lower bound for a signed cubic
+pairing. To locate this pairing in the original component
+distribution we keep its constant and one other Walsh term
+with their signs. Three further frequency ranges use
+Cauchy--Schwarz separately.
+
+Use the coherent family from Lemma~\ref{pw5:charts} with
+$m=2a-1=-u$, $0<a\le 1/2$, and $v=1-m^2$. For a fixed
+table $s$ write $\bar s=\E_x s(x)$. Let $h$ be the projection
+of $s$ onto $\mathcal F$, and $h_{\rm g}$ its restriction
+to good waves for $P_-$. Retain $t,B_s$ as in
+\eqref{pw5:collisionstat} and the preceding definitions. Put
+\begin{gather*}
+ A_s=\E_x h^2,\quad N=A_s+B_s,\quad
+ g=h+t,\quad \xi=s-m-g,\\
+ A=vp_-,\quad B=vp_5,\quad q=A+B,\quad r=1-q/v .
+\end{gather*}
+In particular $0\le r\le1$. Use $\E$ for joint expectation
+over $s,x$ and $\E_s$ just for tables.
+
+For a binary line $C$ in the dual space let $q_C$ be its
+unique nonzero linear form. Define the subspace of Walsh masks
+\[
+       V_C=\{\ell(1+q_C):\ell\in(\mathbb F_2^n)^*\},
+       \qquad c_C=\widehat s(q_C).
+\]
+Use $h_C$ for the part of $h$ from the planes containing
+$C$, and $X_C$ for the projection of $s$ on the nonzero
+masks of $V_C$. Write
+\[
+                 Y_C=c_C+\chi_{q_C} h_C.
+\]
+Here and below $\chi_q$ denotes the Walsh character with
+mask $q$. For every table we have
+\begin{equation}\label{pw5:fibers}
+ \bar s+X_C=\E_x[s\mid V_C],\qquad
+ Y_C=\E_x[s\chi_{q_C}\mid V_C],\qquad
+ \sum_C\E_x h_C^2=3A_s .
+\end{equation}
+The conditioning averages on the fibers of all characters
+with masks in $V_C$. Indeed
+$q_C+V_C$ consists precisely of $q_C$ and the masks $q_U$
+for planes $U\supset C$, by adjoining the form $\ell$.
+The space $V_C$ excludes $q_C$ since all its functions
+vanish where $q_C=1$. Character orthogonality gives the two
+projection formulas, and each plane contains three lines.
+
+\begin{proposition}\label{pw5:split}
+On a subsequence of the sizes in Lemma~\ref{pw5:collision}
+we have the following comparisons. In scalar expressions
+below expectations denote limits along this subsequence.
+In particular
+\[
+       \E A_s=A,\qquad \E B_s=B,\qquad \E N=q,\qquad
+       0\le N\le 1-(\bar s)^2+o(1)
+\]
+where the last estimate holds uniformly before the limit.
+Let $D_j$, $j=0,2,4$, be the energies of $s-m$ on
+$\mathcal D_j$, and $L$ its energy on $\mathcal L$. Thus
+\[
+ D_0=\E(\bar s-m)^2,\qquad D_2=\E\sum_C X_C^2,\qquad
+ L=\E_s\sum_C c_C^2 .
+\]
+Define $D_{\mathrm m}$ to be the energy of $s-m$ on the
+span of good waves for $P_-\oplus P_5$, and $D_5$ its
+energy on the joint span of good waves for $2P_5$ and
+$P_5\oplus P_5$. Each $D_j/v$, in the order $0,2,4,\mathrm m,5$,
+is bounded by the mass in \eqref{pw5:means} of a separate
+collection of quadratic parts of real mean at least
+\[
+                    1,\quad 1/2,\quad 1/4,\quad
+                    1/(2\sqrt5),\quad 1/5,
+\]
+respectively. These collections are disjoint from the
+parts for $P_-,P_5$, and $L/v\le p_0$.
+
+Set $\lambda=q/(1+m)$ and
+\[
+ Z_0=\E[(\bar s-m)N],\qquad
+ Z_2=\E\sum_C X_C(Y_C-c_C)^2 .
+\]
+Then
+\begin{equation}\label{pw5:mixgain}
+ q[2u-(1+u)r]+\tfrac12\E[(N-\lambda(1+\bar s))^2]
+ \ \le\ Z_0+Z_2+
+        \sum_{j\in\{4,\mathrm m,5\}}\sqrt{D_jT_j},
+\end{equation}
+where one can take
+\[
+     T_4=2\E A_s^2,\qquad
+     T_{\mathrm m}=4\E A_sB_s,\qquad T_5=2\E B_s^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+We work first at finite sizes along the sequence. All
+little-oh bounds on averages need only tend to zero on that
+sequence. Lemma~\ref{pw5:energies} and \eqref{pw5:margin}
+with the preceding estimates give the claimed limiting
+values of $A,B$, and
+\begin{equation}\label{pw5:omit}
+                  \E(h-h_{\rm g})^2=o(1).
+\end{equation}
+That lemma also supplies the stated upper bounds for
+$L$ and $D_j$. For a union of two good spans use
+Lemma~\ref{pw5:rows} to sum the two energy limits up to
+$o(1)$. The first three collections are sign phases
+of distinct means. The mixed part and the two parts of
+$D_5$ have respective means $1/(2\sqrt5)$, $1/\sqrt5$ and
+$1/5$, all distinct from the three sign means and from
+the two negative means. Indeed direct sums multiply the
+means, and $2P_5$ has square coefficient modulo five.
+
+We detail the approximations needed for the pairing.
+Any $T_z$ in $t$ has inner product of modulus at most
+$\theta^{\binom{\lceil n/10\rceil}2}$ against \emph{any}
+Walsh character, for some fixed $\theta<1$.
+At a pair where both labels are nonzero its phase is a
+nontrivial fifth root, so neither choice of sign matches it.
+Multiplying the one-bit averages proves the bound. This
+dominates even the product of the list sizes, at most
+$5^n\cdot5\cdot16^n$, for comparison with all five Walsh
+sets from Lemma~\ref{pw5:energies}. Thus the combined Gram
+matrix for $S_n$ modulo sign and those Walsh sets has
+absolute row sums $o(1)$ off the diagonal. Applied to $s$,
+this gives $N+(\bar s)^2\le1+o(1)$, and at each table
+\begin{equation}\label{pw5:means2}
+       \E_x g=o(1),\qquad
+       \E_x s g=N,\qquad
+       \E_x g^2=N+o(1).
+\end{equation}
+The middle equality uses the exact inner products with
+$s$ as coefficients in the two real sums.
+In particular $\E\xi^2$ stays bounded.
+
+For clarity write the Walsh square as
+\begin{equation}\label{pw5:squarepieces}
+  h^2=A_s+Y_2+Y_4,\qquad
+  Y_2=\sum_C(h_C^2-\E_x h_C^2),
+\end{equation}
+using $Y_j$ for the part supported on $\mathcal D_j$.
+The combinatorics here are those of \cite[Lemma 4.1]{R38}.
+We recall them at degree two. When two planes meet in
+a line $C$, their mask sum is a nonzero member of $V_C$.
+Each such mask occurs for $n\ge3$, since any nonzero
+element of $V_C$ is then a sum of two distinct nonzero
+ones in that space of dimension $n-1$. Its support spans $C^\perp$, being the set there
+where a nonzero restricted linear form is one. Thus the
+nonzero lists for distinct $C$ are disjoint, proving the
+formula for $D_2$ and the claimed decomposition.
+For zero intersection the unordered pair is recovered
+from the sum. On the symmetric difference of the two
+annihilators join points when their sum lies in that
+difference. There are no edges between the two sides,
+and each side is complete tripartite on the three nonzero
+cosets modulo the common intersection. The spans of the two
+connected components are the two annihilators. Consequently,
+writing $a_U=\widehat s(q_U)$,
+\[
+ \E_x Y_4^2\le \sum_{\{U,U'\}:\ U\ne U'}4a_U^2 a_{U'}^2
+                    \le2 A_s^2 .
+\]
+Also $|Y_C|\le1$ by \eqref{pw5:fibers}, so
+$\|h_C\|_\infty\le2$ and
+$\E_x Y_2^2\le4\sum_C\E_x h_C^2\le12$.
+In particular $\E_x h^4$ stays bounded uniformly.
+
+We have $\E h^3=0$ by the disjointness of $\mathcal F$
+and the three Walsh square sets. Also
+$\E h^2t=o(1)$ and $\E h h_{\rm g} t=o(1)$, since both
+$h^2$ and $h h_{\rm g}$ are supported on these sets and
+the preceding Gram comparison applies. For the latter
+product one can simply sum the single-coefficient bounds
+over at most $4^{2n}5^n$ triples of coefficients, all
+bounded by one. The remaining cubic terms satisfy
+\[
+ \E h t^2=\E h_{\rm g} t^2+o(1)=o(1),\qquad
+ \E t^3=o(1).
+\]
+The first replacement uses \eqref{pw5:omit} and
+Corollary~\ref{pw5:fifth}. For both final estimates use
+\eqref{pw5:tsquare}. The constant term pairs to $o(1)$
+by \eqref{pw5:means2} and $\E_x h_{\rm g}=0$, and the
+$Y_5$ term pairs to $o(1)$ by Lemma~\ref{pw5:rows} on
+the disjoint good classes. The norms of $Y_5$ needed here
+are bounded in joint $L^2$ by Corollary~\ref{pw5:fifth}.
+Thus
+\begin{equation}\label{pw5:cubiczero}
+                          \E g^3=o(1).
+\end{equation}
+
+For the mixed product keep
+\[
+              Y_{\mathrm m}=2h_{\rm g}t .
+\]
+This is a sum of good waves for $P_-\oplus P_5$ with
+no duplication of the pair indices modulo isometries.
+Indeed every subgroup of the direct sum splits by the
+two coprime orders, by multiplication by integers that
+are one on one summand and zero on the other. Thus a
+proper subgroup misses at least $n^{3/4}$ labels by the
+corresponding marginal test, for large $n$. Every
+isometry preserves both summands, and its restrictions
+are isometries on those summands. Using the product
+coefficients in Lemma~\ref{pw5:rows} gives
+\begin{equation}\label{pw5:mixednorm}
+             \E_x Y_{\mathrm m}^2\le4A_s B_s+o(1)
+\end{equation}
+uniformly in the table.
+
+The cost of restricting the mixed product to this good part
+in the pairing with $\xi$ satisfies
+\[
+                \E (h-h_{\rm g})t\,\xi=o(1).
+\]
+For $s-m$ this follows from boundedness of the sign and
+Cauchy--Schwarz using \eqref{pw5:omit}. For $g=h+t$ the
+two estimates were proved in the cubic calculation.
+In particular no fourth moment estimate for the discarded
+part of $h$ is needed. Combining with \eqref{pw5:tsquare}
+and \eqref{pw5:squarepieces} we obtain
+\[
+          \E g^2\xi=
+          \E (N+Y_2+Y_4+Y_{\mathrm m}+Y_5)\xi+o(1).
+\]
+We can replace $\xi$ by $s-m$ on the right. In fact $N$
+pairs to $o(1)$ with $g$ by \eqref{pw5:means2}, and
+$Y_2,Y_4$ do by the combined Gram bound and their Walsh
+supports. For $Y_{\mathrm m},Y_5$ first discard
+$h-h_{\rm g}$ in $g$ by \eqref{pw5:omit} and the joint
+second moment bounds. The remaining spans are from
+disjoint good lists, so Lemma~\ref{pw5:rows} applies.
+Consequently the constant gives $Z_0$ in the limit.
+The term $Y_2$ gives $Z_2$ since the projections on each
+$V_C$ away from zero are $X_C$, with
+$h_C^2=(Y_C-c_C)^2$. For $j=4,\mathrm m,5$ project
+$s-m$ on the respective span defining $D_j$. Apply
+Cauchy--Schwarz jointly in the table and word variables,
+using the norm bounds for $Y_4$, \eqref{pw5:mixednorm}
+and Corollary~\ref{pw5:fifth}. This gives the right
+side of \eqref{pw5:mixgain} as an upper bound in the limit.
+
+For the lower bound use the sign identity $(1+s)^2=2(1+s)$.
+Cauchy--Schwarz at each table gives
+\begin{align*}
+ \E_x(1+s)(g-\lambda)^2
+ &\ge \tfrac12\big(\E_x(1+s)(g-\lambda)\big)^2\\
+ &=\tfrac12(N-\lambda(1+\bar s))^2+o(1)
+\end{align*}
+uniformly by \eqref{pw5:means2}. Average this inequality
+and expand. Using $\E g^2\to q$, $\E s g\to q$,
+$\E g\to0$ and \eqref{pw5:cubiczero}, the resulting
+lower bound for $\E g^2\xi$ in the limit is
+\[
+     2\lambda q-\lambda^2(1+m)-(1+m)q
+                     +\tfrac12\E[(N-\lambda(1+\bar s))^2].
+\]
+The first three terms are
+$q[q/(1+m)-(1+m)]=q[2u-(1+u)r]$.
+This proves \eqref{pw5:mixgain}.
+
+All limits just used can be taken on a single further
+subsequence. We keep the energies, the two signed
+pairings, and all scalar moments through degree three of
+$A_s,B_s,\bar s$. Boundedness follows from the uniform
+estimates and Cauchy--Schwarz. This is a finite list of
+bounded scalar tests, so the selection uses only
+arithmetic subsequence extraction. The earlier choice by
+the upper limit of $I(n)$ likewise uses a bounded sequence
+of numbers. In particular the entire argument can use the
+numerical convention of Lemma~\ref{pw5:charts} without
+selecting conditional laws of the sign table on spectral
+events.
+\end{proof}
+
+\section{The remaining quadratic classes and the weighted estimate}
+\label{pbw:section}
+
+\begin{lemma}\label{pbw:classes}
+Let $P$ be a quadratic of value zero at the origin on a finite
+abelian group $H$, with nondegenerate polar. The real part of
+$\E\ee(P)$ is at least $-1/\sqrt8$, except for the following
+two isomorphism classes.
+\begin{enumerate}
+\item On $\mathbb F_2^2$ the sign $2\ind_{\{0\}}-1$ has
+mean $-1/2$.
+\item On $\mathbb F_5$ the phase $\ee(2x^2/5)$ has mean
+$-1/\sqrt5$.
+\end{enumerate}
+The remaining lower bound is attained.
+\end{lemma}
+
+\begin{proof}
+Write $l=|H|$. The magnitude of the mean is $1/\sqrt l$
+by averaging first differences. Only $l<8$ needs inspection.
+At $l=1$ the mean is one. On a cyclic group with generator
+$u$ write $P(ju)=jP(u)+\binom j2 b/l$ where $(b,l)=1$.
+Indeed the second difference is the polar at the two
+increments, biadditive by telescoping, and nondegeneracy
+gives the order of its value at $(u,u)$.
+
+At order two this gives $(1\pm\mathrm i)/2$ for the mean.
+At order three the phases are third roots, so the real part
+is zero or $1/2$ by magnitude and the value at zero. Thus
+the mean is $\pm\mathrm i/\sqrt3$ or $1/2\pm\mathrm i/(2\sqrt3)$.
+At order six split each $x$ as $3x-2x$ into the two prime
+order factors. Their mixed polar vanishes by coprimality and
+both restricted polars are nondegenerate. Multiplying the
+preceding lists gives lower bound $-1/(2\sqrt3)$.
+
+For cyclic order four, $P(u)$ is an odd eighth by periodicity,
+$P(2u)=0$ or $1/2$, and $P(3u)=P(u)+P(2u)+1/2$. Thus the
+mean is $1/2$ or $\ee(P(u))/2$, giving the claimed bound.
+For example $P(x)=3x^2/8$ attains it. On the other group
+of order four the phases are fourth roots and their sum is
+a Gaussian integer of modulus two. A negative real part
+requires sum $-2$, forcing all three nonzero elements to
+have phase $-1$, the first exception.
+
+For $p=5,7$ the cyclic formula and periodicity allow completion
+of the square, giving $P(x)=b'((x+c)^2-c^2)/p$ with $b'\ne0$
+in the prime field. At $p=5$ the unshifted mean is $1/\sqrt5$
+for square $b'$ and $-1/\sqrt5$ otherwise. Indeed its sign
+is the sign of $1+4\cos(2\pi b'/5)$ and its magnitude is
+already fixed. A nonzero $c$ multiplies this by
+$\ee(-b'c^2/5)$, whose real part has that same sign.
+This leaves just the second exception, since the nonsquares
+differ by a square factor.
+
+At $p=7$ the squares $1,2,4$ are the negatives of the nonsquares.
+The unshifted mean for square $b'$ is purely imaginary
+by summing the seven roots, and its imaginary part is positive
+since $\sin(2\pi/7)+\sin(4\pi/7)>\sin(\pi/7)$.
+Thus it is $\mathrm i/\sqrt7$. The nonsquare case follows
+by conjugation. After shifting, the real parts are bounded
+below by $-\sin(\pi/7)/\sqrt7>-1/\sqrt8$, since among the
+squares only $4$ gives a negative sine.
+\end{proof}
+
+Use the limits in Proposition~\ref{pw5:split}. All expectations
+involving a table coordinate such as $N$ below denote
+limits of the indicated finite
+scalar moments. In particular no random object realizing
+the whole sequence of tables on one space is needed. Write
+\[
+       \Delta=\Rea Z+1/2,\qquad z=q/v=1-r,\qquad y=B/v .
+\]
+Here $A$ and $B$ are the two selected energies, $q=A+B$,
+and $\bar s$ is the word average of the sampled sign table.
+Keep $m=2a-1=-u$ and $v=1-m^2$. The rank-one energy $L$
+and the five energies $D_j$ are unnormalized.
+
+\begin{lemma}\label{pbw:weighted}
+With the disjoint components of Proposition~\ref{pw5:split} one has
+\begin{align}
+ v\Delta&\ge .146 vr+.052 B+.354 L+
+                 \sum_{j\in\{0,2,4,\mathrm m,5\}}\gamma_j D_j,
+       \label{pbw:estimate}\\
+ (\gamma_0,\gamma_2,\gamma_4,\gamma_{\mathrm m},\gamma_5)
+     &=(1.354,.854,.604,.577,.554).\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+The exceptional weights of Lemma~\ref{pbw:classes} are
+$A/v$ and $B/v$. Their respective gains over $-1/2$ are
+zero and $1/2-1/\sqrt5>.052$. All other components give at
+least $.146$ by the same lemma, including the zero-mean
+component. This accounts for the first two terms on the
+right of \eqref{pbw:estimate}. On the zero-mean component
+there remains $.354$, applicable to $L/v$. On the five
+disjoint positive classes there remains at least $.354$
+plus the corresponding real lower bound
+$1,1/2,1/4,1/(2\sqrt5),1/5$. Use
+$1/(2\sqrt5)>.223$. All weights invoked here are bounds
+on second moments. No joint conditioning of the entire sign
+table on a spectral component is used.
+\end{proof}
+
+\begin{proposition}\label{pbw:improved}
+At $a=151/500$ the comparison in Proposition~\ref{pw5:split} satisfies
+\[
+             \Rea Z+\tfrac12>.0676,\qquad
+             a^2+a(1-a)\Rea Z>1/20000.
+\]
+\end{proposition}
+\begin{proof}
+Set
+\[
+ c=3/40,\quad
+ F=\frac{c^2}{.854-3c}=\frac{45}{5032},\qquad
+ J=\frac{2c^2}{.604}=\frac{45}{2416},\qquad
+ \lambda=\frac q{1+m}.
+\]
+Use the signed inequality
+\begin{equation}\label{pbw:cov}
+ q[2u-(1+u)r]+\frac12\E[(N-\lambda(1+\bar s))^2]
+ \le Z_0+Z_2+\sum_{j\in\{4,\mathrm m,5\}}\sqrt{D_j T_j}
+\end{equation}
+of Proposition~\ref{pw5:split}, where $Z_0=\E[(\bar s-m)N]$ and
+$D_0=\E(\bar s-m)^2$. We estimate the right side after
+multiplication by $2c$.
+
+For the last three classes use
+$2c\sqrt{D_j T_j}\le\gamma_j D_j+c^2 T_j/\gamma_j$.
+Their second terms sum to at most
+\begin{equation}\label{pbw:three}
+                 J\E N^2+.002B .
+\end{equation}
+Indeed, the bounds on $T_j$ give the respective numerators
+$2A_s^2,4A_s B_s,2 B_s^2$ under the expectation, with
+$N=A_s+B_s\le1+o(1)$. Using $.604$ in all denominators
+would give $J\E N^2$. The cost of the other two denominators
+is bounded by $.002\E[B_s(A_s+B_s)]$, since
+\[
+ c^2\max\{4/.577-4/.604,\ 2/.554-2/.604\}<.002.
+\]
+For $Z_2$ fix one sign table and use its affine Walsh
+projections from Proposition~\ref{pw5:split}, with $\E_x$ denoting
+word average. For each line $C$ the relevant variables are
+\[
+ \bar s+X_C=\E_x[s\mid V_C],\qquad
+ Y_C=\E_x[s\chi_{q_C}\mid V_C]=c_C+\chi_{q_C}h_C .
+\]
+The notation means averaging over the fibers of the characters
+in the subspace $V_C$ of masks. Recall that $q_C$ is the unique
+nonzero linear form in $C$. The space $V_C$ consists of all $\ell(1+q_C)$ for linear $\ell$.
+In particular $q_C\notin V_C$. Thus $\chi_{q_C}$ has mean
+zero on each fiber by character orthogonality. Replacing $s$
+by $1+s$ in the formula for $Y_C$ and using nonnegativity gives
+\[
+             |Y_C|\le1+\bar s+X_C,\qquad |Y_C|\le1 .
+\]
+Write $X=X_C$, $Y=Y_C$ for this calculation. In particular
+$X Y^2\le(1+\bar s)|X||Y|+X^2$. Therefore
+\[
+          2c X Y^2\le(.854-c)X^2+F(1+\bar s)^2Y^2
+\]
+by completing the square. Since $\E_x X=0$ we can use
+\[
+  \E_x X(Y-c_C)^2
+      =\E_x X Y^2-2c_C\E_x X(Y-c_C).
+\]
+The absolute cross term after multiplication by $2c$ is at
+most $c\E_x X^2+4c c_C^2\E_x(Y-c_C)^2$ by Cauchy--Schwarz.
+Here $\E_x(Y-c_C)^2=\E_x h_C^2\le1$. Sum over $C$, using
+$\sum_C\E_x h_C^2=3 A_s$ because each binary plane contains
+three lines, and $\E_xY_C^2=\E_x h_C^2+c_C^2$. Averaging over
+tables and taking the limits gives
+\begin{equation}\label{pbw:two}
+       2c Z_2\le .854D_2+(4c+4F)L+3F\E[(1+\bar s)^2 N].
+\end{equation}
+Indeed $Z_2$ is the corresponding sum of $\E_x X_C(Y_C-c_C)^2$,
+$D_2$ that of $\E_x X_C^2$ and $L$ that of $c_C^2$, all
+after the table average. We used $(1+\bar s)^2\le4$ and
+$A_s\le N$. The cost $4c+4F$ is below $.354$.
+
+It remains to absorb fluctuations of $N$ and $\bar s$.
+Put $U=N-q$ and $V=\bar s-m$ so that $Z_0=\E UV$ and
+$D_0=\E V^2$. The terms still to account for in
+\eqref{pbw:three}, \eqref{pbw:two} and \eqref{pbw:cov}
+satisfy
+\begin{align*}
+ &2c Z_0+J\E N^2+3F\E[(1+\bar s)^2N]
+       -c\E[(N-\lambda(1+\bar s))^2]-1.354 D_0\\
+ &\quad\le Jq^2+3F(1+m)^2 q\\
+ &\qquad+\E\big[-(c-J)U^2+2(c+3F(1+m)+c\lambda)UV
+                       -(1.354-3F)V^2\big]\\
+ &\quad\le Jq^2+3F(1+m)^2 q .
+\end{align*}
+The first inequality expands the squares, uses
+$\E[V^2 N]\le\E V^2$ and omits $-c\lambda^2\E V^2$.
+For the second, $c-J>.056$, $1.354-3F>1.32$, while
+$0\le\lambda\le1-m=1.396$ gives
+$c+3F(1+m)+c\lambda<.197$ and $.197^2<.056(1.32)$.
+
+Combining with \eqref{pbw:estimate} gives, after dividing by
+$v$ and omitting the nonnegative $.050 y$,
+\begin{align*}
+ \Delta
+ &\ge .146r+2c(1-r)[2u-(1+u)r]
+               -3F(1+m)^2(1-r)-Jv(1-r)^2\\
+ &=\frac{11738097}{125800000}
+         -\frac{1108633}{7862500}r+\frac{38739}{200000}r^2
+   \ \ge\ \frac{207359929624511}{3065347339800000}
+   \ >\ .0676 .
+\end{align*}
+The penultimate comparison completes the square. Finally
+$a^2+a(1-a)(.0676-.5)=.0000558096$, giving the stated claim.
+All inequalities before the last arithmetic evaluation are
+finite conditional averages and scalar comparisons, valid also
+when the ranks, tables and alphabets have arbitrary internal
+finite sizes. Passing them to limits needs only the joint
+moments displayed above along the chosen numerical sequence.
+\end{proof}
+
+\section{A common distribution of square sizes}\label{pw5:last}
+
+In the ordered model a word assigns independent binary
+coordinates to all ordered pairs on $[n]$, including the
+diagonal. In the symmetric model it assigns one bit to
+each unordered pair and each loop. Densities are uniform
+in the model in use. For $B\subseteq[n]$ and family
+$\mathcal A$, write $C_B(\mathcal A)$ for the probability
+that both fillings, all zero and all one on $B^2$, belong
+to $\mathcal A$ when the exterior is uniform and common.
+In the symmetric model the interior occupies the unordered
+pairs and loops on $B$.
+
+\begin{theorem}\label{pw5:common}
+Put $a=151/500$ and $\tau=1/20000$. Given positive integers
+$K,M$ there exist integers $n_0\ge v_0\ge K$ and a rational
+probability distribution $w$ on the multiples of $M$ in
+$[K,v_0]$ such that, for every $n\ge n_0$ and every family
+$\mathcal A$ of density $b\ge a$ in either model,
+\[
+          \sum_h w_h\,\E_{|B|=h} C_B(\mathcal A)
+                       \ \ge\ \tau (b/a)^2 .
+\]
+At each size the subset is uniform. This assertion is
+provable in PA.
+\end{theorem}
+
+\begin{proof}
+We give the finite reduction explicitly since here the
+consistency constraints are on the whole sign laws.
+Following \cite[Theorem 18.1]{R38}, first work with
+coherent laws of mean $m=2a-1$ at every size on the symmetric
+cubes $W_j$. For $f=(1+s)/2$ write
+\[
+          y_j=\E_s f(\boldsymbol 0)f(\boldsymbol 1).
+\]
+The expectation refers to the same table at the two endpoints.
+Group consecutive sites in blocks of $M$, giving the
+size-$j$ law by first taking size $Mj$. On all physical
+cells with the same set of incident blocks repeat the
+corresponding logical bit. For a common prescribed exterior
+on logical sites this is a common physical prescription
+outside the retained blocks. The resulting laws are therefore
+coherent, have the same mean, and have endpoints $y_{Mj}$.
+
+Apply \eqref{pw5:means} to these grouped laws. With
+$Z$ computed for them, Propositions~\ref{pw5:split}
+and~\ref{pbw:improved} give
+\[
+       \lim_{N\to\infty}\E_{j\in[N,2N]} y_{Mj}
+                  =a^2+a(1-a)\Rea Z>\tau.
+\]
+Here the further block laws of Lemma~\ref{pw5:charts}
+were used only to constrain the weights of this $Z$.
+One need not identify the endpoint averages of those
+further laws. Thus it is impossible that
+$y_h\le\tau$ for every eligible size $h\ge K$ divisible
+by $M$.
+
+There is a finite $v_0\ge K$ at which these inequalities
+are already impossible through $v_0$. Indeed all mean
+and coherence equations are linear in the probabilities
+of complete tables at the relevant sizes. A sequence of
+solutions on arbitrarily long prefixes would have a
+coordinatewise limiting subsequence giving an infinite
+solution, since every constraint is closed and depends
+on only finitely many coordinates. Without the endpoint
+inequalities the conditions are feasible by random constant
+tables of the required mean.
+
+The attainable vectors $y$ on the eligible sizes through
+$v_0$ form a nonempty compact convex set. Minimize
+$\sum_h[y_h-\tau]_+^2$ on it. At a minimizer $y^*$ put
+$w'_h=[y_h^*-\tau]_+$. This is nonnegative and nonzero,
+and differentiating on the segment from $y^*$ to any
+feasible $y$ gives
+\[
+          w'\cdot y\ \ge\ w'\cdot y^*
+                =\tau\sum_h w'_h+\sum_h(w'_h)^2.
+\]
+Normalize $w'$ and take a sufficiently close rational
+probability vector $w$. The inequality $w\cdot y>\tau$
+holds uniformly. By finite compactness it still holds
+when the mean equations and every coordinate equation
+of coherence have absolute errors at most some positive
+rational $\eta$. Here a coherence coordinate tests the
+probability of any specified smaller table after
+restriction, including all its entries simultaneously.
+The probabilities must still form probability laws.
+
+Now fix a physical family of density $b\ge a$. Thin it
+by retaining each of its words independently with
+probability $a/b$. For each $0\le j\le v_0$ take a uniform
+injection of $j$ sites and a uniform exterior, independent
+of thinning. Read the thinned indicator at every logical
+word of $W_j$ on this one exterior, using the same logical
+bit on both orientations of each pair in the ordered
+model. Convert to a sign. Use the resulting averaged
+law of the entire sign table. Permutation invariance
+holds exactly.
+
+We check the other constraints. At each fixed realization
+of thinning and each injection of $i$ old sites, the
+event of any specified $i$-site sign table is a bounded
+function $Y$ of the exterior. To compare with a restriction
+from $j>i$ sites use the disjoint groups in the proof of
+\cite[Lemma 3.2]{R38}. In detail, form
+$d=\lfloor (n-i)/(j-i)\rfloor$ disjoint groups of $j-i$
+new sites. The event $A_\ell$ of the prescribed extra
+bits between and within group $\ell$ and the old sites,
+excluding the old interior, has common probability
+$p\ge2^{-v_0^2}$. The events are independent since they
+use disjoint sets of physical coordinates. In particular
+repetition on both orientations is just a fixed
+prescription. Now
+\[
+  \left|\E\left[Y\left(
+          \frac1d\sum_{\ell=1}^d\frac{\ind_{A_\ell}}p-1
+                    \right)\right]\right|
+       \le \sqrt{(p^{-1}-1)/d}
+       \le \sqrt{2^{v_0^2}/\lfloor n/v_0\rfloor}.
+\]
+Randomize the groups uniformly and average also over the
+old injection. Conditioning on $A_\ell$ produces exactly
+the extension experiment since all other exterior bits
+remain uniform. This proves the asserted coherence error.
+The same estimate with $i=0$ and $Y$ the sign of the
+thinned family on the whole physical word compares each
+prescribed entry mean with the mean sign for that
+realization. Averaging over thinning gives mean target
+$m$ and the same bounds. These bounds cost no factor
+depending on the number of table entries, since each
+coherence equation uses just one bounded event.
+
+Choose $n_0\ge v_0$ so that the displayed error is at
+most $\eta$ throughout $n\ge n_0$. Each positive size has
+two distinct physical endpoints, so joint thinning has
+factor $(a/b)^2$. Consequently
+\[
+      y_h=(a/b)^2\,\E_{|B|=h}C_B(\mathcal A)
+\]
+for every eligible $h$ through $v_0$. The strict weighted
+inequality proves the conclusion. Neither the distribution
+nor the dimension threshold depends on the model or the
+family.
+
+For the numerical assertion, all probability laws in a
+prefix have finite indices, by listing all sign tables in
+a fixed order. Every restriction map is a finite map on
+those lists. Rational feasibility of the prefix constraints
+is decidable by successive comparison of lower and upper
+bounds for one variable at a time. If all prefixes were
+feasible, rational choices and the compact-table argument
+of \cite[\S0]{R37} would give the infinite family used above.
+The component formulas use \cite[Theorem 15.1]{R38}
+and the finite tests of Lemma~\ref{pw5:charts}. The
+subsequent subsequences are of bounded scalars, and all
+moment estimates are finite inequalities at the size
+under consideration. The two cutoffs in
+Corollary~\ref{pw5:fifth} occur in a fixed order.
+Thus one can search for $v_0,w,\eta$ by excluding a
+solution of the rational linear prefix constraints with
+the stated tolerances and $w\cdot y\le\tau$. The proof
+above gives termination. The formula for $n_0$ requires
+only integer arithmetic after clearing denominators.
+The conclusion itself then quantifies numbers and finite
+lists, with the final probability inequality expressed by
+word counts.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{R37}
+\emph{Polynomial density Hales--Jewett in Peano arithmetic},
+Peano Proofs v1.33.0, 17 December 2026,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/polynomial-density-hales-jewett/higher-root/drafts/08/polynomial.pdf}{archived paper}.
+\bibitem{R38}
+\emph{Sharp counts for square changes in binary arrays},
+Peano Proofs v1.34.0, 17 December 2026,
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.34.0/pairs.pdf}{archived paper}.
+\end{thebibliography}
+\end{document}

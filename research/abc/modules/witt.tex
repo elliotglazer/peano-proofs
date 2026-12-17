@@ -1,0 +1,199 @@
+\section{Witt coordinates in finite arithmetic}\label{sec:witt}
+
+There are two polynomial rings in the argument. A ring polynomial
+in vectors uses addition and multiplication of those vectors. A
+scalar polynomial uses their individual coordinates as ordinary
+indeterminates. We need control of both degree and order of vanishing
+in passing from one description to the other. We give the
+calculations underlying \cite[\S\S2.1, 2.3]{W} and
+\cite[\S\S3.1, 6.2]{V}, including their use with a variable length.
+
+\subsection{Integral laws and reduction}
+
+Fix a prime $p$ and an integer $s\ge1$. Set $P=p^{s-1}$.
+Write $X=(X_0,\ldots,X_{s-1})$, calling $X_i$ slot $i$ and $X_0$
+the base. For weight and energy use respectively $p^i$ and $ip^i$
+on slot $i$. Extend by addition on products of variables, counting
+multiplicities, and take the maximum over the nonzero terms of a
+polynomial. A degree bound on a scalar polynomial refers to this
+weight, unless the ordinary degree is specified. Zero satisfies every
+upper bound. Over a domain the weight of a product of nonzero
+polynomials is the sum of the weights, by multiplying the highest
+homogeneous parts. The same holds for energy, even with base
+variables of energy zero.
+
+\begin{lemma}\label{wt:ring}
+There are integral polynomial operations of a commutative ring on
+slot tuples, with zero $(0,\ldots,0)$ and unit $(1,0,\ldots,0)$,
+for which the ghost polynomials
+\begin{equation}\label{wt:ghost}
+            w_j(X)=\sum_{i=0}^j p^i X_i^{p^{j-i}},
+                      \qquad 0\le j<s ,
+\end{equation}
+preserve both operations. Truncation to a shorter length preserves
+them as well. Denote this ring on tuples over a coefficient ring
+$R$ by $W_s(R)$.
+
+For sums and negatives slot $j$ is homogeneous of weight $p^j$,
+and for products it has that weight separately in each factor.
+Slot $j$ of a sum equals $X_j+Y_j$ plus a polynomial in the
+earlier slots. Write $[a]=(a,0,\ldots,0)$ and $V$ for shift up one
+place, inserting zero and dropping the last slot. In characteristic
+$p$,
+\begin{equation}\label{wt:pure}
+  V^i[a]\,V^j[b]=V^{i+j}[a^{p^j}b^{p^i}],\qquad
+  pX=V\big((X_i^p)_i\big).
+\end{equation}
+In particular the kernel of the base map has $s$th power zero,
+and the integer map induces $\Z/p^s\Z\simeq W_s(\F_p)$.
+\end{lemma}
+
+\begin{proof}
+Work first in the integral polynomial ring in the input slots.
+Let $C_j$ be the desired result on ghosts for a sum, negative
+or product. Solve for successive output slots $F_j$ by
+\[
+ p^j F_j=C_j-\sum_{i<j}p^iF_i^{p^{j-i}} .
+\]
+To check exact division, let $\phi$ replace every input slot
+by its $p$th power and fix the integer coefficients. For $j>0$,
+$C_j\equiv\phi(C_{j-1})\pmod{p^j}$ by \eqref{wt:ghost}.
+For any integral $F$ we have $\phi(F)\equiv F^p\bmod p$ by
+the binomial formula, including on constants by induction.
+Raising a congruence modulo $p^a$ with $a\ge1$ to the $p$th power
+gives a congruence modulo $p^{a+1}$ by the same formula. Hence,
+given all earlier slots,
+\[
+ \phi(C_{j-1})
+   =\sum_{i<j}p^i\phi(F_i)^{p^{j-1-i}}
+   \equiv\sum_{i<j}p^i F_i^{p^{j-i}}\pmod{p^j}.
+\]
+This proves integrality. In the integral polynomial ring triangular
+recovery from the ghosts is unique, proving the ring laws as
+polynomial identities before specialization. The recursion proves
+the weight, truncation and triangular assertions.
+
+For a shifted tuple, the ghost in position $h\ge1$ is $p$ times
+the old ghost in position $h-1$, and the zeroth ghost is zero.
+Hence $V$ is additive and
+$X=\sum_{i=0}^{s-1}V^i[X_i]$ by the ghost formula. Also
+$([a]X)_j=a^{p^j}X_j$. For \eqref{wt:pure} it suffices over
+the integer polynomial ring that corresponding ghosts at $h$
+agree modulo $p^{h+1}$. Indeed if all preceding slots agree
+modulo $p$, their contributions to ghost $h$ agree modulo
+$p^{h+1}$ by the power congruence. Cancelling $p^h$ gives the
+next slot congruence. For the product in \eqref{wt:pure} the
+ghosts agree exactly for $h\ge i+j$ and are multiples of
+$p^{i+j}$ below that index. For $pX$ their difference is
+$p^{h+1}X_h$. This proves both formulas after reduction.
+
+Products of $s$ vectors of base zero vanish by the pure-slot
+expansion. Thus a vector is invertible exactly when its base
+is invertible, by lifting an inverse and applying a finite
+geometric sum. Finally the second identity in \eqref{wt:pure}
+shows that the additive order of $1$ over $\F_p$ is $p^s$,
+the size of the tuple space. This gives the integer map assertion.
+\end{proof}
+
+We will also use a formal consequence of the multiplication law.
+Over characteristic $p$, for $j\ge1$ the dependence of the product
+slot on the new pair $X_j,Y_j$ is
+\begin{equation}\label{wt:top}
+       X_0^{p^j}Y_j+Y_0^{p^j}X_j
+           +\text{a polynomial in earlier slots}.
+\end{equation}
+Indeed truncate at length $j+1$ and use the expansion into pure
+slots. A last slot interacts only with the other base. Adding a
+last-slot tuple simply adds its last coordinate, by triangularity
+and the zero law. In particular slot $j$ of a ring power $X^e$
+for $e\ge1$ has coefficient $eX_0^{(e-1)p^j}$ on $X_j$ and
+otherwise depends only on earlier slots.
+
+\subsection{Substitution and jets}
+
+\begin{lemma}\label{wt:energy}
+Over characteristic $p$, substituting ring polynomials of ordinary
+degree at most $a\ge1$ into a scalar polynomial of degree at most
+$D$ and energy at most $E'$ gives bounds $aD$ and $E'$ respectively.
+More precisely a scalar monomial with weights $D_i$ in the separate
+vectors, under ring substitutions of degrees at most $a_i$, gives
+degree at most $\sum_i a_iD_i$.
+\end{lemma}
+\begin{proof}
+Use the homogeneities of Lemma~\ref{wt:ring} first on a product of
+ring variables and constants and then on their sums. In slot $j$
+each occurrence of a variable in the product costs at most $p^j$
+in degree. For energy, the addition and negative polynomials at
+slot $j$ use only slots of indices at most $j$, hence cost at most
+$jp^j$. In a product distribute over the pure-slot expansions.
+In \eqref{wt:pure} a nonzero pure term from slots $i,j$ has
+energy at most
+\[
+       p^j(ip^i)+p^i(jp^j)=(i+j)p^{i+j}
+\]
+in its output slot. Summing preserves the individual slot bounds.
+This argument can be iterated, since substitution of expressions
+of energy at most the assigned energy of each slot preserves any
+monomial energy bound. Constants cost zero.
+\end{proof}
+
+\begin{definition}\label{wt:jet}
+In a tuple $X$ of Witt variables let $\Xi$ be a tuple of formal
+increments. Write
+\[
+   \partial^{[\alpha]}F(X)=[\Xi^\alpha]F(X+\Xi),\qquad
+   \wt(\alpha)=\sum_{i,j} p^j\alpha_{ij}.
+\]
+The addition uses the Witt law. The jet through weight $u\ge0$
+at $z$ is $F(z+\Xi)$ in the quotient by monomials of weight
+$>u$ in $\Xi$. The index $\ind_z F$ is the least weight with a
+nonzero coefficient there, using the full expansion for this
+minimum and assigning $+\infty$ to zero. We compare matrices
+entrywise on jets.
+\end{definition}
+
+\begin{lemma}\label{wt:motion}
+Translation by a constant tuple does not raise degree. The invariant
+derivative $\partial^{[\alpha]}$ lowers degree by at least
+$\wt(\alpha)$ and index by at most $\wt(\alpha)$. The product
+rule sums the products of derivatives over all splittings of
+$\alpha$. A composite of derivatives is a linear combination
+of invariant derivatives of the summed weight. Substitution of
+ring polynomials $U$ preserves equality on jets of a given order
+at $U(z)$ on pulling back to $z$.
+\end{lemma}
+\begin{proof}
+Addition preserves the joint weight in both tuples. For composition
+compare coefficients in $F(X+(\Xi+\Xi'))$. A coefficient of
+$\Xi^\alpha(\Xi')^\beta$ uses only terms of weight
+$\wt(\alpha)+\wt(\beta)$ in the inner sum. This also proves the
+index assertion on setting $X=z$ and extracting just one of the
+two coefficients. The product rule is ordinary multiplication of
+the translated expressions.
+
+For the last assertion expand the Witt difference
+$U(z+\Xi)-U(z)$ in the ring. Each summand after expansion contains
+an increment factor. Its slot $j$ has minimum increment weight at
+least $p^j$ by homogeneity in that factor. The same bound survives
+addition of the summands by joint homogeneity. Thus terms discarded
+in the original jet still have excessive weight after substitution.
+It is essential here to take the difference in the ring before
+extracting slots. For instance in length two the carry in the sum
+contains $-z_0^{p-1}\Xi_0$, of increment weight one even though
+it occurs in slot one.
+\end{proof}
+
+For arithmetic coding, represent ordinary polynomials by finite lists
+of coefficient and exponent tuples, collecting equal terms and
+deleting zeros. Products, substitutions, and extraction of
+coefficients can all be made by loops on these lists. The recursion
+for the integral laws uses an exact division test on each coefficient
+and a single list of all earlier polynomials. Identities above are
+equalities of collected lists. In particular they hold with
+indeterminate coefficients by doing the calculation in further
+variables and substituting afterwards. Quotients used for jets simply
+delete a specified upper set of exponents, so the ideal property and
+the validity of further products follow by addition of exponents.
+These descriptions use number induction with the arity, prime and
+slot length as parameters.
+

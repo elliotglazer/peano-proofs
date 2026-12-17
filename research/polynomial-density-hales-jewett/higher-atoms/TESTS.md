@@ -1,0 +1,27 @@
+# HA finite diagnostics
+
+Run in this directory with Python 3.9 or later. Each program checks its own identities and writes deterministic output, saved using the matching .txt basename. It has no network or external data dependencies. The checks are diagnostics only.
+
+* checks/fourth.py enumerates four real functions on a regular eight-point orbit with the four nested subgroups. Exact rational Walsh coefficients and direct products agree on fourth sums, the conditional variances and all 64 rectangle comparisons. The bound after subtracting k full characters passes all 36 finite tail tests. Deliberately omitting the invariant averaging is detected in three of the four examples, with the constant function the expected exception.
+* checks/history.py enumerates all 16 spaces in F₂³ and their 66 nested pairs, checks all 256 quotient-rank sequences and a deterministic family of posterior laws on three paths. At each charge where the accumulated threshold parent agrees, the total accounting uses the restricted **subprobability**. The resulting 62,663 tests preserve every threshold child space. Dividing by the remaining mass instead creates 17,395 incorrect choices. The smoothing check over F₂,F₃,F₅ uses an independent random noisy line on n tail coordinates and a common line on separate coordinates. Conditional on agreement of the common line, for a fixed Boolean test assignment the noisy average differs from p by p(p−1) with probability 2⁻ⁿ and by −p(p−1)/(pⁿ−1) otherwise. Exact enumeration through n=4 verifies its mean square, which tends to zero. With the recurrence hypothesis deliberately removed a single nonzero column over F₃ gives normalized zero mass 3/2 in place of one. These tests isolate conditions of the proof. They do not assert a finite bound on the number of active sites.
+
+* checks/lift.py tests the mixed projection inequality of hg:eq64.7 on the two-row Z/4 model with two extra linear readings. Orthogonality over the original orbit yields 64 sharp and 64 strict bounds on occupied restriction fibers. Deliberately deleting that average changes 288 tests. The 36,726 signed and Boolean time comparisons cover cyclic orders 4,6,8,9,12, including six quotient choices without a homomorphic section. Omitting time averaging produces 26,706 mismatches. The strict measurement example gives six original singular determinants and six strictly positive determinants after mixing with the uniform measurement.
+* checks/address.py uses S=Z/4 with T=2S and two overlapping masks on four rows. Each of the three Q choices has 64 time addresses and exactly the stated capacity normalization, including N₀=16/9 for Q=Z/3. Counting pairs of sums gives the direct and projected additive quadruple counts. The latter can be larger, so reversing the comparison would fail. A deficient mask without unit rows loses a quotient factor of two. The competing-mass estimate passes 8,850 cases, with 2,184 failures if the factor two is dropped.
+* checks/marks.py enumerates the subgroups of (Z/m)³ for m=2,3,4. All minimal onto groups without nonzero singleton support are the stated automorphism graphs. The embedded quotient equation test on 175 two-generator subgroups has 12 genuine obstructions handled by the singleton criterion, and 163 successful extensions. Seven of these require a target of exponent four despite a quotient of exponent two. The Vandermonde and insertion test has 422 successful cases with 168 failures under deliberate replacement of inclusion-exclusion by a product. Gaussian-integer Fourier coefficients have 16 mismatches among 64 tests under reversal of the time sign. The two-step Cauchy–Schwarz calculation uses a nonuniform law invariant on one axis, with an explicit failure of the preliminary shift inequality without invariance.
+* checks/compensate.py compares the centered moments calculated by a partition recurrence with those from independent Poisson factorial moments using rational intensities. It checks 288 even moments through order 12. Omitting centering changes 270 results. A signed small-weight intensity has divergent absolute first integral and finite squared integral. In the three-word subspace test all 125 compensators using the common carrier preserve the equation, and all 125 compensators using the wrong carrier violate it.
+
+## Replay
+
+The reference environment used Python 3.9.6 and Tectonic 0.17.0. The following commands use only the Python standard library for all mathematical checks. Each uses integer or exact rational arithmetic. The expected output files are saved alongside their programs. A mismatch raises an exception or produces different output. There is no third-party solver, floating estimate or network dependency in these checks. Run from the directory containing this file.
+
+```sh
+set -e
+for program in checks/*.py
+do
+    python3 "$program" | diff -u "${program%.py}.txt" -
+    python3 -O "$program" | diff -u "${program%.py}.txt" -
+done
+shasum -a 256 -c SHA256SUMS
+```
+
+The local TeX exercise used the project preamble at ../arity/preamble.tex and an available Tectonic 0.17.0 cache, invoking `SOURCE_DATE_EPOCH=1797490800 tectonic --only-cached --keep-logs --outdir build reader.tex` with that cache selected and the output directory already present. It tests local typesetting only. The integrated manuscript supplies the external chapter labels. No compiled scratch files are part of this handoff.

@@ -1,0 +1,920 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Finite Fourier tests for unit-distance graphs]{Finite Fourier tests for unit-distance graphs}
+
+\begin{abstract}
+For fixed local inequalities on colour assignments, we identify the best radial Fourier gap with the supremum of the minima of Laurent polynomials obtained from finite samples of rotations. The coefficients of the polynomials are rational. A single finite Toeplitz section estimates each minimum with an explicit error of order $b^{-2}$ for a box of side $b$. We give a rational sum of squares for the lower bound and use the same section to force a monochromatic edge fraction in a finite unit-distance graph. We also give algorithms for optimizing radial certificates over all local tests on fixed sites and deciding exact adjacencies from separate algebraic descriptions of the coordinates. For four colours on a regular tetrahedron and its centre we compute the optimal radial gap. With six colours on the tetrahedron, its centre and the four images of its vertices under dilation by $7/4$ about the centre, the least possible rounded-up reciprocal of the normalized gap is $1123$. Both results allow all valid quadratic inequalities on the colour assignments to the indicated sites.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A finite unit-distance graph in $\mathbb R^n$ is a graph on distinct points whose edges have length one. A proof that it has no proper $k$-colouring can be given by checking colour assignments directly. For large graphs one would like to check a smaller collection of inequalities. We study the passage between two such collections. The first consists of inequalities for a spherical Fourier transform at all real frequencies. The second consists of matrix inequalities on a finite set of integer vectors.
+
+The construction of Benjamin Przybocki \cite[Theorem~1, \S1 and Appendix~A]{Prz} uses finite rotation and translation averages to pass from estimates on near-unit pairs to a six-chromatic graph in the plane. The companion paper \cite{Transfer} develops the rotation argument in arbitrary dimension. Its Theorem~4 approximates averages of arbitrary additive characters by common mixtures of spherical transforms. We use this theorem to prove that finite samples recover the full radial gap. Given a sample, the finite matrix tests and the graphs obtained directly from that sample have elementary proofs independent of the rotation estimate.
+
+There is a substantial literature on positive Laurent polynomials. Dritschel's factorization theorem for strictly positive polynomials is proved by a finite-section argument in Geronimo and Lai \cite[Theorem~2.2]{GL}. Bach and Rudi \cite[Theorem~1]{BR} give a quadratic rate in the degree for a sum-of-squares hierarchy on the torus. We use a single rational matrix and give a correction by two-term squares. The error is controlled by a weighted second moment of the frequencies. This formulation also gives graph bounds, with an error for local colour inequalities that is quadratic in the inverse side of the box.
+
+\subsection{Local tests}
+
+Fix $n,k\ge2$ and put
+\[
+ L(i,j)=\frac{k\mathbf1_{\{i=j\}}-1}{k-1},\qquad
+ J_n(x)=\int_{S^{n-1}}\cos(xy_1)\,d\sigma(y),
+\]
+where $\sigma$ is probability area. The vectors $\sqrt{k/(k-1)}(e_i-\mathbf1/k)$ have Gram matrix $L$. A test $q$ uses a nonempty list of algebraic points $v_{qi}\in\mathbb R^n$ and asserts
+\begin{equation}\label{eq:local}
+ A_q+\sum_{(i,j,s)\in\mathcal T_q} s L(c_i,c_j)\ge0
+ \qquad\text{for every assignment of $k$ labels.}
+\end{equation}
+The coefficients and constants are rational. Each occurrence in the sum is counted once, even on the diagonal. Lists may contain repetitions. Site equalities can be imposed before testing by identifying the sites, or one can check all assignments to the list, a sufficient condition. In the former case we always use the identified list, also in all subsequent choices of integer lifts.
+
+More general labelled terms can be checked before symmetrizing. After verifying the whole inequality on every assignment, average it over a common random permutation of the labels. A summand $w\mathbf1_{\{c_i=p\}}\mathbf1_{\{c_j=q'\}}$ adds $w/k^2$ to the constant and
+\begin{equation}\label{eq:marked}
+ \frac{w}{k^2}(k\mathbf1_{\{p=q'\}}-1)
+\end{equation}
+to the coefficient of $L(c_i,c_j)$. Indeed a pair of labels is sent uniformly to the diagonal or to its complement according as the labels agree or differ. This includes repeated indices. The averaging proves the new test. It need not recover the original inequality from its average.
+
+Fix a rational $a>0$ and a finite family of tests, possibly empty. Set
+\begin{equation}\label{eq:rad}
+ \begin{split}
+ U&=\frac{a}{k-1}-\sum_q A_q,\qquad K=\frac{ka}{k-1},\\
+ Q_\circ(x)&=U+a J_n(x)
+       -\sum_q\sum_{(i,j,s)\in\mathcal T_q}sJ_n(x|v_{qj}-v_{qi}|),\\
+ \Gamma&=\inf_{x\ge0}Q_\circ(x).
+ \end{split}
+\end{equation}
+For a proposed gap $g>0$ the constant in the Fourier certificate of \cite[Definition~1]{Transfer} is $z=U-g$ and the symbol is $Q_\circ-g$. Thus a rational $g\le\Gamma$ gives normalized gap $\rho=g/K$. Constant assignments in \eqref{eq:local} give $\Gamma\le Q_\circ(0)\le K$. We keep the objective and the constant term of the radial function separate. A diagonal occurrence, for example, affects $Q_\circ$ by a constant $-s$ without changing $U$.
+
+\subsection{Finite samples}
+
+A sample $\mathcal A$ has finitely many atoms $t$ with positive rational weights $p_t$ of sum one. At atom $t$ apply one orthogonal transformation $R_t$ with real algebraic entries to $e_1$ and all the lists. Use an additive map $B:\mathbb Z^r\to\mathbb R^n$ with algebraic columns and integer vectors
+\begin{equation}\label{eq:lifts}
+ Bd_t=R_t e_1,\qquad Bu_{tqi}=R_t v_{qi}.
+\end{equation}
+One may equivalently check all joint squared distances including the origin. The inner products then agree by polarization. The linear map between the two spans is well defined and isometric, and extending orthonormal bases gives an orthogonal transformation. Gram--Schmidt uses algebraic operations and square roots here. In particular reflections are allowed. A change of origin of any one local list has no effect on its differences.
+
+For $X\in\mathbb T^r$, where $\mathbb T$ is the complex unit circle, put $X^d=\prod_i X_i^{d_i}$ and define
+\begin{equation}\label{eq:Q}
+ \begin{split}
+ Q_{\mathcal A}(X)&=U+\sum_t p_t\left(a\operatorname{Re}X^{d_t}
+  -\sum_q\sum_{(i,j,s)\in\mathcal T_q}
+   s\operatorname{Re}X^{u_{tqj}-u_{tqi}}\right),\\
+ m_{\mathcal A}&=\min_{X\in\mathbb T^r}Q_{\mathcal A}(X).
+ \end{split}
+\end{equation}
+These are characters of the integer lattice. The image of this lattice under $B$ can be dense in a real subspace. A kernel of $B$ may introduce more characters than the physical point set permits.
+
+\begin{theorem}\label{thm:identity}
+For fixed data \eqref{eq:local}--\eqref{eq:rad},
+\[
+ \Gamma=\sup_{\mathcal A} m_{\mathcal A}.
+\]
+More precisely, let $C=1+|a|+\sum_{q,(i,j,s)\in\mathcal T_q}|s|$. For any rational $0<\epsilon<1$ one can construct a sample with $B$ injective and
+\begin{equation}\label{eq:approx}
+ \Gamma-\epsilon C\le m_{\mathcal A}\le\Gamma .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix any sample. For each $x\ge0$, evaluate \eqref{eq:Q} on the characters $X^d=\exp(\mathrm i x y\cdot Bd)$ with $y$ uniform on $S^{n-1}$. The average is $Q_\circ(x)$ by \eqref{eq:lifts}. This gives the upper bound even if $B$ has a kernel.
+
+For the reverse inequality the exact input from \cite[Theorem~4, (15), and the end of \S2.2]{Transfer} is as follows. Given a finite list $W$ of nonzero algebraic vectors in $\mathbb R^n$, one can take a finite probability distribution on algebraic rotations such that, for every character $\chi$ of the group generated by the $R_t w$, there are $\alpha_i\ge0$ and $x_i\ge0$ with
+\begin{equation}\label{eq:sampler}
+ \sum_i\alpha_i\le1,\qquad
+ \left|\sum_t p_t\chi(R_t w)-\sum_i\alpha_i J_n(x_i|w|)\right|
+ \le\epsilon\qquad(w\in W).
+\end{equation}
+The same mixture works on the entire list. Frequencies are in angular units here. To ensure rational probabilities, take the result at $\epsilon/2$, round down the probabilities to multiples of $1/N$ and redistribute the missing mass in such multiples, with $N\ge4\,\#\{t\}/\epsilon$. The change in sum norm is at most $\epsilon/2$. Zero weights can be suppressed. If necessary the character on a smaller group extends to the original one by taking roots in a diagonal subgroup basis.
+
+Use $W$ consisting of $e_1$ and all nonzero differences in \eqref{eq:rad}. Take a free integer basis of the group generated by all $R_t e_1,R_t v_{qi}$ as columns of $B$. For the computation, write the entries in a common algebraic power basis, clear denominators and use integer column operations on the rational coordinates. At a nonzero row extract the positive gcd by unimodular operations on pairs of columns, clear that row in the remaining columns and recurse there. Discard zero columns. This preserves the generated group and gives independent columns. The algebraic operations are described in \cite[Appendix~A]{Transfer}. Thus every $X$ in \eqref{eq:Q} induces a character on the physical group, whose restriction can be used in \eqref{eq:sampler}.
+
+Let $Q_\infty$ be $U$ minus the sum of the coefficients at zero distances. Since $J_n(x)\to0$ as $x\to\infty$, we have $Q_\infty\ge\Gamma$ (see Section~\ref{sec:radial}). Taking real parts in \eqref{eq:sampler} now gives
+\[
+ Q_{\mathcal A}(X)\ge
+ (1-\sum_i\alpha_i)Q_\infty+\sum_i\alpha_i Q_\circ(x_i)-\epsilon C
+ \ge\Gamma-\epsilon C .
+\]
+The estimate is uniform in $X$.
+\end{proof}
+
+There are two distinctions in this theorem. A single sample need not attain the radial bound. Also the probabilities are rational, while the matrices of the rotations generally require algebraic entries. The independent basis in the proof removes character constraints arising from coincidences. For instance if two columns of $B$ agree, $\operatorname{Re}(X_1-X_2)$ vanishes on physical characters and has minimum $-2$ on the formal torus. With a prescribed dependent presentation it is always sufficient to prove a lower bound on the formal torus.
+
+\section{A finite section and a rational lower bound}\label{sec:toeplitz}
+
+Write $P(X)=\sum_d c_d X^d$ for any finitely supported Laurent polynomial with $c_{-d}=c_d\in\mathbb Q$. We will apply the results both to $Q_{\mathcal A}$ and to $Q_{\mathcal A}-g$. Let
+\[
+ I_b=\{0,\ldots,b-1\}^r,\qquad
+ T_b(P)=(c_{v-u})_{u,v\in I_b},\qquad
+ \ell_b(P)=\lambda_{\min}(T_b(P)).
+\]
+Let $V$ be a nonnegative, nonzero rational-valued function on the finite set $I_b$, extended by zero to $\mathbb Z^r$. Define
+\begin{equation}\label{eq:taper}
+ H=\frac{V}{\|V\|_2},\qquad
+ \rho_d=\sum_x H(x)H(x+d),\qquad
+ E_b(P)=\sum_d |c_d|(1-\rho_d).
+\end{equation}
+All products of two values of $H$ are rational. In particular $E_b$ is rational. We use the product
+\begin{equation}\label{eq:h}
+ h(j)=(j+1)(b-j)\quad(0\le j<b),\qquad
+ V(x)=\prod_i h(x_i),\qquad D_b=\frac5{(b+1)^2+1},
+\end{equation}
+with $h=0$ elsewhere.
+
+\begin{theorem}\label{thm:bracket}
+For every $b\ge1$ and every choice in \eqref{eq:taper},
+\begin{equation}\label{eq:bracket}
+ \ell_b(P)-E_b(P)\le\min_{\mathbb T^r}P\le\ell_b(P).
+\end{equation}
+For \eqref{eq:h} the error is at most $D_b\sum_d |c_d|\|d\|_2^2$. For every rational $l\le\ell_b(P)$ one can exhibit
+\[
+ P-l+E_b(P)=\sum_j a_j\left|\sum_u b_{ju} X^u\right|^2
+ \qquad(a_j\in\mathbb Q_{\ge0},\ b_{ju}\in\mathbb Q).
+\]
+The construction uses the box and at most one two-term square for each pair of opposite nonzero frequencies, including frequencies outside $I_b-I_b$.
+\end{theorem}
+
+\begin{proof}
+For any vector $w$ indexed by $I_b$, the Toeplitz form is the constant coefficient of $P|\sum_u w_u X^u|^2$. It is therefore at least $\min P$ times $\sum |w_u|^2$. It suffices to average over roots of unity in each coordinate of order greater than $2b+2\max_{c_d\ne0}\|d\|_\infty$, using zero as the maximum for an empty support. This proves the upper bound in \eqref{eq:bracket}.
+
+Conversely, the unit vector $w_u=H(u)X^u$ has Rayleigh quotient $\sum_d c_d\rho_d X^d$. Its difference from $P$ has modulus at most $E_b(P)$. More precisely, take one $d$ from each opposite pair with $c_d\ne0$, indicated by $d\succ0$. We have the identity
+\begin{equation}\label{eq:correction}
+ \begin{split}
+ P-l+E_b(P)={}& w^*(T_b(P)-lI)w\\
+ &+\sum_{d\succ0}|c_d|(1-\rho_d)\,
+        |1+\operatorname{sgn}(c_d) X^d|^2 .
+ \end{split}
+\end{equation}
+The first form can be evaluated on $(V(u)X^u)_u$ and divided by $\sum V^2$. A rational positive semidefinite matrix has a rational decomposition into nonnegative multiples of rational rank-one forms. A negative diagonal pivot fails the test. At a zero pivot the entire active row must vanish by the two-by-two minors. A positive pivot permits completing one square and continuing on the Schur complement. This proves both the test and the decomposition, including singular cases.
+
+For \eqref{eq:h}, direct summation with $m=b+1$ gives
+\[
+ \sum h=m(m^2-1)/6,\qquad \sum h^2=m(m^4-1)/30 .
+\]
+Since the central second difference of $h$ is $-2$ throughout its support, summation by parts gives $\sum_j(h(j+1)-h(j))^2=2\sum h$. Thus the one-dimensional overlap at step one is $1-D_b$. At step $t$ telescope the difference in $\ell^2$ to obtain loss at most $D_b t^2$, using $1-\rho_t=\|\Delta_t H\|_2^2/2$ in one dimension. The product overlaps are nonnegative and at most one. Hence
+\begin{equation}\label{eq:overlap}
+ 1-\rho_d\le D_b\|d\|_2^2.
+\end{equation}
+\end{proof}
+
+The quadratic order holds already for $P(X)=1-\operatorname{Re}X$. Its minimum is zero and $\ell_b(P)=1-\cos(\pi/(b+1))$. Indeed the vectors with entries $\sin(\pi j(i+1)/(b+1))$, $1\le j\le b$, satisfy the tridiagonal eigenvalue equations with zero boundary values and have distinct eigenvalues. This example shows the order of the error for the upper bound by this particular section.
+
+To obtain a rational bracket, bisect $[-\sum|c_d|,\sum|c_d|]$ using the matrix test just proved. The interval contains every eigenvalue by the absolute row sums. At width $\eta$ this costs at most
+\[
+ \left\lceil\log_2(1+2\sum|c_d|/\eta)\right\rceil
+\]
+tests. If $l$ is the lower endpoint, $[l-E_b(P),l+\eta]$ contains $\min P$. In particular, in Theorem~\ref{thm:identity} the choice $P=Q_{\mathcal A}$ gives a bracket
+\begin{equation}\label{eq:gamma}
+ l-E_b(P)\le\Gamma\le l+\eta+\epsilon C.
+\end{equation}
+All three errors can be made arbitrarily small, in the order of first choosing the sample, then the side and finally the bisection precision. A positive rational lower endpoint gives an exact radial certificate. When the true minimum is zero such brackets need not decide its sign in a finite number of refinements.
+
+\subsection{A Gram matrix using the original coefficients}
+
+There is a second construction when one wants all the exponents of the square factors inside the box. Suppose $\|d\|_\infty<b$ whenever $c_d\ne0$, and take \eqref{eq:h}. Define
+\begin{equation}\label{eq:gram}
+ N_d=\sum_x V(x)V(x+d),\qquad
+ M_{uv}=\frac{c_{v-u}}{N_{v-u}}\quad(u,v\in I_b).
+\end{equation}
+All denominators here are positive. If $M$ is positive semidefinite, so is $G_{uv}=V(u)M_{uv}V(v)$. The sums $\sum_u G_{u,u+d}$, extending by zero, are exactly $c_d$. Rational elimination as in Theorem~\ref{thm:bracket} therefore gives a sum of squares for $P$.
+
+\begin{proposition}\label{prop:canonical}
+Suppose $P\ge\beta>0$ on the torus. Write $A=\sum_d|c_d|$ and $R=\max(\{1\}\cup\{\|d\|_2:c_d\ne0\})$. It suffices for \eqref{eq:gram} to pass that
+\begin{equation}\label{eq:width}
+ (b+1)^2>10R^2(1+A/\beta).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Then $b>R$, and $\rho_d=N_d/N_0\ge1-D_bR^2>1/2$ on the support. The change in the polynomial on replacing $c_d$ by $c_d/\rho_d$ on that support is at most $2D_bR^2 A<\beta$. The new polynomial is positive, so its Toeplitz section $N_0 M$ is positive semidefinite by the first part of the proof of Theorem~\ref{thm:bracket}.
+\end{proof}
+
+This gives a finite completeness statement with a loss in the proposed gap. Given $Q_\circ-g\ge0$ and $g>0$, take $\epsilon\le g/(8C)$ in Theorem~\ref{thm:identity}, decreasing it below one if necessary. Then $Q_{\mathcal A}-g/2\ge3g/8$ on the entire torus. Formula \eqref{eq:width} with $\beta=3g/8$ supplies an explicit Gram side for the reduced gap. The polynomial with the original gap may have zeros. Even when an exact square representation exists, the special matrix \eqref{eq:gram} can fail at every admissible side, as we show in Section~\ref{sec:triangle}.
+
+\section{A graph on the same box}\label{sec:box}
+
+Fix one sample. Map $I_b$ into $\mathbb R^n$ by $B$, identifying equal images. For every $t$ and $x,x+d_t\in I_b$ put weight
+\begin{equation}\label{eq:graphweights}
+ p_t H(x)H(x+d_t)
+\end{equation}
+on the unordered pair of images. Add the contributions to each pair. All these pairs have length one and the total weight is $W_b=\sum_t p_t\rho_{d_t}\le1$. We use \eqref{eq:h} in this section. The cost $M(c)$ of a colouring $c$ is the weight of its monochromatic edges before division by $W_b$. When $W_b>0$, denote the minimum of $M(c)/W_b$ by $m_k(G_b)$.
+
+Independently for each atom and local test, translate the entire list of integer lifts by a common integer vector. In a summand of that test let $u,v$ denote the resulting pair of lifts. Write $\lambda=H^2$ and put
+\begin{equation}\label{eq:error}
+ \begin{split}
+ e_b(u,v)&=\sum_y\left|
+ \tfrac12\big(\lambda(y-u)+\lambda(y+v)\big)-H(y)H(y+v-u)
+ \right| \quad(u\ne v),\\
+ e_b(u,u)&=0,\\
+ F_b&=\frac{a}{k-1}\sum_t p_t(1-\rho_{d_t})
+       +\sum_t p_t\sum_q\sum_{(i,j,s)\in\mathcal T_q}|s| e_b(u,v).
+ \end{split}
+\end{equation}
+Every sum uses finite support. The convention on the diagonal uses the fact that the total weight of a diagonal term is exactly one in both expressions.
+
+\begin{theorem}\label{thm:box}
+Every colouring of the graph satisfies
+\begin{equation}\label{eq:bound}
+ K M(c)\ge \ell_b(Q_{\mathcal A})-F_b .
+\end{equation}
+In particular a positive right side proves $W_b>0$ and excludes a proper $k$-colouring. The error satisfies $F_b\le D_b F$, where
+\begin{equation}\label{eq:F}
+ F=\sum_t p_t\left(\frac a{k-1}\|d_t\|_2^2+
+  \sum_q\sum_{\substack{(i,j,s)\in\mathcal T_q\\ i\ne j}}
+   |s|\big(\|v-u\|_2^2+4\|u\|_1\|v\|_1\big)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $f(x)$ be the unit simplex vector of the label at $Bx$ for $x\in I_b$ and extend the labels arbitrarily to the other integer points. Put
+\[
+ R(d)=\sum_x H(x)H(x+d)\langle f(x),f(x+d)\rangle .
+\]
+The vector-valued array $H f$ has squared norm one. Summing the Toeplitz quadratic form over its components gives
+\begin{equation}\label{eq:ray}
+ \ell_b(Q_{\mathcal A})\le U+\sum_t p_t
+ \left(a R(d_t)-\sum_q\sum_{(i,j,s)\in\mathcal T_q}sR(v-u)\right).
+\end{equation}
+The step term is exactly
+\[
+ a\sum_t p_t R(d_t)= K M(c)-\frac{a}{k-1}W_b.
+\]
+
+For one atom and test apply \eqref{eq:local} on the translated list $x+u_i$ and on its reflection $x-u_i$, averaging with weights $\lambda(x)/2$ for each sign. In the reflected term swap the two endpoints using symmetry of $L$. The resulting weight on the pair $(y,y+v-u)$ is $(\lambda(y-u)+\lambda(y+v))/2$. The difference of this contribution from $R(v-u)$ costs at most $e_b(u,v)$ because $|L|\le1$. For $u=v$ both inner products are identically one, so there is no loss after summation. Adding the resulting inequalities in \eqref{eq:ray} proves \eqref{eq:bound}.
+
+For the second assertion set $\Delta_u f(y)=f(y+u)-f(y)$. Direct expansion gives
+\begin{equation}\label{eq:second}
+ \begin{split}
+ &\tfrac12\big(\lambda(y-u)+\lambda(y+v)\big)-H(y)H(y+v-u)\\
+ &\qquad=-\tfrac12\Delta_{-u}\Delta_v\lambda(y)
+           +\tfrac12\big(H(y)-H(y+v-u)\big)^2 .
+ \end{split}
+\end{equation}
+The sum of the last term is $1-\rho_{v-u}$. For the one-dimensional mass $q=h^2/\sum h^2$, Cauchy--Schwarz and the calculation following \eqref{eq:correction} give
+\[
+ \|\Delta_1 q\|_1^2\le8D_b,\qquad \|\Delta_1^2 q\|_1\le8D_b .
+\]
+Indeed factor the first difference of $h^2$ as the product of the difference and the sum of adjacent values. For the central second difference use twice $h$ times its central second difference, plus the squares of the two neighbouring increments. These three terms contribute at most $4\sum h+2\sum h+2\sum h$ before normalization, also at the boundary where $h=0$. The product formula bounds the sum norm of any second coordinate difference of $\lambda$ by $8D_b$, covering both equal and distinct coordinates. Telescope along two coordinate paths to get
+\[
+ \|\Delta_{-u}\Delta_v\lambda\|_1\le8D_b\|u\|_1\|v\|_1.
+\]
+Now use \eqref{eq:second} and \eqref{eq:overlap}.
+\end{proof}
+
+In \eqref{eq:F} we may minimize over any list of possible origins, for example the sites of each test. The same origin must be used for all pairs in that test at that atom. Using separate optimal origins for individual terms would lose the common assignment required by \eqref{eq:local}.
+
+\begin{corollary}\label{cor:approx}
+Suppose $\Gamma\ge g>0$ and take a rational $0<\tau<g$. Choose the sample in Theorem~\ref{thm:identity} with $\epsilon C\le\tau/2$. Then for
+\[
+ b\ge\max\big(1,\lceil\sqrt{10F/\tau}\rceil\big)
+\]
+there is a rationally weighted unit-distance graph on at most $b^r$ points with $m_k(G_b)\ge(g-\tau)/K$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:bracket}, $\ell_b(Q_{\mathcal A})\ge m_{\mathcal A}\ge g-\tau/2$. The chosen side gives $F_b\le\tau/2$. Apply \eqref{eq:bound} and use $W_b\le1$.
+\end{proof}
+
+There is a useful distinction between two finite verifications. The rational test that $T_b(Q_{\mathcal A})-l I$ is positive semidefinite, with $l>F_b$, suffices for the graph. To certify a positive lower bound for $Q_{\mathcal A}$ on \emph{all} characters from this test, use $l>E_b(Q_{\mathcal A})$ as in \eqref{eq:correction}. These two errors arise from different estimates. The order bound $b^r$ depends on the chosen sample. The uniform size theorem of \cite[Theorem~2]{Transfer} uses another graph.
+
+\subsection{A periodic alternative}
+
+Suppose $Q_{\mathcal A}\ge g>0$ on the torus. A second sufficient condition for the graph on $B I_b$ to have no proper $k$-colouring is
+\begin{equation}\label{eq:periodic}
+ K\sum_t p_t\left(1-\prod_i(1-|(d_t)_i|/b)_+\right)< g .
+\end{equation}
+Here $z_+=\max(0,z)$. In particular one can take
+\[
+ b=1+\left\lfloor \frac{K\sum_t p_t\|d_t\|_1}{g}\right\rfloor.
+\]
+Indeed pull a proper colouring back to the box and extend it periodically. Its simplex autocorrelation is a convex combination of real parts of characters of the finite torus. This follows by expanding the finite Fourier transform in each coordinate and summing the squared norms of the coefficients, whose sum is one. Thus the expression on the right of \eqref{eq:ray}, with $R$ replaced by periodic autocorrelation, is at least $g$. All translated local tests hold even across a wrap. Each nonwrapping designated step has inner product $-1/(k-1)$ and wrapping costs at most $k/(k-1)$ times the wrapped fraction. The latter is exactly the expression in parentheses in \eqref{eq:periodic}. The resulting upper bound contradicts \eqref{eq:periodic}. This proof uses no assumption that the colouring itself respects any cyclic identification outside the box.
+
+\subsection{A test on the support of a Gram matrix}\label{sec:endpoints}
+
+One can often avoid the box entirely. Suppose a symmetric positive semidefinite rational matrix $G$ on a finite set $S\subset\mathbb Z^r$ represents $Q_{\mathcal A}-g$ by its sums along differences. Such a matrix can be given directly or by sums of squares. For a proposed identity check every Laurent coefficient, including the ones absent from the proposed polynomial. Start an array on unordered pairs of $S$, diagonal included, with $G_{uu}$ on the diagonal and $2G_{uv}$ off it.
+
+For each atom and test choose a translate of its \emph{whole} list into $S$. Add $p_t s$ at its pair of endpoints for each occurrence. Denote the resulting entries by $P_{uv}$, counted once, and put
+\begin{equation}\label{eq:end}
+ \begin{split}
+ A_*={}&\sum_q A_q+\sum_{B(u-v)=0}P_{uv}
+  -\frac1{k-1}\sum_{|B(u-v)|=1}P_{uv}\\
+ &+\sum_{|B(u-v)|\notin\{0,1\}}\max(P_{uv},-P_{uv}/(k-1)).
+ \end{split}
+\end{equation}
+If $A_*<0$ the graph on $BS$ has no proper $k$-colouring. More generally, every assignment satisfies
+\begin{equation}\label{eq:conf}
+ \sum_{|B(u-v)|=1}(P_{uv})_+\mathbf1_{\{c(Bu)=c(Bv)\}}
+ \ge-\frac{k-1}{k} A_* .
+\end{equation}
+Indeed the Gram form on the simplex vectors is nonnegative, and so is every placed local test. Their sum is bounded above by \eqref{eq:end} plus $k/(k-1)$ times the left side of \eqref{eq:conf}. This proof works even when different lattice points have the same image. Coefficients having the same physical endpoints may first be added to improve the estimate.
+
+Cancellation along each difference need not give cancellation at its individual endpoints. One can minimize \eqref{eq:end} by allowing each whole test at an atom to use a probability distribution on its fitting translates. There are finitely many translates, obtained by fixing the target of the first site. Each $P_{uv}$ is affine in the probabilities and the last sum is piecewise linear and convex. Introduce an extra variable for each maximum with both linear lower bounds and minimize their sum with the linear terms. This is a rational linear programme. One may restrict each extra variable in absolute value by one plus the sum of the absolute initial entries and all weighted absolute coefficients. Thus ordinary finite enumeration of active sets suffices to find a rational optimum when a placement exists. Failure of a particular placement has no implication for the other placements.
+
+\section{Small supports}
+
+\subsection{A unit triangle}\label{sec:triangle}
+
+Take $n=k=2$, $a=1$ and no tests. Map the two lattice generators to unit vectors making an angle of $\pi/3$. Use the two generators and their difference as steps, each with probability $1/3$. In two variables,
+\[
+ Q_{\mathcal A}=\tfrac12+\tfrac16|1+X+Y|^2 .
+\]
+At $g=1/2$ a single square works. But \eqref{eq:gram} fails for $P=Q_{\mathcal A}-g$ at \emph{every} admissible width. In fact let $\omega$ be a primitive cube root of unity. Since $P(\omega,\bar\omega)=0$, positivity of $M$ would force it to annihilate the vector with entries $V(i,j)\omega^{i-j}$. The row $(0,0)$ then requires
+\[
+ h(1)/h(0)=3\rho_{(1,0)}=3(1-D_b).
+\]
+The left side is $2(b-1)/b$. For $b=2$ the two values are $1$ and $3/2$, and for $b\ge3$ the right side exceeds two.
+
+At $g=1/4$ the same construction works already at $b=2$. On the four sites the matrix $N_0 M$ has diagonal $3/4$, four side entries $1/3$ and an entry $2/3$ joining the two generators. The other diagonal of the square has entry zero. On the two antisymmetric lines of the opposite pairs the eigenvalues are $3/4$ and $1/12$, and the remaining block is
+\[
+ \begin{pmatrix}3/4&2/3\\ 2/3&3/4+2/3\end{pmatrix}>0 .
+\]
+
+The graph calculation can also use $T_2(Q_{\mathcal A})$ directly. It has the same pattern, with diagonal one and all five edge entries $1/6$. Splitting into the same subspaces gives
+\[
+ \ell_2(Q_{\mathcal A})=1+(1-\sqrt{17})/12>11/15.
+\]
+Here $H=1/2$ on the box, the three overlaps are $1/2,1/2,1/4$, and $F_2=7/12$, $W_2=5/12$. Theorem~\ref{thm:box} gives $m_2(G_2)\ge9/50$. All five edges have the same weight. Thus at least one of the five is monochromatic, and this is attained by giving the two generators one colour and the remaining points the other.
+
+\subsection{The Moser spindle}
+
+For the graph of Moser and Moser \cite{Moser} take
+\[
+ u=(\sqrt3/2,1/2),\qquad v=(\sqrt3/2,-1/2)
+\]
+and let $u',v'$ be their images by rotation with cosine $5/6$ and sine $\sqrt{11}/6$. Write $w=u+v$, $w'=u'+v'$. Then $|w-w'|^2=6(1-5/6)=1$. Use four generators with these first four images and also write $u,v,u',v'$ for the generators in exponents. Take $k=3$, $a=1$ and no local tests. Give each of $u,v,u-v$ and their primed counterparts weight $8/49$ and give $w-w'$ weight $1/49$.
+
+Put $T=1+X^u+X^v$, $p=X^w$, with primed expressions defined in the same way, and set
+\[
+ (A_1,A_2,A_3,A_4)=(T,-p\bar T,-T',p'\overline{T'}).
+\]
+Their sum is $p'-p$. Expanding the squares gives
+\[
+ \sum_{i<j}|A_i-A_j|^2=4\sum_i|A_i|^2-|p'-p|^2
+ =98(Q_{\mathcal A}-3/98).
+\]
+To check the endpoints, the coefficient vectors of the four polynomials at $0$, at $u,v$, at $w$, at $u',v'$ and at $w'$ are respectively
+\[
+ (1,0,-1,0),\quad(1,-1,0,0),\quad(0,-1,0,0),\quad
+ (0,0,-1,1),\quad(0,0,0,1).
+\]
+Pairing with $(4I-\mathbf1\mathbf1^t)/98$ and doubling the off-diagonal terms gives $4/49$ on the four outer edges of each of the two diamonds, $8/49$ on each shared triangle edge, and $1/49$ on the bridge. Other off-diagonal coefficients vanish. The diagonal sum is $23/49$ and the edge weights sum to one. Consequently $A_*=-3/98$ and \eqref{eq:conf} gives monochromatic weight at least $1/49$. This is exact for these weights. Colour $0,w,w'$ alike and use the two other colours on each pair $u,v$ and $u',v'$.
+
+\subsection{A local inequality on ten sites}
+
+We next need more than the edge inner products. The vertices are the fifteen two-element subsets of a six-element set and the edges join disjoint subsets. For lattice points take $x_{ij}=f_i+f_j$ with $f_1,\ldots,f_5$ the coordinate generators and $f_6=0$. Map
+\[
+ Bf_i=e_i/2+(\sqrt6-1)\mathbf1/10\qquad(1\le i\le5).
+\]
+The Gram matrix of these five columns is $(I+\mathbf1\mathbf1^t)/4$, the same as for $(e_i-e_6)/2$ in six dimensions. There are 45 unit pairs and 60 intersecting pairs at distance $1/\sqrt2$.
+
+On the ten sites of any five-element subset let $I$ be the number of monochromatic intersecting pairs, $D$ the number of monochromatic disjoint pairs. For three labels the local test is
+\begin{equation}\label{eq:ten}
+ 12-I+2D\ge0 .
+\end{equation}
+Indeed a class consisting of $m$ edges of the complete graph on five vertices contributes $\binom m2-3D_{\rm class}$ to $I-2D$. A pairwise intersecting family of size at least four must have a common vertex, since two incident edges and an edge missing their common vertex form a triangle which no fourth edge can meet. At size five there are at least two disjoint pairs. Otherwise removing one edge would leave a full star and adding the edge back would create two disjoint pairs. For $m\ge6$, deleting $10-m$ vertices of the three-regular disjointness graph leaves at least $15-3(10-m)$ edges. For $m=0,\ldots,10$ the resulting upper bounds on the contribution are
+\[
+ 0,\ 0,\ 1,\ 3,\ 6,\ 4,\ 6,\ 3,\ 1,\ 0,\ 0.
+\]
+For three sizes of sum ten only $4,4,2$ could give more than twelve, and that would require two disjoint full stars, which share an edge. This proves \eqref{eq:ten}.
+
+In \eqref{eq:local} we have $A_q=12$ and coefficients $4/3$ on disjoint and $-2/3$ on intersecting pairs. Choose one fixed five-set and one ordered disjoint pair in it. Translate its first point to zero and orient the second along $e_1$. For an atom choose a disjoint pair from the six-set and a fifth element. Fix either order on the chosen pair and relabel the model five-set accordingly. Translate the first point to zero. These 90 equally weighted choices give congruent lists, with the second point as step. Restoring the translations places them all in the fifteen-site support. Each five-set has total probability $1/6$. Each disjoint pair belongs to two such sets and each intersecting pair to three, so the average test coefficients are $4/9$ and $-1/3$.
+
+For $a=35$ we have $U=11/2$. As each unit pair is used as step with probability $1/45$, we find
+\[
+ Q_{\mathcal A}-3
+ =\frac52+\frac13\sum_{x<y}\operatorname{Re}X^{y-x}
+ =\frac16\left|\sum_x X^x\right|^2
+\]
+in any fixed ordering of the fifteen sites. After adding the local tests, the off-diagonal entries in \eqref{eq:end} are $7/9$ on the unit pairs and zero otherwise. Hence $A_*=12+5/2-35/2=-3$. By \eqref{eq:conf} the number of monochromatic edges is at least $18/7$, thus at least three. Equality is attained by taking one full star, a full star on the remaining five ground elements, and the six remaining sites as three colour classes. Only the last class contributes, with three disjoint pairs. This gives $m_3=1/15$ for uniform edge weights. A fourth colour suffices for a proper colouring by separating a third star from the final triangle.
+
+On this support the vectors $(\sqrt3/2)(e_i+e_j-\mathbf1/3)$ in six dimensions have norm one and inner product $-1/2$ on every edge. Thus positive semidefiniteness, the unit diagonal and the prescribed edge entries by themselves admit a solution. The assignment inequality \eqref{eq:ten} excludes it in the preceding calculation.
+
+\section{Rational verification and optimization}\label{sec:radial}
+
+We give a second way to estimate $\Gamma$, without constructing a sample of rotations. We include the one-sided estimates of \cite[\S1.3]{Transfer} to specify exactly the upper and lower programmes for varying coefficients. Combine the terms at zero distance and write
+\[
+ Q_\circ(x)=c_\infty+\sum_i c_i J_n(d_i x),\qquad d_i>0.
+\]
+For an empty sum the answer is $c_\infty$. Otherwise choose rational bounds $0<l_i\le d_i\le u_i$. If $d_i^2$ is known rational, use $q_i=d_i^2$, $e_i=0$. In other cases take $q_i=l_i^2$, $e_i=u_i-l_i$. Thus $|\sqrt{q_i}-d_i|\le e_i$. Isolating intervals as in Section~\ref{sec:queries} suffice to approximate every positive distance.
+
+\begin{proposition}\label{prop:mesh}
+Put $C_1=\sum_i|c_i|$, $A_1=\sum_i|c_i|/l_i$. For $\tau>0$ take a positive integer $T$ with
+\begin{equation}\label{eq:tail}
+ T\ge\begin{cases}
+ \max(6/\min_i l_i,16C_1A_1/(25\tau^2)) & n=2,\\
+ A_1/\tau & n=3,\\
+ 2nA_1/\tau & n\ge4.
+ \end{cases}
+\end{equation}
+Take integers $N\ge1$ and even $L\ge2$ with $q_i T^2\le2(L+1)(n+2L)$ for all $i$. At $x=jT/N$, $0\le j\le N$, form for each $i$ the terms
+\begin{equation}\label{eq:series}
+ a_0=1,\qquad a_{h+1}=-\frac{q_i x^2}{2(h+1)(n+2h)}a_h .
+\end{equation}
+Use the sums through $L-1$ and $L$ as lower and upper bounds respectively. Combine them with the $c_i$ by interval arithmetic and add $c_\infty$ to get $[L_j,U_j]$. Put
+\[
+ E=T\sum_i|c_i|e_i,\qquad D=\frac1n\sum_i |c_i|u_i^2 .
+\]
+An exact rational $q_i=d_i^2$ may replace $u_i^2$ in $D$. Then
+\begin{equation}\label{eq:interval}
+ \min\left(c_\infty-\tau,\min_j L_j-E-\frac{DT^2}{8N^2}\right)
+ \ \le\ \Gamma\ \le\
+ \min\left(c_\infty,\min_j U_j+E\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The coordinate $y_1$ has density proportional to $(1-t^2)^{(n-3)/2}$ on $[-1,1]$ by spherical coordinates. Integrating the derivative of $t^{2h+1}(1-t^2)^{(n-1)/2}$ shows that successive even moments have ratio $(2h+1)/(n+2h)$. This gives \eqref{eq:series} by integrating the cosine series for $J_n(\sqrt{q_i}x)$. The omitted terms alternate with nonincreasing magnitudes, starting at index $L$. The series converge absolutely, also after differentiation on bounded intervals. The integral gives $|J_n'|\le1$, $|J_n''|\le1/n$. Hence the error from the approximate distances is at most $E$ and $|Q_\circ''|\le D$. On an interval $[r,s]$, the error from linear interpolation at $x$ has modulus at most $D(x-r)(s-x)/2$ by comparison with the two parabolas of second derivative $\pm D$ passing through the endpoint values. This proves the assertions on the mesh and its intervening intervals.
+
+For $n=3$, $J_3(x)=\sin(x)/x$ with the continuous value at zero. For $n\ge4$ the unnormalized density is at least $1/2$ on $[-1/n,1/n]$, by comparison with $(1-1/n^2)^n\ge1-1/n$. The normalized density, extended by zero, has total variation at most $2n$, twice its maximum. Integration by parts gives $|J_n(x)|\le2n/x$ for $x>0$.
+
+For completeness, $|J_2(x)|\le4/(5\sqrt x)$ for $x\ge6$. The series gives $J_2''+J_2'/x+J_2=0$ on $x>0$. Thus $v=\sqrt{x}J_2$ satisfies $v''+p v=0$ for $p=1+1/(4x^2)$, and $(v'^2+p v^2)'=p'v^2\le0$. At $x=6$ sum $(-9)^h/(h!)^2$ through indices 13 and 14, and the same terms times $h/3$ for the derivative. By alternation,
+\[
+ |J_2(6)|\le150646/10^6,\qquad |J_2'(6)|\le276684/10^6.
+\]
+These give $v'(6)^2+p(6)v(6)^2<16/25$ by substitution. Now use $(\sum_i|c_i|/\sqrt{l_i})^2\le C_1 A_1$. In all dimensions \eqref{eq:tail} bounds the absolute departure from $c_\infty$ by $\tau$ beyond $T$, and the limit at infinity is $c_\infty$. This proves \eqref{eq:interval}.
+\end{proof}
+
+One can make the interval arbitrarily short. Choose the $l_i$ first with $l_i\ge d_i/2$, choose $T$ and then refine the input intervals inside the initial ones to make $E$ small. Take $N$ large and use
+\[
+ M=\max(\{1\}\cup\{u_i\}),\qquad
+ \max_j(U_j-L_j)\le C_1(MT)^{2L}/(2L)! .
+\]
+This follows by bounding the $2L$-th moment by one. The width in \eqref{eq:interval} is bounded by the maximum of $\tau$ and the last bound plus $2E+DT^2/(8N^2)$. In particular the test can certify every rational $g<\Gamma$.
+
+For a known certificate with $0<g_0\le\Gamma$, set $\sigma_0=\min(g_0,1)/16$, take $\tau=\sigma_0$, $E\le\sigma_0$, $N\ge\max(1,T\sqrt{D/(8\sigma_0)})$ and
+\[
+ L=2\left\lceil 2(MT+1)+
+      \operatorname{bits}\left(\left\lceil(1+C_1)/\sigma_0\right\rceil\right)
+     \right\rceil ,
+\]
+where $\operatorname{bits}(m)=1+\lfloor\log_2 m\rfloor$ for integers $m\ge1$. The factorial bound $(2L)!\ge(2L/3)^{2L}$, obtained by integrating $\log t$, gives $C_1(3MT/(2L))^{2L}\le\sigma_0$. The condition in Proposition~\ref{prop:mesh} holds as well. The lower endpoint certifies $g_0-4\sigma_0\ge3g_0/4$, even when $Q_\circ-g_0$ has zeros. In particular increasing $z$ to simplify a check incurs precisely the corresponding decrease in the gap available for transfer.
+
+\subsection{Choosing the weights of the tests}
+
+Normalize $a=1$ by scaling all the data. For a fixed list of valid tests, let $b_i\ge0$ be their multipliers. The objective function has the form
+\begin{equation}\label{eq:program}
+ Q_b(x)=f_0(x)-\sum_{i=1}^m b_i f_i(x),\qquad
+ f_0(x)=1/(k-1)+J_n(x),
+\end{equation}
+where each $f_i$ is its local constant plus the sum of its simplex coefficients times the corresponding transforms. Include $x=\infty$ with the limiting values. The following finite programmes use a nonnegative rational bound $\sum_i b_i\le B$. When all $f_i(0)>0$, one can use $B=k/((k-1)\min_i f_i(0))$ for the search for a positive gap, by evaluating at zero.
+
+\begin{proposition}\label{prop:opt}
+For every rational $\eta>0$ two finite rational linear programmes bracket
+\[
+ \max_{b_i\ge0,\ \sum b_i\le B}\inf_{x\ge0} Q_b(x)
+\]
+to within $2\eta$. The lower programme supplies rational multipliers attaining at least its value.
+\end{proposition}
+
+\begin{proof}
+Use the same mesh, Taylor order and tail cutoff for every $f_i$, including $f_0$. On each mesh interval enclose each $f_i(x)$ by the smaller of its endpoint lower bounds and the larger of its endpoint upper bounds, allowing for both the distance and interpolation errors. On the tail use its limit plus or minus its tail error. Make every such interval have width at most $2\eta/(1+B)$. This is possible by Proposition~\ref{prop:mesh} and $|f_i'|\le\sum |c_j|u_j$ for the terms of $f_i$, which controls the change between adjacent endpoints. On each interval these enclosures yield affine lower and upper bounds for $Q_b$, using $b_i\ge0$. Their difference is at most $2\eta$.
+
+Maximize $g$ subject to the restrictions on $b$ and to $g$ being at most every affine lower bound. Do the same for the upper bounds. Both programmes attain optima, since the minimum of finitely many affine functions is continuous on the compact simplex of multipliers. The two optima differ by at most $2\eta$ by testing the upper optimizer in the lower programme. Rational solutions follow by intersecting active hyperplanes. More explicitly, bound $|g|$ by one plus the greatest absolute value of the affine bounds on the vertices of the simplex. From an optimal point where the active normals do not span, move on a line annihilated by those normals. Optimality forces the objective to be constant on this line locally. Boundedness gives another active constraint on reaching an endpoint. This raises the rank and proves that enumeration of full-rank active sets suffices.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+On any finite collection of fixed lists of sites one can approximate the best gap over \emph{all} local tests \eqref{eq:local} to arbitrary prescribed accuracy by the two rational programmes of Proposition~\ref{prop:opt}. Here $a=1$ and one may use any number of tests on each list. The zero family is allowed.
+\end{corollary}
+
+\begin{proof}
+Merge identical sites, combine unordered coefficients and absorb diagonal terms into the constant. On each list use independent uniform labels $C_i$. Then $Y_{ij}=L(C_i,C_j)$ for $i<j$ have mean zero, second moment $1/(k-1)$ and pairwise zero covariances, by conditioning on any shared label. For a valid local score $S=A+\sum_{i<j}s_{ij}Y_{ij}$,
+\[
+ A=\mathbb E S\ge0,\qquad
+ |s_{ij}|=(k-1)|\mathbb E(SY_{ij})|\le(k-1)A.
+\]
+In particular $A=0$ gives only the zero score. Normalize all other scores to $A=1$. They form a bounded rational polytope given by the finite assignment inequalities. Its vertices suffice as the list of tests in Proposition~\ref{prop:opt}. Indeed any point whose active constraints have deficient rank is a convex combination of the two endpoints on a line as in the preceding proof. Iterating with increasing rank expresses it as a convex combination of vertices.
+
+Every such normalized test has $f_i(\infty)=1$. Thus $\inf_x Q_b(x)\le1/(k-1)-\sum_i b_i$, whereas the empty family attains at least $1/(k-1)-1$. It suffices to take $B=1$. The lower programme returns rational coefficients, so the supremum for rational tests equals the optimum for real tests on these lists. Averaging as in \eqref{eq:marked} covers all original labelled inequalities of degree at most two.
+\end{proof}
+
+One can often prove a sharp upper bound using only a few frequencies. For any finite probability distribution $\pi$ on frequencies with $\mathbb E_\pi f_i\ge0$ for $1\le i\le m$, one has
+\begin{equation}\label{eq:dual}
+ \inf_x Q_b(x)\le \mathbb E_\pi Q_b\le\mathbb E_\pi f_0
+ \qquad(b_i\ge0).
+\end{equation}
+This also applies to all tests on a given set of sites if there exists a random assignment whose expected simplex entries are the corresponding mean transforms. Indeed each $\mathbb E_\pi f_i$ is then the expectation of a nonnegative score.
+
+\section{Two calculations with a regular tetrahedron}\label{sec:tetra}
+
+Take as $v_1,\ldots,v_4$ the four sign triples of product $+1$ divided by $\sqrt8$. Their pairwise distances are one. Add the mark $v_0=d(1,1,1)/\sqrt8$. We use $J(x)=J_3(x)=\operatorname{sinc}(x)$ and normalize $a=1$. We write $u=\lceil K/g\rceil$ for the integer parameter of \cite[Theorem~2]{Transfer} and \cite[Corollary~3]{Sparse}.
+
+\subsection{One specified label}
+
+Let $k=4$, $d=0$ and let $I_j$ indicate that site $j$ has label one. The test is
+\[
+ \frac4{25}\left(I_0-\sum_{i=1}^4 I_0 I_i+
+          \sum_{1\le i<j\le4} I_i I_j\right)\ge0.
+\]
+For $I_0=1$ the expression in parentheses is $1-r+\binom r2$ with $r=\sum_{i=1}^4 I_i$. For $I_0=0$ each remaining term is nonnegative. Write $I_0=I_0^2$ and apply \eqref{eq:marked}. This gives $A_q=3/100$, the diagonal coefficient $3/100$, and coefficients $-3/100$ at mark pairs and $3/100$ at vertex pairs. Thus $U=91/300$, $K=4/3$ and
+\[
+ Q_\circ(x)=U-3/100+(41/50)J(x)+(3/25)J(\sqrt{3/8}\,x).
+\]
+Taking $z=1/5$ gives $g=31/300$, $\rho=31/400$ and $u=13$.
+
+To verify the gap use the lower radii $1,3/5$. We have $A_1=51/50$ and $c_\infty-g=17/100=A_1/6$. On $[0,6]$ take $x=j/16$, $0\le j\le96$, $L=20$, with exact squared radii, so $D=173/600$. For easy comparison of the upper and lower bounds, apply the node calculation to $Q_\circ-4/75$, whose constant is $11/50$. Write $L'_j,U'_j$ for its nodal bounds. The integer calculation below gives
+\[
+ \min_j L'_j=L'_{74}>9/160,\qquad U'_{74}<57/1000.
+\]
+Now $g-4/75=1/20$ and $9/160-173/1228800>1/20$. This proves $g\le\Gamma$ by \eqref{eq:interval}. Conversely $\Gamma\le4/75+57/1000<1/9=K/12$, so varying only $z$ for these fixed coefficients cannot give $u\le12$.
+
+Allowing a change of the multiplier improves the answer. Divide the displayed labelled score by three. We now have $U=1/3-1/100$ and
+\[
+ Q_\circ(x)=\tfrac13-\tfrac2{100}
+        +\tfrac{47}{50}J(x)+\tfrac1{25}J(\sqrt{3/8}\,x).
+\]
+Use $z=191/900$, $g=1/9$, so $\rho=1/12$. On the same mesh with the same truncation we have $A_1=151/150$, $D=191/600$, $A_1/6<z-1/100$, and
+\[
+ \min_j L_j=L_{73},\qquad \lfloor10^{10} L_{73}\rfloor=1144934269.
+\]
+Since $1144934269/10^{10}-191/1228800>1/9$, this proves the gap.
+
+\begin{proposition}\label{prop:four}
+For four labels, among all valid tests supported on subsets of the tetrahedron and its centre or on congruent copies, the greatest normalized gap, interpreted as $\Gamma/K$, is
+\[
+ \frac{1+3J(x_*)}{4},\qquad x_*\in(\pi,2\pi),\quad x_*\cos x_*=\sin x_* .
+\]
+The empty family of tests attains this value. The least $u$ for rational certificates on these sites is $12$.
+\end{proposition}
+
+\begin{proof}
+The function $x\cos x-\sin x$ is strictly increasing on $(\pi,2\pi)$, with opposite endpoint signs. Its zero $x_*$ is the global minimum point of $J$ on the nonnegative half-line. Indeed $J$ is nonnegative up to $\pi$, and on $[2\pi,\infty)$ its magnitude is at most $1/(2\pi)<1/6$, whereas $J(9/2)<-1/5$.
+
+For the elementary numerical estimates used here,
+\[
+ \begin{aligned}
+ 4.49 &< x_* <4.50,\\
+ 0.08707 &<(1+3J(9/2))/4<0.08709,\\
+ 0.35244 &<(1+3J(\sqrt{3/8}\cdot9/2))/4<0.35246 .
+ \end{aligned}
+\]
+To check the first line, sum $(-1)^h 2h x^{2h+1}/(2h+1)!$ from $h=1$ through $19$ and $20$ at the two endpoints. The floors after multiplication by $10^6$ are $-14943$ at the left and $28949$ at the right for either truncation. For the next two lines use \eqref{eq:series} through $19$ and $20$. All omitted tails alternate with decreasing magnitudes.
+
+Put $p=(1+3J(x_*))/4$ and $q=(1+3J(\sqrt{3/8}\,x_*))/4$. The derivative bound and minimality give $0.079<p<0.088$ and $0.344<q<0.360$. In particular
+\[
+ r=6p<1,\qquad 1-r<4q<1+r.
+\]
+Give the four vertices distinct labels with probability $1-r$ and let the centre match a uniform vertex. With the remaining probability $r$, let one uniform pair of vertices agree and the other two have different labels from one another and from the pair. Of this mass $r$, use $(4q-1+r)/2$ for the centre matching the pair, and the rest for the centre taking the fourth label. Thus a given vertex pair agrees with probability $p$, and a given centre pair with probability $q$. Their expected simplex entries equal the transforms at $x_*$. By \eqref{eq:dual} applied to the point mass at $x_*$, the empty family is optimal, with normalized gap $p<1/11$. The preceding rational check attains $u=12$.
+\end{proof}
+
+\subsection{Two marks and six labels}
+
+We use the two tests in \cite[\S7.1]{Transfer}, with variable weights. The weights used there and a strengthened bound for their gap in \cite[\S7.2]{Sparse} give $u=1572$. We compute the least possible integer $u$ for this family.
+
+\begin{theorem}\label{thm:tetra}
+Let $k=6$ and take $d=0,7/4$. For each of these marks write $I_{ij}$ for equality of the two labels and use
+\begin{equation}\label{eq:markeq}
+ \frac{6w}{5}\left(1-\sum_{i=1}^4 I_{0i}
+                       +\sum_{1\le i<j\le4}I_{ij}\right)\ge0,
+\end{equation}
+with nonnegative weights $w=b,c$ respectively. With $a=1$ the least possible $\lceil K/g\rceil$ for $0<g\le\Gamma$ is $1123$. In particular there is a simple unit-distance graph in $\mathbb R^3$ with
+\begin{equation}\label{eq:degree}
+ \Delta(G)\le69672,\qquad m_6(G)\ge 1/2246 .
+\end{equation}
+Here $m_6$ uses equal edge weights. The size and coordinate bounds of \cite[Theorem~1]{Sparse} hold with $X=66707$.
+\end{theorem}
+
+\begin{proof}
+If $r$ vertices agree with the mark then the parentheses in \eqref{eq:markeq} are at least $1-r+\binom r2\ge0$. Replacing $I_{ij}$ by $(1+5L(c_i,c_j))/6$ gives constant $8w/5$, mark coefficients $-w$ and vertex coefficients $w$. For the first mark all four squared distances are $3/8$. For the second they are $27/128$ once and $251/128$ three times. Hence $K=6/5$, $U=1/5-8(b+c)/5$ and
+\begin{equation}\label{eq:sinc}
+ \begin{split}
+ Q_\circ(x)={}&U+(1-6(b+c))J(x)+4bJ(\sqrt{3/8}\,x)\\
+              &+cJ(\sqrt{27/128}\,x)+3cJ(\sqrt{251/128}\,x).
+ \end{split}
+\end{equation}
+
+For the lower bound use
+\[
+ b=\frac{3702473}{10^8},\qquad c=\frac{6645006}{10^8},\qquad
+ g=\frac6{5615},\qquad z=U-g=\frac{2342281083}{70187500000}.
+\]
+All four nonconstant coefficients are positive. Taking the lower bounds $1,3/5,9/20,7/5$ on the respective radii gives
+\[
+ A_1=\frac{240461177}{262500000},\qquad
+ D=\frac{1343389453}{4800000000},\qquad A_1/32<z
+\]
+using exact squared radii for $D$. On $[0,32]$ take $x=j/512$, $0\le j\le16384$, $L=80$. The integer calculation gives
+\[
+ \min_j L_j=L_{5632},\qquad \lfloor 10^{10}L_{5632}\rfloor=10690324.
+\]
+We have $10690324/10^{10}-D/(8\cdot512^2)>g$. By Proposition~\ref{prop:mesh} these weights therefore give $\rho=1/1123$.
+
+For the upper bound use \eqref{eq:dual} with the three frequencies and probabilities
+\[
+ (x_1,x_2,x_3)=\frac1{10^4}(45540,109994,171494),\qquad
+ (p_1,p_2,p_3)=\frac1{10^6}(885245,10276,104479).
+\]
+Let
+\[
+ S_h(q)=\sum_{\nu=1}^3 p_\nu\sum_{i=0}^{h}
+                   \frac{(-q x_\nu^2/128)^i}{(2i+1)!}.
+\]
+For the four $q$ in $\{128,48,27,251\}$, $S_{79}(q)$ and $S_{80}(q)$ bound the mean of $J(x\sqrt{q/128})$ from below and above. The same truncation condition holds since $x_\nu<32$. Put
+\[
+ \begin{aligned}
+ B_0&=1/5+S_{80}(128),\\
+ B_1&=4S_{80}(48)-6S_{79}(128)-8/5,\\
+ B_2&=S_{80}(27)+3S_{80}(251)-6S_{79}(128)-8/5 .
+ \end{aligned}
+\]
+By rational arithmetic
+\begin{equation}\label{eq:dualfloor}
+ \big(\lfloor10^{10}B_i\rfloor\big)_{i=0}^2
+      =(10691690,-12869,-13716).
+\end{equation}
+For \emph{every} $b,c\ge0$ the mean of \eqref{eq:sinc} is at most $B_0+b B_1+c B_2$. It follows that
+\[
+ \Gamma\le B_0<\frac{10692}{10^7}<\frac{6}{5\cdot1122}.
+\]
+This proves optimality of the integer in the statement, even if real multipliers are allowed.
+
+Finally $2^{2902}<6^{1123}<2^{2903}$, and \cite[Corollary~3]{Sparse} gives $\Delta(G)\le24\cdot2903$ and $m_6(G)\ge\rho/2$. Its parameter is $65536+16\cdot3+1123=66707$. For comparison the bounds in \cite[\S7.2]{Sparse} are $97536$, $1/3144$ and $67156$, respectively.
+\end{proof}
+
+\subsection{All local tests on the nine sites}
+
+The dual bound has a stronger consequence. Use all four possible outer marks on the same tetrahedron, together with its centre. Thus the available sites are
+\[
+ V_i=v_i,\qquad O=0,\qquad W_i=\tfrac74 v_i\qquad(1\le i\le4).
+\]
+
+\begin{theorem}\label{thm:nine}
+For six labels and $a=1$, allow any finite number of valid tests \eqref{eq:local}, each supported on a set congruent to a subset of these nine sites. The least possible integer $u$ remains $1123$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:tetra} already supplies the lower certificate. For the upper bound take the same three-frequency distribution $\pi$ and put
+\[
+ P_q=\frac{1+5\,\mathbb E_\pi J(x\sqrt{q/128})}{6}.
+\]
+We will realize the six numbers
+\[
+ (p,a',d,e,c',f)=(P_{128},P_{48},P_{27},P_{251},P_{147},P_{392})
+\]
+as probabilities of equal labels at the corresponding pairs. In order these are $V_iV_j$, $OV_i$, $V_iW_i$, $V_iW_j$, $OW_i$, $W_iW_j$, with $i\ne j$ where appropriate. The squared distances are $q/128$ as required. The lower and upper sums $S_{79}$ and $S_{80}$ still apply since $q\le392$ and $x_\nu<18$. Using either sum in place of the expectation gives the same six floors
+\begin{equation}\label{eq:pfloors}
+ \begin{gathered}
+ \lfloor 10^9(p,a',d,e,c',f)\rfloor\\
+ =(890974,251336193,482070628,174424691,14971459,255927597),
+ \end{gathered}
+\end{equation}
+where the floor is taken coordinatewise.
+
+In each row of the following table permute the four indices uniformly, with the same permutation on both indexed lists. Strings denote labels, in index order. Each row uses at most five of the six available labels.
+\[
+ \begin{array}{c|c|c|c}
+ \text{probability}&V_1V_2V_3V_4&O&W_1W_2W_3W_4\\ \hline
+ r&1134&1&1111\\
+ \alpha&1234&5&1234\\
+ \beta&1234&1&5555\\
+ z_1&1234&1&2234\\
+ z_2&1234&1&2243\\
+ z_3&1234&1&2224\\
+ z_4&1234&1&1234
+ \end{array}
+\]
+Take the following probabilities, where $S$ and $T$ are intermediate quantities,
+\[
+ \begin{aligned}
+ r&=6p,\qquad \alpha=1+r-4a',\qquad\beta=1+r-d-3e,\\
+ z_4&=4(c'-r),\qquad S=1-r-\alpha-\beta-z_4,\\
+ z_3&=\big(6(f-r-\beta)-S\big)/2,\qquad T=S-z_3,\\
+ z_1&=\big(4(d-r/2-\alpha)-4z_4-2z_3-T\big)/2,\qquad z_2=T-z_1.
+ \end{aligned}
+\]
+They sum to one. Substitution of the enclosures from \eqref{eq:pfloors} gives $0<\alpha,\beta<2\cdot10^{-6}$, $0.005<r<0.006$ and
+\[
+ 0.25<z_1<0.28,\quad 0.40<z_2<0.43,\quad
+ 0.27<z_3<0.28,\quad 0.038<z_4<0.039.
+\]
+These checks use only affine forms of the six probabilities.
+
+The probability of agreement at a fixed pair of vertices is $r/6=p$. The expected number of vertices agreeing with $O$ is $1+r-\alpha=4a'$, and the number agreeing with a given $W_i$ has mean $1+r-\beta=d+3e$. In the last four rows the counts of indices $i$ at which $V_i$ and $W_i$ agree in colour are $3,1,2,4$. The counts of matches with $O$ among the $W_i$ are $0,0,0,1$, and the counts of equal-colour pairs among the $W_i$ are $1,1,3,0$. Thus the three remaining totals satisfy
+\[
+ \begin{aligned}
+ 4d &= 2r+4\alpha+3z_1+z_2+2z_3+4z_4,\\
+ 4c'&=4r+z_4,\\
+ 6f &=6(r+\beta)+z_1+z_2+3z_3.
+ \end{aligned}
+\]
+The common permutation makes each type uniform, proving all the asserted probabilities.
+
+For each pair the expected simplex entry is now $(6P_q-1)/5$, exactly the mean transform at that distance. Diagonal entries are one. Consequently the mean $\mathbb E_\pi f_i$ for \emph{any} test on the nine sites is its expected local score under this random assignment, hence nonnegative. Restrict the assignment for a subset and transport it along the congruence for a copy. Different tests need only the common frequency distribution. By \eqref{eq:dual} all these families have $\Gamma\le B_0<K/1122$, as asserted.
+\end{proof}
+
+In particular varying the inequalities on the joint configuration, even using coefficients on pairs of different marks, cannot improve the integer parameter. This argument fixes the configuration. It does not exclude an improvement on other sites.
+
+\subsection{Reproduction of the integer comparisons}
+
+Here are details of the finite calculations in both examples. Write a function at $x=j/m$ as $a_0+\sum_q a_q J(x\sqrt{q/128})$ with positive nonconstant coefficients and put $d$ equal to the least common multiple of all coefficient denominators. For a truncation through $h=L-1$ or $L$ use the same denominator
+\[
+ V=d(2L+1)!(128m^2)^L .
+\]
+The following recurrence uses only integers. The division in the fourth line is exact.
+\begin{verbatim}
+s = 128*m*m
+for i = 0,...,L:
+    A[i] = 0 if i > h else sum_q (d*a[q])*(-q)^i
+    A[i] = A[i] * ((2*L+1)! / (2*i+1)!) * s^(L-i)
+A[0] = A[0] + V*a0
+for j = 0,...,N:
+    y = A[L]
+    for i = L-1,...,0:  y = y*j*j + A[i]
+    record (y,j)
+\end{verbatim}
+Take the least recorded pair in lexicographic order for $h=L-1$. The data and the floors of $10^{10}y/V$ at that index for the two truncations are
+\[
+ \begin{array}{c|r|r|r|r|r|r}
+   q & m& N & L & j & h=L-1 & h=L\\ \hline
+   128,48        &16 &96 &20 &74 &562790473 &562790473\\
+   128,48        &16 &96 &20 &73 &1144934269 &1144934269\\
+   128,48,27,251 &512 &16384 &80 &5632 &10690324 &10690324
+ \end{array}
+\]
+The first row uses $(a_0,a_{128},a_{48})=(11/50,41/50,3/25)$, the second uses $(47/150,47/50,1/25)$ and the third uses \eqref{eq:sinc} with the displayed rational multipliers. For \eqref{eq:dualfloor} and \eqref{eq:pfloors} use one $q$ at a time with coefficient one and constant zero, $L=80$, $m=10^4$, and only the three indicated $j$. Multiply the three numerators by the probability numerators, add, and divide by $10^6 V$ to obtain $S_h(q)$. Take floors only after forming the combinations in \eqref{eq:dualfloor} or the probabilities in \eqref{eq:pfloors}. These calculations require no approximation to a trigonometric value by floating point arithmetic.
+
+\section{Queries with separate algebraic coordinates}\label{sec:queries}
+
+A uniform obstruction can be specified by bounds on univariate polynomials. This gives a simple graph on which to search for smaller witnesses. For a verified $\rho=g/K>0$ define
+\begin{equation}\label{eq:catalogue}
+ \begin{gathered}
+ u=\lceil1/\rho\rceil,\qquad X=65536+16n+u,\qquad Z=16X^{2^{23}},\\
+ D_0=2^Z,\qquad H_0=2^{D_0}.
+ \end{gathered}
+\end{equation}
+Let $\mathcal R$ consist of all real roots of nonzero integer polynomials of degree at most $D_0$ and height at most $H_0$. Height means the largest absolute coefficient. On $\mathcal R^n$ take every pair at distance one.
+
+\begin{corollary}\label{cor:catalogue}
+This graph is not $k$-colourable. Its order is at most $2^{2^{3Z}}$.
+\end{corollary}
+
+\begin{proof}
+The graph contains the obstruction of \cite[Theorem~2, (4)--(8)]{Transfer}. For the count, use at most $D_0(2H_0+1)^{D_0+1}$ choices per coordinate. The binary logarithm of the resulting vertex bound is at most
+\[
+ n[Z+(D_0+1)(D_0+2)]\le 2nD_0^2\le D_0^3 .
+\]
+\end{proof}
+
+The larger point set permits arbitrary coordinate descriptions satisfying the bounds, without checking the special radical representation in \cite{Transfer}. The degree and fraction assertions in \eqref{eq:degree} concern the selected graph of \cite{Sparse} and need not be preserved by adding edges. A search on a proposed subset of $\mathcal R^n$ might well find a proper $k$-colouring.
+
+\subsection{A single bound for both degree and height}
+
+A simpler input convention uses the same bound $B$ for the degree and the height, where $B\ge H_0$. The resulting graph contains the preceding one. Its order is at most
+\[
+ \big[B(2B+1)^{B+1}\big]^n\le 2^{B^3},
+\]
+since $\log_2(2B+1)\le B$ and $2n\le B$. For large symbolic bounds this description may be used without evaluating $B$. For example, define
+\[
+ E_0(x)=x,\quad E_{j+1}(x)=2^{E_j(x)},\qquad
+ F_0(x)=2^x,\quad F_{j+1}(x)=F_j^{\circ x}(x),
+\]
+where the superscript denotes iteration. For $B=E_{11}(X)$ the order is at most $E_{12}(X+1)$. Indeed $\log_2 Z=4+2^{23}\log_2 X<2^X$ for $X\ge65536$, so $H_0\le E_4(X)$. Also $E_2(X+1)=E_2(X)^2$, giving $E_j(X+1)\ge E_j(X)^3$ for $j\ge3$ by induction. For $B=F_2(F_1(X))$ the order is at most $F_2(F_2(X))$. Here $F_1(X)=E_X(X)$, $F_2(X)>F_1(X)$ and
+\[
+ F_2(t+1)\ge F_1(F_2(t))\ge2^{F_2(t)^3}\qquad(t\ge X).
+\]
+The first inequality follows by monotonicity of every iterate, and the second follows from $E_2(y)\ge2^{y^3}$ for $y\ge65536$. These larger bounds are alternatives for describing the root set.
+
+One may require dyadic isolating endpoints of denominator $2^J$ with
+\[
+ J=10+4B^2\lceil\log_2(4(B+1))\rceil.
+\]
+Indeed for different roots $\xi,\eta$ in this set the product $D$ of the absolute leading coefficients of their codes is at most $B^2$. The algebraic integer $D(\xi-\eta)$ has degree at most $B^2$, and its conjugates have modulus at most $2B^2(B+1)$ by the root bound below. The norm argument of Proposition~\ref{prop:query} gives
+\[
+ |\xi-\eta|\ge D^{-1}(2B^2(B+1))^{-(B^2-1)}
+       \ge (4(B+1))^{-3B^2}>2^{1-J}.
+\]
+Take the two adjacent mesh points bracketing the root, or the two neighbours if it is itself a mesh point. The interval contains no other such root and neither endpoint is a root of its polynomial.
+
+\subsection{Testing a vertex}
+
+A coordinate is described by a nonconstant integer polynomial $P$ and a rational open interval isolating a single distinct real root. The endpoints must be nonroots. For a rational $a/b$ with $b>0$ one can take $bX-a$ with interval $(a/b-1,a/b+1)$. To check a size bound for the code one need only compare its degree and height with the two bounds in \eqref{eq:catalogue}. For a positive integer $t$ and nonnegative integer $z$,
+\[
+ t\le2^z\quad\Longleftrightarrow\quad\lceil\log_2 t\rceil\le z.
+\]
+The left argument of the second comparison is the bit length of $t-1$, using zero for the bit length of zero. This eliminates one exponent at a time. A code within the bounds proves membership. If the code is too large, membership can still be decided by enumerating the allowed codes and testing equality of roots. For this enumeration only the allowed polynomials need to be listed, since one can isolate all their roots as follows.
+
+Divide out $\gcd(P,P')$ and count roots of the squarefree part $p$ by the sequence starting with $p,p'$ and continuing by negative remainders through the last nonzero constant. At each nonroot endpoint count sign changes, ignoring zeros. The left count minus the right count gives the number of roots. Indeed consecutive entries have no common root, at a zero of an internal entry its neighbours have opposite signs, and at a simple zero of $p$ the change count drops by one. The argument applies also to simultaneous nonadjacent internal zeros. Starting from $(-H-2,H+2)$ for a polynomial of height $H$ suffices, by comparison of the leading term with the geometric sum of the other terms. Split any interval with several roots at its midpoint. If this is a root, repeatedly halve the distance from the proposed split to the left endpoint until it is a nonroot. At degree $d$ this requires at most $d$ halvings. Both child intervals have length at most $1-2^{-d-1}$ times the old length. Distinct roots are separated by a positive distance, so the splitting terminates.
+
+Two isolated roots agree exactly when the gcd of their squarefree polynomials has a root in the intersection of their original intervals. For comparison with the negative of a root reflect its interval and replace $p(X)$ by $p(-X)$. These tests suffice to merge duplicate points and to discard equal coordinates in a distance calculation. All isolating intervals subsequently needed for numerical bounds can be refined by ordinary bisection with the squarefree polynomial, stopping at a rational root if encountered.
+
+\subsection{Testing an edge}
+
+\begin{proposition}\label{prop:query}
+For two points $x,y$ given by separate algebraic codes, discard indices $i$ where $x_i=y_i$. If no indices remain, there is no edge. Otherwise let $\Delta$ be the least common multiple of all absolute leading coefficients in the retained codes. Take one representative from each class of retained coordinate values equal up to sign, and let $m$ be the product of the degrees of their codes. With $H_r$ the height of the supplied code for $r$, put
+\begin{equation}\label{eq:algnorm}
+ \begin{split}
+ Z_*&=\Delta^2\left(\sum_i(x_i-y_i)^2-1\right),\\
+ U_*&=\Delta^2\left(1+\sum_i(2+H_{x_i}+H_{y_i})^2\right),\\
+ t&=(m-1)\operatorname{bits}(U_*).
+ \end{split}
+\end{equation}
+Every nonzero $Z_*$ satisfies $|Z_*|\ge2^{-t}$. If all initial interval endpoints have absolute value at most an integer $A\ge1$, it suffices to bisect each interval at most
+\begin{equation}\label{eq:bisect}
+ 1+t+\left\lceil\log_2(16nA^2\Delta^2)\right\rceil
+\end{equation}
+times. These tests do not require a common field representation as input or as an intermediate computation.
+\end{proposition}
+
+\begin{proof}
+The field generated by the representatives has degree at most $m$ by adjoining them successively. Multiplying a root by the leading coefficient of its integer polynomial makes it an algebraic integer, by substitution in the polynomial. Thus $Z_*$ is an algebraic integer. Each conjugate of an input root has modulus at most $1+H_r$, by the geometric sum bound applied to its own code. Consequently every conjugate of $Z_*$ has modulus at most $U_*$. If $Z_*\ne0$, the product over the field embeddings is a nonzero integer, so $|Z_*|\ge U_*^{-(m-1)}\ge2^{-t}$. For the field and norm facts one can use \cite[Appendix~A.3]{Transfer}.
+
+After $j$ bisections per coordinate, the difference of two coordinates is in $[-2A,2A]$ with interval width at most $4A\,2^{-j}$. Squaring is $4A$-Lipschitz there, using zero for the minimum when the interval straddles zero. The enclosure for $Z_*$ therefore has width at most $16nA^2\Delta^2\,2^{-j}$. If it excludes zero the pair is a nonedge. If it contains zero and has width strictly less than $2^{-t}$ the pair is an edge. Formula \eqref{eq:bisect} guarantees one of these outcomes.
+\end{proof}
+
+In particular one can expand the induced graph on $v$ proposed points using at most $\binom v2$ distance queries after identification. For a proper colouring search, pick an uncoloured vertex and branch over the labels already used which are absent from its neighbourhood, together with one new label if available. Permuting unused labels fixes the partial colouring, so induction on the number of uncoloured vertices proves this search complete. For nonnegative weights the same permutation argument applies to minimizing monochromatic weight if all used labels are tried, including those on neighbours. Prune when the weight already incurred is at least the best complete value found. A search interrupted at a resource limit gives no negative decision from the interruption.
+
+\subsection{An induced subgraph in three dimensions}
+
+Here is an example where the coordinate polynomials can all be taken separately. We use the graph of \cite[\S7.1]{Sparse} in a different realization. Let
+\[
+ h=\sqrt{29/48},\qquad a=\sqrt{29/128},\qquad b=\sqrt{3/128}.
+\]
+For $s,t\in\{-1,1\}$ take the nine points
+\[
+ \begin{aligned}
+ o&=(0,0,-h),& B_s&=(s/2,0,h),\\
+ T_s^0&=(s/4,1/\sqrt3,0),&
+ T_s^t&=(s/4+t a,-1/\sqrt{12},-st b).
+ \end{aligned}
+\]
+For example $s/4+t a$ has code $128(X-s/4)^2-29$ with a rational interval selecting the indicated side of $s/4$. These points belong to $\mathcal R^3$ for the four-label example in Section~\ref{sec:tetra}. The third coordinates here are allowed to be irrational.
+
+For each $s$, the three $T_s$ points form a unit triangle and are unit neighbours of both $o$ and $B_s$, using $hb=a/4$. Also $|B_+-B_-|=1$. To check that these are all the unit pairs, the other squared distances are
+\[
+ \begin{array}{c|c@{\qquad}c|c}
+ \text{pair}&\text{square}&\text{pair}&\text{square}\\ \hline
+ o,B_s & 8/3 & B_{-s},T_s^0&3/2\\
+ B_{-s},T_s^t&3/2+2st a&T_s^0,T_{-s}^0&1/4\\
+ T_s^0,T_{-s}^t&5/4-st a&T_s^t,T_{-s}^t&11/32\\
+ T_s^t,T_{-s}^{-t}&37/32+2st a&&
+ \end{array}
+\]
+with repetitions of unordered pairs suppressed. None is zero or one. Thus there are exactly 19 edges. In a proper four-colouring the unit triangle forces both tips of its piece to agree, in contradiction with the edge $B_+B_-$. Giving the three tips one colour and each triangle the same three other colours makes just that edge monochromatic. Changing one outer tip to a fifth colour gives a proper colouring. Thus the chromatic number is five and $m_4=1/19$. Both conclusions follow directly from the selected points.
+
+\section{Scope of the finite tests}
+
+The threshold in Theorem~\ref{thm:identity} is an extremal value. The algorithmic assertions can be phrased in terms of rational enclosures and finite traces. For fixed algebraic data an exact sign question about one prescribed Laurent polynomial can also be decided by polynomial sign elimination as in \cite[Appendix~A.2]{Transfer}, writing each variable as a pair of reals of squared norm one and replacing negative powers by conjugates. This decides nonnegativity on the formal torus even in cases where the matrix \eqref{eq:gram} never succeeds. The mesh test for the spherical transform instead provides arbitrarily fine bounds and, with a gap loss, a finite proof of the inequality required for transfer.
+
+The rational calculations, colouring searches, root tests and matrix verifications are uniform finite arguments in Peano arithmetic. The real-variable statements may be read in $\mathsf{ACA}_0$ as in \cite[Appendices A and B]{Transfer}. More explicitly, the mesh and tail estimates compute a real name for $\Gamma$. Minima on a finite-dimensional torus are obtained to arbitrary precision by \eqref{eq:bracket}, and the proof of \eqref{eq:approx} uses the uniform character estimate of the cited paper. The one-dimensional integrations can equivalently use the moment recurrence, with the stated factorial bound on bounded intervals. Rational matrix positivity is checked by the pivot calculation in Section~\ref{sec:toeplitz}. The first-order assertions that the finite certificates imply finite graph obstructions follow by arithmetical conservation, as in the cited Appendix B. Neither passage requires deciding equality of an arbitrary input real with zero.
+
+\begin{thebibliography}{9}
+
+\bibitem{BR}
+Francis Bach and Alessandro Rudi,
+\emph{Exponential convergence of sum-of-squares hierarchies for trigonometric polynomials},
+\href{https://arxiv.org/abs/2211.04889v4}{arXiv:2211.04889v4}, 2023.
+
+\bibitem{GL}
+Jeffrey S. Geronimo and Ming-Jun Lai,
+\emph{Factorization of multivariate positive Laurent polynomials},
+\href{https://arxiv.org/abs/math/0503133}{arXiv:math/0503133}, 2005.
+
+\bibitem{Moser}
+Leo Moser and William Moser, solution to Problem~10, in \emph{Solutions},
+\href{https://doi.org/10.1017/S0008439500025765}{Canad. Math. Bull. \textbf{4} (1961), 187--194}.
+
+\bibitem{Prz}
+Benjamin Przybocki, \emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{Sparse}
+\emph{Sparse unit-distance graphs and the probabilistic Hadwiger--Nelson problem},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.2.0/sparse.pdf}{companion paper}, 2026.
+
+\bibitem{Transfer}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/d4cc89a5ff80-radicals.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+
+\end{document}

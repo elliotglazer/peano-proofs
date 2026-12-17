@@ -1,0 +1,27 @@
+# Research guide to the December Goldbach draft
+
+This directory records the first assembled manuscript with the $132\cdot10^{12}$ cutoff. It accompanies the work after the [two induction proposals](../isigma1/README.md). None of the earlier tagged papers is changed. The [scope](PROJECT.md), [current proof](article/goldbach-isigma1.pdf), [ledger](CHECKS.md), [objections](FINDINGS.md), [editions used](SOURCES.md) and [reproduction instructions](COMPUTATIONS.md) apply to this draft.
+
+## Why work with residues and quotients?
+
+A direct binary search through the entire analytic threshold would have repeated a great deal of work. The key observation was that for $n-2=a+hv$ we can look for one prime $a+hs$ and leave the same pair problem at $v-s$ for all residues. This makes it possible to raise $h$ while keeping a separate short proof for the lower edge. All positive shifts must certify primes. Skipping some of them is harmless if the remaining shifts give full coverage.
+
+* [Parameter trials](drafts/parameter-scan.py), [first sieve](drafts/sieve-first.py), [first witness construction](drafts/cover-first.py) and [early proof](drafts/finite-first.tex) record the exploration of a large progression and a compact certificate. [The later sieve](finite/sieve.py) and [producer](finite/cover.py) are the checked versions. [The C++ replay](finite/replay.cpp) recomputes every prime and addition needed by the compact certificate. [Controls](finite/control.py) check errors including losing the overlap.
+* The first parameter set cost a progression with over 126 million entries. Choosing a smaller step and checking primes only at the far edge of each block trades a little more word shifting for a much smaller table. The [pilot](sparse/pilot.py) and [original timing log](sparse/log.txt) compare such choices. Timing values are observations on one machine. The [new proof](finite.tex) and [primary calculation](finite/sparse.py) use $W=2^{21}$ and $h=2^{17}$ at the last step. [Independent segmentation](grid/checks/segments.cpp) checks the same construction by direct summation. The [witness generator](finite/triple.py) is for inspecting individual targets.
+* Read [TG-N1–3](COMPUTATIONS.md) for the two proof paths, what each execution establishes and the invalid-input tests. The earlier and later counts of blocks and offsets refer to different input arrays.
+
+## From the numerical record to the weighted prime sum
+
+The [primitive research guide](grid/README.md) links the [disk method](grid/notes/disk-route.md), five snapshots, angle and tail estimates, input checks, both readings and optional refinements. The original difficulty was to use the record for one cyclotomic field to control all zeros needed on one contour, with the right induction strength. Enumerating a complete zero set or choosing countably many contours simultaneously would introduce unnecessary set choices. The [finished argument](grid/primitive.tex) uses local analytic estimates, compact tuples for one accuracy and weak inequalities between named quantities.
+
+The [first Fourier plan](cloud/notes/01-design.md) considered a larger auxiliary period. The [periodic model](cloud/notes/02-discrete-model.md) gives an exact geometric coefficient in the original period. The [weighted-gap note](cloud/notes/03-weighted-gap.md) lowers the conductor cutoff. The [Fourier stages](cloud/drafts/) record the initial argument, the sign correction, strict margin, localization and final denominator rule. The [author checks](cloud/checks/author.md) preserve the first diagnostic's failure to exercise a nontrivial case. The [additional reading](cloud/checks/primitive-review.md) checks the primitive result used in [§7](cloud/large.tex). There are separate [rational bounds](cloud/checks/fourier.py) and [gap checks](cloud/checks/gaps.py).
+
+## Changes to the assembled proof
+
+The [first](drafts/assembled-01/goldbach-isigma1.tex), [second](drafts/assembled-02/goldbach-isigma1.tex) and [third](drafts/assembled-03/goldbach-isigma1.tex) assemblies are superseded snapshots with component ranges and hashes in the same directories. The [intermediate introduction](drafts/intro-02.tex) and [return](drafts/return-02.tex) preserve an earlier boundary for the conclusion. See [TG-G14–22](grid/checks/assembly.md) for the earlier readings. The [last assembly](article/goldbach-isigma1.tex) joins the sparse calculation, weighted gaps, count and the [first-order transfer](return.tex). Its [final recheck](grid/checks/joined.md) gives the precise scope of the result. All quantitative statements refer to ordered triples allowing repeats.
+
+This guide is a retrospective account. The linked working files, draft sources, checks and printed outputs are retained research artifacts. The component index and [manifest](SHA256SUMS) identify the actual files. The external repositories are cited at pinned revisions. Duplicate build products, temporary wrappers, generated executables and unrelated external sources are omitted. Earlier stages may contain unresolved points repaired later.
+
+## Where to continue
+
+One can try to lower the analytic threshold so the last progression also fits into one initial block, or weaken the required zero exclusions. The [mediant note](grid/notes/mediants.md) treats a sharper denominator range independently of the printed proof. Any such extension needs the wave, energy and arc estimates checked at the new parameters. A separate issue is to finish reviewing the [ERH proposal](../isigma1/REVIEW.md) that would remove the arithmetic premise.

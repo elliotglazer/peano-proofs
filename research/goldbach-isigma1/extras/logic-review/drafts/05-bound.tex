@@ -1,0 +1,428 @@
+% Optional metamathematical supplement TG-LG12--15
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.33in,textheight=9.10in,centering]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\dotminus}{\mathbin{\dot{-}}}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\IS}{\mathsf I\Sigma_1}
+\newcommand{\Bad}{\operatorname{Bad}_{\Phi}}
+\newcommand{\Good}{\operatorname{Good}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength\emergencystretch{2em}
+\allowdisplaybreaks
+\raggedbottom
+\title[Bounded cyclotomic witnesses]{A primitive recursive bound on the cyclotomic\\
+witnesses in the ternary Goldbach reduction}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+The numerical implications in the fourth Goldbach paper admit
+primitive recursive witness functions provably correct in primitive
+recursive arithmetic. We prove the required metatheorem directly by a
+cut argument. The bound is existential and does not supply a practical
+search limit. The result concerns the reduction, independently of the
+proposed proof of the exclusion of all records.
+\end{abstract}
+\maketitle
+
+\section{Numerical statement}
+
+Write $\Good(n)$ for the assertion that if $n>5$ is odd it is a
+sum of three primes. Let $R(n)$ count ordered prime triples of sum $n$,
+allowing repetitions, and let $l(n)$ be the least $j$ with $2^j\ge n$.
+Use the conjunction
+\[
+\begin{aligned}
+ C(n)={}&\Good(n)\\
+ &{}\land\bigl(n\ge 2^{28}\land n\text{ odd}
+                  \ \longrightarrow\ 6R(n)l(n)^3>n^2\bigr)\\
+ &{}\land\bigl(n\ge 2^{27}\land n\text{ odd}
+                  \ \longrightarrow\ 100R(n)l(n)^3>n^2\bigr).
+\end{aligned}
+\]
+Let $\Bad(d,w)$ be the exact numerical test of \cite[\S\S1,4]{G},
+with first component $\Phi_d$. Include the format and preliminary
+tests. Write
+\[
+ D_K(n,d,w)\ \equiv\
+  d\ge1\ \land\ d^2\le Kn\ \land\ \Bad(d,w).
+\]
+All arguments are natural numbers. We use a separate symbol for each
+primitive recursive definition, with its defining equations, in
+first-order $\PRA$. Induction there is for quantifier-free formulas
+with parameters.
+
+\begin{theorem}\label{th:bounded}
+There are fixed unary primitive recursive functions $h,d_0,w_0$
+such that
+\[
+\begin{aligned}
+ \PRA\ \vdash\ \forall n\ \big(&d_0(n)\le h(n)\land w_0(n)\le h(n)\\
+       &{}\land (C(n)\lor D_{13}(n,d_0(n),w_0(n)))\big).
+\end{aligned}
+\]
+In particular, $\PRA$ proves that exclusion only for $d,w\le h(n)$
+with $d\ge1$, $d^2\le13n$ implies $C(n)$.
+\end{theorem}
+
+The theorem gives one bound for all the implications. All of
+$C(n)$ is a numerical test on $n$. In the case of a failure of any
+one conjunct, the displayed functions select an actual pair of
+numbers in the indicated reduction. No function for deciding the
+universal exclusion is needed.
+
+\section{First-order conventions}
+
+The primitive recursive symbols can be indexed by standard finite
+trees with leaves for zero, successor and projections, and operations
+of composition and primitive recursion with arities checked. Give
+different construction trees distinct symbols even if their
+interpretations agree on the standard integers. The usual arithmetic
+operations, pairing, bounded tests and conditional branching have
+such definitions. For example, use truncated subtraction by repeated
+predecessor, the zero test and multiplication by bits for selection.
+Use the defining equations, successor injective with zero
+outside its range, and predecessor for nonzero numbers. All formulas in
+this argument have standard syntax.
+There is no function symbol evaluating all the trees on arbitrary
+inputs.
+
+Here are details about order before using any bounded induction.
+Write $x\dotminus y$ for truncated subtraction and
+$x\le y$ for $x\dotminus y=0$. Recursion on the last argument
+and quantifier-free induction give
+\[
+ (Sx)\dotminus(Sy)=x\dotminus y,\quad
+ x\dotminus x=0,\quad
+ x\dotminus(y+z)=(x\dotminus y)\dotminus z .
+\]
+Use also associativity, commutativity and cancellation of addition,
+by the usual inductions on the defining equations
+($Sx+y=S(x+y)$ follows by induction on $y$).
+To see the comparison law without assuming induction over pairs,
+prove the conjunction
+\[
+ (x\le y\lor y\le x),\qquad x+(y\dotminus x)=y+(x\dotminus y).
+\]
+It holds if either argument is zero, and passes from $(u,v)$ to
+$(Su,Sv)$ by the first identity. With $x,y$ fixed, induct on $t$
+for the conjunction at $(x\dotminus m,y\dotminus m)$ with
+$m=(x+y)\dotminus t$. Initially both arguments are zero.
+When $m$ decreases by one, the old arguments are the predecessors
+of the new ones. Either a new argument is zero or the simultaneous
+successor rule applies. When $m$ stays zero the pair is unchanged.
+Take $t=x+y$. It follows that $x\le y$ is equivalent to $x+u=y$
+for some $u$, with the witness $u=y\dotminus x$ in the forward
+direction. The discrete order laws and monotonicity of addition follow.
+Distributivity follows by quantifier-free induction on the added
+argument and gives monotonicity of multiplication. All uses of
+order in these inductions are tests of terms.
+
+For a fixed bounded formula in this language there is a primitive
+recursive bit whose equivalence with the formula is provable in
+$\PRA$. For atomic comparisons use the arithmetic bits. At Boolean
+operations use their truth tables. For a bounded existential scan
+the inputs in order, storing a flag and a first passing index for
+the already defined matrix bit. Quantifier-free induction over the
+scan proves that a set flag has a passing index within the portion
+examined. With a proposed passing index as a parameter, the same
+induction proves the flag set after that position. These two
+quantifier-free verifications give both directions of the equivalence
+with the bounded existential by ordinary logic. Complementation treats
+a bounded universal. In particular a conditional test at any fixed
+bounded formula can be replaced by a bit. Bounded induction is now
+a consequence of quantifier-free induction on those bits. One also
+gets bounded minimization, sums over bounded boxes and their
+elementary monotonicity properties. For example, a strict increase
+of at least one bit with every other bit nondecreasing forces a
+strict increase in the sum by induction along the list.
+
+In $\IS$ the symbols are available by their total single-valued
+$\Sigma_1$ graphs. Use a coded list of the successive values at a
+recursion, including the successful traces for the constituent
+definitions. Existence through an index is $\Sigma_1$ and extends
+one entry at a time. Two lists agree on common inputs by induction
+through their steps. The same reasoning applies inside any cut
+satisfying $\Sigma_1$ induction in the expanded language. There
+the symbols agree with their graphs by induction comparing a
+proposed trace to the defining equations. For details of the
+number coding see \cite[TG-LG01]{L}. No single evaluator has been
+introduced by these graph abbreviations.
+
+\section{Bounding the existential witnesses}
+
+The proof uses the stabilized bits of the cut argument
+in \cite[Appendix B]{E}. We include the proof and impose failure
+through the upper endpoint in each finite satisfiability test.
+
+\begin{lemma}\label{lem:cut}
+Let $\theta(x,y)$ be a fixed bounded formula in the expanded
+language. Interpret the primitive recursive symbols as above.
+If $\IS\vdash\forall x\,\exists y\,\theta(x,y)$, then for some
+standard unary primitive recursive definition $H$,
+\[
+                 \PRA\vdash\forall x\,\exists y\le H(x)\,\theta(x,y).
+\]
+Moreover a fixed primitive recursive choice of such a $y$ is provably
+correct in $\PRA$.
+\end{lemma}
+
+\begin{proof}
+Suppose no such bound gives a proof. Introduce constants
+$a,b_0,b_1,\ldots,z$ and require $b_0=a$ and
+\[
+                  \forall y\le z\ \neg\theta(a,y).
+\]
+Enumerate the bounded formulas $R_i(\bar u,\bar v)$, allowing
+all tuple lengths and all the indicated symbols, but not the
+new constants. For each fixed $i$, let
+\[
+           A_i(\bar u,t)
+                ={\bf1}_{\exists\bar v\le t\ R_i(\bar u,\bar v)} .
+\]
+These are primitive recursive bits by the preceding argument and
+are nondecreasing in $t$ in every model. Include, for each standard
+$j\ge0$, the requirements
+\[
+\begin{aligned}
+ g(b_j)&<b_{j+1}<z
+                        &&\text{for every unary primitive recursive }g,\\
+ A_i(\bar u,b_{j+1})&=A_i(\bar u,z)
+                        &&\text{for all }\bar u\le b_j,\quad i\le j .
+\end{aligned}
+\]
+Each tuple bound means the same bound coordinatewise. In the
+second line there is a separate bounded universal formula for
+each of the indicated standard $i,j$.
+
+Fix a finite set of these requirements. Choose a standard $k>0$
+so that every requested $j$ is below $k$. Let $G$ be a primitive
+recursive function strictly above the identity and the finitely
+many requested $g$'s, for example their sum plus the argument and
+one. Put
+\[
+ r(m)=\sum_{i<k}(m+1)^{|\bar u_i|},\qquad
+ V(m,t)=\sum_{i<k}\sum_{\bar u\le m} A_i(\bar u,t).
+\]
+These definitions involve only a standard finite list of formulas.
+In every model of $\PRA$ we have $0\le V\le r$, and equality of
+the values at the two ends of an interval forces all the indicated
+bits to stay fixed inside.
+
+Define unary primitive recursive functions in reverse order, starting
+at $C_k(m)=m+1$. Given $C_{j+1}$ put
+\[
+       u_0=G(m),\qquad u_{l+1}=C_{j+1}(u_l)+1,\qquad
+       C_j(m)=u_{r(m)+1}.
+\]
+All $C_j$ strictly exceed the identity by bounded induction on
+the numerical stages inside each definition. The number of these
+definitions is standard. By the assumed failure for the particular
+function $H=C_0$, there is a model of $\PRA$ with an input $a$
+for which $\theta(a,y)$ fails for all $y\le C_0(a)$.
+
+In this model start at $b_0=a$. Given $b_j=m$, consider
+\[
+      [u_l,C_{j+1}(u_l)]\qquad(0\le l\le r(m)).
+\]
+These intervals are disjoint and have upper endpoints below
+$C_j(m)$. On at least one of them $V(m,t)$ is constant. Otherwise
+$V(m,u_l)\ge l$ through $l=r(m)+1$ by bounded induction, an
+impossibility. Take $b_{j+1}$ equal to the left endpoint of such
+an interval. At the next step all candidates lie inside it.
+Indeed their left endpoints exceed $b_{j+1}$ and their upper
+endpoints are below $C_{j+1}(b_{j+1})$. Continue for the standard
+$k$ steps and take $z=C_k(b_k)$. All growth requirements in the
+finite set hold. All required bits stabilize because $z$ lies in
+each selected interval. The failure requirement holds since
+$z\le C_0(a)$. No list of witnesses to unbounded tests was
+collected inside the model.
+
+By first-order compactness the full requirements have a model
+$M$ of $\PRA$. We use the external countable-language argument
+of \cite[TG-LG04]{L}. In this model let
+\[
+                    I=\bigcup_{j\ {\rm standard}}[0,b_j].
+\]
+This is an initial segment containing $a$, below $z$, and closed
+under every function symbol. For several arguments use the unary
+primitive recursive maximum of the symbol on the box of tuples
+bounded by the argument. Its bounding property is verified by
+bounded induction in $M$. Bounded formulas are therefore absolute
+between $I$ and $M$. For any fixed $i$ and parameters $\bar u$
+in $I$ we have
+\[
+  I\models\exists\bar v\,R_i(\bar u,\bar v)
+           \quad\Longleftrightarrow\quad M\models A_i(\bar u,z)=1 .
+\]
+Forward use bounded absoluteness and $I<z$. In reverse choose a
+standard $j\ge i$ with $\bar u\le b_j$. The stabilized bit gives
+a witness tuple bounded by $b_{j+1}$, hence in $I$.
+
+Take the induction schema first for an existential block with
+bounded matrix, using the usual prenex presentation of $\IS$.
+Suppose this induction failed in $I$. Fix a failed formula,
+its parameters and one counterexample endpoint in $I$. Through
+this endpoint the displayed equivalence expresses the induction
+predicate by one bounded test in $M$ using parameter $z$. Take
+the least failure there. Its index belongs to $I$ and violates
+the initial or the successor condition. This proves that schema in
+$I$. Its usual bounded closures are available too. In particular,
+a bounded universal over existential tests with bounded matrix
+can use a common witness bound. Prove existence of the bound
+through each initial subinterval under the premise of success at
+each entry, by the just proved existential induction. Pairing and
+Boolean operations of conjunction and disjunction then put the
+positive closures into prenex form. The defining equations of the primitive recursive symbols
+persist there and identify them with the graph abbreviations
+of $\IS$. Consequently $I\models\exists y\,\theta(a,y)$,
+contradicting failure throughout $I$. This proves existence of a
+fixed bound $H$. Scanning through this bound for the first success,
+with default zero on failure, gives the primitive recursive choice
+by the bounded verification of the preceding section.
+\end{proof}
+
+\section{Application and scope}
+
+\begin{proof}[Proof of Theorem~\ref{th:bounded}]
+Primality is checked by division through the input, and $R(n)$
+by bounded loops over two entries. For $l(n)$ one may search
+through $n$ by $2^n\ge n$, extending its value at zero to zero.
+The conditional clauses of $C$ are Boolean operations on bounded
+tests. The polynomial $\Phi_d$ is computed by the successive monic
+divisions of \cite[\S4]{G}. This is a finite recursion over indices
+up to $d$, using lists of integer coefficients and the ordinary
+bounded polynomial operations. Require $d\ge1$ first. Compare the
+coded input polynomial and its coefficients, in increasing degree,
+with this result.
+
+Use the same primitive recursive record test as
+\cite[\S4.3]{E}. Its nine-entry format permits unreduced fractions
+with positive denominator. Failed decodings and failed preliminary
+checks return zero. The monic factor test uses the elementary
+coefficient bound from the root bound. The integral lattice search
+uses the power-basis discriminant as entry bound in scaled
+coordinates, and ideal counts use the multiplication-stable
+subgroups of the finite quotient. At $\Phi_d$ there are at most
+$2^{n^{\varphi(d)}}$ subsets at an ideal index $n$. The remaining
+rational sums, shift of the finite polynomial and strict comparison
+are finite recursions. All bounded searches can return failure by
+default, so the bit is total on malformed codes too. This gives
+the numerical predicate in \cite[\S\S1,4]{G}. If accepting
+traces are used, the test itself produces one by primitive recursion
+using the same bounded descriptions. In detail, for each fixed
+construction of the test concatenate register rows at composition
+and through the recursion index, allocating separate registers
+to the fixed subroutines. A row index, the finite control and
+the register tuple are numerical. For the remainder coding of
+\cite[\S4.3]{E} with $m$ entries take a common positive multiple
+of $m!$ larger than the greatest entry. With that multiplier
+as $B$, the moduli $1+(i+1)B$, $i<m$, are pairwise coprime.
+The representative is bounded by their product, so the elementary
+Chinese remainder construction of \cite[TG-LG01]{L} uses bounded
+induction here with primitive recursive bounds. Verify the
+concatenation by induction on the row indices, checking the
+conditional branch taken from the current register. Comparison
+with any purported accepting computation up to the first halt
+then proves determinism. All these inductions in $\PRA$ are
+bounded in its primitive recursive language.
+
+For the Cantor pair $v=\langle d,w\rangle$, use the bounded formula
+\[
+ \theta(n,v)\ \equiv\
+ C(n)\ \lor\ \exists d,w\le v\
+           (v=\langle d,w\rangle\land D_{13}(n,d,w)).
+\]
+If $C(n)$ holds take $v=0$. Otherwise the failure of a conjunct
+gives the indicated record by Theorems~1.1 and A.1 of \cite{G},
+using contraposition of the corresponding count assertion when
+necessary. This proves $\forall n\,\exists v\,\theta(n,v)$ in
+$\IS$. Apply Lemma~\ref{lem:cut}, then project the selected
+pair by bounded searches, using zero as default. The pair bounds
+both its entries, so one may use $h=H$. This proves the theorem.
+\end{proof}
+
+In particular $\PRA$ proves that the absence of all accepted records
+implies the displayed Goldbach conclusions. This follows by
+instantiating the universal hypothesis at the selected numerical
+pair. The universal hypothesis itself has never been inserted into
+a bounded matrix. One may replace $13$ by $12$ with a possibly
+different bound if one uses in addition the separate reductions of
+\cite{Twelve} for the two count assertions. In that case the finite
+range is covered through $2^{27}-1$ by the calculation in
+Appendix A of \cite{G}. From $2^{27}$ on, at odd inputs, either the record
+exists or the second count assertion holds, which implies $R(n)>0$
+and therefore $\Good(n)$.
+
+\begin{corollary}[With the smaller finite table]\label{cor:strong}
+Let $C^+(n)$ denote $C(n)$ with $2^{27}$ replaced by $2^{26}$
+in the last clause. Using also \cite{Table,Refined}, we have
+fixed unary primitive recursive $h,d_0,w_0$ satisfying
+\[
+\begin{aligned}
+ \PRA\ \vdash\ \forall n\ \big(&d_0(n)\le h(n)\land w_0(n)\le h(n)\\
+       &{}\land (C^+(n)\lor D_{12}(n,d_0(n),w_0(n)))\big).
+\end{aligned}
+\]
+In particular $\PRA$ proves
+\[
+    \forall n\,\big((\forall w\le h(n)\,
+           \neg\operatorname{Bad}(w))\longrightarrow C^+(n)\big).
+\]
+\end{corollary}
+\begin{proof}
+The count from $2^{28}$ with the smaller conductor range
+is in \cite{Twelve}. The count from $2^{26}$ with this same
+range follows from \cite{Refined}, using \cite{Table} and the
+lower-threshold comparison of \cite{Twelve}. The finite
+calculation of \cite{Table} covers the remaining odd inputs
+above five. Thus failure of a conjunct of $C^+(n)$ gives a
+witness to $D_{12}$ in $\IS$ by the same case split.
+Use Lemma~\ref{lem:cut} with these predicates. For the last
+implication, the definition of $\Bad$ checks the prescribed
+first component and runs the identical numerical test on $w$,
+so its acceptance implies $\operatorname{Bad}(w)$ by the
+defining equations.
+\end{proof}
+
+The argument is external. It proves existence of a primitive
+recursive definition with the stated proof. It gives neither a
+useful numerical size estimate nor an assertion that the witness
+search succeeds from a height restriction chosen in advance.
+A mechanical specification of a definition is possible by searching
+through finite proof and primitive recursive definition pairs for
+a proof of the bounded sentence of Lemma~\ref{lem:cut}. The syntax,
+defining equations and induction instances are decidable. The lemma
+ensures this external search terminates. Its output is a fixed
+primitive recursive definition. No bound on this preliminary
+proof search is asserted.
+
+\begin{thebibliography}{6}
+\normalfont\normalsize\raggedright
+\bibitem{G}
+\emph{Ternary Goldbach from the extended Riemann hypothesis with
+$\Sigma_1$ induction}, fourth draft, 17 December 2026,
+\S\S1, 4, 7, 8 and Appendix A.
+\bibitem{E}
+\emph{The extended Riemann hypothesis and $\Sigma_1$ induction},
+revision 9646e970c8, December 2026, \S\S3, 4.3 and
+Appendix B.
+\bibitem{L}
+\emph{External model argument and the number codes it requires},
+accompanying note, TG-LG01--04.
+\bibitem{Twelve}
+\emph{The horizontal coordinate and a conductor bound}, TG-E01--03,
+and \emph{Optional smaller conductor range at the lower threshold},
+TG-S11--13, 17 December 2026.
+\bibitem{Table}
+\emph{A 4096-bit prime table and an earlier cutoff},
+supplement to \cite{G}, second text, 17 December 2026.
+\bibitem{Refined}
+\emph{The conductor refinement also at the 4096-bit cutoff},
+accompanying note, TG-LG16.
+\end{thebibliography}
+\end{document}

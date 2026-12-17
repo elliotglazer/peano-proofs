@@ -1,0 +1,55 @@
+# Research handoff for dimensions zero through four
+
+## What to read
+
+This handoff covers the lower-dimensional contribution to the combinatorial PL Poincaré project of 17 December 2026, from the opening brief L0 through the locally assembled A4 below. The manuscript for this contribution is [three.tex](three.tex), with the [A4 rendering](drafts/a4/three.pdf). The [scope](PROJECT.md), [source notes](SOURCES.md), [claim ledger](VERIFICATION.md), [findings](FINDINGS.md) and [diagnostics](checks/TESTS.md) belong together. Release and version decisions for the combined theorem are outside this subdirectory.
+
+The fixed numerical formula is [§1](statement.tex), including its conventions at dimensions zero and one. For higher dimensions the positive witness uses link traces, edge loop reductions and integral chain bases. Every move must be legal in the actual intermediate complex. The target has no bound on trace length or intermediate size. This is a question in Peano arithmetic with a single dimension variable. The five cases through dimension four combine by a finite disjunction. For the unrestricted formula a further proof uniform over the entire range \(d\ge5\) is necessary. A list of results for each fixed ordinary dimension would not substitute for that step.
+
+The [dimension-four argument](four.tex) reuses exactly the arithmetic project result in [Peano proofs v1.27.0](../../../verification/public/revisions.md#edition-v1-27-0). See [PL-L03](VERIFICATION.md) for the version, proof locations, witnesses, both required directions of recoding and the limits of that reliance. The [earlier research archive](../../pl4) remains the record of that proof. Its status is a linked paper proof. There is no independent computer-checked PA derivation here. The new lower-dimensional work does not revise that release.
+
+## Original working arguments
+
+The files in `notes/` are the original local mathematical notes, including exploratory steps that were changed or set aside. They precede the author checks. The entries here explain how to compare them with the text and where to resume.
+
+1. [PL-W01](notes/width-plan.md) starts from a sweepout by spheres, fixes the exponent \(p>1\) during tightening and then varies it with flow time. The issue with taking \(p\) to one first is that a sequence of nearly critical maps can concentrate. The retained proof in [the degree and coding argument](sweep.tex), [tightening](tighten.tex), [weak regularity](regular.tex) and [the stress calculation](stress.tex) never takes that limit. The initial energy gives the horizon before any curvature bound on future histories is chosen. Only after producing one such finite history is \(p(t)\) chosen so that its derivative pays for the stress error. See [PL-F04](FINDINGS.md) and [PL-U01–06](checks/width.md).
+2. [PL-E01–02](notes/entropy-plan.md) records a failed single-collar comparison and the substitute used in [the entropy chapter](entropy.tex). A small signed mean curvature at a perturbed seam need not be controlled by the conformal factor there. Instead reserve the positive scalar term for the gradient of a taper in the space between two different curvature scales. The later [choice of cuts](cuts.tex) is what puts this whole interval on the correct side. The total additive loss can be bounded before the first-failure argument is applied on the next smooth interval. See [PL-F05](FINDINGS.md), [PL-U07–08](checks/width.md) and [PL-J08](checks/surgery.md).
+3. [PL-K01–06](notes/ancient-plan.md) develops a treatment for **fixed** positive noncollapse constant. The [trace estimate](harnack.tex), [ancient limits](ancient.tex), [pinching](positive.tex) and [neighborhood classification](neighborhood.tex) prove the required version. A compact picture is transferred to some simply connected member of a numerical family. Simple connectivity of an arbitrary noncompact limit would be too strong. The final proof of the ball in the positive case smooths a function from a single distant point on a compact region. It therefore avoids the proposed global convex exhaustion. The [limit chapter](../core/limits.tex) and [PL-F03](FINDINGS.md) also distinguish the base slice from the others when proving completeness. See [PL-G01–07](checks/geometry.md).
+4. [PL-S01–03 and PL-D01](notes/surgery-plan.md) address three coupled points. The initial manifold need not be given irreducible. The side retained after surgery must still be nonstandard. It must carry the long collars used for the entropy estimate. A maximal list of well-spaced centers separates low points from peaks. One chooses a nonstandard capped component first and restores the branches without peaks, so there is a genuine peak across every cut actually made. The [bounded-distance argument](distance.tex) supplies the accurate crossing cylinders. One [rounded end](standard.tex) suffices. The [selection proof](cuts.tex), [surviving cap argument](persistence.tex), [first-failure proof](canonical.tex) and [finite iteration](third.tex) have to be used in this dependency order. [PL-F07–10](FINDINGS.md) and [PL-J01–08](checks/surgery.md) detail the checks, including time and scale order.
+
+The [low-dimensional reductions](easy.tex) and [common transfer proof](../core/transfer.tex) have separate diagnostics for the local move and colored disk incidence arguments. The exact scripts and outputs are original local work. The diagnostics do not replace the general proofs. [The source register](SOURCES.md) gives the provenance and versions of consulted outside texts. Copies of the external literature are not redistributed here.
+
+## Version table
+
+All identifiers in this table are local research versions. A full manifest digest refers to the individual source and PDF digests in that version's `SHA256SUMS`. For D1 and D2 the digest is of the revised module itself. The common and higher-dimensional files are separate project contributions. Their exact module digests are in each `CORE.sha256`.
+
+| ID | Preserved state and input versions | SHA-256 |
+| --- | --- | --- |
+| [L0](drafts/l0/SHA256SUMS) | [Opening brief](drafts/l0/PROJECT.md) and [initial paper](drafts/l0/low.pdf) on dimensions 0, 1, 2 and 4. Dimension three left open in this version. | `2f804dc88aa88dee1a763aba2774444f9ef92c2832074b6167de7f3d5f498f30` |
+| [W1](drafts/w1/SHA256SUMS) | [First width argument](drafts/w1/three.pdf), before the curvature and surgery work. | `11927411f66dbbf2ad10555aae8228c061ab48e5b9cbf4a74355ef238ce516ab` |
+| [A1](drafts/a1/SHA256SUMS) | [Through the ancient models](drafts/a1/three.pdf), [core 01](../core/drafts/01/SHA256SUMS), [inputs](drafts/a1/CORE.sha256). | `0e8e7bd6b9592211df8107252fb00b79ff94789237c4322ee1afdadcf20c528a` |
+| [A2](drafts/a2/SHA256SUMS) | [Initial surgical chain](drafts/a2/three.pdf), [core 02](../core/drafts/02/SHA256SUMS), [inputs](drafts/a2/CORE.sha256). Transfer and trace references awaiting integration in this draft. | `1a80660fc304ecb92cd6db4696064144d3c523be11049be5c3de8e9cb59a144b` |
+| [A3](drafts/a3/SHA256SUMS) | [Combined review draft](drafts/a3/three.pdf), [core 03](../core/drafts/03/SHA256SUMS) and the [move proof](../high/history/01/moves.tex), [inputs](drafts/a3/CORE.sha256). | `4a6e463caf3c067ac8d7e4030fb2a4d5d64588f4b8d569ce6bd3317c4c633393` |
+| [D1](drafts/d1/distance.tex) | Intermediate change specifying one table of prehistories. | `659bc7ce15f5afcaa60f43d54119e2d8970c4d524ffeb13dd56b2de9e44e5df7` |
+| [D2](drafts/d2/distance.tex) | Pinching on the supplied history, with open local strip tests. Supersedes D1. | `1cbd9ddf184dde2842d00d5a48a1559d9656ddc560e3a36d7685e4790d08f05d` |
+| [A4](drafts/a4/SHA256SUMS) | [Scoped lower-dimensional manuscript](drafts/a4/three.pdf), D2, [core 04](../core/drafts/04/SHA256SUMS), [move proof](../high/history/01/moves.tex) and [bibliography](../high/history/01/references.tex), [inputs](drafts/a4/CORE.sha256). Adds the closing corollary and uses the diamond saddle box. | `bd5fed2a278bfa388ea49267f629bdb0a2bedfdc848ef52577c8d3b7071d006a` |
+
+The driver `low.tex` is the original smaller paper at L0 and in earlier drafts carrying it. At A4 it is an alias for `three.tex`. The full lower-dimensional text is read by `three.tex` at A3 and A4. Historical inputs and verdicts retain their original wording. The manuscript versions in `drafts/` are actual saved sources and outputs. The explanatory ledgers are later author records, separate from the original notes. No conversation or private transcript is an input.
+
+## Reproduce or extend the work
+
+Use the three sibling directories `low/`, `core/`, `high/` in the project research handoff. For a historical build, make a separate working copy of `low/` with just that version's TeX files. Fill its sibling directories from the indicated common and higher versions. From the working `low/`, compare the listed inputs with `shasum -a 256 -c CORE.sha256` after copying that list there. For L0 and W1 use their own self-contained files. In a saved snapshot verify its local list from within that directory using `shasum -a 256 -c SHA256SUMS`. Use the [diagnostic register](checks/TESTS.md) for the three optional replays.
+
+For example, A4 was built with Tectonic 0.17.0 and an already populated local bundle cache. After creating an empty `build/` output directory, the compilation for an installation with a populated default cache is
+
+```
+SOURCE_DATE_EPOCH=1797490800 tectonic --only-cached --keep-logs --keep-intermediates --outdir build three.tex
+```
+
+The distribution's fonts and bundle revision can affect the bytes of a rebuilt PDF. The historical PDFs are supplied for inspection. The number argument does not depend on those bytes. For continued review, check any change to the evolution or limiting-flow hypotheses against [the common chapter checks](checks/core.md). Recheck the transfer consumers in [the surgery record](checks/surgery.md) before changing collar or cut conventions. In particular, keeping only pointwise existence of smooth evolutions would not supply the numerical history induction used in the conclusion.
+
+## Final local record
+
+The [lower-dimensional file inventory](SHA256SUMS) covers every research file in this directory except the inventory itself. Local compilation scratch space in `build/` is excluded from the handoff. Check the inventory from `low/` with `shasum -a 256 -c SHA256SUMS`. The three short links in `drafts/l0/` named `RESEARCH.md`, `FINDINGS.md` and `VERIFICATION.md` are later navigation aids for the historical brief. The original [L0 list](drafts/l0/SHA256SUMS) remains unchanged.
+
+See [PL-L09–10](VERIFICATION.md) for the scope of the final A4 check, including [PL-A01–05](checks/arithmetic.md) on the arithmetic selection issues. The additional [analytic reading](../low-second/README.md) and [topology reading](../low-topology/RESEARCH.md) are preserved separately. They record their scope and version checks. Later assemblies should retain the distinction between the conclusion through dimension four and the separate uniform assertion above four.

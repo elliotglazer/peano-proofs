@@ -1,0 +1,12 @@
+# F-10 · Sharpness, including deterministic signs
+
+I checked the [additional proposition](../../../phase-root/log/extreme.tex) as a synthesis statement. Put \(b=5^r\le k<5b,\ h=\lfloor k/b\rfloor,\ m=(b-1)/4\). Then \(hb>k/2\) since \(k<(h+1)b\) and \(h\ge1\). Each nonzero linear form on the complete list takes every value \(hb/5\) times before padding. Each rescaled difference of forms from distinct lines has at least \(4hb/5\) nonzero positions. Thus the distinct classes \([z_i],[2z_i]\) modulo sign have no pairs at projective distance between one and \(J<k/10\). Each conjugate pair uses the same sign. With \(Y_i=(T_{z_i}+T_{2z_i})/\sqrt{2m}\), we have \(\sum_iY_i^4\le4/m\) and the second moment bound gives \(\mathbb E_x\sum_iY_i^2\ge1-\delta_k\) by sign averaging. The exact fourth sign moment has diagonal coefficient one and cross coefficient six, giving the displayed lower bound by Jensen. Enumerating signs at fixed \(k\) compares real algebraic numbers. For the upper limit take \(J=\lfloor k/20\rfloor\), then \(k\to\infty\) at fixed \(D\) before sending \(D\) to infinity.
+
+A direct check gives the stronger estimate, for every common sign choice including all positive,
+\[
+ \left|\mathbb E_xY^4-\left(3-\frac{3}{2m}\right)\right|
+       \le (2m)^2\,2^{-k^2/50}.
+\]
+Expand in four factors with phase labels from the indicated \(2m\) choices. A quadruple of linear forms \(a_j\) has discrepancy \(D(x,y)=\sum_j a_j(x)a_j(y)\) over the field of five elements. If nonzero then at least \(4hb/5\) rows give nonzero functionals and each has at least \(4hb/5\) nonzero columns. At least \(2k^2/25\) upper triangular coefficients consequently incur fair-bit cost at most \(2^{-1/4}\). This also applies to the diagonal since two is invertible. Summing absolute contributions gives the right side.
+
+For zero discrepancy replace the last two labels by twice themselves and conjugate the corresponding waves. The pairing proof of §5 now applies. In the original four positions it requires two conjugate pairs because multiplication by two interchanges the two signed classes of each projective line. Conversely any such matching gives zero discrepancy. There are \(6m\) ordered choices using a single line and \(24\binom m2\) using two. Their coefficient products are all \((2m)^{-2}\), giving the displayed main term. The calculation also verifies that no sign choices need to be tuned across dimensions. It supplies no construction of coherent sign tables.

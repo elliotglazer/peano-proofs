@@ -1,0 +1,9 @@
+# Arithmetic bound for exact copies
+
+## TG-EC01. Assignment and trust boundary
+
+This supplement checks the arithmetic upper estimate in §§13–20 of [ERH in $I\Sigma_1$](../../../../releases/v1.28.0/erh-isigma1.tex), including the handoffs from §12, to §21, and at the contradiction in §27. The target is one tensor comparison at each requested sufficiently large band scale, under the hypotheses of the prime-excess theorem, with unbounded finite data, placements, copy counts, heights and algebraic degrees inside $T=\mathsf{WKL}_0+\mathsf{B}\Sigma^0_2$. E 12787–12858 gives the hypotheses. There must be an upper error tending to zero **per output**, with constants fixed before choosing the common scale. A residue at the split prime is an alphabet in a tensor. An exact output is an element of the ring of integers, and its basis labels must remain distinct after reduction of coefficients. Replacing it by a residue or by an unspecified finite quotient would change the assertion.
+
+E §2 supplies the finite and compact choice rules. I use the analytic number theory through E §5, the geometric and restriction laws through E §12 and the later digit construction as prior interfaces. I check the incoming and outgoing claims at the indicated handoffs. I do not assess the proofs of the tensor plane, the entire digit construction or the conservation theorems here. The [edition and findings ledger](README.md) indexes the checks. Source names E, R and P have the same meaning as in the [earlier source audit](../erh-qualification/README.md). No unpublished paper, implicit numerical input, or software result is assumed as an external theorem.
+
+The artifacts belong in `research/goldbach-isigma1/extras/erh-central/`. This folder consists of original paper-review notes and diagnostics. The reference to the Goldbach result is the external application of E's proposed numerical theorem. The analytic implications of the Goldbach paper can be read separately.

@@ -1,0 +1,108 @@
+\section{The number sentence}\label{sec:statement}
+
+Let $K$ be a number field, $d$ its degree, $D$ the
+absolute value of its field discriminant, and $a_n$
+the number of nonzero integral ideals of index $n$.
+We write
+\[
+          \zeta_K(s)=\sum_{n\ge1} a_n n^{-s}
+             \quad(\Re s>1),\qquad
+          H(s)=(s-1)\zeta_K(s)
+\]
+with continuation as in \S\ref{sec:analysis}. The
+hypothesis under consideration says that every zero
+in $0<\Re s<1$ has real part $1/2$, for all $K$.
+We begin by specifying a primitive recursive relation
+whose witnesses detect exactly the failures of this
+assertion. Only rational calculations occur in the
+relation itself.
+
+\begin{definition}[A bad record]\label{st:bad}
+The record $w$ gives the following data.
+\begin{itemize}
+\item A monic irreducible $f\in\Z[t]$ of degree
+$d\ge1$, presenting $K=\Q[t]/(f)$.
+\item Rationals $T,a,r$ such that
+\[
+  0<a<1,\qquad 0<r<\min(a,1-a,|a-1/2|).
+\]
+\item Positive integers $J,k,L,U,V$ with $1\le k\le J$.
+\end{itemize}
+Use number codes for finite lists, signed integers
+and fractions with positive denominator. A complex
+rational is a pair of rationals. Malformed inputs
+and failures of these initial requirements always
+give the value false. Compute $D$ and $a_n$ as in
+\S\ref{fi:codes} for $1\le n\le L^4$. For each such
+$n$ compute
+\begin{align*}
+ x_n&=\frac{n-1}{n+1},&
+ u_n&=2\sum_{j<U}\frac{x_n^{2j+1}}{2j+1},&
+ b_n&=\frac{2x_n^{2U+1}}{(2U+1)(1-x_n^2)},\\
+ e_n&=\sum_{j<V}\frac{(-iTu_n)^j}{j!},&
+ \eta_n&=|T|b_n+\frac{(|T|u_n)^V}{V!}.
+\end{align*}
+In sums with no lower index the initial index is
+zero. Take $0^0=1$. Put $w_{-1}=b'_{-1}=0$ and,
+for $0\le j\le J$, put
+\begin{align*}
+ w_j&=\sum_{n=1}^{L^4}
+             \frac{a_n(-u_n)^j e_n}{n^2 j!},\\
+ b'_j&=\frac{4^j 3^d}{L}
+      +\sum_{n=1}^{L^4}\frac{a_n}{n^2 j!}
+           \big((u_n+b_n)^j-u_n^j+u_n^j\eta_n\big).
+\end{align*}
+Use $c=2+iT$, $y=a+iT$ and
+$B=D\,3^d(7+|T|)^{d+1}$. Form by binomial expansion
+the coefficients $p_j$ given by
+\[
+ P(s)=\sum_{j=0}^J \big((c-1)w_j+w_{j-1}\big)(s-c)^j
+                         =\sum_{j=0}^J p_j(s-y)^j .
+\]
+Define the error allowance
+\begin{equation}\label{st:error}
+ E=9B(8/9)^{J+1}+
+       \sum_{j=0}^J 2^j\big((1+|T|)b'_j+b'_{j-1}\big).
+\end{equation}
+For a complex number $z$ let $|z|_\infty,|z|_1$
+denote the maximum and sum of the absolute values of
+its two coordinates. The relation $\operatorname{Bad}(w)$
+holds just when the preceding requirements and the
+strict test
+\begin{equation}\label{st:test}
+      |p_k|_\infty r^k >
+                   E+\sum_{0\le j\le J,\ j\ne k}|p_j|_1 r^j
+\end{equation}
+all hold.
+\end{definition}
+
+For definiteness one may store each list as its
+length and the two integers of the residue coding
+in \S\ref{fo:numbers}, combining pairs by
+$(x,y)\mapsto (x+y)(x+y+1)/2+y$ and coding $z\in\Z$
+by $2z$ for $z\ge0$, $-2z-1$ otherwise. Use the
+list of coefficients in increasing degree with
+nonzero last entry, pairs for rational numbers
+(numerator and positive denominator), and one
+list of the nine data in the order given. Repeated
+presentations of a rational cause no change. Every
+operation in the test uses primitive recursive
+functions of these numbers. For the field operations
+this will follow from the bounded lattice calculations
+in \S\ref{fi:codes}. In particular use an irreducibility
+test by finite interpolation there. Our target is the
+following single $\Pi^0_1$ assertion in primitive
+recursive notation.
+
+\begin{theorem}\label{st:target}
+ In the language of numbers,
+ \[
+            \PA\ \vdash\ \forall w\ \neg\operatorname{Bad}(w).
+ \]
+\end{theorem}
+
+Section~\ref{sec:zero} proves exactness, including
+the direction from a possibly multiple zero to a
+record. The proof of Theorem~\ref{st:target}
+concludes in \S\ref{sec:conclusion}.
+

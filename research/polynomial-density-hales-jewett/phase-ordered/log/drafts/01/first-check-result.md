@@ -1,0 +1,1 @@
+Initial finite control stopped inside count() because of ArithmeticError("opposite ratios not tight"). The output file is the exact partial stdout. The diagnostic originally demanded equality at finite length six. Diagonal positions make the inequality strict at finite positive overlap. See notes/fifth.md.

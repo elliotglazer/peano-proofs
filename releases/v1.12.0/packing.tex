@@ -1,0 +1,1212 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Local packing and monochromatic unit pairs]{Local packing and the density of monochromatic unit pairs in the plane}
+
+\begin{abstract}
+We prove that in every rectangular five-colouring of a square of side $8192$ the integral of monochromatic unit pairs exceeds $2^{-4187011257}$, using area at the first point and probability measure on directions. This gives a rational Fourier certificate and an induced six-chromatic unit-distance graph with fewer than $2^{2^{2^{66992180901}}}$ vertices. We estimate the number of exceptional centres locally during a sequence of mergers. A comparison of the two diagonals of a four-cycle permits a coarser angular test at the first scale. We also give a finite test in every dimension $d\ge2$ using integer weights on the displacements of a box. In the planar application each weight can be computed separately by rational arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $D=[-4096,4096]^2$, $M=|D|=2^{26}$ and $e(t)=(\cos t,\sin t)$. We use $d\omega(t)=dt/(2\pi)$ on a complete turn. For a colouring $f$ write $f_i$ for the indicator of colour $i$, extended by zero outside $D$. Set
+\[
+ Sg(x)=\int g(x+e(t))\,d\omega(t),\qquad
+ \mathcal E(f)=\sum_{i=1}^5\int_D f_i Sf_i .
+\]
+We use the same formula for vectors of colour proportions. A rectangular colouring is constant on the cells of a finite rectangular subdivision with a fixed boundary convention. All logarithms are to base two except $\ln$, and $\nu a=\log(1/a)$.
+
+\begin{theorem}\label{dp:main}
+Put
+\[
+        e_*=4187011257,\qquad \epsilon=2^{-e_*},\qquad u=2^{4187011283}.
+\]
+Every rectangular five-colouring of $D$ satisfies $\mathcal E(f)>\epsilon$. There is a finite rational five-label Fourier certificate of normalized gap greater than $1/u$, with sites the centres of the dyadic cells of $D$ at depth $2e_*+90$.
+\end{theorem}
+
+\begin{corollary}\label{dp:graph}
+Let $Z_*=2^{2^{36}}$. There is an induced six-chromatic unit-distance graph in the plane of order less than $2^{2^{2^{66992180901}}}<2^{2^{Z_*}}$. There is also a simple graph on points of the plane with unit edges and maximum degree at most $6u$, in which every five-colouring makes more than a proportion $1/(16u)$ of the edges monochromatic.
+
+Both graphs have the indicated order bound. In each graph the coordinates belong to one real multiquadratic field of degree below $2^{Z_*}$. Individual coordinates admit integer defining polynomials of degree below $2^{Z_*}$ and height below $2^{2^{Z_*}}$, and dyadic isolating intervals with absolute endpoint numerators and denominators below $2^{2^{Z_*}}$.
+\end{corollary}
+
+The geometric argument originates in the proof of the five-colour obstruction in \cite{oa}. Benjamin Przybocki \cite[Theorem~1, \S\S2--5 and Appendices B and C]{prz} combined multiscale averages, a map into the graph of colours and tests on circles and annuli in a finite construction. We use the quantitative forms in \cite{pl,op,sh,en}. In particular \cite[Theorem~1]{en} gave the exponent $907153078974$ for the integral above. Applying the finite transfer of \cite[Theorem~1]{rf} to that estimate gives order less than $2^{2^{2^{14514449264389}}}$, as stated in \cite[Corollary~13]{rf}. The new exponent of $1/\epsilon$ is smaller by a factor exceeding $216$. In the notation $T_1=2$, $T_{j+1}=2^{T_j}$, our order bound lies strictly between $T_7$ and $T_8$, since $2^{16}<66992180901<2^{65536}$.
+
+We explain two features of the proof. An exceptional square may carry several smaller squares through a sequence of mergers. Its final size depends on a global count, but the number of scales needed to rule out a nontrivial boundary word depends only on how many centres can occur in one final square. We make a separate estimate for this latter count. At the earliest scale we test just the possibility that one diagonal of a four-cycle replaces the other. In particular we do not have to resolve two individual labels on a nearly bicoloured circle at that scale.
+
+The analytic argument concerns the common unit neighbours of two colours visible at different radii. We use the quotient of two circle averages from \cite[\S4]{en}. We mark a cell if the conditional probability of a future error is too large. This marking proceeds backwards. On the remaining cells a difference of two successive entropies controls the error. The sum of these differences saves a factor in the number of averaging radii.
+
+Theorem~\ref{dp:integer} gives a test on a single box in any
+dimension $d\ge2$. Its hypotheses involve only weighted counts
+of equal labels on pairs of lattice sites. The displacements
+have lengths within $\sqrt d$ of a prescribed integer $p$.
+One choice of weights estimates the minimum agreement at
+unit distance in periodic colourings, simultaneously for all
+numbers of colours. Conversely, any weights passing the test
+give a graph with exact unit edges. We apply this result in
+Corollary~\ref{dp:lookup} and then use the same integer weights
+to obtain the radial certificate of Theorem~\ref{dp:main}.
+
+\section{The scales and the exclusion at unit distance}\label{dp:scales}
+
+Throughout the proof we use the notation of \cite[\S\S2--5]{en}. Put $Q=[-2000,2000]^2$ and write $Q^{+c}$ for its enlargement by $c$ on each side. The following parameters will also be obtained from the geometry in Section~\ref{dp:families}.
+\begin{equation}\label{dp:sc}
+ \begin{gathered}
+  \nu r=182726,\qquad \nu R_v=182736,\qquad \nu\tau=659,\\
+  A=200000,\qquad Y=2^A,\qquad P=10(1+\lceil 2^{20}/r\rceil)^2.
+ \end{gathered}
+\end{equation}
+In particular $P<Y^2$ and $R_v>Y^{-1}$. We will choose sample centres within distance $r$ of a pole. The total half-side of one further family of exceptional squares will be less than $R_v$.
+
+Use dyadic cells of side $d_v=2^{13-v}$ on $D$. Take
+\[
+ v_0=3200000,\qquad \delta=2^{-128},\qquad K_0=78125000,\qquad
+ (K_1,K_2,K_3,K_4)=(3,4,4,5)K_0 .
+\]
+There are $\mathcal J=16K_0=1250000000$ radii. In interval $a$ starting at depth $v$, take $h=2^{-2220-v-j}r$ for $0\le j<K_a$. The endpoint $l$ is the least depth for which $d_l\le2^{-1200}\delta^4 h_{\min}^2$, where $h_{\min}$ is the last radius of this interval. Start the next interval at $l+1$. At the last endpoint $l_*$ impose also $M\sqrt{d_{l_*}}\le\epsilon$. With $h_*$ the last radius we have
+\begin{equation}\label{dp:depth}
+ \begin{aligned}
+ \nu h_* &=8v_0+7\cdot1726+15(2219+\nu r)+53K_0\\
+         &=4169011257,\qquad \epsilon=Y^{-90}h_* .
+ \end{aligned}
+\end{equation}
+Indeed $\nu h_{\min}=v+2219+\nu r+K_a$ and the next starting depth is $1726+2\nu h_{\min}$.
+
+Suppose a rectangular colouring $f^0$ has energy at most $\epsilon$. Put $p_i^v=P_{d_v} f_i^0$, where $P_s$ averages on cells of side $s$. Let $p_i=p_i^{l_*}$ and let $f$ select the largest terminal proportion, using the least index in a tie. The compression estimate on the torus of side $32768$ in \cite[Lemma~10, (B6)]{pl} gives
+\begin{equation}\label{dp:terminal}
+ f_i\le5p_i,\qquad \mathcal E(p)\le2\epsilon,\qquad
+ \int f_i Sp_i\le10\epsilon,\qquad \mathcal E(f)\le50\epsilon .
+\end{equation}
+The projections used below may also be translated. We set
+\[
+ T(w)=\prod_{i=1}^2(1-|w_i|)_+,\qquad T_h(w)=T(w/h),\qquad
+ \mathcal T_hg(x)=h^{-2}\int T_h(w-x)g(w)\,dw .
+\]
+On $Q^{+2}$ the functions $a_i=\mathcal J^{-1}\sum_h\mathcal T_h p_i$ are continuous and sum to one. Use
+\[
+         c_*=0.1005,\qquad \alpha=0.349,\qquad \beta=0.6525 .
+\]
+All terminating decimals denote rationals.
+
+\begin{lemma}\label{dp:exclude}
+There is a union $N$ of terminal cells of relative area less than $31/32$ in every initial cell such that, for $x\in Q^{+2}$ and $z\in D\setminus N$,
+\[
+                 |x-z|=1,\quad a_i(x)>\alpha
+                        \quad\Longrightarrow\quad f_i(z)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Use the exclusion argument of \cite[\S2]{en}. We give the parameter checks. In one starting cell of an interval let $A$ be the mean of the periodic tent averages at its $K_a$ radii. Use probability area on that cell. For $G=\{p_i^l\ge\delta\}$ and $w=1_G/(A1_G+1/K_a)$ one has
+\[
+  (\mathbb E w)^2\le\langle w,Aw\rangle
+      \le\mathbb E(w^2 A1_G)\le\mathbb E w .
+\]
+The first inequality holds since each tent average is the square of a symmetric box average. The second follows by bounding $2w(x)w(y)$ by $w(x)^2+w(y)^2$ on $G^2$ and using symmetry. In replacing the argument by the endpoint cell centre the error is at most $2^{-16}$, and $1/K_a+2^{-16}<2^{-12}$. The four inverse factors with denominator increased by $2^{-12}$ therefore have product of mean at most one by successive conditioning, taking a factor zero off $G$.
+
+The boundary strips, first drops below $\delta$, arithmetic-geometric mean estimate with weights $3,4,4,5$, and local energy test in that proof give the total relative loss
+\[
+ 80\cdot 2^{-2233}+25\delta+
+        5\frac{(4(\beta+2^{-12}))^4}{240}
+       +2^{1010+2(v_0-13)-90A}<31/32 .
+\]
+In the last test the energy in the square of half-side $4h$ about the terminal centre is bounded by $2^{-1000}h^3$ at each retained cell, using $\sum_h h^{-1}\le2/h_*$. All radii are smaller than $d_{v_0}<Y^{-15}$. At a retained $z$ of label $i$ the probability that the corresponding $p_i^l$ is below $\delta$ after a tent displacement and a further shift of norm at most $2^{-11}h$ is at most $1-\beta+2^{-10}+2^{-16}$, with the radius chosen uniformly. For a tent displacement at $x$ the replacement of $p_i$ by $p_i^l$ costs at most $16d_l/h$. The resulting lower bound for the mean product at the two ends, when $a_i(x)>\alpha$, is greater than $2^{-13}\delta$ since
+\[
+          \alpha+\beta-1-2^{-10}-17\cdot 2^{-16}>2^{-13}.
+\]
+The bilinear upper bound from \cite[\S2]{en}, using the arc of half-width $2^{-11}h$ and the same endpoint mesh condition, is $2^{-580}\delta^2$. This proves the assertion.
+\end{proof}
+
+\section{A conditional entropy estimate}\label{dp:entropy}
+
+For $B(z,r/2)\subset Q^{+2}$ put
+\[
+ O_{ij}(z)=\{v\in B(z,r/2):S(f_i+f_j)(v)<\tau/4\}.
+\]
+An edge $ij$, $i\ne j$, is present at $z$ if some probability density $\pi$ formed from nonnegative rational multiples of indicators of closed rational rectangles in $O_{ij}(z)$ satisfies
+\begin{equation}\label{dp:edge}
+               \|\pi\|_\infty\le Y^{10}/h_*,
+                      \qquad \|S\pi\|_2^2\le Y^{10}.
+\end{equation}
+The first norm is the essential supremum. If there is no such density we call the edge missing.
+
+\begin{proposition}\label{dp:cover}
+For any list of at most $P$ missing edges with their centres, the union of the corresponding sets
+\[
+         \{x\in B(z,r/3):a_i(x)>c_*,\ a_j(x)>c_*\}
+\]
+is covered by the open interiors of finitely many squares of total half-side at most $R_v/16$.
+\end{proposition}
+
+\subsection{The law of a unit neighbour}
+Suppose the assertion fails and put $\theta=2^{-100}R_v$. We recall the distribution constructed in \cite[\S3]{en}. Order a pair so that the least active radius $\sigma$ of $j$ is no larger than that of $i$, where activity means $\mathcal T_h p_j(x)>2^{-16}$ for label $j$, and likewise for $i$. Then
+\begin{equation}\label{dp:active}
+ \sum_{R\ge2^{48}\sigma}\mathcal T_R p_i(x)>
+                 (c_*-2^{-16})\mathcal J-48 .
+\end{equation}
+The sum is over the listed radii. Group the source points by $i,j,\sigma$, allowing all centres in each group. Since $20\mathcal J\theta<R_v/16$, one group fails to have a cover of cost $\theta$. The dyadic tree down to side $\sigma$ therefore carries a probability on finitely many such $x$ with mass at most $s/\theta$ per cell of side $s\ge\sigma$. Indeed at each node take the minimum of its side and the sum of the children's costs, starting with cost $\sigma$ on occupied leaves and zero elsewhere. A root cost at most $\theta$ gives a cover by doubling the selected squares. Otherwise send mass $\theta$ down the tree and normalize.
+
+Given $x$ draw $v$ with density $p_j(v)T_\sigma(v-x)/(\sigma^2\mathcal T_\sigma p_j(x))$. The mixture $\mu$ and $g=S\mu$ satisfy
+\[
+         \mu\le\frac{2^{20}}{\theta\sigma}p_j,\qquad
+          \|g\|_2^2\le\frac{2^{64}(1+\nu h_*)}{\theta}<Y .
+\]
+These are the estimates in \cite[\S3.1]{en}, obtained by summing the kernel of $S^2$ on dyadic shells after splitting $D$ into squares of side $1/4$. In particular $\theta^{-1}<Y$. Assign each source point to one witnessing centre. For each such centre $z$ the subdensity assigned to it has mass at most $1/(4P)$ on every finite union of closed rational rectangles in $O_{ij}(z)$. Otherwise the lower approximation there by rational steps, followed by normalization, gives a density bounded by $8P\mu$ and satisfying \eqref{dp:edge}. Here $8P\cdot 2^{20}/\theta<Y^{10}$ and $(8P)^2Y<Y^{10}$. Applying this observation to compact positive superlevel sets of the deficit, as in \cite[\S3.2]{en}, gives $\int S(f_i+f_j)\mu\ge3\tau/16$. More explicitly, cover the set where the deficit $\tau/4-S(f_i+f_j)$ is at least $\eta>0$ on each compact support by such a union and let $\eta$ decrease to zero. Consequently
+\[
+      m_0:=\int f_i g\ge3\tau/16-
+                  \frac{10\cdot2^{20}\epsilon}{\theta\sigma}>\tau/8.
+\]
+Let $\lambda$ be the law with density $f_i g/m_0$. Thus $y_0=v+e(t)$ with $t$ initially uniform is conditioned to have label $i$. For every grid partition the relative entropy of this law against uniform probability on the torus is at most
+\begin{equation}\label{dp:budget}
+ \mathcal H=184300 .
+\end{equation}
+Indeed the logarithm of $2^{30}\|g\|_2^2/m_0^2$ bounds this entropy by Jensen's inequality. The estimate for $g$ gives at most
+\[
+       30+64+32+100+\nu R_v+2(\nu\tau+3)=184286 .
+\]
+
+\subsection{Averages at the parent scale}
+For a listed $R\ge 2^{48}\sigma$ use
+\[
+ H_x=\frac{S(p_iT_R(\cdot-x))}{S(T_R(\cdot-x))+2^{-32}R} .
+\]
+Choose a common translated dyadic grid on the torus with origin uniform on the lattice of mesh $2^{-40}h_*$. Write $C$ for the side-$R$ parent containing $y_0$, $U_C$ for uniform probability on $C$, and $Q_l$ for conditional expectation on its subcells of side $2^{-l}R$. The two estimates of \cite[\S4]{en} are
+\begin{equation}\label{dp:q}
+ \begin{split}
+  \mathbb E_{\rm grid}\mathbb E_{U_C}H_x&\ge\mathcal T_Rp_i(x)-2^{-12},\\
+  \mathbb E_t\mathbb E_{U_C}|H_x-Q_lH_x|^2&<2^{65-l}.
+ \end{split}
+\end{equation}
+The first holds for fixed $x,v,t$. The second holds for fixed $x,v$ and grid, with $t$ uniform before conditioning. Their hypotheses are $R<2^{-60}$, $R\ge2^{48}\sigma$, $|v-x|_\infty\le\sigma$, and $0\le p_i\le1$. In particular the second estimate only uses the projection estimate for the numerator and the unregularized denominator separately.
+
+Take $t_0=747$, $l_{-1}=797$ and the integers
+\begin{equation}\label{dp:levels}
+ d_j'=40\cdot3^j,\qquad l_j=l_{j-1}+d_j'\quad(0\le j\le8).
+\end{equation}
+Thus $l_0=837$ and $l_8=394437$. On each parent choose a source from the fixed finite list maximizing the mean of $H_x$ among those whose squared residual there is at most $2^{t_0-l_j}$ at all nine levels. Use zero if none qualifies. Denote the resulting function by $H^R$. It is in $[0,1]$ and bounded by $2^{32}Sp_i/R$. The probability after conditioning that the generating source fails the residual test is at most $9\cdot2^{65-t_0}/m_0<10\cdot2^{-20}$. This estimate holds on every fixed grid. By \eqref{dp:active} and \eqref{dp:q},
+\begin{equation}\label{dp:B}
+ \frac1{\mathcal J}\mathbb E_{\rm grid}\sum_R\sum_C
+         \lambda(C)\mathbb E_{U_C}H^R
+       \ge c_*-2^{-16}-48/\mathcal J-2^{-12}-10\cdot2^{-20}.
+\end{equation}
+Here and below the omitted radii contribute zero. The law of the source after conditioning can change, but \eqref{dp:active} holds at every source.
+
+\subsection{Marking the subcells backwards}
+Fix a parent of positive mass. Write $\lambda_C$ for the normalized restriction and $D_j$ for the relative entropy of its masses on the $l_j$-subcells against those of $U_C$. Temporarily write $H=H^R$. For $0\le j<8$ put
+\[
+ A_j=\{|Q_{l_{j+1}}H-Q_{l_j}H|>2^{-16}\}.
+\]
+Orthogonality gives $U_C(A_j)\le 2^{t_0+32-l_j}$. Starting with $B_8=\varnothing$ take
+\[
+ B_j=\{Q_{l_j}1_{A_j\cup B_{j+1}}>2^{-d_j'}\},
+       \qquad G_j=1_{C\setminus B_j}\,Q_{l_j}H \quad (0\le j\le8),
+\]
+where the recursion for $B_j$ applies for $j=7,\ldots,0$. Since $d_j'=l_j-l_{j-1}$, induction gives
+\begin{equation}\label{dp:mark}
+       U_C(B_j)\le(8-j)2^{t_0+32-l_{j-1}},\qquad
+       U_C(B_0)\le8\cdot2^{-18}.
+\end{equation}
+Write $b_C=\mathbb E_{U_C}G_0$. The elementary entropy inequality
+\[
+          D(a\Vert b)\ge \mathbb E_a V-\log\mathbb E_b 2^V
+\]
+follows by concavity of the logarithm. With $V=-6G_0$ it gives, by the chord bound on $[0,1]$,
+\begin{equation}\label{dp:start}
+       D_0+6\mathbb E_{\lambda_C}G_0
+                       \ge -\log(1-63b_C/64).
+\end{equation}
+
+On a nonmarked $l_j$-cell the uniform conditional probability of $A_j\cup B_{j+1}$ is at most $2^{-d_j'}$. Use the entropy inequality on its $l_{j+1}$-subcells with $V$ equal to $d_j'-15$ times the indicator of this union. Its exponential moment is at most $1+2^{-15}$. Off the event, $G_j-G_{j+1}\le2^{-16}$. On a marked cell the difference is nonpositive. Summing with the $\lambda_C$ masses and expanding the conditional entropies therefore gives
+\begin{equation}\label{dp:inc}
+ \mathbb E_{\lambda_C}(G_j-G_{j+1})
+     \le 2^{-16}+\frac{D_{j+1}-D_j+2^{-14}}{d_j'-15}.
+\end{equation}
+The difference $D_{j+1}-D_j$ includes nonnegative terms from the marked cells as well. This use of the conditional inequality is the reason for dropping the marked cells.
+
+For the last term sum over the parents. Suitability, \eqref{dp:terminal} and Cauchy--Schwarz give
+\[
+ \begin{split}
+ \sum_C\lambda(C)\mathbb E_{\lambda_C}G_8
+ &\le\frac{\|g\|_2}{m_0}
+       \left((10\cdot2^{32}\epsilon/R)^{1/2}
+                    +2^{(30+t_0-l_8)/2}\right)<2^{-69}.
+ \end{split}
+\]
+Here the prefactor is at most $2^{(\mathcal H-30)/2}$ and $\epsilon/R\le Y^{-90}$.
+
+Use zero scores and zero entropy costs for omitted radii, retaining the divisor $\mathcal J$. For the chosen grid the parent depths $q_R$ are distinct. Upon summing with weights $\lambda(C)$, $D_{j+1}-D_j$ becomes the increment of the entropy of the full partition from depth $q_R+l_j$ to $q_R+l_{j+1}$. Thus a single unit increment occurs at most $d_{j+1}'$ times when summing over $R$. The corresponding multiplicity for $D_0$ is $l_0$. By \eqref{dp:budget} the total entropy on the right after telescoping \eqref{dp:start}--\eqref{dp:inc} has coefficient bounded by
+\[
+       l_0+\sum_{j=0}^7\frac{6d_{j+1}'}{d_j'-15}<996 .
+\]
+Average also over the grid. By \eqref{dp:B} and \eqref{dp:mark} the average of $b_C$ with the same weights is greater than $0.10019$. Applying Jensen's inequality and putting $s=(63/64)0.10019$ gives
+\[
+ \frac{s+s^2/2+s^3/3}{0.694}\le
+ \frac{996\,\mathcal H}{\mathcal J}
+       +48(2^{-16}+2^{-14}/25)+6\cdot2^{-69}.
+\]
+Here $\ln 2<0.694$ follows by summing the series for $2\operatorname{arctanh}(1/3)$. The left side exceeds $0.1495$ and the right side is below $0.148$. This proves Proposition~\ref{dp:cover}.
+
+\section{A local count for a weak angular test}\label{dp:weak}
+
+We need one row test with comparatively large error. Its count inside a small disk will be used in the first stage of the geometric argument. For $a=2^{-451}$ put $h=2^{-128}a$. Let $K_h$ be averaging on the square of half-side $h$ centred at the argument and put $b_i=K_h^2 f_i$. The $b_i$ are Lipschitz with constant $L_w=2/h=2^{580}$. In this section a test consists of five nonnegative functions of angle with
+\[
+           \sum_i\varphi_i\le1,\qquad
+           \int\sum_i\varphi_i\,d\omega\le 1/32 .
+\]
+\begin{lemma}\label{dp:packed}
+There is a list of fewer than $2^{38}$ open balls of radius $a$, with fewer than $7600$ centres in any disk of radius $2^{-60}$, such that off the balls every test satisfies
+\begin{equation}\label{dp:weaktest}
+       \sum_i\int \varphi_i(t)S(b_i-f_i)(x+e(t))\,d\omega(t)
+                                                    \le 0.0037 .
+\end{equation}
+It suffices to consider $x$ in $Q^{+3}$.
+\end{lemma}
+
+\begin{proof}
+We give the local constants in the almost orthogonality argument of \cite[\S6]{en}. Take $\lambda_0=2^{-8}$ and $\xi_c(s)=\min(1,(s/c-1)_+)$. Identifying directions with their angles, push the measures
+\[
+       \varphi_i(u)\xi_{\lambda_0}(|u\times v|)
+                               \,d\omega(u)d\omega(v)
+\]
+to $x+u+v$ and call the vector of densities $g_x$. On nondegenerate fibres each summand in the density is the numerator divided by $4\pi^2|u\times v|$. The discarded integral against the differences of the two label functions costs at most $2\lambda_0/32$, by the chord bound. Thus a test with value above $0.0036$ gives
+\begin{equation}\label{dp:wp}
+     \langle f,h_x\rangle > 0.00335,\qquad
+                       h_x=(K_h^2-1)g_x .
+\end{equation}
+At a given radius the two first directions are fixed rotations of the radial direction. Using $\sum_i\int\varphi_i^2\le1/32$ in the polar integration of \cite[\S6]{en} gives
+\[
+       \|h_x\|_2^2\le\|g_x\|_2^2
+              \le\frac{\ln(2/\lambda_0)}{32\pi^3}<0.00631 .
+\]
+The contraction follows by expanding the square and using self-adjointness and $\|K_h^2g\|_2\le\|K_hg\|_2$.
+
+For clarity we verify the off-diagonal estimate with this smoothing radius. If $|x-y|\ge a/2$, consider a shift $|s|\le6h$ in the product of the two densities and write
+\[
+  w=y-x-s,\qquad D'=w+u'-u,\qquad
+  d=|D'|,\qquad q=d\sqrt{1-d^2/4}\quad(0<d<2).
+\]
+In particular $|w|\ge a/4$. The two probability bounds in \cite[\S6]{en} hold here in the form
+\begin{align*}
+ \Pr(0<d\le1,\ q\le t)&\le 2^{11}t^{3/2}/\sqrt a,\\
+ \Pr(1<d<2,\ q\le t)&\le 2^{11}(1+\nu t)t^2/\sqrt a
+                                                   \qquad(0<t\le1).
+\end{align*}
+Indeed for $t<1/16$ the first proof gives $8\sqrt{2t/a}\cdot2t$. In the second the endpoint strips contribute at most $128t^2/\sqrt a$ and at most $2+2\nu t$ dyadic ranges each cost $2^8t^2/\sqrt a$. For larger $t$ use one.
+
+For the change of variables insert a common positive determinant cutoff first and let it decrease to zero. The loss in the original integral tends to zero by \cite[(X5)]{pl}, and the two tail bounds make $1/q$ integrable on the transformed side. After the change of variables of \cite[(X6)]{pl}, the sum over label products $\sum_i\varphi_i(u)\psi_i(u')$ is at most one. Apart from this factor the kernel against $d\omega(u)d\omega(u')$ is
+\[
+  \frac{1}{4\pi^2}\sum_{v-v'=D'}
+    \xi_{\lambda_0}(|u\times v|)\xi_{\lambda_0}(|u'\times v'|)/q .
+\]
+It is zero outside $0<d<2$. Insert $\xi_{\theta_i}(q)$, where
+\[
+          \theta_0=2^{-96}a,\qquad \theta_1=2^{-57}\sqrt a
+\]
+on $d\le1$ and $d>1$, respectively. Summing the preceding two tail estimates as in \cite[\S6]{en} costs at most
+\[
+       2^{17}\left(\sqrt{\theta_0/a}
+             +(1+\nu\theta_1)\theta_1/\sqrt a\right)<2^{-30}.
+\]
+In fact the dyadic sums below $2\theta_i$ have factors bounded by $2^6$ after extracting the indicated powers and the logarithm. On a unit-speed segment in $D'$ the cut-off kernel has absolute derivative at most $16/(\lambda_0 q^2)$ and $16/(\lambda_0 q^3)$ on the respective active pieces, as in the cited calculation. The corresponding sums above the cutoffs give mean derivative bounded by
+\[
+       \frac{2^{19}}{\lambda_0\sqrt a}
+       \left(\theta_0^{-1/2}+(1+\nu\theta_1)\theta_1^{-1}\right)
+                     < 2^{94}/a .
+\]
+Here the dyadic factors are bounded by $2^8$, using geometric ratios $1/\sqrt2$ and $1/2$ and $1+\nu\theta_1<512$. The shift costs less than $2^{-31}$. Restoring both tails and expanding the two factors $K_h^2-1$ gives
+\begin{equation}\label{dp:off}
+                     |\langle h_x,h_y\rangle|<2^{-26}.
+\end{equation}
+Indeed the coefficients $1,-2,1$ sum to zero and all the shifts have norm at most $4\sqrt2 h$.
+
+Select centres with witnesses \eqref{dp:wp} at separation at least $a/2$. For $m$ of them in one disk of radius $2^{-60}$ their $h_x$ are supported in a concentric disk of area less than $13$. The squared norm of $f$ there is at most $13$. Thus
+\[
+      m^2(0.00335)^2<13(0.00631m+2^{-26}m^2),
+\]
+so $m<7600$. For the global count we work on bounded pieces to preserve the off-diagonal margin. Partition $Q^{+3}$ into squares of side $2$. Each expanded support fits a square of side $7$, so
+\[
+      m^2(0.00335)^2<49(0.00631m+2^{-26}m^2)
+\]
+gives $m<2^{15}$. Fewer than $2^{22}$ squares suffice, giving even $2^{37}$ as an upper bound. Use a finite net of mesh below $a/4$ with oscillation below $0.00002$ and evaluation error below $0.00002$ on the supremum of the test values, marking above $0.00365$. This is possible by the step-function circle modulus and by sorting the positive maxima over labels on angular intervals, keeping a fractional last interval. Maximal packing of the marked points gives \eqref{dp:weaktest}.
+\end{proof}
+
+For later use, write $G_i(t)=S b_i(x+e(t))$ at a fixed pole $x$. Then
+\begin{equation}\label{dp:half}
+              \sum_i G_i(t)=1,\qquad G_i(t)<0.501
+\end{equation}
+for $x\in Q^{+2}$. Indeed the averaging supports stay inside $D$. The two readings of $f_i$ on a circle at angles differing by $\pi/3$ have sum at most one plus their product. Integrating that product in the circle centre and in angle with probability measure gives $\int f_i S f_i$, by translating to the first endpoint. The density of the smoothing $K_h^2$ is at most $1/(4h^2)$, so $2G_i\le1+50\epsilon/(4h^2)$.
+
+\section{The three families of squares}\label{dp:families}
+
+\subsection{Choice of the radii}
+We write $N_j$ for the bound on the total number of squares of family $j$ and $n_j$ for the bound on the number of their centres in a square of half-side $D_j$. Set
+\begin{equation}\label{dp:growth}
+ \begin{gathered}
+ \Lambda=2^{22},\qquad D_1=2^{-64},\qquad
+ \rho_j=\frac{D_j}{N_j\Lambda^{1+\log n_j}},\\
+             t_j=\rho_j/64,\qquad
+             D_{j+1}=2^{-420}\rho_j^2/n_j .
+ \end{gathered}
+\end{equation}
+The three families have initial half-sides $t_j$. Here are their counts and the resulting exponents.
+\begin{equation}\label{dp:tab}
+\begin{array}{crrrrr}
+ j&\log N_j&\log n_j&\nu\rho_j&\nu t_j&\nu D_{j+1}\\
+ \hline
+ 1&70&13&442&448&1317\\
+ 2&313&313&8538&8544&17809\\
+ 3&19514&2227&86339&86345&175325
+\end{array}
+\end{equation}
+Thus $a=t_1/8$ in Lemma~\ref{dp:packed}. The third family is needed for the most accurate angular comparisons. The second is used only to supply the coarser rows. The first can be counted without either of their exceptional sets.
+
+\subsection{Samples and angular readings}
+Use a grid of nominal poles of mesh $r/64$ within $r/16$ of $Q^{+1}$. At each pole keep the graph of \eqref{dp:edge}, perturb the pole by less than $r/512$ and choose one sample in the support rectangles per edge. There are at most $P$ requests, including poles and samples together. Every point of $Q^{+1}$ is within $r/32$ of a perturbed pole. Every sample lies within $r$ of its pole. Write
+\[
+ \kappa=\pi/3,\qquad
+ A_z^\pm(t)=\arg(e(t)+z)\pm\arccos(|e(t)+z|/2).
+\]
+Use the nonnegative functions of \cite[\S7]{en},
+\[
+ \begin{aligned}
+ B(p)&=\sum_i\int f_i(p+e(t))Sf_i(p+e(t))\,dt,\\
+ C(p,q)&=\sum_{\pm,i}\int f_i(p+e(t))f_i(q+e(A_{p-q}^\pm(t)))\,dt,
+ \end{aligned}
+\]
+setting $C=0$ when $|p-q|>1/1024$. Here and in the geometric estimates angles have measure in radians unless we specify probability. The two arguments in $C$ are at distance one.
+
+We will require $B,C<\xi_0=Y^{-8}$ on all the chosen samples, including both orders and equal samples. At every perturbed pole $x$ we may require also, for $w(t)=x+e(t)$,
+\[
+ \int\big(B(w(t))+C(w(t),w(t))\big)\,dt
+             +\iint C(w(t),w(t'))\,dt\,dt'<\xi_0^2 .
+\]
+To see this apply the independent choices in \cite[\S7]{en}. For two samples with laws $\pi_i$ truncate the two averaged densities $S\pi_i$ at $Y^{32}$. Per branch the omission costs at most $6\pi Y^{-22}$ and the rest at most $(2\pi)^3Y^{64}\mathcal E(f)$ by the change to the direction between the two endpoints. The single-sample terms cost at most $10\pi Y^{10}\mathcal E(f)/h_*$ each. The perturbation density is at most $2^{20}r^{-2}<Y^2$, so each auxiliary expectation is at most $2^{12}Y^2\mathcal E(f)$. Using \eqref{dp:terminal}, $P<Y^2$ and \eqref{dp:depth}, even allowing a factor four on the retained two-sample terms, the total expectation is at most
+\[
+     2^8Y^{-18}+2^{20}Y^{68-90}+2^{18}Y^{12-90}<\xi_0^2 .
+\]
+This gives the stated simultaneous choices.
+
+\subsection{The two-circle test}
+We use the almost bicoloured circle lemma in \cite[\S8]{en}. The centres have distance $d\in[a',b_*]$, where $b_*=2^{-17}$, and use at most five samples within distance $r'$ of their respective centres. On each cell of an angular mesh of $J''$ cells prescribe one of these samples, and read its actual label after adding $e(t)$. For the common row approximation of that lemma use accuracy $\beta_0=2^{-60}$, Lipschitz bound $L'$ and $J'=64L'/\beta_0$ with $\log J'\le 2^{16}$ and $r'L'\le\beta_0$. With the row and $B,C$ hypotheses there, the readings cannot be in the same fixed pair off a set of length at most $q_0$ at each centre, in either case below.
+\begin{equation}\label{dp:two}
+  \begin{array}{ll}
+   q_0=2^{-145}a', & r'\max(J',J'')\le q_0,\\
+   q_0=2^{-75}a', & r'=0.
+  \end{array}
+\end{equation}
+For the first case we have increased the allowed error. Here are the checks in that proof. For our uses $Y^{-1}<q_0\le2^{-92}$, so the initial set of angles still has length at least $2\pi\,2^{-10}$ and relative sign mass below $2^{-30}$. All costs of actual collisions in one itinerary are bounded with $\xi_0/q_0<Y^{-7}$. The one-letter comparisons use $r'J''\le q_0$ and the transported tests use $r'J'\le q_0$. The error in each of the two tests on the initial interval is below $2^{-40}$ since $2^{56}q_0/d+2^{28}r'/d<2^{-40}$ in the first case. In the second case use $2^{11}q_0/d$. The subdivisions and boundary term are unchanged, and the total transport error satisfies
+\[
+        2^{18}(1+2^{18})\max(2^{65-145},2^{18-75})<2^{-20}.
+\]
+The final lower bound $2^{-11}(|U|-2^{-80})-2^{-20}$ on the sign mass of the initial set $U$ still contradicts its upper bound. In particular the possibly much larger $J''$ enters only through the displacement bound.
+
+\subsection{Rows and masks}
+For the ordinary rows set
+\[
+ \mathcal L(\beta,a)=2^{261}a^{-1}(\beta/2)^{-5},\qquad
+ F_0=2^{167},\qquad J_*=2^{20}.
+\]
+The auxiliary parameters and the row counts for $i=1,3$ are those of \cite[\S9.1]{en},
+\begin{equation}\label{dp:rows}
+ \begin{aligned}
+ a_i^{\rm aux}&=2^{-24}\varepsilon_i/F_0,&
+ J_i^{\rm aux}&=64\mathcal L(\beta_0,a_i^{\rm aux})/\beta_0,\\
+ a'_i&=2^{-8}\varepsilon_i/J_*,&
+ u_i&=2^{-75}a'_i/128,\\
+ p'_i&=2^{-10}\varepsilon_i,&\quad
+ \beta_i&=2^{-11}u_i\varepsilon_i,\\
+ F_i&=2^{36}p'_i\beta_i^{-2}2^{\lceil\log(7+\nu\beta_i)\rceil}.
+ \end{aligned}
+\end{equation}
+Here $i$ indexes the accuracy of a row. For the angular comparisons put
+\begin{equation}\label{dp:angle}
+\begin{gathered}
+ m=2^{-156}t_1,\quad E=m/4,\quad\chi=2^{-9}m,\quad
+ \lambda=2^{-16},\quad \lambda'=2^{-16}m,\\
+ K=2^{20},\quad\gamma=2^{-8},\quad \omega_0=2^{-33},\quad
+ \varepsilon_1=2^{-12},\quad \varepsilon_3=\chi\omega_0/8,\quad
+ \tau=2^{-10}\varepsilon_3 .
+\end{gathered}
+\end{equation}
+Here $\lambda$ is an angular tolerance. The neighbour law of Section~\ref{dp:entropy} will no longer occur.
+
+Rows 0 and 1 now use $L_i=\mathcal L(\beta_i,t_2/8)$, and row 3 uses $L_3=\mathcal L(\beta_3,t_3/8)$. Set $J_i=64 L_i/\beta_i$ and $J=J_3$. The exponents are
+\[
+\begin{array}{crrrrrr}
+ i&\nu\varepsilon_i&\nu u_i&\nu\beta_i&\log F_i&
+                   \log J_i^{\rm aux}&\log J_i\\
+ \hline
+ 0& & &60&167& &9179\\
+ 1&12&122&145&312&835&9689\\
+ 3&649&759&1419&2226&1472&95134
+\end{array}
+\]
+In particular $\nu m=604$ and $\nu\chi=613$. Put
+\begin{equation}\label{dp:sep}
+ \begin{aligned}
+ b_{\rm sep}&=2^{-24}/(KJ_1)=2^{-9733},\\
+ d_f&=\chi/(8JK),\qquad
+ b_{\min}=2^{-12}\chi\lambda't_3/(4J)=r .
+ \end{aligned}
+\end{equation}
+Thus $b_{\rm sep}<\min(b_*,2^{-40}\lambda^2\lambda')$, $\nu d_f=95770$, $R_v=2^{-10}\min(D_4,r)$, and
+\[
+ r\le\min\left(\frac{\beta_0}{L_0},\frac{\beta_1}{16L_1},
+      \frac{\beta_3}{16L_3},\frac{2^{-130}\chi}{J},
+      d_f,\frac{4m}{J},\frac{t_1}{16},\frac{t_3}{16}\right).
+\]
+
+Apply the localized row lemma of \cite[\S6]{en} to the five indicators with $p=1$ at row zero and $p=p'_i$ at the other two rows. The minimum of the radius and half the accuracy exceeds $2^{-2^{36}}$ in all applications. Call a pole eligible when its maximum-norm distance from each exceptional centre is at least $t_j/2$, using family one for Lemma~\ref{dp:packed}, family two for rows 0 and 1, and family three for row 3. All these estimates then apply at the samples also. For a simple cycle and an eligible pole $x$ take the two masks of \cite[\S9.2]{en}. That is, on an angular cell of mesh $J_i$ take all labels $k$ whose row $S b_k(x+e(t_0))$ is at most $u_i$ at the midpoint $t_0$, using the ordinary row approximants for this index. These approximants are separate from those in Lemma~\ref{dp:packed}. A raw failure means more than two labels in the mask, a cycle sample reading outside it, or a cycle sample bearing an endpoint of its edge.
+
+For each mesh the raw failures have length at most $\varepsilon_i$. We give the checks since a small angular exceptional set is important. At each pole and sample the five row discrepancies exceed $u_i/4$ on probability at most $p'_i$ per label because $\beta_i/2=p'_i u_i/4$. Displacement and passage to a midpoint cost at most $(1/16+\pi/64)\beta_i<u_i/8$. When three labels have small rows at $w(t)=x+e(t)$, the remaining two give a reading except on length at most $15\pi u_i<128u_i$, even using $5u_i/2$ as the threshold. Apply the zero-displacement case of \eqref{dp:two} on each of the $J_*$ arcs for the auxiliary centres, with $a'=a'_i$, $J'=J_i^{\rm aux}$ and $J''=1$. The arcs have length below $b_*$. The auxiliary row balls and the single-centre omissions have costs at most $2^{-21}\varepsilon_i$ and $2\xi_0$, respectively. For each complementary pair the surviving angular length $l$ on one arc satisfies $l(l-4a_i')\le2\xi_0$ by the integrated $C$ estimate and the chord bound. Thus the ten pairs cost at most $40J_*a'_i+20J_*\sqrt{\xi_0}$. For a label missed by the mask the actual row exceeds $u_i/2$ outside the discrepancy sets, and $B$ bounds its cost. The forbidden labels cost at most $2\pi\tau$ per sample. As in \cite[\S9.2]{en}, after division by $\varepsilon_i$ the sum is at most
+\[
+        2^{-21}+40\cdot2^{-8}+2\pi\cdot55/1024+
+                        20\pi\,2^{-10}+2^{-100}<1 .
+\]
+All terms involving $\xi_0$ fit the last allowance.
+
+At a triangle at most one of its labels can lie in the mask. Prescribe a sample whose edge contains that label, or any sample when there is none. On success its reading belongs to the complementary pair. At a four-cycle the states are $X$, the singleton outside the cycle, and $U,V$, its two diagonals. Take $X$ if present, otherwise the indicated diagonal. At a pentagon the states are the pairs $\{j,j+2\}$ in cyclic notation. These rules follow from the fact that a successful mask is contained in no edge of the cycle. Each label of a state occurs at a prescribed sample on success. For a mask of size two use an edge containing the other label and missing the desired one. For a singleton use any sample. In particular for a diagonal each of its two labels occurs twice among the four readings, since each edge meets the diagonal in exactly one endpoint. Successful coarse and fine masks at the same angle give the same state.
+
+At four- and five-cycles use the fine mask and the good set $G_x$ of \cite[\S9.3]{en}. More explicitly, discard every angle lying in an arc where the relative length of the raw failure set exceeds $\omega_0$. Also discard the two strips of width $\chi/J$ per cell, the raw failures and their preimages under the positive branches between samples, and collisions on these branches. Take the union of the six translates of the discarded set by multiples of $\kappa$. The total discarded length is at most
+\begin{equation}\label{dp:good}
+             6(3\varepsilon_3/\omega_0+2\chi+
+                             51\varepsilon_3+25\xi_0)<E .
+\end{equation}
+Here the maximal-arc bound follows by the disjoint selection and tripling argument in the cited section. Consecutive states on this invariant set are disjoint, since the positive branch differs from the $\kappa$-shift by less than $2^{41}r<\chi/J$.
+
+If a state has length less than $m$ on $G_x$, call it rare. At a four-cycle choose one label in each of the other states. At a pentagon renumber a specified rare state as $\{4,1\}$, so each other state meets $\{2,3\}$. These choices, and the complementary pair at a triangle, prescribe readings in a fixed pair off length at most $m+E$ or $\varepsilon_3$. Fix the choices by the labelled cycle and specified rare state. In each such class two eligible poles cannot have distance in $[t_1/4,b_*]$. Indeed \eqref{dp:two} applies with $a'=t_1/4$, $r'=r$, $J'=J_0$ and $J''=J$. We have $q_0=2^{-147}t_1>8m$, $rJ\le 4m$ and $J_0<J$.
+
+\section{The diagonals of a four-cycle}\label{dp:diag}
+
+We first state the geometric test at one eligible pole $x$. If a label $k$ belongs to the state at a good $t$, then for $|\sin(t-s)|\ge\lambda$ it occupies less than a fraction $\gamma$ of the disk of radius $d_f$ about $x+e(t)+e(s)$. Here is the argument of \cite[\S9.4]{en} with the smaller inverse constant needed in \eqref{dp:angle}. Inverting a sum or difference of two unit vectors with determinant at least $\lambda$, a change of the result by $h$ with $|h|\le\lambda^2/16$ moves each angle by at most $2|h|/\lambda$. Indeed along the segment this holds up to a first fall of the determinant to $\lambda/2$, which would require a change of at least $\lambda/2$ in the sum of the angular displacements. This proves continuation throughout the segment. The calculation is also immediate from the two inverse branches in \cite[(O14)]{pl}.
+
+Measured at the sample prescribing $k$, the change of the sum is at most $2d_f$. Thus the first angle moves by at most $2Kd_f<\chi/J$. The length of raw failures there is at most $4Kd_f\omega_0$. For each such angle the second has length at most $2\pi d_f$ by the chord estimate. The Jacobian is bounded by one. For successful angles the area of occurrences of $k$ is at most $2\pi B(p)$ by integrating on the two circles at the prescribing sample $p$. Consequently the fraction in question is at most
+\[
+                     8K\omega_0+2\xi_0/d_f^2<\gamma .
+\]
+If $t,s$ have states $U,V$ respectively, the two orders therefore force $X$ off a fraction $4\gamma$. Two such disk centres cannot be at distance one. In fact choose the first point uniformly in the concentric half-radius disk and independently turn the unit displacement by an angle uniform in $[-d_f/4,d_f/4]$. Both marginal densities are at most $4/(\pi d_f^2)$ and the joint density against area times directional probability is at most $16/d_f^3$. This contradicts
+\[
+                     16\mathcal E(f)/d_f^3<1-32\gamma .
+\]
+
+\begin{lemma}\label{dp:opposites}
+At an eligible pole carrying a four-cycle, one unordered pair of different states occurs in opposite positions on angular length greater than $0.006$.
+\end{lemma}
+
+We prove the lemma in the next three subsections.
+The word of an angle consists of the six successive states beginning there and moving by $\kappa$. Let $P_x$ be the good angles where the word repeats a permutation of $U,V,X$. If its angular probability is at most $0.99$, there are at least two starts with distinct opposite states in every remaining good word. One unordered pair works on length at least $2(2\pi/100-E)/18>0.006$. We will rule out $\omega(P_x)>0.99$.
+
+\subsection{A weak test on repeated words}
+For $W=U,V$ set
+\[
+      h_W(t)=\tfrac12\sum_{k\in W}(G_k(t)+G_k(t+\pi)),
+\]
+using the weak approximants of Lemma~\ref{dp:packed}. Then $h_U+h_V>0.499$ by \eqref{dp:half} and both are $2L_w$-Lipschitz. Keep a repeated word if for each of its two diagonal positions modulo the antipode the corresponding score $h_W$ is at most $0.242$. Write $P'$ for the invariant subset kept in this way. We claim that
+\begin{equation}\label{dp:repeat}
+                    \omega(P')>0.99-3/32 .
+\end{equation}
+
+Indeed if a proportion at least $3/32$ of all base angles in $[0,\kappa)$ has a failing repeated word, select that proportion and one failing position per base angle. Take the selected angles at that position and at its antipode. Since the six positions of a base word are disjoint as the base angle varies over one period, this counts each selected direction once. The resulting set $T$ has angular probability $1/32$. For each of the four edge samples $p$ let $k_p(t)$ denote its label at $p+e(t)$. The two labels of the diagonal occur twice each. Thus
+\[
+             \sum_p\int_T G_{k_p(t)}(t)\,d\omega(t)
+                                  > 2\cdot0.242/32 .
+\]
+At a given $p$ the corresponding integral of the actual row is at most $\xi_0/(2\pi)$ by $B(p)$. The displacement in the approximating rows costs at most $rL_w$ per sample. Applying \eqref{dp:weaktest} at the sample with tests $1_T1_{\{k_p(t)=i\}}$ bounds the displayed sum by
+\[
+                   4(0.0037+rL_w+\xi_0)<2\cdot0.242/32 .
+\]
+This proves \eqref{dp:repeat}. The estimates also work with $0.241$ in the lower bound on the failing score.
+
+\subsection{Finding a stable diagonal}
+Set
+\[
+                 \zeta_1=2^{-151}t_1,\qquad \zeta_2=\zeta_1/16 .
+\]
+Partition $[0,\kappa)$ into intervals of length at most $2^8\zeta_1$ and enlarge each by $2^9\zeta_1$ at both ends, using lifted angles across the endpoints. Among the $P'$ words based in one enlargement, $U$ in one word and $V$ in another cannot occur in the same position. This follows from
+\[
+        2\cdot0.242+2L_w(2^8+2^{10})\zeta_1<0.499 .
+\]
+Among permutations of three letters any family with this property agrees on the position of one of $U,V$. To see this, compare with one permutation. The only possible changes are to interchange $X$ with one diagonal. The two different changes are incompatible with one another.
+
+Choose a fixed diagonal on each enlargement which contains such a word. For one of the two diagonals, say $V$, the original intervals assigned to it contain at least half the base measure of $P'$. At the $V$ slot in these words and its antipode this gives a set of angles $s$ of probability at least $\omega(P')/6$. Whenever $|s'-s|\le2^9\zeta_1$ and $s'\in P'$, the state at $s'$ is still $V$. Indeed base the shifted word at the correspondingly shifted base angle in the enlargement.
+
+\subsection{The two geometric comparisons}
+Suppose two good $U$ angles $t_0,t_1'$ differ by at most $\zeta_1$ from a separation of $\pm\kappa$. Put $W=e(t_0)-e(t_1')$, $u=\arg W$. Then $\big||W|-1\big|\le\zeta_1$. We correct
+\begin{equation}\label{dp:corr}
+                       e(s)+W=e(s')+e(u')
+\end{equation}
+near $s,u$. Take the stable angles $s$ just obtained, requiring
+\[
+ |\sin(s-t_0)|,\ |\sin(s-t_1')|\ge2\lambda,\qquad
+                         |\sin(s-u)|\ge 2^{-8}.
+\]
+The correction moves $s$ by at most $2^9\zeta_1$. On the two determinant arcs $s\mapsto s'$ has derivative in $[0.99,1.01]$ and their images are disjoint. Indeed with determinant threshold $a_0$, differentiation gives the ratio of the determinants of $e'(s),e'(u')$ and $e'(s'),e'(u')$. Its difference from one is at most $4\zeta_1/a_0^2$. The displacement is smaller than half the gaps between the arcs. The lost probability in the three sine tests is less than $0.01$, using $2\arcsin b/\pi\le b$ for one test with threshold $b$. Requiring $s'\in P'$ costs at most $(1-\omega(P'))/0.99$, so a choice remains since
+\[
+             0.01+\frac{0.01+3/32}{0.99}<\frac{0.99-3/32}{6}.
+\]
+The good pairs $t_0,s$ and $t_1',s'$ have determinants at least $\lambda$ and states $U,V$. Their sums differ by a unit vector by \eqref{dp:corr}, contradicting the disk test.
+
+Hence no two good $U$ angles have this separation. In particular among any two $P'$ words based within $\zeta_1$ of one another the $U$ slots agree modulo three. Otherwise one can use the antipodes to choose $U$ slots in neighbouring positions. The $U$ angles in $P'$ have probability $\omega(P')/3$. Repeat \eqref{dp:corr} for two good $V$ angles separated within $\zeta_2$ of $\pm\kappa$, using these $U$ angles as $s$. Now take the determinant threshold $1/8$ against $u$, keeping $2\lambda$ against $t_0,t_1'$. We have $|s'-s|\le16\zeta_2=\zeta_1$, and the lost probability is bounded by
+\[
+           1/8+4\lambda+(0.01+3/32)/0.99<(0.99-3/32)/3 .
+\]
+The same contradiction proves the separation for $V$.
+
+Finally a repeated permutation at a good base angle persists at every good base angle within $\zeta_2$. Both old $X$ positions are adjacent to both diagonals, so they have to remain $X$. The other positions are fixed by adjacency and the two separations. Since $E=\zeta_2/8$, the good angles can be joined by chains of good angles with successive distances below $\zeta_2$, by partitioning into arcs of lengths in $[\zeta_2/4,\zeta_2/2]$. Starting at a repeated word and ending at its $\kappa$-translate gives a contradiction.
+\hfill$\square$
+
+\subsection{Poles without a rare state}
+For a five-cycle use the six increments of the indices of the diagonal pairs, each $\pm1$ modulo five. As integers their sum is zero, since it is even, divisible by five and of magnitude at most six. At most two starts have three successive increments all equal. Thus opposite slots carry a disjoint pair of states on at least four starts per word, giving one such unordered pair on length at least $4(2\pi-E)/30>1/2$. Together with Lemma~\ref{dp:opposites} this gives the common lower bound $0.006$ for the required opposite pair.
+
+Consider two eligible poles $x,y$ of the same labelled cycle without a rare state, with $y-x=dH$, $|H|=1$, $t_3/4\le d\le b_{\rm sep}$. Use the opposite pair at $y$. The complement of its union is a state at a four-cycle and a singleton at a pentagon. At $x$ take a state covering this complement and choose a good unit direction $e$ for that state with $|e\cdot H|\ge\lambda'$, possible by $8\lambda'<m$. For a direction $u$ of the opposite pair at $y$ require $|u\cdot H|,|\det(u,e)|\ge\lambda$. Correct
+\[
+                 u-e+dH=\widehat u-\widehat e
+\]
+on the branch close to $u,e$. The angular change is at most $2d/\lambda<Kd$. The derivative of the map on the first angle differs from one by at most $4d/\lambda^2$ by the determinant calculation above. The old $-u$ and the new $-\widehat u$ can be required to lie in one successful coarse cell and both be good. Indeed the discarded length is at most
+\[
+           32\lambda+2J_1 K b_{\rm sep}+4E+5\varepsilon_1<0.006 .
+\]
+Here the terms account for the projection and determinant, the coarse boundaries, failure at the corrected angle, and the two coarse errors. Pullback on the two determinant arcs costs at most four. Thus the state at $-u$ is preserved.
+
+Put $z=y+u-\widehat u=x+e-\widehat e$. As in \cite[\S6]{sh} and \cite[\S9.4]{en}, $\ell_q=|z-q|$ for $q=x,y$ satisfies
+\[
+          \lambda'd/2\le\ell_q\le2d/\lambda .
+\]
+For the lower bound project the correction onto $e,u$ to obtain $\ell_y\ge d|H\cdot e|-\ell_x^2/2$ and $\ell_x\ge d|H\cdot u|-\ell_y^2/2$. Use $2d/\lambda^2\le2^{-39}\lambda'$.
+
+On the disk about $z$ of radius $b_d=2^{-12}\chi\lambda'd/J\ge b_{\min}$, passage to any of the prescribing samples changes the sum by at most $2b_d$. The first-angle formula $\arg w\pm\arccos(|w|/2)$ has derivative norm at most $4/\ell_q$ there. The displacement is at most $8b_d/\ell_q<\chi/J$. The raw first angles have length at most $16b_d\omega_0/\ell_q$ and the second angles length at most $2\pi b_d$ for each first angle. The Jacobian is at most $2\ell_q$, giving raw fraction at most $64\omega_0$. The successful first angles add at most $2\xi_0/b_d^2$, so every prescribed label has fraction below $\gamma$. Use both orders at $y$ and the order beginning with $e$ at $x$. These exclude all labels since $5\gamma<1$. This proves the separation in $[t_3/4,b_{\rm sep}]$.
+
+\subsection{Counting the squares and constructing the map}
+For family one put squares at the centres of Lemma~\ref{dp:packed}. For each of the binary classes above add one eligible representative per occupied cell of mesh $b_*/4$. There are at most $10+3\cdot15+5\cdot12=115$ classes. The side of $Q^{+2}$ is $4004$, so fewer than $2^{31}$ cells per axis suffice. This gives the count $N_1$. Any square of half-side $D_1$ meets at most four of the mesh cells, and $7600+4\cdot115<2^{13}$. This gives the local count. Family two consists of the ordinary exceptional centres for rows 0 and 1. Their number is at most $2^{167}+2^{312}<2^{313}$.
+
+Family three consists of the ordinary exceptional centres for row 3 and a representative per occupied cell of mesh $b_{\rm sep}/4$ for each of the $15+12$ remaining classes. Their number is at most
+\[
+          2^{2226}+27(1+\lceil 2^{16}/b_{\rm sep}\rceil)^2<2^{19514}.
+\]
+Since $D_3<b_{\rm sep}/16$, the local count is at most $2^{2226}+4\cdot27<2^{2227}$. By the two separation statements any eligible pole carrying a cycle lies within $t_j/4$ of its representative. Every ineligible pole is within maximum-norm distance $t_j/2$ of its corresponding centre. Thus outside the open interiors of these squares every pole within $r/32$ has a forest for its graph.
+
+Use Proposition~\ref{dp:cover} for all missing pairs at all nominal poles, merging touching additional squares by adding half-sides. Let $U$ be $Q^{+1}$ outside the open interiors of the three families and the additional squares. As in \cite[\S9.5]{en}, for $y\in U$ a pole within $r/32$ supplies one forest containing every pair of coordinates above $c_*$ at each point of $U\cap B(y,r/4)$. Indeed the distance to the nominal pole is less than $r/3$. Thus at most two coordinates can exceed $c_*$ and
+\[
+                \max_i a_i\ge(1-3c_*)/2=\alpha+1/4000 .
+\]
+Triangulate with mesh below $r/128$ and oscillation of every coordinate below $2^{-12}$ per simplex. Assign a largest coordinate at each vertex and interpolate the corresponding basis vectors. This gives a piecewise linear map $q$ to the geometric realization of $K_5$. Its positive coordinates satisfy the exclusion of Lemma~\ref{dp:exclude}. On every $U\cap B(y,r/4)$ the image lies in a single forest.
+
+\section{Growth with local counts}\label{dp:ann}
+
+\subsection{The topological comparison}
+For clarity we recall the growth argument from \cite[\S\S10.1--10.2]{en}. A boundary word in $K_5$ is read after cancelling pauses and reversals, including at the cyclic cut. The filling and crossing lemmas of \cite[\S9.6]{pl} assert that a square admits a piecewise linear filling if and only if the cyclic reduction is empty, and that an edge of a nonempty cyclic reduction gives a path in its midpoint fibre across a mapped annulus. Such a word contains a simple cycle.
+
+Use the order of contact resolution in \cite[\S9.7.1]{pl}, merging touching squares by adding their half-sides. The enclosing centre is the weighted mean of the two centres with their half-sides as weights. Resolve all contacts of additional squares, absorbing them into ordered squares whenever they meet. Record and set aside any surviving additional squares. Process the ordered families in the order $3,2,1$. Before family $j$ begins, the total possible increment to its half-sides is at most
+\[
+                  R_v+\sum_{k>j}D_k\le 2D_{j+1}<t_j .
+\]
+Here and in this sum there are only three ordered families. Enlarge to half-side $2t_j$ and start with weight one. Increase time $s$ up to $D_j/N_j$, with half-side $ks$ at weight $k$. At contact add weights of active squares or retire an active square into an obstacle of index less than $j$. Resolve contacts involving active squares before advancing time and at the two endpoints. Contacts among obstacles can wait until their own stages. Record and set aside the surviving active squares at the terminal time. Each weight contributes at most $D_j/N_j$ to the final sum of increments and surviving half-sides, proving the bound $D_j$ used above. A surviving terminal square contains the centres of all its original members and has half-side at most $D_j$. Its weight is therefore at most $n_j$.
+
+The final recorded squares have total half-side less than $1/32$. Choose a rectangle containing $Q$ inside $Q^{+1}$ with side lines missing the recorded squares. The histories are contained in their respective terminal squares. Work inside this rectangle. Surviving additional squares have diameter less than $r/4$, so their boundaries map to forests and they can be filled first. Later fillings can replace earlier ones in their interiors. Charge to a set $A_0$ the annulus of half-width $\sqrt2 s$ about the unit circle at the centre of each completed square of half-side $s$, of area at most $20s$. At each point of the extended map a positive coordinate excludes its label at unit neighbours outside $N\cup A_0$.
+
+Make the comparisons within a family before charging its fillings. At the times
+\[
+          s_i=\rho_j\Lambda^i\qquad (0\le i\le1+\log n_j)
+\]
+we claim that each predecessor of a surviving terminal square with nonempty cyclic reduction has weight at least $2^i$. These times are in the growth interval and the last is $D_j/N_j$. The induction starts with weight one. A nontrivial boundary of weight $k$ at $s_{i+1}$ has disjoint predecessors at $s_i$ in its strict interior, of total weight $k$. The intervening region carries the map, since each other active square at the earlier time has been absorbed or is part of a different square disjoint from the one under consideration. At least one predecessor is nontrivial, since otherwise all of them could be filled. Two nontrivial predecessors give the desired estimate, as does one of weight at most $k/2$.
+
+Suppose there is a unique nontrivial predecessor of weight $k_0>k/2$. Translate its centre to the origin and put $\rho=ks_{i+1}/2$. The outer square contains the concentric square of half-side $\rho$, since the growth speed from the predecessor is at least $k_0$ and each merger preserves the entire square. We have $\rho_j\le\rho\le D_j$ and the inner radius is at most $2\sqrt2\rho/\Lambda<2^{-20}\rho$. Fill the other predecessors temporarily. Their centres $c_i$ and half-sides $d_i$ satisfy
+\begin{equation}\label{dp:temp}
+        |c_i|\le4\sqrt2\rho,\qquad
+          \sum_i d_i<\rho/\Lambda,\qquad \#\{i\}\le n_j .
+\end{equation}
+Their additional annuli may be taken to have half-width $2d_i$. The inner boundary word remains nontrivial on the concentric outer boundary by the annulus comparison. The crossing lemma gives one path for each edge of a simple cycle in the reduction. Each path excludes both incident labels at unit neighbours off the three exceptions $N$, $A_0$ and these temporary annuli. We show such paths are impossible.
+
+\subsection{Moving the tests}
+In each depth-$v_0$ cell choose the most frequent label of $f$ off $N$ and call this new colouring $F^*$. Its chosen mass exceeds $1/160$ of the cell and \cite[(B6)]{pl} gives
+\[
+            \mathcal E(F^*)\le160^2(50\epsilon+M\sqrt{d_{v_0}})<Y^{-7}.
+\]
+Let $E_0$ consist of initial cells at least a fraction $1/256$ covered by $A_0$. Outside $E_0$ every point has a representative in its own cell off $N\cup A_0$ with its chosen label. Set
+\begin{equation}\label{dp:bands}
+ \begin{aligned}
+ t&=7\rho/8,\qquad \gamma_a=2^{-13},&
+       \delta_a&=\gamma_a\rho/2,\qquad \lambda_a=\delta_a/16,\\
+ b&=2^{-80}\delta_a^2/(n_j+1),&
+      A_b&=\pi b^2,\qquad u_b=2^{-17} A_b .
+ \end{aligned}
+\end{equation}
+We have $\nu b\le175014<A$ and $2D_{j+1}\le2^{-240}b$ by \eqref{dp:growth}. On any disk of radius $b$ the area of $E_0$ is below $2^{-100}A_b$. Indeed the initial cells meeting it stay inside the concentric disk of radius $2b$, on which a charged annulus for half-side $s$ costs at most $64sb$. Apply the factor $256$ and the prior bound $2D_{j+1}$.
+
+All the finite configurations and motions below stay inside $D$ since the comparison origin lies in $Q^{+1}$ before translation. We use the motions in \cite[\S10.3]{en}. Rotate through an angle uniform in $[-2^{-60}b,2^{-60}b]$ about a fixed pivot, and integrate translations in area on a disk of radius $b$ or a subset. Any fixed unit edge costs at most $2^{60}\pi\mathcal E(F^*)/b<2^{-100}A_b$ in average area of conflicts. This follows by translating to the first endpoint and enlarging the angular integral to a turn. For points within eight of the pivot any error area on a translation disk increases by at most $2^{-50}A_b$ on the shifted disk by the boundary strip bound.
+
+On each crossing path take a point $tv_i$ of norm $t$, $v_i$ unit. At angular distance at least $3\gamma_a/2$ from the perpendicular line, the absolute scalar product with $v_i$ exceeds $1.4\gamma_a$. For radial offsets in $[\delta_a,2\delta_a]$ on the outer side of the unit circle, a positive sign excludes both edge labels wherever the path exclusions hold. A negative sign does the same on the inner side. Indeed $2^{-20}\rho<\delta_a/2$ and
+\[
+         4\delta_a+4\delta_a^2+t^2<2.8(1-2\delta_a)t\gamma_a
+\]
+give opposite comparisons with distance one at the inner endpoint and at $tv_i$.
+
+Mark the perpendicular lines modulo $\kappa$, joining across successive gaps of length at most $4\gamma_a$ and extending each cluster at both ends by $3\gamma_a/2$. With $h$ edges and $g_0$ clusters the marked length per period is at most $(4h-g_0)\gamma_a$. Indeed there are at most $h-g_0$ joined intervals and the extensions add $3g_0\gamma_a$. Even after trimming each surviving gap by $\gamma_a/4$ at both ends the omitted length is at most $4h\gamma_a$. The gaps before trimming have length greater than $\gamma_a$. Over a gap use the six positions given by consecutive $\kappa$-shifts and their two bands. The lists of labels allowed on the bands are obtained by the sign exclusions. Antipodal positions exchange the lists.
+
+A centre $q$ is safe if $\big||q-c_i|-1\big|>2d_i+2b$ for every temporary predecessor. The sum of the forbidden half-widths satisfies
+\begin{equation}\label{dp:annwidth}
+ L=\sum_i(2d_i+2b)\le2\rho/\Lambda+2n_j b<0.126\lambda_a .
+\end{equation}
+Use central disks of radius $b$ at safe centres of absolute radial offset in $[5\delta_a/4,7\delta_a/4]$, trimmed in angle by $40\delta_a$ at both ends. Translations, small rotations and passage to representatives together cost less than $(1+8\cdot2^{-60}+1/4)b$. Hence the lists hold for $F^*$ off $E_0$ on these disks, also after the motions.
+
+At a fixed angle a safe central radius exists. One can also choose a safe unit neighbour of a prescribed centre in an adjacent band, with an additional trim of $20\delta_a$. Indeed for radii within $2\delta_a$ of one the angle
+\[
+       \arccos\frac{r_1^2+r_2^2-1}{2r_1r_2}
+\]
+differs from $\kappa$ by less than $20\delta_a$. Finally if a test vertex $z$ is a sum of two unit vectors and
+\begin{equation}\label{dp:testrange}
+                        2^{-16}\le |z|\le 2-2^{-16},
+\end{equation}
+a summand at least $\gamma_a/4$ inside its gap can be moved to a safe central radius on its band while remaining at unit distance from $z$. For this use the same cosine formula with $r_2=|z|$. At $r_1=1$ the sine is greater than $2^{-9}$ and the absolute derivative of the cosine is at most $2^{18}$ near one, for $|r_1-1|\le2\delta_a$. Thus the angle changes by less than $2^{30}\cdot 2\delta_a<\gamma_a/8$. For all three choices of a point $p(r_1)$ its speed is at most $2^{30}$ and its radial speed is one. Since $|c_i|\le4\sqrt2\rho$ and $\rho\le2^{-64}$, the derivative of $|p-c_i|$ exceeds $1/2$. The forbidden radii have total length at most $4L<\delta_a/2$.
+
+Say a disk represents label $i$ with error $u'$ when the area off $E_0$ bearing that label is at least $A_b-u'$. A singleton list represents its label with error at most $u_b$. A represented unit neighbour of error $u'$ bounds the area of its label in the target disk by $u'+(2^{-50}+2^{-100})A_b$, by rotating about the target and translating. Thus in a two-element list this forces the other label with error at most $u'+u_b$. Propagation from one band to the next costs an extra trim of $20\delta_a$.
+
+\subsection{The binary bands}
+For adjacent bands with the same two-element list on an interval of length at least $\gamma_a$, all safe central disks of either band represent one constant choice with error at most $25u_b$, and the two choices are opposite. We prove the reach estimate for the larger forbidden widths in \eqref{dp:annwidth} and give the remaining details of the argument of \cite[\S10.5]{en}.
+
+Enlarge the central ranges to angular trim $32\delta_a$ and absolute offsets in $[6\delta_a/5,9\delta_a/5]$. From $q$ in the first enlarged range let $E(q)$ be the unit direction reaching the middle radius of the adjacent band on the chosen branch, and $F(q)$ its counterclockwise quarter turn. Temporarily write $\lambda=\lambda_a$. In coordinates $E(q),F(q)$ we claim that every displacement
+\begin{equation}\label{dp:reach}
+                       |x|\le0.2\lambda^2,\qquad |z|\le0.36\lambda
+\end{equation}
+can be obtained by four unit edges with three safe intermediate centres alternating between the bands. Safety of the endpoints is required separately. Write $B_0(v)=\sqrt{1-v^2}-1$. Take $y$ uniform in $[1.25\lambda,2.25\lambda]$ and independently $s$ uniform in $[-\lambda,\lambda]$. Use the centres
+\[
+ \big(1+B_0(s),s\big),\quad
+ \big(B_0(s)-B_0(s-y),y\big),\quad
+ \big(x+1+B_0(v-z),v\big)
+\]
+relative to $q$, where
+\[
+             B_0(s)-B_0(s-y)+B_0(v-y)-B_0(v-z)=x .
+\]
+This makes all four edges unit. For arguments of magnitude at most $5\lambda$ we have $|B_0'(w)|\le1.01|w|$ and $1\le-B_0''\le1.01$. At $v=s$ the error is at most $(0.2+1.01\cdot1.36\cdot0.36)\lambda^2<0.7\lambda^2$. On $|v-s|\le\lambda$ the derivative in $v$ lies in $[y-z,1.01(y-z)]$ and is at least $0.89\lambda$. Thus there is a unique solution in this range. The negative derivative in $s$ lies in $[y,1.01y]$, whence
+\[
+                      3/4<\partial v/\partial s<3/2 .
+\]
+All three centres are within $5\lambda/2$ of their reference points $q+E(q),q,q+E(q)$. Since $5\lambda/2+2b<\delta_a/5$, the offsets remain in the prescribed bands, also at the representatives. The extra angular changes are below $\delta_a$, fitting the trim.
+
+The radial projections of $F(q)$ at $q,q+E(q)$ have magnitude above $0.85$, by the cosine formula at radii within $2\delta_a$ of one. Vary $s$ at fixed $y$ for the first centre, $y$ at fixed $s$ for the second and $v$ at fixed $y$ for the third. The $F(q)$-speeds are one and the $E(q)$-speeds at most $6\lambda$ in magnitude. The absolute derivatives of distance to each $c_i$ exceed $0.8$ by \eqref{dp:temp}, with constant sign on each parameter interval. Consequently the three probabilities of failure cost at most
+\[
+         \left(\frac1{0.8}+\frac2{0.8}
+                        +\frac{4}{3\cdot0.8}\right)\frac L\lambda
+                            <6L/\lambda<1 .
+\]
+This proves the claim.
+
+At a safe $q$ in the enlarged range take a path for each displacement $|h|\le2b$. Rotate about $q$ and translate, retaining both endpoints in the disk about $q$. If they are off $E_0$ and have different labels, some intermediate point lies in $E_0$ or some edge is monochromatic, since otherwise the binary list alternates. The average area of such starts is below $3u_b$. Integrate the endpoint inequality over $h$ and at each angle change variables by the rotation of $h$. This gives at most $12A_bu_b$ for the measure of pairs of different labels off $E_0$ in the disk squared. No choice of paths is integrated. Since more than half the disk is outside $E_0$, a represented label exists with error at most $25u_b$. Two safe centres in the enlarged range satisfying \eqref{dp:reach} must agree in their represented label, since the two errors, intermediate exceptions, rotation strip and four edges cost less than $53u_b$ under the same motion.
+
+Join arbitrary safe central centres by a curve in the central ranges ignoring safety. Subdivide with steps of length at most $b$. Replace each interior point $q$ by a safe $p=q+sF(q)$ with $|s|\le0.17\lambda$, keeping both endpoints. This is possible since $2L/0.8<0.34\lambda$ by the radial projection bound. The new points are in the enlarged ranges. Both direction functions are $3$-Lipschitz locally at these distances. Indeed the angle of $E(q)$ is the argument of $q$ plus or minus the inverse cosine of $(r_*^2-|q|^2-1)/(2|q|)$ for the chosen middle radius $r_*$, and differentiation on $0.999\le |q|,r_*\le1.001$ gives the stated bound. Consecutive new points satisfy
+\[
+  |p'-p|\le b+0.34\lambda<0.36\lambda,\qquad
+  |(p'-p)\cdot E(p)|\le b+3\cdot0.17\lambda(b+0.34\lambda)<0.2\lambda^2 ,
+\]
+by subtracting $F(p)$ in both perturbation terms. Thus all choices agree. Reversing the angular branch gives the same assertion on the other band. A safe unit neighbour then forces opposite choices.
+
+\subsection{The finite configurations}
+A represented choice on a band means that all its safe central disks represent that label with error at most $30u_b$, with default trim $100\delta_a$. For a test vertex $z$ satisfying \eqref{dp:testrange}, each represented summand at least $\gamma_a/4$ inside its gap gives an available unit neighbour of that label. Choose the neighbours before rotating about the annulus centre and translating. As in \cite[\S10.6]{en}, at most 21 points, including neighbours, are used in a test. Each requested choice costs at most $30u_b+2^{-50}A_b$ and each vertex exception or possible edge conflict costs at most $2^{-100}A_b$. The total is below $1000u_b<A_b$. Hence a common motion realizes all the exclusions and a proper colouring of the test.
+
+\subsubsection{Triangles}
+At each position the majority sign gives a band with the same list of the two outside labels. The choices alternate by the binary-band argument. The first choice reverses upon translation of the base angle by $\kappa$. At an isolated residue $\beta$ it continues across the mark. Indeed over $[\beta-5\gamma_a/2,\beta+5\gamma_a/2]$ only two antipodal positions can lose a margin, since the other residues are farther than $4\gamma_a$ from $\beta$. Use two consecutive unaffected positions on that interval. Its overlap with each adjacent gap has length at least $\gamma_a$ before trimming. A common safe disk gives agreement on both sides. There must therefore be a cluster of at least two residues, necessarily unique. Taking $\theta_*$ at its midpoint, the choices on the gaps alternate in the sectors bounded by $\theta_*+j\kappa$.
+
+Use the Moser spindle on the complex points
+\[
+ p_\pm=(\sqrt{11}\pm\mathrm i)/2,\qquad
+ V=\{0,p_+,p_-\}\cup
+   \{p/2\pm\mathrm i p/(2\sqrt3):p=p_+,p_-\}.
+\]
+The two added points per tip are one apart and at distance one from both that tip and $0$. Three colours would force the tips to agree, though they too are one apart. In the placement argument of \cite[(I11)]{pl} take
+\[
+  z=\frac{-1285+191\mathrm i}{1000}
+               +\frac{1000+321\mathrm i}{1000-321\mathrm i}\,v,\qquad v\in V.
+\]
+Putting $d=|z|^2$ gives, for all seven vertices,
+\begin{equation}\label{dp:spin}
+ \frac1{16}<d<3,\qquad
+ (1-d/4)(d-1)^2-\frac{(\operatorname{Im}z^3)^2}{d^3}>\frac1{64}.
+\end{equation}
+For explicit arithmetic, enclose $\sqrt3,\sqrt{11}$ between consecutive multiples of $10^{-12}$ by taking their lower numerators $1732050807568,3316624790355$. Substituting $z=x+\mathrm i y$ and $\operatorname{Im}z^3=y(3x^2-y^2)$ in interval arithmetic gives $0.09<d<2.73$ and the second expression above $0.016$ in all cases. For $\phi=\arg z$, $a=\arccos(\sqrt d/2)$ the product of the sines of $3(\phi\pm a)$ is the negative of this expression. Thus the two unit summands have opposite sector parities and lie farther than $1/192$ from the boundaries $j\kappa$.
+
+Rotate by $\theta_*+\beta'$ with $|\beta'|<1/250$. The main mark has length at most $11\gamma_a$ and $1/192-1/250>(11/2+1/4)\gamma_a$. The one possible isolated mark with the extra trim excludes at most $3.5\gamma_a$ of shifts per summand. Since $14\cdot3.5\gamma_a<2/250$, a common shift works. The finite test excludes both outside labels at every vertex, a contradiction.
+
+\subsubsection{Four-cycles}
+We recall the sign classification of \cite[\S10.7.2]{en}. Name the cycle $0,1,2,3$ and its diagonals $U=\{0,2\},V=\{1,3\}$. A split position, with two successive signs of each kind, has lists $\{X,i\},\{X,i+2\}$, where $X$ is the outside colour. All other positions have a singleton $X$ on at least one band. A diagonal is represented if both its labels are represented, possibly on different bands. Two adjacent splits of one type have matching binary lists. The opposite choices on matching bands, together with exclusion of adjacent $X$ choices, make one represent its diagonal and the other $X$ twice. Any $X$ choice forces a neighbouring split to represent its diagonal. Adjacent positions cannot represent the same diagonal. These deductions require trims at most $60\delta_a$ and errors at most $26u_b$.
+
+Thus on a gap we have either a permutation of $X,U,V$ repeated twice, or all positions split with one parity of positions representing their diagonals. For a constant diagonal type there is full alternation with $X$. Indeed if some position is nonsplit, its antipode is also nonsplit and the four neighbours split, with different types where adjacent. Otherwise the types have period three. If both types occur, two antipodal adjacent pairs of equal type give two $X$ choices. When these choices are antipodal one gets the permutation, and otherwise their common parity gives the diagonal choices on the other parity. These descriptions commute with a shift of the positions.
+
+Let $w=0.15$ and call a gap long when its length is at least $w$. Suppose one diagonal is never specified on a long gap. Then all such gaps have full alternation of the other diagonal and $X$. Retain the long gaps trimmed by $\gamma_a/4$ at each end. If their number is $g$, the omission per period is at most $(4-g)w+16\gamma_a$, including the short gaps. In particular $g\ge1$. Put $\lambda_*=\arccos(5/6)$ and $\Delta=2\lambda_*-\kappa$. The cosine series gives $0.585<\lambda_*<0.586$ and hence $0<\Delta<0.126$, using $3.14<\pi<22/7$. We can choose $\theta$ with $[\theta,\theta+\Delta]$ in one retained gap and $\theta+\lambda_*$ retained, since
+\[
+          2(4-g)w+32\gamma_a+g\Delta<\kappa\qquad(1\le g\le4).
+\]
+The value at $\theta+2\lambda_*$ is opposite to that at $\theta$. One of the two steps of length $\lambda_*$ preserves the value. Writing $\varphi$ for its start, the three points
+\[
+    e(\varphi+2j\kappa)+e(\varphi+\lambda_*+\pi+2j\kappa)
+                                           \qquad(j=0,1,2)
+\]
+have norm $1/\sqrt3$ and form a unit equilateral triangle. The shift by $\pi$ interchanges the two values, so the test excludes $X$ and both labels of the other diagonal at every vertex, an impossibility.
+
+Suppose both diagonals are specified on long gaps. Compare descriptions at base angles in the gaps trimmed by $\gamma_a/4$ whose distance is less than $\zeta_a=0.002$. We claim that equal diagonals cannot be represented in neighbouring positions of these two descriptions. In one gap this holds already. For different gaps let $e,f$ be the two representing unit vectors, so $W=e-f$ satisfies $\big||W|-1\big|\le\zeta_a$. Modulo $\kappa$ the argument of $W$ is the midpoint of the two lifted base angles, by the half-angle formula. As there is a mark between these angles, all three directions are within $\zeta_a$ modulo $\kappa$ of the marked set.
+
+Choose a representing interval on a long gap for the other diagonal and let $\phi$ be the direction at its midpoint. Its distance from each of $\pm e,\pm f,\pm W/|W|$ is at least $w/2-\zeta_a=0.073$. Take
+\[
+       a_0=e(\phi-v/2),\qquad a_1=e(\phi+v/2),\qquad s=2\sin(v/2),
+\]
+where $e(\cdot)$ denotes the unit parametrization. Then
+\[
+       |W+a_0-a_1|^2-1=|W|^2-1-2s\,W\cdot e'(\phi)+s^2 .
+\]
+At $s=\pm1/20$ the signs are opposite since
+\[
+        2(1-\zeta_a)\sin(0.073)/20-1/400
+                                  >2\zeta_a+\zeta_a^2 .
+\]
+A zero thus exists with $|v/2|<0.026$. Both directions still meet the trim and the two sums $e+a_0,f+a_1$ satisfy \eqref{dp:testrange}, since their summands are separated from parallelism and antiparallelism by at least $0.047$. The test forces both ends of a unit edge to have colour $X$, proving the claim.
+
+It follows, as in \cite[\S10.7.2]{en}, that a permutation forces itself at any such neighbouring base angle. Each of its $X$ positions has neighbours of both diagonal types, excluding a parity selection and fixing the $X$ positions of another permutation. The remaining positions are fixed by adjacency. Two parity selections cannot have opposite parities. Otherwise the six selected places alternate between the two descriptions, forcing all three selected in one to have one type and the three in the other to have the other type. At each place modulo three the split type thus changes, requiring two sign changes. The three comparison intervals shifted by $0,\kappa,2\kappa$ are disjoint modulo $\pi$, so this requires six zeros counted with multiplicity and there are only four perpendicular lines.
+
+The omitted length per period for the trimmed gaps is at most $16\gamma_a<\zeta_a$. Consequently one can join a retained angle to its shift by $\kappa$ by a finite chain of retained angles with steps below $\zeta_a$. Indeed each complementary interval is shorter than $\zeta_a$ and there are only finitely many. The permutation would agree with its shift by one place, or a parity would agree with its opposite. Both are impossible.
+
+\subsubsection{Pentagons}
+The argument of \cite[\S10.7.3]{en} applies with the same trims and errors. The nonempty lists require two consecutive positive and two consecutive negative signs, giving runs of lengths two and three. In cyclic numbering modulo five the lists at position $j$ are $\{s_j\}$ and $\{s_j-2,s_j+2\}$, where $s_j$ is between the edges of the shorter run. The three singleton values repeat and adjacent ones differ. If the three are not consecutive on the pentagon, one has both other values at cyclic distance two, exhausting its pair list. Otherwise call them $0,1,2$. The pair at $0$ is forced to $3$ by $2$, and the pair at $2$ to $4$ by $0$. Thus the pair at $1$ is exhausted. The successive trims are $40\delta_a,60\delta_a,80\delta_a$ and an exhausted disk would have area at most $4u_b+(2\cdot2^{-50}+3\cdot2^{-100})A_b<5u_b$.
+
+\subsection{Completion of the map}
+This proves the weight induction. A nontrivial final boundary in family $j$ would have weight at least $2n_j$, contradicting the local count. Fill all surviving squares of the family, charge their annuli and continue. Upon completion,
+\[
+        |E_0|\le256\cdot20(R_v+D_1+D_2+D_3)<2^{-51}.
+\]
+Use a uniform rotation and translation in a disk of radius $1/64$ or $1/10$ as in \cite[\S10.8]{en}. The integrated cost of exceptions and conflicts in either test is at most
+\[
+             100585\cdot2^{-51}+2^{34}Y^{-7}<\pi/4096.
+\]
+If a component of an edge-midpoint fibre contains points $x_0,x_1$ at distance at least $1.95$, place the spindle in the disk of radius $0.91$ about $x_0$ as in \cite[\S7.3]{sh}. A motion of the first kind gives proper labels off $E_0$. At every representative the distances from $x_0,x_1$ straddle one, since the moved vertices lie within $0.93$ of the first and farther than $1.02$ from the second. A polygonal path between the two points in the fibre excludes its two labels at every representative. This three-colours the spindle, a contradiction.
+
+Restricting the completed map to $Q$, apply \cite[Lemma~14]{pl}. One label is excluded off $N\cup A_0$ throughout $[-1900,1900]^2$. The graph of \cite[Lemma~15]{pl} has at most $100585$ vertices in a disk of radius nine and cannot be four-coloured. A motion of the second kind gives proper labels off $E_0$ with representatives inside the exclusion square. This contradiction proves the integral bound in Theorem~\ref{dp:main}.
+
+\section{An integer test on a box}\label{dp:box}
+
+We give an alternative to the test on the half-line. It uses
+integer weights indexed by displacements, with no identification
+of opposite faces. In the plane we will compute an individual
+weight without generating a list of directions.
+
+\subsection{The test in arbitrary dimension}
+
+Let $d\ge2$, $k\ge1$ and $u\ge1$ be integers, independent of
+the constants of Theorem~\ref{dp:main}. Set
+\[
+ p=2^{\lceil\log(2^{24}du^2)\rceil},\qquad
+ T=\lceil128\sqrt d\,u\rceil,\qquad N=pT,\qquad
+ D_0=1024u(2p+1)^d .
+\]
+Write $\mu_k$ for the infimum of the probabilities of agreement
+at a uniform unit displacement in periodic grid colourings of
+$\mathbb R^d$ with $k$ labels. We use the convention of
+\cite[\S1]{rf}, with arbitrary positive integral period and
+reciprocal integral mesh, both common to all coordinates.
+
+Use integers $p<h\le N$, $1\le D'\le D_0$. Take the set of sites
+$I_h=\{0,\ldots,h-1\}^d$ and the set of displacements
+\[
+ \mathcal W=\{w\in[-p,p]^d\cap\mathbb Z^d:
+                            \big||w|-p\big|\le\sqrt d\}.
+\]
+Thus $0\notin\mathcal W$. Take integers $m_w=m_{-w}\ge0$ of sum
+at most $D'$ and write
+\begin{equation}\label{dp:inttest}
+ L_k(h,m,D')=\min_{c:I_h\to[k]}
+    \frac{1}{D'h^d}\sum_{w\in\mathcal W}m_w
+       \sum_{x\in I_h:\ x+w\in I_h}1_{c(x)=c(x+w)} .
+\end{equation}
+Only the integer table of weights and one test on labellings
+are required. In particular the pair count at the boundary is
+the actual count in the box.
+
+\begin{theorem}\label{dp:integer}
+For all the data above,
+\[
+ L_k(h,m,D')\le\mu_k+\frac1{2048u}.
+\]
+There is a single choice with $h=N$, $D'=D_0$ satisfying
+\[
+ L_k(N,m,D_0)\ge\mu_k-\frac{11}{1024u}\qquad(k\ge1).
+\]
+If any choice satisfies
+\begin{equation}\label{dp:cut}
+                         L_k(h,m,D')\ge\frac{253}{256u},
+\end{equation}
+there is an induced unit-distance graph of chromatic number
+$k+1$ in $\mathbb R^d$. There is also a simple graph of unit pairs
+of maximum degree at most $2u\lceil\log\max(4,k)\rceil$ for which
+every $k$-colouring makes more than a proportion $1/(16u)$ of
+the edges monochromatic. With
+\[
+ B=2^{64}d^2u^4,\qquad Z=2^{41}B^4\lceil\log B\rceil^2 ,
+\]
+each has order at most $2^{2^Z}$, in a real multiquadratic field
+of degree at most $2^Z$. The last $d-2$ coordinates are dyadic.
+The individual degrees, heights and isolating data have the
+bounds of \cite[Theorem~1]{rf}.
+\end{theorem}
+
+\begin{proof}
+Fix a periodic table. Rotate the sites $x/p$ uniformly together
+and translate uniformly modulo its periods. The probability of
+equal labels for a pair of length $r$ differs from its value at
+length one by at most $2\sqrt{|r-1|}$ for $1/2\le r\le2$.
+Indeed the finite Fourier approximations of \cite[\S3]{rg},
+using the coordinate vectors for the labels, are convex
+combinations of cosines with a uniform error tending to zero.
+The coefficients are squared norms and sum to one by Parseval.
+Rotation gives the multipliers $\Omega_d(rt)$,
+and \cite[(30)]{rg} gives the asserted modulus.
+For our displacements it costs at most
+\[
+             2\sqrt{\sqrt d/p}\le 1/(2048u).
+\]
+All weights are nonnegative and the total weight of counted
+pairs is at most one. Taking the infimum gives the upper bound.
+
+For the other direction, use the rational symmetric law $\lambda$
+of \cite[\S9.1]{rf} on $(\mathbb Z/N\mathbb Z)^d$. Its support,
+taken in $[-p,p]^d$, belongs to $\mathcal W$, since each
+coordinate is rounded by at most one lattice unit. The change
+to rational weights uses only the original support. Write
+$Q_\lambda(c)$ for the mean cost on the torus, with the site
+chosen uniformly and the displacement of law $\lambda$. For
+every periodic table on this grid,
+\begin{equation}\label{dp:ll}
+               Q_\lambda(c)\ge\mu_k-\frac3{1024u}.
+\end{equation}
+The polynomial quadrature of \cite[\S7.2]{rf} costs at most
+$1/(512u)$, and symmetrization preserves the mean cost. The
+rational rounding costs at most $1/(1024u)$, since the sum of
+absolute differences is at most $1/(512u)$, the masses on the
+two sides sum to one and the test has values in $[0,1]$.
+
+Put $m_w=D_0\lambda(w)$. These are integers. A step from a
+uniform site of $I_N$ leaves it with probability at most
+$\sum_i|w_i|/N$. For the unrounded law of the lattice step
+before rationalization, the mean of this bound is at most
+$\sqrt d/T$. Indeed, conditional on a spherical node $y$, the step
+$\lfloor py+a\rfloor$ with uniform $a\in[0,1)^d$ has coordinate
+means $py_i$ and each coordinate has constant weak sign.
+Apply the quadrature estimate first, omit the steps leaving
+$I_N$ at cost at most $1/(128u)$, and then rationalize the
+weights on this restricted cost, still in $[0,1]$. This order
+of operations gives the lower bound claimed for the box.
+
+Finally \eqref{dp:cut} implies $\mu_k\ge2023/(2048u)$ by
+the upper bound. Thus \eqref{dp:ll} gives
+\[
+ Q_\lambda(c)\ge\frac{2017}{2048u}>\frac{63}{64u}
+\]
+on every table. Now apply \cite[Proposition~14]{rf} with
+the specified $d,k,u$. This last application uses the fixed
+law $\lambda$ of that paper even when the input weights are
+different.
+\end{proof}
+
+In particular $\mu_k\ge1/u$ suffices to pass \eqref{dp:cut},
+since $1-11/1024>253/256$. One can find weights by bounded
+integer search. For $h=N$ and $D'=D_0$ there are at most
+$(1+D_0)^{(2p+1)^d}$ arrays before imposing symmetry and the
+mass bound, and at most $k^{N^d}$ labellings per array.
+The upper estimate in the theorem also works for any
+nonnegative weights of total mass at most one on pairs at
+these lengths, without the displacement symmetry.
+
+\subsection{The Fourier identity}
+
+A passing test can also be written with one configuration and
+one map in the finite Fourier notation of \cite[\S9.2]{rf}.
+Put $M'=\sum_w m_w>0$ and $\lambda'(w)=m_w/M'$. For each
+$w$ there are $b_w=\prod_i(h-|w_i|)$ possible first sites.
+Give every ordered pair $x,x+w$ the matrix
+\[
+ S_{x,x+w}=\frac{m_w}{M'h^d}
+        \left(1+(h^d-b_w)1_{x=x_w}\right)I_k,\qquad
+                    (x_w)_i=\max(0,-w_i).
+\]
+All unspecified matrices are zero. Since $x_w+w=x_{-w}$,
+the two orders give transposed matrices. With constant term
+$-253/(256u)$ the local inequality follows from
+\eqref{dp:cut}, by nonnegativity and $M'\le D'$. For the map
+use the inclusion modulo $N$. For every character $\psi$,
+\[
+       \sum_{x,y} S_{xy}\Re\psi(y-x)
+             =\sum_w\lambda'(w)\Re\psi(w)\,I_k.
+\]
+Consequently the symbol for the cost $\lambda'$ is identically
+zero with unit coefficient one and diagonal correction zero.
+For $m_w=D_0\lambda(w)$ this gives the certificate directly
+for $\lambda$. For arbitrary weights the change from the
+input to the required law in Theorem~\ref{dp:integer} uses
+the radial modulus. The identity alone would give a bound only
+for the law $\lambda'$.
+
+\subsection{Individual weights in the plane}
+
+\begin{corollary}\label{dp:lookup}
+For the five-colour problem and $u$ of Theorem~\ref{dp:main} take
+\[
+   p=2^{25}u^2,\qquad h=8192p,\qquad D'=2^{22}pu .
+\]
+There are weights satisfying \eqref{dp:cut} on $2^{76}u^4$
+sites. For every labelling the sum in \eqref{dp:inttest} before
+minimization exceeds $(1-29\cdot 2^{-20})/u$. There are fewer than $38p$ nonzero displacements.
+Each integer weight is at most $2^{23}u$ and can be
+computed separately in a number of bit operations polynomial
+in $\log(2u)$. The ordered site matrices above have a common
+denominator at most $2^{123}u^7$.
+\end{corollary}
+
+\begin{proof}
+Clearly $h\le N$ and $D'\le D_0$. For $w\in\mathcal W$ let
+\[
+ \pi_w=\int (1-|p\cos t-w_1|)_+
+                 (1-|p\sin t-w_2|)_+\,d\omega(t).
+\]
+These are the masses obtained by rounding a uniform direction
+with a uniform shift within a cell. All displacements of positive
+mass belong to $\mathcal W$. Regard a labelling of $I_h$ as a
+colouring of $D$ by the half-open squares of side $1/p$. Its
+energy divided by $|D|$ is exactly the expression minimized in
+\eqref{dp:inttest}, with $m_w/D'$ replaced by $\pi_w$, since
+the fractional part of the first point in its cell is uniform.
+In particular the cost is greater than $1/u$ for every such
+labelling.
+
+The unit squares about the lattice points in $\mathcal W$ have
+disjoint interiors and lie between the circles of radii $p-3$
+and $p+3$. Thus $|\mathcal W|\le12\pi p<38p$. The directions
+contributing to $\pi_w$ meet the disk of radius $\sqrt2/p$
+about $w/p$. The chord bound gives $\pi_w\le2/p$.
+Compute a rational $b$ to within $1/(4D')$ of $\pi_w$, using
+the same calculation for $w$ and $-w$, and take
+\begin{equation}\label{dp:lookupvalue}
+                m_w=\max(0,\lfloor D'b\rfloor-1).
+\end{equation}
+Then $0\le m_w\le D'\pi_w$ and $0\le\pi_w-m_w/D'< 3/D'$.
+The total loss is less than $114p/D'<29\cdot 2^{-20}/u$. This proves
+\eqref{dp:cut} and the bounds on the coefficients and
+denominator, since $D'h^2=2^{123}u^7$.
+
+Here are details of a rational evaluation of $b$. Reflect to
+the first quadrant and use $a_i=|w_i|$. Each zero coordinate
+gives a factor of two. On $[0,\pi/2]$ split each tent into its
+two linear pieces on $[a_i-1,a_i]$ and $[a_i,a_i+1]$ in the
+corresponding scaled coordinate, clipping at $0,p$. With
+$v=\sin^2t$ the four intersections are intervals with rational
+endpoints, possibly empty or of length zero. On each nonempty
+interval the integrand is
+$(A+B\cos t)(C+F\sin t)$ with integer coefficients of
+modulus at most $p+1$. A primitive, evaluated at $t=\arcsin\sqrt v$,
+is
+\[
+ AC\arcsin\sqrt v+BC\sqrt v-AF\sqrt{1-v}
+                                  +\tfrac12 BFv .
+\]
+Sum its increments, include the reflection factors and divide
+by $2\pi$.
+
+For definiteness take $q$ least with $Q'=2^q\ge 2^{20}D'(p+1)^2$.
+Use square roots rounded down to multiples of $1/Q'$ and, for
+$0\le v\le1/2$, approximate the inverse sine by
+\[
+       \frac{\lfloor Q'\sqrt v\rfloor}{Q'}
+          \sum_{j=0}^{q-1}\frac{\binom{2j}{j}v^j}{4^j(2j+1)} .
+\]
+The series follows by integrating the binomial series for
+$(1-x^2)^{-1/2}$. The omitted sum is at most $2/Q'$ and
+the error from the square root at most $2/Q'$. Use six times
+the approximation at $v=1/4$ for $\pi$, and complementary
+angles when $v>1/2$. The resulting errors are at most $24/Q'$
+in $\pi$ and $16/Q'$ in the angles. The approximation to
+$\pi$ exceeds three. With at most eight evaluations of the
+primitive and a reflection factor at most four the error after
+division is at most $256(p+1)^2/Q'<1/(4D')$, using
+$\pi_w\le1$ for the change of denominator. All operations
+are on rationals with polynomial bit length, since
+$q=O(\log(2u))$ and each input endpoint has $O(q)$ bits.
+Integer square roots suffice for the rounded radicals.
+\end{proof}
+
+\section{The radial certificate and the graph}
+
+We finish the proof of Theorem~\ref{dp:main} with the same
+integers as in Corollary~\ref{dp:lookup}. Use the square $D$
+subdivided into cells of side $s=1/p$ and index these cells
+by $I_h$. Then
+\[
+               h=2^{38}u^2,\qquad
+               M\sqrt s=\epsilon/(4096\sqrt2).
+\]
+Take the centres as sites. Use the original pair counts,
+before the boundary adjustment in the Fourier identity.
+For each unordered pair $e$ of cells with index difference
+$w\in\mathcal W$, put
+\[
+                w_e=\frac{2m_w}{D'p^2},\qquad r_e=|w|/p.
+\]
+Use zero for all other pairs. Thus the sum of the weights
+on agreeing pairs exceeds $(1-29\cdot 2^{-20})\epsilon$ for
+every labelling. In particular $W=\sum_e w_e>0$.
+
+The true area of transitions in the two orders is $2\pi_w/p^2$,
+which dominates $w_e$. Thus
+\[
+   W\le\int (8192-|\cos t|)(8192-|\sin t|)\,d\omega(t)
+     =M(1-\beta_D),\qquad
+   \beta_D=\frac{4\cdot8192-1}{\pi M}>162\cdot2^{-20}.
+\]
+By the estimate of \cite[\S11]{en},
+\[
+       \sup_{t\ge0}\sum_e w_e|\Omega_2(r_e t)-\Omega_2(t)|
+                            <\tfrac34 M\sqrt s ,
+\]
+where $\Omega_2(t)=\int\cos(2\pi t\cos\theta)\,d\omega(\theta)$.
+Indeed $|r_e-1|\le\sqrt2 s$, and the mean absolute error in
+centre distance is at most $s/2+s^2\le33s/64$ on including
+external transitions. The bound there is
+$M\sqrt s((33/16)\sqrt s+\sqrt{11/20})<\tfrac34 M\sqrt s$.
+All errors were taken in absolute value, so the estimate applies
+after decreasing the weights.
+
+For the ordered pairs of \cite[Definition~1]{rg}, put
+$S_{CC'}=S_{C'C}=2w_e/5$ for the cells of $e$ and use zero
+diagonal. Set
+\[
+ \begin{aligned}
+ a&=4W/5,& A'&=W/5-(1-30\cdot2^{-20})\epsilon,\\
+ z&=120\cdot2^{-20}\epsilon,&g&=(1-150\cdot2^{-20})\epsilon .
+ \end{aligned}
+\]
+The local expression
+\[
+ A'+\sum_{C,C'} S_{CC'}\frac{5\,1_{c(C)=c(C')}-1}{4}
+\]
+is the agreeing weight minus $(1-30\cdot2^{-20})\epsilon$,
+hence exceeds $2^{-20}\epsilon$. We have $z-a/4+A'=-g$ and
+$z>\tfrac58 M\sqrt s$. Thus the radial expression
+\[
+ z+a\Omega_2(t)-\sum_{C,C'} S_{CC'}\Omega_2(|C-C'|t)
+\]
+exceeds $M\sqrt s/40$, with $|C-C'|$ denoting centre distance.
+For the finite mesh and tail test of \cite[\S1.2]{rg} use
+$\sigma=2^{-22}\epsilon$, increasing $z$ and decreasing $g$
+by $4\sigma$. The constant term then exceeds $2\sigma$ and
+lower enclosures of width $\sigma$ at the nodes give at least
+$3\sigma$. The normalized gap is
+\[
+       \frac{g-4\sigma}{W}\ge
+       \frac{1-151\cdot2^{-20}}{1-\beta_D}\frac{\epsilon}{M}
+                             >1/u .
+\]
+This proves Theorem~\ref{dp:main}.
+
+\begin{proof}[Proof of Corollary~\ref{dp:graph}]
+Apply Theorem~\ref{dp:integer} with Corollary~\ref{dp:lookup}.
+Alternatively, translating $D$ uniformly modulo the periods
+of a periodic table gives $\mu_5\ge1/u$. Indeed the integral
+on every translate exceeds $\epsilon$, while its mean is at
+most $M$ times the periodic agreement probability, by dropping
+the second endpoint restriction. One can then apply
+\cite[Theorem~1]{rf} directly. In either argument the parameters
+satisfy
+\[
+ \begin{aligned}
+  b&=\log(2^{66}u^4)=16748045198<2^{34},\\
+  \log Z&=41+4b+2\log b<66992180901<2^{36}.
+ \end{aligned}
+\]
+Thus $2^{2^Z}<2^{2^{2^{66992180901}}}$ and $2^Z<2^{2^{2^{36}}}$.
+The degree bound for the graph with selected edges is
+$2u\lceil\log 5\rceil=6u$. The induced graph is obtained
+separately, by completing unit edges and deleting vertices.
+For a description by a finite search use the boxes in
+\cite[\S8.4]{rf}. The common field bound concerns a single
+chosen box.
+\end{proof}
+
+
+\section{Arithmetic interpretation}
+The argument for finite rectangular data can be carried out in $\mathsf{ACA}_0$ as in \cite[\S12]{en}. The dyadic scales, the angular meshes, the levels in \eqref{dp:levels} and the certificate depth are fixed integers. In \eqref{dp:mark} all comparisons are on finite masses of cells. Positive masses can be recognized arithmetically and the entropy at a zero atom is defined to be zero. For the weak row test use the continuous row modulus from the strip estimate for each rectangular boundary, followed by sorting on a finite mesh as in Lemma~\ref{dp:packed}. The determinant tails in its proof give explicit truncation errors. The sample comparison may use continuous density cutoffs up to twice the stated threshold, as allowed in the expectation estimate.
+
+For the repeated words one can compare the scores $h_W$ by finite intervals. Use a mesh on which the oscillation is less than $0.0002$, evaluate within $0.0002$ and keep the required scores when their approximations are at most $0.2415$. The kept scores are below $0.242$ and each rejected word has a score greater than $0.241$. The calculation of \eqref{dp:repeat} remains strict. The six simultaneous shifts and the enlarged base intervals then use only finite unions of intervals. The raw error sets and maximal arc omissions can be taken as in \cite[\S12]{en}, using the primitive of the centred error indicator on the lifted turn. The corrections in \eqref{dp:corr} take place on branches with explicit derivative bounds. In the binary-band calculation the path choices disappear before integration of the endpoint inequality. All graph maps and cancellations are finite. As in \cite[\S12]{en}, finite histories record the outcomes of real comparisons including ties, with consistency checked arithmetically by evaluating the successive expressions relative to the input.
+
+
+In Section~\ref{dp:box}, membership in $\mathcal W$ is an
+integer comparison after squaring with the signs fixed.
+The search and all tests in \eqref{dp:inttest} are bounded
+uniformly in $d,k,u$. The estimates using $\mu_k$ can equivalently
+be stated for each periodic table or for tables approaching
+the infimum. Rotation of the finite list in that argument uses
+the finite cubatures and uniform errors of
+\cite[\S\S2.1, 3.1--3.3]{rg}. The construction and the character
+comparisons in \cite[\S\S8.4--8.5, 9.1]{rf} apply to these data.
+In particular the integer test and its graph conclusions have
+one proof in $\mathsf{ACA}_0$.
+\begin{thebibliography}{9}
+\bibitem{oa}
+OpenAI,
+\emph{The Euclidean plane is not five-colorable},
+\href{https://github.com/openai/math/tree/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026}{preprint}, September 2026.
+
+\bibitem{prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{pl}
+\emph{A quantitative obstruction to five-colourings of the Euclidean plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.0.0/plane.pdf}{companion paper}, 2026.
+
+\bibitem{op}
+\emph{Opposite directions and simultaneous scales in the five-colour problem},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/63f6a7be463e-opposite.pdf}{companion paper}, 2026.
+
+\bibitem{rg}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/d4cc89a5ff80-radicals.pdf}{companion paper}, 2026.
+
+\bibitem{sh}
+\emph{Averages over scales and the five-colour problem in the plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/f3ffcdc7ea70-shift.pdf}{companion paper}, 2026.
+
+\bibitem{en}
+\emph{Entropy and a finite obstruction to five-colourings of the plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/863ac11c6365-entropy.pdf}{companion paper}, 2026.
+
+\bibitem{rf}
+\emph{Reflection parity and the size of finite unit-distance graphs},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/c6021bdfed44-reflection.pdf}{companion paper}, 2026.
+\end{thebibliography}
+
+\end{document}

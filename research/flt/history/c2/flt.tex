@@ -1,0 +1,1301 @@
+% ===== preamble.tex =====
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.20in,textheight=8.91in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deep}{HTML}{16344E}
+\definecolor{accent}{HTML}{126658}
+\definecolor{soft}{HTML}{516170}
+\usepackage[unicode,colorlinks,linkcolor=deep,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{bookmarksdepth=2,pdftitle={Fermat's Last Theorem in Peano arithmetic},pdfsubject={A single rational line and three descents},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{soft}Fermat's Last Theorem}
+\fancyhead[R]{\small\color{soft}Peano arithmetic}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\parindent}{1.4em}
+\setcounter{tocdepth}{1}
+\linespread{1.038}
+\setlength{\parskip}{0.11em plus 0.07em minus 0.03em}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\num}[1]{\overline{#1}}
+\newcommand{\FLT}{\mathsf{FLT}}
+\newcommand{\BoxedF}{\mathsf{Box}}
+\newcommand{\Rmax}{\mathsf{Max}}
+\newcommand{\Rprod}{\mathsf{Prod}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\tow}{tow}
+\newcommand{\OpenAIPaper}[2]{\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1}{\emph{#2}}}
+\newcommand{\AlpogePath}[2]{\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/#1}{#2}}
+
+\begin{document}
+
+% ===== front.tex =====
+\title[Fermat's Last Theorem in Peano arithmetic]
+{Fermat's Last Theorem in Peano arithmetic}
+\begin{abstract}
+We give a paper proof that first-order Peano arithmetic proves
+Fermat's Last Theorem. For exponents at least seven we apply the
+arithmetic comparison of filtered jets and tensor heights to one
+rational line. Two layers on a single frequency interval suffice.
+The resulting inequality contradicts an elementary lower
+bound for the total prime contact of a putative solution.
+We treat the remaining exponents by descent in rings on finitely
+many integer coordinates. We also explain a second reduction
+through an explicit radical bound and the expansion of one
+bounded sentence.
+\end{abstract}
+\maketitle
+
+\section{One line and three flags}\label{int:question}
+
+Write $\PA$ for first-order Peano arithmetic. Use the
+definitional notation $x^0=1$, $x^{n+1}=x^n x$, justified
+in Section~\ref{nt:codes}. Let $\FLT$ be the sentence
+\begin{equation}\label{int:sentence}
+ \forall n,x,y,z\quad
+ \big( n\ge3\ \wedge\ x,y,z\ge1
+       \ \longrightarrow\ x^n+y^n\ne z^n\big).
+\end{equation}
+Bounds on several variables stand for the corresponding conjunctions.
+
+\begin{theorem}\label{int:main}
+There is a proof of $\FLT$ in $\PA$.
+\end{theorem}
+
+The assertion concerns a single proof for the variable exponent
+$n$. Three descents, at $3,4,5$, dispose of every exponent up to
+six. For the rest write a primitive solution as
+\[
+             A+B=C,\qquad A=x^n,\quad B=y^n,\quad C=z^n .
+\]
+At any prime dividing the product $ABC$ the row $(A,B)$ is close
+to one of the three lines spanned by $(0,1),(1,0),(1,-1)$.
+The logarithmic measure of closeness used here is
+$v_p(ABC)\log p$. Its valuation factor is at least $n$.
+Section~\ref{fs:section} applies the arithmetic comparison theorem
+of \cite{Height} to these data. Using two layers of the row retains
+enough of the local contribution after the loss of one unit in
+the valuation. A determinant-one metric making the three displayed
+vectors equally long controls all archimedean terms at once.
+Section~\ref{tr:section} gives the numerical contradiction.
+
+The height comparison is the sole substantial input for this
+range beyond the interpretation of arithmetic and elementary
+calculus in \cite[\S2]{PeERH}. We use its proof for arbitrary
+arithmetic parameters. A comparison established just for ordinary
+number fields and ordinary finite sets of places would leave
+open the case of a nonstandard exponent in a model of $\PA$.
+
+\subsection*{Relation to other approaches}
+
+The three flags also occur in the arithmetic of the projective
+line with three points removed. Our use of filtered jets follows
+the method of \cite{H}. Passing directly to the underlying volume
+comparison allows us to use one rational mark throughout. The
+range $n\ge7$ includes composite exponents. The cubic descent
+follows the elementary calculation in \cite{Beal}. We require
+neither a general theorem about triples of powers with unequal
+exponents nor the classical proof of Fermat's Last Theorem for
+Theorem~\ref{int:main}.
+
+In Sections~\ref{bd:section}--\ref{cl:section} we give a separate
+reduction using a closed numerical radical bound in arithmetic.
+We compare the cutoff and multiplicative forms of the bounds in
+\cite{Vojta,Alpoge}. This approach uses Wiles's theorem in the
+surrounding mathematics to check the hypotheses of an elementary
+proof expansion on a fixed finite box. The distinction between a
+bound with a standard numerical value and a bound under an
+existential quantifier in arithmetic matters in that reduction.
+
+% ===== notation.tex =====
+\section{Arithmetic conventions}\label{nt:codes}
+
+The basic language has $0$, successor, addition and multiplication,
+with equality. We write $1=S0$, $\num b=S^b0$ for an ordinary
+natural number $b$, and
+\[
+           u\le v\quad\Longleftrightarrow\quad
+                  \exists w\ (u+w=v).
+\]
+All inductions in the arithmetic part are on number formulas,
+with parameters. We recall enough coding to justify the finite
+lists, prime tests and powers in those formulas. Compare
+\cite[\S2]{PeERH}.
+
+\subsection{Number lists and recursion}
+
+Addition and multiplication with the usual successor equations
+give the semiring identities by induction. For example, induction
+on the second argument gives $0+x=x$ and $Sx+y=S(x+y)$, hence
+commutativity of addition. The recursive equations for products
+give both distributive laws and commutativity in the same way,
+and induction on the last factor gives associativity. Additive
+cancellation follows from injectivity of successor. Induction on
+one of two numbers, separating zero from successor in the other,
+gives trichotomy. A positive factor preserves strict order by
+distributivity. We use signed integers as differences, identifying
+two pairs by equality of their cross sums. Division of a natural
+number by a positive number, with a unique remainder below the
+divisor, follows by induction on the dividend, resetting the
+remainder when it reaches the divisor. For signed dividends
+one adjusts the sign and, if necessary, the quotient by one.
+A least positive integer linear combination of two positive
+integers divides both by the remainder rule. This proves the
+B\'ezout identity and the prime divisor rule for a product.
+Every number above one has a least divisor greater than one,
+necessarily prime.
+
+For a list of length $l$ one can read entry $i<l$ as the remainder
+of $c$ modulo $1+(i+1)b$. Use a positive $b$ divisible by
+$1,\ldots,l$ and larger than all entries. A common multiple
+exists by induction, at each stage multiplying by the next
+index. Two different moduli are coprime. A common prime
+would be prime to $b$ but divide an index difference dividing
+$b$. A simultaneous $c$ exists by number induction. Keep the
+current solution and a positive common multiple of the used
+moduli coprime to each remaining modulus, starting at $0,1$.
+Add to the current solution a multiple of the second number
+chosen by B\'ezout to solve the next congruence. Then multiply
+the second number by that modulus. This induction works also
+when the entry of index $i$ is given by a number formula with
+a unique output. A common upper bound for all those outputs is
+obtained first by induction on the prefix length. In particular
+an old code can be extended by recoding its entries and appending
+one new entry. The parameters $l,b,c$ may be passed separately
+or paired by $(x,y)\mapsto(x+y)^2+x$, with bounded decoding.
+
+A recursion with fixed initial and step formulas defining
+total functions is represented by a list of values satisfying
+the equations up to the requested argument. Existence follows
+by appending one value, uniqueness of entries by induction
+comparing two lists. Composition uses the intermediate numerical
+values. This justifies primitive recursive function symbols by
+induction on their fixed definitions. They can be eliminated
+from proofs by replacing terms from the inside out by variables
+with their graph conditions. Existence and uniqueness justify
+substitution and equality, and each translated induction is
+again a number induction. In particular
+\[
+ \rad(m)=\prod_{\substack{p\le m\\p\ \mathrm{prime}\\p\mid m}}p
+                 \qquad (m\ge1)
+\]
+uses a bounded divisor test and a running product, starting at
+one. Set $\rad(0)=1$ for definiteness. The proof has no use
+for a radical at zero.
+
+\subsection{Powers and factors}
+
+Induction on $i$ in the multiplication recursion proves
+$(xy)^i=x^iy^i$, $x^{j+i}=x^jx^i$, and then $(x^j)^i=x^{ji}$.
+For $i>0$ powers are strictly increasing in the nonnegative
+base. For $x\ge2$ they are strictly increasing in the exponent,
+and $2^i\ge i+1$ by induction. In particular a bound on
+$z^n$ with $z\ge2$ bounds $n$.
+
+A prime divides $m^i$ for $i>0$ exactly when it divides $m$,
+by induction using the prime divisor rule. Distinct primes
+are coprime, so the product of all distinct prime divisors of
+a positive integer divides that integer. Indeed after dividing
+out those already used, each remaining prime divides the
+quotient by the prime divisor rule. Consequently
+\begin{equation}\label{nt:rad}
+  \rad(x^ny^nz^n)=\rad(xyz)\le xyz
+       \qquad (n,x,y,z\ge1).
+\end{equation}
+Equating the two bounded products is legitimate since the
+larger range merely inserts factors one.
+
+
+\subsection{The arithmetic interpretation}\label{nt:model}
+
+We recall the interpretation of \cite[\S2, Uniform witnesses and
+Calculus on given tables]{PeERH} used in \cite{Height}.
+If a number sentence has no proof in $\PA$, there is a countable
+recursively saturated model $M$ of its negation and $\PA$. To see
+this, a countable consistent theory has a countable term model
+after one decides sentences on consistent sides and adds fresh
+constants witnessing positive existentials. Consistency at the
+witness step follows by generalizing on a fresh constant, and
+truth in the quotient by the chosen equalities follows by
+induction on formulas. Thus finite satisfiability suffices for
+a countable theory. Add the elementary diagram of the present
+model and one new constant satisfying each finitely satisfiable
+effective list of conditions with parameters in it, with separate
+constants for different lists. Finite satisfiability holds by
+choosing finitely many witnesses independently. This gives a
+countable elementary extension. Iterate through ordinary finite
+stages. The union is elementary by induction on formulas,
+since a new witness at an existential quantifier lies in some
+stage. Every effective list with finitely many parameters in
+the union that is finitely satisfiable there was already
+finitely satisfiable at a stage containing those parameters.
+This gives the required saturation.
+
+Use in $M$ tables given by number formulas with number parameters.
+A finite list means a list of length in $M$. Induction with
+given tables is ordinary number induction after substituting
+their definitions. In particular a varying list of reals used
+in an induction has one table of rational approximants, indexed
+by list position and precision, with error at most $2^{-j}$ at
+precision $j$. Order and all operations on given names have
+arithmetic definitions. The comparison proof of \cite{Height}
+is in this interpretation. We use it on finite field data and
+tables constructed from a putative counterexample in $M$.
+
+For clarity, $\log$ denotes the natural logarithm. The elementary
+rules for real powers, differentiation and integration we use
+hold in this interpretation by \cite[\S2]{PeERH}. For example
+$\exp$ on $[-B,B]$ has a series remainder bounded by $2B^k/k!$
+from index $k>2B$, and the terms decrease at least geometrically
+thereafter. The binomial identity gives its addition law, and
+its inverse $\log$ is obtained by bisection, with derivative
+$1/u$ for $u>0$. Thus the logarithm of a product on a finite
+number list is the sum of its logarithms by induction with this
+one table. Our definite integrals need only finitely many
+intervals with positive endpoints and explicitly given pieces.
+They can be computed on the pieces by the fundamental theorem
+of calculus, proved by summing the mean value estimates on
+meshes. All the error tests and mesh choices in this use are
+on given tables.
+
+% ===== small.tex =====
+\section{Two descents}\label{sm:section}
+
+\begin{lemma}\label{sm:small}
+In $\PA$ there are no positive integers $a,b,c$ with
+$a^n+b^n=c^n$ for $n=3$ or $n=4$.
+\end{lemma}
+
+Both arguments below use the least number principle on integer
+data. We give details of factorization for the cubic argument to
+specify its arithmetic content. The descent follows the three-cubes
+calculation in \cite[\S2, lines 401--532 of the source]{Beal}.
+
+\subsection{A norm on integer pairs}
+
+Write a signed integer pair as $u+v\omega$, multiplying by the
+rule $\omega^2=-1-\omega$. Conjugation replaces $\omega$ by
+$\omega^2$. These rules give a commutative ring $\E$ with norm
+\[
+ N(u+v\omega)=(u+v\omega)(u+v\omega^2)
+             =u^2-uv+v^2,\qquad 4N=(2u-v)^2+3v^2.
+\]
+The norm is multiplicative and positive away from zero, giving
+cancellation. Its value is one exactly at the units, by
+conjugation. The last identity gives the list
+$\pm1,\pm\omega,\pm\omega^2$ by taking $v=0,1,-1$.
+
+For $b\ne0$ round the two rational coordinates of
+$a\bar b/N(b)$ to nearest integers and call the result $q$.
+Each error is of modulus at most $1/2$, so their norm is at most
+$3/4$ and $N(a-qb)<N(b)$. A nonzero combination of $a,b$ of
+least norm divides both by division with remainder. Thus an
+irreducible dividing $ab$ and failing to divide $a$ divides $b$,
+by multiplying a unit combination of the irreducible and $a$ by
+$b$. Induction on norm gives factorization of every nonzero
+nonunit by splitting into two smaller factors whenever possible.
+To compare two lists match the first irreducible to an associate
+on the other list by the prime divisor rule, cancel and induct on
+length. Here combinations and finite lists are number codes,
+so these are number inductions. The same arguments with ordinary
+division and absolute value apply to signed integers.
+For an irreducible $\pi$ in either ring, the order of $t\ne0$
+at $\pi$ counts the factors of $t$ associated to $\pi$.
+For integers write this as $v_p(t)$ at a positive prime $p$.
+Orders add under multiplication.
+Pairwise coprime nonzero factors with cube product are
+each cubes up to units.
+
+\subsection{Three signed cubes}
+
+Suppose three cubes of nonzero signed integers sum to zero.
+Minimize the absolute product of their bases. Any prime common
+to two bases divides all three and could be cancelled, so the
+bases are pairwise coprime. The cube residues modulo nine are
+$0,1,-1$, hence exactly one base is divisible by three.
+Rearrange and, if necessary, reverse all signs to obtain
+\[
+ x^3+y^3=z^3,\qquad z>0,\qquad 3\mid z .
+\]
+Set $S=x+y$, $\rho=\omega-\omega^2=1+2\omega$ and
+$\beta=\omega x+\omega^2y=\omega S-\rho y$. Then
+\[
+ \rho^2=-3,\qquad \beta+\bar\beta=-S,\qquad
+ Q=N(\beta)=S^2-3xy,\qquad SQ=z^3.
+\]
+We have $3\mid S$ by reduction modulo three and $3\nmid xy$,
+so $Q$ has order exactly one at three. In particular
+$v_3(S)=3v_3(z)-1\ge2$.
+
+The element $\rho$ is irreducible since $N(\rho)=3$.
+For $m\in\Z$, $\rho\mid m$ is equivalent to
+$3\mid m$ by the norm and $\rho^2=-3$. Thus $\omega S$
+is divisible by $\rho^2$ while $\rho y$ has order one at
+$\rho$. Both $\beta$ and $\bar\beta$ have order one, since
+$\bar\rho=-\rho$. An irreducible common to two of
+$S,\beta,\bar\beta$ divides all three by the sum relation,
+so it divides $\rho y$ as well as $S$. The integer identity
+expressing $\gcd(S,y)=1$ as a combination then shows it divides
+$\rho$. It follows that
+\[
+ S/\rho,\quad \beta/\rho,\quad \bar\beta/\rho
+\]
+are pairwise coprime in $\E$ and their product is
+$(z/\rho)^3$ with $z/\rho\in\E$. In particular
+$\beta/\rho=\epsilon\alpha^3$ for a unit $\epsilon$.
+
+We need the stronger reduction modulo $3\E$. As $9\mid S$,
+the expression $\omega S/\rho-y$ is congruent to $-y$, which
+is $1$ or $-1$ modulo $3\E$. The cube of $u+v\omega$ reduces
+to $u+v$ there. Consequently $\epsilon$ reduces to $1$ or $-1$.
+Only those two units have these reductions, by the coordinate
+list above. Absorb the sign into $\alpha$, giving
+$\beta=\rho\alpha^3$.
+
+Write $\alpha=u+v\omega$. The $\omega$ coefficient of $\alpha^3$
+is $3uv(u-v)$. Hence
+\[
+ S=-\rho(\alpha^3-\bar\alpha^3)=9uv(u-v),\qquad
+ z^3=(3N(\alpha))^3uv(u-v).
+\]
+A common rational prime of $u,v$ would divide both coordinates
+of $\beta=-y+(x-y)\omega$, contrary to $\gcd(x,y)=1$.
+Thus $u,v,u-v$ are nonzero pairwise coprime integers. The last
+display shows that every rational prime order in their product
+is a multiple of three. Using signed cubes write
+$u=d^3$, $v=e^3$, $u-v=f^3$. The new sum
+$d^3+(-e)^3+(-f)^3=0$ has
+\[
+ |def|=\frac{z}{3N(\alpha)}\le \frac z3<|xyz|,
+\]
+contradicting the minimum.
+
+\subsection{A sum of fourth powers}
+
+First consider coprime positive integers $X,Y$ with
+$X^2+Y^2=Z^2$, $Z>0$, $X$ odd and $Y$ even. Then $Z$ is odd
+and $\gcd(X,Z)=1$. The positive integers $(Z+X)/2,(Z-X)/2$
+are coprime since their sum is $Z$ and their difference $X$.
+Their product is $(Y/2)^2$, so each is a square, say $R^2,S^2$
+in this order. Taking positive roots gives
+\[
+ X=R^2-S^2,\qquad Y=2RS,\qquad Z=R^2+S^2,
+\]
+where $R>S$ are coprime and of opposite parity.
+
+Now suppose $a^4+b^4=c^2$ in positive integers, with $c$ least.
+A common prime of $a,b$ would have its square dividing $c$,
+allowing reduction. Two odd bases give residue two modulo four,
+so we may take $a$ odd and $b$ even. Apply the preceding
+parametrization to $X=a^2,Y=b^2,Z=c$. Since
+$a^2=R^2-S^2\equiv1\bmod 4$, we have $R$ odd and $S$ even.
+The identity $(b/2)^2=R(S/2)$ gives
+$R=h^2$, $S=2k^2$ for positive $h,k$ by coprimality.
+
+Apply the parametrization again to $a^2+S^2=R^2$.
+The legs $a,S$ are coprime since a prime dividing both would
+divide $R$. This gives positive coprime $u,v$ with
+$R=u^2+v^2$ and $S=2uv$. Then $uv=k^2$, so $u=j^2,v=l^2$
+for positive $j,l$. Consequently
+\[
+                   j^4+l^4=h^2,\qquad h\le R<c .
+\]
+This contradicts minimality. A fourth power is a square,
+and the signed cubic argument includes $a^3+b^3=c^3$,
+proving Lemma~\ref{sm:small}.
+
+% ===== five.tex =====
+\section{A descent at five}\label{fi:section}
+
+\begin{lemma}\label{fi:five}
+In $\PA$ there are no positive integers $a,b,c$ with
+$a^5+b^5=c^5$.
+\end{lemma}
+
+The descent takes place in a ring on four integer coordinates.
+The parameter that decreases is the order at the prime above five.
+To make this work with nonrational entries, we need a calculation
+about units.
+
+\subsection{Division and the prime above five}
+
+Write $\zeta$ for the class of $T$ in
+\[
+ D=\Z[T]/(1+T+T^2+T^3+T^4).
+\]
+The relation is monic, so every element has a unique list of four
+coordinates. Equivalently, lists $(a_0,\ldots,a_4)$ representing
+$\sum a_i\zeta^i$ are unique up to adding a common integer.
+We have $\zeta^5=1$. Permuting powers by $\zeta\mapsto\zeta^2$
+gives an automorphism $\sigma$ whose square is conjugation,
+$\bar\zeta=\zeta^{-1}$. Put $\theta=\zeta+\bar\zeta$. Then
+$\theta^2=1-\theta$, $\sigma\theta=-1-\theta$. We have
+\[
+ D=D_0\oplus\zeta D_0,\qquad D_0=\Z+\Z\theta
+\]
+by $\theta=-1-\zeta^2-\zeta^3$ and $\theta\zeta=1+\zeta^2$.
+The elements fixed by conjugation are precisely $D_0$, as seen
+by reversing the five coordinates, keeping $a_0$ fixed.
+
+Use the two real values $(-1\pm\sqrt5)/2$ of $\theta$.
+These comparisons require only ordered quadratic arithmetic.
+There is no rational square root of five by the parity of the
+order at five. The sign of $r+s\sqrt5$ for rationals $r,s$
+is decided by signs and comparison of $r^2$ with $5s^2$.
+Equivalently, bisect $[2,3]$ about the root by squaring until
+the sign is fixed. For a nonzero pair this terminates since
+the product with the conjugate is a nonzero rational and
+the absolute values on this interval are bounded by $|r|+3|s|$.
+Thus the ordered field rules also follow by rational interval
+estimates, with equality decided by the pair.
+
+For $x=r+s\zeta$, $r,s\in D_0$, put
+\[
+ M=x\bar x=r^2+\theta rs+s^2,\qquad
+ N(x)=M\sigma M.
+\]
+If $x\ne0$, both real values of $M$ are positive since
+$|\theta|<2$ for both choices. The norm $N$ is a multiplicative
+integer, giving cancellation and the inverse
+$\bar x\,\sigma M/N(x)$ on allowing rational coordinates.
+Thus $N(x)=1$ characterizes units in $D$. Direct expansion gives
+\[
+ M+\sigma M
+   =\tfrac12\left(5\sum_i a_i^2-\Big(\sum_i a_i\Big)^2\right)
+   =\tfrac12\sum_{i<j}(a_i-a_j)^2 .
+\]
+Indeed each off-diagonal pair contributes $-a_i a_j$ since the
+four nonconstant powers of $\zeta$ sum to $-1$.
+
+Given $x/y$ with $x,y\in D$, $y\ne0$, write it using five
+rational coefficients. Round the five to integers, either
+directly or after adding $1/2$ to all five. The two absolute
+errors in each coordinate sum to $1/2$, so their squares sum
+to at most $1/4$. One choice gives a total squared error at
+most $5/8$. The common shift represents zero. For the resulting
+$q\in D$, the identity above and $4M\sigma M\le(M+\sigma M)^2$
+give
+\[
+ N(x/y-q)\le(25/32)^2<1,\qquad N(x-qy)<N(y).
+\]
+The least-norm and factor-list arguments of
+\S\ref{sm:section} therefore apply in $D$.
+
+Put $\pi=1-\zeta$. The quotient $D/(\pi)$ is $\F_5$ by
+setting $\zeta=1$. Each $1-\zeta^j$, $1\le j\le4$, is associated
+to $\pi$ by the geometric sum formula applied in both directions,
+using the inverse of $j$ modulo five. Their product is $5$ by
+evaluating $\prod_{j=1}^4(T-\zeta^j)=1+T+\cdots+T^4$ at one.
+The factorization follows by division at the four distinct roots
+in this domain. Hence $\pi$ is prime and $\ord_\pi(5)=4$.
+
+\subsection{Units}
+
+We claim that a unit $\eta$ congruent to an integer modulo $5D$
+is a fifth power in $D$. Indeed $v=\eta/\bar\eta$ satisfies
+$v\bar v=1$. Its five integer coefficients obey
+$\sum_{i<j}(a_i-a_j)^2=4$. A largest difference of at least
+two would already contribute four, with at least one further
+nonzero difference. Thus the list has two adjacent values,
+one occurring $h$ times with $h(5-h)=4$. Subtracting a common
+integer gives $v=\pm\zeta^j$. But $v\equiv1\bmod 5D$.
+The minus sign is impossible modulo $\pi$, and for $j=1,2,3,4$
+the difference $\zeta^j-1$ has order one. Thus $\eta=\bar\eta$,
+a unit of $D_0$ since its inverse is fixed as well.
+
+In the embedding with $\theta>0$ put $\phi=1+\theta$,
+so $\phi^2=\phi+1$ and $\phi>3/2$. Multiply $\eta$ by a sign
+and an integral power of $\phi$ to get $1\le u<\phi$.
+This uses a finite search since $\phi^m\ge1+m/2$ and both the
+unit and its inverse have explicit integer bounds in absolute
+value from their coordinates. Now $\sigma u=\pm u^{-1}$ since
+$u\sigma u$ is an integer unit. The integer $u+\sigma u$
+is in $[2,\sqrt5)$ for the plus sign, in $[0,1)$ for the minus
+sign, forcing $u=1$ in either case. Hence $\eta=\pm\phi^k$.
+In the basis $1,\phi$ the coefficients of $\phi$ in
+$\phi,\phi^2,\phi^3,\phi^4,\phi^5$ are $1,1,2,3,5$, and
+$\phi^5=5\phi+3$. Since $D_0\cap5D=5D_0$, reducing $k$
+modulo five, also for negative $k$, shows $5\mid k$.
+This proves the claim.
+
+\subsection{Decreasing the order}
+
+Divide a putative solution by its common divisor to make the
+three bases pairwise coprime. Modulo $25$ the fifth powers
+of integers prime to five are $1,-1,7,-7$, by taking the base
+modulo five. No three of these sum to zero modulo $25$, as
+their sum is odd of absolute value at most $21$. Thus exactly
+one base is divisible by five. Rearranging with signs and
+extracting all powers of $\pi$ from that base gives
+\begin{equation}\label{fi:descent}
+ x^5+y^5=\epsilon\pi^{5n}z^5,\qquad n\ge1 ,
+\end{equation}
+where $\epsilon$ is a unit and $x,y,z$ are pairwise coprime
+nonzero elements of $D$ prime to $\pi$. Integer coprimality
+suffices for the initial pairwise coprimality by the integer
+combination identities. Choose a solution of~\eqref{fi:descent}
+in these data with $n$ least, allowing all such units.
+
+The five nonzero factors $x+\zeta^j y$, $0\le j<5$, have product
+$x^5+y^5$ and each vanishes modulo $\pi$. Exactly one has order
+at least two, since
+\[
+ (x+\zeta^j y)/\pi\equiv (x+y)/\pi-jy\pmod{\pi}
+\]
+runs through $\F_5$. Its order is $5n-4$, so $n\ge2$.
+Multiplying $y$ by a suitable power of $\zeta$, make the
+exceptional index zero. A common prime divisor of two factors
+other than $\pi$ up to associates would divide $y$ by subtraction,
+and then $x$, which is impossible. By prime orders in the
+product, there are units $\epsilon_j$ and pairwise coprime
+nonzero $t_j$ prime to $\pi$ such that
+\[
+ x+y=\epsilon_0\pi^{5n-4}t_0^5,\qquad
+ b_j=\frac{x+\zeta^j y}{1-\zeta^j}=\epsilon_j t_j^5
+       \quad(j=1,2).
+\]
+Consequently for another unit $\epsilon'$,
+\[
+ b_1-b_2=\frac{(\zeta-\zeta^2)(x+y)}
+                 {(1-\zeta)(1-\zeta^2)}
+         =\epsilon'\pi^{5(n-1)}t_0^5 .
+\]
+In particular $b_1\equiv b_2\bmod 5D$. For $j=1,2$ choose
+$a_j\in\{1,2,3,4\}$ representing $t_j$ modulo $\pi$.
+The binomial expansion gives $t_j^5\equiv a_j^5\bmod 5D$
+since $\pi^5\in5D$. Therefore the unit
+$\epsilon_2/\epsilon_1$ is congruent to an integer modulo $5D$,
+as $a_2$ is invertible modulo five. Write this unit as $w^5$
+by the claim. Then
+\[
+ t_1^5+(-w t_2)^5=(\epsilon'/\epsilon_1)\pi^{5(n-1)}t_0^5
+\]
+satisfies all conditions of~\eqref{fi:descent} with smaller
+positive $n$. The minimum was taken over a number formula on
+finite integer coordinate lists, so this contradiction proves
+Lemma~\ref{fi:five} in $\PA$.
+
+% ===== rational.tex =====
+\section{Two readings of a rational row}\label{fs:section}
+
+We use the filtered jet volume comparison proved in~\cite{Height}.
+The data will have a single row, active with order two on
+$[1,2)$. These choices keep the scalar terms of the comparison
+small enough to discard. They also make every nonzero order and
+the block dimension equal to two. Thus we can work directly with
+the comparison underlying \cite[\S8]{H}, without passing to the
+symmetric powers or null profiles of \cite[\S9]{H}. We prove the
+specialization, including the local two-layer calculation, below.
+
+\begin{lemma}[One rational mark]\label{fs:single}
+Let $\lambda$ be a primitive integral row of length two. Give
+rows a Euclidean metric with positive definite real Gram matrix
+of determinant one, and write $\norm{\cdot}$ for its norm.
+For a finite set of rational primes $p$ choose
+\[
+ (\alpha_p,\beta_p)\in\mathrm{GL}_2(\Z),\qquad w_p\ge0,\qquad
+ \lambda=a_p\alpha_p+b_p\beta_p ,
+\]
+where $p\nmid a_p$ and $b_p\ne0$. Write
+\[
+ t_p=b_p/a_p,\quad m_p=v_p(b_p),\quad c_p=m_p\log p,\qquad
+ 0\le d_p\le\max\{m_p-1,0\}\log p .
+\]
+Place mass one at the rational line through $\lambda$ and
+mass $w_p$ at the line through $\alpha_p$ for each indicated $p$.
+Suppose the combined mass on any line is at most half the total.
+Then
+\begin{equation}\label{fs:gain}
+ \sum_p\left(\int_1^2
+       \min\{u w_p,d_p,2c_p-u w_p\}\,\frac{du}{u^2}
+                 - w_p\log\norm{\alpha_p}\right)
+        \le\log\norm{\lambda}.
+\end{equation}
+The sum runs over the chosen finite set. The assertion uses the
+arithmetic interpretation of~\cite{Height}, with parameters in
+that interpretation and arbitrary internal finite lists.
+\end{lemma}
+
+\subsection{The local calculation}
+
+Use the evaluation ring and pivot rules of~\cite{Height},
+Lemmas \emph{Evaluation} and \emph{Local volume}. Work first in
+the frame
+$A$ at a prime $p$ with valuation $\nu(p)=\log p$. For
+$1\le u<p$, only $s=0$ can satisfy $p^s u\in I=[1,2)$,
+even for $p=2$. Its discount is one. At $u\in I$ read
+$\lambda$ twice, meaning layers zero and one, with respective
+shifts of the \emph{columns} $x/2,-x/2$ in the flag basis,
+where $x=uw_p$. Denote the integral of the pivot sum against
+$du/u^2$ over $I$ by $D_p^0$. We claim
+\begin{equation}\label{fs:local}
+ D_p^0\ge
+   \int_1^2\min\{u w_p,d_p,2c_p-u w_p\}\,\frac{du}{u^2}.
+\end{equation}
+
+Here is the two-layer elimination of \cite[\S2, first two
+layers]{H} in the rational case. Write $P=[p^\flat]$ for the
+bracket of a compatible root system of $p$, $\xi=p-P$ and
+$\theta$ for evaluation. In $A$, a rational $p$-unit is a unit,
+since integers prime to $p$ are already invertible in $\Z_p$.
+Dividing the row by $a_p$ leaves both kernels and pivot values
+unchanged. Write $t=t_p=p^m z$, with $m=m_p$ and $z$ a rational
+$p$-unit. We have the identity in $A$
+\[
+ t=zP^m+\xi Z,\qquad
+ Z=z\sum_{j=0}^{m-1}p^{m-1-j} P^j.
+\]
+For $m>0$, $\theta Z=zmp^{m-1}$ has valuation at least
+$(m-1)\log p$. For $m=0$ the sum is empty, and
+$\nu(\theta Z)=+\infty$. In either case $\nu(\theta Z)\ge d_p$.
+
+First let $x/2\in(\log p)\Q$. Choose the shift bracket $T$
+of valuation $x/2$ under evaluation, and its inverse for the
+other shift. The shifted row in the localization is
+\[
+             (U,V+\xi ZT^{-1}),\qquad U=T,\quad V=zP^m T^{-1}.
+\]
+Its first pivot is $r=\min\{x/2,c_p-x/2\}$. If $U$ attains
+this value, subtract $V/U$ times column one from column two.
+Otherwise subtract $U/V$ times column two from column one.
+The multiplier is integral in either case. Apart from a unit
+it is a quotient of brackets with numerator valuation at least
+that of the denominator, hence a bracket of an integral quotient
+in the tilted valuation ring. Ties allow the first choice.
+
+Multiply the pivot column by $\xi$ in the kernel basis.
+After division by $\xi$ on the next layer the pivot column
+again has valuation $r$. The other column gives
+$ZT^{-1}$ or $-(U/V)ZT^{-1}$, respectively. Its valuation under
+evaluation is $\nu(\theta Z)-r$ in either case. Thus the sum
+of pivots is
+\[
+             r+\min\{r,\nu(\theta Z)-r\}
+                =\min\{x,\nu(\theta Z),2c_p-x\}.
+\]
+The formula, with the infinite middle entry omitted when
+$m=0$, extends by the continuity in shifts of~\cite{Height}.
+This proves~\eqref{fs:local}. At every prime outside the chosen
+set use the coordinate flag and weight zero. A unimodular
+integer change puts the primitive $\lambda$ first. Both layers
+then have pivot zero, so $D_p^0=0$ there.
+
+\subsection{One packet over the Gaussian field}
+
+Apply the volume comparison of~\cite{Height},
+the theorem on filtered volumes, over $E=\Q(\sqrt{-1})$,
+$e=[E:\Q]=2$.
+For a finite place $v$ over $p$ write $n_v=[E_v:\Q_p]/e$
+and $\delta_v$ for the valuation of the local different with
+$\nu_v(p)=\log p$. Write $D_E=e^{-1}\log|\operatorname{disc}E|$.
+We use
+\[
+  \sum_{v\mid p} n_v=1,\qquad \sum_v n_v\delta_v=D_E.
+\]
+These are the local degree and different formulas of
+\cite{Height}. Equivalently in this field the integral basis
+$1,\sqrt{-1}$ gives discriminant $-4$ and trace-dual lattice
+$\frac12\mathcal O_E$ by the diagonal trace matrix
+$\mathrm{diag}(2,-2)$. Thus $\delta_v$ is $\log2$ at $p=2$
+and zero elsewhere.
+
+Use the same Hermitian extension of the real metric at both
+embeddings, hence compatible with conjugation. Take one block
+of dimension two with flag rows $\alpha_p,\beta_p$ and weights
+$w_p/2,-w_p/2$ at all places over $p$, including the indicated
+zero-weight convention. Its symmetric degree is one. On slots
+$(g,u)$ put $d(g,u)=\mathbf1_I(u)$ for both automorphisms $g$.
+Take a single packet with row $\lambda$ and two leaves of shares
+$1/2,1/2$, each carrying $d$. The leading row is the same
+$\lambda$ of order $q=2d$ where active. Thus the active rows
+are independent and the determinant product is one at all
+levels. In the admissibility test take step $2d$ and offset
+zero, completing $\lambda$ by any unimodular integer pair
+via B\'ezout. The second row has order zero. The mass of the
+step is $R(2d)/e=1$ and $\sum_{v\mid p}n_v w_p=w_p$.
+Coincidence of lines of rational rows is still detected by the
+same determinant in $E$. Every other line has mass zero, so
+the assumed stability is exactly sufficient.
+
+By \cite[Lemma \emph{Change of coefficients}]{Height},
+the full local volume $D_v$ satisfies
+\[
+ \frac{D_v}{e}=D_p^0+\frac{\delta_v}{2}\int_1^2 4\,\frac{du}{u^2}
+              =D_p^0+\delta_v .
+\]
+Indeed both conjugates have identical rows, orders and rational
+flags. The extra term here is necessary even though just one
+frequency in a $p$-orbit is active. In the archimedean volume
+terms of the comparison the coordinate log volume is zero.
+The two successive lengths in the flag basis are
+$\norm{\alpha_p}$ and $1/\norm{\alpha_p}$ by the determinant-one
+metric and unimodularity. Thus the weighted sum of their logs
+is $w_p\log\norm{\alpha_p}$.
+
+Write $B(f)$ and $R(f)$ for integrals over slots against
+$du/u$ and $du/u^2$, counting both automorphisms. Then
+\[
+ R(d)=e/2,\quad B(d)=e\log2,\quad
+ R(q)=e,\quad B(q)=2e\log2,\quad
+ \Delta=R(q)/(2e)=1/2 .
+\]
+In particular the block term $\Delta B(q)$ equals $e\log2$.
+The row term is $e\log\norm{\lambda}$, since the packet
+count is one. In the notation of the volume comparison write
+$C$ for total finite contact and $\mathcal W$ for the energy.
+By quadraticity the packet term is exactly
+\begin{align*}
+ C(q)-B(q)R(q)/e+4\mathcal W(d)
+   &=4 A_\Gamma(d)+2D_E R(d^2)\\
+   &=4 A_\Gamma(d)+eD_E .
+\end{align*}
+Here the two copies of $d$ contribute $2\mathcal W(d)$ each,
+and $\mathcal W(d)=A_\Gamma(d)+D_E R(d^2)/2+B(d)R(d)/e-C(d)$.
+Consequently, dividing the comparison by $e$ and cancelling
+$D_E$ gives
+\begin{equation}\label{fs:comparison}
+ \sum_p(D_p^0-w_p\log\norm{\alpha_p})
+   \le \log\norm{\lambda}+\log2+4A_\Gamma(d)/e .
+\end{equation}
+
+\subsection{The sign of the correction}
+
+Use the archimedean energy formula of~\cite{Height}.
+In reciprocal frequency the interval is $[1/2,1]$ up to
+endpoints, with length $1/2$. Each label has just this piece.
+The two labels are conjugate, with a nonpositive interaction
+in the formula. For $g(x)=x\log x$, the endpoint contribution
+to $2A$ per label is $g(1)-2g(1/2)=\log2$. Dropping the
+interaction therefore gives
+\[
+ \frac{2A_\Gamma(d)}e
+   \le \frac{1-\gamma}2+\log2-\frac{\log(2\pi\exp(1))}2,
+   \qquad
+ \log2+\frac{4A_\Gamma(d)}e
+   \le 3\log2-\gamma-\log(2\pi)<0 .
+\]
+For the strict sign, $\gamma\ge1-\log2$ by summing
+$1/j\ge\log(1+1/j)$ from $j=2$ in the harmonic definition
+of Euler's constant. Also $\pi>3$ since integration of the
+first eight terms of the geometric expansion for
+$(1+x^2)^{-1}$ on $[0,1]$ gives
+$\pi/4>\sum_{j=0}^7(-1)^j/(2j+1)>3/4$.
+Finally $\exp(1)>1+1+1/2+1/6=8/3$. These inequalities give
+$3\log2-\gamma-\log(2\pi)<\log(8/3)-1<0$.
+Combining~\eqref{fs:local} and~\eqref{fs:comparison}
+proves Lemma~\ref{fs:single}.
+
+The only varying list in this application is the finite list of
+primes and data on it. The comparisons of lines are determinant
+tests, and each lift calculation uses one rational unit, a finite
+power and a finite sum, with no bound on the order $m$ required.
+All integrands in~\eqref{fs:gain} are continuous minima of three
+affine functions against a smooth weight on a fixed interval.
+For example, before multiplying by $u^{-2}$ the Lipschitz constant
+is at most $w_p$, so the integrals are available simultaneously
+by finite meshes. The degree, packet count, support, field and
+number of readings are fixed throughout.
+
+% ===== triangle.tex =====
+\section{The triangle estimate and the proof}\label{tr:section}
+
+Assume that $\FLT$ is unprovable and use the model $M$ of
+Section~\ref{nt:model} in which it fails. Lemmas~\ref{sm:small}
+and~\ref{fi:five} exclude the exponents $3,4,5$ there, and $6$
+would give $3$ by squaring the bases. Fix an exponent $n\ge7$
+at which the sentence fails and a positive solution with $z$
+least. If any two bases share a prime, it divides the third by
+the equation. Cancelling its $n$th power contradicts minimality.
+Thus the three bases are pairwise coprime. Put
+\[
+ A=x^n,\qquad B=y^n,\qquad C=z^n=A+B,\qquad H=\log C,
+\]
+with $A\le B$ by exchanging the summands.
+
+\subsection{Total contact and stability}
+
+Let $\mathcal P$ consist of the primes dividing $ABC$ and put
+\[
+ m_p=v_p(ABC),\quad c_p=m_p\log p,\qquad
+ W=\sum_{p\in\mathcal P}c_p=\log(ABC).
+\]
+Factorization on integer lists proves this identity and gives
+$m_p\ge n$. Since $1\le y\le z-1$,
+\[
+ H\ge7\log2,\qquad
+ (1-1/z)^n\ge B/C\ge 1/2 .
+\]
+All $n$ summands in the difference-of-powers factorization
+of $z^n-(z-1)^n$ are at least $(z-1)^{n-1}$. Consequently
+\[
+ A\ge n(z-1)^{n-1}\ge \frac n2 z^{n-1},\qquad B\ge C/2 .
+\]
+Including the factor $C$ and taking logarithms gives
+\begin{equation}\label{tr:lower}
+ W\ge (3-1/n)H+\log(n/4)
+      \ge \frac{20}{7}H+\log(7/4).
+\end{equation}
+
+Set $\lambda=(A,B)$, a primitive row, and take the flag and
+coefficients at a prime $p\in\mathcal P$ from the unique
+applicable row of the table
+\[
+\begin{array}{c|rr|rr}
+  &\alpha_p&\beta_p &a_p&b_p\\ \hline
+ p\mid A &(0,1)&(1,0)&B&A\\
+ p\mid B &(1,0)&(0,1)&A&B\\
+ p\mid C &(1,-1)&(0,1)&A&C
+\end{array}
+\]
+so that $\lambda=a_p\alpha_p+b_p\beta_p$. Each flag is unimodular,
+$p\nmid a_p$ and $v_p(b_p)=m_p$. Take
+\[
+                 r=\frac{27}{40},\qquad w_p=r c_p,\qquad
+                 d_p=\frac67 c_p .
+\]
+The required bound $d_p\le(m_p-1)\log p$ follows from $m_p\ge7$.
+The masses on the three flag lines are $r\log A,r\log B,r\log C$
+respectively. Each is at most $rH$, while their sum $rW$ exceeds
+$2rH$ by \eqref{tr:lower}. The latter is greater than one since
+$H\ge7\log2$ and $\log2=\int_1^2 du/u\ge1/2$. The marked line
+is different from all three by positivity, and has mass one.
+Each line therefore carries at most half the total mass.
+
+Use the real Gram matrix
+\[
+               \frac2{\sqrt3}
+                \begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}.
+\]
+It is positive definite of determinant one, and
+\begin{equation}\label{tr:norm}
+  \log\norm{\alpha_p}=S=\tfrac12\log(2/\sqrt3),\qquad
+  \log\norm{\lambda}
+     =S+\tfrac12\log(A^2+AB+B^2)\le S+H .
+\end{equation}
+This verifies every hypothesis of Lemma~\ref{fs:single}.
+In particular the varying list of primes is a bounded number
+search up to $ABC$. Its flag entries and all its valuations are
+on number lists, and the real weights use the single logarithm
+table of Section~\ref{nt:model}.
+
+\subsection{A rational weight}
+
+For the estimate in \eqref{fs:gain}, write
+\[
+ a=\frac{6}{7r}=\frac{80}{63},\qquad
+ b=\frac{8}{7r}=\frac{320}{189},\qquad 1<a<b<2 .
+\]
+The minimum after division by $c_p$ is $ru$ up to $a$, then
+$6/7$ up to $b$, then $2-ru$ to the right endpoint. Its
+integral, with the flag charge subtracted, is
+\begin{align*}
+ &\int_1^2\min\{ru,6/7,2-ru\}\,\frac{du}{u^2}-rS\\
+ &\qquad = r\log a+\tfrac67(1/a-1/b)+2/b-1
+                          -r\log(2/b)-rS\\
+ &\qquad = 2r-1+r\left(\log\frac{24}{49r^2}-S\right)
+                        > \frac7{20}.
+\end{align*}
+Indeed $2r-1=7/20$ and the logarithmic difference is positive
+since
+\[
+                   3\cdot 24^4\cdot 40^8>4\cdot49^4\cdot27^8 .
+\]
+This is the fourth-power comparison with $\exp(4S)=4/3$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{int:main}]
+Sum the strict inequality after multiplication by $c_p>0$.
+There is at least one such prime since $C>1$.
+By \eqref{fs:gain}, \eqref{tr:norm} and \eqref{tr:lower},
+\[
+    H+\tfrac7{20}\log(7/4)
+       \le\tfrac7{20}W<\log\norm{\lambda}\le H+S .
+\]
+But $(7/20)\log(7/4)>S$, since
+$S=\tfrac14\log(4/3)$ and $7/4>4/3>1$, $7/20>1/4$.
+This contradiction excludes the countermodel and proves the
+asserted first-order derivability.
+\end{proof}
+
+% ===== bound.tex =====
+\section{From a radical inequality to one finite box}
+\label{bd:section}
+
+Use $\tow_0(t)=t$ and $\tow_{i+1}(t)=2^{\tow_i(t)}$.
+For a numerical parameter $B$ define $\Rmax(B)$ as follows.
+For all positive integers $a,b,c$ with $a+b=c$ and
+$\gcd(a,b)=1$ one has
+\begin{equation}\label{bd:max}
+       c\le B\quad\text{or}\quad c^2\le\rad(abc)^3 .
+\end{equation}
+For numerical parameters $B,D$, write $\BoxedF(B,D)$ for
+\begin{equation}\label{bd:box}
+ \begin{split}
+ \forall p\le D\ \forall x,y,z\le B\quad
+ \big(&p\ge5\ \wedge\ p\ \mathrm{prime}\ \wedge\ x,y,z\ge1\\
+       &\longrightarrow\ x^p+y^p\ne z^p\big).
+ \end{split}
+\end{equation}
+The test for primality can use fixed truth values $0,1$
+computed by bounded recursion. In particular its negation at
+a closed argument can be used in an arithmetic proof.
+
+\begin{proposition}\label{bd:reduction}
+Peano arithmetic proves
+\[
+ \forall D\quad
+ \big(\Rmax(2^D)\ \wedge\ \BoxedF(2^D,D)
+       \ \longrightarrow\ \FLT\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Work in $\PA$. Suppose the hypotheses hold and that
+$x^n+y^n=z^n$ with positive bases and $n\ge3$.
+If $3\mid n$ or $4\mid n$, use the power laws to
+obtain an equation of exponent three or four, contrary
+to Lemma~\ref{sm:small}. Otherwise $n$ has an odd prime
+divisor $p\ge5$. Indeed if $n$ is even, $n/2$ is odd and
+greater than one, and in either case a least divisor greater
+than one of the odd number in question suffices. Raising the
+three bases to $n/p$ gives a solution at exponent $p$.
+
+For this $p$ take a positive solution $X^p+Y^p=Z^p$
+with $Z$ least. If a prime divides $X$ and $Y$, it
+also divides $Z$. Cancelling its $p$th power gives a
+smaller positive solution. Thus $X,Y$ are coprime,
+so $X^p,Y^p$ are coprime as well. Moreover
+$1\le X,Y<Z$ and $Z\ge2$. By \eqref{nt:rad},
+\[
+   \rad(X^pY^pZ^p)^3
+       \le (XYZ)^3<Z^9<Z^{2p}.
+\]
+Apply \eqref{bd:max} with $(a,b,c)=(X^p,Y^p,Z^p)$.
+Only $Z^p\le 2^D$ is possible. Hence
+\[
+               X,Y,Z\le 2^D,\qquad
+               2^p\le Z^p\le 2^D,\qquad p\le D.
+\]
+This contradicts \eqref{bd:box}.
+\end{proof}
+
+The smallest-base argument is applied \emph{after} the reduction
+of the exponent. A common divisor could otherwise make the
+original solution arbitrarily large even when all primitive
+solutions were small.
+
+\subsection{Two candidate cutoffs}\label{bd:instance}
+
+For the cutoff of \cite[Appendix~A]{Vojta} put
+\begin{equation}\label{bd:constants}
+    D_*=\tow_5(3\cdot10^{15}),\qquad B_*=2^{D_*}.
+\end{equation}
+Both are closed terms. At $\eta=1/2$ the index in that
+formulation is $1+\lceil 1/\eta\rceil=3$. The bound on $c$
+is the maximum of $\tow_6(3\cdot10^{15})$ and $\rad(abc)^{3/2}$.
+For use in the alternative reduction the required statement
+would therefore be
+\begin{equation}\label{bd:input}
+                          \PA\vdash\Rmax(B_*).
+\end{equation}
+
+There is a smaller candidate from the intermediate logarithmic
+form of the project~11 method in \cite{Alpoge}. Here we give
+just the implication for the stated shape of estimate.
+At its index $j=3$ the two hypotheses are a threshold
+$T\le\tow_2(12j+65)=\tow_2(101)$ and
+\[
+        \log c\ge T\ \Longrightarrow\
+                       (1-1/j)\log c\le\log\rad(abc).
+\]
+The consequent is equivalent to $c^2\le\rad(abc)^3$.
+For $\log c<T$ the bound $\exp(1)<4$, immediate from the
+series, gives $c<4^{\tow_2(101)}$. Thus a proof of these two
+hypotheses for the same $T$ in the arithmetic interpretation
+would already give $\Rmax(2^D)$ with
+$D=2\tow_2(101)$. For the separate exponent range $n\ge7$ the
+index $j=2$ would suffice with cutoff $4^{\tow_2(89)}$, since
+$\rad(XYZ)^2<Z^6$.
+
+\subsection{A multiplicative version}\label{bd:product}
+
+To make clear what would suffice with a different normalization,
+let $\Rprod(K)$ denote the assertion for the same triples
+\[
+                        c^2\le K^2\rad(abc)^3 .
+\]
+
+\begin{proposition}\label{bd:alt}
+Peano arithmetic proves
+\[
+ \forall t\quad
+ \big(\Rprod(2^t)\ \wedge\ \BoxedF(2^{2t},t+4)
+       \ \longrightarrow\ \FLT\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the same descent to exponent $p\ge5$ and a primitive
+solution. We get
+\[
+    Z^{2p}\le 2^{2t}\rad(XYZ)^3\le 2^{2t}Z^9,
+          \qquad Z^{2p-9}\le 2^{2t}.
+\]
+Since $2p-9\ge1$ and $Z\ge2$, this gives $Z\le 2^{2t}$
+and $2p-9\le 2t$. The latter implies $p\le t+4$.
+\end{proof}
+
+For instance, the project~11 rational statement
+\cite{Alpoge} specializes at its index $1$ to this shape
+with $t=\tow_2(102)$ on squaring. In general, at its
+index $j$ the integer expression is
+\[
+        c^{j+1}\le
+        \tow_3(12j+90)^{j+1}\rad(abc)^{j+2}.
+\]
+The exponents $j+1$ are positive, so passage to integer
+powers preserves the order. Here and above, we compare the
+numerical forms only. The displayed estimates from these two
+projects are not premises of the direct proof.
+
+% ===== expansion.tex =====
+\section{The finite expansion}\label{ex:section}
+
+This section is an ordinary mathematical argument about the
+existence of proofs. We use $b,d$ for ordinary natural numbers
+of the surrounding mathematics. The box assertion at
+$\num b,\num d$ is a single sentence of arithmetic.
+
+\begin{lemma}[Expansion on numerals]\label{ex:lemma}
+Suppose that, for every ordinary prime $5\le p\le d$
+and positive ordinary integers $x,y,z\le b$, one has
+$x^p+y^p\ne z^p$. Then
+\[
+                 \PA\vdash \BoxedF(\num b,\num d).
+\]
+\end{lemma}
+
+\begin{proof}
+We describe the proof for the given $b,d$. All uses of primitive
+recursive notation have the elimination described in
+Section~\ref{nt:codes}.
+
+\paragraph{Closed equations.}
+For a fixed primitive recursive definition $f$, evaluation
+on ordinary numbers supplies a derivation
+\[
+ \PA\vdash f(\num{a_1},\ldots,\num{a_j})=\num{f(a_1,\ldots,a_j)} .
+\]
+For the initial functions take their defining equations.
+For compositions first generate the equations for the
+arguments, then one for the outer function and use substitution.
+For a recursion first evaluate its initial function. At each
+successor instantiate the step equation, substitute the previous
+numeral equality and evaluate the step function. Concatenate
+the derivations up to the specified ordinary argument. These
+instructions are justified by induction on the fixed definition
+and, at a recursion, by ordinary induction on the number of steps.
+For distinct numerals a proof of their inequality strips the
+common successors by injectivity until one side is zero. For
+order tests one may either use a characteristic function or
+apply the same stripping to the two-sided comparison.
+
+\paragraph{The leaves.}
+Use four nested lists in the order $p,x,y,z$, from zero
+through $d,b,b,b$, respectively. At a tuple of numerals
+test the antecedent of \eqref{bd:box}. When a bound or
+primality test fails, use its evaluated value to prove the
+negation of that conjunct, hence the implication. Otherwise
+generate the equalities for $x^p+y^p$ and $z^p$ as above.
+The hypothesis of the lemma says that their two output
+numerals differ. Prove their inequality and substitute the
+evaluations. This gives the implication at the tuple.
+These rules specify a proof at every leaf.
+
+\paragraph{The case splits.}
+For any ordinary $m$ one can form a proof
+\begin{equation}\label{ex:cases}
+      \PA\vdash u\le\num m\ \longrightarrow\
+                      \bigvee_{i=0}^{m}u=\num i .
+\end{equation}
+For zero use $u+w=0\Rightarrow u=0$. For the step
+$u+w=S\num m$ split the witness $w$ into zero or a successor.
+In the former case $u=S\num m$, and in the latter case
+$u\le\num m$ by successor injectivity. Append one disjunct
+using the preceding derivation. This constructs the finite
+disjunction with a separate equality for each numeral.
+
+Given proofs of $\phi(\num i)$ for all $i\le m$, take a
+fresh variable $u$. Use equality substitution in each branch
+of \eqref{ex:cases}, combine by disjunction elimination and
+generalize to get $\forall u\le\num m\ \phi(u)$.
+Apply this rule from the last coordinate towards the first.
+After the four rounds the conclusion is the asserted box
+sentence.
+\end{proof}
+
+The description specifies a finite generator. One can make it
+total on arbitrary cutoffs by returning the first failing tuple
+if a leaf with true antecedent has equal output numerals. For
+fixed test definitions its loops, the numeral evaluations, and
+the operations on finite derivation lists are primitive
+recursive. It suffices to use a fixed proof template for each
+defining equation, substitution, case split and generalization.
+The lengths of the numeral evaluations at the leaves are bounded
+by primitive recursions on the same arguments, as is the
+concatenation at each of the four rounds. The proof of
+Lemma~\ref{ex:lemma} specifies the branch that succeeds when
+its hypothesis holds. We make no assertion that $\PA$ can
+infer that hypothesis from its own proof predicate.
+
+\begin{lemma}[The standard box]\label{ex:wiles}
+For every pair of ordinary natural numbers $b,d$,
+$\PA\vdash\BoxedF(\num b,\num d)$.
+\end{lemma}
+
+\begin{proof}
+In the surrounding mathematics fix $b,d$, an ordinary prime
+$5\le p\le d$ and ordinary positive integers $x,y,z\le b$.
+If $x^p+y^p=z^p$, take the rational numbers
+\[
+                       u=x,\qquad v=y,\qquad w=-z .
+\]
+The prime $p$ is odd, so $u^p+v^p+w^p=0$ and $uvw\ne0$.
+This contradicts \cite[Theorem~0.5]{Wiles}, with the odd-prime
+convention on p.~447 there. See also \cite{TaylorWiles} for the
+companion result used in the published proof. Lemma~\ref{ex:lemma}
+applies.
+\end{proof}
+
+The distinction between the two universal assertions is
+important. Lemma~\ref{ex:wiles} gives a proof for each pair
+of ordinary bounds. Nothing in this step introduces a
+universally quantified arithmetic bound into the conclusion.
+All the leaves are proved by arithmetic calculation. The
+published theorem is used only in establishing, externally,
+that the calculation always produces unequal output numerals
+at the leaves with true antecedent.
+
+% ===== conclusion.tex =====
+\section{What suffices for the second reduction}\label{cl:section}
+
+\begin{corollary}\label{cl:conditional}
+Given a closed primitive recursive term $D_*$ and a proof
+in $\PA$ of $\Rmax(2^{D_*})$, one obtains a proof in $\PA$
+of $\FLT$ using Sections~\ref{nt:codes}, \ref{sm:section},
+\ref{bd:section} and \ref{ex:section}. Likewise a proof of
+$\Rprod(2^{t_*})$ for a closed primitive recursive term $t_*$
+suffices.
+\end{corollary}
+
+\begin{proof}
+Evaluate $D_*$ and $B_*=2^{D_*}$ in the ordinary natural
+numbers. Call their values $d,b$, respectively. These are
+fixed ordinary numbers, so the closed-equation construction of
+Lemma~\ref{ex:lemma} gives
+\[
+            \PA\vdash D_*=\num d,\qquad
+            \PA\vdash B_*=\num b .
+\]
+Take the single derivation supplied by Lemma~\ref{ex:wiles}
+at this pair and substitute these equalities. The result is
+$\PA\vdash\BoxedF(B_*,D_*)$. Combine it with the given proof
+and instantiate Proposition~\ref{bd:reduction} at $D_*$.
+For the multiplicative version use the closed terms $2^{2t_*}$
+and $t_*+4$ for the box, and Proposition~\ref{bd:alt}.
+Eliminating the definitional symbols as in Section~\ref{nt:codes}
+gives the first-order proof in either case.
+\end{proof}
+
+There is also a direct way to check the order of quantifiers.
+In any model of $\PA$, the initial segment below a fixed numeral
+consists of the numerals in \eqref{ex:cases}. Closed terms such
+as \eqref{bd:constants} take the same standard values by the
+recursion equations. If a counterexample occurred in a model
+satisfying the proposed cutoff estimate, the reduction would
+therefore produce one at a tuple of ordinary numerals. Evaluation
+there is absolute. A bare existence assertion for the cutoff
+would remove this reason for the tuple to be standard. The
+finite generator in Section~\ref{ex:section} specifies the proof
+without requiring that a computation of tower size be feasible.
+
+% ===== bibliog.tex =====
+\begin{thebibliography}{9}
+
+\bibitem{Alpoge}
+L.~Alp\"oge, Anonymous and Claude,
+\emph{Lean proofs, readable edition},
+\AlpogePath{projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/AbcOverRationals/RationalAbcTheorem.lean}{project~11, rational abc}
+and
+\AlpogePath{statements/AbcInequalityRationals.lean}{the associated statement},
+revision 91ea0fd9 (December 2026).
+
+\bibitem{Beal}
+OpenAI,
+\OpenAIPaper{Beals-conjecture-and-primes-of-order-three-December-14-2026}{Beal's conjecture and primes of order three},
+preprint (14 December 2026), revision d8a83e95.
+
+\bibitem{Vojta}
+OpenAI,
+\OpenAIPaper{Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{Vojta's conjecture and strong Bombieri--Lang},
+preprint (11 December 2026), revision d8a83e95.
+
+\bibitem{H}
+OpenAI,
+\OpenAIPaper{Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}{Absolute spectral height inequalities on the projective line},
+preprint (14 December 2026), revision d8a83e95.
+
+\bibitem{Height}
+\emph{Filtered jets and tensor heights in Peano arithmetic},
+companion article, Peano proofs (2026).
+
+\bibitem{PeERH}
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.24.0/erh.tex}{\emph{The extended Riemann hypothesis in Peano arithmetic}},
+Peano proofs, version 1.24.0 (2026).
+
+\bibitem{TaylorWiles}
+R.~Taylor and A.~Wiles,
+\href{https://doi.org/10.2307/2118560}{Ring-theoretic properties of certain Hecke algebras},
+\emph{Ann. of Math.} (2) 141 (1995), 553--572.
+
+\bibitem{Wiles}
+A.~Wiles,
+\href{https://doi.org/10.2307/2118559}{Modular elliptic curves and Fermat's Last Theorem},
+\emph{Ann. of Math.} (2) 141 (1995), 443--551.
+
+\end{thebibliography}
+
+\end{document}

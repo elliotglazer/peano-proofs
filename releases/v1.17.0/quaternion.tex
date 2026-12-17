@@ -1,0 +1,494 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Distance graphs over a fixed quadratic field]{Distance graphs in four dimensions over a fixed quadratic field}
+
+\begin{abstract}
+For finitely many lengths $s=\sqrt{a_s}/b$ in four dimensions, write $B=\max(b,\max_s\lceil\sqrt{a_s}\rceil)$, with $b,a_s$ positive integers. We approximate the minimum probability of colour agreement at these lengths on periodic grids, to within $1/(32u)$, by finite graphs in $\mathbb Q(\sqrt2)^4$. Their order is at most $2^{O(u\log(2Bu))}$. The graphs preserve obstructions to finite targets with arbitrary symmetric allowed pairs of labels for each length. We establish a uniform estimate for integer spheres by an elementary form of Kloosterman's method. Factorial denominators control approximations at odd primes. Powers of a single quaternion control the prime two through a rational second-order recurrence which holds for every lattice character.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\mathcal D$ be a nonempty finite set of lengths
+\[
+  s=\sqrt{a_s}/b,\qquad 1\le b\le B,\qquad 1\le a_s\le B^2
+\]
+for positive integers $a_s,b,B$. James Davies \cite[Theorem~1.1]{Davies} proved equality of the ordinary and measurable chromatic numbers in dimensions at least four for these lengths. In dimensions at least five he obtained the same chromatic number over the rationals. In four dimensions his lattice transfer \cite[Theorem~5.2]{Davies} uses a quadratic field. The rational-point conclusion would be false even at unit distance. We give a quantitative result in the fixed field $\mathbb Q(\sqrt2)$.
+
+To see the obstruction over the rationals, let $R$ be the ring of rationals with odd denominator and put $h=(1,1,1,1)/2$. Every rational unit vector belongs to $R^4$ or to $h+R^4$. Indeed, if its least denominator is even, the four integral numerators are all odd by reduction modulo four. The sum of their squares is four modulo eight, so the denominator is twice an odd integer. In each coset of the group $R^4+\mathbb Z h$ choose an origin. For the point $x+\epsilon h$ relative to it, where $x\in R^4$ and $\epsilon=0,1$, use the two bits $\epsilon$ and $\sum_i x_i\bmod 2$. A unit step either changes the first bit or, by its squared norm modulo two, changes the second. This gives four colours, whereas a regular unit simplex in $\mathbb R^4$ needs five.
+
+A periodic grid colouring of $\mathbb R^4$ has period $T$ in each coordinate and is constant on the half-open cubes of the standard grid of mesh $1/p$, for positive integers $T,p$. Write $P_s(f)$ for the joint probability matrix of the labels at $x$ and $x+sY$, for $x$ uniform modulo the periods and $Y$ independently uniform on the unit sphere. Set
+\[
+      \mu_{k,\lambda}=\inf_f
+          \sum_{s\in\mathcal D}\lambda_s\operatorname{tr}P_s(f)
+\]
+for a probability vector $\lambda$ on $\mathcal D$, using all periodic grid colourings with $k$ labels. For a probability distribution $w$ on the unordered edges of a graph, $m_k(w)$ is its minimum monochromatic weight in a $k$-colouring. All logarithms are to base two. Write $\|\cdot\|_*$ for the sum of singular values.
+
+\begin{theorem}\label{qu:main}
+For an integer $u\ge1$ let
+\begin{equation}\label{qu:parameters}
+   \ell=\lceil\log B\rceil,\qquad
+   H=2^{14}u(16+\ell+\lceil\log u\rceil),\qquad M=2^{12}u .
+\end{equation}
+There is a set $W\subset\mathbb Q(\sqrt2)^4$ with $|W|\le 2^{96H}$ and rational probability distributions $w_s$ on its pairs of length $s$. These have the following properties.
+\begin{enumerate}
+\item For a colouring $c$ of $W$ let $P^W_s(c)$ be the probability matrix of the labels of a pair sampled from $w_s$ and ordered by a fair coin. For every $k$ and $c:W\to[k]$ there is a distribution of periodic grid colourings $f$ with
+\begin{equation}\label{qu:trace}
+       \|P^W_s(c)-\mathbb E P_s(f)\|_*<1/(32u)
+                        \qquad(s\in\mathcal D).
+\end{equation}
+In particular, simultaneously for all $k$ and $\lambda$,
+\[
+ m_k\Big(\sum_s\lambda_s w_s\Big)
+ \le\mu_{k,\lambda}
+ \le m_k\Big(\sum_s\lambda_s w_s\Big)+1/(32u).
+\]
+
+\item If $\mu_{k,\lambda}\ge1/u$, there is a simple graph on $W$ with lengths in the support of $\lambda$, of maximum degree at most $2u\lceil\log\max(4,k)\rceil$, on which every $k$-colouring makes more than a proportion $1/(16u)$ of the edges monochromatic. An induced $\mathcal D$-distance graph of chromatic number exactly $k+1$ exists on a subset of $W$.
+\item All coordinates have the form $(a+b'\sqrt2)/Q$ with integers $a,b'$ and a common $Q>0$, all bounded in absolute value by $2^{12H}$. Each has a defining integer polynomial of degree at most two and height at most $2^{24H}$ and a dyadic isolating interval with absolute endpoint numerators and denominators at most $2^{24H}$. Each $w_s$ has a common denominator at most $2^{96(M+2)H}$.
+\end{enumerate}
+\end{theorem}
+
+The input in part~2 can for example be obtained from the labelled inequalities in \cite[Corollary~5]{IS}. That corollary gives the bound on $\mu_{k,\lambda}$ in dimension four. This paper supplies the four-dimensional graphs. For the entire obstruction family we have the following consequence.
+
+\begin{corollary}\label{qu:target}
+Suppose a graph with $m\ge1$ edges of lengths in $\mathcal D$ in $\mathbb R^4$ has no labelling by $[k]$ meeting prescribed symmetric allowed pairs of labels for each length. The $\mathcal D$-distance graph on $W$ of Theorem~\ref{qu:main} with $u=km$ has no such labelling. In particular a finite obstruction to proper colouring can be taken over $\mathbb Q(\sqrt2)$, and one can take $u=m$ in the proper colouring case. The analogous assertions hold over $\mathbb Q$ in dimensions $d\ge5$ with $W$ as in \cite[Theorem~1]{IS}.
+\end{corollary}
+
+\begin{proof}
+Let $C_s$ be the zero-one matrix of forbidden pairs and let $\lambda_s$ be the fraction of the edges of length $s$. For every periodic table the quantity
+\[
+             \sum_s\lambda_s\operatorname{tr}(C_s^t P_s(f))
+\]
+is at least $1/m$, by a common random rotation and translation of the given graph. For a successful labelling of $W$ the corresponding expression on $W$ is zero. Since $\|C_s\|_{\rm op}\le k$, \eqref{qu:trace} would give a distribution of tables with expected value below $k/(32u)$. For proper colouring $C_s=I_k$, of norm one. In the rational case the same argument uses \cite[Proposition~4 and the proof of Theorem~1]{IS}.
+\end{proof}
+
+In particular, take fixed-size subsets of a finite palette as labels and disjoint pairs as the allowed relation. This transfers finite obstructions to multifold colouring. More generally the allowed pairs at any length may be the edges of a specified finite target graph.
+
+In ordinary set theory with choice, Corollary~\ref{qu:target} also gives equality of the chromatic numbers on $\mathbb Q(\sqrt2)^4$ and $\mathbb R^4$ for these lengths. Indeed if the former has a proper $k$-colouring, every finite subset of the latter does. Well-order the points of $\mathbb R^4$ and assign colours successively, requiring that every finite subset still admit a proper colouring respecting all assignments on that subset. If no colour works at a successor step, take the union of the $k$ finite witnesses to failure and the point itself. A colouring of that union contradicts one of the witnesses. At a limit stage the condition persists by finiteness. The resulting colouring is proper, and the converse is restriction. The same argument works with any of the finite targets above. This use of choice is confined to the infinite assertion.
+
+Our argument follows Davies in controlling Fourier multipliers on three-spheres and using several embeddings of grids to avoid small denominators. The prime-radius estimate in \cite[\S4]{Davies} uses Magyar's estimates \cite{Magyar}. Here the squared radii may be highly composite. We give the needed estimate, including the dependence on the two-part of the radius squared, by a direct version of the method of Kloosterman \cite{Kl}. The passage from the resulting character comparison to graphs uses \cite[Proposition~4]{IS}. It develops the averaging over translates and rotations of grids used in the plane by Benjamin Przybocki \cite[\S1 and Appendix~A]{Prz}.
+
+\section{Integer spheres in four variables}
+
+Use $e(x)=\exp(2\pi\mathrm i x)$ and $\Omega(t)=\mathbb E e(tY_1)$. Throughout put $P=2^H$. For a positive integer $N$ write $R=\sqrt N$ and $\nu=v_2(N)$. Set
+\[
+ S_N(\alpha)=\sum_{x\in\mathbb Z^4:\, |x|^2=N} e(\alpha\cdot x),
+ \qquad
+ G_R(\alpha)=\mathbb E e(\alpha\cdot\lfloor RY+V\rfloor),
+\]
+where $V$ is uniform on $[0,1)^4$ and independent of $Y$.
+
+\begin{lemma}\label{qu:shell}
+Suppose $P^{16}\le N\le P^{20}$ and $\nu\le2\ell$. Then $S_N(0)\ge 2^{53}u^4$. For every $\alpha\in\mathbb R^4$ there is at most one rational vector $z$ of common denominator $t\le P$ with
+\begin{equation}\label{qu:near}
+                 \|\alpha-z\|_\infty\le P^2/R ,
+\end{equation}
+where the common denominator is the least positive integer $t$ with $tz\in\mathbb Z^4$. If such $z$ exists with $t=2^e t_0>1$ and $t_0$ odd, then
+\begin{equation}\label{qu:loss}
+ \left|\frac{S_N(\alpha)}{S_N(0)}-G_R(\alpha)\right|
+     \le\frac1{1024u}+\frac2{t_0}\min(1,4\cdot 2^{\nu-e}).
+\end{equation}
+In all other cases the error is at most $1/(1024u)$.
+\end{lemma}
+
+The proof occupies this and the next section. We first record the complete sums and the dependence of their bounds on $N$.
+
+\subsection{A fourth moment}
+
+For odd $v$ write
+\[
+ K_v(A,B')=\sum_{x\bmod v}^{*}
+                  e((Ax+B'\bar x)/v),
+\]
+where a star restricts to units and a bar denotes inversion modulo $v$. Write $\omega(v)$ for the number of distinct prime factors of $v$. We use
+\begin{equation}\label{qu:kl}
+          |K_v(A,B')|\le
+             2^{\omega(v)}v^{3/4}\gcd(A,v)^{1/4}.
+\end{equation}
+
+For a prime $p\nmid A$ consider $K_p(b,A)$ and sum its fourth powers in absolute value over $b\bmod p$. By orthogonality the result is
+\[
+   p\sum_{s\bmod p}
+       \left|\sum_{\substack{x+y=s\\xy\ne0}}
+           e(A(\bar x+\bar y)/p)\right|^2 .
+\]
+The term $s=0$ inside the outer sum is $(p-1)^2$. For $s\ne0$ put $x=st$, $y=s(1-t)$. The phase numerator becomes $A\bar s/(t(1-t))$ in the field. As $s$ varies, $A\bar s$ runs through all nonzero residues. Adding the zero residue and using orthogonality bounds the sum over $s\ne0$ by $2p^2$, since $1/(t(1-t))$ has at most two preimages. Thus the fourth moment is at most $3p^3$. Interchanging $A,B'$ by inversion proves the prime estimate whenever one coefficient is a unit.
+
+For $p^j$ with $j\ge2$ and one coefficient a unit, group the terms by $x$ modulo $p^{\lceil j/2\rceil}$. In the remaining variable the inverse expands linearly modulo $p^j$. Orthogonality leaves only
+\[
+                  Ax^2=B'\pmod{p^{\lfloor j/2\rfloor}}.
+\]
+There are at most two unit roots modulo this last power. If roots exist both coefficients are units, and each root modulo $p$ has a unique lift at each stage since $p$ is odd. The absolute sum is therefore at most $2p^{\lceil j/2\rceil}\le2p^{3j/4}$. If both coefficients are divisible by $p$, first remove their common power of $p$ up to $p^j$, gaining at most that power as a factor in the sum. The Chinese remainder theorem combines the bounds over prime powers, multiplying coefficients only by local units. This proves \eqref{qu:kl}.
+
+\subsection{Quadratic sums}
+Put
+\[
+  g_q(a,m)=q^{-1}\sum_{x\bmod q}e((ax^2+mx)/q),\qquad (a,q)=1 .
+\]
+At $q=1$ take $a=0$ and $g_1=1$. Squaring and grouping by the difference of two arguments gives $|g_q|\le\sqrt{2/q}$, and $|g_q|=q^{-1/2}$ for odd $q$.
+
+For odd $q$, completion of the square and the fourth power formula give
+\begin{equation}\label{qu:gauss}
+      g_q(a,m)=e(-\overline{4a}m^2/q)\,g_q(a,0),\qquad
+      g_q(a,0)^4=q^{-2}.
+\end{equation}
+To see the second identity at an odd prime, changing $a$ to $-a$ either preserves the set of nonzero squares after multiplication by $a$, or interchanges that set with its complement in the units. The quadratic sum is then unchanged or negated, hence is real or purely imaginary. For $p^j$ with $j\ge2$, writing $x$ modulo $p^{j-1}$ first and summing the final digit gives
+\[
+           p^j g_{p^j}(a,0)=p\,p^{j-2}g_{p^{j-2}}(a,0).
+\]
+Indeed only multiples of $p$ survive. The Chinese remainder theorem finishes \eqref{qu:gauss}.
+
+For $a$ odd we also have
+\begin{equation}\label{qu:gauss2}
+    g_2(a,0)=0,\qquad g_{2^j}(a,0)^4=-4\cdot 2^{-2j}\quad(j\ge2).
+\end{equation}
+The unnormalized sums at $4$ and $8$ are $2(1+\mathrm i^a)$ and $4e(a/8)$. For $j\ge4$ the contribution from odd arguments vanishes by translation by $2^{j-2}$, and that from even arguments is twice the unnormalized sum at $2^{j-2}$.
+
+\subsection{An incomplete sum in the arc centre}
+Write $q=2^j v$ with $v$ odd. For fixed $m\in\mathbb Z^4$ and any cyclic interval $I$ of residues modulo $q$, we have
+\begin{align}
+ \left|\sum_{\substack{a\bmod q\\\bar a\in I}}^{*}
+       e(-Na/q)\prod_{i=1}^4 g_q(a,m_i)\right|
+   &\le B_q,\label{qu:arc}\\
+ B_q&=(3+\log q)\frac4{2^j}\,
+        \frac{2^{\omega(v)}\gcd(v,N)^{1/4}}{v^{5/4}}.\notag
+\end{align}
+
+For $q=1$ include the single residue if selected. Expand $1_I$ in characters. The absolute sum of its normalized Fourier coefficients is at most $3+\log q$, by bounding the coefficient of a nonzero frequency at distance $r$ from zero by $1/(2r)$ using the geometric series. With any resulting twist $e(h\bar a/q)$, the complete sum splits into its dyadic and odd parts. For the first use $|g_{2^j}|\le(2/2^j)^{1/2}$ and sum trivially. For the second apply \eqref{qu:gauss}. More explicitly, if $w$ is the inverse of $2^j$ modulo $v$, the quadratic and linear coefficients on the odd part are $wa$ and $wm_i$. Thus the product supplies a factor $v^{-2}$ times a phase linear in $\bar a\bmod v$. The remaining Kloosterman sum has first coefficient $-Nw$, and \eqref{qu:kl} yields \eqref{qu:arc}.
+
+For our $H,N$ we have the useful explicit estimate
+\begin{equation}\label{qu:sum}
+                   \sum_{q\ge1}q^{1/32}B_q\le2^{H/128}.
+\end{equation}
+Indeed $3+\log q\le64 q^{1/32}$. The dyadic sum after this substitution is bounded by $\sum_{j\ge0}2^{-15j/16}<4$. Bounding the odd sum by an Euler product bounds the left side of \eqref{qu:sum} by
+\[
+   2^{10}\prod_{\substack{p>2\\p\nmid N}}(1+4p^{-19/16})
+          \prod_{\substack{p>2\\p\mid N}}(1+4p^{-15/16}).
+\]
+Here the primes dividing $N$ can lose the full factor $p^{1/4}$ per power. Their number is at most $\log N\le20H$. The logarithm of the display is at most
+\[
+  10+8\big(16/3+16(20H)^{1/16}\big)
+     \le64+128(20H)^{1/16}\le H/128 .
+\]
+For the last inequality $H\ge2^{18}$ implies $(20H)^{1/16}\le H/2^{15}$. The bound \eqref{qu:sum} follows.
+
+\section{Proof of the sphere estimate}
+
+\subsection{Farey intervals}
+Partition the circle of phases $\theta$ by the reduced fractions $a/q$ with $q\le U=\lfloor R\rfloor$, using the mediant between consecutive fractions as the partition point. At $a/q$ write $\theta=a/q+\beta$. For $q>1$ the denominators $q_-,q_+$ of the neighbours lie in $(U-q,U]$ and satisfy
+\[
+               q_-\equiv\bar a,\qquad q_+\equiv-\bar a\pmod q .
+\]
+In fact these conditions determine integers in that range. Taking the numerators $(a q_--1)/q$ and $(a q_++1)/q$ gives determinant one with $a/q$. Any strict intermediate fraction must have denominator at least the sum of the denominators by expressing its column as a positive integer combination in the determinant-one basis. Thus these are the neighbours. At $0/1$ use $\pm1/U$. Consequently the interval around $a/q$ has left and right widths
+\[
+                  1/(q(q+q_-)),\qquad 1/(q(q+q_+)).
+\]
+It contains $|\beta|<1/(2qU)$ and is contained in $|\beta|\le1/(qU)$. For fixed $q,\beta$ the allowed $a$ satisfy one cyclic interval condition on $\bar a$ since only one neighbouring denominator is constrained. Endpoints of measure zero can be ignored.
+
+\subsection{The contribution at a rational point}
+
+Write
+\[
+ \mathfrak S_N(z)
+     =\sum_{q:\,qz\in\mathbb Z^4}
+         \sum_{a\bmod q}^{*}e(-Na/q)\prod_{i=1}^4 g_q(a,qz_i).
+\]
+This series, grouped by $q$, is absolutely convergent by \eqref{qu:sum}. Denote $c_4=e^{-\pi}\pi^2\ge1/16$. If $z$ in \eqref{qu:near} exists it is unique, since distinct vectors with denominators at most $P$ differ by at least $P^{-2}$ in some coordinate. We claim
+\begin{equation}\label{qu:approx}
+ \left|e^{-\pi}R^{-2}S_N(\alpha)
+       -c_4\mathfrak S_N(z)\Omega(R|\alpha-z|)\right|
+                           \le2^{-H/64},
+\end{equation}
+where the second term is taken to be zero when there is no such $z$.
+
+Use orthogonality in $\theta$ for $|x|^2=N$ with Gaussian weight $\exp(-\pi|x|^2/R^2)$. For $h=R^2\beta$, $w=1-2\mathrm i h$, the summand at $a/q$ in the normalized integral for $e^{-\pi}R^{-2}S_N(\alpha)$, with respect to $dh$, is
+\[
+ e(-h)w^{-2}\sum_{m\in\mathbb Z^4}
+   \exp(-\pi R^2|m/q-\alpha|^2/w)
+           e(-Na/q)\prod_{i=1}^4 g_q(a,m_i).
+\]
+This is the Gaussian expansion in the proof of \cite[Lemma~2]{IS}. It follows by periodizing the one-variable function $\exp(-\pi w x^2/R^2)e(\alpha_i x)$ modulo $q$ and evaluating its Fourier coefficients by Gaussian integration. This identity is valid in every dimension, independently of the summability estimate used after it.
+
+For each $q,h,m$ sum first over the allowed $a$, using \eqref{qu:arc}. This order of summation is important in dimension four. Since $q|w|/R\le q/R+2R/U\le5$, the absolute sum over $m$ of the Gaussians with half their real exponent is at most $10^4$. In each coordinate the sum is bounded by $2+\sqrt2 q|w|/R$ by integral comparison. Thus we have an integrable bound $10^4 B_q|w|^{-2}$, leaving half the Gaussian exponent available. The integral of $|w|^{-2}$ is at most $4$ and its tail for $|h|>P$ at most $2/P$.
+
+Remove $q>P$ and $|h|>P$. At the remaining $q,h$ every reduced $a$ occurs. If $m/q$ is not the candidate of \eqref{qu:near}, the reserved exponential gives a factor at most $\exp(-\pi P^2/18)\le P^{-1}$. For $m=qz$ complete the sum in $q$ and integral in $h$. By \eqref{qu:sum} the total cost of the two truncations, the discarded terms and the two completions is at most
+\[
+       2^{20}P^{-1/32}2^{H/128}\le2^{-H/64}.
+\]
+For the completed integral use
+\[
+  \int_{\mathbb R}e(-h)(1-2\mathrm i h)^{-2}
+       \exp(-\pi|\eta|^2/(1-2\mathrm i h))\,dh
+               =c_4\Omega(|\eta|).
+\]
+As in \cite[Lemma~2]{IS}, insertion of the cutoff $\exp(-\pi h^2/A^2)$ and Gaussian integration gives the radial kernel $A\exp(-\pi A^2(|x|^2-1)^2)$ against $\exp(-\pi|x|^2)e(\eta\cdot x)$ on $\mathbb R^4$. Letting $A\to\infty$ evaluates the spherical integral at squared radius one, with factor $e^{-\pi}$ times twice the volume $\pi^2/2$ of the unit ball. This proves \eqref{qu:approx}.
+
+\subsection{Local factors}
+
+For a rational vector $z$ of denominator $t$, write it modulo $\mathbb Z^4$ as a sum of its $p$-primary components $z_p$ of denominators $p^{e_p}$, where $e_p=v_p(t)$. For $j\ge e_p$ let
+\[
+ A_{p^j}(z_p)=\sum_{a\bmod p^j}^{*}
+     e(-Na/p^j)\prod_{i=1}^4 g_{p^j}(a,p^j(z_p)_i).
+\]
+With $A_1(0)=1$, define $\sigma_p(z_p)=\sum_{j\ge e_p}A_{p^j}(z_p)$. Then
+\begin{equation}\label{qu:product}
+               \mathfrak S_N(z)=\prod_p\sigma_p(z_p).
+\end{equation}
+
+Indeed the inner sum at $q$ averages $e(z\cdot x)$ over $x$ modulo $q$, weighted by the sum of primitive characters at $|x|^2-N$. Both factors split by the Chinese remainder theorem, and the condition $t\mid q$ gives precisely the lower bounds $e_p$. Absolute convergence in $q$ permits the product. For every $L\ge e_p$ we also have
+\begin{equation}\label{qu:localcount}
+ \sum_{j=e_p}^{L}A_{p^j}(z_p)
+ =p^{-3L}\sum_{\substack{x\bmod p^L\\|x|^2\equiv N\bmod p^L}}
+                            e(z_p\cdot x).
+\end{equation}
+Expand the congruence indicator and sort the characters by exact conductor. Terms of conductor below $p^{e_p}$ vanish on averaging over lifts, by the definition of $e_p$. In particular $|\sigma_p(z_p)|\le\sigma_p(0)$.
+
+For odd primes, \eqref{qu:gauss} gives
+\[
+   \sigma_p(0)=1+\sum_{j\ge1}p^{-2j}c_{p^j}(N),\qquad
+   c_{p^j}(N)=p^j1_{p^j\mid N}-p^{j-1}1_{p^{j-1}\mid N}.
+\]
+This formula for the sum of primitive characters follows by subtraction. Only $j=1+v_p(N)$ gives a negative summand, of magnitude at most $p^{-2}$. Thus $\sigma_p(0)\ge1-p^{-2}$. If $e_p>0$, the trivial bound on the sum of absolute values within each $A_{p^j}$ yields
+\[
+      |\sigma_p(z_p)|\le
+           \sum_{j\ge e_p}(p^j-p^{j-1})p^{-2j}=p^{-e_p}.
+\]
+Since $\prod_{n\ge2}(1-n^{-2})=1/2$, the product of the odd factors at zero is at least $1/2$. The product of the corresponding absolute ratios is at most $2/t_0$.
+
+At $2$, \eqref{qu:gauss2} gives
+\[
+      \sigma_2(0)=1-4\sum_{j\ge2}2^{-2j}c_{2^j}(N)
+                   =\begin{cases}
+                    1&\nu=0,\\
+                    3\cdot2^{-\nu}&\nu\ge1.
+                    \end{cases}
+\]
+For $e=e_2\ge1$ the bound $|g_{2^j}|\le(2/2^j)^{1/2}$ gives $|\sigma_2(z_2)|\le\sum_{j\ge e}2^{j-1}4\cdot2^{-2j}=4\cdot2^{-e}$. Combining with \eqref{qu:localcount} gives
+\begin{equation}\label{qu:ratio}
+ \mathfrak S_N(0)\ge2^{-1-2\ell},\qquad
+ \left|\frac{\mathfrak S_N(z)}{\mathfrak S_N(0)}\right|
+            \le\frac2{t_0}\min(1,4\cdot2^{\nu-e}).
+\end{equation}
+The minimum is useful for lengths whose squared numerators have high two-adic valuation.
+
+\begin{proof}[Completion of the proof of Lemma~\ref{qu:shell}]
+By \eqref{qu:approx} at zero,
+\[
+     e^{-\pi}R^{-2} S_N(0)\ge 2^{-6-2\ell},\qquad
+     S_N(0)\ge 2^{53}u^4
+\]
+since $N\ge2^{16H}$ and $H\ge2^{14}u(16+\ell)$. By $|S_N(\alpha)|\le S_N(0)$ the error after normalization is at most
+$2^{6+2\ell-H/64}\le2^{-20}/u$. Thus the normalized multiplier differs by at most this much from
+\[
+               \frac{\mathfrak S_N(z)}{\mathfrak S_N(0)}
+                             \Omega(R|\alpha-z|),
+\]
+with value zero in the absence of a candidate.
+
+At an integral candidate the ratio is one. Subtract this integer vector before rounding, which then costs at most $8\pi P^2/R$. Otherwise $R|\alpha-m|>P^2$ for all $m\in\mathbb Z^4$. Averaging over the independent rounding coordinates gives a convex combination of the numbers $\Omega(R|\alpha-m|)$, with weights
+\[
+         \prod_{i=1}^4
+         \left(\frac{\sin(\pi(\alpha_i-m_i))}
+                    {\pi(\alpha_i-m_i)}\right)^2
+\]
+and continuous values at zero. These are the Fourier coefficients of linear interpolation in each variable after removal of the phase, as in \cite[Lemma~2]{IS}. In dimension four $Y_1$ has density $2\sqrt{1-x^2}/\pi$ on $[-1,1]$, so $|\Omega(t)|\le 2/t$ for $t>0$ by integration by parts. Thus $|G_R(\alpha)|\le 2/P^2$ in this case. The assertion follows from \eqref{qu:ratio}.
+\end{proof}
+
+\section{A fixed quaternion and a sequence of grid denominators}
+
+Let $O$ denote left multiplication on the real quaternions, in the standard basis, by
+\[
+                  \frac{-3+\mathbf i+\sqrt2\,\mathbf j+2\mathbf k}{4}.
+\]
+The norm is one since $9+1+2+4=16$. Its conjugate under $\sqrt2\mapsto-\sqrt2$ also has norm one. Thus $O$ and its field conjugate are orthogonal. Quaternion conjugation gives the recurrence
+\begin{equation}\label{qu:rec}
+                 2O^2+3O+2I=0.
+\end{equation}
+The entries of $O^i$ lie in $4^{-i}\mathbb Z[\sqrt2]$.
+
+Choose positive integers
+\begin{equation}\label{qu:den}
+ J=2^{12}u(2\ell+3),\qquad
+ D_j=b(P^8+1)\frac{j!}{2^{v_2(j!)}}
+                   \quad(1\le j\le M),\qquad Q=4^JD_M .
+\end{equation}
+
+Then $J\le H/2$, $\log D_M\le\ell+8H+1+M\log M\le9H$ and $\log Q\le10H$. For $s\in\mathcal D$ the integer
+\[
+               N=s^2 D_j^2
+                 =a_s(P^8+1)^2(j!/2^{v_2(j!)})^2
+\]
+lies between $P^{16}$ and $P^{20}$ and has $v_2(N)=v_2(a_s)\le2\ell$. In particular Lemma~\ref{qu:shell} applies to all the radii used here.
+
+Let $\Gamma=Q^{-1}\mathbb Z[\sqrt2]^4$. Take independent uniform $0\le i<J$ and $1\le j\le M$, and put $R=sD_j$. Compare on $\Gamma$ the two laws
+\begin{equation}\label{qu:laws}
+ \begin{aligned}
+   \pi_s&:\quad O^i n/D_j\qquad
+            (n\text{ uniform on }\{x\in\mathbb Z^4:|x|=R\}),\\
+   \rho_s&:\quad O^i \lfloor RY+V\rfloor/D_j .
+ \end{aligned}
+\end{equation}
+All these steps belong to $\Gamma$ since $D_j\mid D_M$ and $i<J$.
+
+\begin{proposition}\label{qu:char}
+For every character $\chi$ of the additive group $\Gamma$ and every $s\in\mathcal D$,
+\[
+                 |\mathbb E_{\pi_s}\chi-\mathbb E_{\rho_s}\chi|
+                                  <1/(128u).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose a real additive lift $L:\Gamma\to\mathbb R$ of $\chi$, so that $\chi(x)=e(L(x))$. Such a lift is obtained by taking arguments on a basis of this free abelian group of rank eight. Put $(a_i)_h=L(O^i e_h)$ for $1\le h\le4$, using the four standard vectors $e_h$ of $\mathbb R^4$. For integer vectors $n$ we have
+\[
+ \chi(O^i n/D_j)=e((a_i/D_j)\cdot n),
+ \qquad
+ 2a_{i+2}+3a_{i+1}+2a_i=0
+\]
+where the recurrence is used for $0\le i\le J-3$.
+
+Here division by $D_j$ in the phase follows by multiplying a group element by $D_j$ before applying $L$. The recurrence follows from the integral identity \eqref{qu:rec}. No linearity of $L$ over $\mathbb Q(\sqrt2)$ or continuity in the physical topology is assumed.
+
+Use Lemma~\ref{qu:shell} at $\alpha=a_i/D_j$. Call a rational vector satisfying \eqref{qu:near} with denominator $1<2^e t_0\le P$, $t_0$ odd, a centre for the index pair. We bound the second term of \eqref{qu:loss} separately according as $t_0>1$ or $t_0=1$.
+
+\smallskip
+\noindent\emph{Centres with an odd prime in the denominator.}
+Fix $i$. Any two centres $z_j,z_{j'}$ with $j<j'$ satisfy
+\[
+ \|D_j z_j-D_{j'}z_{j'}\|_\infty\le 2P^2/s.
+\]
+The left side, if nonzero, would be at least $D_j/P^2$ by the divisibility chain and the denominator bounds. This exceeds $2P^2/s$, so the scaled centres are equal. Let $j_0$ be the first index having a centre with odd part $t_0>1$, if any, and take a prime $p\mid t_0$ there. Fix a coordinate in which this prime occurs in the reduced denominator. For another centre at $j\ge j_0$ the rational coordinate equals its value at $j_0$ divided by $D_j/D_{j_0}$. Hence the odd part of its denominator is at least
+\[
+                   p^{1+\lfloor(j-j_0)/p\rfloor}
+\]
+by \eqref{qu:den}. Summing the additional error over these $j$ therefore costs at most
+\[
+                2\sum_{h\ge0} p^{-1-\lfloor h/p\rfloor}
+                         =2p/(p-1)\le3 .
+\]
+The factorial schedule makes this bound independent of the first prime encountered.
+
+\smallskip
+\noindent\emph{Centres of denominator $2^e$, $e\ge1$.}
+Now fix $j$. We claim each $e\ge1$ occurs at most twice as the exact denominator exponent of such a centre. Put $x_i=a_i/D_j$ and define
+\[
+ U_0=0,\qquad U_1=1,\qquad
+ U_{h+2}=-\tfrac32 U_{h+1}-U_h.
+\]
+Then $|U_h|<2$ since $U_h=\sin(h\theta)/\sin\theta$ with $\cos\theta=-3/4$. Also $2^{h-1}U_h$ is an odd integer for $h\ge1$, by the recurrence with coefficients $-3,-4$ after rescaling. For $a<b\le c$ the identity
+\begin{equation}\label{qu:interpolate}
+       U_{b-a}x_c=U_{c-a}x_b-U_{c-b}x_a
+\end{equation}
+follows from the same recurrence, or the sine subtraction formula.
+
+If at least two dyadic centres occur let $a<b$ be their first two indices. For every later dyadic centre at $c$, replace $x_a,x_b,x_c$ by their centres in \eqref{qu:interpolate}. The error has maximum norm at most $6P^2/R$ and is in $(2^J P)^{-1}\mathbb Z^4$, since $P$ is a power of two. As $6P^2/R<1/(2^JP)$ this error vanishes. Thus all dyadic centres in question lie on one rational vector sequence $y_i$ satisfying
+\[
+                  2y_{i-1}+3y_i+2y_{i+1}=0.
+\]
+Indeed there is a unique such sequence through the first two values, since $U_{b-a}\ne0$.
+
+For a rational vector $y_i$ let $E_i=\max_h(-v_2((y_i)_h))$, assigning $-\infty$ to zero. Whenever $E_i$ is finite and $E_{i+1}\le E_i$, the recurrence gives $E_{i-1}=E_i+1$. In fact the two terms of $y_{i-1}=-(3/2)y_i-y_{i+1}$ have distinct maximal denominator exponents, so the larger persists. The same holds in the other direction. In particular a strict increase $E_i<E_{i+1}$ forces all successive exponents to increase by one from $E_{i+1}$ onwards. Three occurrences of one finite value are impossible. If there is any strict increase from the first occurrence up to the second, the third is excluded. If there is none, all intervening exponents equal this value and the recurrence forces a strict increase just after the first equal adjacent pair. Thus a dyadic centre of exact denominator $2^e$ can occur at most twice.
+
+By \eqref{qu:loss} the additional error summed over these rotation indices is at most
+\[
+          4\sum_{e\ge1}\min(1,4\cdot 2^{\nu-e})
+                   =4(\nu+3)\le4(2\ell+3).
+\]
+Combining the two estimates with the base error in Lemma~\ref{qu:shell} gives
+\[
+               \frac1{1024u}+\frac3M+\frac{4(2\ell+3)}J
+                    <\frac1{128u}.
+\]
+\end{proof}
+
+\section{Finite graphs and coordinate bounds}
+
+\begin{proof}[Proof of Theorem~\ref{qu:main}]
+We verify all hypotheses of \cite[Proposition~4]{IS}, the comparison of label matrices on periodic grids and finite sets. Use the laws \eqref{qu:laws}. The character estimate is Proposition~\ref{qu:char}. The exact law $\pi_s$ is symmetric and its atoms are at most $1/(2r)$ with $r=2^{52}u^4$, by Lemma~\ref{qu:shell} and injectivity of the rotation and scaling on each sphere. The grid law uses the same distribution of $(O^i,D_j)$ for every $s$.
+
+Take
+\[
+ T=512uB,\qquad \zeta=\frac1{256r},\qquad A=16TQ/\zeta ,
+\]
+and let $W$ consist of all vectors with coordinates $(a+b'\sqrt2)/Q$ with $|a|,|b'|\le A$ integral. The required shifts are the steps in $\pi_s$ and the table positions $O^i I/D_j$ for $I\in\{0,\ldots,TD_j-1\}^4$. Each shift has Euclidean norm at most $2T$ under either real embedding by orthogonality. Its coefficients in the eight generators of $\Gamma$ thus have absolute values at most $2TQ$, by taking half the sum and the difference divided by $2\sqrt2$. Hence for uniform $X\in W$ and each required shift $w$,
+\[
+                   \Pr[X+w\notin W]\le 16TQ/(2A+1)\le\zeta .
+\]
+
+For clarity, the distribution from \cite[Proposition~4]{IS} samples $i,j$ and $X$ independently and gives table index $I$ the label $c(X+O^i I/D_j)$ wherever defined, filling the other cells arbitrarily. The graph weights come from normalizing $A_s(x,y)=\pi_s(y-x)$ on $W\times W$, then forgetting the orientation. That proposition applies to any finite-rank free subgroup and any lengths, giving \eqref{qu:trace}, the weighted inequalities and the two graph conclusions. The matching argument for the degree bound uses the matrices $A_s$ before normalization, as detailed in its proof and in \cite[\S8.1]{LR}.
+
+We have $A=2^{73}u^5 BQ$ and
+\[
+       \log(2A+1)\le75+5\log u+\ell+10H\le 11H .
+\]
+Thus $|W|=(2A+1)^8\le 2^{96H}$. Use the polynomial $QX-a$ when $b'=0$ and otherwise $(QX-a)^2-2(b')^2$. The coefficient bounds follow from $A,Q\le2^{11H}$. In the second case the roots differ by at least $2\sqrt2/Q$, so the containing dyadic interval of width $2^{-\lceil\log Q\rceil}$ isolates the desired root. For a rational coordinate use $[-2^{12H},2^{12H}]$. In both cases the stated bounds for the endpoints follow.
+
+For each $s$ a common denominator before normalization is $JM\prod_{j=1}^M S_{s^2 D_j^2}(0)$. Each count is at most $(2BD_M+1)^4\le2^{48H}$, and the total after clearing denominators is at most $|W|$ times that common denominator, by the row sums. This gives the claimed bit bound after normalization.
+\end{proof}
+
+The argument is uniform in the integer parameters. In particular it is an informal proof in $\mathrm{ACA}_0$ for the finite assertions. All uses of valuations are on rational numbers. The Farey partitions, residue calculations, powers of the quaternion and integer boxes are bounded finite operations. The Gaussian integrations and interpolation identities have the effective approximations in \cite[\S\S2,5]{IS}. Here the summable tail in the denominator variable beyond any $L$ is bounded by $2^{H/128}L^{-1/32}$ from \eqref{qu:sum}, and the tail in the rescaled arc variable by integration of $|1-2\mathrm i h|^{-2}$. Local products in \eqref{qu:product} can be taken by first including every prime dividing $t$ and all primes up to $L$, and taking all their powers through an exponent large enough to include $q\le L$. The omitted terms are bounded by the same tail. The output weights use only integers and comparisons of the specified lengths use squared distances in a quadratic field. The passage to a simple graph, if required, can be realized by bounded search.
+
+\begin{thebibliography}{99}
+
+\bibitem{Davies}
+James Davies,
+\emph{Measurable obstructions for unmeasurable colourings},
+\href{https://arxiv.org/abs/2610.12301v1}{arXiv:2610.12301v1}, 2026.
+
+\bibitem{Kl}
+H.~D.~Kloosterman,
+\emph{On the representation of numbers in the form $ax^2+by^2+cz^2+dt^2$},
+Acta Math. \textbf{49} (1926), 407--464, \href{https://doi.org/10.1007/BF02564120}{doi:10.1007/BF02564120}.
+
+\bibitem{Magyar}
+\'Akos Magyar,
+\emph{On the distribution of lattice points on spheres and level surfaces of polynomials},
+J. Number Theory \textbf{122} (2007), 69--83, \href{https://doi.org/10.1016/j.jnt.2006.03.006}{doi:10.1016/j.jnt.2006.03.006}.
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{IS}
+\emph{Finite rational distance graphs from averages over integer spheres},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.17.0/lattice.pdf}{companion paper}, 2026.
+
+\bibitem{LR}
+\emph{Reflection parity and the size of finite unit-distance graphs},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/c6021bdfed44-reflection.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+\end{document}

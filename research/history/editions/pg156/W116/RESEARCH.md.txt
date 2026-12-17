@@ -1,0 +1,57 @@
+# Research notes on the 156 bound
+
+[Current paper](prime-gaps-156-pa.pdf) · [Proof inventory](CHECKS.md) · [Sources](SOURCES.md) · [Findings](REVIEW.md) · [Reproduction](COMPUTATIONS.md)
+
+This handoff covers the work on the PA interpretation of 156 begun on 17 December 2026. It belongs to the working papers after v1.22.0. No previously tagged Peano Proofs article is being revised here. The aim is a proof for an arbitrary lower cutoff, and the convention for a gap is the difference between consecutive primes.
+
+## Original mathematical material
+
+| Text or calculation | Provenance and content | How to read it |
+| --- | --- | --- |
+| [First assembly](notes/first-assembly.tex) | Original 47-page agent manuscript, retained byte for byte. Includes the first finite-cover argument, estimates, sieve comparison and proposed numerical justification. | **Superseded.** The statement of an unconditional proof by reference exceeds the evidence. Its title and theorem are historical. |
+| [Changes leading to 55 pages](notes/draft55.diff) | Lossless difference between the first source and the next retained assembly. Includes the determinant calculation on products of curves, real-trace argument, cut tests, coherent padding, signed costs and two-mark transform. | Apply to the first assembly only. Historical working text. |
+| [Changes leading to 57 pages](notes/draft57.diff) | Lossless difference from the 55-page source. Includes the grouped convolution expansion, the support tuple before Fourier separation and the explicit small-subset calculation. | Apply after the preceding change. The unconditional heading still belongs to a draft. |
+| [W60](https://github.com/elliotglazer/peano-proofs/tree/public-v1.39.0/research/prime-gaps-156) | First uploaded manuscript with TeX, PDF and notes, preserving the two conditional results and direct lower sums. | The referenced version predates the six analytic appendices. |
+| [W95](https://github.com/elliotglazer/peano-proofs/tree/public-v1.39.0/research/prime-gaps-156) | The second working paper includes the derivation of the four distribution estimates from a single universal arithmetic sentence. | Theorems 1.1, 1.2 and 15.2 specify the distinct reductions. |
+| [Distribution calculations](notes/distribution.md) | Additional mathematical notes made during W95. The matrix signs, simultaneous periods, two residue cancellations and competing diagonals are worked out. | Read together with C16–C17, Appendices A–F and [the changes after W60](REVIEW.md#second-working-paper-w95). |
+| [W103](https://github.com/elliotglazer/peano-proofs/tree/public-v1.39.0/research/prime-gaps-156) | Third working paper, including the finite-field proof, with arithmetic treatments of the curve calculation, integral trace, degeneration, weights and ramification. | Theorem 1.3 still needs a proof of positivity to give an unconditional result. |
+| [Finite-cover sheets](notes/curves.md) | Agent-authored calculations made during W103. Even group order in an affine example, signs of the transport, direct local freeness, repeated points and the moving pole. | See the [record for W103](REVIEW.md#third-working-paper-w103) and C19. |
+| [W116](prime-gaps-156-pa.tex) | Adds the two numerical appendices, the ordinary margin under N3 and Corollary 1.4. | Read §§15–17 and Appendices G–H with [the review](REVIEW.md#fourth-working-paper-w116). |
+| [Quadrature calculations](notes/quadrature.md) | Original calculations for the Legendre weight, moving average, transform error and small-cut domination. Includes the failed mixed-scale node argument. | [Node intervals](data/gauss.tsv), [spectral maxima](data/masks.json), and C21–C23. |
+| [Arithmetic working files](../../scripts/prime-gaps-156/) | Agent-written integer, rational and polynomial calculations, mutation tests, provenance check and lower-sum examples. | Follow the per-program table in [COMPUTATIONS.md](COMPUTATIONS.md). |
+| [Shell intervals](data/shells.tsv), [fresh rows](data/paired256.txt), [report](data/receipt.json) | Derived numerical records from a new run of the external verifier, with machine paths omitted. The first two use normalized whitespace. The report compares the live numerical results to the pinned external archive. | The first line of the paired file is the digest of the dual library. Each subsequent pair of rows has the same frequency index. |
+| [Calculation sheets](notes/calculations.md) | Edited mathematical working notes prepared with the handoff. Intermediate identities, sign tests and failed shortcuts. | These explain the choices and checks in the live paper. They are additional notes, separate from the original drafts. |
+
+The [history program](../../scripts/prime-gaps-156/history156.py) reconstructs all three historical sources without changing the checkout. To write the restored documents to an empty directory, run the following from the repository root, with a new output path. The source of each draft compiles on its own.
+
+```sh
+python3 -B - <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0, "scripts/prime-gaps-156")
+import history156
+out = Path("pg156-drafts")
+out.mkdir()
+for name, draft in history156.recover():
+    with (out/Path(name).with_suffix(".tex")).open("xb") as f:
+        f.write(draft)
+PY
+```
+
+## Development of the proof
+
+**Finite fields.** The Cauchy and complete-sum argument in the distance-graph work gives an elementary sublinear bound in a different problem. Here powers close to the terminal cutoff require square-root cancellation at every good prime, including for four matrices in different coordinates. A certificate for a finite list of small primes cannot handle that. The first draft tried to work on rational curves throughout. Its expanded §§3–8 retain that approach, using a framed torsor at the punctures, finite systems of covers and one Fourier deformation. The local monodromy test needs the inertia action as well as the trace bounds. The [questions G1–G3](REVIEW.md#analytic-checks) led to [the new arguments in W103](REVIEW.md#third-working-paper-w103).
+
+**Small conductors and the hybrid sieve.** The explicit formula techniques in the ERH work suggest treating contours with explicit tails. Here an effective modulus for every exceptional zero is unnecessary. A dichotomy on a number predicate followed by a fixed exceptional character suffices. Distinguish this from a common constant for the varying convolution arrays. The later 158 manuscript adds an argument for Young's estimate. The two exponent improvements are relevant because their iteration is numerical induction only once both implications have been proved at the required strength. [The source table](SOURCES.md) identifies the precise chapters.
+
+**Labels.** The lower-level and higher-level decompositions can share a single finite convolution algebra. Clipping at $x^\eta$ before taking a convolution inverse leaves one unconstrained smooth variable per free block. Requiring a base tuple after separation would be unsound because Fourier factors are nonzero off the original support. In [the second change](notes/draft57.diff) a box is discarded or witnessed before it is separated. For the last two C rows the old prices are too small. The exact increase is recorded in the display defining $d_\ell$ in §14.7. The five-prime table uses all three small-subset counts.
+
+**Numerical work.** The signed center is too small to justify discarding its error terms. We recomputed the original arrays and also used exact rational summation of their endpoint data, a distinct bin recurrence, a full square grid and direct multiplication of polynomials for the two-mark transform. The [five residuals](COMPUTATIONS.md#five-residual-costs) include the smaller supports. [The findings](REVIEW.md) distinguish mismatches at the last bits of the error columns from proofs of analytic validity.
+
+**Alternative criterion.** Evaluate the limiting comparison with the actual restricted arrays. The logarithmic singularity in the Cauchy majorant then never appears. Inclusion–exclusion and affine parameterizations of the two line measures give finitely many piecewise elementary integrals. The strict positivity of their signed sum is equivalent to the success of a finite rational lower sum. This was added after the three historical assemblies. It isolates the numerical issue from the unbounded distribution problem.
+
+## Coverage and next steps
+
+The historical source files and deltas preserve the surviving mathematical assemblies for this task. The deltas are a storage representation, with exact reconstruction tested, and contain no reconstructed prose. The calculation sheets are dated editorial additions. No separate set of original agent notebooks for this particular translation has been identified. Fine-grained intermediate edits between the retained drafts are not claimed as complete. No transcript, private correspondence, third-party full text, local machine identifier or raw execution log is part of the handoff. The original bundle is retrieved at the author's site. Its absence from the Git tree affects offline reproduction of the arithmetic checks that read it.
+
+The implication from K to T and the finite-field proof are now in the paper. The hypothesis still needed in Theorem 1.3 is the existence of a positive lower sum. N1 and N2 are now proved in ordinary mathematics. N3 is the remaining estimate needed for this particular enclosure of (15.1). A different numerical proof must control the same masks, signed marks and row surcharge. The [source concordance](SOURCES.md), [finding ledger](REVIEW.md), [file digests](SHA256SUMS) and the current Git revision identify the material under discussion.

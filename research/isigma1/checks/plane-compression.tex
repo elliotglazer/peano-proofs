@@ -1,0 +1,389 @@
+\paragraph{Induction in the finite computation.}
+We verify the remaining passage from square exclusion to
+a matrix contradiction. We use the finite incidence lists,
+layouts and algorithms of \cite[Appendix F]{PA}. We spell out
+the estimates which permit their iteration in $\T$. In the
+notation there put
+\[
+  V=2^h,\quad T=2^{(\log h)^4},\quad H=h^K,\quad
+  P=V/h^{A_*},\quad p=P/128,\quad e=TP,\quad E=Tp ,
+\]
+with $h$ a large power of two. A basic power of $h$ below
+has exponent independent of $K,A_*$ and the numerical
+precision and capacity ratios. We specify these powers before
+choosing the parameters which absorb them. Multiplicative
+constants and eventual size thresholds may depend on all
+fixed data. A signed network contracts tables with entries
+$0,1,-1$ on binary indices. The exterior expression can sum
+over settings and have a scalar $2^j$ per setting. A change
+of level $z$ means an entrywise change in
+$2^z\Z+[-2^{-z},2^{-z}]$.
+
+\paragraph{Two truncations.}
+Suppose that cutting the selected demands leaves absolute
+path count at most $2^{bU}$ per output, summed over settings
+before their scalars, and the total template multiplicity
+is at most $bU$ in each setting. Let $1\le z\le bU$.
+Use the templates above at powers $m_i$, counting a corrected
+factor with weight $q_i m_i$ for fixed integers
+$1\le q_i\le q_*$. Keep $-z-(b+2)U\le j<z$. The upper
+tail is integral at level $z$, the lower has magnitude
+at most $2^{-z-2U}$. Discard total low correction weight
+$>\delta U$ by grouping first according to the exact set
+of low corrections. The remaining factors are $X_i^{m_i}-L_i$,
+of entries bounded by two. Counting the paths, subsets
+and remaining factors costs at most $2^{3bU}$. Thus the
+low loss in the window is at most
+$2^{3bU+z-c_L\delta U/q_*}\le2^{-z-1}$ when
+$c_L\delta/q_*\ge5b+1$. Only now expand and discard high
+weight $>\delta U$. With $M$ the largest correction
+constant, the divisibility exponent is at least
+\[
+ (c_H\delta/q_*-(c_L+M)b)U-z-(b+2)U\ge z
+\]
+if $c_H\delta/q_*\ge(c_L+M)b+3b+2$. The bounds hold for
+$U\ge1$ with integral cutoffs, or using the indicated
+real intervals for the integer exponents. This proves
+the substitution at level $z$. It is always performed
+with all old settings present, on the same final output.
+Thus subsequent errors add to these errors.
+
+\paragraph{Width estimates.}
+For six sites write $A B$ for distance and let
+$U=[C,M]_{1/3}$, $V'=[C,N]_{1/3}$. Weight the squares
+of $(AC,AM,CM,DN)$ by $(1/2,1/4,5/6,1)$ and use the
+same weights on $(BC,BN,CN,DM)$. By \eqref{e:cat} the
+sum dominates
+\[
+   \tfrac34(AU^2+BV'^2)+CM^2+CN^2+DM^2+DN^2
+       \ \ge\  \tfrac34(AU^2+BV'^2)+CD^2+MN^2 .
+\]
+Since $AB\le AU+BV'+MN/3$, this is at least
+$AB^2/3+CD^2$. Dividing the supply weights by $31/16$
+gives total mass $4/3$ in each of two layouts.
+
+In the next argument divide all masses at an occurrence
+by the same common factor, so that the relative masses
+belong to a fixed list independent of $h$. Suppose $\sum p_i d_i^2\le J\sum q_j d_j^2$
+for given demand and supply lists with positive masses and
+connected supply graph. Use $\|b\|_p^2=\sum b_i^2/p_i$
+for widths. For $J'>J$ choose rationals
+$\sqrt J<\lambda_1<\lambda_2<\sqrt{J'}$.
+Round nonnegative demand unit vectors up on a rational grid
+so fine that each resulting $v$ satisfies
+$\sqrt J\|v\|_p\le\lambda_1-2\epsilon$ for fixed
+$\epsilon>0$. With $t^2=\sum q_jd_j^2$, demand value is
+at most $(\lambda_1-2\epsilon)t$. On the supply side
+round $\lambda_1 q_jd_j/t$ down on a grid of mesh less
+than $\epsilon$ in the weighted norm. The entire grid in
+the nonnegative ball of radius $\lambda_1$ gives alternatives
+with maximum value at least $(\lambda_1-\epsilon)t$.
+The case $t=0$ is immediate. Clear denominators by $d$,
+take common large blocks of width $m$ divisible by $d$
+and use the wire comparisons at power $m/d$. Thus each
+corrected block has weight $m$ for the two cutoffs.
+
+For actual nonzero widths $b$ use the grid direction of
+$b/\|b\|_p$ and $\lceil\|b\|_p/m\rceil$ blocks, pinning
+surplus demand bits to zero at both ends. Zero widths
+need no blocks. Record a histogram of all term numbers,
+including repetitions and the individual correction terms.
+It fixes widths and the total scalar exponent. Transmit the
+ordered list of numbers on the connected supply graph,
+checking agreement, histogram and padding. A correction uses
+a reserved flag and an extra $O(m)$ bits with constant
+independent of accuracy. By taking the ordinary rate small
+and then $m$ large the ordinary words, selectors and flags
+cost at most $\lambda_2m$ in supply norm per block. Hence
+for total corrected weight $f$ the full output $u$ satisfies
+\[
+ f\le m+\|b\|_p,\qquad
+ \|u\|_q^2\le J'\|b\|_p^2+C(m^2+f^2).
+\]
+This follows by squaring
+$\lambda_2(m+\|b\|_p)+O(f)$, using the strict slack.
+Each order has exactly one encoding inside its histogram.
+There is no additional multiplicity. The grid and count
+tests on integer widths use squared rational comparisons.
+
+\paragraph{Iterated compression.}
+A graph block consists of copies, called lanes, of a base
+graph with valences at most four. There are $H$ lanes
+labelled by binary vectors, and each base edge acts by a
+fixed binary translation on lanes. The table at each
+position is uniform in the lane or is given by a basic
+computation on its lane and base description. Use base
+bounds $s_i\ge V^{.9}$, sizes $S_i=Hs_i$, $S=\sum S_i\le
+V^{1.2}$, and $V^{o(1)}$ blocks. Open pin counts are $F_i$.
+There are $V^{o(1)}$ bits of outside settings with
+$|j|\le V^4$. Allow an exterior linear map per setting
+summing at most $2^{o(X_*)}$ signed entries per output.
+For a fixed $C_S$ put $X_0=C_S S,\ X_*=2^{-N} X_0$ where
+$1\le N\le a\log h$ for a sufficiently small rational
+$0<a<.001$. We use compression at level $h\le z\le c_zX_*$
+for any fixed $c_z$.
+
+Here is the induction behind (F.1)--(F.5) of
+\cite[\S F1.2]{PA}. Use the directed slot lists there,
+including their zero padding. For $n$ positions and $d$
+slots of each orientation per position, give each arc
+mass $p_0=1/(nd)$ and put
+\[
+ Y^2=nd\sum_e b_e^2,\qquad
+ \ell(x)=m+\sum_{e\ni x} b_e .
+\]
+Open indices and fields already cut remain arguments and
+are omitted. The six-site operation uses the same rounded
+subdivision on the two ends of an arc. In its notation
+$K_d=2^{2d+1}d$, $q=3K_d/4$, $n'=n/K_d$.
+Four endpoint types occur equally often by the distinct
+color bits. Each bundle therefore has $K_d/4$ thick pairs
+and $q$ other pairs. Splitting the concatenated first
+width evenly among the $q$ occurrences at mass $p_0/3$,
+with the other widths at $p_0$, costs at most $Y^2+O(n^2)$
+in squared width. This is Cauchy--Schwarz and the variance
+bound $1/4$ for integer rounding to adjacent integers.
+
+Compare the two layouts in total on all blocks. Their
+retained groups partition the supply, so the cheaper has
+at most half the energy. The slot count in (F.2) uses
+$dq$ occurrences per position of each of the three
+retained roles. For the opposite endpoint the mixed and
+thin incidences give $dK_d/2$ and $dK_d/4$, respectively,
+since the thin ones are equidistributed in their slot
+bits. The greedy tag offsets in that calculation exclude
+coincidences before widths are read. At new degree $d'$
+and mass $p'=1/(n'd')$ the number of slots per direction
+is therefore at most $dq(4p_0/(3p'))=d'$. Subdivide a
+supply edge of relative mass $q_e$ into
+$\lfloor p_0 q_e/p'\rfloor$ parallel slots, retaining a
+fraction $1-\delta_0$ of its mass for large $d'$.
+This proves
+\[
+             Y'^2\le \rho Y^2+O(n^2m^2+n\textstyle\sum f^2),
+ \qquad \rho=J'/(2(1-\delta_0))<1
+\]
+by taking $31/16<J'<2$ and small $\delta_0$.
+
+Restore degree $d_0$ by the port graph of degree $d_H<d_0$
+and bound $\gamma_H$ constructed above. At terminal degree
+$D_0$ equal to its order, concatenate the $D_0$ fields of
+each outgoing slot and use the freed lane digits as ports.
+The concatenations cost at most $d_0Y^2$ at mass
+$p'=D_0p_0/d_0$. Reconnecting at both ends costs at most
+$2Y^2$ before substitution. It uses every ordered pair
+of ports on both sides, omitting local pairs. The metric
+bound for these demands is
+\[
+  2p_0\sum_{u,v}d(u,v)^2\le
+   (2\gamma_H d_0/d_H)p'\sum_{uv\ {\rm arc}} d(u,v)^2 .
+\]
+Thus the replacement coefficient in the last estimate for
+$Y'^2$ can be $d_0+2J'_{\rm f}$ for any
+$J'_{\rm f}>2\gamma_H d_0/d_H$. It is independent of
+$D_0$. First choose the number of decreases making the
+composite coefficient at most $1/4$, then the degrees,
+ending at a sufficiently large available graph order.
+The finite degree choices use only the indicated lower
+bounds and the explicit order progression of the graphs.
+
+After $r$ such blocks of operations, (F.3) follows by
+iteration, in particular
+\[
+          Y'\le 2^{-r}Y+A_r(nm+\sqrt{n\textstyle\sum f^2}).
+\]
+Each new load or correction weight is bounded by a constant
+times the sum of a bounded list of old loads. Every position
+occurs in boundedly many lists. For $U\ge m$ split each
+load at $U$, giving
+$\sum(f-A_rU)_+^2\le A_r\sum_x(\ell(x)-U)_+^2$ after
+enlarging $A_r$. The maximum load, the maximum base mean
+$M_1$ and the root mean square $M_2$ increase at most
+$A_r$-fold. For the base mean, each contributing list
+as the lane varies reads a slice with boundedly many
+coordinates fixed.
+
+At a round of reference total $X$ the invariant is
+$\sum\ell\le X,\ M_1,M_2\le D x$ with $x=X/n$.
+Before the $r$ blocks regroup as in (F.4)--(F.5), with
+a fixed power of two $R\ge D^2$. At base $v$ of mean
+$\mu_v$ use the dyadic group size
+\[
+   t_v=2^{\lfloor\log(Rx/\nu_v)\rfloor},\qquad
+   \nu_v=\max\{x,\max_u(4d_0)^{-\dist(v,u)}\mu_u\}.
+\]
+Only a bounded radius is needed. Neighboring sizes have
+ratio at most $8d_0$, $t_v\mu_v\le Rx$, and summing
+over spheres of size $\le(2d_0)^j$ shows that there
+are between $n/R$ and $6n/R$ groups. Write $H_{\rm hi}$
+for the number of high lane indices. Apply the same
+affine permutation $(g,l)\mapsto(Ag+B,l+Mg)$ to high
+and low indices in every block, using the binary field
+on the high indices. The shear list may be chosen with
+$O_R(\log H)$ entries and bias $\le1/R$ on each
+nontrivial low character at each nonzero high difference.
+Indeed each such test uses independent fair signs. The
+finite exponential moment bound from
+$\cosh u\le\exp(u^2/2)$ gives failure probability at most
+$2\exp(-L/(2R^2))$ for $L$ samples. There are at most
+$H$ tests. All choices can be verified by finite counting.
+
+Declare a base exceptional if a slice fixing the first
+$\log R$ new high bits has mean $>\mu_v+x$. Sampling
+high rows without replacement gives expected exceptional
+fraction at most $D^2R^2/H_{\rm hi}$. Indeed the variance
+of a slice average is at most $R/H_{\rm hi}$ times the
+old second moment at the base. For group sums $S_G$
+over $t_v$ choices of those high bits, the expected
+$\sum_{v,G}(S_G-t_v\mu_v)^2$ is at most $2nM_2^2$.
+For two distinct high indices the product of centered
+row means averages to a nonpositive number. The other
+terms after averaging the product over the low index
+are equal-character products of coefficients with the
+shear bias. By finite orthogonality and Cauchy--Schwarz
+their absolute contribution in expectation is at most
+the old second moment at $v$ divided by $R$.
+Use $t_v(t_v-1)\le Rt_v$. Choose the first permutation
+meeting four times both bounds on the disjoint union,
+possible by Markov's inequality, also when a bound is zero.
+
+Cut fields incident to exceptional bases and retain them
+as padded arguments. For the other groups the number
+of intersections across each arc is bounded by the ratio
+of neighboring sizes. The trivalent routing lists give a
+bounded number of positions per group with loads at most
+$2S_G$, with fixed overhead only at exceptional groups.
+The slice condition bounds their base means. Thus with
+bars denoting the regrouped quantities,
+\[
+ \begin{gathered}
+ n/R\le\bar n\le C_0 n/R,\qquad
+ \sum(\bar\ell-C_0Rx)_+^2\le C_0 nD^2x^2,\\
+ \bar M_1,\bar M_2\le C_0 X/\bar n,\qquad
+ \bar Y\le C_0 X .
+ \end{gathered}
+\]
+Here $C_0$ depends only on $d_0$. The second moment
+estimate uses $R\ge D^2$ and the energy estimate uses
+$\bar Y\le\sqrt{d_0}\,\bar n\bar M_2$.
+
+Retain weight $\le\delta X$ separately for each kind
+of correction at each substitution. Write $F=\sum f$ for
+the round. With $u=A_r C_0Rx$, use
+$f^2\le 2uf+(f-u)_+^2$ and the load estimates to get
+$\bar n\sum f^2=O_r(XF+D^2X^2/R)$. Hence
+\[
+    \sum\ell'\le mn'+2Y'
+       \le 2^{1-r} C_0 X+
+             O_r(X/R+\sqrt{XF}+DX/\sqrt R).
+\]
+First choose $r$ to make the leading term at most $X/4$,
+then $D\ge2A_rC_0$, then large $R$, then small $\delta$
+using $F=O_r(\delta X)$. This gives the invariant at $X/2$,
+including the two mean estimates since $n'\le\bar n$.
+
+Initially bundle $w=2^{\lfloor .25\log h\rfloor}$ copies,
+so there are $O(S/w)$ positions with load $O(w)$ when
+$w\ge m$. A sufficiently large $C_S$ starts the induction.
+Use $U_0=2^{\lfloor .05\log h\rfloor}$ initial high indices.
+In one round the factors of increase in maximum load,
+base count and expression tree size, and the factor of
+decrease in high index count, are bounded by constants
+fixed before precision and $m$. Choose $a$ so their
+$a\log h$ powers are smaller than $h^\gamma$ with
+exponent slack, where $\gamma=.002$. Thus
+$H_{\rm hi}\ge h^{.05-\gamma}$, loads are $\le h^{.25+\gamma}$
+and expression trees have at most $h^\gamma$ nodes.
+At this padding width the cut fields use at most
+\[
+    O\big(N(S/w)h^{-.05+\gamma}h^{.25+\gamma}\big)
+                 \le S h^{-.03}
+\]
+bits by the exceptional fraction bound. At each local
+sum replace the integer table by signed binary planes,
+choosing a single digit level for the whole table and
+adding its exponent once. The number of summed bits is
+$O(h^{.25+\gamma})$, hence $\lceil h^{.3}\rceil$ levels
+suffice.
+
+For the two truncations use $U=X$ and level $2z$.
+The log path count after cutting is bounded by the total
+active and newly exposed widths $O(X)$ plus the old cut
+fields, outside choices, histograms and levels. The first
+constant is independent of numerical precision and $m$
+by the load bounds and $mn\le X$ at the start of each
+round. The histories have
+$O((S/w)(\log h)^2)=o(X_*)$ bits, with constant possibly
+depending on the eventual choices. Consequently $b$ in
+the truncation can be chosen first, allowing an extra
+$X$ for those errors in counting and taking $b\ge 2c_z$.
+Then choose the accuracies and $m$, and finally increase
+the size threshold. Summing the errors over $O(\log h)$
+substeps gives level $z$ since $z\ge h$. The final scalar
+exponent is bounded in absolute value by $Sh$ by the
+truncations and the digit bound. The final active width
+is at most $X_*$.
+
+We record why the checks on this induction have the
+required sizes. Follow the reports in \cite[\S F1.2]{PA}
+for all candidate transforms and both layouts. Given
+histograms and digit choices, these reports, including
+rejected candidates, are forced in chronological order.
+Conversely verify each by its local sums, for example
+for $L$ lanes at a base by
+\[
+  L\sum_G(S_G-t_v\mu_v)^2
+    =L\sum_G S_G^2-t_v\Big(\sum_x\ell(x)\Big)^2 .
+\]
+Local numbers have $O(\log h)$ bits, and global sums
+and comparisons have $O(h)$ bits on clearing the common
+denominators. Only $V^{o(1)}$ bits of global reports
+$\xi$ are needed. These give the new exponent and shared
+lengths $W_i$ counting each internal message once.
+The $s_i h^{O(1)}$ local reports $\tau_i$ and the
+headers, ports and caps of their tasks can be issued
+and checked for consistency with the global totals in
+$s_i h^{O(1)}$ basic work. Indeed use representative
+lists at each high index. The low cosets move intact
+up to translations. In particular each open interval of
+$Q_0=H/U_0$ bits at an initial base goes intact to a
+final task, together with its counterparts on all legs
+of that base.
+
+Lane-dependent records use local references into the
+headers, hence $O(h^{2\gamma}\operatorname{polylog}h)$
+bits including tree copies. The scans and comparisons
+including the $O(h^{.10}\operatorname{polylog}h)$ candidate
+transforms use, per block, at most
+\[
+ s_i h^{O(1)}+
+ O\big((\log h)s_i h^\gamma (H/w)
+     (h^{.10}+h^{4\gamma})\operatorname{polylog}h\big)
+ \le S_i h^{-.07}
+\]
+work and traffic for sufficiently large fixed $K$.
+The dictionary for evaluating each final table takes
+a tree, leaf tables and actual arguments. Each field
+uses $O(h^{.25+\gamma})$ bits, so keys have at most
+$h^{.8}$ bits. Compute answers by finite sums on trees,
+including the specified digit extractions, with malformed
+keys assigned zero. The dictionary size is $V^{o(1)}$.
+Uniform leaf tables are sent once with a repetition flag,
+leaving only the actual bits and the indicated record
+costs. For varying tables compute each leaf from its base
+data and lane in basic work. The resulting tasks use
+$H h^{O(1)}$ work individually and $S_i h^{O(1)}$
+together. In the uniform case their combined cap is
+$(F_i+W_i+S_i h^{-.04})\operatorname{polylog}h$.
+In both cases
+\[
+   \sum_i W_i\le X_*+S h^{-.01},\qquad
+                  W_i\le S_i h^{O(1)} .
+\]
+All plan bounds are tested before issuing a plan. An
+excessive list is rejected before allocation and each
+task has its own cutoff. With padding forced, the
+successful checks give one extension per nonzero path.
+Selector sums already absorbed in tables are evaluated
+by the dictionary. Thus the count before the scalar
+is at most $2^{X_*+o(X_*)}$ per output over all settings.

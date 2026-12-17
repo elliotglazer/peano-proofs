@@ -1,0 +1,11 @@
+# Odd zeta values in PA, arithmetic part
+
+The target is a single PA theorem for a variable nonnegative integer $k$ and a nonzero integer polynomial $P_0$ given by its full list of monomials and coefficients in $k+1$ variables. A primitive recursive function of these data bounds the reciprocal absolute value of $P_0(\pi,\zeta(3),\ldots,\zeta(2k+1))$. The arithmetic theorem tests a particular list of rational approximants. It implies the analytic inequality by the stated error bounds. The intended corollary in ordinary mathematics is algebraic independence over the rationals, hence also over the algebraic numbers. A proof for each standard input separately would be insufficient.
+
+The arithmetic modules are [the target](target.tex), [the Galois calculation](interp.tex), [the precision budget](scale.tex) and [the last reduction](finish.tex). They are to be read with the companion work on loop spaces, the Galois formula and the comparison argument. [Research guide](RESEARCH.md) includes original mathematical notes, pinned sources, the findings record and versioned checks. This is a working archive. Qualification and release of an assembled argument are separate from section review.
+
+Our intended trust boundary is paper mathematics in first-order PA. Previous proofs within the Peano project may be used as linked arguments after matching the actual hypotheses, quantifiers and numerical margins. The OpenAI and Astra preprints and Lean materials guide the search. No unproved motivic, Galois-density or transcendence assertion from those sources is an assumption of the intended argument. Any open application or qualification issue is recorded with its scope. There are no essential empirical calculations. No machine verification of the PA derivation is claimed.
+
+
+Working manuscript and diagnostics are [oddzeta.tex](../proof/oddzeta.tex), [oddzeta.pdf](../proof/oddzeta.pdf), [finite.py](checks/finite.py) and [versions.py](checks/versions.py). The intended private research handoff is at `research/odd-zeta/` with the work in the sibling `bounds/` and `proof/` directories. No release tag is assigned. The work is limited to mathematical research, versioned source and local checks.
+

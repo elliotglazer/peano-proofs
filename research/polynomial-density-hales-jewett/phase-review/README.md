@@ -1,0 +1,13 @@
+# R38 · Quadratic patterns and verification
+
+17 December 2026 UTC. These are original proof materials for the [project](../phase-root/PROJECT.md). The main contribution is [pair phases for size multiples](pattern.tex), §19 in [assembly 04](../phase-root/drafts/04/pairs.tex). The [input digests](../phase-root/drafts/04/INPUTS.sha256) and [line ranges](../phase-root/drafts/04/lines.tsv) identify the exact integrated readings used below. The [project ledger](../../../verification/pairs.md) covers the paper as a whole. This folder records a scoped author verification under Protocol A, edition 2 as amended 16 December 2026. It supplies no formal derivation or separate external certification.
+
+## Mathematical trail
+
+- [CR-P01–06](review/pattern.md) tracks the need for the factor $M^2$, reconstruction, invariant conditioning, grouped and ungrouped choices and the degree test downstream. The [initial proof](drafts/01-pattern.tex) includes an alternative reconstruction by exchangeable copies of a row. [Draft 02](drafts/02-pattern.tex) switched to generic recovery, [03](drafts/03-pattern.tex) edited the prose and [04](drafts/04-pattern.tex) used the direct quadratic proof from §15. The latter equals the integrated module.
+- [CR-M01–05](notes/measure.md) gives the direct finite argument with a physical orbit alphabet, including the alternative smaller size condition developed while checking §3. [CR-R01–08](review/joins.md) gives the challenges to the arithmetic, alphabet, signs and quantitative joins, including the assembled positivity threshold at density $81/250$.
+- [CR-C01](notes/five.md) is a separate cyclic-group detector by conjugate relations. The two-site method in [§17](../phase-walsh/cut.tex) handles residual components with a sharper result. The three-site method is retained for the intermediate obstruction, with its scope restricted as stated.
+- [CR-X01–03](review/controls.md) gives the commands, expected results and limitations of the [integer tests](checks). They are diagnostic and no theorem in the article depends on an output.
+- [SHA256SUMS](SHA256SUMS) binds these records, tests, raw outputs, notes and revisions. Development in a separate project on larger finite samples has its own records and does not alter the R38 hypotheses.
+
+For future use, grouping may hide roots of higher order than any root on a single grouped edge. Record the leading strips before trying to reconstruct a rectangle from sliding products. A further quantitative problem is to eliminate the limiting selection at the end of §20 while allowing smaller degree than a fixed proportion of the full cube dimension. Neither quantitative claim is needed here.

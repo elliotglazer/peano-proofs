@@ -1,0 +1,3894 @@
+% ---- preamble ----
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools,amsthm,array,booktabs,xurl}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={Gaps of at most 156 between consecutive primes in Peano arithmetic},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\newcommand{\IS}{\mathsf I\Sigma_1}
+\newcommand{\RCA}{\mathsf{RCA}_0}
+\newcommand{\WKL}{\mathsf{WKL}_0}
+\newcommand{\BS}{\mathsf{B}\Sigma^0_2}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\Kl}{\operatorname{Kl}}
+\newcommand{\AS}{\mathcal L}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\ov}{\overline}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Poly}{\operatorname{Poly}}
+\newcommand{\I}{\mathrm i}
+\setcounter{tocdepth}{1}
+\title[Prime gaps in Peano arithmetic]{Gaps of at most \(156\) between consecutive primes\\ in Peano arithmetic}
+\date{Research manuscript, December 2026}
+\begin{document}
+
+% ---- intro ----
+\begin{abstract}
+We give an informal proof in first-order Peano arithmetic that
+arbitrarily large consecutive primes differ by at most \(156\).
+The numerical bound and the sieve comparison are due to Jihao Liu.
+We interpret the comparison and its four distribution estimates in
+\(\mathsf{ACA}_0\). The main issue is uniformity of the complete
+exponential sum estimates as the prime varies. For this purpose
+we develop the required part of the theory of weights on an open
+rational curve using finite covers, Jacobians and a two-term
+complex of crossed homomorphisms. Specializing torsors with
+specified origins at the boundary permits the successive
+convolutions in the four-matrix estimate. We give the arithmetic
+interpretation of the numerical certificate separately.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let \(\mathrm{Pr}(a)\) abbreviate \(a>1\) and
+\(\forall d\le a\,(d\mid a\Longrightarrow d=1\lor d=a)\),
+with divisibility expressed by bounded multiplication.
+The statement of interest is the following.
+
+\begin{theorem}\label{thm:main}
+Peano arithmetic proves
+\begin{multline}\label{eq:goal}
+ \forall b\ \exists p\ \exists q\
+  \bigl(b<p<q\le p+156\ \land\ \mathrm{Pr}(p)\ \land\
+   \mathrm{Pr}(q)\\
+   {}\land\ \forall m<q\,(p<m\Longrightarrow\neg\mathrm{Pr}(m))\bigr).
+\end{multline}
+\end{theorem}
+
+Here the bound concerns infinitely many gaps. There is no assertion
+about an upper bound for every sufficiently late gap. The proof will
+give, for every sufficiently large integer \(x\), such a pair in
+\((x,2x+156)\).
+
+Liu \cite[Theorem 1.1]{Liu} obtained the bound \(156\) by a
+comparison on 34 shifts. His proof uses four distribution estimates
+from the work on the bound \(158\) \cite{Gap}, one of which uses
+a hybrid large sieve of Young \cite{Young}. We use Liu's sixth
+version and the later proof of the large sieve in \cite{Gap}.
+Neither prime-gap theorem is used as a premise. The question here
+is how to carry out the arguments in a theory conservative over
+\(\PA\). The text is a proof by reference to the specified
+arguments in those papers. It does not constitute a formal
+derivation or an independent certification of the cited preprints.
+
+The elementary implication at the end of the argument has a useful
+form. There are two real functions \(H,D\) on a finite interval,
+a nonnegative average \([\,\cdot\,]_x\) there, and an integer count
+\(r\) of primes among the shifts. The three inequalities are
+\[
+     D\ge0,\qquad D\ge H,\qquad [rH-D]_x>0.
+\]
+If \(r\le1\) everywhere then the summand is everywhere nonpositive.
+The comparison that supplies the last inequality has a small but
+fixed margin. In units of \(10^{-18}\), the positive term is
+\(955507995706169844\), the ordinary unrestricted cost is
+\(954978513403983774\), and after all other costs the margin is
+at least \(71394337692673\) in the limiting inequality.
+Hence only qualitative convergence with the correct quantifiers
+is needed. A computable estimate for the first \(x\) where the
+comparison succeeds is unnecessary.
+
+Three matters require care in transferring this proof.
+First, a finite-field estimate proved separately for each fixed
+prime would not suffice. The summation modulus ranges up to a
+power of \(x\), and one complete sum is a product of four matrices
+in different coordinates. Sections~\ref{sec:jac}--\ref{sec:complete}
+give a uniform proof of the local estimates. The principal steps
+are the specialization injection \eqref{eq:injection}, the Fourier
+argument of Theorem~\ref{thm:weights}, and a conductor argument
+for the Kloosterman systems using \eqref{eq:kl-inverse} and
+\eqref{eq:kl-moment}. Second, the power losses in the distribution
+estimates must be fixed before the sieve scale varies.
+Sections~\ref{sec:small}--\ref{sec:distribution} make this
+dependence explicit. Third, limiting measures and numerical
+enclosures play different roles. Sections~\ref{sec:comparison}--\ref{sec:end}
+derive the limiting inequality and identify exactly the finite
+statements about the witness which imply its strictness.
+
+\section{Arithmetic interpretation}\label{sec:logic}
+
+We use the language of second-order arithmetic with arithmetical
+comprehension and induction for arithmetical formulas with set
+parameters, denoted by \(\ACA\). The final step uses the following
+elementary conservation argument. Expand any model of \(\PA\)
+by the subsets defined by first-order formulas with parameters.
+Every arithmetical formula with these sets as parameters reduces
+by substitution to a first-order formula. Hence comprehension
+and induction hold in the expansion. By completeness, a first-order
+consequence of \(\ACA\) is a theorem of \(\PA\). In particular we
+need no reflection principle for \(\PA\) inside the proof.
+
+The coding used below has three features.
+\begin{enumerate}
+\item Finite lists, rational and algebraic numbers, integral
+matrices, intervals, permutations and finite multiplication tables
+are numbers. Induction on any of their lengths is ordinary induction.
+The number \(x\) will always be an integer. Comparisons of rational
+linear combinations of logarithmic exponents to rational cutoffs
+can be reduced to products of integer powers by clearing denominators.
+More generally the sign of a specified coded real is determined
+arithmetically from its rational approximations, with equality
+allowed as a separate case. Thus the sets cut out by weak and
+strict inequalities have codes even at an endpoint.
+\item Sequences of reals, functions and integrable majorants used
+in estimates are specified by arithmetic data. A real is given by
+rational approximations to error \(2^{-n}\), and a continuous
+function on a box by uniform approximations on rational meshes
+with a modulus, or by a convergent series with the corresponding
+tail bounds. An arithmetic Cauchy test yields such a code by
+choosing the first tail for each accuracy. On a compact interval
+one may also use nested intervals or the finitely branching tree
+lemma. Integrals of continuous functions use Riemann sums.
+For a finite collection of flat discontinuities one removes strips
+of small total volume. Products of such integrals, changes of
+variables and bounded-interval interchanges follow by applying
+the identities to step approximations. For unbounded domains
+one first truncates using the indicated majorants. These rules
+will also be used with finitely many additional numerical indices.
+\item The notation \(o(1)\) for a specified expression means that
+for every positive rational tolerance there is a number \(X_0\)
+such that the estimate holds for all integral \(x\ge X_0\).
+Where a range of coefficients is allowed the constant is independent
+of the finite coefficient vector. This follows either from the
+displayed inequalities of norms or by testing a finite matrix
+on a rational net. Limits below can be replaced by eventual
+one-sided inequalities with a rational error. Repeated limits
+are used in their indicated order. No uniform choice of a set
+of witnesses for a relation quantifying over sets is made.
+\end{enumerate}
+
+For reference, the elementary analytic conventions include contour
+integration. On a pole-free rational rectangle the Cauchy integral
+identity follows by subdivision and the uniform error in the
+linear approximation on small boxes. Subtracting the finite
+principal parts gives the residue rule. Logarithms, exponentials,
+the elementary bump functions and their derivatives have rational
+approximations from their series, with bounds near an endpoint
+of a bump following from \(t^a e^{-t}\to0\). One may take any
+of the smooth cutoffs below to be obtained by integrating and
+rescaling a normalized bump of the form
+\(e^{-1/(1-u^2)}\one_{|u|<1}\).
+For compactly supported smooth functions, periodization followed
+by integration by parts gives Fourier coefficients bounded by
+\(C_j(1+|n|)^{-j}\). The resulting absolutely convergent Fourier
+series equals the periodization by the elementary Fej\'er kernel
+approximation. This proves the progression form of Poisson
+summation. Taking large periods gives Fourier inversion, and the
+same argument applied to a product gives Plancherel. With
+logarithmic variables it gives Mellin inversion. In every use
+of a contour or Fourier series below we either have such
+majorants or give the additional tail estimate.
+
+% ---- jacobian ----
+\section{Arithmetic of the curve calculations}\label{sec:jac}
+
+We give a restricted version of the geometric argument needed for the
+distribution estimates. In particular, applying a trace formula
+separately at each standard prime would not justify its use in this
+problem. We require a proof with the prime, the degree of a covering,
+the precision at an auxiliary prime and the tensor exponent all
+variable.
+
+\subsection{Fields, charts and finite algebra}
+Work in \(\ACA\). We use countable algebraic closures of finite
+fields and of their one-variable function fields (also the algebraic
+closures needed to compare two such fields). The same constructions
+over a given countable field with arithmetic operations are available
+with that field as a parameter. For example one may successively split
+polynomials, using a complete consistent choice of roots from the
+tree of finite diagrams. Alternatively, for the indicated fields
+one may use factorization. Finite extension data, embeddings, local
+parameters, transition functions and group laws on finite affine
+covers are number codes. Algebraic closures and compatible choices
+are made a fixed number of times. All finite products of a variable
+number of charts use finite lists of polynomials over the same field.
+
+We specify the classical algebra used with this convention.
+Ideal membership, radicals, elimination, and the computations of
+images and dimensions for finite type algebras have their polynomial
+proofs. For example polynomial division and adjoining a new leading
+monomial at each unsuccessful basis test terminate by the monomial
+lemma. For the latter, a putative bad sequence of vectors of length
+\(a\) has an infinite subsequence nondecreasing in the first
+coordinate, by taking successive tail minima. Use the same rule
+successively on the other coordinates. To avoid iteration of set
+comprehension one may instead induct on \(a\) for the arithmetic
+assertion that the tree of bad sequences with a given recursive size
+control is finite. After the first vector, split its successors into
+finitely many classes, each with a specified coordinate fixed at a
+smaller value, and use the finite product of the corresponding
+decreasing ranks. Equivalently track a finite union of boxes with
+some coordinates free. When a vector is selected, split every box
+containing it into boxes obtained by fixing one free coordinate below
+its value, leaving the other boxes alone. The vector of box counts
+in descending dimension decreases lexicographically. For the
+resulting single coded sequence of vectors of length \(a+1\), the
+first \(j\) coordinates eventually stabilize by arithmetic induction
+on \(j\), a contradiction. The argument works also with field
+parameters. In particular one can use the ascending chain condition
+for coded sequences of ideals and take a maximal member of a
+nonempty arithmetically specified family, by successively choosing
+a strictly larger member if possible.
+
+We use ordinary algebra of nonsingular projective curves in its
+divisor form. Recall some details about its size. A separating
+function gives a finite map to the line. The integral basis
+calculation takes place between a free order and its trace dual,
+with quotient of finite length on an affine line. Normalizing on
+the two charts gives the proper curve and the valuations above any
+specified place. Riemann--Roch and its residue pairing use the
+finite spaces of principal parts with prescribed poles. Equivalently
+push a divisor bundle down to the projective line and use Laurent
+polynomials on its two charts. The residue dual is given by the
+inverse different, by trace duality for a discrete valuation ring.
+For a vector bundle on the line, the splitting argument chooses the
+largest degree of a line subbundle (bounded by the transition
+matrix and its inverse), then uses the quotient. A summand of larger
+degree in the quotient would lift a section after twisting by the
+negative of the chosen degree minus one, as \(H^1(\OO(-1))=0\).
+The remaining extensions split by the same Laurent calculation.
+This proves the dimension and duality formulas using finite matrices.
+Riemann--Hurwitz follows by pulling back a differential, the different
+exponent for a Galois local extension being the sum of the orders
+of \(u-\sigma u\) over nonidentity inertia elements, by the derivative
+of the uniformizer polynomial.
+
+We use the classical construction of the Jacobian by divisor charts
+and the theorem of the cube, in the algebraic form of
+\cite[\S\S1--6]{MilneJ} and \cite[Ch.~I, \S\S4--8]{MilneA}.
+Here are the details relevant to the interpretation of these results.
+Over the algebraic closure choose a base point \(P\). Divisor classes
+of degree zero have representatives \(D-gP\) with \(D\) effective
+of degree \(g\), the genus. Use translates of the open chart
+\(h^0(D)=1\) of the symmetric power, formed by elementary symmetric
+coefficients on disjoint local disks, or by finite invariants on
+affine charts. The chart is nonempty by choosing \(g\) independent
+conditions on differentials. On overlaps the unique section defining
+the translated representative is obtained by a rank test and minors.
+The same calculation gives the group law on charts of the target.
+The translates cover by the divisor description, and finitely many
+suffice by pulling back to the symmetric power. The diagonal is closed
+by the test for linear equivalence, and properness follows from the
+surjection of the proper symmetric power. The theta divisor is the
+translated image of the \((g-1)\)-st power. In the divisor proof of
+autoduality the normalized bundle
+\[
+  m^*\Theta-\mathrm{pr}_1^*\Theta-\mathrm{pr}_2^*\Theta
+\]
+in additive notation pulls back under \(i\times i\), for
+\(i(x)=[x-P]\), to \(P\times C+C\times P-\Delta\), up to the
+constant rigidification. This is the restriction formula of
+\cite[\S6]{MilneJ}. It uses Riemann--Roch to test containment
+in theta and the see-saw lemma. The latter descends a bundle
+trivial on the fibres by evaluating its line of sections.
+The spaces of sections in this argument are obtained on rank
+charts by twisting by a sufficiently large divisor and removing it
+by restriction to its finite jets. For a projective factor the
+same calculation uses homogeneous generators and relations and
+the usual monomial calculation of cohomology of \(\OO(a)\) on
+projective space. One may truncate a free resolution beyond the
+number of standard opens plus the required degrees, by the affine
+cover calculation. Rigidity for maps from products with a proper
+connected factor uses only closedness of the projection and constancy
+of global regular functions on that factor. These are the finiteness
+and base-change steps in the chart, see-saw and cube arguments.
+They make no assertion about existence of a scheme representing an
+arbitrary set-valued functor.
+
+For use below we detail the passage to the constant-coefficient
+trace formula. This also fixes the Frobenius convention.
+\begin{lemma}\label{lem:weil}
+For a smooth proper connected curve \(C\) over the algebraic closure
+and a nonconstant endomorphism \(f\ne1\),
+\[
+   \Delta\cdot\Gamma_f =
+   1+\deg f-\tr(f^*\mid T_\ell\Pic^0(C)\otimes\Q_\ell).
+\]
+Here \(\ell\) is any prime different from the characteristic.
+\end{lemma}
+\begin{proof}
+This is Weil's formula \cite[Tag 03U1]{Stacks}. We recall the
+degree proof to specify its arithmetic content. Genus zero follows
+on the line. On the Jacobian \(J\) of dimension \(g>0\), the cube
+identity gives, numerically,
+\[
+ (\alpha+n)^*\Theta=n^2\Theta+nD(\alpha)+\alpha^*\Theta,\qquad
+ D(\alpha)=(\alpha+1)^*\Theta-\alpha^*\Theta-\Theta .
+\]
+Pulling back \(\Theta\) under addition of \(j\) Abel images gives
+numerically
+\((g+j-1)\sum P_i-\sum_{i<k}\Delta_{ik}\), by the restriction
+formula and \(\deg i^*\Theta=g\). Under addition the diagonal term
+gives four times the class obtained by fixing one coordinate, for
+testing against products of divisors. Indeed the doubled coordinate
+runs over \([2]_*i(C)\), numerically \(4i(C)\) by the cube identity,
+and one can first intersect and push to that coordinate. Writing
+\(W_j\) for the image, the generic degree is \(j!\) by the independent
+conditions test above. Consequently
+\(\Theta W_j\equiv(g-j+1)W_{j-1}\) for these intersections.
+In particular \(\Theta^g=g!\) and
+\(\Theta^{g-1}D=(g-1)!\deg i^*D\).
+All intersections used here can be computed by proper intersections
+of general translates or differences of very ample divisors, with
+lengths in finite local quotients. Projection and constancy under
+translation use degrees and flat families of divisors.
+
+The degree \(P_\alpha(n)=\deg(n-\alpha)\), zero for a map of
+smaller-dimensional image, is a monic polynomial of degree \(2g\)
+by the top intersection formula. In particular \([\ell^a]\) has
+degree \(\ell^{2ag}\), is separable by its differential, and
+\(T_\ell J\) is free of rank \(2g\). We recall why \(P_\alpha\)
+is the characteristic polynomial on this module. If its roots are
+\(a_i\), then
+\(\deg F(\alpha)=\prod_i F(a_i)\) for every integral polynomial \(F\).
+This holds for products of integral linear factors by multiplicativity,
+then identically in the coefficients by the cube polynomial for the
+degree of a linear combination and polynomial interpolation.
+For an isogeny the \(\ell\)-part of the degree is the size of the
+\(\ell\)-primary kernel, read off by Smith form on the Tate module.
+For a nonisogeny a positive-dimensional kernel gives zero determinant.
+Thus the valuations of the products agree for the two lists of
+roots for all \(F\). This determines a monic polynomial over
+\(\Q_\ell\). Approximate a monic irreducible factor of either list
+to arbitrarily high precision and perturb its constant term by
+\(\ell^a\) at smaller precision. The slope in \(a\) counts exactly
+the roots of this factor with multiplicities. Denominators can
+be cleared. This is the argument of
+\cite[Ch.~I, 10.20--10.21]{MilneA}.
+
+Comparing the next-to-leading coefficient gives
+\(\tr(\alpha)=\deg i^*D(\alpha)\). For \(\alpha=f_*\) on the
+Jacobian the restriction formula on the graph gives
+\(1+\deg f-\Delta\cdot\Gamma_f\) for this degree
+\cite[11.2--11.3]{MilneJ}. The pullback is adjoint to pushforward
+for the Jacobian polarization, hence has the same trace. This last
+identity is also the norm--pullback identity for the divisor Weil
+pairing on \(\ell^a\)-torsion. These calculations use variable
+finite degrees and matrices. Compatible bases of the Tate module
+are obtained by successive finite lifts.
+\end{proof}
+
+% ---- curves ----
+\section{Trace and Euler characteristic using finite covers}\label{sec:curves}
+
+A system on a smooth curve is a continuous representation of its
+arithmetic fundamental group on a finite-dimensional space over a
+finite extension \(E/\Q_\ell\). Equivalently, after choosing a stable
+lattice, it is a compatible sequence of locally constant free modules
+over \(\Lambda_a=\OO_E/\lambda^a\), with \(\lambda\) a uniformizer.
+We take \(\ell=2\) at primes \(p>3\). The finite modules are given by
+finite \'etale covers with action and descent data. Fundamental group
+notation abbreviates compatible calculations on the finite pointed
+Galois covers, ordered by domination. For a boundary point a choice
+of prolongation of its valuation gives the inertia maps. The images
+at every finite level and changes of the choices are available by
+finite extension and passage to a path in a finitely branching tree.
+Cochains with finite values are locally constant, hence factor
+through a finite level by compactness. This is the only meaning of
+continuous cohomology needed here.
+
+\begin{lemma}\label{lem:curves}
+Let \(U=C-S\), where \(C\) is a smooth proper geometrically connected
+curve and \(S\) is finite and geometrically nonempty. Write \(\pi\)
+for the geometric group. There are functorial finite-dimensional
+groups \(H_c^1,H_c^2\) with an exact sequence
+\begin{equation}\label{eq:frame}
+ 0\longrightarrow V^\pi\longrightarrow \bigoplus_{s\in S} V^{I_s}
+  \longrightarrow H_c^1(U,V)\longrightarrow H^1(\pi,V)
+  \longrightarrow \bigoplus_s H^1(I_s,V)
+  \longrightarrow H_c^2(U,V)\longrightarrow0 ,
+\end{equation}
+where the points in the sums are geometric.
+The functors have the long exact sequence for a short exact sequence
+of systems. Furthermore
+\begin{align}
+ H_c^2(U,V)&=V_\pi(-1),\label{eq:h2}\\
+ \dim H_c^2-\dim H_c^1
+  &=(2-2g(C)-\#S)\rank V-\sum_{s\in S}\Sw_s(V).\label{eq:gos}
+\end{align}
+Over \(\F_q\) one has
+\begin{equation}\label{eq:trace}
+ \sum_{x\in U(\F_{q^n})}\tr(\Fr_{x,n}\mid V)
+  =\tr(\Fr^n\mid H_c^2)-\tr(\Fr^n\mid H_c^1)
+\end{equation}
+for every \(n\ge1\). In \eqref{eq:h2} the twist multiplies
+geometric Frobenius by \(q\).
+\end{lemma}
+\begin{proof}
+We spell out a two-term version of the finite-coefficient argument
+in \cite[Tags 03UF, 03U1]{Stacks}. In particular we will not need
+a uniform bound for the degrees of covers trivializing all reductions.
+
+\smallskip\noindent
+\emph{Cocycles.}
+For a finite \(\ell\)-primary module \(M\), the functors
+\(Z^1(\pi,M)\) and \(Z^1(I_s,M)\) of crossed homomorphisms are
+finite and exact. We give the verification. Over an algebraically
+closed constant field \(k\), the function field \(K=k(C)\) is
+\(C_1\). In a homogeneous form of degree \(e\) in \(h>e\)
+variables substitute arbitrary sections with pole divisor at most
+\(aP\). Equating the coefficients to zero gives at most \(ea+O(1)\)
+homogeneous equations in \(ha+O(1)\) unknowns by Riemann--Roch.
+For large \(a\) the dimension theorem gives a nonzero solution.
+Thus every finite-dimensional central division algebra is trivial
+by its reduced norm. The usual finite Galois crossed-product
+calculation and Hilbert 90 give
+\(H^2(K,\mu_\ell)=0\). More explicitly a multiplicative factor
+set splits in the multiplicative group of the separable closure
+when the corresponding crossed product is a matrix algebra.
+If its values are in \(\mu_\ell\), the \(\ell\)-th powers of the
+splitting cochain form a cocycle. Divide by a coboundary using an
+\(\ell\)-th root of a Hilbert 90 witness. All data descend to a
+finite Galois extension.
+
+A central embedding problem with kernel \(\mu_\ell\) for a finite
+quotient unramified on \(U\) therefore has a weak lift over \(K\).
+At the finitely many new ramification points on \(U\) its inertia
+lies in this central kernel. A Kummer twist cancels those characters.
+Indeed prescribe the required valuations modulo \(\ell\), balance
+the degree at a point of \(S\), then correct the divisor by an
+\(\ell\)-multiple using divisibility of \(\Pic^0\). The resulting
+lift is unramified on \(U\). This proves \(H^2(\pi,\F_\ell)=0\),
+also on every connected finite \'etale cover of \(U\).
+For arbitrary \(M\), restrict to the inverse image of an \(\ell\)-Sylow
+of the finite action group, filter by trivial factors there, and use
+restriction followed by transfer, multiplication by an \(\ell\)-adic
+unit. This gives the same vanishing. For inertia the wild subgroup
+is pro-\(p\), and the prime-to-\(p\) tame quotient has
+\(\ell\)-part \(\Z_\ell(1)\). Averaging away the prime-to-\(\ell\)
+part and the cyclic calculation give the local vanishing.
+Surjectivity on crossed homomorphisms follows by lifting a cochain
+and killing its defect in degree two. Finiteness follows first for
+trivial factors by Kummer theory, using the valuations and the
+finite \(\ell\)-torsion of the Jacobian, then by the same Sylow
+argument and the exact sequence with coboundaries.
+
+\smallskip\noindent
+\emph{The two terms.}
+Use in degrees one and two the complex
+\begin{equation}\label{eq:complex}
+ \frac{ Z^1(\pi,M)\oplus M^S }
+      {\{(\delta b,(b)_s):b\in M\}}
+  \longrightarrow \bigoplus_{s\in S}Z^1(I_s,M),\qquad
+       (z,(b_s))\longmapsto (z|_{I_s}-\delta b_s)_s .
+\end{equation}
+Here \(\delta b(\gamma)=\gamma b-b\). Both terms are exact
+functors, since the diagonal map is injective. Its kernel in
+degree one means classes of \(M\)-torsors with a chosen local
+section at each missing point over the punctured strict local
+trait. We call these sections frames. This follows by choosing
+an origin in the affine fibre and recording the change of origin
+along paths. Sequence \eqref{eq:frame} follows directly. A change
+of paths acts by transport on a frame, adding the value of the
+crossed homomorphism for the path change with the corresponding
+sign. Thus lifts of Frobenius give natural chain maps and on
+cohomology depend only on Frobenius. This can equally be checked
+by conjugating the affine action \(\gamma u+z(\gamma)\) and
+transporting its fixed origins.
+
+On a finite Galois torsor \(Y\to U\) with group \(G\) evaluate the
+terms at the regular module \(R_a=\Lambda_a[G]\), with left
+monodromy. They are finite projective right \(R_a\)-modules.
+Indeed a finite presentation of any \(M\) shows that the evaluated
+terms tensored over \(R_a\) with \(M\) give \eqref{eq:complex}.
+Exactness makes them flat, hence projective over this finite ring.
+The construction commutes with change of coefficient ring. By
+Shapiro, for the regular module one obtains the constant-coefficient
+cohomology of \(Y\), allowing disconnected geometric fibres.
+In degree one this says to take the torsor and the frames on every
+sheet, with inertia orbits indexing the boundary points upstairs.
+For degree two the local maps are restrictions of characters on
+the covering curve, read on its boundary inertia groups. The
+Kummer valuation sequence shows that their cokernel is one copy
+of \(\Lambda_a(-1)\) per component, by summing valuations. The
+\(G\)-action on this list is permutation and Frobenius acts with
+the indicated twist. Right exactness now gives \eqref{eq:h2}
+for arbitrary finite coefficients. In degree one on a component,
+constant coefficients give an extension of the unramified
+\(H^1\) of the proper curve by boundary functions modulo constants.
+The former is the torsion of its Jacobian with twist \((-1)\).
+
+\smallskip\noindent
+\emph{Trace on the regular module.}
+Keep this particular finite arithmetic cover fixed while lifting
+the coefficients to \(\OO_E\). The two projectives lift compatibly,
+for instance by representing them by idempotents on free modules
+and lifting a splitting through each nilpotent reduction. For an
+endomorphism of such a projective its matrix trace on a free
+ambient module, extended by zero on the complement, lies in the
+additive quotient
+\[
+ \OO_E[G]/[\OO_E[G],\OO_E[G]]
+       = \bigoplus_{\text{conjugacy classes }[u]}\OO_E [u].
+\]
+This is independent of splitting by cyclicity. Use the degree-two
+trace minus the degree-one trace. After tensoring with a left module
+it pairs with \(u\mapsto\tr(u\mid M)\) when \(M\) is free over the
+coefficient ring. To recover the class coefficients in characteristic
+zero, compose with each right translation by \(g^{-1}\) and take
+ordinary traces. On the basis \(G\), left multiplication by \(u\)
+followed by this translation fixes exactly the \(a\) satisfying
+\(a^{-1}ua=g\), hence gives \(\#C_G(g)\) for the matching class
+and zero otherwise. Ordinary alternating traces on terms and
+cohomology agree over the field.
+
+For a positive power of geometric Frobenius the composite on the
+constant groups of \(Y\) is pullback by the \(q^n\)-power morphism
+composed with a deck automorphism, with the inverse dictated by
+pullback of functions. On Jacobian torsion this identification
+follows from Kummer theory, since the pullback by the power
+morphism is \(q^n\) times inverse arithmetic Frobenius. On the
+proper curve Lemma~\ref{lem:weil} counts the fixed points, each
+simple by the zero differential. Subtraction of the boundary
+permutation counts the fixed points on \(Y\). Equivalently at
+\(x\in U(\F_{q^n})\) the permutation on the basis of delta
+functions is geometric Frobenius on the sheets followed by
+\(g^{-1}\). Thus the class trace is precisely the sum of the
+classes of the local geometric Frobenii. The class quotient is
+torsion-free, so the identity holds integrally before reduction.
+Contracting after reduction proves the finite-level trace identity.
+The order here is important if \(\ell\) divides \(\#G\).
+
+\smallskip\noindent
+\emph{Euler characteristic.}
+For the identity chain map the same test at \(g=1\) gives
+\(\chi_c(Y)\) for constant coefficients. At \(g\ne1\) it gives
+\(\sum_{y:gy=y}(i_y(g)-1)\), where \(y\) is on the boundary
+and \(i_y(g)=\operatorname{ord}_y(g u_y-u_y)\) for a uniformizer
+\(u_y\). Indeed there are no fixed points on the open torsor,
+and the boundary functions subtract one per fixed point of the
+compactification. Components permuted without a fixed component
+give zero. Riemann--Hurwitz, with the boundary subtracted, gives
+\[
+ \chi_c(Y)=|G|\chi_c(U)
+           -\sum_y\sum_{1\ne g\in I_y}(i_y(g)-1).
+\]
+The resulting class trace, writing \(I_{s,j}\) for lower inertia
+groups at one chosen point above \(s\), is
+\begin{equation}\label{eq:eulerclass}
+ \chi_c(U)[1]-
+ \sum_s\sum_{j\ge1}
+ \frac{|I_{s,j}|}{|I_{s,0}|}
+ \left([1]-\frac{1}{|I_{s,j}|}\sum_{u\in I_{s,j}}[u]\right).
+\end{equation}
+This formula is an identity over the coefficient \emph{field}.
+In particular one must justify reduction of the denominators
+\(|I_{s,0}|\). We do so next.
+
+For a lattice in \(V\) take the cover for its reduction at precision
+\(a\). The kernel of reduction modulo \(\lambda\) is pro-\(\ell\),
+so wild inertia acts through a finite \(p\)-group faithfully detected
+already modulo \(\lambda\). For every class in the support of
+\eqref{eq:eulerclass} choose a wild lift, allowing the identity.
+Its trace on \(V\) is independent of all such choices. Indeed,
+conjugate reductions have the same characteristic polynomial
+modulo \(\lambda\), and all eigenvalues of the lifts have \(p\)-power
+order, hence lift uniquely with their multiplicities. Pair the
+\emph{integral class trace} with these characteristic-zero values
+before reducing. This pairing reduces to the alternating trace of
+the finite complex. Evaluating the very same pairing by
+\eqref{eq:eulerclass} in the field gives
+\[
+ \chi_c(U)\rank V-
+ \sum_s\sum_{j\ge1}\frac{|I_{s,j}|}{|I_{s,0}|}
+                         \codim V^{I_{s,j}} .
+\]
+By the elementary upper-numbering change of variables this last
+sum at \(s\) is \(\Sw_s(V)=\int_{0}^{\infty}\codim V^{I_s^u}\,du\).
+It is independent of the finite quotient detecting wild inertia.
+This proves the required congruence at every precision without
+dividing in a residue ring.
+
+\smallskip\noindent
+\emph{Limits.}
+For a varying lattice reduction the actual terms of
+\eqref{eq:complex} are free over \(\Lambda_a\) by the projective
+description. They reduce to the preceding terms, either by the
+same description at the finer cover or by exactness. Their ranks
+are fixed at the first precision. Lift bases successively and
+take the limits of the finite matrices. Kernels are compatible
+solutions, and cokernels are the inverse limits of the finite
+cokernels by Smith form or the finite intersection property.
+Continuity of the action on cohomology follows at the finite
+levels, where a finite list of representatives and their finite
+covers descends to a finite extension of the field of definition.
+Taking inverse limits is exact on these sequences of finite groups
+by the finitely branching tree argument. Extending scalars to \(E\)
+gives \eqref{eq:frame}--\eqref{eq:trace}. In particular the
+calculation uses alternating traces of free terms, without any
+assumption of freeness for finite-level cohomology.
+\end{proof}
+
+We record some elementary conventions implicit in this calculation.
+For local groups the upper numbering integral is a finite sum on a
+finite quotient. Its invariance under enlarging a Galois extension
+is Herbrand's formula \cite[Ch.~IV, \S3]{SerreLF}. In the totally
+ramified case the order for a nonidentity quotient element is the
+average of the orders \(i(\sigma)\) over its lifts, by taking a norm
+of a uniformizer and factoring its minimal polynomial. Summing the
+lengths of lower intervals with slope \(|I_j|/|I_0|\) gives the
+quotient formula. A tame substitution of local degree \(b\)
+multiplies positive breaks by \(b\). The inequality
+\[
+ \Sw(A\otimes B)\le(\rank A)\Sw(B)+(\rank B)\Sw(A)
+\]
+follows by tensoring invariant subspaces at each upper index.
+The Artin--Schreier factor with trace \(\psi_Q(f(x))\) is obtained
+from the additive torsor \(z^p-z=c f(x)\) and the character with
+the geometric Frobenius convention. At a simple pole it has break
+one, since \(z^{-1}\) is a uniformizer upstairs and a nonidentity
+translation changes it by an element of order two. Kummer factors
+are obtained from root covers of degree prime to \(p\). Removing
+a further unramified point gives a surjection on \(H_c^1\) with
+kernel the fibre there. Indeed an affine torsor with a frame there
+extends uniquely across it, by triviality of its inertia, and
+forgetting the frame gives the map. For the kernel the original
+framed object has no automorphisms because \(S\ne\varnothing\).
+
+% ---- specialization ----
+\section{Specializing a framed torsor}\label{sec:spec}
+
+The next lemma is the only comparison of different fibres needed
+below. It replaces the use of a general direct-image theorem in
+the four-matrix estimate.
+
+\begin{lemma}\label{lem:spec}
+Let \(B\) be an open subcurve of a smooth curve over a finite field.
+In \(\PP^1\times B\) remove a nonempty union of disjoint sections
+and let \(M\) be a lisse system on the remaining open. At a closed
+point \(b\) there is an injection
+\begin{equation}\label{eq:injection}
+ H_c^1(U_{\bar b},M)\ \lhook\joinrel\longrightarrow\
+       H_c^1(U_{\bar\eta},M)^{I_b}
+\end{equation}
+compatible with the residue Frobenius. Here \(\bar\eta\) denotes
+the geometric generic point of \(B\), with a chosen prolongation at
+\(b\). On any open on which the dimensions agree with the geometric
+generic dimension the groups form a lisse system with those point
+Frobenii.
+\end{lemma}
+\begin{proof}
+We give the finite-cover proof, including the descent from formal
+coefficients. Compare the proper henselian comparison in
+\cite[Tag 0BQC]{Stacks}. Work first with one finite lattice
+reduction, and with the strict henselian trait at \(b\). Its
+residue field \(k\) is algebraically closed. With a local \'etale
+coordinate \(z\) the trait ring \(R\) is the ring of algebraic
+power series over \(k\) regular at zero in the chosen expansion.
+It can be taken as a union of pointed \'etale neighbourhoods in
+the \(z\)-line. All arguments below involving formal series mean
+coherent lists of finite truncations.
+
+Choose a finite \'etale \(G\)-torsor trivializing the module on
+the open, and normalize \(\PP^1_R\) in this covering. Denote the
+finite map by \(Y\to\PP^1_R\) and the inverse image of the deleted
+sections by \(D\). Here normalization may first be performed on
+the smooth surface over a finite type neighbourhood, then pulled
+back through pointed \'etale neighbourhoods. Finiteness follows
+by bounding the integral closure between an order and its trace
+dual and using the module basis theorem. Normality persists
+under \'etale localization, as is seen on discrete valuations in
+codimension one and the depth condition in codimension two.
+For clarity the finite algebra is locally free over the regular
+surface. At a closed special point the two parameters \(z,u\)
+are a regular sequence on it. In a normal domain a principal
+ideal has no embedded primes, by the intersection of its valuation
+conditions in height one, and no prime over both parameters has
+height one. Thus modulo \(z\) the module is free over the local
+discrete valuation ring. Lift a basis and reduce relations modulo
+\(z\), using \(z\)-torsion freeness and Nakayama to get freeness.
+In particular \(D\) is finite flat over the trait, and \(Y_k\)
+is reduced, being flat over the line and generically \'etale.
+There are no isolated components over the boundary.
+
+On the special fibre a framed torsor in \eqref{eq:complex}
+pulls back to a constant-module torsor on the open of \(Y_k\),
+with the \(G\)-action on its coefficients understood. It extends
+to a finite \'etale torsor on the normalization of \(Y_k\) with
+a section at each branch of \(D_k\). Indeed the frame makes the
+affine action of inertia trivial on the chosen covering. Glue
+the branches at a singular point by identifying the marked
+origins. This gives a finite \'etale torsor on \(Y_k\) with a
+section on \(D_k\), equivariantly for \(G\). One explicit gluing
+uses the conductor square for the finite normalization
+\(A\subset A'\). With conductor \(\mathfrak c\),
+\[
+        A=A'\times_{A'/\mathfrak c} A/\mathfrak c .
+\]
+Glue to the trivial torsor on \(A/\mathfrak c\) by the chosen
+origins on the Artin branches. They lift uniquely across
+nilpotents. The fibre product of the algebras is finite locally
+free, by matching bases over the semilocal normalization above
+the point, and \'etale by the fibre criterion. The same construction
+applies to morphisms. Conversely the resulting action, torsor
+and equivariant marks descend on the open and give precisely the
+original frames. In particular no smoothness of \(Y_k\) at the
+deleted points has been imposed.
+
+We explain why these data lift uniquely up to marked isomorphism
+to \(Y\). Over \(R/(z^a)\) they lift successively by nilpotent
+invariance for finite \'etale algebras. On a local monic
+presentation with derivative invertible, lift the polynomial
+and use the unique simple-root lifts for morphisms. The unique
+maps glue and preserve all identities, including the sections
+along \(D\). Here and in the rest of the proof every finite
+collection of chart equalities can be witnessed by polynomial
+identities after clearing denominators.
+
+We give the algebraization argument since a choice of an arbitrary
+complete local base would obscure the strength of this step.
+Push the finite algebras down to the projective line. Their modules
+are compatible vector bundles \(L_a\). Choose \(h\) with
+\(L_1(h)\) a sum of lines of nonnegative degrees. By evaluation
+on the projective line there are presentations
+\begin{equation}\label{eq:linear}
+ 0\longrightarrow\OO(-h-1)^e\xrightarrow{A_a}
+       \OO(-h)^f\longrightarrow L_a\longrightarrow0
+\end{equation}
+with compatible matrices of linear forms. Indeed lift a basis
+of sections of \(L_1(h)\) using \(H^1=0\). The evaluation kernel
+on the special fibre is a sum of copies of \(\OO(-1)\), by the
+monomial relations for each line. A basis after twisting this
+kernel by one lifts by the same vanishing. Nakayama proves the
+identities at each level. Taking the series of the matrix entries
+gives a presentation over the formal coefficient ring. Maps are
+also obtained in this manner. Twist a presentation of the source
+far enough so that maps out of its generator bundles are sections
+of large twists of the target. By \eqref{eq:linear} these are
+cokernels of finite matrices on homogeneous polynomials, free
+with compatible bases in sufficiently high degree. Imposing the
+linear relations gives the morphisms. The argument applies to
+tensor products, the fixed algebra of \(Y\), and to all structure
+maps. Restriction to \(D\) uses just finite modules. In this
+way the algebra, the action and all their identities are obtained
+with formal coefficients. One can test local freeness by the
+maximal minors on the line, since there is no rank drop on the
+special fibre. Likewise the finite locally free torsor and
+\'etaleness conditions persist. For instance local bases, the
+inverse of the torsor map and the inverse discriminant can be
+checked on finitely many principal opens covering the special
+fibre, which cover by properness. In this last assertion one may
+use homogeneous identities expressing powers of the two coordinates
+in the ideal of the complement, by Nakayama on homogeneous pieces.
+
+Only finitely many formal coefficients and polynomial identities
+are involved in such a presentation, including the certificates
+for the open conditions. We need a solution over \(R\) with
+the same reductions. Here is the one-parameter approximation
+argument. Include the given algebraic coefficients and the proposed
+series in a finite tuple inside \(k((z))\). Its field over \(k\)
+has a separating transcendence basis containing \(z\). Indeed
+\(k\) is perfect and \(z\) is not a \(p\)-th power by valuation,
+so its differential is nonzero and extends to a basis of differentials.
+Alternatively a maximal \(p\)-independent tuple starting with \(z\)
+has this property by the degree formula for finitely generated
+fields. Express the tuple rationally in this basis and one
+separable primitive element. Approximate the other basis elements
+and the primitive element by Laurent polynomials to arbitrarily
+high accuracy. After clearing denominators, choose the accuracy
+larger than twice the derivative order and the losses in the
+finitely many rational expressions. The simple-root Hensel
+argument (rescaling by a sufficiently high power of \(z\)) lifts
+the primitive root to an algebraic series arbitrarily close to
+the original. All polynomial identities survive by reduction
+modulo its defining polynomial, whose nonzero denominators
+remain nonzero. Fixed algebraic parameters are unchanged by
+sufficiently close approximation, since they have finitely many
+conjugates. This proves existence over \(R\). For two lifts of
+the same special data the formal isomorphism lifting their given
+special isomorphism algebraizes by the same argument applied to
+maps and inverses over the fixed algebras. Uniqueness follows
+from separatedness and formal uniqueness, or by the open and
+closed equalizer on a proper finite cover. This proof only uses
+a finite diagram of series constructed by successive lifts.
+One can choose the first finite witness at each lift. Algebraic
+relations on such a diagram are arithmetic predicates on the
+coefficient lists.
+
+Restrict the lifted data to the geometric generic fibre and
+descend by \(G\) on the open. At a boundary point the equivariant
+origin gives the required inertia-fixed frame downstairs.
+This map on classes is natural under changing the trivializing
+cover. Indeed pull back to a common refinement, whose normalization
+maps to both, and use uniqueness of the marked lift. It follows
+also that the map is additive, compatible with coefficient
+reduction and equivariant for the decomposition group. Since the
+lift is over the strict henselian ring its class is inertia fixed.
+
+To check injectivity suppose that the generic framed class is
+zero. The section trivializing it is unique, since the curve is
+connected and a frame is specified. Thus it descends to the
+fraction field by Galois invariance (purely inseparable extensions
+do not change finite \'etale sections). Pulled back to \(Y\)
+it extends by normality, as a rational section of a finite map.
+It is \(G\)-equivariant by density. Its agreement with the chosen
+marks persists on \(D\) by flatness over the trait. Restriction
+to the special fibre and descent prove vanishing there.
+
+The geometric groups on a fibre are unchanged by algebraically
+closed extensions used for the comparison. For constant modules
+this follows from the valuation sequence and the finite \'etale
+prime-to-\(p\) torsion of the Jacobian. For a finite action, pull
+back to its trivializing cover and descend framed classes. There
+are no automorphisms preserving the frames on a component, so
+the equivariant classes are exactly the invariant classes with
+the prescribed coefficient action. This also shows the
+compatibility of the comparison with the chosen geometric points.
+Taking inverse limits and inverting \(\lambda\) gives
+\eqref{eq:injection}. The generic group has continuous Galois
+action by the finite-cover construction. Where the dimensions
+agree, the injection makes this action unramified. A stable
+lattice there is supplied by the inverse limit modulo torsion.
+Each finite quotient extends over the open by normalization
+and the discrete valuation criterion for being \'etale. These
+extensions give the asserted system, with its point actions by
+\eqref{eq:injection}.
+\end{proof}
+
+% ---- weights ----
+\section{A weight bound on an open rational curve}\label{sec:weights}
+
+Let \(U\) be a nonempty proper open of \(\PP^1/\F_q\). Frobenius
+means geometric Frobenius. Write \(Q=q^n\), \(t_V(x,n)\) for the
+trace of a system \(V\) at \(x\in U(\F_Q)\), and
+\(T_n(V)=\sum_x t_V(x,n)\). We assume that the local spectra consist
+of algebraic numbers, measured in one fixed complex realization.
+Call \(R\) a radius if every eigenvalue at every such \(x\) has
+absolute value \(R^n\). An upper radius permits \(\le R^n\).
+When the constants are extended by \(b\), radii are raised to the
+power \(b\). The argument below uses the Rankin method and the
+Fourier deformation of Weil II, as in \cite{Deligne,KatzLectures}.
+We include the details because the uniformity of the tensor-power
+argument matters here.
+
+\subsection{Characters and powers}
+After a finite extension of constants a system has a filtration by
+arithmetically stable geometrically simple factors. To see this,
+take the geometric socle. Frobenius permutes its isotypic blocks.
+After a power it preserves one such block. On that block it is the
+product of an intertwiner on the simple representation and a matrix
+on its multiplicity space. Take an eigenline in the latter space
+and continue in the quotient. Equivalently one can power once to
+fix all the simple types in a composition series and then use
+successive socles. All extensions of the coefficient field here
+are finite. The systems and their duals, tensor powers and
+subquotients still have algebraic spectra. So does \(H_c^2\), by
+taking a rational point after extending constants. The trace formula
+and Newton's identities then give the same assertion on \(H_c^1\).
+
+We recall two finite-dimensional facts used in the argument. A direct
+sum of geometrically simple modules is semisimple on the geometric
+group, and so are all its tensor and dual constructions in characteristic
+zero. Moreover, if \(g\) is a lift of Frobenius preserving the summands
+\(V_i\), some positive power satisfies
+\begin{equation}\label{eq:power}
+          g^b=h\cdot\bigoplus_i c_i\,1_{V_i},
+  \qquad h\in H ,
+\end{equation}
+where \(H\) is the Zariski closure of the joint geometric image.
+Here and below the algebraic groups are taken over a splitting field
+or its algebraic closure. For a proof, the unipotent radical of
+\(H^\circ\) is normal in \(H\). Its fixed vectors are nonzero on
+each simple by triangularization, hence it acts trivially. Thus
+\(H^\circ\) is reductive. Complete reducibility for its semisimple
+Lie algebra, diagonalization for its central torus and averaging
+over \(H/H^\circ\) give the first fact. For the second, the trace
+form of the displayed faithful representation is nondegenerate
+on \(\mathfrak h=\Lie H\). On each simple ideal this follows from
+Cartan's criterion, and on the centre from the full-rank integral
+weight matrix of the torus, whose Gram matrix is nonsingular.
+The summands are orthogonal. In the Lie algebra of the normalizer
+inside \(\prod_i\GL(V_i)\), subtract the trace projection onto
+\(\mathfrak h\). The remainder \(Y\) is orthogonal to \(\mathfrak h\).
+For all \(u\in H\), \(Y-\mathrm{Ad}(u)Y\) lies in \(\mathfrak h\)
+by differentiation, and is orthogonal to it. Thus \(Y\) commutes
+with \(H\), so is block scalar by Schur's lemma. The product of
+\(H\) with the block scalars is a closed subgroup of the normalizer
+of full dimension. Its index is finite, proving \eqref{eq:power}.
+
+Each geometric determinant has finite image. Wild inertia has finite
+image, and after passing to its kernel in a rank-one character
+the tame part has finite image by the Frobenius power relation.
+More explicitly, kill the wild image by a power, then kill the
+remaining inertia by the factors \(q^{\deg s}-1\). There is no
+nontrivial unramified geometric cover of \(\PP^1\), by Riemann--Hurwitz.
+It follows that
+\[
+ |c_i|=R_i^b,\qquad R_i=|\det(g\mid V_i)|^{1/\dim V_i}.
+\]
+In this assertion one can use a rational point for \(g\) after
+extending constants. The scalars are algebraic by raising determinants
+to powers. In particular the absolute values on the geometric
+coinvariants of any tensor word in the \(V_i\) are the corresponding
+products of the \(R_i\). For exterior powers formed from their
+direct sum one uses the products with the indicated multiplicities
+bounded by the dimensions.
+
+\begin{lemma}\label{lem:real}
+If the point characteristic polynomials of \(V\) are real in the
+chosen embedding, each geometrically simple factor as above has
+radius \(R_i\). The same conclusion holds if a second system with
+conjugate traces over all extensions can be adjoined.
+\end{lemma}
+\begin{proof}
+Replace \(V\) by the direct sum of its factors, preserving all traces.
+Write \(R=\max_i R_i\). For any \(m\ge1\),
+\[
+  0\le\sum_{x\in U(\F_Q)}t_V(x,n)^{2m}
+    =\tr(\Fr^n\mid H_c^2(V^{\otimes 2m}))
+        -\tr(\Fr^n\mid H_c^1(V^{\otimes 2m})).
+\]
+The bases in the first term have modulus at most \(qR^{2m}\).
+The same holds in the second term. Otherwise take arbitrarily
+large \(n\) making the phases of the largest bases simultaneously
+close to one and divide by their common modulus to the \(n\)-th
+power. The right side becomes negative. The phase assertion, also
+with \(n\) restricted to multiples of any fixed integer, follows by
+putting finitely many vectors of powers in boxes and subtracting
+exponents, starting with a step larger than the prescribed minimum.
+
+The sum is thus \(O_m((qR^{2m})^n)\). At a given point take \(n\)
+through multiples of its degree with the point phases aligned as
+well. Its largest eigenvalue modulus per degree is at most
+\(q^{1/(2m)}R\). Let \(m\) increase. The determinant forces equality
+for all eigenvalues on every factor with \(R_i=R\). Next take
+\(\bigwedge^{s+1}V\), where \(s\) counts all dimensions in the
+strictly larger groups of already determined radii. Its traces are
+real, and \eqref{eq:power} bounds the coinvariant radii for the same
+argument by the product of these \(s\) radii and the next largest
+one. A point eigenvalue in the next group can be multiplied by all
+\(s\) known ones. Cancellation of their moduli gives the desired
+bound, and the determinant again gives equality. This proves the
+lemma by finite induction. For the last assertion take the direct
+sum and use Newton's identities.
+\end{proof}
+
+\begin{lemma}\label{lem:boundary}
+For an upper radius \(R\) the eigenvalues on \(H_c^1(U,V)\) have
+absolute value at most \(qR\). The eigenvalues at a rational puncture
+on inertia invariants have absolute value at most \(R\).
+\end{lemma}
+\begin{proof}
+The trivial estimate on \(T_n\), the same bound on \(H_c^2\) from
+a point, and simultaneous phase approximation give the first
+assertion. Delete an extra rational point after a constant extension
+if necessary, so there are at least two punctures. By
+\eqref{eq:frame}, an invariant at the one puncture, with zeros
+at the others, injects into \(H_c^1\). Apply this to its \(m\)-th
+tensor power. For an eigenvalue \(\alpha\) this gives
+\(|\alpha|^m\le qR^m\) for every \(m\).
+\end{proof}
+
+% ---- parseval ----
+\subsection{The leading term in a second moment}
+We need a lower bound in Parseval's identity. A bound on individual
+traces alone would leave open cancellation of the leading term. The
+following argument only needs the elementary exclusion of roots of
+unity for Frobenius on the Tate module of a Jacobian.
+
+\begin{lemma}\label{lem:mean}
+Let \(V\ne0\) have radius one. After a finite extension of constants
+there are arbitrarily large \(n\) for which
+\[
+                Q^{-1}\sum_x |t_V(x,n)|^2\ge 1/2 .
+\]
+\end{lemma}
+\begin{proof}
+We can work throughout with semisimplifications. For a nonconstant
+geometrically simple system \(D\) of radius one let \(b(D)\) count
+the eigenvalues of absolute value \(q\) on \(H_c^1(D)\). On a
+sequence with all the relevant phases tending to one, the mean
+\(Q^{-1}T_n(D)\) tends to \(-b(D)\) by Lemma~\ref{lem:boundary}
+and \(H_c^2=0\). For a geometrically trivial rank-one factor the
+limit is one, aligning its constant eigenvalue too. The same rules
+apply additively to a finite list of tensor decompositions after
+extending constants to separate their geometric simple factors.
+All the assertions about limits here can equivalently be read with
+an arbitrary positive rational error. Only finitely many phases are
+required in any application. Further extension of constants leaves
+\(b(D)\) unchanged.
+
+We claim \(b(D)=0\). The mean square is the mean trace of \(\End D\),
+since radius one identifies the dual trace with the conjugate.
+The trivial geometric representation occurs just once. All other
+terms have nonpositive limiting mean, so Cauchy's inequality gives
+\(b(D)^2\le1\). If \(b(D)=1\), the traces of \(D\) tend to \(-1\)
+in mean square along the indicated powers. Their squares therefore
+have mean tending to one. The tensor square \(D\otimes D\) must
+then have a trivial geometric summand. It has at most one, so
+\(D\) is geometrically self-dual and every other simple summand \(J\)
+has \(b(J)=0\). None of them is geometrically \(D\), since geometric
+isomorphism of two such simple systems differs arithmetically only
+by a constant of modulus one.
+
+If such \(J\) exists, the mean of \(t_D\overline{t_J}\) tends to
+zero by Cauchy's inequality applied to \(t_D+1\). On the other hand,
+\(D\otimes J^\vee\) has no trivial geometric factor and contains a
+geometric copy of \(D\). Indeed \(D\otimes D\) is self-dual and
+contains \(J^\vee\), and tensor adjunction gives the assertion.
+Its limiting mean is at most \(-1\). This is a contradiction.
+These comparisons may all be made along a single sequence by
+first decomposing \(\End D,D^{\otimes2}\) and then
+\(D\otimes J^\vee\) for their finitely many relevant factors.
+
+There remains a nontrivial character of geometric order two. After
+a constant extension and twist of radius one it is a summand of
+the constant system of a double cover. Boundary functions have
+radius one. On the proper curve \(C\) of the cover, Kummer theory
+identifies \(H^1(C,\Q_\ell(1))\) with the rational Tate module of
+its Jacobian. No eigenvalue of geometric Frobenius on this module
+is a root of unity, since every power of arithmetic Frobenius
+minus one has finite kernel, the rational points over a finite
+extension. To exclude eigenvalues of \emph{modulus} \(q\) on
+\(H^1(C,\Q_\ell)\) one also needs to exclude unit-modulus
+eigenvalues which are not roots of unity. Here the preceding argument
+gives this for free. For the finite character the trace is real
+of absolute value one. If \(b(D)=1\) there is exactly one extremal
+eigenvalue. Its conjugate also occurs, by the real trace formula
+over every extension. Consequently it is \(q\) or \(-q\),
+contradicting the Jacobian calculation. This proves the claim.
+
+Finally apply the claim to the nonconstant factors of \(\End V\).
+The limiting mean square is the dimension of the geometric
+commutant of the semisimplification, at least one.
+\end{proof}
+
+\begin{theorem}\label{thm:weights}
+Suppose \(V\) has upper radius \(R\) and admits a system with conjugate
+traces on all extensions. Every eigenvalue on \(H_c^1(U,V)\) has
+absolute value at most \(q^{1/2}R\). The same holds for a system
+of a single radius without the conjugacy assumption.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:real} and the exact sequence in cohomology it
+suffices to treat a single radius. Normalize it to one by a constant
+twist, taking a root of a determinant at a rational point after
+extending constants. This root is an algebraic \(\ell\)-adic unit.
+We may delete such a point and put it at infinity, because deletion
+gives a surjection on \(H_c^1\) onto the former group. Call the
+resulting open \(Y\) and its affine coordinate \(x\).
+On \(t\ne0\) form
+\[
+     A_t=H_c^1(Y,V\otimes\AS_\psi(tx)).
+\]
+Here \(\AS_\psi\) is the Artin--Schreier system for an additive
+character nontrivial over the ground field. The twist has break
+one at infinity, where \(V\) extended lisse. Thus \(H_c^2=0\).
+At every other puncture the twist is unramified. The Euler formula
+gives constant dimension, including over the geometric generic
+point. Lemma~\ref{lem:spec} gives a lisse system \(A\) on \(\Gm\).
+Its point spectra are algebraic by the trace formula on the fibre.
+The construction with \(V^\vee,\psi^{-1}\) gives a conjugate partner.
+For every extension Parseval gives
+\begin{equation}\label{eq:parseval}
+ \sum_{t\ne0}|t_A(t,n)|^2
+  \le Q\sum_{x\in Y(\F_Q)} |t_V(x,n)|^2
+  \le (\rank V)^2 Q^2 .
+\end{equation}
+If \(A\ne0\), take its factors of largest radius \(L\), using
+Lemma~\ref{lem:real}, and divide their direct sum by a constant
+of radius \(L\). By Lemma~\ref{lem:mean} its mean square exceeds
+\(1/2\) along arbitrarily large powers. Lower radii after the same
+division give uniformly vanishing traces. Hence the left side of
+\eqref{eq:parseval} is at least \(QL^{2n}/4\) along arbitrarily
+large powers. This gives \(L\le\sqrt q\). All these comparisons
+are invariant under the preliminary finite extension of constants.
+
+The same family exists at \(t=0\), possibly with a different
+cohomology dimension. By Lemma~\ref{lem:spec},
+\(H_c^1(Y,V)\) injects Frobenius-equivariantly into \(A^{I_0}\).
+Lemma~\ref{lem:boundary} completes the proof, including \(A=0\).
+\end{proof}
+
+% ---- kloosterman ----
+\section{The Kloosterman systems}\label{sec:kl}
+
+We give some details of the local monodromy argument. They allow us
+to use only the curve results above. The conclusions agree with
+\cite[4.1.1, 4.1.2 and 7.4.3]{Katz}. Write \(Q=q^n\) and extend a
+fixed nontrivial additive character \(\psi\) of \(\F_q\) by the trace.
+Put
+\[
+ B_r(t;Q)=(-1)^{r-1}
+   \sum_{\substack{x_1\cdots x_r=t\\ x_i\in\F_Q^\times}}
+          \psi_Q(x_1+\cdots+x_r) \qquad(t\ne0).
+\]
+Only \(1\le r\le4\) will be needed. In particular all inductions that
+construct new families in this section can be unrolled four times.
+
+\begin{proposition}\label{prop:kl}
+On \(\Gm\) there is a geometrically simple system \(V_r\) of rank \(r\)
+with traces \(B_r\) over every extension. Its Frobenius eigenvalues
+at points over \(\F_Q\) have absolute value \(Q^{(r-1)/2}\). At zero
+inertia acts by a single tame unipotent block. At infinity the Swan
+conductor is one and wild inertia has no invariants.
+\end{proposition}
+\begin{proof}
+For \(r=1\) take the Artin--Schreier character \(\AS_\psi(x)\).
+Inductively use, in the variable \(t\ne0\),
+\[
+ V=H^1_c\big(\Gm,V_{r-1}(x)\otimes\AS_\psi(t/x)\big).
+\]
+At zero the new factor has break one and the old factor is tame.
+At infinity the new factor is unramified. Thus there are no
+coinvariants and the two Swan conductors are \(r-1,1\). By
+Lemmas~\ref{lem:curves} and \ref{lem:spec} this gives a lisse system of
+rank \(r\), with precisely the asserted trace, including the minus
+sign from degree one. This argument applies at the geometric generic
+point too. All point spectra are algebraic by Newton's identities.
+
+We determine the conductors of \(V\) itself. Summing over \(t\)
+gives \(-1\) over every extension. Whenever a trace identity holds
+over all extensions, we may compare the multiplicities of each
+nonzero exponential base. Indeed, the matrix of powers \(1,\ldots,b\)
+of \(b\) distinct nonzero numbers is invertible. In particular, evaluating
+the resulting formal identity at exponent zero gives
+\(\chi_c(\Gm,V)=-1\), so \(\Sw_0 V+\Sw_\infty V=1\).
+
+Here is a useful way to locate the conductor without a local Fourier
+transform. All positive breaks are at most one. Choose \(s\ne0\) in a
+finite extension so that tensoring at infinity by \(\AS_\psi(-st)\)
+leaves only break one. On the last upper ramification group at one
+the distinct such characters are pairwise different, since a nonzero
+difference has break one. Only finitely many can cancel a character
+in \(V\). After adjoining \(s\), use the same \(s\) on all extensions.
+Finite Fourier inversion gives
+\begin{equation}\label{eq:kl-inverse}
+ \sum_{t\ne0} B_r(t;Q)\psi_Q(-st)
+       =-Q B_{r-1}(1/s;Q)-1 .
+\end{equation}
+The Euler characteristic on the right is \(-r\), whereas the left
+gives \(-r-\Sw_0 V\). Thus \(V\) is tame at zero.
+
+We next prove geometric simplicity. For the geometric composition
+factors we are free to enlarge the constant field. Each factor has
+integral Swan conductor at infinity, by the Euler formula and tameness
+at zero. Exactly one simple factor \(W\), of some rank \(d\), has
+positive Swan conductor. Set \(V'=[(-1)^r]^*V\), where the map is
+multiplication by \((-1)^r\), and use the same convention for \(W'\).
+Then \(V'\) has conjugate trace. Orthogonality of multiplicative
+characters, with the trivial Gauss sum equal to \(-1\), gives
+\begin{equation}\label{eq:kl-moment}
+ \sum_{t\ne0}|B_r(t;Q)|^2
+   =\frac{(Q-2)Q^r+1}{Q-1}=Q^r-\sum_{j=0}^{r-1} Q^j.
+\end{equation}
+Consequently \(\Sw_\infty(V\otimes V')=r-1\).
+The two cross terms between the wild factor and the tame factors
+contribute \(2(r-d)\).
+
+To bound the remaining term, on every positive upper ramification
+group \(P\) use
+\[
+ \dim\Hom_P(W^\vee,W')\le
+   \sqrt{\dim\End_P(W^\vee)\,\dim\End_P(W')}=\dim\End_P(W).
+\]
+Indeed the images are finite, so this is Cauchy's inequality on
+multiplicities, and scaling the parameter preserves the ramification
+filtration. Integrating the corresponding codimensions gives
+\(\Sw_\infty(W\otimes W')\ge\Sw_\infty(\End W)\).
+At zero the centralizer of a tame generator on \(W\) has dimension
+at least \(d\), by Jordan form. At infinity it contains the scalars.
+The boundary sequence \eqref{eq:frame} and Schur's lemma now give
+\[
+ \dim H_c^1(\Gm,\End W)\ge d+1-1=d,\qquad
+ \dim H_c^2(\Gm,\End W)=1 .
+\]
+Hence \(r-1\ge 2(r-d)+d-1\), forcing \(d=r\).
+
+The characteristic polynomials of \(V\oplus V'\) are real by the
+trace identities over extensions. Lemma~\ref{lem:real} gives a
+constant radius for \(V\), the same as for \(V'\) by scaling.
+The positive term of base \(q^r\) in \eqref{eq:kl-moment} must occur
+in \(H_c^2(V\otimes V')\). A geometric pairing of the two simple
+factors is perfect, and its one-dimensional quotient before twisting
+has Frobenius eigenvalue \(q^{r-1}\). At any point the absolute
+value on this quotient is the product of the two radii there. This
+proves the claimed value of the radius.
+
+Finally \(H_c^1(\Gm,V)\) is one-dimensional. At \(t=0\) the defining
+family supplies an injection of \(H_c^1(\Gm,V_{r-1})\) into \(V^{I_0}\)
+by Lemma~\ref{lem:spec}. This source has dimension one, also for
+\(r-1=1\). Thus \eqref{eq:frame} gives one invariant at zero and
+none at infinity. If wild invariants at either end have a nontrivial
+tame eigencharacter, it has finite order prime to the characteristic.
+In fact Frobenius permutes the finitely many eigencharacters by a
+power map. Over a finite extension a nontrivial Kummer character
+\(\kappa\) cancels it there. The twist still has \(H_c^1\) of
+dimension one. Its Frobenius eigenvalue has absolute value \(q^{r/2}\)
+in the enlarged ground field, by the product of \(r\) nontrivial
+Gauss sums. But a boundary invariant injects into this line, where
+Lemma~\ref{lem:boundary} gives the upper bound \(q^{(r-1)/2}\).
+This contradiction proves both assertions on inertia.
+\end{proof}
+
+The normalized sums \(K_r(t)=(-1)^{r-1}q^{(1-r)/2}B_r(t;q)\)
+therefore satisfy \(|K_r(t)|\le r\). A constant factor of absolute
+value \(q^{-1/2}\) with Frobenius \(q^{-1/2}\) is a legitimate
+unramified twist, since it is an \(\ell\)-adic unit.
+
+% ---- local ----
+\section{The complete sums in the distribution estimates}\label{sec:complete}
+
+We now prove the three local estimates in the form used in
+\cite[\S\S4 and 8]{Gap}. The argument for iterating the kernels is
+that of the four-matrix lemma there, with Lemma~\ref{lem:spec} and
+Theorem~\ref{thm:weights} in place of general assertions about
+direct images. We give it explicitly, since an estimate for a single
+convolution would not suffice.
+
+\begin{proposition}\label{prop:complete}
+Over \(\F_p\) the following estimates have absolute constants.
+\begin{enumerate}
+\item The normalized sums \(K_r\), \(r=2,3,4\), are bounded by \(r\)
+on \(\F_p^\times\).
+\item For \(a\ne0\) and any multiplicative character \(\kappa\),
+\begin{equation}\label{eq:ternary}
+ \left|\sum_{t\ne0,1}\kappa(t)
+  K_3\left(\frac{a}{(1-t)^3}\right)
+  \ov{K_3\left(\frac{at}{(1-t)^3}\right)}\right|
+           \ll \sqrt p .
+\end{equation}
+\item In a coordinate \(x=\gamma(b)\) on \(\PP^1\) with pole at
+a finite point \(c\), take the kernel
+\begin{equation}\label{eq:kernel}
+    p^{-1/2}K_3(a/(x-y))\,\one_{x\ne y},\qquad a\ne0 .
+\end{equation}
+Use the same coordinate on both indices, restrict to finite original
+indices, and put zeros at the pole. A product of four such matrices
+with distinct poles has entries \(O(p^{-1/2})\) if either original
+index is outside all four poles. One may take adjoints independently.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Small primes \(p=2,3\) can be checked directly in the first assertion,
+or one can use a different auxiliary prime there. They cost an
+absolute constant in the others. The first assertion follows from
+Proposition~\ref{prop:kl}. Write \(K\) for the system \(V_3\) divided
+by \(p\). In \eqref{eq:ternary} the pullback by the first argument is
+geometrically simple. Up to fractional linear changes the covering is
+a cube, a geometric cyclic cover of degree three on the torus.
+Restriction of a simple representation to a normal subgroup of finite
+index is semisimple, since the sum of the conjugates of a simple
+subspace is the whole space. Further puncturing preserves the image
+of the geometric group. At infinity the cube of a single unipotent
+block is still a single block in characteristic zero, so no direct sum
+splitting is possible. At zero this system is unramified while the
+second has a nontrivial unipotent block. Twisting the first by a
+Kummer character adds at most a scalar. Thus there is no geometric
+map from the twisted first system to the second, by simplicity and
+equality of ranks. The tensor with the dual of the second has
+\(H_c^2=0\). It has radius one and rank nine, and Swan sum at most
+\(3\cdot3+3\cdot3=18\), from the tame substitutions at the poles.
+Equations \eqref{eq:gos}, \eqref{eq:trace} and
+Theorem~\ref{thm:weights} give the bound \(27\sqrt p\).
+
+Translate each coordinate so the omitted value at the original
+infinity is zero. The full affine convolution in \eqref{eq:kernel}
+has norm at most four by Fourier diagonalization. Its nonzero
+frequency eigenvalues are \(K_4(-ka)\), by substituting
+\(x_4=-k(x-y)\) in the sum, and the zero frequency is
+\(-p^{-3/2}\). The norm bound persists under compression. Conjugation
+replaces the argument of \(K_3\) by its negative. Thus the adjoint
+has the same form.
+
+Start with a point mass away from all four poles and multiply the
+first output by \(\sqrt p\). Outside the input and first pole this is
+the trace of a fractional linear pullback of \(K\) of bounded rank
+and Swan sum. Keep the vector as such a signed trace, with a possible
+error of bounded Euclidean norm. Its system has upper radius one
+and a conjugate partner, and extends lisse off the input and poles
+already used, allowing also the original infinity. In the next
+coordinate it is therefore lisse at the new infinity. Denote the
+input system by \(F\). Put \(Y=\AAf^1-S\) where \(S\) consists of
+zero and the finite images of the original input and the old poles.
+Write \(G(v)=K(a/v)\) for the pullback, so \(G\) is simple with
+nontrivial unipotent inertia at infinity.
+
+Consider on \(Y-\{x\}\) the system \(H_x(y)=F(y)\otimes G(x-y)\).
+At every geometric \(x\), including the generic point, it has
+\(H_c^2=0\). Otherwise a geometric map from \(F\) onto the simple
+\(G(x-\cdot)^\vee\) would contradict the inertia at infinity.
+Simplicity after extending algebraically closed constants follows
+already at each finite level, since a connected finite \'etale cover
+of a smooth geometric curve stays connected. For \(x\notin S\)
+the rank of \(H_c^1\) is constant. At each fixed finite puncture
+only \(F\) can ramify, at the moving one only \(G\), and at infinity
+\(F\) is unramified. Thus \eqref{eq:gos} gives the assertion, and
+also a uniform bound at \(x\in S\) by the tensor inequality.
+By Lemma~\ref{lem:spec} the groups give a system \(A\) over
+\(X=\AAf^1-S\). The partner systems give its conjugate partner
+by the trace formula. By Theorem~\ref{thm:weights} dividing by
+\(\sqrt p\) gives upper radius one. With a minus sign, its trace is
+exactly the new vector off \(S\). At the omitted points the same
+fibre bound permits discarding boundedly many bounded entries.
+Existing errors cost at most a factor four in Euclidean norm.
+
+For the next iteration one also needs the Swan sum of \(A\).
+Over every extension the change of variables \(x=y+v\) gives
+\[
+ T_n(Y,F)T_n(\Gm,G)
+      =-T_n(X,A)+\sum_{s\in S}T_n(Y-\{s\},H_s).
+\]
+All points of \(S\) are rational. Comparing exponential bases as
+in \eqref{eq:kl-inverse} and evaluating at exponent zero expresses
+\(\chi_c(X,A)\) in terms of the bounded Euler characteristics
+on the other curves. This bounds the Swan sum by \eqref{eq:gos}.
+On return to the original coordinate the only new possible finite
+singularity is the new pole. Three iterations followed by division
+by \(\sqrt p\) give the assertion for a good input. The adjoint
+product handles a good output.
+\end{proof}
+
+For precision we relate this statement to the matrices actually
+completed in \cite[\S4]{Gap}. For \(C\ne0\), write \(R_{E,j}(b)\)
+for \(e_p(C/(Ej+E^2b))\), zero at a zero denominator. The matrix
+\[
+ D_{h,\nu}(b,b')=\sum_{E,j\in\F_p}e_p(hE+\nu j)
+                     \ov{R_{E,j}(b)}R_{E,j}(b')
+\]
+has diagonal \(p(p\one_{h=0}-1)\one_{\nu=0}-p\one_{h=\nu b}+1\).
+For \(d=b'-b\ne0\) substitute \(u=j+Eb,v=j+Eb'\). Completing
+the omitted diagonal \(u=v\) gives
+\[
+ pK_3\left(\frac{C(h-\nu b)(h-\nu b')}{d}\right)
+  -\sum_{u\ne0}e_p(-Cd/u^2+\nu u)-p\one_{h=\nu=0},
+\]
+with \(K_3(0)=1/p\) for this formula. The middle circulant has norm
+at most \(2p\) by summing in \(d\) first. For \(\nu\ne0\) take
+\(\gamma(b)=1/(\nu(h-\nu b))\) and \(a=-C\). The first term divided
+by \(p^{3/2}\) agrees off the diagonal and pole with
+\eqref{eq:kernel}. The pole corrections before division have
+squared sum \(O(p)\), and the diagonal corrections have norm
+\(O(p)\). The normalized error is \(O(p^{-1/2})\) in operator
+norm, sufficient even after expanding a product of four. For
+\(\nu=0,\ h\ne0\) use the original coordinate and \(a=-Ch^2\).
+At frequency zero use absolute row and column sums. Thus we also
+recover
+\[
+  \|D_{h,\nu}\|\ll p^{3/2}(p,h,\nu)^{1/2},\qquad
+  \max|D_{h,\nu}(b,b')|\ll p(p,h,\nu).
+\]
+Squarefree products follow by the Chinese remainder theorem. A
+factor \(C_0^{\omega(d)}\) with \(C_0\) fixed is \(O_\eps(d^\eps)\)
+by absorbing every sufficiently large prime separately.
+
+% ---- uniform ----
+\subsection{Uniformity of the construction}\label{sec:uniform}
+
+We collect the coding details of the preceding sections. The
+distinction between a variable finite computation and a variable
+iteration of comprehension is important. The following description
+also applies with a given sequence of covers or field operations as
+a set parameter.
+
+\begin{enumerate}
+\item In a countable function field, the separable polynomials
+giving the required Galois extensions, their embeddings, equations
+for torsors, finite group actions and ramification tests are
+arithmetic in the field diagram. One may use a cofinal tower
+formed from successive composita of the first finitely many
+extensions. Choices of finite bases, path changes and cocycles on
+finite quotients have number codes. Equality of two finite-level
+objects after a refinement is an arithmetic predicate, by searching
+common refinements. In particular, although there is no prescribed
+degree for a cover witnessing a cohomology class, a finite list
+of representatives is complete exactly when every finite-level
+cocycle is equivalent to a member. This test quantifies over
+numbers. Its success for some list was proved by the finiteness
+argument in Lemma~\ref{lem:curves}. The least successful lists
+and the tables of maps between them are given by one arithmetic
+comprehension for all indices. The same description works for
+the residue and generic fields in Lemma~\ref{lem:spec}. Compatible
+finite bases or prolongations can be chosen by taking the first
+successor with extensions of every finite length.
+
+\item An \(\ell\)-adic matrix is given by its residues, allowing
+a common denominator. The stable lattice assertion for a continuous
+representation uses finitely many cosets of the open stabilizer
+of a lattice. The sum of their translates is stable. Conversely
+an action on the finite reductions gives a continuous action.
+Linear algebra on compatible matrices uses the tests for a zero
+minor at every precision and, for a nonzero minor, the first
+precision detecting it. Continuous maps with finite range on a
+profinite group are specified by tables on finite quotients.
+Concretely the generic Galois action in Lemma~\ref{lem:spec} is
+obtained by finding fields of definition for the finitely many
+cocycles and comparisons at a precision, then lifting the action
+to the images of the inverse limit. Stable images at a fixed
+precision are intersections of a descending sequence in a finite
+module. Torsion exponents are read by Smith form. Thus the passage
+to the next system of covers requires only arithmetic predicates
+on the preceding data.
+
+\item For the characteristic-zero algebraic group argument one
+need not take a field of all \(\ell\)-adic numbers as a countable
+structure. Take a countable dense list of elements of the
+geometric image by lifting each element at each finite level.
+Adjoin their matrix entries, the Frobenius matrices in use and
+the specified algebraic numbers to the rational field and take
+an algebraic closure. Equality of rational expressions in these
+entries is arithmetic by the residue tests. Algebraic elements
+over this field can be realized in finite extensions at any
+finite stage, by factoring or adjoining the finitely many roots
+with a compatible valuation. For example separable roots are
+specified by a simple-root disk after rescaling, in a finite
+extension given by an unramified polynomial and an Eisenstein
+polynomial. Such presentations with algebraic coefficients
+suffice by Hensel approximation of these two polynomials.
+One can choose successive compatible realizations on the
+countable subfield by extending embeddings on finite algebraic
+extensions. No embedding of an entire complete field into the
+complex numbers is required. For absolute values it suffices
+to identify the algebraic numbers over \(\Q\), using the same
+roots of unity in all the trace identities.
+
+A polynomial vanishes on the geometric image precisely when it
+vanishes on every entry of the dense list. This gives the ideal
+of its algebraic closure by an arithmetic predicate, and there
+is a finite generating list by the monomial argument. Existence
+of a stable flag with prescribed dimensions is now a finite
+polynomial question. One may also span the matrix algebra of
+the list using the largest nonzero minor, which tests all invariant
+subspaces simultaneously. A full composition flag is obtained
+by maximizing the number of strict inclusions in one such
+question. This avoids successive choices of new oracles for
+successive ranks.
+
+The finite-dimensional structure results used in
+\eqref{eq:power} have their usual algebraic proofs
+\cite{Humphreys,Lie}. In particular the connected component and
+normalizer use polynomial ideals and their tangent matrices.
+Triangularization uses an invariant flag in a solvable Lie algebra,
+by induction on dimension and a codimension-one ideal containing
+the derived algebra. Complete reducibility uses the algebraic
+Casimir proof for semisimple Lie algebras, with the trace form
+on the faithful quotient. All modules, subalgebras and splittings
+in these proofs are matrices over the one countable algebraically
+closed field. The central torus calculation uses integer
+characters. One can see the latter description by simultaneously
+diagonalizing and grouping the Laurent monomials equal on the
+subgroup, since distinct group characters are linearly independent.
+Dimensions, the finite component groups and all inductions in
+these arguments are numerical. The only topological closure of
+a representation used for polynomial tests is accounted for
+by the dense list.
+
+\item The parameter \(m\) in the Rankin argument can be arbitrary.
+Given the original coefficients, the entries of an \(m\)-fold
+tensor word at any specified precision are finite products and
+sums in the same quotient. All words can therefore be treated
+at once by item 1. The alignments of phases use the finite
+pigeonhole principle with a number of boxes depending on \(m\).
+The passage to a largest radius uses an inequality for every
+integer \(m\) and the Archimedean property. It does not construct
+a sequence of proofs of growing logical strength. The successive
+constructions of systems in the application consist of at most
+three Kloosterman steps, three further convolutions and the single
+Fourier deformation used to bound the weights at any one step.
+The deformation itself uses the elementary bound of
+Lemma~\ref{lem:boundary}, not an iteration of
+Theorem~\ref{thm:weights}.
+\end{enumerate}
+
+This proves the local estimates by a fixed argument in \(\ACA\)
+with free numerical parameters. Only the rational curve case of
+the weight bound has been used. In particular, a general
+formalization of the six operations on derived categories is
+unnecessary here.
+
+% ---- dirichlet ----
+\section{The small conductors}\label{sec:small}
+
+We replace both the appeal to Davenport in \cite[Lemma 6.4]{Liu}
+and the use of M\"obius orthogonality in \cite[\S5]{Gap} by a
+single character estimate. Only polylogarithmic conductors occur
+there. We also record the prime number theorem in the form needed
+for the limiting measures. All logarithms are natural.
+
+\begin{lemma}\label{lem:mobius}
+For all positive integers \(A,D\), uniformly for primitive
+nonprincipal \(\chi\) of conductor \(d\le(\log X)^D\),
+\[
+      \left|\sum_{m\le X}\mu(m)\chi(m)\right|
+                 \ll_{A,D}X(\log X)^{-A}.
+\]
+Also \(\sum_{m\le X}\Lambda(m)=X+O_A(X(\log X)^{-A})\), with
+\(\Lambda\) the von Mangoldt function. These assertions are
+provable in \(\ACA\), with no effectiveness condition on the
+implied constants.
+\end{lemma}
+\begin{proof}
+We give the argument to make explicit the quantifier in the
+exceptional character step. It is a weak zero-free strip version
+of the classical proof of Siegel--Walfisz, cf.\ \cite{Davenport,IK}.
+For a nonprincipal character modulo \(d\), periodicity and partial
+summation continue \(L(s,\chi)\) to \(\sigma=\Re s>0\).
+The tail beyond \(M\) is
+\(O(d(1+|s|/\sigma)M^{-\sigma})\), with the analogous derivative
+bound obtained by inserting a logarithm. For \(\zeta\) add
+\(M^{1-s}/(s-1)\) to the finite sum and use the bounded error in
+counting integers. These formulas give polynomial bounds on the
+strips below. For real nonprincipal \(\chi\),
+\(L(1,\chi)>0\). It is positive to the right of one by the Euler
+product. If it vanished at one, \(\zeta(s)L(s,\chi)\) would be
+holomorphic on \(\sigma>0\). Its coefficients are nonnegative
+and at least one on squares. The Taylor series at 2 evaluated at
+\(1/2\) would then bound every partial sum of this Dirichlet
+series at \(1/2\), by expanding \(n^{2-1/2}\) with positive terms.
+This contradicts divergence of the harmonic series.
+
+For every rational \(\delta>0\) we claim
+\begin{equation}\label{eq:siegel}
+          L(1,\chi)\gg_\delta d^{-\delta}
+          \qquad(\chi\text{ real primitive nonprincipal}).
+\end{equation}
+Fix \(\epsilon<\min(1/8,\delta/200)\). If no such character has
+a real zero in \((1-\epsilon,1)\), take
+\(F=\zeta L(s,\chi)\), \(\beta=1-\epsilon/2\). Then
+\(F(\beta)\le0\), since \(\zeta\) is negative there. Otherwise
+fix one such character \(\chi_0\) and one zero \(\beta\) in this
+interval. For \(\chi\ne\chi_0\) take
+\[
+        F(s)=\zeta(s)L(s,\chi_0)L(s,\chi)L(s,\chi\chi_0),
+\]
+using the product character, possibly imprimitive. It is
+nonprincipal by uniqueness of the primitive inducer.
+Now \(F(\beta)=0\). In both cases \(F(s)=\sum a_n n^{-s}\)
+for \(\sigma>1\), with \(a_1=1,\ a_n\ge0\). For the four factors
+this follows locally from the signs \(1,u,v,uv\), including zeros.
+In \(\Re s\ge1/2\), away from the pole at one, the elementary
+bounds above give \(O_{\chi_0}(d^3(1+|s|)^4)\).
+
+For \(Y\ge 32\) integrate \(F(\beta+s)Y^s\) against
+\(8!/(s(s+1)\cdots(s+8))\) on \(\Re s=2\) and shift to
+\(\Re s=-1/4\). The kernel is the Mellin transform of
+\((1-u)_+^8\). The residue at zero is nonpositive. With
+\(\rho=\Res_{s=1}F(s)\) this gives
+\[
+ \tfrac12\le \sum_{n\le Y}a_n n^{-\beta}(1-n/Y)^8
+   \le \frac{\rho Y^{1-\beta}}{1-\beta}
+                      +O_{\chi_0}(d^3Y^{-1/4}).
+\]
+Take \(Y=C_{\chi_0}d^{32}\) large enough. Since
+\(L(1,\chi\chi_0)\ll_{\chi_0}\log(2d)\) by periodicity, this
+proves \eqref{eq:siegel}, shrinking the constant to cover
+\(\chi_0\) itself. This is a case distinction on a number
+predicate. For example a zero in the open interval is detected
+by zero infimum of \(|L|\) on some closed rational subinterval,
+using the convergent series and compactness. In the second case
+the one fixed zero can be chosen by nested intervals. No algorithm
+uniformly locating exceptional moduli is required.
+
+Put \(L=\log X,\ H=L^{1/60},\ T=\exp H,\ h=H^{-20}\).
+At heights \(|t|\le 2T\) and \(|\sigma-1|\le 2h\) we have
+\[
+ |L(s,\chi)|\ll H,\quad |L'(s,\chi)|\ll H^2
+\]
+for nonprincipal characters of modulus at most \(L^{2D}\), by
+cutting at \(\lceil e^{5H}\rceil\) and taking \(X\) sufficiently
+large in terms of \(D\). For zeta the bounds include respectively
+\(O(|s-1|^{-1})\) and \(O(H/|s-1|+|s-1|^{-2})\). At
+\(\sigma_0=1+h\) the nonnegative trigonometric polynomial
+\(3+4\cos u+\cos(2u)\) applied prime power by prime power gives
+\[
+  1\le\zeta(\sigma_0)^3
+      |L(\sigma_0+it,\chi)|^4 |L(\sigma_0+2it,\chi^2)|.
+\]
+For nonreal \(\chi\), or \(|t|\ge H^{-4}\), the last factor is
+\(O(H^4)\). For
+\(\chi^2\) principal one may sum the periodic sequence
+\(\one_{(n,d)=1}-\varphi(d)/d\) with error \(O(d)\) in its
+partial sums and add \(\varphi(d)\zeta(s)/d\), giving the stated
+\(O(H^4)\) directly. Thus \(|L(\sigma_0+it,\chi)|\gg H^{-16}\).
+Moving horizontally to \(1-h\) costs \(O(H^{-18})\).
+For real \(\chi\) and \(|t|<H^{-4}\), \eqref{eq:siegel} with
+\(\delta=1/(120D)\) gives \(L(1,\chi)\gg_D H^{-1/2}\), and the
+change is \(O(H^{-2})\). This proves the inverse bound \(O_D(H^{16})\)
+through the rectangle. For \(\zeta\) use the same trigonometric
+argument outside a fixed small disk about one and the Laurent
+expansion inside. In particular \(-\zeta'/\zeta\) has only its
+simple pole there, and is \(O(H^{20}+H^{18})\) on the left and
+horizontal sides.
+
+Apply the truncated Perron integral at \(1+1/L\) to \(1/L(s,\chi)\)
+and \(-\zeta'/\zeta\), using a half-integer endpoint for \(X\)
+and the same sum. The error is \(O(XL^3/T)\). Indeed the step
+kernel costs at most
+\[
+  O\left((X/m)^{1+1/L}\min(1,1/(T|\log(X/m)|))\right)
+\]
+by integration by parts, and one sums with coefficients at most
+\(1+\log m\), using the harmonic sum near \(X\). Shift to \(1-h\).
+The new vertical integral is \(O_D(X^{1-h}H^{22})\), the
+horizontal ones \(O_D(XH^{21}/T)\), and the pole contributes
+\(X\) only for the prime sum. Since \(hL=H^{40}\), these errors
+suffice. Replacing the half-integer endpoint by an arbitrary
+endpoint changes no conclusion, taking \(D+1\) if needed.
+\end{proof}
+
+Partial summation, with prime powers of exponent at least two
+counted separately, gives the prime number theorem, the Mertens
+product asymptotic and
+\[
+   \sum_{x^a<p\le x^b}p^{-1}=\log(b/a)+o(1)
+\]
+uniformly for \(0<c\le a\le b\le C\). For the product constant,
+compare \(\log\zeta(1+s)\) with the partial sums of
+\(\sum_{p^j\le y}1/(jp^j)\) by integrating against \(s y^{-s-1}\).
+The constant term in the Laplace average of \(\log\log y\) is
+\(\int_0^\infty e^{-v}\log v\,dv=-\gamma\), so the product is
+asymptotic to \(e^\gamma\log y\) in the inverse convention.
+
+The extra restriction \((m,v)=1\) in a character sum costs at
+most a fixed divisor power of \(v\). In fact
+\[
+ \mu\,\one_{(\cdot,v)=1}=\mu*\one_{\{e:\,p\mid e\Rightarrow p\mid v\}} .
+\]
+For a factor of length \(M\ge x^b\) with \(b>0\) fixed, split
+at \(e=\sqrt M\). The harmonic mass up to this point is at most
+\(v/\varphi(v)\), while the remaining mass is at most
+\(M^{-1/4}\prod_{p\mid v}(1-p^{-1/2})^{-1}\le M^{-1/4}\tau(v)^2\).
+Partial summation on the first range handles fixed logarithmic
+variation. Without \(\mu\) use ordinary divisor inversion and
+the period bound \(d\). Thus in both cases the power of \(\tau(v)\)
+is independent of the requested logarithmic saving.
+
+% ---- young ----
+\section{The hybrid large sieve}\label{sec:young}
+
+We use the proof of the rational large sieve in
+\cite[Appendix D]{Gap}, following Young \cite{Young}. We describe
+the interpretation of the two implications there. This matters
+because the exponent in the iteration tends to one and the dual
+version has a continuous time parameter.
+
+Put \(F=Q^2kT,\ W_*=2QkTN\), where \(Q,T,N\ge1\)
+are real scales and \(k\) is a positive integer. For coprime
+positive pairs \(u,v\) with \(uv\le N\) put
+\[
+ [u,v]_{\chi,t}=\chi(u)\ov{\chi(v)}\,e^{\I t\log(u/v)} .
+\]
+Let \(\mathcal D(Q,k,T,N)\) be the squared norm of the operator
+taking \(b\) to \(\sum b_{u,v}[u,v]_{\xi\theta,t}\) with measure
+\[
+ \sum_{\substack{Q/2<r\le Q\\(r,k)=1}}
+       \ \sum_{\xi\bmod r}^{*}\ \sum_{\theta\bmod k}
+          \int_{-T}^T dt .
+\]
+The star denotes primitive characters, including the one modulo
+one. The character is zero when either argument is a nonunit.
+Write \(\preceq\) for allowance of \(C_\eps W_*^\eps\) for every
+positive rational \(\eps\).
+
+\begin{proposition}\label{prop:young}
+In \(\ACA\) one has
+\(\mathcal D(Q,k,T,N)\preceq F+N\), with uniformity in all four
+parameters.
+\end{proposition}
+\begin{proof}
+The norm can be defined using the finite Gram matrix. Its time
+integrals have kernel \(2\sin(Tu)/u\) with value \(2T\) at zero.
+Equivalently, approximate the integral for each entry and use
+the dimension times the maximum entry error as an error for
+the norm. The dual estimate follows by Cauchy on the finite row
+of integrals. Conversely one need only test the dual estimate
+on the image of the finite domain, consisting of finite exponential
+polynomials in time. Thus the use of duality includes no
+quantification over arbitrary \(L^2\) functions. One can take
+all the outer scales rational for the assertion used in induction.
+A real instance follows by one-sided approximation preserving the
+finite index lists, with endpoint cases separated. The operator
+norm is obtained by maxima on finite rational meshes of the unit
+sphere. An almost-maximizer also works in the prime enlargement
+argument, by the strict inequality \(2/\sqrt{32}<1/2\).
+
+Use the following predicates with rational exponents
+\[
+ \mathcal A(\lambda):\ \mathcal D\preceq F+N^\lambda,\qquad
+ \mathcal B(\nu):\ \mathcal D\preceq F^\nu+N .
+\]
+These are arithmetic formulas, by the preceding description and
+quantification over integer upper constants.
+We invoke the calculations of \cite[Appendix D, \S\S1--8]{Gap}
+at the following intermediate inequalities. We give the
+justification for carrying the calculations out in this theory.
+
+\begin{enumerate}
+\item In the starting integer large sieve (D.1) use interval
+transforms on \([\log n-1/T,\log n]\). Plancherel for their
+finite sums amounts to the overlap identity for two intervals,
+by integrating the product of their transforms. The absolute
+tail above height \(B\) is \(O(1/B)\) per pair. Summation on
+characters uses the finite Gauss transform, spacing of reduced
+fractions and Cauchy's inequality. The resulting integer bound
+\(O(F+L)\) on a block of length comparable to \(L\) gives
+\(\mathcal B(2)\) by the two-coordinate argument there.
+
+\item In D.2--D.5 the assumption \(\mathcal A(\lambda)\),
+\(1<\lambda\le3/2\), gives on \(N/2<uv\le N\)
+\begin{equation}\label{eq:y1}
+  \mathcal D_{(N/2,N]}\preceq N+(N/F)(F^2/N)^\lambda
+                  \quad(2F<N<F^2).
+\end{equation}
+The character-pair decomposition is finite divisor inversion.
+The conductors of the two characters and the primes removed
+from their product are recorded before the estimate is applied.
+The analytic continuation in D.3 is that of
+\(L(s-\I t,\phi)L(s+\I t,\bar\phi)\) with \(\phi\) even primitive,
+obtained by periodizing a Gaussian and splitting the Mellin
+integral at one. Gaussian tails and all their polynomially
+weighted derivatives have geometric majorants beyond a rational
+cutoff. For polynomial strip bounds the fourth-derivative
+Euler--Maclaurin remainder is dominated on \(\sigma>-3\)
+by a constant times
+\((1+|s|)^4\int_1^\infty u^{-\sigma-4}\,du\), after separating
+the initial term. For the gamma quotient \(\gamma_s(t)\) of
+D.3 the first two \(t\)-derivatives on a dyadic band of width
+\(U\) are bounded, including order zero, by
+\[
+  C_\sigma(1+|\Im s|)^{c_\sigma}U^{2\sigma-1-j},
+              \qquad 0\le j\le2 .
+\]
+Here one uses the two same-sign segments in the digamma
+differences when \(|t|>2(1+|\Im s|)\), and the entire reciprocal
+gamma function near its zeros otherwise. The differentiated
+Stirling bounds follow by Euler--Maclaurin with the periodic
+Bernoulli remainder on a sector, or by Cauchy's estimate on
+disks of radius a fixed fraction of the distance to the
+negative real axis. Two integrations by parts then give an
+integrable majorant proportional to
+\(U^{2\sigma}(1+U|\xi|)^{-2}\).
+
+Consequently all shifts in D.4 can first be made on finite
+rectangles. The short integral and the dual integral use the
+same cutoff \(Y=F^2/N\) and local omissions. At the common pole
+\(1/2\) the gamma quotient and the ratio of the omitted local
+factors are one. The residues therefore cancel before estimation.
+The possible coalescing poles in conductor one are taken together,
+using the analytic part of \(\zeta(s)-1/(s-1)\) and a first
+difference quotient of the smooth Mellin factor. This gives
+the same bound at coincidence by continuity. The smooth Mellin
+transforms have arbitrarily many inverse powers by integration
+by parts. In D.5 the height blocks \(H>Y\) on the line 2 cost,
+apart from a small power of \(W_*\), at most
+\[
+    (1+H)^\eta\left\{N(Y/H)^2+
+                  (N/F)Y^\lambda(Y/H)^{2-\lambda}\right\},
+             \qquad \eta<1/4 .
+\]
+Thus the tail can be summed geometrically even with the loss in
+the inductive hypothesis. This proves that the displayed bound
+at the end of D.5, namely \eqref{eq:y1}, involves only finite
+estimates with arithmetic limits. For smaller heights average
+over the primes of D.2, omitting primes dividing either a column
+product or a row modulus. The prime count follows from the central
+binomial coefficient. It yields an enlarged height between
+\(B=\max(N,4F^{2-1/\lambda})\) and \(O(B\log W_*)\) at cost at
+most four. Apply \eqref{eq:y1} there, or \(\mathcal B(2)\)
+above \(F^2\). Summing the disjoint blocks gives
+\(\mathcal B(2-1/\lambda)\).
+
+\item Conversely D.6--D.8 give, under \(\mathcal B(\nu)\),
+\(1<\nu\le2\), on a dyadic box,
+\begin{equation}\label{eq:y2}
+       \mathcal D_{\rm box}\preceq F+(F/N)(N^2/F)^\nu
+                   \quad(F\ge4N,\ N>QkT).
+\end{equation}
+Here the fixed characters are grouped by conductor \(h\mid k\)
+with the mask \((uv,k)=1\) retained. The enlargement
+\((k,T)\mapsto(h,kT/h)\) keeps both \(F\) and \(QkT\) fixed.
+The auxiliary mask and the divisor switch in D.7 are finite
+identities before any shift. In particular the product defining
+the cutoff includes the M\"obius divisor. At a prime dividing
+both side products the duplicated Euler factor is divided out
+by expanding
+\(\prod_{p\mid(n_1,n_2),\ p\nmid kg}(1+(\delta_p^{-1}-1))\)
+in the notation there. These two conventions make the residues
+agree for each pair. For the shifted remainder D.8 uses ordinary
+Fourier inversion in three scalar variables on cutoff boxes.
+At a vanishing difference the power on the line 14 is of the
+form \(|z|^{13+\I y}\), so the eight integrations used there
+are valid across zero. In the time tail, the block with parameter
+\(2^jU\) costs at most \(2^{j(\nu+\eta)}\) from the hypothesis
+and gains \(2^{-8j}\) from the kernel. The sums over divisors
+supported on a given integer are bounded for \(R\ge1\) by
+\[
+ \#\{m\le R:p\mid m\Rightarrow p\mid d\}
+       \le R^\eta\prod_{p\mid d}(1-p^{-\eta})^{-1}
+       \ll_\eta (Rd)^\eta.
+\]
+This explains the uniformity of the summations in
+\eqref{eq:y2}. Increase the time cutoff to
+\(T'=\max(T,4N^{2-1/\nu}/(Q^2k))\). For \(F'=Q^2 k T'\)
+we have \((N^2/F')^\nu\le N\). Apply \eqref{eq:y2} or, if
+\(N\le QkT'\), the spacing bound of D.6. Both give
+\(\mathcal A(2-1/\nu)\).
+\end{enumerate}
+
+All the losses at polynomially enlarged parameters are absorbed
+by using the assumption with a smaller rational \(\eps\).
+Arithmetic induction therefore gives \(\mathcal B(1+1/j)\)
+for odd \(j\ge1\) and \(\mathcal A(1+1/j)\) for even \(j\ge2\),
+since \(2-(1+1/j)^{-1}=1+1/(j+1)\).
+Given \(\eps\), use an even \(j\ge 2/\eps\) and the latter
+estimate with loss \(W_*^{\eps/2}\). This proves the assertion
+without a uniform constant in \(j\).
+\end{proof}
+
+Take \(Q=V,k=k_0,N=L\) and divide by \(T\). If the four
+parameters are at most \(x^A\), take a sufficiently small power
+of \(W_*\le 2x^{4A}\). This gives \cite[Lemma 2.8]{Liu} with
+\(k_0 V^2+L/T\) and the full time interval including zero. Both
+denominator characters are conjugated. Fixed enlargements of the
+modulus interval cost a bounded number of dyadic intervals.
+
+% ---- distribution ----
+\section{Uniform distribution estimates}\label{sec:distribution}
+
+For a finite sequence \(u\) set
+\[
+ \Delta_q(u;c)=\sum_{m\equiv c\bmod q}u(m)
+               -\frac1{\varphi(q)}\sum_{(m,q)=1}u(m),
+       \qquad (c,q)=1.
+\]
+A choice of classes is coherent when its reduction at each prime
+is independent of the other prime divisors of the modulus.
+Throughout this section \(L=\log x,\ |m|_x=\log m/L\).
+All the decimal constants in what follows are rationals.
+
+We give the precise interface with \cite{Gap}. Liu cites the
+earlier, conditional version of that paper. Its Propositions
+5.2, 5.3, 6.1 and 8.1 have the same statements in the later text.
+The use of the rational large sieve in the second range of the
+last proposition is supplied by Proposition~\ref{prop:young}.
+The change of numerical witness for the prime gap plays no role
+in these four statements.
+
+A level \(T\) in \cite[Definition 2.5]{Liu} specifies a band
+\([T,T+\delta]\), where \(\delta=.000002\). Use exactly the
+classes of squarefree moduli of Definitions 2.6 and 5.15 there.
+For the former, primes of exponent at least \(\delta\) are in
+two lists of individual sizes at most \(\rho=.14825\). If either
+tail above \(v\ge\delta\) exceeds its floor \(.1798,.2\),
+respectively, their joint mass is at most \(T-3v\). At \(v\ge.049\)
+both floors hold. For the latter family use the two separate
+bounds \(\max(.2,.2866-1.5v)\) and individual cap \(.149\).
+The latter family is used at \(.573204\le t\le.573210\).
+One admissible partition for each modulus suffices. Tails change
+only at finitely many prime exponents, so the conditions are
+finite tests, including the limits at endpoints.
+
+\begin{proposition}\label{prop:four}
+The four distribution estimates of \cite[Theorems 2.9, 5.16,
+5.17 and 2.10]{Liu}, with the uniformity in its Set-up 2.7,
+hold in \(\ACA\) for the families used there.
+\end{proposition}
+\begin{proof}
+We use the proofs of \cite[Propositions 5.2, 5.3, 6.1 and
+8.1]{Gap}, with the following details on their translation.
+The coefficient arrays at a given \(x\) are finite. The hypotheses
+on their size and on character sums may throughout be used as
+implications at finitely many specified exponents. For example,
+to obtain \(A\) logarithms of saving one takes a sufficiently
+large integer \(D\), then a sufficiently large integer \(A'\)
+in the small-conductor inequality
+\begin{equation}\label{eq:sw}
+ \left|\sum_{(n,v)=1}\beta_n\chi(n)\right|
+       \ll N\tau(v)^{C_1}L^{-A'}
+ \quad(d\le L^D,\ v\le x^{C_2}),
+\end{equation}
+for primitive nonprincipal \(\chi\bmod d\).
+Here \(C_1\) is independent of \(A',D,C_2\). In the power-saving
+estimates each \(x^{o(1)}\) is used at a fixed sufficiently
+small positive rational exponent. This gives ordinary arithmetic
+quantifiers on exponents, constants and thresholds even for
+families varying with \(x\).
+
+First, a useful elementary bound, also replacing the appeal to
+Shiu in \cite[Lemma 5.10(3)]{Liu}, is
+\begin{equation}\label{eq:crude}
+ \sum_{\substack{n\le Cx\\ n\equiv c\bmod q}}\tau(n)^J
+   +\frac{1}{\varphi(q)}\sum_{n\le Cx}\tau(n)^J
+       \ll_{C,J}(x/q)L^{O_J(1)}
+       \qquad(q\le x^{.61}).
+\end{equation}
+Group the prime factors with multiplicity into single primes
+above \(x^{.2}\) and products at most \(x^{.2}\), merging the
+latter whenever possible. All but at most one small product
+then exceed \(x^{.1}\), so there are boundedly many groups.
+The largest divisor count among the small products, or one if
+none, raised to a fixed power and multiplied by a constant,
+dominates \(\tau(n)^J\). Sum over all these possible small
+divisors \(d\). If \((d,q)=1\), the progression count is
+\(O(x/(qd))\), since \(qd\le x^{.81}\). The other divisors
+cannot occur. For integer \(J'\ge0\) use
+\(\tau(d)^{J'}\le\tau_{2^{J'}}(d)\) and the harmonic convolution
+bound. The mean term is easier. The harmonic bound with
+\(1/\varphi(q)\) follows by expanding
+\(q/\varphi(q)=\sum_{d\mid q}\mu^2(d)/\varphi(d)\).
+The applications in \cite[\S\S5.3, 7.1]{Liu} only require the
+exponent in \eqref{eq:crude} to be fixed independently of the
+accuracy parameter. In the Fourier tail estimate of its \S7.1
+one increases the number of integrations by parts after fixing
+this exponent.
+
+\smallskip\noindent
+\emph{The bilinear estimates.}
+For \(MN\asymp x,\ \min(M,N)\ge x^{b_*}\), with fixed divisor
+and logarithmic powers on the coefficients, expand the reduced
+class discrepancy in characters. When \(q=vd\) is squarefree
+the nonprincipal contributions of primitive conductor \(d\)
+have a common unit restriction at \(v\). The range \(d\le L^D\)
+is covered by \eqref{eq:sw}. In the range \(d\asymp H>L^D\),
+Cauchy's inequality and the ordinary large sieve for the
+two sequences give, after division by \(x\), the bound
+\[
+ \frac{L^{O(1)}}v
+     \left(H^{-1}+M^{-1/2}+N^{-1/2}+H x^{-1/2}\right).
+\]
+The large sieve here is the finite Gauss identity and the
+integral of \(|(|P|^2)'|\) over disjoint arcs for a trigonometric
+polynomial \(P\), as in \cite[\S5.1]{Gap}. For \(q\le x^{1/2-c'}\)
+this suffices on summing over \(H,v\). Imposing coprimality to a
+fixed \(j\le x^{O(1)}\) with all prime divisors above
+\(\exp(L^{1/3})\) changes the small-conductor test by at most
+\(NL^{O(1)}\sum_{p\mid j}1/p\). Cauchy's inequality with
+\eqref{eq:crude} restores any fixed \(\tau(q)^K\) weight.
+This proves the first assertion even for arbitrary reduced classes.
+
+For the terminal bilinear estimate take \(N=x^\gamma\) with the
+row threshold \(a\le\gamma\le1/2\) and coherent classes.
+To check the factorization hypotheses, write \(t=|q|_x\), and
+\(S(v)\) for the mass of the primes of exponent at least \(v\).
+If a prime exponent \(v\ge\delta\) satisfies
+\(S(v)>.3475,\ S(v)>t-3v\), take the tail at the least such
+\(v\) as reserve. Its mass is at most \(.3798\) by the two
+floors. Otherwise take the longest initial segment in decreasing
+order of mass at most \(.3475\). The remainder has mass at least
+\(.525858-.3798=.146058\), and every one of its primes of
+exponent \(v\ge\delta\) has at least \(3v\) of smaller factors
+there. This is exactly the splitting condition of
+\cite[\S\S3.5--3.6]{Gap}. Its recursion removes one prime per
+step. At target \(Z\), put the largest \(v\) into the selected
+part if \(Z\ge2v\), and into the complement otherwise. In the
+first case the smaller selected mass is at least \(v-\delta\),
+in the second the complementary smaller mass exceeds \(v\).
+Below \(\delta\) use greedy filling. Thus both parts can still
+approximate divisor targets to width \(\delta\).
+
+In \cite[\S5.3]{Gap} use this factorization in the two squares.
+The first writes \(q=rj\) with \(r\asymp x^{\gamma-\sigma}\)
+and \(10\eps\le\sigma\le\delta+O(\eps)\). The second groups
+the difference of the two completed frequencies \emph{before}
+applying the incidence inequality. Its common column weights
+and the fixed shifted residue are precisely the data required
+in \cite[\S4.3]{Gap}. The incidence calculation uses integer
+pairs in a sheared box, the Chinese remainder theorem, and
+completion by a smooth cutoff. The two-period improvement uses
+Proposition~\ref{prop:complete}(3) at good primes. At collisions
+of centres or exceptional endpoints the divisibility counts and
+the operator norm in \cite[\S\S4.5--4.6]{Gap} apply unchanged.
+Every translation is on a finite ring, and the Fourier tails of
+the cutoff are absolutely majorized by integrating by parts in
+each rescaled coordinate. The limiting power test in the
+two-period range is particularly close. In millionths the last
+margin before division by eight is
+\[
+                   8599276-16T_{\rm int}-47A_*',
+\]
+where \(T_{\rm int}=10^6T\) and on the S rows
+\(A_*'=\min(3474,\lfloor(8599275-16T_{\rm int})/47\rfloor)\).
+It is at least one, including on rows 18 and 79. It equals
+24197 on the free row and \(30,22,14\) on the first three C
+rows. The last two C rows use the shorter estimate there.
+The remaining power tests are the integer inequalities of the
+same proof. Thus all auxiliary losses can be fixed before
+\(x\) varies. This supplies Theorem 5.16 with arbitrary
+logarithmic saving.
+
+\smallskip\noindent
+\emph{One and three smooth variables.}
+In the first range of \cite[Proposition 6.1]{Gap} require the
+smooth length to have exponent at least \(1-a-\zeta\), and in the
+second range at least \(.448\). The two different factorizations
+use respectively the reserve just verified and the two separate
+tail bounds at the beginning of this section. In the final
+incidence bound use the entry estimate in the short first range
+and the norm estimate in the short second range. For example the
+two entry exponents in the first are bounded by \(-.005248\)
+and \(-.102636\) before small losses. Interchanging the two
+estimates would lose a power near an endpoint. The remaining
+operations in \cite[\S6]{Gap} are divisor selection, two finite
+squares, completion and summation of separated Fourier coefficients.
+Every retained smooth weight is differentiated a fixed number
+of times, with the differentiated norms appearing polynomially.
+This gives exactly both ranges of Theorem 5.17.
+
+For three smooth lengths with remaining length \(x^\mu\), write
+\(Q=x^t\) and let a selected divisor have size \(\asymp x^d\).
+Both tests require \(2t-1<d\). The other two inequalities of the
+first are \(d+3t/2+\mu<1,\ 3d+t+2\mu<1\). In the second use
+\[
+ t>1/2,\quad d+3t/2+\mu-s/8<1,\quad
+ 3d/4+(t+\mu-1)/2<0,\qquad
+ s=\max(0,\min(d,(2\mu-d)/3)).
+\]
+These are precisely the two alternatives of
+\cite[Proposition 8.1]{Gap}. In its proof the determinant switch
+and character expansion are finite identities. The two local
+sums of squares are supplied by \eqref{eq:ternary} and finite
+Parseval. Separation in the ratio variable uses Plancherel on
+a compactly supported smooth weight, with the sharp intervals
+approximated in squared norm by linear ramps. The common time
+variable for the three dual factors is obtained by Poisson and
+Mellin inversion. In the damped gamma integral the damping is
+removed after the smooth Mellin factor is inserted. Stirling's
+bound cancels the possible exponential growth, leaving a fixed
+polynomial times a rapidly decreasing function. Thus the limit
+can be taken on bounded intervals followed by an integrable
+tail estimate. The fourth moment in \cite[Proposition 7.1]{Gap}
+uses Proposition~\ref{prop:young}, a finite trace expansion and
+the character interval bound \(O(\sqrt d\log(2d))\) for primitive
+nonprincipal characters. The latter follows by a Gauss transform
+and summing the geometric progression bound in each nonzero
+frequency. Imprimitive restrictions are expanded by divisor
+inversion. The two principal-character terms and the removed
+diagonal are retained as in \cite[\S8]{Gap}. Thus no unproved
+hybrid estimate enters the second test.
+
+To check strictness, in millionths take
+\(y=2T_{\rm int}-10^6+10,\ t_+=T_{\rm int}+2\) and select
+\(10^6 d\in[y-2,y]\) from the remainder of mass at least \(.146058\).
+The strictness in \(2t-1<d\) is at least four millionths.
+The remaining two margins, in the same units, have the following
+lower bounds. The cap in the third column is on \(\mu\), in
+ordinary units.
+\[
+\begin{array}{@{}lclrr@{}}
+\toprule
+\text{row}&\text{test}&\text{cap}&\text{first margin}&
+\text{second margin}\\
+\midrule
+\text{free}&1&.0999985&59485.5&118965\\
+\mathrm S_1,\ldots,\mathrm S_{73}&1&(3a-1)/2&1107/2&1101\\
+\mathrm S_{74},\ldots,\mathrm S_{81}&2&(3a-1)/2&4157/2&455425/4\\
+\mathrm C_1,\mathrm C_2,\mathrm C_3&2&.14,\ .135,\ .135&
+ 1583/12&224215/2\\
+\mathrm C_4,\mathrm C_5&1&.10,\ .07&18842&37678\\
+\bottomrule
+\end{array}
+\]
+Indeed the margins are nonincreasing in each variable, even
+on the pieces cut out by the maximum and minimum in \(s\).
+Insert \(10^6t=t_+\), \(10^6d=y\) and the displayed cap.
+For the S rows the last row of each range is worst and
+\(10^6s=y\) at the last corner. For the first three C rows
+the successive first margins in test 2 are
+\(12409/4,51119/12,1583/12\). Here the row data are those
+of \cite[Lemmas 6.5, 8.4 and 10.2]{Liu}. In particular the
+three-factor estimate is used on all five C rows. This
+concludes the interpretation of the four propositions.
+\end{proof}
+
+% ---- comparison ----
+\section{The 34 shifts and the signed comparison}\label{sec:comparison}
+
+We now use the witness and notation of \cite[\S\S2--4]{Liu}.
+Put
+\begin{align*}
+ \calH=\{&0,2,6,8,12,18,20,26,30,32,36,42,48,50,56,62,68,\\
+         &72,78,86,90,96,98,102,110,116,120,128,132,138,140,146,152,156\}.
+\end{align*}
+The omitted residues for primes \(2,3,5,7,11,13,17,19,23,29,31\)
+may be taken respectively as \(1,1,4,3,5,1,7,9,11,5,7\).
+For larger primes the cardinality suffices. With the shifts
+\(h_i\) in increasing order, take
+\[
+  W=\prod_{p\le \log\log\log x}p,\qquad
+  B_0=\frac{\varphi(W)}{W}\log x,\qquad
+  r(n)=\sum_{i=1}^{34}\one_{\mathrm{Pr}(n+h_i)}.
+\]
+Choose \(b_W\) by the Chinese remainder theorem so that each
+\(b_W+h_i\) is a unit modulo \(W\). Take \(\psi\ge0\) smooth
+of integral one with compact support in \((1,2)\). Write
+\[
+     [f]_{x,k}=\frac{WB_0^k}{x}
+        \sum_{n\equiv b_W\bmod W}\psi(n/x)f(n),
+             \qquad [f]_x=[f]_{x,34}.
+\]
+For sufficiently large \(x\), every \(p\nmid W\) exceeds the
+diameter of the shifts. We have \(W\le(\log\log x)^2\) eventually
+and \(B_0\to\infty\). The precise convention at a moving
+primorial endpoint is immaterial, but is fixed here by \(\le\).
+
+For an array \(J\) on \(k\) of the positions define
+\[
+  A_k(J;n)= B_0^{-k}\sum_{\mathbf d}J(\mathbf d)
+           \prod_i\prod_{p\mid d_i}
+              \frac{1-p\one_{p\mid n+h_i}}{p-1},\qquad A=A_{34}.
+\]
+All coordinates are squarefree and coprime to \(W\).
+For the original divisor arrays require also that \(\prod_i d_i\)
+be squarefree, with all prime exponents \(|p|_x\le\rho=.14825\).
+Write \(y_i=|d_i|_x,\ t=\sum y_i\) and put
+\[
+ Y=.2866,\quad h=Y/3477,\quad X'=3189h,\quad
+ X=.26292,\quad P_0=.525858,\quad X_0=P_0-X.
+\]
+Shell \(j\) is \([(j-1)h,jh)\), with the last right endpoint
+included. The profile knots are \(\tau_j=.0599995+.0021581j\).
+For \(a=1,\ldots,13\) write
+\[
+ L_a(y)=23.680632001327476\, e^{-12.950966720631120y/2}
+ \left(\frac{.982}{1+164y/Y}+\frac{.018}{1+.1y/Y}\right)
+ \sum_{\ell=0}^3 c_{a\ell}
+       P_\ell\left(\frac{y-.01}{y+.01}\right),
+\]
+where \(P_\ell(1)=1\) for the Legendre polynomial. Use the data
+\(c_{a\ell}, f_a(\tau_j),u_a(\tau_j)\) in
+\cite[Appendix A.1]{Liu}, scaled by \(10^{-15}\) from the integer
+file specified in Section~\ref{sec:arithmeticcheck}. Linearly
+interpolate the \(f_a,u_a\) through indices \(105,94\),
+respectively, and extend by zero outside their knot intervals.
+On the allowed support set
+\[
+ F=\sum_a f_a(t)\prod_i L_a(y_i),\qquad
+ U=\sum_a u_a(t)\prod_i L_a(y_i),\qquad R=F-U ,
+\]
+extending by zero elsewhere.
+
+Let \(\calD\) be the failure set of the three tests in
+\cite[Construction-Proposition 3.3]{Liu}. We retain all tests
+before summing out a coordinate. In particular at small cuts
+\(.000002\le v<.007\) the test is made for every omitted
+coordinate, while at the larger cuts the individual site tails
+are rounded upwards to multiples of \(.0005\) before addition.
+The 28 latter intervals have endpoints \(.007+.0015j\).
+The small-cut inequalities are between piecewise affine functions
+of \(v\) with finitely many breaks among the prime exponents
+and the intersections of the listed affine pieces. Testing the
+pieces with the prescribed one-sided endpoints is exact.
+Put
+\[
+ B=\one_{\calD} F,\quad C=\one_{\calD} U,\quad G=F-B,\quad Z=U-C,
+ \qquad H(n)=2A(G;n)A(Z;n)-A(Z;n)^2.
+\]
+In particular \(Z\) is supported through \(\tau_{94}=.2628609<X'\).
+
+\begin{lemma}\label{lem:maj}
+For the fixed data of Liu there is a quadratic form \(D\)
+with \(D(n)\ge\max(0,H(n))\) pointwise.
+\end{lemma}
+\begin{proof}
+For \(v>0\) set
+\(K_{i,v}=\sum_{d\mid n+h_i,\,(d,W)=1}\mu(d)(v-|d|_x)_+\).
+Use the 48 probes of \cite[Construction 3.5]{Liu}. For a listed
+tuple \(\mathbf k\) of length \(m\le5\) the entry is
+\[
+ \Phi_{\mathbf k}=\frac{1}{g_m}
+       \sum_{i_1,\ldots,i_m\ {\rm distinct}}
+       \prod_{j=1}^m
+       \frac{K_{i_j,\alpha_{k_j}}-\gamma_{k_j}}{.4\alpha_{k_j}},
+\quad
+ 1000\alpha=(15,29,45,63,87,113,148).
+\]
+The empty entry is one. With the order and scalings of the
+witness, let
+\[
+ w_1=(A(F)\Phi,A(R)\Phi),\qquad
+ w_2=(A(B),A(B)-A(C)),\qquad w=(w_1,w_2).
+\]
+Let \(\Pi\) select the two empty entries of \(w_1\).
+Then \(\Pi w_1-w_2=(A(G),A(G)-A(Z))\).
+Form the matrix
+\[
+ K=(\Pi,-I_2)^t\operatorname{diag}(1,-1)(\Pi,-I_2)
+        +\begin{pmatrix}0&S&0\\ S^t&0&0\\0&0&0\end{pmatrix}
+\]
+with the specified skew matrix \(S\). Its second summand
+contributes zero since \(\Phi^tS\Phi=0\). Thus \(w^tKw=H\).
+For the symmetric matrix \(P\) in the witness take \(D=w^tPw\).
+After the positive diagonal rescaling of \cite[Lemma 3.7]{Liu},
+both \(P\) and \(P-K\) have positive leading principal minors,
+as checked by integer elimination in Section~\ref{sec:arithmeticcheck}.
+Sylvester's criterion proves the lemma.
+\end{proof}
+
+At a prime \(n+h_i>x^Y\) all its local indicators in an allowed
+tuple vanish. Define the discrete measure and erasure
+\[
+   \nu_x(d)=\frac{\mu^2(d)\one_{(d,W)=1}}{B_0\varphi(d)},\qquad
+   E_{i,x}J=\sum_{d_i}\nu_x(d_i)J,\qquad E_x=(E_{i,x})_i .
+\]
+On this prime event \(A(J;n)=A_{33}(E_{i,x}J;n)\).
+If \(M_x(v;j,k)\) denotes the sum over the 34 positions of
+\([v(n+h_i)A_{33}(j_i;n)A_{33}(k_i;n)]_x\), we obtain the
+exact identity
+\begin{equation}\label{eq:primeform}
+ [rH]_x=2M_x(\one_{\rm prime};z,g)-M_x(\one_{\rm prime};z,z),
+      \qquad z=E_x Z,\quad g=E_x G .
+\end{equation}
+Here the bracket has exponent 34, even though the two divisor
+sums have 33 sites. The additional factor \(B_0\) is required
+in the main term for a prime.
+
+% ---- limits ----
+\section{Configuration measures without an infinite point process}
+\label{sec:measures}
+
+The comparison involves tests on individual prime factors, so
+weak convergence of the total logarithm alone would be insufficient.
+We give a finite-dimensional proof of precisely the specialization
+of \cite[\S4]{Liu} needed here.
+
+\begin{lemma}\label{lem:diagonal}
+For bounded arrays with product supports at most \(x^{\theta_i}\)
+and \(\theta_1+\theta_2\le1-\eps\),
+\[
+ [A_k(J_1)A_k(J_2)]_{x,k}=
+       \int J_1J_2\,d\nu_x^{\otimes k}+o(1).
+\]
+The error is uniform for fixed bounds, \(k\) and \(\eps>0\).
+\end{lemma}
+\begin{proof}
+Expand and group by the primes occurring in the two tuples.
+The local variable \(X_{p,i}=(1-p\one_{p\mid n+h_i})/(p-1)\)
+has uniform mean zero and square mean \(1/(p-1)\). If two
+distinct positions occur, the product has mean \(O_k(p^{-2})\)
+in absolute value. At each exceptional class only one position
+can have its indicator equal to one and at all other classes
+there are at least two small factors. The sum of the absolute
+values of a nonempty local product over all residues is at most
+\(k+2\). Replacing each progression sum by its integral has
+error bounded by the variation of \(\psi\) per class. Thus after
+normalization the total error is at most
+\(x^{-1+\theta_1+\theta_2+o(1)}\) by the divisor bound.
+
+The absolute contribution of patterns having a repeated prime
+at different positions is bounded by a constant times
+\(\sum_{p\nmid W}p^{-2}=o(1)\). Indeed expand the Euler majorant
+with local factor \(1+k/(p-1)+O_k(p^{-2})\) at \(p\le x,\ p\nmid W\),
+mark one of the exceptional factors, and use Mertens to cancel
+\(B_0^k\). The remaining terms give the diagonal with squarefree
+product. Replacing this by the product of the individual
+squarefree measures has cost \(o(1)\) by the same marked bound.
+\end{proof}
+
+Fix a cutoff \(\delta>0\) and an upper bound \(Y_1\) for one
+coordinate. For total \(0\le v\le Y_1\) the components of size
+at least \(\delta\) can be defined by finite successive divisions.
+From the remainder \(r\), remove a uniform \(u\in[0,r]\) and
+continue on \(r-u\). Use the first \(m\) choices with ordinary
+product integration on \([0,1]^m\), retaining only components
+at least \(\delta\). Since the remaining mean is \(v2^{-m}\),
+the error for any test of absolute value at most one from
+continuing beyond \(m\) is at most \(2Y_1/(\delta 2^m)\).
+This defines a positive expectation for all the tests below.
+The total number of retained components is at most \(Y_1/\delta\).
+
+\begin{lemma}\label{lem:fragments}
+For ordered distinct retained components the factorial integral is
+\begin{equation}\label{eq:factorial}
+ \mathbb E_v\sum_{j_1,\ldots,j_l}^{\ne}
+               f(u_{j_1},\ldots,u_{j_l})
+       =\int_{\substack{u_i\ge\delta\\\sum_i u_i<v}}
+                        f(\mathbf u)\prod_i\frac{du_i}{u_i}.
+\end{equation}
+The convention for \(l=0\) is evaluation of the constant test.
+In particular if \(0\le v\le Y<2\rho\), imposing that no
+component exceed \(\rho\) gives total density
+\(d_\rho(v)=1-\log\max(1,v/\rho)\) relative to \(dv\).
+\end{lemma}
+\begin{proof}
+Condition on the first division. If its part is not selected,
+integrating the proposed right side over the remaining total
+gives the multiplier \((v-\sum_i u_i)/v\). If it is selected
+in position \(i\), use the formula for \(l-1\). This gives
+multiplier \(u_i/v\). They add to one. The recurrence determines
+the answer by induction on \(l\), since iterating its unselected
+term \(m\) times leaves a bounded error supported on a remainder
+at least \(\delta\), of probability at most \(Y_1/(\delta 2^m)\).
+The zero-total case is immediate. For the last assertion at most
+one component exceeds \(\rho\), so \(l=1\) suffices.
+\end{proof}
+
+Let \(\lambda_\rho\) mean integration first by this expectation
+with the size restriction and then by \(dv\). Its use in
+\cite[\S13]{Liu} can throughout be made with a fixed positive
+cutoff no larger than the smallest cut tested. In particular
+one need not construct the decreasing rearrangement of an
+infinite sequence, or a probability space with a prescribed
+Poisson--Dirichlet law.
+
+\begin{proposition}\label{prop:limits}
+For the arrays above, ordinary and erased quadratic forms have
+the limits of \cite[Proposition 4.8]{Liu}. In the limiting forms
+the coordinate measure is \(\lambda_\rho\) and \(E_i\) is
+integration in the omitted coordinate against \(\lambda_\rho\).
+A bounded, shellwise constant multiplier in the erased form is
+allowed.
+\end{proposition}
+\begin{proof}
+For \(a>0\) put \(s=a/\log x\). The Euler product gives
+\[
+ \sum_r \nu_x(r)e^{-a|r|_x}
+  =\frac{\zeta(1+s)}{B_0}
+     \prod_{p\mid W}(1-p^{-1-s})
+     \prod_{p\nmid W}\left(1+\frac{p^{-s}-p^{-2s}}{p(p-1)}\right)
+   \longrightarrow \frac1a .
+\]
+The last product tends to one by the square tail. The ratio of
+the middle product to \(\varphi(W)/W\) has logarithm
+\(O(s\sum_{p\mid W}(\log p)/p)=o(1)\).
+Tilt the measure on \(v=|r|_x\) by \(e^{-v}\) and push to
+\(z=e^{-v}\). Its moments tend to \(1/(j+1)\), \(j\ge0\).
+For a continuous test on \([0,1]\) use Bernstein polynomials.
+Indeed outside distance \(\eta\) the binomial weight is at most
+\(1/(4m\eta^2)\) at degree \(m\), and inside use uniform continuity.
+Bracket interval indicators by linear ramps, then undo the tilt
+on the fixed compact range. This gives convergence to \(dv\)
+on intervals, uniformly by a finite mesh and monotonicity.
+Endpoint atoms are at most \(1/B_0\).
+
+Now mark an ordered list of \(l\) distinct prime factors of
+exponent at least \(\delta\). Removing them leaves a residual
+integer of weight \(\nu_x\) and contributes
+\(\prod(p_i-1)^{-1}\). The coprimality restrictions on the
+residual integer cost \(O_{l,Y_1}(x^{-\delta})\) after summation,
+by again marking a prime. Dropping distinctness in the resulting
+prime sums costs \(O_{l,Y_1,\delta}(\sum_{p\ge x^\delta}p^{-2})\).
+The one-prime measure tends on intervals to \(du/u\) by
+Lemma~\ref{lem:mobius} and partial summation. Consequently the
+joint limit on boxes is the product in the residual variable
+and the \(l\) marked variables. Returning to the total by
+\(v=v'+\sum u_i\) gives exactly \eqref{eq:factorial} integrated
+against \(dv\). Products over the sites have the same proof.
+
+For exactly \(m\) unordered marked components use the ordered
+factorial sums of orders \(m+j\) with coefficients
+\((-1)^j/(m!j!)\), evaluating the test on the first \(m\).
+This is inclusion--exclusion and stops at \(\lfloor Y_1/\delta\rfloor\).
+All limiting integrals can therefore be written in a fixed
+finite number of variables. The actual tests are continuous
+off finitely many hyperplanes on each ordered piece. In particular
+the share of a prime in a tail changes only at a cut or an
+ordering wall. Equality in a ceiling test is treated with its
+assigned side. An affine comparison identically equal on the
+piece is decided there before removing the proper hyperplanes.
+In the limiting product measure a strip of width \(\eta\)
+about a proper wall has mass \(O(\eta)\), by integration in
+a variable with nonzero coefficient and \(u_i\ge\delta\).
+Cover such strips by finitely many slightly larger mesh boxes.
+Box convergence gives the same upper bound in the limit for
+the discrete measures. This proves convergence on all the
+required pieces, including the prime cap.
+
+For an erased product use two independent copies of the omitted
+coordinate and the same 33 retained ones. This uses 35 variables
+of totals, with the preceding finite component bounds in each.
+The squarefree-product restrictions can be removed at \(o(1)\)
+cost as in Lemma~\ref{lem:diagonal}. This proves the stated
+convergence without assuming uniform convergence of the erased
+functions themselves.
+\end{proof}
+
+Write \(\langle\ ,\ \rangle\) for the resulting product integral,
+summing over the 34 possible omitted coordinates for vectors
+of erased arrays. Let \(m_B=\|B\|^2,\ m_C=\|C\|^2,\ m_{BC}=\|B-C\|^2\).
+Only the empty probes couple to \(w_2\). Since \(B,C\) agree
+with \(F,U\) on the failure set and vanish off it, the ordinary
+diagonal formula gives
+\begin{equation}\label{eq:ordinary-delete}
+   \lim_x [D-w_1^tP_{11}w_1]_x
+       = c_Bm_B+c_Cm_C+c_{BC}m_{BC}.
+\end{equation}
+For \(Q=P_{22}+\Pi P_{12}+P_{12}^t\Pi^t\) the triple of
+coefficients is \((Q_{11}+Q_{12},-Q_{12},Q_{22}+Q_{12})\).
+All products here have total exponent at most \(2Y=.5732\).
+The terms with nonempty probes in \(w_1^tP_{11}w_1\) require
+a separate limit.
+
+% ---- sieve ----
+\section{Prime terms and the cost of the higher levels}\label{sec:sieve}
+
+We use the term \emph{label} as in \cite[Definition 5.2]{Liu}.
+In this section write \(\mathfrak p\) for the prime indicator.
+A label of cutoff \(\eta>0\) sums a bounded function \(v_j\)
+over ordered factorizations into \(j\) distinct primes of
+exponents at least \(\eta\). The functions used here are finite
+linear combinations of indicators of polyhedra, with fixed
+choices on their faces. The mass functional is
+\[
+ \Lambda(v)=v_1(1)+\sum_{j\ge2}
+  \int_{\substack{u_i\ge\eta\\u_j=1-\sum_{i<j}u_i}}
+      v_j(\mathbf u)\frac{du_1\cdots du_{j-1}}{u_1\cdots u_j}.
+\]
+This use of \(\Lambda\) is distinct from the von Mangoldt function.
+We allow just the walls specified in that definition. In particular
+a wall which contains a relatively open part of the simplex cannot
+separate two different values there. At \(j=1\) the value is
+constant near 1. We use \(\mathfrak p\) as a label by imposing a
+lower exponent cutoff, which has no effect on the support of
+\(\psi((N-h_i)/x)\).
+
+Write \(I_0,O_0\) for the two supports on the retained coordinates
+in \cite[Construction 5.3]{Liu}, and \(I_0^{\rm BV},O_0^{\rm BV}\)
+for their low parts. These are the tail tests with respective
+caps \(X',Y\) on the retained total \(s\), with the first cap
+strict. We have
+\[
+   \supp z\subset I_0\subset O_0,\qquad \supp g\subset O_0.
+\]
+Indeed a contributing term passes the test with exactly the
+erased site omitted, and deleting a site can only decrease the
+rounded sums at the fixed cuts. The bounds at intervening cuts
+follow by monotonicity from the left endpoint for the actual tail
+and the right endpoint for the allowed value, as in
+\cite[Lemma 5.4]{Liu}. A rectangle of level \(T\) is a pair of
+arrays on \(I_0,O_0\) for which the sum of the upper shell endpoints
+of every supported pair is at most \(T\). In particular two arrays on \(I_0\)
+form a rectangle of level \(P_0\). Write \(\langle\ ,\ \rangle_x\)
+for the product integral with \(\nu_x\) on the 33 sites, with
+the same summation over omissions as for \(M_x\).
+
+\begin{lemma}\label{lem:rectangle}
+For each label used in \cite[\S\S8--11]{Liu},
+uniformly for bounded arrays on a rectangle of level \(P_0\),
+\[
+ M_x(v;J_1,J_2)=\Lambda(v)\langle J_1,J_2\rangle_x+o(1).
+\]
+The same holds if one of the two arrays is on its low part
+and the other on its respective full support.
+\end{lemma}
+\begin{proof}
+We interpret the proof of \cite[Theorems 5.14 and 6.7]{Liu}.
+We detail the uses of convergence, randomization, and uniformity.
+
+First, for \(N\) unrestricted, the sum of
+\(v(N)\psi((N-h_i)/x)\) is
+\((\Lambda(v)+o(1))x/L\). For a Lipschitz test one can sum the
+last prime first. If the product of the preceding primes is \(m\),
+the scale for that prime is \(x/m\). Away from the cutoff this
+gives \(x/(mL u_j)\) by partial summation and
+Lemma~\ref{lem:mobius}, since the exponent varies by \(O(1/L)\).
+The other primes have measure \(\sum_p p^{-1}\) in their
+exponent intervals, tending to \(du/u\). All the intervals
+used to determine the last prime have lower exponent at least
+\(\eta/2\) for large \(x\). A strip of width \(\delta'\) at
+its cutoff has limiting upper mass \(O(\delta')\) by the same
+upper bound and the mesh argument of Proposition~\ref{prop:limits}.
+Repeated primes cost \(O(x\sum_{p\ge x^\eta}p^{-2})\) up to a
+fixed factor. The same strip argument applies to the active walls
+and to intersections of distinct walls on the simplex. A value
+assigned just on a wall costs \(o(x/L)\), even when the wall
+contains the simplex. Fix a coordinate with nonzero coefficient,
+then the remaining coordinates determine at most one prime for
+it and their product is \(O(x^{1-\eta})\). This gives the mass
+formula, including the assertion for the inactive walls, without
+any general theorem on convergence of measures.
+
+For the progression expansion use
+\[
+ \prod_{p\mid d}X_{p,j}
+       =\sum_{e\mid d}\frac{\mu(e)e}{\varphi(d)}
+                        \one_{e\mid n+h_j}.
+\]
+Coincident primes of imposed divisors at distinct sites give
+inconsistent congruences. The surviving modulus is \(W\) times
+the product of the sitewise least common multiples. For the main
+term one may omit \((N,q)=1\) in the total sum at a cost
+\(O(\omega(q)x^{1-\eta})\) per unnormalized sum, since the
+label is rough. Averaging the remaining conditions modulo
+\(p\nmid W\) amounts to deleting the residue of the omitted
+site from the uniform distribution. Each nonempty single
+factor now has mean \(O(p^{-2})\), the square has mean
+\(1/(p-1)+O(p^{-2})\), and different sites contribute \(O(p^{-2})\).
+Thus the Euler majorant of Lemma~\ref{lem:diagonal} with
+33 positions gives the desired diagonal. The normalization uses
+\(W/(\varphi(W)L)=B_0^{-1}\).
+
+For the discrepancy first choose one of the 33 remaining sites
+independently at each prime dividing a possible modulus.
+For fixed choices the classes \(h_i-h_j\bmod p\) are coherent
+and reduced. A prescribed assignment has probability
+\(33^{-\omega(q/W)}\). The sum of coefficient bounds times its
+reciprocal is covered by the weight \(\tau(q)^9\) and a fixed
+power of \(L\), as in \cite[Lemmas 5.6--5.7]{Liu}. The low
+parts have moduli at most \(x^{.49995}\). For the other pairs
+partition the large primes by the two source tuples, assigning
+a common prime to just one source. The inequalities for the
+two tails imply the joint condition of
+Section~\ref{sec:distribution} by \cite[Lemma 5.8]{Liu}.
+Small primes can be added without altering those conditions.
+In the padding argument of \cite[Lemma 5.9]{Liu} use auxiliary
+primes with exponents between \(10^{-7}/400000\) and \(.000002\).
+The excess over \(T\) lies in
+\([5\cdot10^{-7},1.5\cdot10^{-6}]\).
+The lower bound for the sum of reciprocal totients is uniform
+by Mertens on a fixed finite mesh of exponent intervals.
+The error from auxiliary primes dividing the summand has a
+fixed power saving. The two colours and the extra reduced classes
+in that lemma range over a finite product, since only primes
+at most \(3x\) need ever be chosen. The price of the possible
+decompositions is one further power of \(\tau(q)\).
+
+Here and below take the accuracy exponent before decomposing the
+label. The two errors of \cite[Definition 5.13 and
+Theorem 5.14]{Liu} use only a small support and a small quadratic
+mean, respectively. Indeed \( |A_{33}(J;n)|\ll
+\prod_{j\ne i}\tau(n+h_j)^2\) on the range in question by the
+divisor expansion. Its fourth moment is \(O(xL^{C})\) for an
+absolute \(C\) by H\"older and the divisor moment bound. Thus
+a support of size \(xL^{-A}\) with fixed fourth moment exponent
+costs \(O(L^{C'-A/4})\) after normalization, and a quadratic
+mean of size \(L^{-2A}\) costs \(O(L^{C'-A})\) for a fixed \(C'\).
+The remaining progression discrepancies are tested with weight
+exponent at most ten and the normalization costs at most \(L^{35}/x\)
+up to a fixed factor.
+
+The decomposition in \cite[\S6]{Liu} uses
+only truncated convolution identities. On \(n\le 3x\), if
+\(V\) is the M\"obius function truncated at \(x^{.07}\) and
+\(u\) agrees with the constant one below this cutoff, then
+\[
+ u^{*-1}=V*\sum_{\ell=0}^{15}(\mathbf e-u*V)^{*\ell},
+ \qquad \mathbf e=\one_{n=1}.
+\]
+The next convolution power vanishes by support. The convolution
+logarithm of the constant one, away from 1, is
+\((\mu*\log)(n)/\log n\), supported on prime powers. Terms
+involving a repeated prime or a proper prime power above a
+fixed cutoff are discarded by the small-support estimate.
+Mollification across a wall of thickness \(L^{-B}\) uses the
+elementary count \(O(x(L^{1-B}+x^{-c}))\), up to fixed powers
+of \(L\), by solving for one factor of exponent at least \(c>0\).
+Choose \(B\) large in terms of \(A\).
+Dyadic subdivision and Fourier expansion in logarithmic
+coordinates now give at most a fixed power of \(L\) terms for
+this accuracy. The tails follow by integration by parts.
+The large factors are smooth, and the small factors have the
+character estimates of \cite[Lemma 6.4]{Liu} by
+Lemma~\ref{lem:mobius} and partial summation. The extra
+coprimality restriction there costs \(\tau(e)^2\), by splitting
+products of primes of \(e\) at the square root of the selected
+scale and using \(\prod_{p\mid e}(1-p^{-1/2})^{-1}\le\tau(e)^2\).
+This also works after the bounded logarithmic twists.
+
+Normalize the block exponents to sum to one, changing each by
+\(O(1/L)\). Put \(a=.399999\). By the finite subset argument
+of \cite[Lemma 6.5]{Liu}, there is either a subsum in
+\([a,1-a]\), a smooth factor of exponent above \(1-a\), or a
+triple above \(1-2a\) whose pair sums exceed \(1-a\), with
+remaining mass below \(.0999985\). On the terminal family in the first case apply the
+bilinear estimate of Proposition~\ref{prop:four}, absorbing the
+\(O(1/L)\) by bounded scale changes. In the second, summing the
+smooth factor along a progression costs just its variation times
+a divisor bound. There are at most \(x^{.4}\) choices of the
+complementary product and \(x^{.52586}\) moduli. In the last
+case one uses the three-smooth-factor estimate at \(P_0\).
+On the low family when the second case fails, separate the
+largest factor. Each of the two resulting scales has exponent
+at least \(1/(2r_0)\), for the fixed maximum number \(r_0\)
+of factors, enlarged to be at least two. Use the bilinear
+estimate below \(1/2\). The margins are
+those checked in Section~\ref{sec:distribution}. In particular
+one asks for the final logarithmic saving \emph{after} allowing
+for the number and norms of the pieces. All these choices precede
+the threshold on \(x\). This proves the lemma.
+\end{proof}
+
+\subsection{The other rectangles}
+
+Use the 86 rows in \cite[Definition 2.5]{Liu}. The levels for
+the S rows are \(10^{-6}\lceil 10^6(6379+i)h\rceil\),
+\(1\le i\le81\), and for the C rows they are
+\(.532888,.534040,.535192,.537470,.541220\).
+For each threshold \(a\) let \(R_a\) consist of the squarefree
+integers whose prime factors all have exponent at least
+\(\eta=1-2a\) and which have no divisor of exponent in
+\([a,1-a]\). Write \(S_i\) for the products of five distinct
+primes in \((x,3x]\) whose pair products are all below
+\(x^{a_i}\), with the interval condition imposed on the
+fivefold product. Set \(S_0=\varnothing\). On a C row put
+\(u_{C_i}=\one_{R_a}(\mathfrak p-V_i)\), with the three finite
+sums defining \(V_i\) in \cite[Construction 8.3]{Liu}.
+
+\begin{lemma}\label{lem:replace}
+For a rectangle at the indicated level, with disjoint supports,
+one may replace \(\mathfrak p\) in \(M_x\), with an error \(o(1)\),
+by \(u_{C_i}\) on row \(C_i\) and by \(24\one_{S_i}\) on row
+\(\mathrm S_i\).
+\end{lemma}
+\begin{proof}
+We use the proofs of \cite[Proposition 8.11 and Corollary 10.5]{Liu}.
+Only the progression errors have to be estimated. The diagonal
+vanishes, and terms involving a low part follow already from
+Lemma~\ref{lem:rectangle}. To see that the decomposition above
+the free level is arithmetic, use the truncated convolution
+inverse with \(u=\one_{[1,x^\eta)}\) and the same \(V\).
+For the \(d\) specified primes and \(c\) remaining blocks of a
+structured label in \cite[\S7]{Liu}, the number of factors in
+each expansion is at most \(32d+512c\). The coefficients of
+each convolution on \(N\le3x\) are finite sums. A nonzero
+smooth piece may be assigned a base tuple by a finite search
+in its dyadic box. The pieces near the walls give the error
+with fixed moment exponent in Proposition 7.4 there.
+For the rest use Fourier inversion on each logarithmic box.
+If the derivatives cost \(L^{\gamma_0}\) per order and the
+number of variables is \(r\), the integral outside radius
+\(L^{\gamma_0+1}\) after \(n>r\) integrations by parts is
+\(O_n(L^{r(\gamma_0+1)-n})\) up to a fixed power of \(L\).
+Thus \eqref{eq:crude} suffices for the discarded terms even
+with any of the fixed divisor weights. The retained integral
+is over a bounded box for each \(x\), and the distribution
+estimates are uniform in its frequencies. Equivalently
+approximate it by rational sums before applying the estimates.
+
+Here are the tests on the retained terms. A subsum between
+\(a\) and \(1-a\) yields the bilinear case. The labels with one
+free block in \cite[Definition 8.2]{Liu} either yield such a
+subsum or have a smooth factor of exponent at least
+\(1-a-\zeta-O(1/L)\). In testing this, the factors separated
+from the smooth one have exponent \(<1-2a\), so a running sum
+below \(a\) cannot jump across the whole interval.
+For the three free blocks write \(\theta_j\) for the three
+smooth exponents at the base tuple and \(\mu_0\) for the sum
+of the others. In the remaining case all pair sums of the
+\(\theta_j\) exceed \(1-a\). Thus
+\(\theta_j>1-2a+\mu_0-O(1/L)\) for every \(j\).
+On C some block total is less than
+\(r_0=.28,.265,.255,.20,.14\), respectively. Hence
+\(\mu_0\le r_0-\eta+O(1/L)\). On S, addition of the three pair
+inequalities gives \(\mu_0\le(3a-1)/2+O(1/L)\).
+These are exactly the caps in Section~\ref{sec:distribution}.
+The base tuple and the scale differ by bounded factors. The
+rounding to the endpoint of an allowed range is therefore
+harmless, as in \cite[Lemma 7.6 and Propositions 8.6--8.8,
+10.3]{Liu}. A suitable divisor of the modulus is obtained by
+the finite subset construction there, since all targets are
+at most \(.08245<.146058\).
+
+It remains to identify the labels. Removing \(R_a\) from a
+rough label at this cutoff leaves one with a subsum in
+\([a,1-a]\). The subtractions with the integer tables on C
+are precisely the sums of the second and third classes above.
+Thus the errors in the C replacement have zero main term.
+On S the three functions in \cite[Definition-Proposition 10.1]{Liu}
+count respectively the alternating sum over small subsets,
+the unordered partitions into three small blocks, and triples
+with all pairs small. Here small means product below \(x^{a_i}\),
+and the functions are taken on \(R_{a_i}\).
+Their combination with coefficients \(1,2,-6\) is
+\(\mathfrak p-24\one_{S_i}\) on \((x,3x]\). This is the case
+division of Lemma 10.4 there, using \(a_i<3/7\).
+For instance the five-factor case gives \(6+2\cdot15-6\cdot10=-24\).
+There are at most six factors to test before excluding six,
+since \(7(1-2a_i)>1\) by a fixed margin. All these labels use
+finitely many proper subset walls, or total walls with right
+side different from one. The disjoint-support conclusion thus
+applies to each summand.
+\end{proof}
+
+\subsection{Bounds for the expensive square}
+
+For an array \(\Xi\) on \(O_0\setminus O_0^{\rm BV}\), the
+Selberg calculation of \cite[Construction-Theorem 9.1]{Liu}
+takes the following form. Let \(\nu_\sigma=\nu_x([0,\sigma])\)
+in exponent coordinates and
+\[
+ W_\sigma(N)=\frac1{B_0\nu_\sigma}
+   \sum_{\substack{d\le x^\sigma\\(d,W)=1}}\mu^2(d)
+               \prod_{p\mid d}\frac{1-p\one_{p\mid N}}{p-1}.
+\]
+For fixed \(0<\sigma\le.276,\ V+2\sigma\le.552\), take bounded
+nonnegative \(c(M)\) supported on squarefree \(M\le x^V\)
+with a bounded number of prime factors, all exceeding
+\(x^\sigma\). Then
+\begin{equation}\label{eq:selberg}
+ M_x\left(\sum_{M\mid N} c(M)W_\sigma(N/M)^2\,;\Xi,\Xi\right)
+       =\frac{\|\Xi\|_x^2}{\nu_\sigma}\sum_M\frac{c(M)}M+o(1).
+\end{equation}
+Indeed the expansion at \(N\) imposes a divisor of size at
+most \(x^{V+2\sigma}\), leaving a smooth factor of exponent
+at least \(.448\). The two copies of \(\Xi\) give moduli of
+level \(2Y+o(1)\), satisfying the two separate tail bounds.
+Pad as before, with excess in \([.000004,.000010]\), and
+separate the factors of \(\psi\) by Fourier expansion on
+dyadic boxes. The second range for one smooth variable in
+Proposition~\ref{prop:four} gives the error term. In the main
+term the extra site has mass \(\nu_\sigma\) on the diagonal.
+Primes of \(M\) cost \(O(\sum_{p\mid M}1/p)=o(1)\) relatively
+in the Euler majorant, uniformly in \(M\). The reciprocal sum
+over \(M\) is bounded by the fixed prime count and Mertens.
+This proves \eqref{eq:selberg} by the calculation of
+\cite[\S9.1]{Liu}. In particular no distribution estimate for
+primes at level \(.5732\) has been used.
+
+Write \(k_m,\kappa_m\), \(1\le m\le339\), and
+\(K_0=\sum_m\kappa_m k_m\) for the nonnegative functions and
+convex combination of \cite[Constructions 9.3 and 9.5]{Liu}.
+On the supports used below \(K_0\ge .0699/125\).
+For \(N\) with at most fourteen prime factors of exponents
+\(u_j\ge.07\), squarefree, inclusion--exclusion gives
+\[
+ \nu_\sigma W_\sigma(N)
+   =\sum_{J}(-1)^{|J|}\Big(\sigma-\sum_{j\in J}u_j\Big)_+ +o(1).
+\]
+This is uniform, by interval convergence for \(\nu_x\) in
+Proposition~\ref{prop:limits}, with coprimality costing
+\(O(x^{-.07})\). Taking upper and lower endpoints in the cells
+\(\lfloor200u_j\rfloor\) gives the minorants of
+\cite[Proposition 9.6]{Liu}. Its improved third minorant uses
+also \(\sum u_j\ge1\). Applying \eqref{eq:selberg} and the
+finite simplex estimates of \cite[\S9.3]{Liu} gives
+\begin{align}
+ M_x(k_m;\Xi,\Xi)&\le\|\Xi\|_x^2+o(1),\label{eq:kcost}\\
+ \Lambda(u_{C_i}^2/K_0)&\le d_{C_i},\quad
+  (d_{C_i})_{i=1}^5=(.4292,.5860,.7354,1.0400,1.3395).
+ \label{eq:ccost}
+\end{align}
+A quotient is zero where both terms vanish.
+For the latter bound the numbers of cells, including the
+prime, are \(2990,4607,7480,21963,168233\), respectively.
+The integration bound multiplies the rational cell volume
+estimate by a squared integer divided by \(10^{24}K_0\).
+Rounding each such upper bound up at \(10^{-38}\), then the
+sum up at \(10^{-18}\), proves \eqref{eq:ccost} by the five
+integer comparisons of Proposition 9.10 there.
+
+Finally let \(s_i\) denote the rough label agreeing with
+\(\one_{S_i}\) in the range of the sum and put \(s_0=0\).
+For the rational numbers \(\omega_i,d_{S_i}\) of
+\cite[Lemma 10.6 and Proposition 10.9]{Liu} one has
+\[
+ 24\Lambda(s_i-s_{i-1})\le\omega_i,\qquad
+ M_x(24s_i;\Xi,\Xi)\le d_{S_i}\|\Xi\|_x^2+o(1).
+\]
+For the first, order the five exponents and use the four
+successive gaps \(e_j\). The largest pair sum is
+\((2+2e_1+4e_2+6e_3+3e_4)/5\). This reduces the volume
+bounds to differences of four-dimensional simplices.
+For the second, put \(\delta_i=(a_i-.4)/2\) and use the
+two-prime weights on the polygon of
+\cite[Definition-Lemmas 10.7--10.8]{Liu}, with scaled
+exponents \((u_j-.2)/\delta_i\). Their sum over the ten pairs
+is at least 24, by the linear cancellation in Lemma 10.7.
+The three complementary prime factors exceed \(x^\sigma\),
+so \(W_\sigma\) on their product is one. The two choices of
+\((V,\sigma)\) in \eqref{eq:selberg} are
+\((.4264,.0628)\) and \((.428231,.0617)\).
+The polygon integral bounding the result uses only piecewise
+polynomials, reciprocal majorants with denominators bounded
+away from zero and the rational subdivisions of Lemma 10.8.
+Thus the inequalities involve just finite sums and ordinary
+box convergence as before.
+
+\subsection{Completion and summation over prefixes}
+
+Let \(q_\ell,\varpi_\ell\) denote the two lists of rational prices
+in the witness. Use them as functions of the shell of the retained
+total. The letter \(q\) here is unrelated to a distribution
+modulus. We have \(q_\ell=0\) for \(\ell\le3190\), and the
+remaining \(q_\ell\) are positive and nondecreasing. Also
+\(\varpi_\ell\ge1\) for \(\ell\le3189\). Put
+\[
+ \mathcal P(J,K)=2\langle EJ,EK\rangle
+           -\|\sqrt q\,EJ\|^2-\|\sqrt\varpi\,EK\|^2.
+\]
+We give the details of the price computation because replacing
+a true cost by the smaller number in the price file without a
+correction would affect the conclusion.
+
+\begin{proposition}\label{prop:prime}
+With \(d\) given by \eqref{eq:correction} below,
+\[
+ \liminf_{x\to\infty}[rH]_x
+       \ge \mathcal P(G,Z)-\|\sqrt d\,EZ\|^2.
+\]
+\end{proposition}
+\begin{proof}
+Fix \(3191\le b\le3477\) and let \(\Xi\) be supported on
+\(O_0\) in shells \(3191,\ldots,b\). Assign an inner shell
+\(\ell\le3189\) a row \(\sigma_b(\ell)\) by the following table,
+where \(t=\ell+b\).
+\[
+\begin{array}{@{}cc@{}}
+\toprule
+t&\sigma_b(\ell)\\
+\midrule
+t\le6379&\text{free}\\
+6379+i,\quad1\le i\le81&\mathrm S_i\\
+ e_{i-1}<t\le e_i,\quad1\le i\le5&\mathrm C_i\\
+ t>6566&\text{end}\\
+\bottomrule
+\end{array}
+\qquad (e_0,\ldots,e_5)=(6460,6464,6478,6492,6520,6566).
+\]
+Write \(z_r\) for the restriction to a row. These arrays have
+disjoint supports and are each disjoint from \(\Xi\).
+Except on the end row each pair \((z_r,\Xi)\) is a rectangle
+at the row level. On the free row the cross term is \(o(1)\).
+On C use Lemma~\ref{lem:replace}. On S one may use either
+that row or \(C_1\), since \(T_{81}<T_{C_1}\). On the end
+row retain the prime indicator.
+
+Normalize the 82 shares for \(b\) in \cite[Construction-Proposition
+11.3]{Liu} to have sum one and denote them by \(w_1',\ldots,w_{81}',
+w_*\), where \(w_{81}',w_*>0\). Choose \(\alpha_i\in[0,1]\).
+For the C and end rows use \(u_r=u_{C_i},\mathfrak p\),
+respectively, and on S put \(u_r=(1-\alpha_i)u_{C_1}\).
+Use \(A_r=A_{33}(z_r)\), \(A_\Xi=A_{33}(\Xi)\) at each omission.
+Write \(k_m^0,K_0^0\) for the values at primes and put
+\(\tau_m=k_m^0/(w_*K_0^0)\). Expand the nonnegative sum
+\[
+ \sum_m\kappa_m k_m
+    \left(\sqrt{w_*}(A_\Xi-\tau_m A_{\rm end})
+       +\frac{\sum_r u_r A_r}{\sqrt{w_*}K_0}\right)^2 .
+\]
+Zero-weight terms are omitted. In its mean, the products
+of two inner arrays have labels \(u_ru_{r'}/K_0\) and
+\(k_mu_r/K_0\). These are bounded labels on the same finite
+subdivisions. Thus Lemma~\ref{lem:rectangle} removes every
+off-diagonal inner product. For the other square use
+\eqref{eq:kcost} on \(\Xi-\tau_m z_{\rm end}\). This is
+allowed since \(\ell h>.541220-Y=.25462\) on the end row,
+so the lower endpoint exceeds \(.23698\).
+By \eqref{eq:ccost} the resulting lower bound on
+\(2\sum_r M_x(u_r;z_r,\Xi)\) is the negative of
+\[
+ w_*\|\Xi\|_x^2+\frac1{w_*}
+ \left(\sum_i d_{C_i}\|z_{C_i}\|_x^2
+ +d_{C_1}\sum_i(1-\alpha_i)^2\|z_{S_i}\|_x^2
+ +2.70018\|z_{\rm end}\|_x^2\right)
+\]
+up to \(o(1)\). In fact the end coefficient inside the parentheses
+is bounded using
+\((K_0^0-\sum_m\kappa_m(k_m^0)^2)/(K_0^0)^2\le2.70018\).
+The subtraction comes from the shifts \(\tau_m\) in the square.
+
+For the other contribution on S use
+\[
+ v_k=\sum_{j=k}^{81}w'_j/d_{S_j},\quad
+ c_i=\sum_{k=1}^i\omega_k/v_k,\qquad
+ K_S=24\sum_j w'_j s_j/d_{S_j}.
+\]
+On \(S_k\setminus S_{k-1}\) one has \(K_S=24v_k>0\).
+Complete the square with terms
+\(\sqrt{K_S} A_\Xi\) and
+\(24\sum_i\alpha_i s_i A_{S_i}/\sqrt{K_S}\),
+both zero off \(S_{81}\) in the relevant interval.
+The outer cost is at most \((1-w_*)\|\Xi\|_x^2+o(1)\),
+and the inner cost at most
+\(\sum_i\alpha_i^2c_i\|z_{S_i}\|_x^2+o(1)\).
+Indeed the \(i\)-th diagonal label is
+\(24\sum_{k\le i}(s_k-s_{k-1})/v_k\) and distinct arrays are
+orthogonal. Minimizing separately in \(\alpha_i\) consequently gives
+\[
+ 2M_x(\mathfrak p;z,\Xi)\ge
+       -\|\Xi\|_x^2-\sum_r V_r^{(b)}\|z_r\|_x^2+o(1),
+\]
+where
+\[
+ V_{\rm free}=0,\quad V_{S_i}=(1/c_i+w_*/d_{C_1})^{-1},
+ \quad V_{C_i}=d_{C_i}/w_*,\quad V_{\rm end}=2.70018/w_* .
+\]
+
+Let \(\varrho_b=1/q_b-1/q_{b+1}\), taking \(1/q_{3478}=0\).
+These differences are nonnegative. For
+\(\Xi_b=\one_{\ell\le b}\,qg\) we have, shell by shell,
+\[
+ \sum_b\varrho_b\Xi_b=g_{>3190},\qquad
+ \sum_b\varrho_b\|\Xi_b\|_x^2=\|\sqrt q\,g\|_x^2 .
+\]
+The stored prices use \(d'_{C_4}=.9782,d'_{C_5}=1.2307\).
+Restore the difference by setting, for \(\ell\le3189\),
+\begin{equation}\label{eq:correction}
+ d_\ell=10^{-18}
+  \sum_{j=4}^5\sum_{\substack{b\\\sigma_b(\ell)=C_j}}
+     \left\lceil 10^{18}\varrho_b
+       \frac{d_{C_j}-d'_{C_j}}{w_*^{(b)}}\right\rceil,
+\end{equation}
+and zero on the remaining shells. The rational inequalities of
+\cite[Definition-Lemma 11.7]{Liu} give
+\(\varpi_\ell+d_\ell\ge1+\sum_b\varrho_b V_{\sigma_b(\ell)}^{(b)}\)
+for \(\ell\le3189\). The one accounts for the negative square
+in \eqref{eq:primeform}. Since \(3189+3190=6379\) and
+\(6379h<P_0\), use Lemma~\ref{lem:rectangle} with
+\(\Lambda(\mathfrak p)=1\) for that square and for
+\(g_{\le3190}\). Summing the 287 inequalities, using the two
+telescoping identities and then Proposition~\ref{prop:limits},
+proves the assertion.
+\end{proof}
+
+\subsection{The deletion terms}
+
+Put \(Y_F=Y,\ Y_U=X'\), and
+\(\Theta_F=EU-qEF,\ \Theta_U=EF-\varpi EU\).
+For \(J=F,U\) let \(S_J\) be the sum over the omissions of
+the integrals on \(s<Y_J\) of
+\[
+ \Theta_{J,i}^2
+   \int_{0\le y_i\le Y_J-s}
+        \frac{\one_{\calD}}{Y_J-s+33y_i}\,d\lambda_\rho(i).
+\]
+Here \(d\lambda_\rho(i)\) means integration of the whole
+configuration at \(i\). The inner integral is bounded by
+\((\log34)/33\), since the density of the total is at most
+one. Thus even the apparent singularity near \(s=Y_J\)
+requires only truncation of a strip of mass tending to zero.
+
+For \(V=B,C\) respectively, Cauchy's inequality in all variables
+including the omission index gives
+\(\langle EV,\Theta_J\rangle^2\le34Y_J\|V\|^2S_J\).
+Indeed \(\sum_i(Y_J-t+34y_i)=34Y_J\).
+The same weight bounds \(\|E(B-C)\|^2\) by
+\(34Y(\log34)m_{BC}/33\).
+For \(\|\sqrt q\,EB\|^2\) use the weight one, giving the
+coefficient \(\max_\ell34q_\ell(Y-(\ell-1)h)\).
+For \(\|\sqrt\varpi\,EC\|^2\) use one for the part
+\(\varpi-1\) and the weight \(X'-s+y_i\) for the rest.
+The integral of the inverse weight is at most \(\log2\).
+On \(C\ne0\) we have \(t>.2133\), so an upper bound for this
+coefficient is the maximum, at \(s=(\ell-1)h,\ \ell\le3189\), of
+\[
+ .694(34X'-32\max(.2133,s))+34(X'-s)(\varpi_\ell-1).
+\]
+The bounds are \(1.05,1.216,1.466\), respectively.
+Expanding the quadratic form and bounding
+\(-2\langle EB,EC\rangle\le\|E(B-C)\|^2\) now yields
+\begin{align}
+ \mathcal P(F,U)-\mathcal P(G,Z)
+  &\le 2\sqrt{34Y m_BS_F}+2\sqrt{34X'm_CS_U}\notag\\
+  &\hspace{9mm}{}+1.216m_B+1.466m_C+1.05m_{BC}.
+ \label{eq:loss}
+\end{align}
+For the separate price correction put \(I_\ell=\|(EU)|_\ell\|^2\).
+The triangle and Cauchy inequalities give
+\begin{equation}\label{eq:alt}
+ \|\sqrt d\,EZ\|\le
+ \sqrt{\sum_{\ell\le3189}d_\ell I_\ell}+
+ \sqrt{m_C\max_{\ell\le3189}34d_\ell(X'-(\ell-1)h)} .
+\end{equation}
+Both expressions involve only the limiting coordinate
+measures of Section~\ref{sec:measures}.
+
+% ---- probes ----
+\section{The probe factors}\label{sec:probes}
+
+Put \(D_0(x)=[w_1^tP_{11}w_1]_x\). At most five factors occur
+in any probe, with sum of the associated \(\alpha\)'s at most
+\(.213\). We shall need the following assertion of
+\cite[Theorem 14.8 and Proposition 14.12]{Liu} for the particular
+piecewise linear profiles. We give its arithmetic interpretation,
+in particular the passage through the jumps of the profiles.
+
+\begin{proposition}\label{prop:probes}
+The limit \(D_0=\lim_xD_0(x)\) exists. Its difference from
+\(\|F\|^2\) is the sum of the product integrals of
+\cite[Proposition 14.12(2)]{Liu}, with the kernels of
+Construction 14.9 there.
+\end{proposition}
+\begin{proof}
+Expanding both probes reduces the question to the mean of
+\[
+       A(J_1)A(J_2)\prod_{(j,i)\in\mathcal C}K_{i,\alpha_{j,i}},
+       \qquad J_1,J_2\in\{F,R\}.
+\]
+A pair \((j,i)\) in \(\mathcal C\) will be called a mark.
+Even on enlarging both divisor supports from \(Y\) to \(Y+10^{-5}\)
+the sum of the support exponents is at most
+\(2(Y+10^{-5}+.213)=.99922\). Thus in the divisor expansion
+one may replace each progression count by its local density.
+Indeed the two factors involving \(X_{p,i}\) cost at most
+\(9\) in absolute coefficients per prime, and all other factors
+are indicators. The number of tuples of a given product is
+at most its ordered divisor function of order 78. This gives
+error \(O(x^{-.00078+o(1)})\), uniformly for bounded profiles on
+the enlarged support.
+
+\smallskip\noindent
+\emph{Removing the jumps.}
+Convolve \(e^t f(t)\), for each of the profiles of \(F,R\), with
+a smooth unit mass on \([-\epsilon,\epsilon]\) and multiply back
+by \(e^{-t}\). Consider first replacing just one profile in the
+local densities. Fix the tuple on that side with squarefree
+product \(d\). Each nonempty prime factor in the local average
+costs at most \(2/(p-1)\) in absolute value. There are boundedly
+many choices of incident sites at \(p\). Summing over the other
+tuple and the marked divisors, then over the at most
+\(34^{\omega(d)}\) assignments of \(d\), gives a majorant
+\(C L^{C_1}\mu^2(d)N^{\omega(d)}/d\) for fixed integers
+\(C_1,N\). Away from \(\epsilon\)-neighbourhoods of
+\(\tau_0,\tau_{94},\tau_{105}\) the change costs \(O(\epsilon)\).
+At a jump \(\tau\), use the \(N^{\omega(d)}\) ordered
+factorizations of \(d\) into \(N\) factors. Fix all but a
+largest factor. The latter is at least \(x^{\tau_0/(2N)}\)
+and ranges over an interval of exponent length at most
+\(2\epsilon\). Its harmonic mass is bounded by
+\(2\epsilon L+x^{-\tau_0/(2N)}\), and each other factor costs
+at most \(1+L\). This proves that we may take
+\(\epsilon=L^{-C_0}\) with a fixed \(C_0>C_1+N+1\).
+The estimate applies on each side with the other one bounded
+uniformly. No value at a jump has been discarded by continuity.
+
+\smallskip\noindent
+\emph{Local transforms.}
+Use real frequencies \(\Gamma_j,\xi_{j,i}\) for the total
+and the smooth extensions of \(L_a\) from \([0,1]\).
+Write \(w_{j,i}=1+\I(\Gamma_j+\xi_{j,i})\). For a mark use
+the vertical integral of \(e^{\eta(\alpha-|d|_x)}/\eta^2\) on
+\(\Re\eta=1\), with measure \(d\Im\eta/(2\pi)\), to give the
+positive part. This identity holds also at its corner by
+absolute Fourier inversion. For \(w_1,w_2\) at a site,
+\(w_+=w_1+w_2\), set
+\[
+ \zeta_x(w)=\zeta(1+w/L)\prod_{p\mid W}(1-p^{-1-w/L}),
+ \qquad
+ G_x(w)=B_0^{-1}\!\prod_{\substack{p\nmid W\\ |p|_x\le\rho}}
+   \left(1+\frac{p^{-w/L}}{p-1}\right),
+\]
+\[
+ \mathcal T_x(\eta)=
+ \frac{\zeta_x(w_1+\eta)\zeta_x(w_2+\eta)}
+      {\zeta_x(\eta)\zeta_x(w_++\eta)} .
+\]
+Use Lemma 14.3 of \cite{Liu} to replace the normalized product
+of local means by the product over sites of \(G_x(w_+)\) times
+\[
+  1,\qquad \mathcal T_x(\eta),\qquad
+  \frac{\mathcal T_x(\eta_1)\mathcal T_x(\eta_2)}
+       {\mathcal T_x(\eta_1+\eta_2)}
+\]
+in the cases of zero, one and two marks. More precisely, for
+\(p>x^\rho\) one first changes the local polynomial in the
+mark variables, leaving its constant term one. Every changed
+monomial has at least one mark containing \(p\), and its integral
+is zero because \(\alpha\le.148<\rho\).
+Absolute convergence before this change and after it follows,
+for each \(x\), from the majorant
+\(\prod_{p>x^\rho}(1+408p^{-1-1/L})\).
+For the changed factors the difference from the displayed
+product at each prime is \(O(p^{-2})\) by multiplication, with
+local factors bounded away from zero for all large \(x\).
+This gives a relative error bounded by
+\(C\sum_{p\nmid W}p^{-2}\), independent of all frequencies.
+
+\smallskip\noindent
+\emph{Control of the vertical integrals.}
+Write \(D_x(b)=1+\min(|b|,L)\), \(D_\infty(b)=1+|b|\).
+For \(1\le\Re w\le4,\ b=\Im w\), both
+\(D_x(b)|\zeta_x(w)|/B_0\) and its reciprocal are bounded
+by \(C\log^C(3+|b|)\). For small \(|b|/L\) use the Laurent
+expansion, and otherwise the proof of Lemma~\ref{lem:mobius}
+with \(H\) a sufficiently large constant times
+\(\log(3+|b|/L)\). In the latter case it gives the reciprocal
+bound in the thin strip. Farther to the right use the Euler
+bound \(\zeta(\sigma)\ll1+1/(\sigma-1)\). The small-prime
+correction divided by \(\varphi(W)/W\) tends uniformly to one
+for \(|b|\le\sqrt L\), and outside that range Mertens bounds it
+by a power of the indicated logarithm. Also
+\(D_x(b)|G_x(w)|\ll\log^C(3+|b|)\), by removing the absolutely
+bounded large-prime tail and the \(O(p^{-2})\) corrections.
+
+For clarity, put \(b_j=\Im w_j,\ H=2+|b_1|+|b_2|\). Apart
+from logarithms, \(|\mathcal T_x(1+\I y)|\) is bounded above
+and below by constant multiples of
+\[
+ V(y)=\frac{D_x(y)D_x(y+b_1+b_2)}
+             {D_x(y+b_1)D_x(y+b_2)} .
+\]
+In \cite[Lemma 14.5]{Liu} one integrates this ratio with
+\(D_\infty(y)^{-2}\). The elementary estimate used there is
+\[
+ \int_\R
+ \frac{D_x(y)^2\log^j(2+|y|)\,dy}
+      {D_\infty(y)^2D_x(y+b_1)D_x(y+b_2)}
+  \ll_j\frac{\log^{j+1}(2H)}{D_x(b_1-b_2)}.
+\]
+Indeed inside \(|y|\le2H\) one denominator is at least half
+\(D_x(b_1-b_2)\). The integral of the remaining reciprocal up
+to the cutoff \(L\) costs a logarithm, and the saturated part
+costs a constant using \(D_x(y)^2/D_\infty(y)^2\) for
+\(|y|>L\). Outside \(2H\) the integrand is
+\(O(D_\infty(y)^{-2}\log^j(2+|y|))\).
+Use \(D_x(y+b_1+b_2)\le D_x(y)D_x(b_1+b_2)\) and
+\(V(y)^{-1}\le D_x(b_1+b_2)^2D_x(b_1-b_2)^2\).
+This gives the bounds of Lemma 14.6 there. Including \(G_x\),
+the site costs a power of \(\log(2H)\) times
+\(D_x(b_1+b_2)^{-1},1,D_x(b_1+b_2)^3\), respectively.
+Ten marks leave a total exponent at most \(-14\).
+The transforms in the 68 site variables decrease faster than
+every fixed power, so the shifts by the \(\xi\)'s in this bound
+are absorbed by submultiplicativity.
+
+The transforms of the two smoothed total profiles are bounded
+by \(C D_\infty(\Gamma)^{-1}(1+\epsilon|\Gamma|)^{-2}\), by
+bounded variation and integration by parts. On
+\(|\Gamma_1+\Gamma_2|\le L\) the resulting majorant, even with
+\(\epsilon=0\), is integrable. Absorb the logarithms into
+\(\prod_jD_\infty(\Gamma_j)^{1/4}\) and use Cauchy's inequality
+in \(\Gamma_1\) with \(\Gamma_1+\Gamma_2\) fixed.
+On the complement the integral is
+\(O(L^{-14}\log^{C}(2/\epsilon))=o(1)\).
+Thus the Euler product error is \(o(1)\). These estimates also
+justify passage to the limit by first cutting off the two
+total frequencies, next the 68 site frequencies using their
+rapid decay, and finally the mark frequencies. In the last
+step, on fixed preceding boxes, the bound is a product of
+\((1+|y|)^{-2}\) times fixed powers of logarithms.
+All truncations have arithmetic tail tests independent of \(x\)
+once \(x\) is sufficiently large.
+
+\smallskip\noindent
+\emph{Identification of the kernels.}
+On compact subsets of \(\Re w>0\), \(\zeta_x(w)/B_0\to1/w\)
+and \(G_x(w)\to\widehat d_\rho(w)\), the Laplace transform of
+\[
+ d_\rho(y)=
+ \sum_{0\le l\le y/\rho}\frac{(-1)^l}{l!}
+   \int_{\substack{u_i\ge\rho\\\sum u_i\le y}}\prod_i\frac{du_i}{u_i}.
+\]
+Indeed Proposition~\ref{prop:limits} applies on each fixed
+interval, with Lemma~\ref{lem:fragments} and inclusion--exclusion.
+For the exponential tail replace the real part by half its
+positive lower bound, using the unrestricted Euler product.
+The same argument gives uniform convergence on bounded frequency
+boxes by a finite mesh and the first exponential moment.
+Consequently \(\mathcal T_x(\eta)/\eta^2\) tends to
+\[
+       R(\eta)=\frac{w_++\eta}{\eta(w_1+\eta)(w_2+\eta)} .
+\]
+For the double mark the limiting product \(R(\eta_1)R(\eta_2)\)
+has the extra factor
+\[
+            1+\frac{w_1w_2}{(\eta_1+\eta_2)(\eta_1+\eta_2+w_+)} .
+\]
+
+The explicit kernel at a site is obtained by convolution along
+the diagonal with \(\sigma_\rho=\delta_0+d'_\rho(y)\,dy\).
+On every bounded interval the formula for \(d_\rho\) is a finite
+sum of integrals. Its derivative is obtained by integrating
+out the last variable, with \(|d_\rho'(y)|\le y/\rho^2\)
+above the cut by the exponential series. The Laplace multiplier
+of the convolution is \(w_+\widehat d_\rho(w_+)\).
+Before convolution the unmarked measure is \(dt\) on the
+diagonal. For one mark it is area measure with density
+\[
+ \frac12\left(\one_{|y-y'|<\alpha}+\one_{y+y'<\alpha}\right).
+\]
+For two marks take the seven entries and their reflections
+in \cite[Construction 14.9]{Liu}, retaining the reflected line
+also for equal marks. These are integrals of polynomials of
+degree at most two on linear pieces and line integrals.
+Their double Laplace transform in \(\alpha,\beta\), after
+transforming in \(y,y'\), is the double-mark expression just
+given divided by \(w_+\). This is the finite calculation of
+\cite[Proposition 14.10]{Liu}. In detail, divide into the four
+orderings of \(y,y'\) and \(\alpha,\beta\), then integrate
+successive nonnegative differences between ordered linear
+forms using \(\int_0^\infty t^j e^{-zt}dt=j!/z^{j+1}\).
+Clearing the common denominator in (14.20)--(14.21) there gives
+a homogeneous polynomial of degree eleven. Testing the 364
+positive integer quadruples of sum 15 suffices. On that
+hyperplane subtract one in the first three coordinates and
+expand in the basis \(\prod_i\binom{x_i}{j_i}\) of total
+degree at most eleven. The evaluation matrix on the nonnegative
+integer simplex is triangular by total degree, with diagonal
+ones. Homogeneity then gives the identity everywhere. The
+single-mark identity follows directly by two integrations.
+
+For uniqueness of the transforms, tilt each difference by a
+sufficiently large exponential and change variables to
+\(e^{-\alpha},e^{-\beta}\). All polynomial integrals vanish.
+By the Bernstein approximation used above the same holds for
+continuous tests supported inside the square. The transformed
+kernels are continuous in the positive parameters, by the
+explicit formulas including the two coincident reflected terms.
+Thus the identities hold at the seven specified arguments too.
+All interchanges can be made on bounded pieces first, since
+the densities, line weights and their total variations on
+unit boxes are polynomially bounded before the exponential tilt.
+
+It remains to invert in the site and total frequencies. For a
+fixed positive smoothing width use the rapidly decaying profiles
+in frequency space, obtaining the integral of their product
+against the 34 explicit measures. On the spatial side only a
+fixed box contributes. There is an unmarked site, in fact at
+least 24. Its bounded diagonal density shows by integration
+in that site that a strip of width \(2\epsilon\) about a jump
+of either total has mass \(O(\epsilon)\) for the product of
+absolute majorants. This permits removal of the smoothing.
+On the frequency side use the already proved estimate with
+\(D_\infty\). This proves the product integral formula without
+an appeal to a general representation theorem for measures.
+
+Finally, two lists of positions in the probes have distinct
+sites within each list. Their common sites are a partial
+bijection between selected positions. Expanding the constants
+in the centered factors, grouping by this partial bijection,
+and injecting \(j\) surviving sites in \(34!/(34-j)!\) ways
+gives exactly the coefficients \(b_{e,c}\) in
+\cite[Construction 14.11]{Liu}. Here \(c\) denotes one of
+\(FF,FR,RR\), the mixed column being symmetrized.
+The empty \(FF\) coefficient has one subtracted to remove
+\(\|F\|^2\). Replacing the center \(\gamma_k\) temporarily
+by \(\theta\gamma_k\) and adding back the omitted constant
+is a polynomial identity. Thus the contraction is independent
+of \(\theta\) even when different values are convenient for
+different frequencies. This proves the proposition.
+\end{proof}
+
+% ---- certificate ----
+\section{The finite inequalities}\label{sec:arithmeticcheck}
+
+We record how the three computations in \cite[\S\S12--15,
+Appendices A--C]{Liu} enter the proof. All use the witness from
+the verification archive linked in \cite{Liu}. To specify the
+data precisely, here are the SHA-256 digests, in order, of
+the archive, \texttt{main/full/witness.json} and
+\texttt{main/full/prices.json} inside its \texttt{verify156}
+directory.
+\begin{center}\small\ttfamily
+356e3b1e6a5bc5b8177694fff1e8a786735658d92a7b67b98186470122a3fbcc\\
+f043e15da6cb9f314ec4ab90e8c0162b3742f638a7aeb73b16ea3df362f651b3\\
+5c52055a84e144646131d9181d157153042dd9eb5c7e18c3b3714484a36a833b
+\end{center}
+The digests identify the inputs for reproduction. The proof uses
+the integers in the files and no assertion of collision resistance.
+The parameters \(\gamma_k,g_m\) of the probes use denominators
+\(10^{12},10^{15}\). With \(\Delta\) the diagonal matrix having
+entries \(2^{-e_i}\), the 48 exponents in the data repeated twice
+and two zeros appended, \(P=10^{-14}\Delta P_{\rm int}\Delta\).
+The first exponent is zero. In \(K_{\rm int}\) multiply the
+rank-two term in \(K\) by \(10^{14}\) and use the stored skew
+matrix for the off-diagonal block. Then
+\(P-K=10^{-14}\Delta(P_{\rm int}-K_{\rm int})\Delta\).
+
+Here is the exact test for the two resulting integer matrices.
+At a step with pivot \(a_{kk}\) and previous pivot \(d\)
+(initially 1), replace every entry of the remaining principal
+block by
+\[
+                  (a_{kk}a_{ij}-a_{ik}a_{kj})/d .
+\]
+The bordered-minor identity proves by induction that these are
+integer divisions, with successive pivots the successive
+principal minors. All 98 pivots are positive in both tests.
+One can also eliminate in reverse order, as in the accompanying
+\texttt{check156.py}. The vanishing test in
+\eqref{eq:ordinary-delete} consists of checking the last two
+columns above the last block, excluding rows 1 and 49. The
+three integer numerators of \((c_B,c_C,c_{BC})\) over \(10^{14}\)
+are
+\[
+   (4741397767397687,\ 6392829712585109,\ 4867273075863209).
+\]
+
+\subsection{Arithmetic of the enclosures}
+
+We use the computed inequalities by reference, in the same
+sense as a table of values obtained by finite integer elimination.
+There are two distinct issues. For variable parameters the
+analysis has to prove the enclosures valid. Once the parameters
+and input tables have been fixed, the comparisons of the
+endpoints are closed calculations.
+
+More explicitly, one may represent a real ball by a pair of
+dyadic endpoints and a complex ball by a rectangle. Addition
+and multiplication use the endpoint extrema and outward
+rounding, division first checks exclusion of zero. Exact
+algebraic nodes are isolated by sign changes of Legendre
+polynomials and bisection, and the weights are evaluated from
+the derivative formula. The nodes are simple by orthogonality,
+and division by the degree \(n\) polynomial proves exactness
+through degree \(2n-1\) for the \(n\)-node rule.
+For argument reduction in elementary functions use the series
+for \(\arctan\), for instance Machin's formula for \(\pi\).
+Reduce \(\exp\) to a bounded disk and sum its series until the
+next-term geometric tail is below the requested radius.
+For the real logarithm reduce by powers of two and use
+\(2\sum_{j\ge0}v^{2j+1}/(2j+1)\), \(v=(t-1)/(t+1)\),
+for \(1\le t\le2\). These computations and the precision
+increases for the strictly separated comparisons are available
+in first-order arithmetic. Ball inclusion is preserved at each
+operation by the interval inequalities.
+
+For fixed-point arithmetic with step \(2^{-104}\) all roundings
+in \cite[Appendix C]{Liu} are divisions with remainder.
+In the binary64 part, use the rounding rule of Appendix B there.
+For a nonzero rational \(u\) of normal size, select \(e\)
+by \(2^e\le |u|<2^{e+1}\). Round \(2^{52-e}|u|\) to the nearest
+integer with ties to even, restore the scale and sign, and
+use the minimum mesh \(2^{-1074}\) for subnormals.
+The test at a midpoint for a square root is a comparison of
+squares. A fused multiply-add rounds the exact sum of a product
+and the third argument just once. In particular the operation
+order is part of the calculation. The usual bound for \(m\)
+successive roundings, \(mu/(1-mu)\) with \(u=2^{-53}\) and
+\(mu<1\), follows by multiplication, using the separate
+absolute allowances for underflow in that appendix. Hence
+each rounding lemma there can be read as an induction on a
+finite arithmetic computation. Correctness of an operating
+system, compiler or general purpose floating point library is
+not a new axiom of the argument. A machine replay of a numerical
+lemma is evidence for its finite comparisons. It does not by
+itself establish the estimates on the analytic errors.
+
+\subsection{Unmarked terms}
+
+Set \(w_{ab}(y)=L_a(y)L_b(y)d_\rho(y)\one_{[0,Y]}(y)\) and
+\(\widetilde A_a(s)=\int_0^Y A_a(s+y)L_a(y)d_\rho(y)\,dy\)
+for \(A=f,u\). On each shell integrate, in the indicated order,
+\[
+ \sum_{a,b}\left(
+   f_af_b w_{ab}^{*34},\
+   68\widetilde f_a\widetilde u_b w_{ab}^{*33},\
+   34\widetilde f_a\widetilde f_b w_{ab}^{*33},\
+   34\widetilde u_a\widetilde u_b w_{ab}^{*33}\right).
+\]
+This is integration in the total, using convolution. The
+fourth component is \(I_\ell\).
+For the Fourier calculation of the two convolution powers use
+\(P_u=1.024\), \(z_\nu=64+2\pi\I\nu/P_u\), \(|\nu|\le2047\).
+The error in
+\(P_u^{-1}\sum_\nu e^{z_\nu s}\widehat w_{ab}(z_\nu)^K\)
+for \(K=33,34,\ 0\le s\le Y\) is at most
+\[
+  \frac{1100\cdot1.08^{33}}{e^{64P_u}-1}
+ +\frac{2e^{64Y}}{P_u}\frac{2047}{32}
+                  \left(\frac{1437P_u}{6.28\cdot2047}\right)^{33}
+   <1.01\cdot10^{-21}.
+\]
+Indeed the first term bounds all extra period translates by
+the supremum and integral bounds on \(w_{ab}\) of
+\cite[Lemma 3.2]{Liu}. The second follows by integrating the
+Fourier coefficient by parts with variation at most 1437.
+The upper bound can be checked by the exponential series.
+
+The remaining integration is the one in
+\cite[Lemmas 12.2--12.5]{Liu}. Split at shell walls, knots
+and translated knots where the analytic formula changes.
+Primitives of \(L_a d_\rho\) and \(yL_a d_\rho\) suffice for
+the erased profiles. Taylor remainder bounds on the stated
+disks are ordinary Cauchy estimates. On each final panel of
+length \(l\), use 18 nodes. For an analytic integrand bounded
+by \(M\) on a concentric disk with half-panel to radius ratio
+\(r<1\), the integrated error is at most
+\(2l M r^{36}/(1-r)\), by polynomial exactness and positivity.
+The error in the convolution estimate above is only a uniform
+bound. To incorporate it let \(\lambda_i\) be the Lagrange
+basis and \(\omega_i\) the normalized quadrature weights.
+Then \(\int\lambda_i^2=l\omega_i\). Integrating a residual
+against the interpolant of the other factor therefore changes
+each node value by at most the residual bound divided by
+\(\sqrt{\omega_i}\), less than \(10^{-20}\) since
+\(\omega_i>.0108\). The degree-17 approximation of the other
+factor and the analytic quadrature together cost less than
+\(10^{-15}l\), using \(r\le.0415\) in Lemma 12.5.
+
+The resulting intervals have denominator \(10^{25}\) per
+shell. Summing with multipliers \(1,1,q_\ell,\varpi_\ell\)
+and rounding outwards gives the following table from
+\cite[Proposition 12.6]{Liu}.
+\[
+\begin{array}{@{}lrr@{}}
+ \toprule
+ &10^{18}\,\text{lower endpoint}&10^{18}\,\text{upper endpoint}\\
+ \midrule
+ \|F\|^2 &999999664309127785&999999664309128360\\
+ 2\langle EF,EU\rangle&2094547830320567923&2094547830320568508\\
+ \|\sqrt q\,EF\|^2 &4050047471090948&4050047471091288\\
+ \|\sqrt\varpi\,EU\|^2 &1134989787143306103&1134989787143306791\\
+ \bottomrule
+\end{array}
+\]
+In particular \(10^{18}\mathcal P(F,U)\ge955507995706169844\).
+With \(U_\ell\) the fourth upper endpoint on shell \(\ell\)
+before summation, the price calculation gives
+\begin{align}
+ \sum_\ell d_\ell U_\ell
+   &\le .000133000692806734,\label{eq:rawcost}\\
+ \max_{\ell\le3189}34d_\ell(X'-(\ell-1)h)
+   &\le .012167617920776337.\label{eq:opcost}
+\end{align}
+These are the two separate inputs needed in \eqref{eq:alt}.
+
+\subsection{The five integrals on the deleted set}
+
+We spell out the probability calculation in \cite[\S13]{Liu}
+in terms of the finite measures of Section~\ref{sec:measures}.
+For \(0<v<\rho\) write \(r\) for the sum of parts at least
+\(v\) at a site of total \(y\). Let \(D_v\) be the probability
+of no part of size at least \(v\) before the cap at \(\rho\),
+and put
+\[
+   h_v(u)=\frac{\one_{[v,\rho]}(u)}{u},\qquad
+   H_v(r)=\sum_{j=1}^{\lfloor r/v\rfloor}\frac{h_v^{*j}(r)}{j!}
+\]
+with \(h_v(0)=0\). Up to endpoint conventions, the joint
+measure is
+\begin{equation}\label{eq:large}
+  \one_{0\le r\le y}\,D_v(y-r)\,dy
+                   \bigl(\delta_0(dr)+H_v(r)\,dr\bigr).
+\end{equation}
+Indeed select the \(j\) parts in \([v,\rho]\), in all orders
+and divided by \(j!\), and exclude any other part at least
+\(v\) by inclusion--exclusion. By \eqref{eq:factorial} the
+alternating factor is precisely \(D_v(y-\sum u_i)\). This proves
+\eqref{eq:large} directly, including \(j=0\). Multiplying by the
+total gives the recursions
+\[
+ yD_v(y)=\int_{(y-v)_+}^y D_v(t)\,dt,\qquad
+ rH_v(r)=\one_{[v,\rho]}(r)+(H_v*\one_{[v,\rho]})(r).
+\]
+The first follows also by conditioning on the first division.
+In particular \(D_v=1\) up to \(v\) and
+\(D_v'(y)=-D_v(y-v)/y\) above \(v\). This proves the convexity
+on \([v,\infty)\) used for the mesh bounds.
+
+For \(v=.007+.0015l,\ 0\le l\le27\), use mesh \(.00025\)
+and bin \(j=\lceil r/.0005\rceil\). Linear interpolation of
+the upper endpoint values for \(D_v\) bounds its integral on
+each mesh cell. The recurrence for \(H_v\) uses only previous
+cells. To bound a cell average for \(D_v(y-r)\), shift by
+the two endpoints of the \(r\)-cell and use the trapezoidal
+bound on each side of \(v\). This gives the finite majorants
+\(n^+_{l,j}\) of \cite[Definition-Lemma 13.8]{Liu}, rounded up
+at \(2^{-104}\). For the omitted site in \(S_F,S_U\) integrate
+the reciprocal weight in its total first. This gives the
+difference of logarithms divided by 33 in Definition-Lemma 13.9
+there, with the indicated upper choice on each of 474 intervals.
+
+For the first failing large cut the sum of the 34 bins belongs
+to the interval of integers specified in
+\cite[Definition-Lemma 13.5]{Liu}. For the actual configurations
+that sum is at most \(Y/.0005+34<608\). Test residues modulo
+1024, and periodize the exponentially weighted convolution in
+the total with period \(.64\) and weight \(e^{-18y}\).
+Both enlargements are upper bounds. For a fixed bin pattern and
+a translate in the total, first sum over both indices of the
+profile to restore the square, then apply nonnegativity.
+Applying positivity to individual mixed entries would be invalid.
+The resulting transform in \(\C[w]/(w^{1024}-1)\) is the
+polynomial with coefficient of \(w^j\)
+\[
+     \int_0^{.287}e^{-(18+2\pi\I\nu/.64)y}
+                        n^+_{l,j}(y)L_a(y)L_b(y)\,dy .
+\]
+Take power 34 for \(m_B,m_C,m_{BC}\), and power 33 with the
+additional omitted-site bounds for \(S_F,S_U\).
+Use frequencies \(0,\ldots,219\) with conjugates. The
+\(\ell^1\) estimates of \cite[Lemma 13.13]{Liu} separate
+the common initial interval for \(220\le\nu\le700\), then
+bound the transform by \(1550/(2\pi\nu/.64)\).
+The remaining tail at power \(j\ge33\) is bounded by a
+constant times \(700^{1-j}/(j-1)\). Thus there is no question
+of a conditional exchange of sums.
+
+For the smaller cuts put \(\sigma_r=.007(40/41)^r\),
+\(1\le r\le331\). A failure requires, for some omission \(k\)
+and some \(r\), that the remaining sum of parts below
+\(\sigma_r\) be less than \(123\sigma_r/80\), by the same
+Definition-Lemma 13.5. These sums are the total minus the
+retained parts in the finite configuration convention.
+If \(R_\sigma\) denotes such a sum at one site, then
+\[
+ \E_y\exp(-\kappa R_\sigma/\sigma)
+                  \le \max(e^{-\kappa y/\sigma},1/\kappa).
+\]
+For a proof scale to \(\sigma=1\), and condition on the first
+part. Writing \(a(y)\) for the expectation, this gives
+\(ya(y)=\int_0^y e^{-\kappa z\one_{z<1}}a(y-z)\,dz\).
+A supersolution is \(e^{-\kappa y}\) below one and
+\(\beta=(1-e^{-\kappa})/\kappa\) above. For \(y=1+w,\ 0\le w\le1\),
+split at \(w\) and 1. The first integral is at most \(w\beta\).
+The rest is
+\((1-w)e^{-\kappa(1+w)}+(1-e^{-\kappa w})/\kappa\),
+increasing to \(\beta\) by \(e^\kappa\ge1+\kappa\).
+For \(y\ge2\) the sum is
+\(\beta^2+(y-2)\beta+\beta\le y\beta\).
+For the positive part of the difference the resulting inequality
+is \(ye(y)\le\int_0^y e(t)\,dt\), and \(e=0\) below one.
+Dividing the primitive by \(y\) gives a nonincreasing function
+above one, proving the assertion. The expectation is given
+by finite integrals from \eqref{eq:factorial}, so the primitive
+calculation can equally be made piece by piece.
+
+Use the exponential bound with \(\kappa=13,14\), respectively,
+in \cite[Proposition 13.12]{Liu}. The positive matrix inequality
+\((b^tv)^2\le(b^tT^{-1}b)(v^tTv)\) leaves a supremum and a
+trace of products of one-site integrals. The former is bounded
+at the one-sided endpoints for the affine profiles by convexity
+and by Bernstein coefficients with the interpolation errors of
+\cite[Appendix C]{Liu} for the erased profiles.
+This appendix also gives the integer error bounds for the finite
+Fourier transforms. For example the inverse transform of a
+residue interval has \(\ell^1\) norm at most
+\(1+\sum_{j=1}^{512}1/j<9\) by the geometric sum. In bounding
+powers use
+\(|z^m-w^m|\le m|z-w|\max(|z|,|w|)^{m-1}\).
+The calculations in the directory
+\texttt{radical/mask34/tight}, with the quadrature and fixed-point
+errors included as in \cite[Proposition 13.15]{Liu}, give
+componentwise
+\begin{equation}\label{eq:five}
+  10^{11}(m_B,m_C,m_{BC},S_F,S_U)
+             <(273207,97232,228444,110175,8331).
+\end{equation}
+
+\subsection{The signed Fourier sum}
+
+We next interpret \cite[\S15 and Appendix B]{Liu}. For each
+multiset \(e\) of marked sites in Proposition~\ref{prop:probes}
+there are \(k=34-\#e\ge24\) unmarked ones. In the uncentered
+expansion, the numbers of nonzero coefficient vectors at the
+successive cardinalities \(0,\ldots,10\) are
+\[
+ 1,\ 35,\ 533,\ 3413,\ 8805,\ 9722,\ 5622,\ 1974,\ 434,\ 54,\ 3.
+\]
+Thus there are 30596 such vectors. They can be enumerated
+entirely in integers with a common denominator by the partial
+bijections of Section~\ref{sec:probes}. In particular equal
+multisets are collected before taking absolute values.
+
+Periodize \(e^{-34s}w_{ab}^{*k}(s)\) with period one. On the
+relevant support \(s\le Y\), the extra translates after
+multiplication by \(e^{34s}\) are
+\(\sum_{j\ge1}e^{-34j}w_{ab}^{*k}(s+j)\).
+Use \(z_\nu=34+2\pi\I\nu\) in this subsection.
+For marked totals \(y,y'\), the frequency in the difference
+variable is separated by transforming
+\[
+  I_{AD}(z,q)=\int_\R e^{zt}A(t+q/2)D(t-q/2)\,dt ,
+\]
+where \(A,D\) are the selected knot profiles. Their supports
+give \(|q|\le.2266005\) for this integral. The sum of differences
+at the marked sites is supported on \(|q|\le.426\).
+Thus period \(.768>.426+.2266005\) gives no extra translates
+in this variable. Put \(\omega=2\pi/.768\). The coefficient
+at \(m\) of the periodization is the product
+\[
+ \frac1{.768}
+   \int A(t)e^{(z/2+\I\omega m)t}\,dt
+   \int D(t)e^{(z/2-\I\omega m)t}\,dt.
+\]
+Each integral is a finite sum over the knots of
+\(e^{\lambda\tau_j}(J_j/\lambda+K_j/\lambda^2)\), where
+\(J_j\) is the value on the left minus that on the right and
+\(K_j\) is the slope on the right minus that on the left.
+The product is \(O_\nu((1+|m|)^{-2})\). The periodic function
+is continuous by translation in integral norm for piecewise
+linear functions. Consequently the series may be integrated
+against the finite marked measures, including their line parts.
+
+Let \(Z_\nu\) denote the resulting sum in \(m\), with the
+site transforms and coefficients of \cite[Construction 15.1]{Liu}.
+The unrestricted absolute tail in \(\nu\) is estimated
+\emph{before} expanding \(I_{AD}\) in \(m\). Indeed
+\(|\widehat w_{ab}(z_\nu)|^k=O((1+|\nu|)^{-24})\) by variation,
+and the integral in \(I_{AD}\) is absolutely bounded uniformly
+in the shift and frequency. Proposition 15.10 there gives
+\[
+ \left|D_0-\|F\|^2-\sum_{0\le\nu<192}
+                b_\nu\Re Z_\nu\right|\le4166011\cdot10^{-12},
+        \qquad b_\nu=2-\one_{\nu=0}.
+\]
+The two parts of the numerator are \(679067\) for extra
+translates and \(3486944\) for \(|\nu|\ge192\).
+For the former one uses the undamped periodization of
+\(w_{ab}^{*k}\) and the geometric tail in \(e^{-34}\).
+For the latter the signed integrals on the intervals between
+translated knots are bounded as in Lemmas 15.8--15.9 there.
+Up to 879 the background coefficients are enclosed by finite
+quadrature. Beyond this point the sum of inverse powers is
+majorized by the integral from 879. The tabulated singleton
+and band estimates, in integer multiples of \(10^{-12}\),
+are added in \texttt{hybrid/total34}.
+
+For \(0\le\nu<192\) the contribution at \(|m|<1536\) and that
+at \(|m|\ge1536\) are enclosed separately. We specify the
+finite meaning of this latter assertion, which includes an
+infinite progression sum.
+\begin{enumerate}
+\item At a marked site keep the atom in the difference variable
+separate. On the positive half-axis use 296 cells of width
+\(.001\), with reflection for the negative half. The degree
+27 Legendre approximation and the inner quadrature of order
+24 are treated in \cite[Lemmas B.1--B.2]{Liu}. The analytic
+error in total variation there is below \(2\cdot10^{-20}\)
+for the two halves together. The terms from degree 16 through
+27 are charged to the error when only 16 coefficients are
+retained. The calculation uses
+\(\int_0^1 P_j(2x-1)^2dx=1/(2j+1)\).
+This bounds the error for every Fourier frequency by the
+same variation. The packing of coefficients changes only
+their order. There are 28 atom records, 4500 density records
+and \(295026688\) complex entries for the 256 total frequencies
+stored. The bounds for products of site transforms are
+obtained by replacing one factor at a time and multiplying
+by bounds for the other factors, including all scale changes
+as in Lemmas B.3--B.4.
+\item For the high part put \(y=1536/m\). In each of the 768
+residue classes, integration by parts on a cell expresses the
+transforms of its polynomials as a polynomial in \(y\), with
+the phases at the cell endpoints constant on the class.
+Use degrees through eight with the explicit higher-order
+remainder of Lemma B.3. The other required quantities are
+sums over the class of the profile products times powers of
+\(y\). The knot formula reduces these to sums of
+\(e^{\I\omega m d\Delta\tau}y^j\), \(j\ge2\),
+where \(d\) is a knot index difference and
+\(\Delta\tau=.0021581\).
+Write \(m=768(n+b/768)\) in class \(b\), remove the finitely
+many unwanted terms and use the Fourier series in
+\cite[Definition-Lemma B.6]{Liu}. To justify the coefficient
+extraction there, take the Fourier coefficients on \([0,1]\)
+of
+\[
+           \frac{2\pi\I e^{2\pi\I(u-b/768)t}}
+                       {1-e^{2\pi\I(u-b/768)}} .
+\]
+They are \(1/(n+b/768-u)\). Remove the constant-mode pole for
+\(b=0\), then take coefficients of \(u^{j-1}\), \(j\ge2\).
+The series is absolutely convergent after this operation,
+and the endpoint values agree, since the original jump is
+independent of \(u\). Equivalently integrate on a small
+rational circle avoiding the other poles and sum the resulting
+series. This proves the required identities even at an integral
+phase. The sum of \(|y|^j\) on a class is at most six by the
+integral comparison. Thus the expansion of
+\((1-\alpha y^2)^{-2}\) in Lemma B.5 has a geometric tail with
+a linear factor. Truncating the inner powers at 48 costs at
+most \(1280R^{19}\) for starting power at most twelve and
+\(|\alpha|\le R\le.05\).
+\item In the contracted polynomial use the 7, 5 or 3 interpolation
+nodes according as \(\nu<30,\ 30\le\nu<72\), or \(\nu\ge72\).
+The interpolation error is bounded on \([-1,1]\) by parity
+and Bernstein coefficients through degree 19, collecting
+all coefficients of degree at least 20 in one absolute sum.
+This last operation is applied to polynomials with nonnegative
+coefficients, so degrees cannot move back below 20.
+Use the product, pruning and summation errors of
+\cite[Lemmas B.7--B.9]{Liu}. Pruning a term costs its absolute
+upper bound including the coefficient error. The estimates
+count the roundings on a path of the summation, including
+the additions over interpolation nodes. The small errors are
+added with positive sign on both parts of the computation.
+\end{enumerate}
+
+Write \(m_L,m_H\) for the two real centers at a frequency
+and \(s_L,s_H\) for the sums of the four and seven error
+columns, respectively. The result of the preceding calculations,
+in the notation of \cite[Propositions B.10--B.11]{Liu}, is
+\[
+ \big|\Re Z_\nu-m_L(\nu)-m_H(\nu)\big|
+     \le(1+10^{-6})(s_L(\nu)+s_H(\nu))+2\cdot10^{-18}.
+\]
+Consequently it suffices to add
+\(E_{192}=1.00001\sum_{\nu<192} b_\nu(s_L+s_H)+10^{-10}\)
+to the sum of the two centers with the same multiplicities.
+Here and in the following display the sum starts at zero.
+Parsing the decimal representations of the recorded rows by
+nearest binary64 and then summing as rationals gives
+\begin{align*}
+  10^{19}\sum_{\nu<192}b_\nu m_L(\nu)&\le -450389518329482132,\\
+  10^{19}\sum_{\nu<192}b_\nu m_H(\nu)&\le -7592317831449,\\
+  10^{19}E_{192}&\le 143941485867719 .
+\end{align*}
+The extra decimal place permits the three bounds to be added
+directly. Including the two tails and the bound on \(\|F\|^2\)
+gives
+\begin{equation}\label{eq:d0}
+                  10^{18}D_0\le954978513403983774 .
+\end{equation}
+Only the 192-frequency calculation is used in this proof.
+
+% ---- conclusion ----
+\section{Conclusion}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply \eqref{eq:five} in \eqref{eq:loss} and
+\eqref{eq:ordinary-delete}. Apply \eqref{eq:rawcost} and
+\eqref{eq:opcost} in \eqref{eq:alt}, using the same upper
+bound for \(m_C\). In units of \(10^{-18}\) the resulting
+upper bounds are
+\[
+ \begin{array}{@{}lr@{}}
+ \mathcal P(F,U)-\mathcal P(G,Z)&19679649802718\\
+ c_Bm_B+c_Cm_C+c_{BC}m_{BC}&302887000899400\\
+ \|\sqrt d\,EZ\|^2&135521313791279.
+ \end{array}
+\]
+For example, for the third bound put
+\[
+   a=.000133000692806734,\qquad
+   b=.012167617920776337\cdot .00000097232,\qquad
+   c=135521313791279\cdot10^{-18}.
+\]
+The two rational comparisons \(c-a-b\ge0\) and
+\((c-a-b)^2\ge4ab\) prove
+\((\sqrt a+\sqrt b)^2\le c\).
+The first bound is checked in the same way after subtracting
+the linear terms and dividing by two. Together with
+Proposition~\ref{prop:prime} and \eqref{eq:d0} this gives
+\begin{align*}
+ 10^{18}\liminf_{x\to\infty}[rH-D]_x
+ &\ge 955507995706169844 - 954978513403983774\\
+ &\quad{}-19679649802718-135521313791279\\
+ &\quad{}-302887000899400\\
+ &=71394337692673>0 .
+\end{align*}
+In particular take a positive rational error less than half
+this last margin in the original scale. There are only finitely
+many limiting estimates used in forming the comparison.
+Their eventual upper and lower inequalities, with the errors
+divided by the fixed coefficients and number of terms as needed,
+give an \(x_0\) such that \([rH-D]_x>0\) for every integer
+\(x\ge x_0\).
+
+Given \(b\), take \(x\ge\max(x_0,b+1)\). The finite sum has
+a positive summand with \(x<n<2x\). By Lemma~\ref{lem:maj}
+neither \(r(n)=0\) nor \(r(n)=1\) is possible. Take two of the
+prime translates \(p<p'\). Then \(b<p\) and \(p'-p\le156\).
+The least prime \(q\) in the nonempty interval \((p,p']\)
+exists by bounded search and is consecutive to \(p\).
+This proves \eqref{eq:goal} in \(\ACA\).
+As \eqref{eq:goal} is first order, the conservation argument
+of Section~\ref{sec:logic} completes the proof.
+\end{proof}
+
+% ---- references ----
+\begin{thebibliography}{99}
+
+\bibitem[A]{Gap}
+GPT-6.3 Astra, \emph{Prime gaps of at most 158}, manuscript for
+review, 2026, including Appendix D.
+\href{https://github.com/elliotglazer/prime-gaps/tree/0979dbe41a24a2de8b534b9238803fe2bbb59449/bounds/158}{Source at revision \texttt{0979dbe4}}.
+The earlier version cited by Liu is
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/83f91d43154ce9a1345bb659405bbb3d10f25568/prime-gaps}{revision \texttt{83f91d43}}.
+
+\bibitem[Da]{Davenport}
+H.~Davenport, \emph{Multiplicative number theory}, third ed.,
+revised by H.~L.~Montgomery, Graduate Texts in Mathematics 74,
+Springer, 2000.
+
+\bibitem[De]{Deligne}
+P.~Deligne, \emph{La conjecture de Weil. II},
+Publ. Math. IH\'ES \textbf{52} (1980), 137--252.
+\href{https://doi.org/10.1007/BF02684780}{doi.org/10.1007/BF02684780}.
+
+\bibitem[H1]{Lie}
+J.~E.~Humphreys, \emph{Introduction to Lie algebras and
+representation theory}, Graduate Texts in Mathematics 9,
+Springer, 1972.
+
+\bibitem[H2]{Humphreys}
+J.~E.~Humphreys, \emph{Linear algebraic groups},
+Graduate Texts in Mathematics 21, Springer, 1975.
+
+\bibitem[IK]{IK}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic number theory},
+American Mathematical Society Colloquium Publications 53,
+Providence, 2004.
+
+\bibitem[K1]{Katz}
+N.~M.~Katz, \emph{Gauss sums, Kloosterman sums, and monodromy
+groups}, Annals of Mathematics Studies 116, Princeton University
+Press, 1988. \href{https://web.math.princeton.edu/~nmk/Katz-GKM.pdf}{Author's copy}.
+
+\bibitem[K2]{KatzLectures}
+N.~M.~Katz, \emph{\(L\)-functions and monodromy, four lectures
+on Weil II}, Arizona Winter School, 2000.
+\href{https://swc-math.github.io/notes/files/00KatzN.pdf}{Lecture notes}.
+
+\bibitem[L]{Liu}
+J.~Liu, \emph{Infinitely many prime pairs with gap no larger
+than 156}, \href{https://jihaoliu.org/abs/2612.0029v6/}{liuxiv:2612.0029v6},
+15 December 2026.
+\href{https://jihaoliu.org/papers/prime-gaps-156-verification.zip}{Verification archive}.
+
+\bibitem[M1]{MilneJ}
+J.~S.~Milne, \emph{Jacobian varieties}, in \emph{Arithmetic
+geometry}, Springer, 1986, 167--212.
+\href{https://www.jmilne.org/math/xnotes/JVs.pdf}{Corrected text of 12 June 2021}.
+
+\bibitem[M2]{MilneA}
+J.~S.~Milne, \emph{Abelian varieties}, course notes, version 2.00,
+2008. \url{https://www.jmilne.org/math/CourseNotes/AV.pdf}.
+
+\bibitem[S]{SerreLF}
+J.-P.~Serre, \emph{Local fields}, Graduate Texts in Mathematics
+67, Springer, 1979.
+
+\bibitem[St]{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+Tags \href{https://stacks.math.columbia.edu/tag/03U1}{03U1},
+\href{https://stacks.math.columbia.edu/tag/03UF}{03UF},
+\href{https://stacks.math.columbia.edu/tag/0BQC}{0BQC}.
+
+\bibitem[Y]{Young}
+M.~P.~Young, \emph{The large sieve for self-dual Eisenstein
+series of varying levels}, Acta Arith. \textbf{214} (2024), 39--88.
+\href{https://doi.org/10.4064/aa230213-1-1}{doi.org/10.4064/aa230213-1-1}.
+
+\end{thebibliography}
+\end{document}

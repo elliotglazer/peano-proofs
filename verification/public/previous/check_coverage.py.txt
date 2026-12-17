@@ -1,0 +1,185 @@
+"""Check article and note coverage. Run from this release with Python 3.11+."""
+from pathlib import Path
+from collections import Counter
+from hashlib import sha256
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+V = ROOT / "verification"
+H = ROOT / "research/history"
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def read(f):
+    return f.read_text(encoding="utf8")
+
+
+def digest(f):
+    return sha256(f.read_bytes()).hexdigest()
+
+
+def names(folder, pattern):
+    return {f.relative_to(ROOT).as_posix() for f in (ROOT / folder).rglob(pattern)
+            if f.is_file() and not f.is_symlink()}
+
+
+def once(recorded, actual):
+    require(len(recorded) == len(set(recorded)), "duplicate")
+    require(set(recorded) == actual, "uncovered or absent")
+
+
+def article_rows():
+    t = read(V / "papers.md")
+    section = "\n".join(t.split("## " + h + "\n", 1)[1].split("\n## ", 1)[0]
+                         for h in ("Articles", "Earlier editions retained for comparison"))
+    return [s for s in section.splitlines() if s.startswith("| [")]
+
+
+def note_rows():
+    section = read(V / "origins.md").split("## Source register\n", 1)[1].split("\n## ", 1)[0]
+    return [s for s in section.splitlines() if s.startswith("| [")]
+
+
+def links(s):
+    return re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", s)
+
+
+def check_ledger(path):
+    require(re.fullmatch(r"[a-z0-9-]+\.md", path) and (V / path).is_file()
+            and read(V / path).strip(), "application record " + path)
+
+
+def rows(article, note):
+    listed = []
+    pages = 0
+    for s in article:
+        fields = s[1:-1].split("|")
+        require(len(fields) == 4 and fields[0].strip().startswith("["), "article row")
+        pdf, tex, *ledgers = links(s)
+        require(pdf.startswith("../releases/") and pdf.endswith(".pdf")
+                and tex == pdf[:-4] + ".tex", "article pair")
+        require(ledgers, "no ledger")
+        for q in ledgers:
+            check_ledger(q)
+        count = int(fields[2])
+        require(count > 0, "page count")
+        pages += count
+        listed.extend((pdf[3:], tex[3:]))
+    actual = names("releases", "*.tex") | names("releases", "*.pdf")
+    once(listed, actual)
+    for p in listed:
+        f = ROOT / p
+        if p.endswith(".tex"):
+            t = read(f)
+            require(r"\title" in t and r"\begin{document}" in t
+                    and r"\end{document}" in t, "missing paper " + p)
+        else:
+            b = f.read_bytes()
+            require(b.startswith(b"%PDF-") and b.rstrip().endswith(b"%%EOF"), "invalid PDF")
+    recorded = []
+    for s in note:
+        source, *rest = links(s)
+        require(source.startswith("../research/"), "note path")
+        recorded.append(source[3:])
+        n = 0
+        for q in rest:
+            if q.startswith("../") and q.endswith(".pdf"):
+                require(q[3:] in actual, "article missing")
+                n += 1
+            else:
+                check_ledger(q)
+        require(n > 0 and len(rest) == 2*n, "note applications")
+    all_notes = {p for p in names("research", "*.md") if not p.startswith("research/history/")}
+    # The seven Smith–Toda audits are working material.
+    pending = read(V / "origins.md").split("## Work in progress\n", 1)[1].split("\n## ", 1)[0]
+    drafts = [p[3:] for line in pending.splitlines() if line.startswith("* [") for p in links(line)]
+    once(drafts, {
+        "research/308-audit-common-graded-attachment-roof-2026-12-17.md",
+        "research/308-audit-euler-cone-restriction-2026-12-17.md",
+        "research/308-audit-finite-cube-null-and-lift-2026-12-17.md",
+        "research/308-audit-odd-complement-and-cone-composition-2026-12-17.md",
+        "research/308-audit-path-fiber-prism-2026-12-17.md",
+        "research/308-audit-whole-positive-block-lifting-2026-12-17.md",
+        "research/308-audit-whole-pullback-triple-2026-12-17.md",
+    })
+    once(recorded + drafts, all_notes)
+    return actual, all_notes - set(drafts), pages
+
+
+def reject(reason, call):
+    try:
+        call()
+    except ValueError as error:
+        if str(error) == reason:
+            return
+        raise
+    raise ValueError("accepted altered input")
+
+
+article = article_rows()
+note = note_rows()
+actual, notes, pages = rows(article, note)
+reject("duplicate", lambda: once(["a", "a"], {"a"}))
+reject("uncovered or absent", lambda: once(["a"], {"a", "b"}))
+reject("article pair", lambda: rows([article[0].replace(".tex)", ".texX)")], note))
+reject("no ledger", lambda: rows(["|".join(article[0].split("|")[:4]) + "| |"], note))
+print(len(article), "articles,", pages, "pages,", len(note), "research documents.")
+print("Rejected duplicate, unrecorded file, mismatched source and missing ledger.")
+
+# The previous coverage check, with its full chain of earlier editions,
+# is also replayed on the restored tree by check_density_history.py.
+from check_density_history import RETIRED, RECORD, EXPECTED, old_bytes
+require(digest(ROOT/RECORD) == EXPECTED, 'prior inventory')
+prior = json.loads(read(ROOT/RECORD))['files']
+before = {p for p in prior if p.startswith('releases/') and p.endswith(('.tex','.pdf'))}
+added = {'releases/v1.39.0/density.'+ext for ext in ('tex','pdf')}
+require(len(before)==182 and before-actual==set(RETIRED) and actual-before==added,
+        'release delta')
+require(all(sha256(old_bytes(p)).hexdigest() == prior[p] for p in before), 'archived bytes')
+evidence = {k for k in prior if k.startswith('verification/evidence/')}
+require(len(evidence) == 40 and
+        all(digest(ROOT / k) == prior[k] for k in evidence), 'prior evidence')
+print('R43 compared with v1.35.0. 86 pairs unchanged, five retired, one new.')
+print('Verified all 41 earlier evidence records.')
+follow = read(V / "origins.md").split("## Smith–Toda follow-up", 1)[1]
+entries = [links(x) for x in follow.splitlines() if x.startswith("| [")]
+require(len(entries) == 32, "follow-up inventory")
+for path, paper, target in entries:
+    require(path == "../research/308-followup-2026-12-14.md" and paper[3:] in actual,
+            "follow-up link")
+    check_ledger(target)
+require((len(actual), pages, len(notes)) == (174, 4272, 1394), "edition totals")
+print("32 contributions in the Smith-Toda follow-up document.")
+
+# The digest next to an earlier review belongs to the text that was read.
+# Compare the actual archived bytes, even when a later article has the same name.
+integration = read(V / "integration.md")
+review_map, versions = integration.split("## Versions checked\n", 1)
+review_files = names("verification", "stfinal-*.md") | names("verification", "stlast-*.md")
+review_refs = {"verification/" + p for p in links(review_map)
+               if p.startswith(("stfinal-", "stlast-"))}
+require(len(review_files) == 10 and review_files == review_refs, "review map")
+archive = names("verification/assemblies", "*.txt")
+final_texts = {"releases/v1.0.0/308.tex", "releases/v1.0.0/314.tex",
+               "releases/v1.22.0/lens.tex", "releases/v1.22.0/rectification.tex"}
+require(len(archive) == 14 and final_texts <= actual, "assembly coverage")
+pairs = re.findall(r"\]\(([^)]+)\) \| \x60([0-9a-f]{64})\x60 \|", versions)
+records = [(p[3:] if p.startswith("../") else "verification/" + p, h) for p, h in pairs]
+once([p for p, _ in records], archive | final_texts)
+
+
+def check_text(p, h):
+    require(digest(ROOT / p) == h, "assembly digest")
+
+
+for path, sha in records:
+    check_text(path, sha)
+path, sha = records[0]
+bad = ("1" if sha[0] == "0" else "0") + sha[1:]
+reject("assembly digest", lambda: check_text(path, bad))
+print("10 review notes, 14 working texts and 4 final sources. Rejected a changed digest.")

@@ -1,0 +1,221 @@
+\section{Learning pair phases from a set of sites}\label{ps:learn}
+
+The following argument will allow arbitrary negative averages and
+any fixed size divisor. We use $\rho_m(F)$ as in
+Corollary~\ref{ps:decode}, now also for real $|F|\le1$.
+A phase on each pair may have order greater than two. To test
+against such phases, we use some sites to choose a basis for
+the remaining pair bits. The freedom to make these choices
+has to be charged when we turn the test into a polynomial.
+
+\begin{lemma}\label{ps:learn-lemma}
+Let $k\ge8$, $a=\lfloor k/2\rfloor$, $b=k-a$, and let
+$\mathcal D_k$ be a nonempty permutation-invariant list of at most
+$2^{Ck}$ arrays on the unordered pairs taking values in a common
+palette of $q$ unit complex numbers, where $C\ge1$.
+Suppose the disk entries $z_e$ on these pairs
+satisfy, for some $w\in\mathcal D_k$,
+\begin{equation}\label{ps:dist}
+              \sum_e\big(|w_e-z_e|^2+1-|z_e|\big)\le Ck.
+\end{equation}
+Choose $a$ sites uniformly as anchors, leaving $b$ test sites.
+On every pair $e$ touching an anchor, choose $\xi_e$ uniformly
+from $\{1,-\mathrm i\}$ and read a sign $\sigma_e$ of mean
+$\Rea(\xi_e z_e)/2$, independently over these pairs.
+There is a rule depending only on $k,\mathcal D_k$ which predicts
+a palette entry $u_e$ at each test pair $e$ from the readings on
+the anchors and their pairs to its two endpoints, using also
+the choices of $\xi$ and fresh finite randomization.
+Given these data and predictions, read independent signs
+of means $\Rea(\bar u_e z_e)$ on the test pairs. The expected
+number of negative test signs is at most $512Ck$.
+The rule is unchanged if additional test sites are present.
+\end{lemma}
+
+\begin{proof}
+Use observations $W_e=4\overline{\xi_e}\sigma_e$, so
+$\E W_e=z_e$ and $|W_e|=4$. To predict at $e$, use just the
+$a+2$ sites consisting of the anchors and the endpoints of $e$.
+Choose a separate uniform random order on the pairs of these
+sites for this prediction. Predict from the observations preceding
+$e$. Every one of those observations is available.
+
+Here is the prediction rule for the whole order, first imagining
+that the observations are generated on all pairs of these sites.
+Use as candidates the restrictions of the dictionary to $a+2$
+sites. Permutation invariance makes this list independent of the
+ordering of those sites. Start with equal weights on the distinct
+candidates. At the current pair let $v$ denote the candidate entry
+and $m$ the weighted mean of all entries. After seeing $W$,
+multiply the weight of each candidate by
+\[
+              1+x,\qquad
+ x=\tfrac1{100}\Rea\big((v-m)\overline{(W-m)}\big).
+\]
+The weights continue to sum to one and are nonnegative since
+$|x|\le1/10$. For any candidate the product of its multipliers
+is at most $2^{Ck}$. Using $\log(1+x)\ge x-x^2$ on this range
+and $x^2\le |v-m|^2/400$, we obtain
+\[
+ \sum \big(|W-m|^2-|W-v|^2\big)
+ \le \sum \big(200x-\tfrac12|v-m|^2\big)
+ \le 200Ck .
+\]
+Indeed $200x=|W-m|^2-|W-v|^2+|v-m|^2$.
+At each step $m$ is independent of the current observation,
+conditional on the order. On taking expectations the common
+variance cancels. Taking the candidate from \eqref{ps:dist},
+we get
+\[
+              \E\sum |z-m|^2\le201Ck .
+\]
+Predict a nearest palette entry $u$ to $m$, with ties resolved
+by first occurrence. Then
+$|u-z|^2\le8|m-z|^2+2|v-z|^2$, giving
+$\E\sum |u-z|^2\le1610Ck$.
+
+Now take a uniform test pair, as well as the uniform anchors.
+Conditional on their union of $a+2$ sites the test pair is
+uniform among all pairs there. Its prediction is exactly the
+prediction at its step in this experiment, since all the other
+pairs touch an anchor. Thus the expected squared error there is
+at most $1610Ck/\binom{a+2}2$. Multiplying by $\binom b2$ costs
+at most the denominator. A negative sign has probability
+\[
+        (1-\Rea(\bar u z))/2=(|u-z|^2+1-|z|^2)/4 .
+\]
+Now $1-|z|^2\le2(1-|z|)$, so \eqref{ps:dist} gives the
+claimed bound. Each prediction uses a separate order on just
+the anchors and the two endpoints, which proves also the
+assertion about additional sites.
+\end{proof}
+
+\subsection{The measurement on the entire cube}
+
+Fix a rational $0<\delta<1$ and take
+\[
+       H=\lceil512C/\delta\rceil,\qquad T=\lceil256H/\delta\rceil ,
+       \qquad k=\max\{i:2^{2i}\le n\}.
+\]
+For sufficiently large $n$ apply the protocol of
+Lemma~\ref{ps:learn-lemma} to a uniform injection of $k$ sites.
+Use the two anchor and test readings as a family
+\eqref{pc:frame}. Given the random choices, the two effects at
+an anchor pair are $\frac12 B(\sigma\xi/2)$ and at a test
+pair they are $\frac12 B(\sigma\bar u)$, indexed by
+$\sigma\in\{1,-1\}$. All anchor pairs are read first.
+Singletons are ignored, using the identity there.
+Each choice of effects sums to the identity over the sign.
+Summing from the last visit back proves \eqref{pc:frame},
+including for the choices depending on the earlier signs.
+In the disk model \eqref{pc:frames} these are precisely
+the conditional sign laws in the lemma.
+
+Call the test successful when at most $Hk$ test signs are negative.
+For real $|F|\le1$ write $P(F)$ for the mass of success in
+$\omega_k^\lambda$ of Theorem~\ref{pc:measurement} for the kernel
+$F(x)F(y)$, averaged over the protocol choices. The total mass
+is $\E F^2$, which need not be one.
+
+\begin{lemma}\label{ps:project}
+Set $N=\lceil8/\delta\rceil$. For all sufficiently large $n$
+depending only on $q,C,\delta$, and all integers
+$m\ge N^6(T+4)n^2/k$, we have
+\[
+                         P(F)\le\rho_m(F)+4\delta.
+\]
+\end{lemma}
+
+\begin{proof}
+We use the ordinary complex inner product for uniform measure
+on the full cube. Inserting the effects on the chosen bits
+and the identity elsewhere gives the masses as quadratic
+forms on $F$. In fact identity on a bit identifies its two
+arguments and averages their common value. This agrees with
+the physical common exterior in $K_k$. The function $F$ is
+real, so the entry convention in $\omega_k^\lambda$ agrees
+with these quadratic forms.
+
+Choose the $a$ anchors uniformly among all $n$ sites. Make the
+same measurements on \emph{all} pairs touching them and then
+on every remaining pair, using the same list for $a+2$ sites
+and a fresh order for each prediction. Select a uniform $b$-set
+from the $n-a$ test sites and count the negative signs on its
+pairs. The mass of seeing at most $Hk$ negatives there is still
+$P(F)$. Indeed sum first over the signs on unused test pairs.
+The retained predictions are independent of the unused anchor
+readings in the sense that their formulas do not involve those
+readings. Summing over the latter gives identities there as well.
+The retained sites and their partition have the required law.
+
+On a fixed full outcome let $r$ be the number of negative test
+pairs. The count $X$ on the uniform $b$-set has
+\[
+ \E X=r\,\frac{b(b-1)}{(n-a)(n-a-1)}\ge \frac{rk^2}{8n^2},
+       \qquad \Var X\le3k\,\E X .
+\]
+For the variance, disjoint pairs have nonpositive covariance
+and, given one pair present, the expected number of other
+present pairs sharing an endpoint is at most $2(b-2)$.
+If $r>Tn^2/k$ then $\E X>Tk/8\ge2Hk$.
+The probability of local success is at most
+$4\Var X/(\E X)^2\le96/T\le\delta$.
+Consequently $P(F)$ is at most $\delta$ plus the mass of
+$r\le Tn^2/k$. Fix the choices of anchors, of the $\xi$ and
+of all orders so that this latter mass is at least its average.
+These choices are now fixed for \emph{all} paths of signs.
+Let $A$ be the sum of the tensor effects for the retained paths.
+Thus $0\le A\le\mathrm{Id}$ and
+\begin{equation}\label{ps:proj}
+                 P(F)\le\delta+\langle F,AF\rangle .
+\end{equation}
+
+For each anchor outcome, the remaining predictions form a
+fixed array $u$ on the test pairs. There are at most $2^{an}$
+such arrays. On a test bit, $B(\sigma\bar u)/2$ has range
+spanned by $(1,\sigma u)$. Thus the range of $A$ is contained
+in the span of
+\begin{equation}\label{ps:span}
+           f(x_{\rm other})\,\chi_D(x)\prod_{e}u_e^{x_e},
+          \qquad |D|\le Tn^2/k ,
+\end{equation}
+where $e$ runs over test pairs, $D$ records negative test
+signs, and $f$ is arbitrary on the other bits.
+For a fixed array $u$, write the product as
+$\prod_{i=1}^q v_i^{S_{u,i}}$, where $v_i$ are the palette
+entries and $S_{u,i}$ is the sum of test bits with predicted
+entry $i$. For each $u,i$, outside probability
+$2\exp(-n^2/(2q^2 k^2))$ one has
+$|S_{u,i}-\E S_{u,i}|\le n^2/(qk)$. This is the exponential bound
+from \cite[Lemma pr:net]{R38} applied to independent summands
+of range at most one, using at most $n^2$ summands.
+The union of at most $q2^{an}$ exceptional sets has probability
+at most $\delta$ for large $n$, since $a\le k$ and $k^3/n\to0$.
+
+Off this \emph{common} set interpolate $t\mapsto v_i^t$ on the
+at most $2n^2/(qk)+1$ consecutive integers in the indicated
+interval for each $u,i$ and substitute $S_{u,i}(x)$.
+The product has degree at most
+$q\lfloor 2n^2/(qk)\rfloor\le\lfloor 2n^2/k\rfloor$.
+Also $\chi_D$ has degree at most $|D|$, and the arbitrary
+factor has degree at most $an+n\le n^2/k$ for large $n$.
+Reduce all polynomials to multilinear form. Every vector in
+the range thus agrees off the common set with a complex
+polynomial of degree at most
+$B_0=\lfloor(T+4)n^2/k\rfloor$.
+
+Let $G$ be the real orthogonal projection of $F$ onto the
+space of real functions agreeing there with polynomials of
+degree at most $B_0$. This is the span of the indicated
+monomials and the point indicators of the common exceptional
+set. Its complexification contains the range of $A$. Thus
+$\langle F,AF\rangle=\langle G,AG\rangle\le\E G^2$.
+By \cite[Lemma pt:truncate]{R38} with this projection,
+polynomial degree $B_0$, parameter $N$ and exception probability
+at most $\delta$, we have
+\[
+                  \E G^2\le\rho_m(F)+8/N+2\delta .
+\]
+Here only $N^6 B_0\le m$ is needed for the degree comparison.
+Together with \eqref{ps:proj} this proves the lemma.
+\end{proof}

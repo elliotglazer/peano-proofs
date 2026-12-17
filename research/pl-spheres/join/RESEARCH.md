@@ -1,0 +1,21 @@
+# Assembling the uniform PL paper
+
+**PL-JN1 · Input boundary.** Four independently saved groups of chapters enter the [assembler](assemble.py). The low-dimensional paper [A4](../low/drafts/a4/SHA256SUMS) supplies common predicates, low cases, width and the flow argument. [Core 04](../core/drafts/04/SHA256SUMS) gives the supporting analytic results and smooth to PL comparisons. The [H3 contribution](../high/SHA256SUMS) supplies moves, disks, handles and the filling criterion. Its first two common source files must agree with A4. The [F4 contribution](../high/five-work/SHA256SUMS) supplies dimension five. The source checker reads a single list of sections. It tests the frozen hashes before applying the [specific local edits](revisions.py). Its map identifies both input and output bytes. The maps and the article are generated separately.
+
+A common statement matters here. The variable $d$ is quantified once. The universal statements on links in the positive input and the quantified traces in the conclusion must use the very same ambient move test. Converting PL equivalence into such a trace has to be uniform even at the links of the manifold used for the six-dimensional argument. We place that conversion before the low cases and use it also in the high cases. This allows the final inference to be the short [arithmetic disjunction](end.tex). The papers produced during development do not individually prove that disjunction.
+
+**PL-JN2 · First joined edition.** [J1](drafts/01/SHA256SUMS), digest `b152c38188115f665ff4cf5a40b3fae2b1c65f93c04c2bf8454acfdd9ea98260`, is the first complete [source](drafts/01/pl-spheres.tex), [map](drafts/01/pl-spheres.tsv) and [rendering](drafts/01/pl-spheres.pdf). It already corrects the slab diameter, derivative order, completeness at time zero, dimension of the compact-image test and fixed-comparison scope. It merges the bibliographies, replacing the auxiliary reference convention used in a shorter development paper. The retained [J1 revisions](drafts/01/revisions.py) show the exact changes against the chapters.
+
+**PL-JN3 · Final joined edition.** [J2](drafts/02/SHA256SUMS), digest `9804a1ec6c6992c32c675fed4cdb470467088fb9ba0f03d0a4ccd701111665dc`, is the second complete [source](drafts/02/pl-spheres.tex), [map](drafts/02/pl-spheres.tsv) and [rendering](drafts/02/pl-spheres.pdf). It adds the full-product qualification to propagation of completeness. This statement is needed only on whole earlier slices. Local estimates on shorter domains do not infer global completeness there. The abstract now specifies the zero-dimensional exception to the homology and link tests and identifies which object is framed. The middle surgeries leave the oriented filling required by the product argument. Their framings need not extend. See [the joined findings](../FINDINGS.md) and [review of both maps and the final applications](../width-review/assembly/RESEARCH.md). No earlier scoped check has been relabeled as a review of all of J2.
+
+**PL-JN4 · Attribution.** The [additional citations](methods.tex) locate DeTurck's change of gauge, Kotschwar's difference-energy method, Shi's local estimates and the height method in Hatcher's three-manifold notes. See the [core ledger](../core/VERIFICATION.md) and [sources for the lower chapters](../low/SOURCES.md). These are credits for techniques. The estimates, convergence on the stated domains and separation argument used here are in the article. In particular the preprint and notes are not external theorem premises. The [source table](../../../verification/r33/print/sources.tsv) distinguishes the printed external theorem references from method credits and project arguments.
+
+**PL-JN5 · Reproduction.** In this directory run
+
+~~~sh
+python3 -B assemble.py --verify ../../../releases/v1.29.0/pl-spheres.tex
+python3 -B assemble.py --map | cmp - drafts/02/pl-spheres.tsv
+~~~
+
+The assembly is deterministic. No external articles are fetched or read by it. For an earlier edition use the frozen driver, edits and four local chapters of that edition in an independent copy of this directory, retaining the same sibling inputs. The exact J1 and J2 files are included without requiring that historical rebuild. For the final rendering and diagnostic controls see the [reproduction guide](../../../verification/r33/README.md).
+

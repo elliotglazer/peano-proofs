@@ -1,0 +1,9 @@
+# Scope of the three-exponential investigation
+
+The target is the universal first-order PA sentence specified in [the table](README.md), with integer towers, unrestricted $N\ge2$ and input given by a positive coprime triple. The exponent of the radical is $N/(N-1)$ before clearing denominators. This is an attempt to lower the number of exponentiations. The constants $2100$ and $4000$ are sufficient for the two conditional reductions. There is no optimization claim.
+
+* The [basic assumption](attempt/arrays/modules/target.tex) and the [branch assumption](attempt/arrays/branch/target.tex) are **open**, different mathematical assertions. Both range over finite data, with a polynomial certificate at each place of an unbounded arithmetic family of split primes. The [finite alternative](attempt/arrays/modules/finite.tex) supplies different quantifiers and has no finite-price transfer in this record.
+* The [cyclotomic argument](attempt/arrays/checks/cyclotomic.tex) constructs a family under a hypothetical counterexample. It supplies no new unconditional bound. The [kernel assertion](audit/ordinary.md) gives a sufficient condition that the [new lower bound](attempt/arrays/cyclotomic/projection.tex) rules out on the specified full family.
+* The [four-level source](four/abc4.tex) is a prior working proof. It includes its use of the earlier Peano tensor comparison and all its new quantitative estimates. The [source map](RESEARCH.md) specifies the earlier dependencies. No theorem of an unpublished outside manuscript or software execution is used as a PA axiom.
+
+The intended audience is the Peano research group. The source, PDF, reviews, controls and original development notes belong on the private research branch. The work has no release status. The existing release history, default branch and source manuscripts remain unchanged.

@@ -1,0 +1,24 @@
+# HJ-A research guide
+
+17 December 2026. See [PROJECT.md](PROJECT.md) for the goal, scope and exact source pins. The [inventory](LEDGER.md) and [objections](FINDINGS.md) identify supported conclusions and alternatives. [Author checks](checks/author.md) and [interfaces](checks/interfaces.md) give the verification reasoning. The records in this directory support the binary-square investigation following Peano handoff 897c9959. They make no separate release claim.
+
+## Reading order
+
+1. [Starting reduction](notes/route.md). Orthogonality on disjoint sets gives a chart at a common exterior. The support-size example explains why extracting one bounded-degree phase from a dictionary by dimension alone fails. The extra loop changes the degree convention.
+2. [A pointwise patch](flat.tex). For a single input with a quadratic state on a bounded-index coset, a finite Ramsey argument makes simultaneous restrictions constant. The reciprocal of the number of available patches could change during edits. This was the first missing selection argument.
+3. [An exact boundary obstruction](saturation.tex). At the special elliptic two-point Gram, Fourier support and idempotence rule out the table. This independent alternative is about that boundary law. It does not handle arbitrary positive densities. Its premise is the indicated Gram on all binary symmetric words, with a common random table.
+4. [Weyl restriction on additive matrices](weyl.tex). For the first solution of the weighting issue, see [mixed Weyl calculation](waves.tex), [selection by rank gaps](generic.tex), [the edit of a pure state](selection.tex), and [comparison with the original wave](application.tex). The homogeneous setting makes a uniform random column matrix available. Its proof of the joint update, including a nonsymmetric table paired with its transpose, led to a method for the binary problem.
+5. [Sparse obstruction](notes/sparse.md) and [the binary design](notes/binary-design.md). Bounded character moments alone allow sparse exceptions which survive after fixing a marked coordinate. The alternative uses the actual binary distribution conditioned on the selected pattern.
+6. [Binary paper](bernoulli.tex). The [shared Weyl argument](b-waves.tex) keeps the mixed-state proof of the additive paper. Read the [finite hypotheses](b-statement.tex), [conditional sampling and row tests](b-law.tex), [frequencies](b-frequency.tex), [orbit comparison](b-invariance.tex), [deterministic wave](b-ray.tex), [random exterior](b-mixture.tex) and [uniform finite search](b-arithmetic.tex). The labels, probabilities and ordering of tolerances in this proof differ from the additive argument. It allows an arbitrary quadratic refinement and no assumption of identically distributed auxiliary labels. This is the version for binary separation.
+
+## Development record
+
+All TeX proof modules and mathematical notes here were produced for this investigation. [Source applications](checks/sources.md) distinguish reconstruction from the proposed preprints. The new sparse obstruction is an edited mathematical extract of the working argument. The binary design is an explanatory research note accompanying the actual modules. No recollection is presented as an independent external theorem.
+
+Older integrated driver and module copies are preserved exactly. Each named manifest is relative to its own folder. See [additive 01](drafts/weyl-01/SHA256SUMS), [02](drafts/weyl-02/SHA256SUMS), [03](drafts/weyl-03/SHA256SUMS) and [binary 01](drafts/bernoulli-01/SHA256SUMS), [02](drafts/bernoulli-02/SHA256SUMS), [03](drafts/bernoulli-03/SHA256SUMS), [04](drafts/bernoulli-04/SHA256SUMS). Use each driver with the files in its own directory. The initial binary drafts refer to the common proof in the additive manuscript. The current binary driver incorporates it directly. The [first inventory](drafts/inventory-01/SHA256SUMS) is a snapshot of the introductory documents, with historical relative links interpreted from this directory. Build output for interim versions is not a mathematical receipt.
+
+For a continuation to all densities, the needed interfaces include extraction of a nonzero detectable wave, separation from every lower-order orbit test and analysis of residual waves whose Weyl fourth moments vanish. The [interface checks](checks/interfaces.md) identify the changes needed for probability laws over exteriors. A test of the remaining atomless or conditional-atom cases must preserve the common exterior and permit arbitrarily small balance tolerance after the final number of blocks. The existence of a single phase inverse for arbitrary families is separate.
+
+## Reproduction
+
+See [build and versions](checks/build.md) for commands, scope and tools. Use [SHA256SUMS](SHA256SUMS) to compare files. The preprints and their text extractions are excluded. No private transcripts or user records are used as mathematical evidence.

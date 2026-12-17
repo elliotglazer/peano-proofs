@@ -1,0 +1,63 @@
+% ---- finite ----
+\section{An elementary cover of the finite range}\label{tg:cover}
+
+\begin{lemma}\label{tg:finite}
+Every odd integer from $7$ through $2^{28}-1$ is a sum of three
+primes. This finite assertion has a proof in $\IS$.
+\end{lemma}
+\begin{proof}
+Set $X=2^{28}-1$, $W=15120$, $B=16W=241920$, $H=240240$.
+All the calculations use one prime table and shifts in two
+directions.
+
+Number the bits of a word $P$ from zero, starting with the
+least significant. From $2^{8192}-2$ clear positions
+$(d^2-1)/2+kd$, $k\ge0$, within the word for each odd
+$d$ from $3$ through $127$. This strikes the odd multiples of
+$d$ from $d^2$ onward. Every composite has a divisor from
+two through its square root. Thus bit $j$ remains precisely
+when $2j+1$ is prime. There are $1899$ set bits.
+Let $M$ be the product of these odd primes, through
+$\lfloor\sqrt X\rfloor=16383$, and $A$ the product of the
+$93$ of them through $\lfloor\sqrt B\rfloor=491$.
+
+For even sums through $W$, take the union of $P$ shifted left
+by $(p-1)/2$ for each odd prime $p$ through $173$. These $39$
+shifts contain all positions $k=2,\ldots,7559$. A set bit
+there gives $2k+2=p+(2(k-(p-1)/2)+1)$ with both terms prime.
+Include $4=2+2$.
+
+For $1\le i\le15$ use the identity
+\[
+       iW+2k=(iW-a)+(2k+a),\qquad 1\le k\le7560 .
+\]
+Start each row with the empty word. Try the $136$ positive
+offsets $a\le593$ coprime to $W$ in increasing order. The
+odd number $iW-a$ exceeds $491$ and is prime exactly when
+its gcd with $A$ is one. On success take the union with $P$
+shifted \emph{right} by $(a+1)/2$. Its bit $k-1$ tests $2k+a$,
+which is at most $15713$. Stop when the low $7560$ bits are
+all set. The last offsets in order are
+\[
+ 527,389,521,391,431,481,451,319,509,503,541,593,557,503,517.
+\]
+This takes $1660$ gcds and $628$ shifts, extending the even
+interval through $B$.
+
+For $1\le i\le1117$ try $iH+a$ at the $22$ positive offsets
+$a\le103$ coprime to $H$, increasingly, stopping at the
+first gcd one with $M$. Each row succeeds, in $3992$ trials
+altogether. The candidates are odd and between $16383$ and
+$X=1117H+87375$, so the selected entries are prime.
+Prepend three. Successive gaps are at most $H+102\le B-2$.
+The final remainder lies in $[87375-103,87375-1]$. Thus
+translating the even interval by these primes covers all
+required odd integers from seven through $X$.
+
+The closed evaluations use bounded loops, multiplication,
+division and the Euclidean algorithm. For example read bit
+$k$ by division by $2^k$ and reduction modulo two. The
+loops can be expanded by evaluating primitive recursive
+functions on numerals. The argument uses bounded induction
+on the bits set and on the covered initial interval.
+\end{proof}

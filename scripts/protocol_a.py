@@ -1,0 +1,151 @@
+"""Verify the independent public edition of the Peano Proofs collection.
+
+The command plan is fixed in this file. The JSON inventory is data only.
+All paths are relative to the checkout containing this script.
+"""
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = 'verification/public/evidence.json'
+VERSION = 'public-v1.39.0'
+OPTIONS = ["-E", "-B", "-X", "utf8"]
+CHECKS = [
+    ('PAPERS', ['scripts/check_coverage.py']),
+    ('ARCHIVE', ['scripts/check_history.py']),
+    ('RECORDS', ['scripts/check_density_history.py']),
+    ('ARTICLE', ['scripts/check_density.py']),
+    ('DENSITY', ['scripts/check_density_tests.py']),
+    ('SUPPLEMENTS', ['scripts/check_supplements.py']),
+    ('MATHEMATICS', ['scripts/math_replay.py']),
+]
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(data):
+    return sha256(data).hexdigest()
+
+
+def normalise(output):
+    """Earlier checkers use this convention for captured unittest output."""
+    text = output.decode('utf8').replace('\r\n', '\n').replace('\\', '/')
+    text = re.sub(r'^Ran (\d+) tests? in [0-9.]+s$', r'Ran \1 tests', text, flags=re.M)
+    text = re.sub(r'^(\w+) \(([\w.]+)\.\1\) \.\.\. ', r'\1 (\2) ... ', text, flags=re.M)
+    return text.rstrip() + '\n'
+
+
+def unique(pairs):
+    result = {}
+    for key, item in pairs:
+        require(key not in result, 'duplicate JSON entry ' + key)
+        result[key] = item
+    return result
+
+
+def files(root=ROOT):
+    for folder, dirs, names in os.walk(root, followlinks=False):
+        base = Path(folder)
+        for d in list(dirs):
+            if (base == root and d == '.git') or d == '__pycache__':
+                dirs.remove(d)
+            else:
+                require(not (base/d).is_symlink(), 'directory symlink ' + d)
+        for name in names:
+            p = base/name
+            key = p.relative_to(root).as_posix()
+            if key == '.git':
+                continue
+            require(p.is_file() and not p.is_symlink(), 'file type ' + key)
+            yield key
+
+
+def inventory():
+    result = {}
+    for name in sorted(files()):
+        if name == MANIFEST:
+            continue
+        with (ROOT/name).open('rb') as f:
+            h = sha256()
+            for b in iter(lambda: f.read(2**20), b''):
+                h.update(b)
+        result[name] = h.hexdigest()
+    return result
+
+
+def compare(known, actual):
+    diff = set(known) ^ set(actual)
+    require(not diff, 'missing or unlisted files ' + str(sorted(diff)[:8]))
+    for path, h in actual.items():
+        require(h == known[path], 'changed file ' + path)
+
+
+def command(args):
+    return ['python', *OPTIONS, *args]
+
+
+def entry(name, args, output):
+    return dict(id=name, argv=command(args), exit=0, output=output, output_sha256=sha(output.encode('utf8')))
+
+
+def validate(data):
+    require(data['version'] == VERSION, 'edition')
+    items = data['computations']
+    require(len(CHECKS) == len(items), 'wrong check count')
+    for (name, args), row in zip(CHECKS, items):
+        require(row['output'] and row == entry(name, args, row['output']), 'command record ' + name)
+    require('432 outputs matched' in items[-1]['output'], 'incomplete mathematics report')
+    require(data['files'] and MANIFEST not in data['files'], 'file table')
+
+
+def execute(name, args):
+    env = dict(os.environ, NO_COLOR='1', TERM='dumb')
+    env.pop('FORCE_COLOR', None)
+    print(name, *command(args), flush=True)
+    proc = subprocess.run([sys.executable, *OPTIONS, *args], cwd=ROOT,
+                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, env=env)
+    out = proc.stdout.decode('utf8').replace('\r\n', '\n')
+    require(proc.returncode == 0, name + ' failed\n' + out[-2600:])
+    return entry(name, args, out)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--hashes', action='store_true', help='check all files and stored output digests only')
+    mode.add_argument('--quick', action='store_true', help='omit the long mathematical replay')
+    args = parser.parse_args()
+    require(__debug__ and sys.version_info >= (3, 11), 'run with Python 3.11+ and assertions enabled')
+    manifest = ROOT/MANIFEST
+    require(manifest.is_file() and not manifest.is_symlink(), 'missing public manifest')
+    original = manifest.read_bytes()
+    data = json.loads(original, object_pairs_hook=unique)
+    validate(data)
+    compare(data['files'], inventory())
+    print(VERSION, 'matched', len(data['files']), 'distributed input hashes and 7 output records.', flush=True)
+    if args.hashes:
+        return
+    tasks = CHECKS[:-1] if args.quick else CHECKS
+    for expected, (name, argv) in zip(data['computations'], tasks):
+        actual = execute(name, argv)
+        require(expected == actual, name + ' output changed\n' + actual['output'][-1800:])
+        if name == 'MATHEMATICS':
+            print('\n'.join(actual['output'].splitlines()[-2:]))
+    require(manifest.read_bytes() == original, 'manifest changed during run')
+    compare(data['files'], inventory())
+    print(len(tasks), 'public checks reproduced. Files unchanged.')
+    print('See verification/public/README.md for mathematical scope, separate computations and limitations.')
+
+
+if __name__ == '__main__':
+    main()

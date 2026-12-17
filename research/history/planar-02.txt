@@ -1,0 +1,2282 @@
+===== N331   hn-double-candidate.md   59858 bytes =====
+# A double exponential bound for finite Fourier transfer
+
+A finite colour-labelled Fourier certificate with strict gap yields a unit-distance graph whose vertex count is bounded by the double exponential of a polynomial in the dimension and the reciprocal normalised gap. The graph has coordinates constructible by straightedge and compass in two directions and dyadic coordinates in the others. The certificate enters its specification through a single integer.
+
+The new estimate is a finite average of planar rotations for arbitrary additive characters. It uses one product of short arithmetic progressions. A character with a large polynomial average on a line must admit one ordinary frequency on an enlarged list of tests. The extent of this list depends on the degree of the polynomial. A progression argument arranges that the degree is sufficient.
+
+We refer to [Finite Fourier transfer for unit-distance graphs](../research/hadwiger-nelson-core.md) as the core paper. Equation labels beginning with DS are local. Other equation labels refer to the core paper. We use its finite mean value and sampling estimates, its deduction of a periodic conflict bound from a labelled certificate, and its passage from planar averages to graphs. We give the new sampler and its estimates here, including the finite-field calculation needed for a common denominator.
+
+## 1. Statements and notation
+
+Let $n\ge2$ and $u\ge1$ be integers. Write $E_0(x)=x$, $E_{j+1}(x)=2^{E_j(x)}$. Define
+
+$$
+ \begin{aligned}
+ X&=65536+16n+u, & Z&=X^{2^{64}},&
+ h_*&=X^{2^{60}}, & I&=2^{\lfloor Z/8\rfloor},\\
+ p&=2^{\lceil\log_2(2^{16}n u^2)\rceil},&
+ T&=\lceil64\sqrt n\,u\rceil,& N&=pT,&
+ D_{\rm grid}&=\{j/p:0\le j<N,\ j\in\mathbb Z\}.
+ \end{aligned}
+ \tag{DS1}
+$$
+
+The second row is (Y2). We use the two sets of real numbers of the core paper, Part I, with the new cutoffs.
+
+* $\mathcal C_I$ consists of the possible outputs from registers $0,1$ and at most $I$ instructions. Each instruction appends a register by a field operation or a nonnegative square root. Discard undefined programs.
+* $\mathcal S_h$ consists of sums of at most $2^h$ terms. For each sum use one shared program of at most $h$ instructions of the preceding kind. Each term may continue a fresh copy of its registers with at most $h$ more field operations, without additional square roots, and select a register. Each coordinate can have its own shared program.
+
+**The graph theorem.** Use all points and all exact unit pairs of either set
+$$
+ \mathcal S_{h_*}^2\times D_{\rm grid}^{\,n-2}
+ \ \subseteq\ 
+ \mathcal C_I^2\times D_{\rm grid}^{\,n-2}.
+ \tag{DS2}
+$$
+For every integer $k\ge2$ with $\mu_{n,k}\ge1/u$, both graphs have chromatic number greater than $k$. Here $\mu_{n,k}$ is the infimum of the periodic table conflicts defined in the core paper, Part III, (U2)–(U5). In particular, given the labelled tests (1)–(3) with positive gap $g$ and coefficient $a$ of the unit term, take
+$$
+ u=\left\lceil \frac{ka}{(k-1)g}\right\rceil .
+ \tag{DS3}
+$$
+Use the gap after any adjustment in the finite radial check. The inequality $ka/(k-1)\ge g$ follows from the constant assignment and the zero frequency, and (U7) gives the required bound for $\mu_{n,k}$. No restriction to a single label class is used.
+
+Both vertex counts are at most $E_2(Z)$. For the first graph the coordinate degrees are at most $E_1(Z)$, and the integer polynomial heights and dyadic isolating data at most $E_2(Z)$. For the second graph the corresponding bounds are $E_2(Z)$ and $E_3(Z)$. Height is the largest absolute coefficient of a nonzero integer annihilating polynomial. The endpoint bounds cover absolute numerators and positive denominators. A subset of the first graph also has rational weights on its unit edges satisfying (Y5) simultaneously for all $k\ge2$. The construction and proof are uniform in $\mathsf{ACA}_0$.
+
+Write $e(x)=\exp(2\pi\mathrm i x)$, $\|x\|_{\mathbb T}=\operatorname{dist}(x,\mathbb Z)$ and use base two logarithms. A character is a homomorphism of additive groups to the complex unit circle. We identify the algebraic plane with $\mathbb R_{\rm alg}[\mathrm i]$. The norm of an ordinary real linear form on the plane is its Euclidean operator norm. A fit of a character $\chi$ by a form $\xi$ on a finite list with tolerance $b$ means
+$$
+ \|\omega(w)-\xi(w)\|_{\mathbb T}<b
+$$
+at every entry $w$, writing $\chi=e\circ\omega$ with additive $\omega$ valued in $\mathbb R/\mathbb Z$. No Euclidean continuity of $\chi$ is assumed.
+
+**The planar sampler.** For each $p,u$ from (DS1) consider all the ordered pairs
+$$
+ z_1=(a_1+\mathrm i a_2)/p,\qquad z_2=\sqrt m/p,\qquad
+ |a_1|,|a_2|\le p,\quad(a_1,a_2)\ne(0,0),\quad
+ 1\le m\le p^2
+ \tag{DS4}
+$$
+with $a_1,a_2,m$ integral. There is one uniform list of rotations $U_1,\ldots,U_b$ of the plane such that for every character $\chi$ and every one of these pairs there are finitely many $c_j\ge0$ of sum at most one and $0\le s_j\le H_c$ with
+$$
+ \left|\mathbb E_i\chi(U_i z)-\sum_j c_j\Omega_2(s_j|z|)\right|
+ <\frac{1}{128u}\qquad(z=z_1,z_2).
+ \tag{DS5}
+$$
+Here $\Omega_2(t)$ is the mean of $e(t\cos\theta)$ over a circle. The same mixture must serve both entries of the pair. It may depend on the pair and the character. It can have at most $b$ terms, with repeated terms permitted. Equations (DS6)–(DS7) below specify $H_c$. The word count satisfies $\log b\le B^{450}$, and all words can be made from a single program of length at most $B^{960}$ with at most $B^{960}$ further field operations per word, also allowing the grid multiplication and division of (Y13).
+
+It suffices to start with a character on the group generated by the arguments in (DS5). The finitely generated physical subgroup embeds into a finite-dimensional rational space containing all required algebraic arguments. Clearing denominators and applying integer row operations gives an integer basis of the actual subgroup with rationally independent vectors. Lift the values on this basis to real phases, extend by rational linearity, and choose values on a complementary basis. Exponentiation gives an extension. These are the operations in the core paper, Part II §2 and Part VI §3. All extra algebraic arguments below can be included before extending. In §5.3 include both $Rzc$ and $Rzc\sqrt m$ for each of the finitely many choices of $R,z,c$ there. Their rational span already covers every physical argument arising from that application of §4. For §2 one may include the arguments for every candidate progression and all intermediate exponent indices $|j|\le10n_0$, sufficient by the bounds in §2.2. Include the products by the frozen rotations of §5.4 as well. Thus one extension respects all physical relations.
+
+The common list of rotations in (DS5) will be the product of independent lists, one per pair. Once other factors are frozen their product can be absorbed into the character because plane rotations commute. This permits a separate quadratic algebra for each pair. The gain concerns the graph theorem. The core paper's exact simultaneous rotation result (7) for arbitrary configurations uses a different sampler.
+
+### 1.1. Order of the parameters
+
+Use the following constants, with $\gamma=2^{-40}$ throughout.
+$$
+ \begin{aligned}
+ \eta&=1/(256u), & a_*&=\eta/4, &\alpha&=a_*^2/2,\\
+ n_0&=2^{62}\alpha^{-(2^{40}+8)}, & D_0&=2n_0,&
+ \rho&=2^{-56}\alpha^{9+3\cdot2^{40}},\\
+ \Delta&=\eta/(1024n_0), &\delta'&=\Delta/32,&
+ \varepsilon&=\rho/32 .
+ \end{aligned}
+ \tag{DS6}
+$$
+Thus $n_0$ is an integer. Let $M$ be the least power of two at least $1024/\rho$. Put
+$$
+ \begin{aligned}
+ B&=\left\lceil\max(2^{16},p,D_0,M,16/\varepsilon,1/\delta')\right\rceil,\\
+ A&=64D_0^2,\qquad C=2^{2B^{10}},\qquad H_0=C A^{D_0},\\
+ H&=256pM^8(H_0+1),\qquad H_c=16n_0 H .
+ \end{aligned}
+ \tag{DS7}
+$$
+All frequency bounds are fixed before specifying any list of real probes. In particular
+$$
+ B\le X^{2^{50}},\qquad \log(H_c+1)\le B^{12}.
+ \tag{DS8}
+$$
+Indeed $\alpha^{-1}=2^{21}u^2\le X^4$, $p\le X^{10}$, $M<2048/\rho$ and $16/\varepsilon=512/\rho$. Substitution bounds the powers of $X$ in $B$ by $2^{50}$. For the second estimate use $\log C=2B^{10}$, $D_0\log A\le B(6+2\log B)$ and $n_0,M,p\le B$.
+
+For integer $j\ge0$ let $T_j(\cos\theta)=\cos(j\theta)$. With $1\le d,r\le n_0$ put
+$$
+ P_{d,r}(t)=2(T_{d+r}(t)-T_{|d-r|}(t)).
+ \tag{DS9}
+$$
+As in (CC14)–(CC15), these are integer polynomials of degree $D=d+r$, with leading coefficient $2^D$ and sum of absolute coefficients at most $4\cdot3^D$. For $t=\cos\theta$, $b=\exp(\mathrm i\theta)$ and $x_j=2\sin(j\theta)$,
+$$
+ b^{k+j}-b^{k-j}=\mathrm i b^k x_j,\qquad
+ x_dx_r=-P_{d,r}(t).
+ \tag{DS10}
+$$
+
+We first prove the progression estimate which determines the orders of the additional probes. We then prove a common-denominator inverse estimate and the line lemma providing all those probes. Sections 5–6 assemble the planar rotations and count their cost. A finite proof of the prime estimate used in §3 is given in §7.
+
+
+## 2. The progression estimate
+
+Let $\mathcal U$ be a finite list of algebraic unit complex numbers invariant, including multiplicity, under multiplication by $\mathrm i$. Let $\mathcal B$ be a finite list of nonzero vectors in the algebraic plane. Fix $z\in\mathcal B$. Start with any finite nonempty list $t_\ell\in[-1,1]$ of real algebraic numbers and let $b_\ell=t_\ell+\mathrm i\sqrt{1-t_\ell^2}$. Take
+$$
+ R=\prod_\ell b_\ell^{j_\ell},\qquad 0\le j_\ell<n_0,
+ \tag{DS11}
+$$
+with independent uniform exponents. Write $\chi_R(w)=\chi(Rw)$.
+
+* Say $\chi_R$ is good if one ordinary linear form of norm at most $H_c$ fits it on $\mathcal B$ with tolerance $16n_0\Delta$. Write $E$ for failure of this condition.
+* For $2\le D\le D_0$, let $G_D$ mean that one ordinary linear form of norm at most $H$ fits $\chi_R$ with tolerance $\Delta$ on
+$$
+ \mathcal B\ \cup\
+ \bigcup_{\ell}\bigcup_{0\le j\le D-2}2T_j(t_\ell)\mathcal B .
+ \tag{DS12}
+$$
+These are decreasing predicates. All targets $\ell$ occur in the predicate for each degree.
+
+Set $K_R(w)=|\mathbb E_{v\in\mathcal U}\chi_R(vzw)|^2$. It lies in $[0,1]$ and is invariant under multiplying $w$ by a quarter turn. We will prove that
+$$
+ \mathbb E_R1_E(\chi_R) K_R(1)\ge2\alpha
+ \tag{DS13}
+$$
+implies, for each fixed $\ell$,
+$$
+ \mathbb E_R\mathbb E_{1\le d,r\le n_0}
+ 1_{\neg G_{d+r}}(\chi_R)K_R(P_{d,r}(t_\ell))\ge \rho.
+ \tag{DS14}
+$$
+The tag in the kernel is drawn after determining $E$. Thus a discarded mean of modulus at least $a_*$ implies (DS13) by Cauchy–Schwarz, regardless of how $E$ changes under a tag rotation.
+
+### 2.1. Fixing one exponent
+
+Fix $\ell$ and abbreviate $b=b_\ell=\exp(\mathrm i\theta_\ell)$, $t=t_\ell$. Freeze everything in (DS11) except $j=j_\ell$, so $R=R' b^j$. Write $K_j$ and $\chi_j$ for the kernel and character at this rotation. We call an index good, bad or in $G_D$ according to $\chi_j$. By (DS13) we may work on any frozen choice with
+
+$$
+ n_0^{-1}\sum_{j=0}^{n_0-1}1_E(\chi_j)K_j(1)\ge \alpha.
+ \tag{DS15}
+$$
+
+These choices have probability at least $\alpha$ since the summand is in $[0,1]$.
+
+Use the complex vector space on $\mathcal U^2$ with normalised counting inner product. For each position $j$ set
+
+$$
+ V_j(u,v)=1_E(\chi_j)\chi_j(z(u-v)).
+$$
+
+Their norms are at most one. All pairwise inner products are real and nonnegative, because
+
+$$
+ \langle V_i,V_j\rangle
+ =1_E(\chi_i)1_E(\chi_j)
+  \left|\mathbb E_u\chi(R'uz(b^i-b^j))\right|^2.
+ \tag{DS16}
+$$
+
+Taking inner products with the constant function one gives the summand in (DS15). In particular the sum of all $V_j$ has norm at least $\alpha n_0$.
+
+Among nonempty increasing arithmetic progressions (using step one for singletons) in the index interval choose one maximising the norm of the vector sum divided by the length to the power $1-\gamma$. Write its positions as $a_{i}=a+qi$ for $0\le i<N_1$, with $q\ge1$, and put $S=\|\sum_i V_{a_{i}}\|$. We have
+
+$$
+ S/N_1^{1-\gamma}\ge\alpha n_0^\gamma,\qquad
+ N_1\ge\alpha^{1/\gamma}n_0\ge 2^{62}\alpha^{-8},\qquad S\ge\alpha N_1.
+ \tag{DS17}
+$$
+
+Every subprogression of $m$ positions has sum of norm at most $S(m/N_1)^{1-\gamma}$. This also holds when $m=0$.
+
+### 2.2. The strong positions in a block
+
+Set
+
+$$
+ J=2^{12},\qquad K_0=2^{18},\qquad
+ m_*=\lceil qN_1/256\rceil .
+$$
+
+Since $q(N_1-1)<n_0$ and $N_1\ge2^{62}$ we have $2\le m_*\le2n_0$. Partition the $N_1$ indices $i$ into $J$ consecutive blocks by $\lfloor Ji/N_1\rfloor$. Each block has between $N_1/(2J)$ and $2N_1/J$ indices. In one block let
+
+$$
+ \mathcal D=\{i:\chi_{a_{i}}\in G_{m_*}\}.
+$$
+
+If $\mathcal D$ has at least two indices let $\nu=\min \mathcal D$, $L=\max \mathcal D-\nu$ and $g=\gcd\{i-\nu:i\in \mathcal D\}$. We will prove
+
+$$
+ g>K_0 .
+ \tag{DS18}
+$$
+
+**Propagation.**
+
+The identity
+
+$$
+ b^{p+x+2h}-b^{p+x}
+ =2T_{|x+h|}(t)b^{p+h}-2T_{|x|}(t)b^p
+ \tag{DS19}
+$$
+
+holds for all integers $p,x,h$ by $2T_{|j|}(t)=b^j+b^{-j}$. Here $p$ denotes a position. Thus if $p,p+h$ lie in $G_{m_*}$ and $|x|,|x+h|\le m_*-2$, a fitted form at $p+x$ on $\mathcal B$ gives one at $p+x+2h$. Add to the old form the two forms at $p+h,p$ composed with the indicated real multipliers, using the sign of each term. The norm increases by at most $4H$ and the error by at most $2\Delta$. This uses only additivity of the character on its actual arguments. The same identity permits the reverse step.
+
+Every $i$ of the block congruent to $\nu\bmod 2g$ is good at $a_{i}$. Here are details of the finite walk. In the cyclic group modulo $L$, the differences $s-\nu$ for $s\in \mathcal D$ generate all multiples of $g$. When $L=1$ the only residue is zero. Starting at residue zero, any such residue is reached in at most $L-1$ positive additions by following a shortest path, since positive additions in a finite cyclic group also generate the inverses. After an addition subtract $L$ if necessary to stay in $[0,L)$. End at the residue of $(i-\nu)/2$. Use additional steps of $\pm L$ until reaching $(i-\nu)/2$ itself. There are at most $N_1+1$ such steps. The total is at most $3N_1$.
+
+Implement this walk on the physical exponent indices by sending each intermediate integer $w$ to $a_\nu+2qw$. Each step adding $s-\nu$ uses (DS19) with $p=a_\nu$ and $h=q(s-\nu)$. For adding or subtracting $L$ use $s=\nu+L$, reversing the identity when needed. Let $l$ be the length of this block. During modular addition the intermediate $w$ are between 0 and $2L$, and in the final straight walk their absolute values are at most $l$. The positions where (DS19) is used therefore have $|x|,|x+h|\le5ql\le10qN_1/4096\le m_*-2$. We allow intermediate exponents outside the original index interval, since powers of $b$ and the character are defined there. Starting from the fit at $a_\nu$, (DS19) gives norm at most $(1+12N_1)H$ and error below $(1+6N_1)\Delta$. This proves goodness.
+
+**Extremality forbids a missing residue of small modulus.**
+
+If $g\le K_0$, all vectors in one residue modulo $2g$ in this block would vanish. That residue contains at least $l/(4g)\ge N_1/(8JK_0)$ positions by (DS17). Partition the progression into the portions before and after the block, and the $2g$ residue classes inside it. Discard the class whose vectors vanish. By the subprogression bound, the triangle inequality and concavity, we obtain
+
+$$
+ 1\le\sum_i (m_i/N_1)^{1-\gamma}
+ \le(2K_0+2)^\gamma(1-1/(8JK_0))^{1-\gamma}<1,
+$$
+
+where the $m_i$ are the retained lengths. The last inequality follows from $\log_2(2K_0+2)<20$ and $20\gamma<(1-\gamma)/(8JK_0)$. This proves (DS18).
+
+If $\mathcal D$ has one element use $g=N_1$ and that singleton as the occupied residue. If $\mathcal D$ is empty use $g=N_1$ and no occupied residue. Thus in every block $K_0<g\le N_1$, and all strong positions in that block lie in a single residue modulo $g$ when present.
+
+### 2.3. Two Gram inequalities on the selected progression
+
+For positive integers $d$ write $x_d=2\sin(d\theta_\ell)$. In the rest of this section $i,j,k,l,c$ denote indices **in the chosen progression**. The offsets $d,r$ in the polynomials denote differences of the physical exponents, including the factor $q$.
+
+**First pairs.**
+
+Sum (DS16) over ordered pairs $a_{i},a_{j}$ with $i,j$ of the same parity. The sum is at least $S^2/2$ by the sum of the squared norms of the two parity sums.
+
+Discard the pairs with $|i-j|<N_1/128$. Partition into 128 consecutive bins by $\lfloor 128 i/N_1\rfloor$. A discarded pair belongs to equal or adjacent bins. Each bin has length at most $N_1/64$, so by (DS16), nonnegativity and the subprogression bound the cost is at most
+
+$$
+ 3\cdot128\,(1/64)^{2-2\gamma} S^2 < S^2/8 .
+$$
+
+Write $k=(i+j)/2$. Also discard the pairs for which $k$ belongs to the occupied residue of its block from §2.2. For a single block with occupied residue $\nu\bmod g$, bound its cost from above by counting all pairs in the progression with $i+j\equiv 2\nu\bmod 2g$. For each of the $2g$ possible residues of $i$, the residue of $j$ is fixed. Each of these classes has length at most $\lceil N_1/(2g)\rceil\le N_1/g$ since $g\le N_1$. The cost over the $J$ blocks is at most
+
+$$
+ 2J K_0^{-1+2\gamma} S^2 < S^2/8 .
+$$
+
+After keeping $i>j$ and requiring both positions bad, the surviving inner products sum to at least $S^2/8$. For such a pair,
+
+$$
+ d=q(i-j)/2\ge m_*,
+ \qquad b^{a_{i}}-b^{a_{j}}=\mathrm i b^{a_{k}}x_d .
+$$
+
+By (DS16) and quarter-turn invariance its contribution is $K_{a_{k}}(x_d)$. The pair is determined by $(d,k)$. The surviving set $\mathcal A$ thus satisfies
+
+$$
+ \sum_{(d,k)\in\mathcal A}K_{a_{k}}(x_d)\ge \alpha^2 N_1^2/8.
+ \tag{DS20}
+$$
+
+**Second pairs.**
+
+For a fixed $d$ and a set $F$ of centres $k$ of one parity, use the Gram vectors
+
+$$
+ Z_{d,k}(u,v)=\chi_{a_{k}}(z(u-v)x_d).
+$$
+
+The projection on constants gives
+
+$$
+ \sum_{k,l\in F}\langle Z_{d,k},Z_{d,l}\rangle
+ \ge\left(\sum_{k\in F}K_{a_{k}}(x_d)\right)^2 .
+ \tag{DS21}
+$$
+
+The diagonal entries are one. For $k\ne l$ set $c=(k+l)/2$, $r=q|k-l|/2$. The inner product in (DS21) is nonnegative and equal to
+
+$$
+ K_{a_{c}}(x_dx_r)=K_{a_{c}}(P_{d,r}(t)).
+$$
+
+This follows as before by using the quarter turn and the identity $x_dx_r=-P_{d,r}(t)$. We want $c$ outside $\mathcal D$ in its block. Then $\chi_{a_{c}}\notin G_{d+r}$ because $d+r\ge m_*$.
+
+Set $G=2^{32}\alpha^{-4}$. Blocks with $g\le G$ are called small and the others large. One type contributes at least $\alpha^2 N_1^2/16$ to (DS20).
+
+* For the small type, group the surviving $(d,k)$ by $d$, block, and $k\bmod 2g$. There are at most $2N_1JG$ groups, since $d$ has at most $N_1$ possible values. Within each group the midpoint $c$ is in the same block and congruent to $k\bmod g$, so it is outside $\mathcal D$ by the first discard of occupied residues. Summing (DS21) and using Cauchy–Schwarz gives at least $\alpha^4 N_1^3/(512JG)$ before removing diagonals. Diagonals cost at most $N_1^2$, leaving at least $2^{-54}\alpha^8 N_1^3$ by (DS17).
+* For the large type, group by $d$, block and parity of $k$. The sum is at least $\alpha^4 N_1^3/(512J)$ before discards. In all the large blocks together, at most $N_1/G+J$ midpoint indices can be in their respective $\mathcal D$. For each such index and each $d$, at most $N_1$ ordered pairs have that midpoint. These entries and all diagonals therefore cost at most $(N_1/G+J+1)N_1^2$. Using (DS17) leaves at least $2^{-54}\alpha^8 N_1^3$ here too.
+
+In both cases each ordered pair counted at a fixed $d$ is determined up to exchange by $r,c$. We have $1\le d,r\le n_0$. Discarding one of the two orders, summing over all $n_0$ possible physical centre indices, and using nonnegativity and (DS17), gives
+
+$$
+ \frac{1}{n_0^3}\sum_{j=0}^{n_0-1}\sum_{d,r=1}^{n_0}
+ 1_{\neg G_{d+r}}(\chi_j) K_j(P_{d,r}(t))
+ \ \ge\ 2^{-55}\alpha^8(N_1/n_0)^3
+ \ \ge\ 2^{-55}\alpha^{8+3\cdot 2^{40}} .
+$$
+
+Averaging over the frozen choices from (DS15) proves (DS14), with a spare factor of two.
+
+The maximisation in this proof compares finitely many real numbers, using a rational exponent. The fit predicates on finite lists with strict tolerance can be tested by existence of rational forms. One can first contract the form slightly toward zero to make the norm constraint strict. These tests and finite selections are available by arithmetical comprehension.
+
+## 3. A common denominator for all the coefficients
+
+Use the integer $B$ and bound $C$ of (DS7). In this section $L$ can be any positive integer with
+$$
+ B^{20}\le \log L\le 2B^{400}.
+ \qquad W=((B^4)!)^{2B^{10}} .
+ \tag{DS22}
+$$
+We have $\log W\le8 B^{14}\log B<B^{16}$. For $1\le d\le B$ and a real polynomial $P(k)=\sum_{j=0}^d\alpha_j k^j$ we claim
+$$
+ \left|L^{-1}\sum_{k=0}^{L-1}e(P(k))\right|\ge2/B
+ \quad\Longrightarrow\quad
+ \|W\alpha_j\|_{\mathbb T}\le WC/L^j\qquad (1\le j\le d).
+ \tag{DS23}
+$$
+The same $W$ must work for all successful polynomials. We first obtain a single denominator $q\le C$ for the given polynomial, controlling all its nonconstant coefficients. Then we prove $q$ can be taken to divide $W$. Throughout this section $\|\cdot\|$ means $\|\cdot\|_{\mathbb T}$.
+
+### 3.1. A spacing estimate
+
+Suppose $0<\sigma\le1$, $T_1\ge16/\sigma^2$ is an integer, $0<r\le\sigma/16$ and $\|\beta h-\lambda\|\le r$ for at least $\sigma T_1$ integers in $[0,T_1)$. Then for some positive integer $p_1\le2/\sigma$,
+$$
+ \|p_1\beta\|\le16r/(\sigma^2 T_1).
+ \tag{DS24}
+$$
+Take $p_1$ to be the smallest positive gap of the successes, at most $T_1/(\sigma T_1-1)$. If $\theta=\|p_1\beta\|$ is zero we are done. Otherwise $0<\theta\le2r$. One residue class modulo $p_1$ has at least $\sigma T_1/p_1$ successes. Lift the sequence of values on the full progression there with signed step of modulus $\theta$. It meets at most $T_1\theta/p_1+2$ translates of the target interval, each in at most $1+2r/\theta$ points. Consequently
+$$
+ \sigma T_1/p_1\le4rT_1/p_1+2+4r/\theta .
+$$
+The first two terms together are at most $\sigma T_1/(2p_1)$. Rearrangement proves (DS24).
+
+### 3.2. Clustering shifts
+
+For $d=1$ the geometric sum gives $\|\alpha_1\|\le B/(4L)$ with $q=1$. For $d\ge2$ use the packing argument of (CC5), retaining all the coordinates. We recall it with the length range of (DS22).
+
+Pad coefficient vectors with zeros through degree $B$. With $s=4B^3$, $D_B=B(B+1)/2$ and $R=r=B,\ t=4B^2$ in (A4), the number $V_s(L)$ of equal power sums for degrees $1,\ldots,B$ with $s$ entries on either side in $[0,L)$ is at most $2^{6B^7}L^{2s-D_B}$. Indeed translation preserves the system and
+$$
+ D_B(1-1/B)^{4B^2}\log L\le 2 B^{402}\exp(-4B)<1 .
+$$
+On the $B$-torus put $f(\zeta)=L^{-1}\sum_{0\le k<L} e(\sum_{j=1}^B\zeta_j k^j)$. On the product grid of denominator $2^{14} B^4 L^{B+1}$, expansion and orthogonality give
+$$
+ \mathbb E |f|^{2s}=L^{-2s}V_s(L)\le 2^{6B^7}L^{-D_B}.
+$$
+The grid denominator exceeds every absolute power-sum difference tested.
+
+For $0\le h\le L/(4B)$ integral the shifted mean of $e(P(k+h))$ differs from the original mean by at most $2h/L$. Thus at the coefficient vector of $P(k+h)$, omitting the constant term, $|f|\ge 1/(2B)$. Take a box about each such vector of torus radii $\tau_j=1/(100B^2 L^j)$. Throughout it $|f|\ge1/(4B)$ by the bound $2\pi\sum_j\tau_j L^j$ on the change. Each box has grid mass at least $\prod_j\tau_j$ since every radius exceeds one grid interval. Hence a maximal disjoint family has size at most
+$$
+ 2^{6B^7}(4B)^{2s}(100B^2)^B\le K,\qquad K=2^{B^8}.
+$$
+Assign each original box to a meeting member. Some member receives a set $\mathcal H$ of at least $\sigma L$ shifts, where $\sigma=1/(8BK)$. Fix $h_0\in\mathcal H$. The torus distance in coordinate $j$ between any two assigned centres is at most $4\tau_j$, so
+$$
+ \left\|\sum_{m>j}\binom mj\alpha_m(h^{m-j}-h_0^{m-j})\right\|
+ \le L^{-j}\qquad(h\in\mathcal H,\ 1\le j<d).
+ \tag{DS25}
+$$
+
+### 3.3. Descent through the coefficients
+
+Start with $q=U=1$ and let $j$ descend from $d-1$ to $1$. At step $j$ suppose $q\le U$ and $\|q\alpha_m\|\le U/L^m$ for all $m\ge j+2$. Multiply (DS25) by $q$. Removing the known higher coefficients gives
+
+$$
+ \|(j+1)q\alpha_{j+1}(h-h_0)\|\le 2^{2B}U/L^j .
+$$
+
+Indeed each binomial coefficient is at most $2^B$ and $|h^{m-j}-h_0^{m-j}|\le L^{m-j}$. Apply (DS24) at length $L$, with the shift $h_0$ absorbed in the constant. Replace $q$ by $p_1(j+1)q$ and $U$ by $2^{3B}\sigma^{-2}U$. The multiplier $p_1(j+1)$ is at most $2B/\sigma$, and $16\cdot2^{2B}\le2^{3B}$. Thus the updates preserve the old bounds and add the bound for $m=j+1$. At most $B$ updates give $U\le 2^{4B^9}$, since $\log_2(\sigma^{-1})=B^8+\log_2(8B)$. In particular $L\ge16/\sigma^2$ and $2^{2B}U/L^j\le2^{2B+4B^9-B^{20}}<\sigma/16$ for every use of (DS24).
+
+It remains to treat $\alpha_1$. Write $q\alpha_m=a_m+\varepsilon_m$ for $m\ge2$, with $a_m$ integral and $|\varepsilon_m|\le U/L^m$. In each residue modulo $q$ the terms from $a_m$ are constant as phases. The residual polynomial $\sum_{m\ge2}\varepsilon_m k^m/q$ varies in total by at most $BU/q$ on $0\le k<L$, by summing variations of monomials. Every partial sum of the linear exponential along the residue has modulus at most $1/(2\|q\alpha_1\|)$ by the geometric series, provided $\|q\alpha_1\|\ne0$. Summation by parts, keeping the endpoint and the total variation of the residual exponential, bounds the modulus of the sum there by
+
+$$
+ \frac{1+2\pi BU/q}{2\|q\alpha_1\|}
+$$
+
+unless the denominator vanishes, in which case the desired bound is immediate. Summing over the $q$ residues gives $\|q\alpha_1\|\le B(q+2\pi BU)/L\le C/L$. We have proved the simultaneous conclusion with $q\le C$ and errors $C/L^j$.
+
+### 3.4. Removing large primes
+
+Reduce the fractions $a_j/q$ simultaneously, where $|q\alpha_j-a_j|\le C/L^j$ for $1\le j\le d$. Retain the notation after division by the common divisor. Thus $\gcd(q,a_1,\ldots,a_d)=1$ and the error bounds still hold. Put $G(X)=\sum_{j=1}^d a_j X^j$. Then
+
+$$
+ \left|q^{-1}\sum_{k=0}^{q-1} e(G(k)/q)\right|\ge 1/B.
+ \tag{DS26}
+$$
+
+Indeed divide $[0,L)$ into complete consecutive blocks of length $q$ and one remainder. On each full block $e(P(k)-G(k)/q)$ varies by at most $2\pi B^2 C/L$ by the derivative bound $\sum_{j=1}^d j C/(qL)\le B^2 C/(qL)$ on the phase. The remainder costs $q/L$, and these errors total less than $1/B$.
+
+In this paragraph and §7 use $p$ locally for a prime. The complete average factors by the Chinese remainder theorem into averages modulo the exact prime powers $p^a\parallel q$, each with a polynomial $G_p$ equal to $G$ times a unit modulo $p^a$. Indeed, for coprime $a,b$ we have $1/(ab)=b^{-1}/a+a^{-1}/b$ modulo one, using the two modular inverses. Every local modulus is at least $1/B$ by (DS26). Suppose $p>B^4$. The reduction of $G_p$ modulo $p$ is nonconstant, of degree $1\le d'\le d<p$.
+
+* For $a=1$ the additive Weil bound gives modulus at most $(d'-1)/\sqrt p<1/B$. We include a finite proof in §7.
+* For $a\ge2$ group the terms with indices $x+p^{a-1}y$, $0\le y<p$. Their sum vanishes unless $G_p'(x)=0\bmod p$ by the binomial theorem. The fraction left is at most $(d'-1)/p<1/B$.
+
+Both conclusions are impossible. Hence every prime divisor of $q$ is at most $B^4$, and its exponent is at most $\log_2 C=2B^{10}$. This includes $q=1$, with the empty factorisation. Hence $q\mid W$, and multiplying all the coefficient bounds by $W/q$ proves (DS23).
+
+## 4. One list on a quadratic algebra
+
+Fix $1\le m\le B^2$ integral. Use the algebra
+$$
+ \mathcal A=\mathbb Q[Y]/(Y^2-m),\qquad
+ \mathcal O=\mathbb Z+\mathbb Z Y,\qquad
+ x_\pm=a\pm b\sqrt m\quad(x=a+bY).
+ \tag{DS27}
+$$
+We use the same symbol $Y$ for its class. The first component $x_+$ represents the physical number. The lattice $\mathcal O$ is closed under products. Both evaluations are homomorphisms and together they are independent coordinates in the real scalar extension, since
+$$
+ a=(x_++x_-)/2,\qquad b=(x_+-x_-)/(2\sqrt m).
+ \tag{DS28}
+$$
+In particular either coefficient is bounded by $\max(|x_+|,|x_-|)$. The algebra and lattice retain two coordinates even for square $m$. A character of physical values simply pulls back under $x\mapsto x_+$.
+
+Let $\mathcal X$ be a nonempty finite list in this algebra with a positive integer $d_X$ such that
+$$
+ d_X\mathcal X\subset\mathcal O,\qquad
+ d_X,\ \max_{x\in\mathcal X}|x_\pm|\le2^{B^{100}} .
+ \tag{DS29}
+$$
+Use a nonempty family of at most $B^2$ integer polynomials $P(t)=\sum_{r=0}^D c_r t^r$ satisfying
+$$
+ 2\le D\le D_0,\qquad c_D=2^D,\qquad \sum_r|c_r|\le4\cdot3^D .
+$$
+
+**Line lemma.** There is a list $t_\ell$ in $\mathcal A$ of length at most $B^{440}$ with $1-2/A\le t_{\ell,+}<1-1/A$ such that for every additive $\omega:\mathcal A\to\mathbb R/\mathbb Z$ and every polynomial of this family,
+$$
+ \left|\mathbb E_\ell e(\omega(P(t_\ell)))\right|\ge\varepsilon
+ \tag{DS30}
+$$
+implies existence of one real $\lambda$ with $|\lambda|\le H_0$ and
+$$
+ \|\omega(y)-\lambda y_+\|_{\mathbb T}<\delta'
+ \quad\left(y\in \mathcal X\ \cup\
+ \bigcup_{\ell}\bigcup_{0\le j\le D-2}2T_j(t_\ell)\mathcal X\right).
+ \tag{DS31}
+$$
+Every index of the list occurs in the conclusion for each successful polynomial. The cap $H_0$ was fixed in (DS7) before $\mathcal X$ or $d_X$ were chosen.
+
+### 4.1. Sampling law
+
+Set
+$$
+ \begin{aligned}
+ F_*&=W(2^{D_0}D_0!)^{D_0+1}, & F&=F_*(2B)!,\\
+ R_0&=2^{B^{300}}, & L&=d_X F\,2^{B^{400}}, & Q&=R_0 L .
+ \end{aligned}
+ \tag{DS32}
+$$
+We have $\log F\le B^{18}$ using $\log(a!)\le a\log a$, and $B^{400}\le\log L\le2B^{400}$ by (DS29). Choose independent uniform integers $0\le n'<Q,\ 0\le k<L$, and set
+$$
+ p'=(A-2)L+\lceil -n'\sqrt m\rceil,\qquad
+ w=n'Y+p',\qquad t=\frac{w+k}{AL}.
+ \tag{DS33}
+$$
+The adjustment gives $(A-2)L\le w_+<(A-2)L+1$ and the required range for $t_+$. In both components,
+$$
+ |p'|,\ |w_\pm|\le4BQ,\qquad |t_\pm|\le5BR_0 .
+ \tag{DS34}
+$$
+
+For each polynomial $(AL)^D P(t)$ lies in $\mathcal O$ by direct expansion. Concatenate its two integer coefficients over all the polynomials, giving vectors of dimension at most $2B^2$ and $\ell^1$ lengths at most
+$$
+ 2 B^2 (AL)^B\cdot4\cdot 3^B(5BR_0)^B\le2^{B^{420}}
+$$
+by (DS28) and (DS34). Apply (BB3)–(BB4) to these vectors with tolerance $\varepsilon/4$. The resulting uniform list has length at most $B^{440}$, since $\varepsilon^{-1}\le B/16$. Retain a preimage $(n',k)$ for each occurrence. For any polynomial use its two frequencies
+$$
+ \omega(Z_D),\ \omega(Y Z_D),\qquad Z_D=(AL)^{-D},
+$$
+setting all other block frequencies to zero. The sampled average in (DS30) differs from the full one by at most $\varepsilon/4$, simultaneously for all choices of $\omega$. Thus (DS30) forces the full modulus to be at least $3\varepsilon/4\ge12/B$. At least $Q/B$ integers $n'$ must give a full $k$ average of modulus at least $2/B$, since otherwise the overall modulus would be at most $3/B$. Call these $n'$ successful.
+
+### 4.2. Triangular elimination
+
+We abbreviate $\|\cdot\|_{\mathbb T}$ to $\|\cdot\|$. For each successful $n'$ the coefficient of $k^a$ in the phase, read modulo one, is
+$$
+ \alpha_a=\sum_{r=a}^D c_r\binom ra (AL)^{D-r}
+       \omega(w^{r-a}Z_D),\qquad Z_D=(AL)^{-D}.
+ \tag{DS35}
+$$
+
+This expansion uses only integer multiples of the indicated phases. Take real representatives for the coefficients and apply (DS23), which is valid by (DS32), to obtain $\|W\alpha_a\|\le WC/L^a$ for $1\le a\le D$. The leading coefficient is common to every success. Take $\theta$ the centred representative of $W c_D\omega(Z_D)$, so $|\theta|\le WC/L^D$. Subtract the physical linear phase
+
+$$
+ \lambda=\frac{\theta}{W c_D Z_D},\qquad
+ \omega'(x)=\omega(x)-\lambda x_+ .
+$$
+
+Then $|\lambda|\le H_0$ and $Wc_D\omega'(Z_D)=0$ modulo one. Replacing $\omega$ in (DS35) by $\omega'$ gives coefficients $\alpha'_a$ with
+
+$$
+ \|W\alpha'_a\|\le U/L^a\quad(1\le a\le D),
+ \qquad U=2^{B^{20}} .
+$$
+
+Indeed the physical coefficient subtracted before multiplication by $W$ has modulus at most $H_0\cdot4\cdot 6^D/(AL)^a$, since $|w_+|\le AL$.
+
+For $s=0,\ldots,D-1$ set $m_s=c_D\binom Ds$ and $F_s=W\prod_{i=0}^s m_i$. We claim
+
+$$
+ \|F_s\,\omega'(w^s Z_D)\|\le U^{2s+1}/L^{D-s}.
+ \tag{DS36}
+$$
+
+The first case vanishes. For $s\ge1$ take $a=D-s$ and multiply $W\alpha'_a$ by $\prod_{i<s}m_i$. This gives the claimed phase plus terms of indices $i=r-a<s$, with a multiple of $F_i$ in each. The multiplier beyond $F_i$ is
+$$
+ \left(\prod_{i<j<s}m_j\right)c_{a+i}\binom{a+i}{a}(AL)^{s-i}.
+$$
+Its modulus is at most $U L^{s-i}$ since $\prod_{i<s}m_i$, the binomial and polynomial coefficients and $A^D$ together are below $U$. Thus each old error costs at most $U^{2s}/L^{D-s}$. The newly multiplied error costs at most $U^2/L^{D-s}$. Adding at most $B+1$ terms gives (DS36). Every $F_s$ divides $F_*$ because each $\binom Ds$ divides $D_0!$. As $F U^{2D+1}\le2^{B^{24}}$ by (DS32), for either $F'=F_*$ or $F'=F$ and every success,
+
+$$
+ \|F'\omega'(w^s Z_D)\|
+ \le 2^{B^{24}}/L^{D-s}\qquad(0\le s\le D-1).
+ \tag{DS37}
+$$
+
+### 4.3. From residues to an ordinary linear form
+
+At $s=1$ the integral correction $p'$ disappears after multiplication by $F_*$ because $W c_D\omega'(Z_D)=0$. Thus on at least $Q/B$ integers $n'$,
+$$
+ \|n'F_*\omega'(Y Z_D)\|\le2^{B^{24}}/L^{D-1}.
+$$
+Apply (DS24) at length $Q$, density $1/B$ and this radius, which is below $1/(16B)$. Some positive multiplier at most $2B$ gives an error at most $16B^2\,2^{B^{24}}/(QL^{D-1})$. Multiplying up to the common factor $(2B)!$ therefore gives a centred representative $\mu$ with
+$$
+ \mu\equiv F\omega'(Y Z_D)\pmod1,\qquad
+ |\mu|\le \frac{2^{B^{28}}}{QL^{D-1}} .
+ \tag{DS38}
+$$
+No division of a phase modulo one has been used.
+
+Define the real linear form $\mathcal L(a+bY)=b\mu$ on the scalar extension. Since $F\omega'(Z_D)=0$,
+$$
+ \mathcal L(x)\equiv F\omega'(x Z_D)\pmod1\qquad(x\in\mathcal O).
+ \tag{DS39}
+$$
+For $1\le s\le D-1$, (DS28), (DS34) and (DS38) give
+$$
+ |\mathcal L(w^s)|
+ \le(4BQ)^s\frac{2^{B^{28}}}{Q L^{D-1}}
+ \le\frac{2^{B^{30}}R_0^{D-2}}{L}<\tfrac12 .
+$$
+The last inequality uses $D\le B$ and the separation of $\log L$ from $B\log R_0$ in (DS32). Hence on successful $n'$ the modular estimate (DS37) is an ordinary estimate
+$$
+ |\mathcal L(w^s)|\le2^{B^{24}}/L^{D-s}
+ \qquad(0\le s\le D-1).
+ \tag{DS40}
+$$
+
+Write $\mathcal L(x)=a_1(x_{-}-x_{+})$, with $a_1=-\mu/(2\sqrt m)$. Choose one successful $n'\ge Q/(2B)$, available by counting. Since $|w_+|\le AL\le Q/(4B)$ and $w_-=w_+-2n'\sqrt m$, for $s=D-1\ge1$ we have
+$$
+ |w_-|\ge3Q/(4B),\qquad
+ |w_-^s-w_+^s|\ge (Q/(2B))^s .
+$$
+Indeed $(3/4)^s-(1/4)^s\ge(1/2)^s$. Equation (DS40) implies
+$$
+ |a_1|\le \frac{2^{B^{24}}(2B)^{D-1}}{Q^{D-1}L}
+ \le \frac{2^{B^{30}}}{Q^{D-1}L}.
+ \tag{DS41}
+$$
+
+### 4.4. All the probes
+
+For each $y$ in (DS31) put $y^*=(AL)^D y/F$. Then $y^*\in\mathcal O$. Indeed $(AL)^j2T_j(t_\ell)\in\mathcal O$ by (DS33), and $(AL)^{D-j}$ is divisible by $F d_X$ for $j\le D-2$. For unscaled $y$ the same assertion uses the full power $(AL)^D$. By the Chebyshev recurrence, the coefficient sum in absolute values of $2T_j$ is at most $2\cdot3^j$. Hence
+$$
+ |y_\pm|\le2^{B^{110}}R_0^{D-2}
+$$
+by (DS29) and (DS34), including when $D=2$. Now (DS39) applies to $y^*$, and $F(y^*Z_D)=y$ as an identity in $\mathcal A$. Using (DS41) gives
+$$
+ \|\omega'(y)\|
+ \le|\mathcal L(y^*)|
+ \le \frac{2^{B^{120}}L^D R_0^{D-2}}{Q^{D-1}L}
+ = \frac{2^{B^{120}}}{R_0}<\delta'.
+ \tag{DS42}
+$$
+The power $D-2$ leaves the factor $1/R_0$ here. All the bounds on $y$ hold for every empirical index, regardless of success of its particular $n'$. This proves (DS31).
+
+## 5. The planar sampler
+
+### 5.1. Rational rotations for bounded frequencies
+
+We first construct a uniform list $\mathcal S$ of at most $B^{16}$ rational unit complex numbers with the following property for every $|z|\le2$ and every ordinary linear form $\xi$ of norm at most $H_c$,
+$$
+ \left|\mathbb E_{S\in\mathcal S}e(\xi(Sz))-\Omega_2(\|\xi\|\,|z|)\right|
+ <3/(1024u).
+ \tag{DS43}
+$$
+Use all the unit vectors $S$ on a dyadic circle of order the least power of two at least $2^{17}u(H_c+1)$. As in (Y6), replacing the full circle mean by this mean costs at most $1/(1024u)$ by the Lipschitz bound $8\pi^2 H_c$ per turn. The integrand has the form $e(v\cdot S)$ with $|v|\le2H_c$.
+
+Take $G_1=\lceil2^{20}u(H_c+1)\rceil$. Round the two coordinates of $G_1 S$ to nearest integers to obtain a vector $r(S)$ of $\ell^1$ length at most $2G_1$, with $|S-r(S)/G_1|\le1/G_1$. Apply (BB3) at dimension two with tolerance $1/(1024u)$ to these vectors and retain a preimage $S$ for each selected occurrence. The length is at most $B^{16}$ by (BB4), using $\log(2G_1+2)\le2 B^{12}$, $u\le B$ and $B\ge2^{62}$. Test at frequency $v/G_1$.
+
+For each selected $S$ express it as
+$$
+ \pm\frac{1-x^2+2\mathrm i x}{1+x^2},\qquad -1\le x\le1.
+$$
+Choose the sign so that the signed point lies in the closed right semicircle, then divide its imaginary coordinate by one plus its real coordinate to obtain $x$. Round $x$ to the nearest multiple of $1/G_1$ in that interval and use the resulting rational rotation. The chart derivative in modulus is at most two, so this changes the point by at most $1/G_1$. The total error in the two changes between $S$ and $r(S)/G_1$ for the full and empirical means and the final chart change is at most $12\pi H_c/G_1<1/(1024u)$. This proves (DS43). Each entry has a common positive denominator for its two coordinates at most $2G_1^2\le 2^{B^{14}}$, with absolute numerators bounded likewise.
+
+### 5.2. Rational tags and the probe list
+
+For $M$ of (DS6)–(DS7) take
+$$
+ \mathcal U=\left\{\mathrm i^j\frac{M^2-r^2+2\mathrm i Mr}{M^2+r^2}:
+     0\le j<4,\quad 0\le r<M/4\right\}.
+ \tag{DS44}
+$$
+
+There are $M$ distinct points because the chart for $0\le r<M/4$ lies in an arc shorter than a quarter turn and has strictly increasing angle. Each point has denominator at most $2M^2$. Any two nonparallel differences $c=u-v$, $c'=u'-v'$ have determinant at least $1/(16M^8)$ in absolute value, by clearing four tag denominators. The uniform law is invariant under a quarter turn. This is the only tag symmetry needed.
+
+Fix one ordered pair in (DS4). Construct
+$$
+ \mathcal B=\{v S z_i:v\in\mathcal U,\ S\in\mathcal S,\ i=1,2\}.
+$$
+We keep labelled occurrences even when points coincide. They all have lengths in $[1/p,2]$ and $|\mathcal B|\le B^{18}$. For each $z,w\in\mathcal B$ and nonparallel tag differences $c,c'$ include both coefficients in the solution of
+$$
+ w/z=cx+c'x'
+ \tag{DS45}
+$$
+in $\mathcal X$, using the following lifts to (DS27). In the ratio, the factors from tags and preliminary rotations are rational complex numbers, with inversion given by conjugation. The remaining ratio of the two basic vectors is either one or one of
+$$
+ \frac{(a_1-\mathrm i a_2)Y}{a_1^2+a_2^2},\qquad
+ \frac{(a_1+\mathrm i a_2)Y}{m}.
+$$
+These denote pairs of real algebra elements via the real and imaginary coordinates. Solve the two by two system over the rational tag difference matrix on these lifts. Then $w/z=c x_++c' x'_+$ in the physical plane. In either component the modulus of the ratio is at most $2p$.
+
+The inverse matrix has entries bounded by $32M^8$ by the determinant estimate, so $|x_\pm|,|x'_\pm|\le128p M^8$. Each column can be cleared by a factor at most $4M^4$. The resulting integral determinant is nonzero of absolute value at most $128M^8$. The original inverse therefore has denominator dividing this absolute determinant by the adjugate formula. Each $x,x'$ has a denominator into $\mathcal O$ at most
+$$
+ 2p^2(2M^2)^2\,2^{2 B^{14}}\,128M^8\le2^{B^{16}}.
+$$
+There are at most $2|\mathcal B|^2 M^4\le B^{41}$ entries. The product of their denominators gives $\log d_X\le B^{57}$. Thus (DS29) holds, including for square $m$.
+
+### 5.3. Pairwise fits and the discarded mean
+
+Use the line lemma with this $\mathcal X$ and all $n_0^2\le B^2$ polynomials (DS9). Use its physical numbers $t_{\ell,+}$ as the scalar list in (DS11)–(DS14). The order of construction is now fixed. The preliminary rotations, tags and probe list precede the line sample, and the product law $R$ is then fixed before seeing any character.
+
+For fixed $R,z,d,r$ with $z\in\mathcal B$ and $\chi_R\notin G_D$ for $D=d+r$, call an ordered tag pair $(v,v')$ successful if
+$$
+ \left|\mathbb E_\ell \chi_R(z(v-v') P_{d,r}(t_{\ell,+}))\right|\ge\varepsilon.
+ \tag{DS46}
+$$
+For each such difference $c=v-v'$ apply (DS30)–(DS31) to the phase of the additive character $x\mapsto \chi_R(zc x_+)$ on $\mathcal A$. This is an admissible test even though $R$ was constructed using the same list of $t_\ell$. If $m$ is square, the pullback sends $Y Z_D$ to the integral multiple $\sqrt m$ of the physical $Z_D$. After subtracting the physical slope the representative $\mu$ in (DS38) then vanishes. The two-coordinate argument already includes this possibility.
+
+If two successful differences $c,c'$ are nonparallel, let their slopes $\lambda,\lambda'$ define one real linear form $\xi$ on the plane by $\xi(zc)=\lambda$ and $\xi(zc')=\lambda'$. The inverse matrix bound and $1/|z|\le p$ give $\|\xi\|\le128pM^8 H_0\le H$. For each $w\in\mathcal B$, (DS45) and the two slope estimates give error below $2\delta'$ for this form at $w$. The same holds at $2T_j(t_{\ell,+})w$ for all $\ell$ and $j\le D-2$, since (DS31) applies to $2T_j(t_\ell)x$ and $2T_j(t_\ell)x'$ with these very slopes. As $2\delta'<\Delta$, this contradicts $\chi_R\notin G_D$.
+
+Hence the nonzero successful differences are all parallel. For fixed $v$ a line in that direction through $v$ meets the unit circle in at most one other point. Including the diagonal there are at most $2M$ ordered successes, also when none is nonzero. Expanding the square in the kernel in §2 and averaging over $\ell$ therefore gives
+$$
+ \mathbb E_\ell K_R(P_{d,r}(t_{\ell,+}))\le 2/M+\varepsilon<\rho
+ \qquad(\chi_R\notin G_{d+r}).
+ \tag{DS47}
+$$
+This bound is uniform in $R,z,d,r$. If for any fixed $z\in\mathcal B$ we had
+$$
+ \left|\mathbb E_{R,v}1_E(\chi_R)\chi_R(v z)\right|\ge a_*,
+ \tag{DS48}
+$$
+Cauchy–Schwarz would give (DS13), so (DS14) would hold for every $\ell$. Average (DS14) over $\ell$ and use (DS47) after interchanging the finite averages. The predicate $G_{d+r}$ is common to all $\ell$ by (DS12), so this is impossible. This proves that every discarded mean in (DS48) has modulus below $a_*$.
+
+### 5.4. Keeping a common mixture for both entries
+
+Use the product rotation $R v S$ with $R,v,S$ independent. In (DS48) apply the conclusion with $z=S z_i$, which belongs to $\mathcal B$ since $1\in\mathcal U$. On every retained word $R$ choose one fitting form $\xi_R$ on $\mathcal B$. It fits $\chi_R(vS z_i)$ in phase with error below $16n_0\Delta$ for all $v,S,i$. Average first over $S$ using (DS43) with form $w\mapsto\xi_R(vw)$ of norm $\|\xi_R\|$. The average over tags leaves the same circle mean. This gives, simultaneously for $i=1,2$,
+$$
+ \begin{aligned}
+ &\left|\mathbb E_{R,v,S}\chi(Rv S z_i)
+       -\mathbb E_R1_{\neg E}(\chi_R)\Omega_2(\|\xi_R\|\,|z_i|)\right|\\
+ &\hspace{15mm}< a_*+2\pi\,16n_0\Delta+3/(1024u)<1/(128u).
+ \end{aligned}
+ \tag{DS49}
+$$
+Take a dummy zero form on discarded words in the right hand average. Each retained word has its original probability and frequency at most $H_c$.
+
+Finally take the independent product of these lists for all pairs (DS4). To test one pair, freeze every other list. Their product is a fixed planar rotation and commutes with the list for the pair, so (DS49) applies to the character precomposed with that fixed rotation. Average the resulting mixtures with the probabilities of the frozen choices. This proves (DS5) with at most one term per full word. No mixture is required to serve different pairs.
+
+## 6. Exact edges, resource bounds and arithmetic
+
+### 6.1. The interface to the graph proof
+
+Set $\delta=1/u$. Use (DS5) in place of (Y6) in Part III §§5–7 of the core paper. Here is the point requiring simultaneous control. For a rounded vector $w=(h,v)$ from (Y7) with $h\ne0$ and $|v|<1$, let $z_v=\sqrt{1-|v|^2}$ on the real axis. Then $m=p^2-|pv|^2$ is an integer in $[1,p^2]$ and $(h,z_v)$ is a pair in (DS4). This also covers $n=2$ with the empty vertical vector and $m=p^2$.
+
+For any character of the physical group of test steps, extend to the required inputs as in §1. Its vertical factor at $v$ is common to the two steps $(U_i h,v)$ and $(U_i z_v,v)$. When $D_w=\big||w|^2-1\big|\le |h|^2/2$, (DS5) for the horizontal factor and (B2) give
+$$
+ \left|\mathbb E_i\big(\chi(U_i h,v)-\chi(U_i z_v,v)\big)\right|
+ \le \delta/64+2\sqrt{D_w}/|h| .
+ \tag{DS50}
+$$
+Indeed the mixture is common to this pair, has mass at most one and the relative change of radius is at most $D_w/|h|^2$. This is (Y9). The other cases in (Y10) use only the trivial bound and (Y8). The subsequent estimates apply (Y9) separately to each pair and average absolute bounds. They use the same rotation list for every rounded step.
+
+In particular take the points of (Y13),
+$$
+ \left(p^{-1}\sum_{i=1}^b U_i q_i,\quad p^{-1}q_v\right),
+ \qquad q_i\in\{0,\ldots,N-1\}^2,\quad q_v\in\{0,\ldots,N-1\}^{n-2}.
+ \tag{DS51}
+$$
+Use independent uniform blocks and merge coincident points. The physical group argument of (14) applies to the correlation of the square root weights times the colour vectors, including all the tests even when the corresponding differences are absent. Steps omitted in (Y10) carry zero contribution. The periodic table approximation (Y11), the estimate for wrapping the free table blocks, (Y10) and the projection estimate (Y12) give the total error of (Y14),
+$$
+ (3/512+1/64+1/64+5/64)\delta=59\delta/512<\delta/8 .
+$$
+For a proper colouring the exact-edge contribution vanishes. A periodic table would therefore have conflict below $\delta/8$, a contradiction. For the weighted conclusion the same normalisation and rational rounding after (Y14) give (Y5). Explicitly the minimum $m_k$ of the monochromatic edge weight over $k$-colourings satisfies $m_k\le\mu_{n,k}\le m_k+5\delta/32$ for every $k\ge2$. The labelled hypothesis implies the required conflict bound by (U7) and (DS3).
+
+### 6.2. Cost of the rotations
+
+There are at most $10p^4$ pairs in (DS4). Per pair the product (DS11) has at most $B^{440}$ generators and $n_0$ choices of each exponent. The preliminary list and tag list contribute at most $B^{17}$ additional choices together. Thus
+$$
+ \log b\le10p^4\big(B^{440}\log n_0+17\log B\big)\le B^{450}.
+ \tag{DS52}
+$$
+
+Compute both real coordinates of all the following numbers in one common program. The cost of an integer of at most $s$ bits is at most $2s+1$ field operations by doubling, adding one and choosing a sign.
+
+* For each empirical generator use (DS33) on the physical component. The integer literals $m,n',p',k,A,L$ have bit lengths at most $B^{405}$ by (DS32)–(DS34). In particular $p'$ can be used as a signed integer literal after selection. The two square roots for $\sqrt m$ and $\sqrt{1-t_+^2}$ and the field operations fit a cost of $B^{410}$ per generator.
+* The $M$ tags in (DS44) together cost at most $B^4$ field operations by forming their small integer numerators and denominators. All the preliminary rotations from (DS43) can be supplied at cost at most $B^{32}$ using their numerators and denominators of at most $1+B^{14}$ bits each.
+* Hence the common cost is at most $10p^4(B^{440}B^{410}+B^4+B^{32})\le B^{960}$. From these registers any word can be formed by binary powering and complex multiplication using only field operations. A complex multiplication uses at most six such operations. Including the literals for $q_i,p$ and formation of either coordinate of $U_i q_i/p$, the further cost is at most $B^{960}$ since $n_0\le B$ and $N=pT\le B^4$.
+
+These are description costs. The searches for empirical indices require no additional instructions in a coordinate program. By (DS8),
+$$
+ B^{960}\le X^{960\cdot2^{50}}\le h_* .
+$$
+Equations (DS51) and (DS52) now put the required support in the first graph of (DS2). The inclusion in the second follows from $h_*+(h_*+1)2^{h_*}\le2^{2h_*}\le I$ as in (CC24).
+
+### 6.3. Coordinates and uniformity
+
+Use Part VI §2 of the core paper with $h=h_*$ and $I$ of (DS1). The grid coordinates have programs of length less than $h_*$. By (K12) the larger graph has at most $2^{I^4}\le E_2(Z)$ vertices. The degrees are bounded by $2^I$ and (18) with the program height calculation gives height and endpoint bounds $2^{2^{I^6}}\le E_3(Z)$ since $I^6\le2^Z$. For the first graph all summands for one coordinate use the same field of degree at most $2^{h_*}$. The sum estimate following (18) gives height and endpoint bounds $2^{2^{12h_*^3}}\le E_2(Z)$ since $12h_*^3\le Z$. This proves the stated resource bounds.
+
+Both graphs can be enumerated directly from (DS1) and (DS2). For the explicit subset one can fix the first acceptable lists by (BB3), testing their two component errors on the finite frequency grid there. All the probabilities and comparisons at those grid points are algebraic. Use a fixed rule at ties in the rounding of §5.1. Character extensions need only finitely many real phase lifts on a basis of the physical subgroup, with no choice over an uncountable family of possible characters. In particular, restricting any phase of §4 to the two lattice generators scaled by $Z_D$ gives the two frequencies used for (DS30). A single rotated character in the finite argument is tested by arithmetical predicates as in §2. Finite lists of fitting witnesses can be chosen by their rational codes.
+
+The unaltered arithmetic arguments of Part VI §3 handle the group algorithms, algebraic comparisons, ordinary circle and sphere averages and the infimum over periodic tables. The extra steps above use finite sums, finite searches and arithmetic order comparisons on real numbers. The remaining prime estimate below uses finite algebra and finite coefficient identities. Thus these additions are uniform in $\mathsf{ACA}_0$.
+
+## 7. Finite proof of the prime estimate
+
+We give the additive polynomial case of the Stepanov method. We use just finite field extensions, a weighted degree and identities of coefficients.
+
+Let $p$ be prime and let $f\in\mathbb F_p[X]$ have degree $1\le d<p$. We prove
+
+$$
+ \left|\sum_{x\in\mathbb F_p}e(f(x)/p)\right|\le(d-1)\sqrt p .
+ \tag{DS53}
+$$
+
+### 7.1. A point count over extensions
+
+Use local notation $Q=p^\nu$, $D=pd$, for $\nu\ge1$.
+
+The finite fields used in the argument can be constructed as follows. Over $\mathbb F_p$, adjoin roots of irreducible factors one at a time by taking polynomial quotients. Polynomial division and the Euclidean algorithm give inverses in each such quotient. Each step removes a linear factor from the polynomial still to be split, so the construction terminates. In a splitting field of $X^Q-X$ the roots are distinct by the derivative $-1$. The $Q$ roots form a field since raising to the power $Q$ preserves sums, products and inverses. The fixed points of the $p$-th power map are precisely $\mathbb F_p$ by the same root count at $p$. An irreducible of degree $e$ has $e$ distinct conjugates in the Frobenius orbit of one root. Indeed the orbit consists of roots, and its monic product polynomial is fixed by Frobenius and hence divisible by the irreducible. This also proves that its roots belong to $\mathbb F_Q$ exactly when $e\mid\nu$. An orbit in this field of length $e$ contributes $\nu/e$ repeats to the trace. The trace polynomial is $\sum_{j=0}^{\nu-1}X^{p^j}$, nonzero and of degree less than $Q$, with image in the Frobenius fixed field. This proves surjectivity by $\mathbb F_p$-linearity.
+
+We show for $Q\ge(100D)^2$ and any $c\in\mathbb F_Q$ that the number of affine $\mathbb F_Q$-points of
+
+$$
+ Y^p-Y=f(X)+c
+$$
+
+is at most $Q+40D\sqrt Q$. In the quotient ring reduce $Y$ to degree below $p$ using the monic equation. Use weights $p,d$ for $X,Y$. The reduced monomials $X^aY^b$, $a\ge0$, $0\le b<p$, have distinct weights $pa+db$ since $\gcd(p,d)=1$. Reduction preserves the highest weight of a monomial with nonzero leading coefficient, replacing $Y^p$ at the top by the leading monomial of $f$. Thus weights of nonzero elements add under multiplication, and the ring has no zero divisors. The dimension through integer weight $T\ge D$ lies between $T-D$ and $T+1$, because every integer weight $s\ge D$ occurs. Choose the unique $b\in[0,p)$ with $db\equiv s\pmod p$, then $s-db$ is a nonnegative multiple of $p$.
+
+Put $A_1=\lfloor Q/2\rfloor$, $M_1=\lfloor\sqrt Q\rfloor$, $B_1=M_1+16D$. Use as auxiliary function a linear combination of the products $r s^Q$ of reduced monomials of weights at most $A_1,B_1$ respectively. These products have distinct top weights since $A_1<Q$. Thus a nontrivial combination is nonzero.
+
+Introduce a formal displacement $Z$ in $X$, and shift $Y$ by
+
+$$
+ \Delta=-\sum_{j\ge0}\big(f(X+Z)-f(X)\big)^{p^j}.
+$$
+
+Use only terms of degree below $M_1$ in $Z$. Then $\Delta^p-\Delta=f(X+Z)-f(X)$ to this precision. For the coefficient $D_l r$ of $Z^l$ in a shifted monomial $r$, the weight is at most $A_1+D l$. Indeed in each contribution from $\Delta$ to $Z^i$ the $X$-degree is at most $di$ since $p^j\le i$. Here $X$-degree at most $di$ costs weight at most $Di$, and shifting the monomial in $X$ can only decrease its weight. At any rational point the shifted $s^Q$ equals the unshifted value $s$ to this precision.
+
+For $0\le l<M_1$ impose the linear equations that the same combination of $(D_l r)s$ vanish in the quotient ring. The number of equations is at most $M_1(A_1+B_1+D M_1+1)$, strictly less than the number of coefficients, at least $(A_1-D)(B_1-D)$. For the strict inequality subtract the former from the latter to obtain
+
+$$
+ 15DA_1-15D^2-(D+1)M_1^2-(17D+1)M_1>0
+$$
+
+by $\sqrt Q\ge100D$. Indeed dividing by $DQ$ gives a lower bound $15/2-15/10000-15/10000-2-18/100$. Hence there is a nonzero auxiliary function $\Phi$ of weight at most $A_1+QB_1$ vanishing to order at least $M_1$ at every rational point in the indicated coordinate.
+
+Take $\prod_{a\in\mathbb F_p}\Phi(X,Y+a)$. It is a nonzero polynomial in $X$ alone, since its reduced form is translation invariant under $Y\mapsto Y+1$ and has degree below $p$ in $Y$. Any positive such degree would give a nonzero leading term in the difference under translation. Its ordinary $X$-degree is at most $A_1+QB_1$ by the weight bound on the product. At any rational $x$ with a rational point above it, the $p$ translated values of $Y$ give all rational points over $x$. Substitution of the common formal displacement therefore gives a zero of order at least $p M_1$ in the product at $x$. To see the summed order, extend the displacement calculation to precision $p M_1$, using the same formula for $\Delta$. Each individual factor still vanishes to order at least $M_1$. Consequently the rational point count is at most $(A_1+QB_1)/M_1\le Q+40D\sqrt Q$.
+
+### 7.2. The power sums
+
+The trace $\operatorname{Tr}:\mathbb F_Q\to\mathbb F_p$ is onto, since its defining polynomial has degree $Q/p<Q$ and is nonzero. The map $y\mapsto y^p-y$ has kernel of size $p$ and image the trace-zero subspace. Thus the number of $x$ with $\operatorname{Tr} f(x)=t$, for each fixed $t$, is at most $Q/p+40D\sqrt Q/p$ by taking $\operatorname{Tr} c=-t$ above. These counts sum to $Q$, so their total absolute deviation from $Q/p$ is at most $80D\sqrt Q$. Consequently
+
+$$
+ S_\nu=\sum_{x\in\mathbb F_{p^\nu}}
+     e(\operatorname{Tr} f(x)/p)
+ \quad\text{satisfies}\quad
+ |S_\nu|\le80D p^{\nu/2}
+ \qquad (p^\nu\ge(100D)^2).
+ \tag{DS54}
+$$
+
+For a monic polynomial $g$ of degree $k$ with roots $x_i$ counted with multiplicity, put $B(Z)=\prod_i(1-x_i Z)=1+b_1Z+\cdots+b_k Z^k$. Expanding each geometric series gives
+$$
+ -ZB'(Z)=B(Z)\sum_{j\ge1}\left(\sum_i x_i^j\right) Z^j .
+$$
+Thus for $j\le k$ the $j$-th power sum is $-jb_j$ plus a polynomial in the earlier $b_i$. Factorisation of monic polynomials into irreducibles follows by induction on the degree, with uniqueness because the Euclidean algorithm makes each irreducible prime. All identities with series may be truncated just above the coefficient under comparison.
+
+For monic $g\in\mathbb F_p[X]$ let $\chi(g)=e((\sum_{g(x)=0}f(x))/p)$, summing over all roots in a splitting field with multiplicities. The sum belongs to the base field by Frobenius invariance. This is a multiplicative function. Form the series $L_f(Z)=\sum_g\chi(g)Z^{\deg g}$. Every coefficient at degree $k\ge d$ vanishes. Indeed write $g=X^k+b_1 X^{k-1}+\cdots+b_k$. The preceding power sum identity makes the sum inside the phase affine in $b_d$ with coefficient $-d$ times the leading coefficient of $f$, nonzero in $\mathbb F_p$. The constant term of $f$ contributes $k f(0)$ independently of $b_d$. Sum over $b_d$. Thus $L_f$ is a polynomial of degree at most $d-1$ and constant term one.
+
+Factor $L_f=\prod_{i=1}^l(1-\omega_i Z)$ over the algebraic complex numbers, allowing the empty product. Unique factorisation of monic polynomials also expresses $L_f$ as the product of $(1-\chi(g)Z^{\deg g})^{-1}$ over monic irreducibles. Compare coefficients of $Z^\nu$ in $ZL_f'/L_f$. The irreducible factors of degree $e\mid\nu$ contribute $e\chi(g)^{\nu/e}$, exactly the terms from their $e$ roots in $\mathbb F_{p^\nu}$ by the trace formula. Hence
+
+$$
+ S_\nu=-\sum_{i=1}^l\omega_i^\nu .
+$$
+
+Only the coefficients through degree $\nu$ are used. If some $|\omega_i|>\sqrt p$, choose $\nu_0$ with $p^{\nu_0}\ge(100D)^2$ and $(|\omega_i|/\sqrt p)^{\nu_0}>160D$. Among the $8^l+1$ tuples of arguments of $\omega_j^{m\nu_0}$ for $0\le m\le8^l$ two lie in the same product of eighth-turn arcs. With $\nu$ the positive difference of the indices times $\nu_0$, every $\omega_j^\nu$ has real part at least half its modulus. This contradicts (DS54). Thus all $|\omega_i|\le\sqrt p$, giving (DS53) at $\nu=1$.
+
+### 7.3. Arithmetic of the complex factorisation
+
+The complex factorisation of $L_f$ can also be proved within the arithmetic argument. A nonconstant polynomial reaches its least absolute value inside some sufficiently large rational square, since its leading term dominates the lower terms outside such a square. The minimum is obtained by repeatedly subdividing the square into four equal closed squares and retaining one whose infimum is the original infimum. The infima can be computed to arbitrary precision on rational grids by the derivative bound on the initial square. Equalities of these real numbers are arithmetical comparisons. The nested squares determine a point of minimum by their shrinking diameters. If the value there is $a\ne0$, write the expansion after dividing by $a$ as $1+c h^m+O(h^{m+1})$ with $c\ne0$ and $m>0$. There is a unit direction $u$ with $\operatorname{Re}(c u^m)<0$. For example use the roots of unity of a power of two of order greater than $8m$, obtained by successive half angles, and choose an argument nearest to the argument required for $c u^m$ to be negative real. For small positive $t$ the squared modulus at $h=tu$ equals $1+2\operatorname{Re}(c u^m)t^m+O(t^{m+1})<1$, a contradiction. Division by the resulting linear factor and induction give the factorisation. Cyclotomic coefficients and all the roots here are algebraic because each successive root satisfies a polynomial over a finite algebraic extension, whose degree is bounded by multiplying the successive spanning-set sizes. In particular, given algebraic coefficients, the successive factors admit finite algebraic codes. One can search for the next root in these codes and test the equation exactly as in Part VI §3. The least-value argument justifies termination of each such search. Induction uses the finite codes, so the power-sum pigeonhole entails no choice of an infinite family of extension fields or roots.
+
+All these operations are finite. Fields and splitting fields can be constructed by polynomial arithmetic, and the argument with arcs uses algebraic comparisons against eighth roots of unity. The only variable precision of a formal series was a finite truncation chosen before the calculation.
+
+
+===== N332   hn-double-log.md   11111 bytes =====
+# Two-coordinate transfer draft, author checks
+
+The scope is the [pair sampler and graph bound](hn-double-candidate.md), including the new propagation argument, line estimate, sampling and resource bounds. These checks concern the candidate as assembled here. They do not cover a different higher-degree algebra sampler or a separate verification of any particular numerical certificate. The work did not include a release, repository changes, a proof assistant or an independent review.
+
+## Texts and tests read
+
+The SHA-256 digests below refer to local bytes on 12 December 2026 UTC.
+
+| File | Digest |
+| --- | --- |
+| work/hn-double-candidate.md | 25FACA68308B0EBCA67D6D0A53C8D51B2F28FC0CE900BBA85536122541609C54 |
+| research/hadwiger-nelson-core.md | 3A2A7AE2D24BCB673534A44C988C8E251D189ABCD823DE49E1EF13411BCEE17F |
+| work/hn-short-line.md | 38EA38B1D473B28ED209D493CD210A91480F62BC3279D26E0F65103F76EC737D |
+| work/hn-word-progression.md | 2978F44C3760126C34324EC5BE3B617564A81F17CA33FC3FE6F9865F20072CD7 |
+| work/hn-word-inverse.md | 0998EFAEF19376C372637F9157A45C7E30B1AC295B00A7228E9420353ABBDC15 |
+| work/hn-word-tags.md | DED79FA248B242CBD5D59C87088174FC125397AAD406AD5B121CD1A964482586 |
+| work/hn-word-tests.py | D0F4371FF54DA2C64A76D4C030ECDE09A69D5E0EB77D264058527B5FAE976676 |
+| work/hn-word-inverse-tests.py | 6F547EC2B69AEDA4C1DB8F8B1314221EC4AF1F59A6980F2CF8FE2A97472BF42C |
+
+## Mathematical findings
+
+* **DS1–DS10.** For the gap after the radial test, (U7) gives the lower bound required for every periodic table. The growth parameter depends only on $n,u$. The sampler conclusion is common on each single ordered pair, with identical actual words for all pairs. No improved simultaneous result for arbitrary configurations in (7) is asserted. Characters extend from the physical subgroup by a basis of that subgroup. The finitely many extra inputs include both generators for every pulled-back quadratic calculation, intermediate exponents and all frozen rotation products.
+* **DS11–DS21.** The old propagation formulation allowed probes of order $D-1$. The new line proof needs one order less. For $m_*=\lceil qN_1/256\rceil$ the physical walk, including the reverse modular step, uses indices of absolute value at most $10qN_1/4096\le m_*-2$. The singleton, empty and unit-modulus cases use no extra assumption. A small gcd removes a residue of relative length at least $1/(8JK_0)$ and contradicts extremality by $20\gamma<(1-\gamma)/(8JK_0)$. Both Gram estimates use positivity from two independent tags. The first discard bounds sum to less than one quarter of $S^2$. The second step groups by at most $N_1$ values of $d$ even for a long physical step. Reversing order costs two and $(j,d,r)$ determines the counted pair up to this reversal. The renormalisation costs $\alpha^{-3/\gamma}$ and freezing one coordinate costs another $1/\alpha$. Only quarter-turn symmetry of the tag distribution enters.
+* **DS22–DS26.** The short-line sketch referred to an older moment estimate. The candidate uses (A4) with $r=R=B$, $s=4B^3$, retaining all $B$ coordinates in the packing step. The residual exponent loss is at most $2B^{402}e^{-4B}$ on the asserted length interval. The spacing lemma permits repeated wraps, and its length and radius thresholds hold throughout descending induction. The new multiplier is integral at each step and preserves every previous bound. Summation by parts handles the linear coefficient. After reduction by the common gcd, the local leading degree may fall, but remains positive modulo every divisor prime. DS53 handles first powers above $B^4$, and the last base-$p$ digit handles higher powers by the derivative bound. The case $q=1$ is immediate.
+* **DS27–DS42.** Concatenating two integer coordinates per polynomial in (BB3) works simultaneously for every character. At least $Q/B$ successes follow from the full average. The phase subtraction is fixed by the common leading coefficient. In DS36 the old-row multiplier is an integer and its power of $L$ is exactly $s-i$. Since each $m_i$ divides $2^{D_0}D_0!$, all row multipliers divide $F_*$. The correction $p'$ disappears exactly at $s=1$. Spacing at length $Q$ followed by multiplication up to $(2B)!$ gives DS38 without division modulo one. The lift in DS39 agrees on the entire integral lattice. Its ordinary values on $w^s$ for $s<D$ are already smaller than $1/2$ by $L>2^{B^{30}+1}R_0^{D-2}$, justifying the use of DS37 as an ordinary bound. One success with $n'\ge Q/(2B)$ isolates the second component, including $D=2$. For square $m$ the formal two-component calculation is valid and the pulled-back residual vanishes on the second scaled generator. Divisibility of $L$ by $F d_X$ and the extra $1/R_0$ in DS42 give every required probe, even on samples outside the successful set.
+* **DS43–DS49.** The preliminary circle is sampled via integer rounding and (BB3) on two coordinates, then rational stereographic rounding. This requires only algebraic choices and avoids transcendental selection tests. The tag differences have determinant at least $1/(16M^8)$ when nonparallel. The denominator into $\mathbb Z[Y]$ of each inverse-system entry uses the determinant of a matrix with cleared columns. The list of both coefficients for all tests has length at most $B^{41}$, giving $\log_2 d_X\le B^{57}$. Two nonparallel successes give the same form for all the scaled and unscaled probes. Otherwise there are at most $2M$ ordered successes. The exchange in DS47–DS48 uses one common predicate per degree, defined before summing over the target index. The discarded event precedes the tag draw. No tag group closure or invariance of the discarded event is used.
+* **DS50–DS52.** The common mixture on a pair suffices in (Y9) because the vertical factor is identical. All other pair lists can be frozen before invoking the result for a given pair. The original estimate in (Y14) is $59\delta/512$. The product has at most $10p^4$ factors. Every selected generator uses integer literals of at most $B^{405}$ bits, including the signed rounding correction. The common prefix and each continuation fit $B^{960}$. The inequalities $960\cdot2^{50}<2^{60}$, $12h_*^3\le Z$ and $I^6\le 2^Z$ allow (K12) and (18) to be used at the new cutoffs. Search costs are outside the program-length assertion.
+* **DS53–DS54.** The prime estimate has a finite proof. The weighted monomial leading term in the reduced quotient is unique and multiplication preserves its weight. The equation surplus remains positive at $Q=(100D)^2$. The product over all translates in $Y$ is invariant and of reduced degree less than $p$ in $Y$. A common displacement truncated to order $p M_1$ certifies the sum of the orders. Trace fibres give a uniform bound for every sufficiently large extension. Newton identities prove cancellation of degree $k\ge d$ in the series. The logarithmic derivative gives the exact signed power sum and the eighth-turn argument bounds all its roots. The needed root adjunctions have finite algebraic codes.
+* **Scope and handoff.** No unresolved mathematical defect was found in the stated pair construction. The source links are local to the work directory and would require adjustment in another location. Recheck any changed interface or exponent bounds after integration. The illustrative finite tests do not check the entire enormous graph.
+
+## Computation
+
+Python 3.14.7 ran with assertions enabled and bytecode caching disabled. The two existing scripts were unchanged. Their commands relative to the workspace were
+
+~~~console
+python -B -X utf8 work/hn-word-tests.py
+python -B -X utf8 work/hn-word-inverse-tests.py
+~~~
+
+They returned
+
+~~~text
+Progressions pass the interval, residue and two Gram margins
+Verified 43674 finite propagation paths in all blocks up to length 12
+Verified 5660 translation and symmetric two-chord identities
+Both Gram lower bounds pass on 1530 finite masks and progressions
+Stepanov margins and 632 prime-field exponential sums pass
+Full rank in 35 real algebras and 124 exact tag identities
+Verified 1980 component recovery coefficients
+Verified 897 triangular elimination steps and divisibilities
+Logarithmic and program length estimates pass
+~~~
+
+The higher-rank and cyclotomic tests in the second script concern the older draft. The triangular and parameter checks apply here. A separate inline exact calculation tested the rational tags, the stricter probe threshold and the quadratic law, including square $m$.
+
+~~~python
+from fractions import Fraction as F
+from math import gcd, isqrt, ceil, lcm
+assert __debug__
+nd = nw = nc = 0
+for M in (4,8,16,32):
+    U=[]
+    for r in range(M//4):
+        a,b,q=M*M-r*r,2*M*r,M*M+r*r
+        for _ in range(4):
+            assert a*a+b*b==q*q and q<=2*M*M
+            U.append((a,b,q))
+            a,b=-b,a
+    assert len(set((F(a,q),F(b,q)) for a,b,q in U))==M
+    C=[(a*j-c*q,b*j-d*q,q*j) for a,b,q in U for c,d,j in U]
+    for a,b,q in C:
+        for c,d,j in C:
+            t=a*d-b*c
+            if not t:
+                continue
+            assert q*j<=16*M**8 and abs(t)<=128*M**8
+            assert max(abs(q*d),abs(j*b),abs(j*a),abs(q*c))<=abs(t)*32*M**8
+            nd+=1
+    for a,b,q in C:
+        if a or b:
+            assert sum(a*d==b*c for c,d,j in C)<=2*M
+            nc+=1
+A,L,B=64*12**2,1144,8
+Q=4*A*B*L
+for m in range(1,B*B+1):
+    for n in [0,1,Q//(2*B)-1,Q//(2*B),Q//2,Q-1]:
+        p=(A-2)*L-isqrt(n*n*m)
+        assert (A-2)*L-p==isqrt(n*n*m)
+        assert abs(p)<=4*B*Q
+        a,b=1,0
+        for s in range(1,12):
+            a,b=a*p+b*m*n,a*n+b*p
+            assert max(abs(a),abs(b))<=(4*B*Q)**s
+            if n>=Q//(2*B):
+                assert 4*b*b*m>=(Q//(2*B))**(2*s)
+            if isqrt(m)**2==m:
+                r=isqrt(m)
+                assert a+b*r==((A-2)*L)**s
+                assert a-b*r==((A-2)*L-2*n*r)**s
+            nw+=1
+assert (F(1,256)-F(10,4096))*2**62>=2
+print(nd,"nonparallel ordered pairs,",nc,"directions with multiplicity,",nw,"quadratic cases")
+~~~
+
+It returned
+
+~~~text
+1035384 nonparallel ordered pairs, 1300 directions with multiplicity, 4224 quadratic cases
+~~~
+
+A readback check found all 54 numbered displays once each in order, valid DS references and the referenced lettered core equations in the source, with balanced mathematical braces and dollar delimiters. The candidate has 804 lines.
+
+## Elapsed intervals
+
+The following are elapsed seconds on 2026-12-12 UTC for this task alone. They include in-task tool waits. The cutoff is preparation of this record. There was no publication.
+
+| UTC interval | Activity | Seconds |
+| --- | --- | ---: |
+| 11:36:41–11:38:05 | Review of prior arguments and interfaces | 84 |
+| 11:38:05–11:44:21 | Mathematics and construction of the candidate | 376 |
+| 11:44:21–11:47:04 | Review, exact tests, clarifying revisions and digest checks | 163 |
+| 11:47:04–11:48:10 | Handoff and preparation of the release record | 66 |
+
+The split is 376 seconds on mathematics, 247 seconds on review and 66 seconds on release preparation, 689 seconds total. No estimate for earlier tasks is included.
+
+
+===== N333   hn-double-plan.txt   7208 bytes =====
+Core plan: prove constant-error mixed arc comparison norm ≤9/1024 of T_f (rounded arc translations) averaged over f box length n^J, against A (unit translations). W closed large box. Proper 5 labelling ⇒ each compressed by colour average has norm ≤9/1024 for EVERY common orientation prefix B applied to all T_f. For arbitrary B compressed upper forces spectral dispersion theorem from kTextmixed section freq: every proper c on finite box, spectral probability μ of five label-indicators on full Γ normalized by |W|, fixed (not dependent on B), for pivot f=0 the μ-probability averaged over f that centred frequency of B/p or BV_f/p ≤2^{16s} AND they differ by >2^{-4s} is >2^{-e-24}. Repair found by geometry: for soft weights use M global pairing on full cosets rather than internal tile, only tile lower bound. c_i supported in W, d_i² sums ≤2 sum q_i pointwise, L²≤sqrt2, mixed projection ok.
+Contradict dispersion by averaging B=R_tag prod beta_j^v_j alpha_j^h_j with independent v,h uniform 0..N−1, rational unit tag ratio of Gaussian prime and conjugate for each of 2^{1200m} distinct primes log≤2^21 m. For every χ of Γ probability <2^{-e-24} that low+spread occurs! Key arithmetic lemma per axis in short_words followup task. Fix beta=beta_i, alpha in SAME imaginary quadratic field, other factors frozen Z. For t<2N,h<N set z=beta^t alpha^h. For fixed tag R and low sites |ξ|≤H=2^{16s}+1 of χ(Z z R/p), with high probability over R restriction to ALL such sites comes from a real-linear vector-valued map on complex plane applied to z, by triple argument: ≤(2N²)^3 triples. Exclude tags where some triple of low sites has <2^{810m} common tags. For sites low at ≥2 tags, pulled back vectors R ξ align since phases agree on q q' Z[i]/p and 2Hqq'<p. For integer relation of three sites with coefficients bits ≤2^{800m}, the vector sum of aligned frequencies divided by p lies in intersection R Z[i] for every common tag, hence integral with norm divisible by each distinct q, thus zero. Use determinant relation for any three points in Q+Q i sqrt(Q²−a²); powers have bits ≤2^800m. For low start t and shift |k|≤n between t and t+k, exclude sites without a low site at distance ≥2^{40m} on either side along t and one other low h' along h (for fixed tag). Probability ≤(2·2^{40m}+1+2)/N. β, α chosen such that target z beta^k belongs to Z-span of these low sites by local gcd: c=2 Re beta has denominator divisible all primes ≤N^6, U_l=(beta^l−beta^{-l})/(beta−beta^{-1}) monic in c. For q dividing denom c, t endpoints spanning target give q-integral expression with U ratios since ord_q U_l= (l-1)ord_q c; same if c integral U_gap unit. Otherwise q>N^6 bad, choose alpha=(1+bD)/(1−bD), D=beta−beta^{-1}, via CRT over all q dividing numerators of U_l for l≤2N with integral c, avoid denominator and zeros of D coefficient in (1+bD)^{2r} r≤2N, since D² mod q unit, q>N^6. Then two vertical sites span target q-locally; glue denominators. Thus actual target lift agrees with linear continuation mod p. Sine interpolation on long t span shows change <2^{-6m}. Symmetric backwards, sum over J axes, f fixed [0,n), both directions. Extend Γ with p^{-1} times all relevant rotations t<2N,h<N and rational tags. W all coefficient box with D_* product p Q^{2NJ} ∏ denominator(alpha_i)^N ∏ q_tag. Ht log D_* ≤2^{1300m}. Coefficients bounded by sign argument (all embeddings unit), R_box=2^{2^{1400m}} D_*; |W|, height and N-grid cutoff <E2(2J). Tile coverage for all B ≥1-2^-10s.
+Mixed sampler needs very large Q ensuring all small primes in denominators. s=3e+64, m=s+1024≥1088, n=2^39, δ=2^-7, ω=2^-40,γ=2^-84, Hc=16n²2^300m. A=2^200m, N=2^60m, R=2^512m, J=2^300 m^4. Scalar inverse from kTextmixed with B=2^40 m, b=2^14 m, Λ=B³b=2^134 m^4, W0=(B^8)!^(16Bb). Adapt LR lemma4 proof w=32 B²b≤32B³ using b ≥ logB and induction, B may arbitrary integer, correction ρ logL<1, since logL≤2^25 mR. Weil bound q>B^8, D≤2^40. Moment count (#gridded α with |E_x e(α I_P)|≥ε) ≤G·2^146Λ L^{-D}ε^{-2w} for G>8w Q^D by specifying all differences except D as in kTextplanesample. Rational arc S as in kTextmixed. Base U0 from kTextmixed M=2^86, tiny near 1; multiply by independent tag product of h=512 distinct signed split primes out of R pool (q∈(R^12,2R^512], LR §4.2). Each sign direction multiplied by rational correction denominator ≤2^20m to within 2^-8m of 1. D_pool lcm (base product and q and both correction dens in subpool), log ≤2^90m+2^20m poolsize. p0=2^450m D_all D_S; L=2^{2^24 m R} p0² D_C W0 (N^6)!, Q=AL, p=p0 or Q p0, logQ≤2^25m R. Conditional U0 inverse as kTextmixed using S times tag product (divide through by inverse; denominator divides D_S D_all). Works all subpools. Uniform sampling over all tests with J polynomial: for each dyadic t=256..R/2^20 consider subpools size 2^20 t. Moment order 2t gives probability line of sum of t U− t U ≤2^-250t by unique primes argument kTextplanesample (each good position ≥256 unique primes, primitive form on q U forces a sign per unique pole even after invertible corrections). For real Θ lift of ψ(S y/Q^D), grid denominator G=2^160 m^4 Q^D on real coordinates, integer part modulo D_pool. Hit if F=|E_U e(Θ(U) I_P)|>ω/4. If hit probability ≥2^-t, moment≥2^-85t, so 2 independent alternating rows Δ with |M_P(Θ(Δ))|≥2^-86t. Count their scalar images on grid G D_pool by moment count, then fractional parts Θ mod1 via clearing rows and determinant. Union over all subpools, choices, lifts log ≤2^150m^4 t. Define A_t as projections to fractional Θ over all such pools with high hit prob. For empirical failure on full pool there is failure on some subpool of each size by averaging, Jensen. On A_256 union first-pool tests small true mean Hoeffding. On A_2t minus A_t use t subpools, hit prob <2^-t ⇒ failure ≤2^{-Jωt/8}. Outside final use full grid union log ≤2^70 m R. Simultaneously avoid sampled x where small prime q≤N^6 not dividing denom 2t(x) since huge factorial. Then reflection signed Gram comparison same as mixed. All internal sources.
+IMPORTANT CHANGES 04:21. Final rank J=2^208 m (uses multiplicative MGF tail 2^{-Jω/8} for tests with true mean ≤2ω/5, threshold 7ω/8 and hit threshold ω/4; count bound 2^{2^150 m t}, t=256..R/2^20); B=2^40 fixed, b=2^14 m, Λ=2^134 m, t_moment=32Bb,w=2^99 m. LR mean value proof use length threshold (Bb)^{16B}, induction valid since log(Bb)≤b; use B^4 for small prime interpolation, γ/2=2^-85>B^-3. Replace (N^6)! by (N^8)! to ensure all primes ≤N^6 have ≥N² denominator powers. New e,s=3e+80,m=3e+1104≥1104,r=2^{-2e-48}, η=2^{-s}, η/r=ε/2^32,T=2^{e+6}. k≤8 general (9 trivially proper periodic side1/2 mod3), use threshold 1/16 in soft weights, Lipschitz 36,6, sum d_i²≥1/8, M≥ε/68, G²≤17M, dispersion ≤2^-30 ε implies Z'≥M/2; even if not proper the unit comparator gives same-label mass ≥ ε/1024 for that prefix B. Most prefixes good by upper bound and Markov, obtain normalized graph weight ≥2^-12 ε. New top for e=259025 is 2J=2^209*778179 <10^69, order <E2(10^69), true singly exponential in polynomial of 2^e.
+
+
+===== N334   hn-word-inverse-tests.py   5231 bytes =====
+"""Small exact algebra checks accompanying hn-word-inverse.md."""
+
+from math import comb, factorial, prod
+from fractions import Fraction as Fr
+
+
+def scaled(v, a):
+    return [x * a for x in v]
+
+
+def add(v, w, sign=1):
+    return [(v[i] if i < len(v) else 0) +
+            sign * (w[i] if i < len(w) else 0)
+            for i in range(max(len(v), len(w)))]
+
+
+def mul(v, w):
+    out = [0] * (len(v) + len(w) - 1)
+    for i, a in enumerate(v):
+        for j, b in enumerate(w):
+            out[i+j] += a * b
+    return out
+
+
+def power(v, s):
+    out = [1]
+    for _ in range(s):
+        out = mul(out, v)
+    return out
+
+
+def reduce_in(v, f):
+    assert f[-1] == 1
+    out = list(v)
+    while len(out) >= len(f):
+        old = out[-1]
+        for j in range(1, len(f) + 1):
+            out[-j] -= old * f[-j]
+        assert out.pop() == 0
+    return out + [0] * (len(f) - 1 - len(out))
+
+
+def full_rank(rows):
+    rows = [[Fr(v) for v in r] for r in rows]
+    n = len(rows)
+    for i in range(n):
+        pivots = [k for k in range(i, n) if rows[k][i]]
+        if not pivots:
+            return False
+        j = pivots[0]
+        rows[i], rows[j] = rows[j], rows[i]
+        for k in range(i + 1, n):
+            ratio = rows[k][i] / rows[i][i]
+            rows[k] = [a - ratio * b for a, b in zip(rows[k], rows[i])]
+    return True
+
+
+def cheb_doubled(m):
+    # Twice the Chebyshev polynomial at half the argument.
+    out = [[2], [0, 1]]
+    for j in range(2, m + 1):
+        out.append(add([0] + out[-1], out[-2], -1))
+    return out
+
+
+def algebra_checks():
+    ranks = tags = 0
+    for M in (4, 8, 16, 32, 64):
+        d = M // 4
+        c = cheb_doubled(M)
+        f = c[d]
+        for m in (1, 2, 3, 4, 5, 8, 9):
+            v, w = [1], [0]
+            rows = []
+            for _ in range(2*d):
+                rows.append(reduce_in(v, f) + reduce_in(w, f))
+                # Multiplication of v + w Y by T + 8Y.
+                v, w = (reduce_in(add([0] + v, scaled(w, 8*m)), f),
+                        reduce_in(add([0] + w, scaled(v, 8)), f))
+            assert full_rank(rows)
+            ranks += 1
+
+        # Check every complex tagged power, doubled to keep integer entries.
+        x, y = c[1], c[d-1]
+        for j in range(M):
+            a, b = c[j], c[abs(d-j)]
+            next_real = reduce_in(add(mul(a, x), mul(b, y), -1), f)
+            next_imag = reduce_in(add(mul(a, y), mul(b, x)), f)
+            assert next_real == reduce_in(scaled(c[j+1], 2), f)
+            assert next_imag == reduce_in(scaled(c[abs(d-j-1)], 2), f)
+            assert reduce_in(add(mul(a, a), mul(b, b)), f) == reduce_in([4], f)
+            tags += 1
+    print(f"Full rank in {ranks} real algebras and {tags} exact tag identities")
+
+
+def component_checks():
+    identities = 0
+    for h in range(2, 13):
+        for t0 in (-3, 0, 2):
+            roots = [t0] + [t0 + (-1)**i * i for i in range(1, h)]
+            for s in range(1, 11):
+                V = [0]
+                a = [(-1)**i * (2*i + 5) for i in range(h)]
+                a[0] = -sum(a[1:])
+                for i, t in enumerate(roots[1:], 1):
+                    v = [t**k - t0**k for k in range(h)]
+                    V = add(V, scaled(power(v, s), a[i]))
+                U = mul(V, power([1, -t0], s))
+                for r in range(h-1):
+                    value = sum(a[i] * (t - t0)**s * t**r for i, t in enumerate(roots))
+                    assert U[s+r] == comb(s+r-1, r)*value
+                    identities += 1
+    print(f"Verified {identities} component recovery coefficients")
+
+
+def elimination_checks():
+    n = 0
+    for D in range(2, 25):
+        c = [(-1)**i * (3*i+1) for i in range(D)] + [2**D]
+        m = [2**D * comb(D, s) for s in range(D)]
+        common = (2**D * factorial(D))**(D+1)
+        for s in range(D):
+            a = D-s
+            ms = prod(m[:s+1])
+            assert common % ms == 0
+            for AL in (31, 512, 1111):
+                phase = [Fr(k**3 + 7, 19997) for k in range(D)]
+                row = sum(c[r] * comb(r, a) * AL**(D-r) * phase[r-a]
+                          for r in range(a, D+1))
+                residue = prod(m[:s]) * row
+                for i in range(s):
+                    scale = prod(m[:s]) // prod(m[:i+1])
+                    weight = c[a+i] * comb(a+i, a) * AL**(s-i)
+                    residue -= scale * weight * prod(m[:i+1]) * phase[i]
+                assert residue == ms * phase[s]
+                n += 1
+    print(f"Verified {n} triangular elimination steps and divisibilities")
+
+
+def parameter_checks():
+    for t in (16, 17, 24, 32, 1000):
+        B = 2**t
+        # Bounds on logs of F and the prefix length, without forming a factorial.
+        assert B**16 + (B+1)*(B+B*t) + 2*B*(t+1) + B**8*6*t < B**18
+        assert 10*B**4*(B**850+B**4+B**32) < B**960
+        assert B**440*t+17*t < B**445
+        assert B**125 + t < B**300
+        assert B**110 + B**301 + 1 < B**400
+        assert 1002*t < 4*B
+    assert 960*2**50 < 2**60
+    assert 3*2**60 + 4 < 2**64
+    assert 6 < 8
+    print("Logarithmic and program length estimates pass")
+
+
+if __name__ == "__main__":
+    assert __debug__
+    algebra_checks()
+    component_checks()
+    elimination_checks()
+    parameter_checks()
+
+
+===== N335   hn-word-inverse.md   28450 bytes =====
+# A line estimate on the real embeddings and a double exponential transfer
+
+This draft uses [the short polynomial estimate](hn-short-line.md) §§1–2, [the progression argument](hn-word-progression.md), and the [two-coordinate reduction](../outputs/hadwiger-nelson-slices.md). Its line estimate uses integer directions on the power basis of a single real algebra, an extra long sampling variable and polynomial interpolation. An algebra with several components is useful when two square roots need not generate disjoint fields.
+
+## 1. Statement
+
+Put $E_0(x)=x$, $E_{j+1}(x)=2^{E_j(x)}$ and take integers $n\ge2$, $u\ge1$. Let
+
+$$
+ X=65536+16n+u,\qquad Z=X^{2^{64}},\qquad
+ I=2^{\lfloor Z/8\rfloor},\qquad h_*=X^{2^{60}}.
+ \tag{WI1}
+$$
+
+Use $p,T,N,D$ from (Y2), the programs $\mathcal C_I$ from (K2) and the common-prefix sum sets $\mathcal S_{h_*}$ from [the branching proof](../outputs/hadwiger-nelson-branches.md), §5. For every $k\ge2$ with $\mu_{n,k}\ge1/u$ the unit-distance graph on
+
+$$
+ \mathcal S_{h_*}^2\times D^{n-2}
+ \ \subseteq\ \mathcal C_I^2\times D^{n-2}
+ \tag{WI2}
+$$
+
+has chromatic number greater than $k$. Both graphs have at most $E_2(Z)$ vertices. The smaller graph has coordinate degrees at most $E_1(Z)$ and integer polynomial heights and dyadic isolating data at most $E_2(Z)$. The larger graph has the corresponding bounds $E_2(Z)$ and $E_3(Z)$. A subset of the smaller graph carries the simultaneous weighted estimate (Y5). For a strict [labelled certificate](../outputs/hadwiger-nelson-quantitative.md) use $u=\lceil ka/((k-1)g)\rceil$ as in (Y4). The proof is uniform in $\mathsf{ACA}_0$.
+
+The sampler used below gives a common ordinary frequency mixture for a **pair** of horizontal probes at a time. Each character may have a different mixture on a different pair. This suffices in (Y9). The common choice of actual rotations for all the pairs is important.
+
+## 2. Real algebra and parameters for the line estimate
+
+Here $B\ge2^{16}$ is an integer, $2\le D_0\le B$, $0<\varepsilon,\delta'<1$, $16/\varepsilon,1/\delta'\le B$. Write $\log$ for the base two logarithm. Let $\mathcal A=\mathbb Q[\tau]$ be the quotient by a monic integer polynomial of degree $1\le h\le B$ with distinct real roots $\tau_0,\ldots,\tau_{h-1}$. More explicitly take the polynomial ring in one variable and let $\tau$ be that variable modulo the polynomial. It suffices that
+
+$$
+ \max_i|\tau_i|,\quad \max_{i\ne j}|\tau_i-\tau_j|^{-1}
+ \ \le\ 2^{B^{100}}.
+$$
+
+The second condition is empty when $h=1$. Write $x_i$ for evaluation in the $i$-th component, with $x_0$ the physical value. The integer lattice $\mathcal O=\mathbb Z[\tau]$ is closed under multiplication. In the real scalar extension the components give independent coordinates by the invertible Vandermonde matrix. This includes the case of a totally real number field with a chosen integral generator and a specified real embedding.
+
+Take a list $\mathcal X$ in $\mathcal A$ and a positive integer $d_X$ with
+
+$$
+ d_X\mathcal X\subset\mathcal O,\qquad
+ d_X,\ \max_{x\in\mathcal X,\,i}|x_i|\le2^{B^{100}}.
+ \tag{WI3}
+$$
+
+Use any at most $B^2$ integer polynomials $P$ with $2\le D=\deg P\le D_0$, leading coefficient $c_D=2^D$ and sum of absolute coefficients at most $4\cdot 3^D$. We write $P(t)=\sum_r c_r t^r$. Set
+
+$$
+ \begin{aligned}
+ A&=64D_0^2,& C&=2^{2B^{10}},& W&=((B^4)!)^{2B^{10}},&
+ H_0&= C A^{D_0},\\
+ J&=B^6,&
+ F_*&=W(2^{D_0}D_0!)^{D_0+1},&
+ F&=F_*(2B)!(J!)^{h^2},\\
+ R_0&=2^{B^{300}},&
+ L&=d_X F\,2^{B^{400}},&
+ Q&=R_0 L .
+ \end{aligned}
+ \tag{WI4}
+$$
+
+In particular $H_0$ is fixed without seeing $\mathcal X$. There is a list of $t_\ell\in\mathcal A$ of length at most $B^{440}$ with physical values in $[1-2/A,1-1/A)$ and the following property. Given any additive phase $\omega:\mathcal A\to\mathbb R/\mathbb Z$ and one of the polynomials, if
+
+$$
+ \left|\mathbb E_\ell e(\omega(P(t_\ell)))\right|\ge\varepsilon,
+ \tag{WI5}
+$$
+
+then there is a single $|\lambda|\le H_0$ with
+
+$$
+ \|\omega(y)-\lambda y_0\|<\delta'
+ \quad\text{for all } y\in
+ \mathcal X\ \cup\
+ \bigcup_{\ell}\bigcup_{0\le m\le D-2}2T_m(t_\ell)\mathcal X .
+ \tag{WI6}
+$$
+
+Here $e(v)=\exp(2\pi\mathrm i v)$, $\|v\|$ denotes distance to the integers and $T_m$ is the Chebyshev polynomial. Recovering every index $\ell$ is essential for applying (WP5). There is no requirement that the character be linear over the reals on the components.
+
+### 2.1. The full law and its empirical sample
+
+Choose independent uniform integers
+
+$$
+ 1\le j\le J,\qquad 0\le n'<Q,\qquad 0\le k<L.
+$$
+
+Set
+
+$$
+ v(j)=\sum_{i=0}^{h-1}\tau^i j^i,\quad
+ p'=(A-2)L+\lceil -n' v(j)_0\rceil,\quad
+ w=n'v(j)+p',\quad t=\frac{w+k}{AL}.
+ \tag{WI7}
+$$
+
+The correction makes $(A-2)L\le w_0<(A-2)L+1$ and gives the required range for $t_0$. The other components can be much larger.
+
+We give details of the size margins for later use. A Vandermonde matrix on at most $B$ of the given roots has inverse entries at most $2^{B^{104}}$, by the coefficient sums of the Lagrange polynomials $\prod_{j\ne i}(x-\tau_j)/(\tau_i-\tau_j)$. The same bound applies to every subset. We have
+
+$$
+ \log F\le B^{18},\qquad B^{400}\le\log L\le2B^{400},\qquad
+ \max_i |v(j)_i|\le2^{B^{103}},\qquad
+ |p'|,\ \max_i|w_i|\le2^{B^{105}}Q .
+ \tag{WI8}
+$$
+
+The factorial bound follows from $\log(a!)\le a\log a$ and $\log W<B^{16}$. Each $w^s$ for $1\le s\le B$ has power basis coefficients bounded by $2^{B^{108}}Q^s$ by interpolation. Also $\max_i|t_i|\le2^{B^{106}}R_0$.
+
+For each polynomial the vector of coefficients of $(AL)^D P(t)$ on this basis is integral. Concatenate the vectors over all polynomials. The dimension is at most $B^3$ and the sum of absolute values at most $2^{B^{420}}$ by (WI8), the polynomial coefficient bound and interpolation. Apply (BB3)–(BB4) with these parameters and tolerance $\varepsilon/4$. This gives an empirical list of at most $B^{440}$ triples in (WI7) approximating every torus character on the concatenated vectors to within $\varepsilon/4$. For each polynomial choose the relevant block of frequencies $\omega(\tau^i/(AL)^D)$ and set all other frequencies to zero. Thus (WI5) implies the full mean has modulus at least $3\varepsilon/4\ge12/B$.
+
+Call $(j,n')$ successful if the full average in $k$ has modulus at least $2/B$. Call $j$ successful if at least $Q/B$ values of $n'$ succeed. At least $J/B$ values of $j$ succeed. Otherwise, the triangle inequality bounds the full modulus by $2/B+1/B+1/B$.
+
+### 2.2. Simultaneous triangular elimination
+
+Use (SL2) at length $L$ of (WI4). Its argument applies unchanged in the interval $B^{20}\le\log L\le B^{1000}$. In the packing step use the padded degree $B$, $s=4B^3$ and the frequency grid of (CC5), retaining all coordinates in the boxes, then projecting the cluster onto the coefficients needed in (SL3). The residual exponent costs at most $B^{1002}\exp(-4B)<1$ for $B\ge2^{16}$. All other length conditions in (SL3)–(SL5) only use the lower bound. This gives (SL2) with exactly $C,W$ of (WI4) for any integer length in this interval.
+
+For each successful $(j,n')$ the coefficient of $k^a$ in the phase, read modulo one, is
+
+$$
+ \alpha_a=\sum_{r=a}^D c_r\binom ra (AL)^{D-r}
+       \omega(w^{r-a}Z_D),\qquad Z_D=(AL)^{-D}.
+ \tag{WI9}
+$$
+
+The leading coefficient is common to every success. Take $\theta$ the centred representative of $W c_D\omega(Z_D)$, so $|\theta|\le WC/L^D$. Subtract the physical linear phase
+
+$$
+ \lambda=\frac{\theta}{W c_D Z_D},\qquad
+ \omega'(x)=\omega(x)-\lambda x_0 .
+$$
+
+Then $|\lambda|\le H_0$ and $Wc_D\omega'(Z_D)=0$ modulo one. Replacing $\omega$ in (WI9) by $\omega'$ gives coefficients $\alpha'_a$ with
+
+$$
+ \|W\alpha'_a\|\le U/L^a\quad(1\le a\le D),
+ \qquad U=2^{B^{20}} .
+$$
+
+Indeed the physical coefficient subtracted before multiplication by $W$ has modulus at most $H_0\cdot4\cdot 6^D/(AL)^a$, since $|w_0|\le AL$.
+
+For $s=0,\ldots,D-1$ set $m_s=c_D\binom Ds$ and $F_s=W\prod_{i=0}^s m_i$. We claim
+
+$$
+ \|F_s\,\omega'(w^s Z_D)\|\le U^{2s+1}/L^{D-s}.
+ \tag{WI10}
+$$
+
+The first case vanishes. For $a=D-s$ multiply $W\alpha'_a$ by $\prod_{i<s}m_i$. This gives the claimed phase plus terms of indices $i=r-a<s$, with a multiple of $F_i$ in each. The absolute multiplier beyond $F_i$ is at most $U L^{s-i}$ since $\prod_{i<s}m_i$, the binomial and polynomial coefficients and $A^D$ together are below $U$. Thus each old error costs at most $U^{2s}/L^{D-s}$. The newly multiplied error costs at most $U^2/L^{D-s}$. Adding at most $B+1$ terms gives (WI10). Every $F_s$ divides $F_*$ because each $\binom Ds$ divides $D_0!$. Hence for either $F'=F_*$ or $F'=F$ and every success,
+
+$$
+ \|F'\omega'(w^s Z_D)\|
+ \le 2^{B^{24}}/L^{D-s}\qquad(0\le s\le D-1).
+ \tag{WI11}
+$$
+
+### 2.3. From modular to ordinary bounds
+
+For $s=1$ the integral shift $p'$ vanishes after multiplication by $F_*$ since $W c_D\omega'(Z_D)=0$. Hence for each successful $j$,
+
+$$
+ \|n' F_* \omega'(v(j) Z_D)\|
+ \le 2^{B^{24}}/L^{D-1}
+$$
+
+holds for at least $Q/B$ integers $n'\in[0,Q)$. Apply the elementary spacing estimate (SL4) at length $Q$ and density $1/B$, with radius $2^{B^{24}}/L^{D-1}<1/(16B)$. Some positive multiplier at most $2B$ makes $\|F_*\omega'(v(j) Z_D)\|$ after multiplication at most $16 B^2 2^{B^{24}}/(QL^{D-1})$. Multiply up to the common factor $(2B)!$.
+
+Use any $h$ successful $j$'s. The determinant of their matrix of powers $1,j,\ldots,j^{h-1}$ is a nonzero integer dividing $(J!)^{h^2}$ up to sign, by the product formula for the Vandermonde determinant. Each cofactor is at most $h! J^{h^2}$. Applying the integer adjugate and then the missing multiple of this determinant gives
+
+$$
+ \|F\omega'(\tau^i Z_D)\|
+ \le \frac{2^{B^{28}}}{Q L^{D-1}}\qquad(0\le i<h).
+ \tag{WI12}
+$$
+
+In particular this calculation never divides a phase modulo one.
+
+Let $\mathcal L$ denote the real linear form on the scalar extension of $\mathcal A$ whose values on $1,\tau,\ldots,\tau^{h-1}$ are the centred lifts on the left of (WI12). We have $\mathcal L(1)=0$, and
+
+$$
+ \mathcal L(x)\equiv F\omega'(x Z_D)\pmod 1\qquad(x\in\mathcal O).
+$$
+
+By the power basis bound following (WI8) and (WI12), for $1\le s\le D-1$,
+
+$$
+ |\mathcal L(w^s)|
+ \le \frac{2^{B^{110}} Q^{s-1}}{L^{D-1}}
+ \le \frac{2^{B^{110}}R_0^{D-2}}{L}<\tfrac12 .
+$$
+
+This is where the lower bound on $L$ relative to the long sampling factor $R_0$ is needed. Thus on successful pairs the modular estimate (WI11) yields the ordinary estimate
+
+$$
+ |\mathcal L(w^s)|\le 2^{B^{24}}/L^{D-s}
+ \qquad(0\le s\le D-1).
+ \tag{WI13}
+$$
+
+Fix $s=D-1$. For each successful $j$ take a successful $n'\ge Q/(2B)$, available by counting. In the real algebra, $w-w_0\,1=n'(v(j)-v(j)_0\,1)$. By expanding its $s$-th power in (WI13), using $|w_0|\le AL$, and dividing by $(n')^s$ we get
+
+$$
+ |\mathcal L((v(j)-v(j)_0\,1)^s)|
+ \le \frac{2^{B^{30}}}{Q^s L}.
+ \tag{WI14}
+$$
+
+The expansion here uses the real linear form only after its lifts have been justified.
+
+### 2.4. Separating the other real components
+
+Write $\mathcal L(x)=\sum_{i=0}^{h-1} a_i x_i$ in component coordinates. Then $\sum_i a_i=0$. If $h=1$ the form is zero and the next bound is immediate. For $h\ge2$ the polynomial
+
+$$
+ V(Y)=\sum_{i=1}^{h-1}a_i
+ \left(\sum_{b=0}^{h-1}(\tau_i^b-\tau_0^b)Y^b\right)^s
+$$
+
+has degree at most $s(h-1)\le B^2$. By (WI14) it has absolute value at most $2^{B^{30}}/(Q^sL)$ on at least $J/B=B^5$ distinct integers from $[1,J]$. Interpolation at any $s(h-1)+1$ of them costs at most $(B^2+1)(1+J)^{B^2}$ in the coefficient bound, since the denominator products have absolute value at least one.
+
+For each $i>0$ the inner polynomial agrees modulo $Y^h$ with
+
+$$
+ \frac{Y(\tau_i-\tau_0)}{(1-Y\tau_i)(1-Y\tau_0)} .
+$$
+
+Both series begin at degree one. Raising to the power $s$ therefore gives agreement modulo $Y^{s+h-1}$. For $0\le r\le h-2$ the coefficient of degree $s+r$ in $(1-Y\tau_0)^s V(Y)$ equals
+
+$$
+ \binom{s+r-1}{r}\sum_{i=1}^{h-1}
+       a_i(\tau_i-\tau_0)^s\tau_i^r .
+$$
+
+The displayed binomial comes from multiplying $s$ geometric series. Use the inverse Vandermonde bound of §2.1 on the $h-1$ nonphysical roots, divide by the gaps to the power $s$, and use the zero sum for $a_0$. We obtain
+
+$$
+ \max_i |a_i|\le \frac{2^{B^{120}}}{Q^{D-1}L}.
+ \tag{WI15}
+$$
+
+Indeed multiplication by $(1-Y\tau_0)^s$ and division by any gap power cost separately at most $2^{B^{103}}$, and the inverse entries are bounded by $2^{B^{104}}$.
+
+For every $y$ listed in (WI6), including tests involving unsuccessful triples, $y^*=(AL)^D y/F$ lies in $\mathcal O$. In fact $(AL)^m 2T_m(t_\ell)$ is integral in the power basis and $L$ is divisible by $F d_X$, with $m\le D-2$. Also
+
+$$
+ \max_i |y_i|\le 2^{B^{110}}R_0^{D-2}
+$$
+
+by (WI8), (WI3) and the absolute coefficient sum bound $2\cdot 3^m$ from the Chebyshev recurrence. Consequently
+
+$$
+ \|\omega'(y)\|\le |\mathcal L(y^*)|
+ \le \frac{2^{B^{125}}L^D R_0^{D-2}}{Q^{D-1}L}
+ = \frac{2^{B^{125}}}{R_0}<\delta' .
+$$
+
+This proves (WI6). The difference of one power between $s=D-1$ and the largest tested $m=D-2$ pays for all constants. The case $D=2$ includes the unscaled references and their doubles.
+
+## 3. The planar sampler for one pair
+
+For fixed $n,u$ let $p$ be as in (Y2). Consider one pair
+
+$$
+ z_1=(a+\mathrm i b)/p,\qquad z_2=\sqrt m/p,\qquad
+ |a|,|b|\le p,\quad (a,b)\ne(0,0),\quad 1\le m\le p^2
+ \tag{WI16}
+$$
+
+with integral $a,b,m$. This $m$ is independent of the probe order used in (WI6). Take parameters
+
+$$
+ \begin{aligned}
+ \eta&=1/(256u),& a_*&=\eta/4,& \alpha&=a_*^2/2,\\
+ n_0&=2^{62}\alpha^{-(2^{40}+8)},&
+ D_0&=2n_0,& \rho&=2^{-56}\alpha^{9+3\cdot 2^{40}},\\
+ \Delta&=\eta/(1024n_0),&\delta'&=\Delta/32,&
+ \varepsilon&=\rho/32 .
+ \end{aligned}
+ \tag{WI17}
+$$
+
+Let $M$ be the least power of two at least $1024/\rho$ and $\mathcal U$ all $M$-th roots of unity. Take $B$ the least integer at least $\max(2^{16},p,D_0,M,16/\varepsilon,1/\delta')$. The cap $H_0$ of (WI4) is now available. Set
+
+$$
+ H=64p M^4(H_0+1),\qquad H_c=16n_0 H.
+ \tag{WI18}
+$$
+
+We have $B\le X^{2^{50}}$ since $\alpha^{-1}=2^{21}u^2\le X^4$ and $p\le X^{10}$. Also $\log(H_c+1)\le B^{12}$ by (WI4).
+
+### 3.1. Preliminary rotations with rational coordinates
+
+Use (SL12) with the cap $H_c$ and the same $u$. It provides at most $B^{16}$ rotations giving joint quadrature error at most $2/(1024u)$ for $e(\xi(Sz))$, $|z|\le2$, $\|\xi\|_{\mathrm{op}}\le H_c$. Here $\xi$ is any ordinary real linear form on the plane. Indeed the full dyadic order is the least power of two at least $2^{17}u(H_c+1)$, the frequency grid has at most $3+\lceil 2^{22}uH_c\rceil$ points per side, and (SL12) bounds the required sample count by $B^{16}$.
+
+Replace each selected rotation by a rational rotation. Use one of the two charts
+
+$$
+ S(x)=\pm\frac{1-x^2+2\mathrm i x}{1+x^2},\qquad |x|\le1 ,
+$$
+
+which cover the circle and have derivative of modulus at most two. Round $x$ to the nearest point of the uniform grid of mesh $1/G$ in this interval, where $G=\lceil 2^{20}u(H_c+1)\rceil$. This adds at most $8\pi H_c/G<1/(1024u)$ in the exponential mean. All coordinates have integer numerators and denominators bounded in magnitude by $2G^2\le2^{B^{14}}$. Thus the rational list $\mathcal S$ satisfies
+
+$$
+ \left|\mathbb E_{S\in\mathcal S}e(\xi(Sz))-
+ \Omega_2(\|\xi\|_{\mathrm{op}}|z|)\right|
+ <3/(1024u) .
+ \tag{WI19}
+$$
+
+Use the tag-closed set $\mathcal B=\{vSz_i:v\in\mathcal U,\,S\in\mathcal S,\,i=1,2\}$. Its size is at most $B^{18}$.
+
+### 3.2. A real algebra containing all reference coordinates
+
+For the pair (WI16) use the rational algebra with commuting generators $T,Y$ satisfying
+
+$$
+ 2T_{M/4}(T/2)=0,\qquad Y^2=m .
+ \tag{WI20}
+$$
+
+The first is monic integral in $T$ by the doubled Chebyshev recurrence. Its roots are $2\cos(2\pi j/M)$ with $j$ odd and $1\le j<M/2$. The algebra has the basis $T^iY^j$, $0\le i<M/4$, $0\le j<2$, and evaluation at all pairs of roots gives the real scalar extension as a product by interpolation. This holds also for square $m$. Use the physical component $T=2\cos(2\pi/M), Y=\sqrt m$. The tag with physical angle $2\pi/M$ is represented in the complexification by
+
+$$
+ T/2+\mathrm i T_{M/4-1}(T/2).
+$$
+
+At any other component its angle is $\pm 2\pi j/M$ for odd $j$, since the imaginary part is $\sin(j\pi/2)\sin(2\pi j/M)$. Its powers therefore give distinct tags of order $M$ in every component.
+
+Put $\tau=T+8Y$. Its $h=M/2$ evaluations are all distinct. The two signs of $Y$ separate by at least $16\sqrt m-4\ge12$. For a fixed sign the difference of two cosine values for $T$ has modulus at least $1/M^2$ by the product-of-sines identity and $\sin(\pi/M)\ge2/M$. Each evaluation has modulus at most $10p$. Multiplication by $\tau$ has an integer matrix on the given monomial basis, and its monic characteristic polynomial is the product over the distinct evaluations. Vandermonde invertibility proves that $1,\tau,\ldots,\tau^{h-1}$ span the rational algebra. Thus it has the form required in §2, even if some rational algebraic relations on the physical component fail in another component. Every actual additive character used below is pulled back by physical evaluation.
+
+For each $z\in\mathcal B$ make a list of descendants starting with $\mathcal B/z$. For each $y\in\mathcal B/z$ and each ordered pair $v_1\ne v_2$ of tags add
+
+$$
+ \frac{v_2 y}{v_2-v_1},\qquad -\frac{v_1 y}{v_2-v_1}.
+ \tag{WI21}
+$$
+
+For each descendant $y$ and each ordered triple of distinct tags $u_0,u_1,u_2$ put in $\mathcal X$ both real coordinates $x,x'$ solving
+
+$$
+ y=(u_1-u_0)x+(u_2-u_0)x'.
+ \tag{WI22}
+$$
+
+Use the union of these lists for **all** $z$. All divisions are well-defined componentwise. The radii of the pair in every component are unchanged. Distinct tags are separated by at least $4/M$, and the determinant of the two chord vectors in (WI22) has absolute value equal to half the product of the three chord lengths by the sine formula, hence at least $M^{-3}$. In particular all components of the entries of $\mathcal X$ have modulus at most $16pM^4$.
+
+Here is a denominator check for (WI3). On the monomial basis in (WI20), represent a real element by its multiplication matrix and a complex element by the corresponding two by two real block matrix. An element itself is recovered by acting on the vector for one.
+
+* The matrices of $T,Y,\tau$ have integer entries bounded by $2^{B^2}$ by the doubled recurrence and $m\le p^2$. The matrix taking power basis vectors of $\tau$ to the monomial basis has columns obtained by at most $h$ such multiplications. Its nonzero determinant has absolute value below $2^{B^6}$ by expansion. Its absolute value clears the change from integral monomial coefficients to integral coefficients on the power basis.
+* The tag matrices have a common denominator two and numerator entries below $2^{B^6}$ in absolute value. In fact the real and imaginary parts of the $j$-th power at the physical component are $T_j(T/2)$ and $T_{|M/4-j|}(T/2)$, and the same polynomial formulas hold at every component by the sign calculation above. Use the doubled recurrence through index $M$ on the matrix of $T$. Thus each member of $\mathcal B$ has a matrix with a common denominator for its entries and numerator entries all bounded in magnitude by $2^{B^{20}}$, by §3.1 and (WI16).
+* For any one matrix of dimension at most $2h$ with a common denominator and numerators bounded by $2^{B^a}$, $a\ge 6$, the inverse when defined has a common denominator and numerators bounded by $2^{B^{a+2}}$. This follows by applying the adjugate formula to its numerator matrix. Products, sums or differences of two such matrices cost at most the same increase by using product denominators. The matrix of the map in (WI22) can be formed directly with tag denominator two. A single real entry in $\mathcal X$ therefore needs fewer than ten successive such increases from $a=20$, by taking a quotient of two members of $\mathcal B$, optionally multiplying by one of the two factors in (WI21), and solving (WI22).
+
+There are at most $2|\mathcal B|^2(1+2M^2)M^3\le B^{44}$ entries. Multiplying their individual denominators by one another and then by the absolute change-of-basis determinant gives $d_X\le 2^{B^{90}}$. This verifies (WI3).
+
+### 3.3. The strong predicates and the tag count
+
+Apply §2 to this $\mathcal X$ and the polynomials
+
+$$
+ P_{d,r}=2(T_{d+r}-T_{|d-r|}),\qquad 1\le d,r\le n_0.
+$$
+
+Their number is at most $B^2$, their degrees $D=d+r$ lie in $[2,D_0]$, their leading coefficients are $2^D$ and their absolute coefficient sums are at most $4\cdot3^D$. The latter follows from the Chebyshev recurrence. Use physical values for all rotations, writing $t_{\ell,0}$ for the physical component of $t_\ell$. Set
+
+$$
+ b_\ell=t_{\ell,0}+\mathrm i\sqrt{1-t_{\ell,0}^2},
+ \qquad R=\prod_\ell b_\ell^{j_\ell},
+ \qquad 0\le j_\ell<n_0
+ \tag{WI23}
+$$
+
+with independent uniform exponents.
+
+For each additive plane character $\chi$ use the weak good predicate of (WP1)–(WP3) on $\mathcal B$ with parameters $\Delta,H$. Thus a weak fit has tolerance $16n_0\Delta$ in turns and cap $H_c$. Use the strong predicate $G_D$ with tolerance $\Delta$ and cap $H$ on
+
+$$
+ \mathcal B\ \cup\
+ \bigcup_\ell\bigcup_{0\le j\le D-2}2T_j(t_{\ell,0})\mathcal B .
+ \tag{WI24}
+$$
+
+These predicates are nested. The loss of the final order from (WP3) is allowed in (WP5). In the propagation step (WP10) the largest order used is at most $5ql$ where $l\le 2N'/4096$ is the block length and $N'\ge2^{62}$ is the length of the selected progression. Thus $5ql\le10qN'/4096\le\lceil qN'/256\rceil-2$. This is the only place the order range of the strong probes enters. In particular no use of (WI6) beyond degree minus two is required.
+
+Fix $R,z,d,r$ with $z\in\mathcal B$, $D=d+r$, and suppose $\chi_R$ fails $G_D$. Here $\chi_R(x)=\chi(Rx)$. For tags $u',v$ consider the additive character on $\mathcal A$ given by
+
+$$
+ x\longmapsto\chi_R(z u'(1-v)x_0).
+$$
+
+Call the tag pair successful if its modulus in (WI5) is at least $\varepsilon$. By (WI6) each success gives a slope of absolute value at most $H_0$ fitting all the indicated real probes to error below $\Delta/32$.
+
+Suppose at fixed $v$ there are three distinct successful first tags $u_0,u_1,u_2$, with slopes $\lambda_0,\lambda_1,\lambda_2$. Then $y\mapsto \chi_R(z(1-v)y)$ is fitted on every descendant and its multiples in (WI24) by one ordinary linear form. Its values on the two chords in (WI22) are $\lambda_1-\lambda_0,\lambda_2-\lambda_0$. Indeed apply the four fits to $x,x'$ in that equation or to both multiplied by the same $2T_j(t_{\ell,0})$. The total error is below $4\Delta/32$, and the norm is at most $16M^3 H_0$ since the inverse chord matrix has entries of modulus at most $2M^3$.
+
+If two distinct $v_1,v_2$ have this property, compose the two forms with the respective factors of (WI21) and add. The identity
+
+$$
+ (1-v_1)\frac{v_2}{v_2-v_1}
+ -(1-v_2)\frac{v_1}{v_2-v_1}=1
+$$
+
+gives a fit for $y\mapsto\chi_R(zy)$ on $\mathcal B/z$ and its indicated multiples. Both factors have modulus at most $M$. Finally compose with division by $z$, of operator norm at most $p$. This gives a single fit on (WI24) with norm at most $32pM^4 H_0$ and error below $\Delta/4$, contradicting the failure of $G_D$.
+
+Hence at most one $v$ admits three or more successful $u'$'s. At most $3/M$ of all tag pairs succeed, including $v=1$. For $K_R(w)=|\mathbb E_{u'\in\mathcal U}\chi_R(z u' w)|^2$, expand the two tags as $u'$ and $u'v$. We obtain
+
+$$
+ \mathbb E_\ell K_R(P_{d,r}(t_{\ell,0}))
+ \ \le\ 3/M+\varepsilon<\rho
+ \qquad\text{whenever }\chi_R\notin G_{d+r}.
+ \tag{WI25}
+$$
+
+### 3.4. Finishing the pair
+
+Write $E$ for the failure of the weak fit. If for any $z\in\mathcal B$ we had
+
+$$
+ \left|\mathbb E_{R,u'}1_E(\chi_R)\chi_R(u'z)\right|\ge a_* ,
+$$
+
+then (WP4) would follow by Cauchy–Schwarz, since $2\alpha=a_*^2$. By (WP5), with the shorter range justified after (WI24), for every target index $\ell$,
+
+$$
+ \mathbb E_{R,d,r}1_{\neg G_{d+r}}(\chi_R)
+ K_R(P_{d,r}(t_{\ell,0}))\ge\rho .
+$$
+
+Averaging over $\ell$ contradicts (WI25), since $R,d,r$ can all be frozen when using that estimate. This establishes the strict discarded bound simultaneously for every $z$.
+
+For each weakly good $R$ choose one fitting form $\xi_R$ of norm at most $H_c$. Keep it at its original probability and discard the other outcomes. For $z=z_1,z_2$, average the preceding discarded bound at $Sz$, and on good outcomes use the fit at $u'Sz\in\mathcal B$. The phase error contributes at most $2\pi\,16n_0\Delta$. By (WI19) applied to $\xi_R$ composed with $u'$, the rotations $U=Ru'S$ with the three choices independent satisfy
+
+$$
+ \left|\mathbb E_U\chi(U z)-
+ \sum_{R\ \mathrm{good}}\Pr(R)\,
+      \Omega_2(\|\xi_R\|_{\mathrm{op}} |z|)\right|
+ < a_*+2\pi\,16n_0\Delta+3/(1024u)<1/(128u).
+ \tag{WI26}
+$$
+
+The sum may be taken over word outcomes with multiplicity. This is the required pair form of (Y6).
+
+## 4. Assembly and description bounds
+
+Take an independent copy of (WI26) for every pair (WI16) and use the product of all the resulting rotations, written as a uniform list $U_1,\ldots,U_b$ including repetitions. There are at most $(2p+1)^2p^2\le 10p^4$ pairs. In checking (Y9) for one rounded step with $h\ne0$, $|v|<1$, use the pair $z_1=h$, $z_2=z_v$, since $p^2(1-|v|^2)$ is an integer in $[1,p^2]$. Freeze every other pair's rotation. The plane rotations commute, so their product precomposes the given horizontal character. Apply (WI26) to that character and this one pair. The common factor from the vertical step has modulus one. This proves (Y9) at the stated error after averaging over all other rotations. The argument works for each character on the full group of physical tests by the extension in §3.2 of the main proof.
+
+Use (Y7)–(Y14) without further changes. In particular the quadrature in (Y11) is a finite sphere quadrature in the full dimension, and (Y12) controls the short horizontal projections. Thus (Y13) with the present list has the claimed chromatic and weighted conclusions. Individual values of $m$ in (WI16) need only give the line estimate for their own sampler. No product of the dimensions of their real algebras occurs in the word count.
+
+Here are explicit size estimates. The $B$ of (WI17) is common to all pairs. The number of targets per pair is at most $B^{440}$, the tag count at most $B$ and the number of preliminary rotations at most $B^{16}$. Hence
+
+$$
+ \log b\le10p^4\big(B^{440}\log n_0+17\log B\big)
+ \le B^{450}.
+ \tag{WI27}
+$$
+
+All generators, tags and preliminary rotations can be made by a common program of length at most $B^{960}$. To check this directly, in (WI7) the binary lengths of $p',n',j,k,L,A$ are below $B^{405}$ by (WI8), and the integers can be made by at most $3B^{405}$ field operations each. The physical $\tau$ needs only a dyadic half-angle construction and $\sqrt m$. Horner evaluation of $v(j)$ needs fewer than $4B$ additional operations when $\tau j$ is available. A selected $t_{\ell,0}$ and the generator of (WI23) therefore use at most $B^{410}$ operations including all needed integer literals and square roots. The tag list uses half angles and multiplication and fits $B^4$ operations per pair. Each preliminary rotation uses at most $B^{16}$ operations from its rational entries. The total is bounded by $10p^4(B^{440}B^{410}+B^4+B^{32})\le B^{960}$. The search for the empirical indices can take longer.
+
+From these common registers every summand of a horizontal coordinate in (Y13) needs at most $B^{960}$ further field operations without square roots, by powering, complex multiplication and the grid integers. As $B\le X^{2^{50}}$, we have $B^{960}\le h_*$ and $b\le2^{h_*}$. Thus (Y13) is contained in the first set of (WI2). The second inclusion follows from $h_*+(h_*+1)2^{h_*}\le2^{2h_*}\le I$.
+
+Finally (K12) and §6 of the [compass proof](../outputs/hadwiger-nelson-compass.md) give the claims for the larger graph using $I^6\le E_1(Z)$. For the first graph use §5.2 of the branching proof and $12h_*^3\le Z$. The field degree is at most $2^{h_*}$ and the height and endpoint bounds are at most $2^{2^{12h_*^3}}$. The last $n-2$ coordinates use only (Y2).
+
+All choices here are finite, with an empirical list given by the strict enclosure search of (BB3) and (SL12). The new line estimate uses integer lattice operations, real interpolation and finite linear forms. The extremum in (WP8) compares finitely many real numbers arithmetically. These arguments use the same arithmetical comprehension as (Y6)–(Y14).
+
+
+===== N336   hn-word-progression.md   12427 bytes =====
+# A progression argument for the two chord averages
+
+The [two-chord argument](hadwiger-nelson-chords.md) uses a tree of nested reference lists to make a discarded set nearly invariant. The following version uses a single product of intervals of exponents. It needs a stronger conclusion at the line inverse step. The larger the degree recovered in that inverse estimate, the more probes on which it must give an approximation.
+
+## 1. The two levels of approximation
+
+Write $\mathcal U$ for a finite group of roots of unity containing $\mathrm i$. Let $B$ be a finite set of nonzero plane vectors. Fix $z\in B$, identify the plane with complex numbers, and let $\chi$ be an additive character on the algebraic plane. Measure errors in turns. Set
+
+$$
+ 0<\alpha\le1,\qquad \gamma=2^{-40},\qquad
+ n_0\ge 2^{62}\alpha^{-(2^{40}+8)} ,
+ \tag{WP1}
+$$
+
+with $n_0$ an integer. Take a finite list $t_\ell=\cos\theta_\ell$ and the corresponding algebraic rotations $b_\ell=\exp(\mathrm i\theta_\ell)$. For $d,r\ge1$ put
+
+$$
+ P_{d,r}(t)=2(T_{d+r}(t)-T_{|d-r|}(t)),
+ \qquad T_s(\cos\theta)=\cos(s\theta).
+$$
+
+Use one product rotation
+
+$$
+ R=\prod_\ell b_\ell^{j_\ell},
+ \qquad 0\le j_\ell<n_0
+ \tag{WP2}
+$$
+
+with independent uniform exponents. Further fixed rotations or independent factors are permitted. For positive $\Delta,H$ use the following predicates on a rotated character $\chi_R(w)=\chi(Rw)$.
+
+* It is **good** if it is fitted on $B$ by one ordinary real linear form with norm at most $16n_0 H$ and error strictly below $16n_0\Delta$ on every entry. Call the complement $E$.
+* For $1\le D\le 2n_0$, $G_D$ means that a single real linear form of norm at most $H$ fits with errors below $\Delta$ on
+
+$$
+ B\ \cup\
+ \bigcup_{\ell}\bigcup_{0\le m<D}2 T_m(t_\ell) B .
+ \tag{WP3}
+$$
+
+One may add more probes to these nested sets. The estimate below needs a common predicate for all targets at each $D$. One may instead impose the hypotheses for just one exponent under study, but then the output must be read with that predicate.
+
+For any rotation $R$ use the nonnegative positive definite kernel
+
+$$
+ K_R(w)=\left|\mathbb E_{u\in\mathcal U}\chi(Ruz w)\right|^2.
+$$
+
+It is real, bounded by one and invariant under multiplication of $w$ by any tag in $\mathcal U$. We claim that
+
+$$
+ \mathbb E_R 1_E(\chi_R) K_R(1)\ge 2\alpha
+ \tag{WP4}
+$$
+
+implies, for **each** fixed target index $\ell$,
+
+$$
+ \mathbb E_R\mathbb E_{1\le d,r\le n_0}
+ 1_{\neg G_{d+r}}(\chi_R)\,K_R(P_{d,r}(t_\ell))
+ \ \ge\ 2^{-56}\alpha^{9+3\cdot2^{40}} .
+ \tag{WP5}
+$$
+
+For instance a discarded mean $|\mathbb E_{R,u}1_E(\chi_R)\chi(Ruz)|\ge a$ gives (WP4) with $\alpha=a^2/2$ by Cauchy–Schwarz. If $B$ is tag-closed, the good predicate is unchanged on replacing $R$ by $Ru$. In (WP5) the appropriate accuracy is chosen **separately for each degree**. An upper bound can be obtained by first fixing $R,d,r$, then testing all target indices in the line law. This requires no conditional independence of $\chi_R$ from one of its exponent coordinates.
+
+## 2. Fixing the exponent under study
+
+Fix $\ell$ and abbreviate $b=b_\ell$, $t=t_\ell$. Freeze everything in (WP2) except $j=j_\ell$, so $R=R' b^j$. Write $K_j$ and $\chi_j$ for the kernel and character at this rotation. We call an index good, bad or in $G_D$ according to $\chi_j$. By (WP4) we may work on any frozen choice with
+
+$$
+ n_0^{-1}\sum_{j=0}^{n_0-1}1_E(\chi_j)K_j(1)\ge \alpha.
+ \tag{WP6}
+$$
+
+These choices have probability at least $\alpha$ since the summand is in $[0,1]$.
+
+Use the complex vector space on $\mathcal U^2$ with normalised counting inner product. For each position $j$ set
+
+$$
+ V_j(u,v)=1_E(\chi_j)\chi_j(z(u-v)).
+$$
+
+Their norms are at most one. All pairwise inner products are real and nonnegative, because
+
+$$
+ \langle V_i,V_j\rangle
+ =1_E(\chi_i)1_E(\chi_j)
+  \left|\mathbb E_u\chi(R'uz(b^i-b^j))\right|^2.
+ \tag{WP7}
+$$
+
+Taking inner products with the constant function one gives the summand in (WP6). In particular the sum of all $V_j$ has norm at least $\alpha n_0$.
+
+Among nonempty arithmetic progressions in the index interval choose one maximising the norm of the vector sum divided by the length to the power $1-\gamma$. Write its positions as $A(i)=a+qi$ for $0\le i<N$, with $q\ge1$, and put $S=\|\sum_i V_{A(i)}\|$. We have
+
+$$
+ S/N^{1-\gamma}\ge\alpha n_0^\gamma,\qquad
+ N\ge\alpha^{1/\gamma}n_0\ge 2^{62}\alpha^{-8},\qquad S\ge\alpha N.
+ \tag{WP8}
+$$
+
+Every subprogression of $m$ positions has sum of norm at most $S(m/N)^{1-\gamma}$. This also holds when $m=0$.
+
+## 3. A restriction on the strong positions
+
+Set
+
+$$
+ J=2^{12},\qquad K=2^{18},\qquad
+ m_*=\lceil qN/256\rceil .
+$$
+
+Partition the $N$ indices $i$ into $J$ consecutive blocks by $\lfloor Ji/N\rfloor$. Each block has between $N/(2J)$ and $2N/J$ indices. In one block let
+
+$$
+ C=\{i:\chi_{A(i)}\in G_{m_*}\}.
+$$
+
+If $C$ has at least two indices let $u=\min C$, $L=\max C-u$ and $g=\gcd\{i-u:i\in C\}$. We will prove
+
+$$
+ g>K .
+ \tag{WP9}
+$$
+
+### 3.1. Propagation
+
+The identity
+
+$$
+ b^{p+x+2h}-b^{p+x}
+ =2T_{|x+h|}(t)b^{p+h}-2T_{|x|}(t)b^p
+ \tag{WP10}
+$$
+
+holds for all integers $p,x,h$. Thus if $p,p+h$ lie in $G_{m_*}$ and $|x|,|x+h|<m_*$, a fitted form at $p+x$ on $B$ gives one at $p+x+2h$. Add to the old form the two forms at $p+h,p$ composed with the indicated real multipliers, using the sign of each term. The norm increases by at most $4H$ and the error by at most $2\Delta$. This uses only additivity of the character on its actual arguments. The same identity permits the reverse step.
+
+Every $i$ of the block congruent to $u\bmod 2g$ is good at $A(i)$. Here are details of the finite walk. In the cyclic group modulo $L$, the differences $s-u$ for $s\in C$ generate all multiples of $g$. Starting at residue zero, any such residue is reached in at most $L-1$ positive additions by following a shortest path, since positive additions in a finite cyclic group also generate the inverses. After an addition subtract $L$ if necessary to stay in $[0,L)$. End at the residue of $(i-u)/2$. Use additional steps of $\pm L$ until reaching $(i-u)/2$ itself. There are at most $N+1$ such steps. The total is at most $3N$.
+
+Implement this walk on the physical exponent indices by sending each intermediate integer $w$ to $A(u)+2qw$. Each step adding $s-u$ uses (WP10) with $p=A(u)$ and $h=q(s-u)$. For adding or subtracting $L$ use $s=u+L$, reversing the identity when needed. Let $l$ be the length of this block. During modular addition the intermediate $w$ are between 0 and $2L$, and in the final straight walk their absolute values are at most $l$. The positions where (WP10) is used therefore have $|x|,|x+h|\le5ql<m_*$. We allow intermediate exponents outside the original index interval, since powers of $b$ and the character are defined there. Starting from the fit at $A(u)$, (WP10) gives norm at most $(1+12N)H$ and error below $(1+6N)\Delta$. This proves goodness.
+
+### 3.2. Extremality forbids a missing residue of small modulus
+
+If $g\le K$, all vectors in one residue modulo $2g$ in this block would vanish. That residue contains at least $l/(4g)\ge N/(8JK)$ positions by (WP8). Partition the progression into the portions before and after the block, and the $2g$ residue classes inside it. Discard the zero class. By the subprogression bound, the triangle inequality and concavity, we obtain
+
+$$
+ 1\le\sum_i (m_i/N)^{1-\gamma}
+ \le(2K+2)^\gamma(1-1/(8JK))^{1-\gamma}<1,
+$$
+
+where the $m_i$ are the retained lengths. The last inequality follows from $\log_2(2K+2)<20$ and $20\gamma<(1-\gamma)/(8JK)$. This proves (WP9).
+
+If $C$ has one element use $g=N$ and that singleton as the occupied residue. If $C$ is empty use $g=N$ and no occupied residue. Thus in every block $K<g\le N$, and all strong positions in that block lie in a single residue modulo $g$ when present.
+
+## 4. Two Gram inequalities on selected progressions
+
+For positive integers $d$ write $x_d=2\sin(d\theta_\ell)$. In the rest of the proof $i,j,k,l,c$ denote indices **in the chosen progression**. The offsets $d,r$ in the polynomials denote differences of the physical exponents, including the factor $q$.
+
+### 4.1. First pairs
+
+Sum (WP7) over ordered pairs $A(i),A(j)$ with $i,j$ of the same parity. The sum is at least $S^2/2$ by the sum of the squared norms of the two parity sums.
+
+Discard the pairs with $|i-j|<N/128$. Partition into 128 consecutive bins by $\lfloor 128 i/N\rfloor$. A discarded pair belongs to equal or adjacent bins. Each bin has length at most $N/64$, so by (WP7), nonnegativity and the subprogression bound the cost is at most
+
+$$
+ 3\cdot128\,(1/64)^{2-2\gamma} S^2 < S^2/8 .
+$$
+
+Write $k=(i+j)/2$. Also discard the pairs for which $k$ belongs to the occupied residue of its block from §3. For a single block with occupied residue $u\bmod g$, upper bound its cost by counting all pairs in the progression with $i+j\equiv 2u\bmod 2g$. For each of the $2g$ possible residues of $i$, the residue of $j$ is fixed. Each of these classes has length at most $\lceil N/(2g)\rceil\le N/g$ since $g\le N$. The cost over the $J$ blocks is at most
+
+$$
+ 2J K^{-1+2\gamma} S^2 < S^2/8 .
+$$
+
+After keeping $i>j$ and requiring both positions bad, the surviving inner products sum to at least $S^2/8$. For such a pair,
+
+$$
+ d=q(i-j)/2\ge m_*,
+ \qquad b^{A(i)}-b^{A(j)}=\mathrm i b^{A(k)}x_d .
+$$
+
+By (WP7) and tag invariance its contribution is $K_{A(k)}(x_d)$. The pair is determined by $(d,k)$. The surviving set $\mathcal A$ thus satisfies
+
+$$
+ \sum_{(d,k)\in\mathcal A}K_{A(k)}(x_d)\ge \alpha^2 N^2/8.
+ \tag{WP11}
+$$
+
+### 4.2. Second pairs
+
+For a fixed $d$ and a set $F$ of centres $k$ of one parity, use the Gram vectors
+
+$$
+ Z_{d,k}(u,v)=\chi_{A(k)}(z(u-v)x_d).
+$$
+
+The projection on constants gives
+
+$$
+ \sum_{k,l\in F}\langle Z_{d,k},Z_{d,l}\rangle
+ \ge\left(\sum_{k\in F}K_{A(k)}(x_d)\right)^2 .
+ \tag{WP12}
+$$
+
+The diagonal entries are one. For $k\ne l$ set $c=(k+l)/2$, $r=q|k-l|/2$. The inner product in (WP12) is nonnegative and equal to
+
+$$
+ K_{A(c)}(x_dx_r)=K_{A(c)}(P_{d,r}(t)).
+$$
+
+This follows as before by using the quarter turn and the identity $x_dx_r=-P_{d,r}(t)$. We want $c$ outside $C$ in its block. Then $\chi_{A(c)}\notin G_{d+r}$ because $d+r\ge m_*$.
+
+Set $G=2^{32}\alpha^{-4}$. Blocks with $g\le G$ are called small and the others large. One type contributes at least $\alpha^2 N^2/16$ to (WP11).
+
+* For the small type, group the surviving $(d,k)$ by $d$, block, and $k\bmod 2g$. There are at most $2NJG$ groups, since $d$ has at most $N$ possible values. Within each group the midpoint $c$ is in the same block and congruent to $k\bmod g$, so it is outside $C$ by the first discard of occupied residues. Summing (WP12) and using Cauchy–Schwarz gives at least $\alpha^4 N^3/(512JG)$ before removing diagonals. Diagonals cost at most $N^2$, leaving at least $2^{-54}\alpha^8 N^3$ by (WP8).
+* For the large type, group by $d$, block and parity of $k$. The sum is at least $\alpha^4 N^3/(512J)$ before discards. In all the large blocks together, at most $N/G+J$ midpoint indices can be in their respective $C$. For each such index and each $d$, at most $N$ ordered pairs have that midpoint. These entries and all diagonals therefore cost at most $(N/G+J+1)N^2$. Using (WP8) leaves at least $2^{-54}\alpha^8 N^3$ here too.
+
+In both cases each ordered pair counted at a fixed $d$ is determined up to exchange by $r,c$. We have $1\le d,r\le n_0$. Discarding one of the two orders, summing over all $n_0$ possible physical centre indices, and using nonnegativity and (WP8), gives
+
+$$
+ \frac{1}{n_0^3}\sum_{j=0}^{n_0-1}\sum_{d,r=1}^{n_0}
+ 1_{\neg G_{d+r}}(\chi_j) K_j(P_{d,r}(t))
+ \ \ge\ 2^{-55}\alpha^8(N/n_0)^3
+ \ \ge\ 2^{-55}\alpha^{8+3\cdot 2^{40}} .
+$$
+
+Averaging over the frozen choices from (WP6) proves (WP5), with a spare factor of two.
+
+## 5. Arithmetic content
+
+The extremal choice maximises an explicit function of finitely many vector sums, and its exponent is rational. In arithmetical comprehension the required order comparisons on real numbers and the finite maximisation are permissible. The fit predicates on finite probe lists with strict errors can be tested by rational linear forms using the strict slack and a small contraction towards the origin for the norm constraint. The walk in §3.1 is finite arithmetic in cyclic groups. The two remaining estimates use only finite sums and Cauchy–Schwarz. No assumption of invariance of the bad set under any shift is needed.
+
+
+===== N337   hn-word-sl-audit.md   13868 bytes =====
+# Verification record for the progression and line estimates
+
+This records the author-side checks of 12 December 2026 for the two specified proof components. It is a contribution to the [tracked verification framework, edition 2](https://github.com/elliotglazer/protocols/blob/main/Protocol_A.md). The records here neither assess the full transfer paper nor certify a release. The internal arguments below do not rely on an unpublished quantitative line theorem, on a computation of a large graph, or on an external finite-field estimate.
+
+## Bound texts
+
+The digests are SHA-256 on the exact bytes read locally. A different assembled edition requires checking any new statements or changed interfaces.
+
+| Text | SHA-256 |
+| --- | --- |
+| hn-word-progression.md | 2978F44C3760126C34324EC5BE3B617564A81F17CA33FC3FE6F9865F20072CD7 |
+| hn-short-line.md | 38EA38B1D473B28ED209D493CD210A91480F62BC3279D26E0F65103F76EC737D |
+| hadwiger-nelson-chords.md | E5D44B999562B7721F12BC566CAEFF5C6A09E53C668BBD4F8227E45A498ACBF3 |
+| hadwiger-nelson-powers.md | CF4D7EC283A246640E1434F588888A31D695A22183BCB0739D908D83051EE593 |
+| hn-word-tests.py | D0F4371FF54DA2C64A76D4C030ECDE09A69D5E0EB77D264058527B5FAE976676 |
+
+## Proof dependencies and checks
+
+| ID | Claim and consumers | Basis and verification |
+| --- | --- | --- |
+| VP01 | WP4 implies WP6 on mass at least $\alpha$. Used in WP5. | WP4 averages a variable in $[0,1]$. Freezing all but one independent coordinate preserves its uniform law. The selected good lines can vary with the target. No common favourable set of lines is used. For $2\alpha>1$ the hypothesis is impossible. |
+| VP02 | WP7 and WP8. Used throughout WP §§3 and 4. | Normalised counting on the two tags makes the vector projection $1_E K_j(1)$ and each inner product a nonnegative squared modulus after expanding and separating the two independent averages. Select a nonempty arithmetic progression by a finite maximum. The norm of its sum is at most the length and the full interval gives the competitor. Every subprogression is still a progression in the original interval. This proves both length and local norm bounds. |
+| VP03 | WP9 via WP10. Consumed in the first midpoint discard and the two second-pair cases. | The Chebyshev identity follows by multiplying $b^k+b^{-k}=2T_{\lvert k\rvert}(t)$ by the centre power. The old fitting form and two forms evaluated on the actual scaled probes add with norm loss at most $4H$ and phase loss at most $2\Delta$. Subtraction uses the same two fits. In a block with two or more strong positions, the positive-difference walk modulo the largest gap reaches every multiple of the gcd by the Euclidean algorithm. A shortest path repeats no residue. Traversing a modular step and its possible wrap in separate moves keeps $\lvert x\rvert,\lvert x+h\rvert\le5ql<m_*$, since $l\le2N/4096$. The count $3N$ of moves therefore gives the claimed coarse fit. No division by a sine or division in the character group occurs. |
+| VP04 | Ruling out $g\le2^{18}$ in WP9. | The missing class has length at least $N/(8JK)$, since $l\ge N/(2J)$ and $N\ge2^{62}$. For the remaining lengths apply concavity of $x^{1-\gamma}$ on $[0,\infty)$, from its second derivative and continuity at zero. This gives $(2K+2)^\gamma(1-1/(8JK))^{1-\gamma}<1$ using $\log_2(1-y)\le-y$ for $0\le y<1$. A singleton strong set uses modulus $N$ directly. The empty case has no occupied class. |
+| VP05 | WP11. Used in both cases of WP §4.2. | Cauchy–Schwarz applied to the two parity sums gives half the squared norm. The two discards cost separately at most $3\cdot128(1/64)^{2-2\gamma}$ and $2JK^{-1+2\gamma}$ times the squared norm. Nonnegativity allows the larger counting sets. The second bound uses the sum over complementary classes modulo $2g$ over all endpoints, with the factor $2J$ and no division by the length of the retained block. Exchange of endpoints costs two and $(d,k)$ recovers the pair with the prescribed order. |
+| VP06 | WP12 and WP5. | Each second-pair inner product is again a squared modulus. Opposite orders contribute equally, and the quartic product equals $-P_{d,r}(t)$ by the cosine addition formula. The centre and both positive offsets determine the two first centres up to exchange. There are at most $N$ values of the first offset regardless of the physical step $q$. The small-modulus case has at most $2NJG$ groups and one loses at most $N^2$ diagonal terms. In the large-modulus case there are at most $2NJ$ groups and at most $N/G+J$ possible forbidden midpoint positions. In both cases the remaining sum exceeds $2^{-54}\alpha^8 N^3$. The loss from re-normalising $N$ to $n_0$ is at most the factor $\alpha^{-3/\gamma}$, and a further factor $1/\alpha$ accounts for the frozen coordinates. The final characteristic function uses one common predicate per degree before summing over targets. |
+| VL01 | SL3 from CC5, feeding SL2. | Use the padded moment in CC §2.1 with $N=2^{B^{20}}$ and dimension $B$, retaining all coordinates through the packing step. The congruence argument in (A4) has $s=4B^3$ and residual exponent loss at most $B^{22}e^{-4B}<1$. The frequency grid, shift range and box count then have exactly the required margins. After clustering, discard the extra coordinates and compare the first $d-1$. The case $d=1$ uses a geometric sum directly. |
+| VL02 | SL4 to the common denominator before prime elimination. Used in SL5. | A close positive gap $p\le2/\sigma$ exists by counting the shifts. For $\theta=\lVert p\beta\rVert>0$ the signed progression encounters at most $L\theta/p+2$ interval lifts. The bound on the count leaves $4r/\theta\ge\sigma L/(2p)$ using $L\ge16/\sigma^2$. A zero step is immediate. The updated multiplier and old errors are bounded by the same $U$. After at most $B$ updates, $U\le2^{4B^9}$ and every radius is below $\sigma/16$. The linearly varying part is handled by the geometric bound times the endpoint plus total variation of the residual exponential on each residue, less than $1+2\pi BU/q$. This proves all coefficient estimates with one $q\le C$. |
+| VL03 | SL5 and SL6 imply SL2. | Divide the common divisor of $q$ and all nonconstant numerator coefficients before the complete sum. On complete length-$q$ blocks the residual phase variation in the exponential is at most $2\pi B^2 C/L$, and the remainder costs at most $q/L$, with total less than $1/B$. The Chinese remainder expansion $1/(ab)=b^{-1}/a+a^{-1}/b$ modulo one for coprime factors gives primitive local polynomials up to units. At $p>B^4$, the derivative modulo $p$ is nonzero because the reduced degree is in $[1,B]$. For prime powers of exponent at least two, summing over the last digit leaves at most a fraction $(B-1)/p$. At prime modulus use SL6. The case $q=1$ has no factors. The prime exponent bound $2B^{10}$ proves $q\mid W$. |
+| VL04 | SL6 via weighted monomials and extension counts. | For $1\le d<p$ the reduced weights $pa+db$ are distinct, multiplication has a unique top term, and all weights at least $D=pd$ occur. The shifted monomial equations suffice at all rational points by Frobenius and $M_1<Q$. The surplus of coefficients is positive already after dividing by $DQ$ and bounding it below by $15/2-15/10000-15/10000-2-18/100$. The product of the $p$ translates is nonzero, invariant under adding one to $Y$, and has reduced $Y$-degree below $p$, so only its constant term in $Y$ survives by comparison of highest differences. For each rational $x$ with a lift the common formal displacement through precision $p M_1$ proves a zero of order at least $p M_1$. Division by $M_1$ therefore bounds the number of points, including each of the $p$ distinct ordinates. |
+| VL05 | SL7 to SL6. | Trace is surjective, so average and maximal deviations of the trace fibres give total absolute deviation at most $80D\sqrt Q$. Multiplicativity on monic polynomials and the coefficient calculation below give $S_\nu=-\sum \omega_i^\nu$ with at most $d-1$ nonzero summands. The eighth-turn pigeonhole uses one positive $\nu$ at least $\nu_0$ and all powers have real part at least half their moduli. This precludes any modulus above $\sqrt p$. The empty product covers $d=1$. |
+
+## Elementary details for insertion with the line proof
+
+The finite fields used in the argument can be constructed as follows. Over $\mathbb F_p$, adjoin roots of irreducible factors one at a time by taking polynomial quotients. Polynomial division and the Euclidean algorithm give inverses in each such quotient. Each step removes a linear factor from the polynomial still to be split, so the construction terminates. In a splitting field of $X^Q-X$ the roots are distinct by the derivative $-1$. The $Q$ roots form a field since raising to the power $Q$ preserves sums, products and inverses. The fixed points of the $p$-th power map are precisely $\mathbb F_p$ by the same root count at $p$. An irreducible of degree $e$ has $e$ distinct conjugates in the Frobenius orbit of one root. Indeed the orbit consists of roots, and its monic product polynomial is fixed by Frobenius and hence divisible by the irreducible. This also proves that its roots belong to $\mathbb F_Q$ exactly when $e\mid\nu$. An orbit in this field of length $e$ contributes $\nu/e$ repeats to the trace. The trace polynomial is $\sum_{j=0}^{\nu-1}X^{p^j}$, nonzero and of degree less than $Q$, with image in the Frobenius fixed field. This proves surjectivity by $\mathbb F_p$-linearity.
+
+For a monic polynomial $g$ of degree $k$ with roots $x_i$ counted with multiplicity, put $B(Z)=\prod_i(1-x_i Z)=1+b_1Z+\cdots+b_k Z^k$. Expanding each geometric series gives
+$$
+ -ZB'(Z)=B(Z)\sum_{j\ge1}\left(\sum_i x_i^j\right) Z^j .
+$$
+Thus for $j\le k$ the $j$-th power sum is $-jb_j$ plus a polynomial in the earlier $b_i$. This gives the coefficient cancellation in SL §2.2 including the constant term of $f$, which contributes $k f(0)$ independently of $b_d$. Factorisation of monic polynomials into irreducibles follows by induction on the degree, with uniqueness because the Euclidean algorithm makes each irreducible prime. All identities with series may be truncated just above the coefficient under comparison.
+
+For clarity, the complex factorisation of $L_f$ can also be proved within the arithmetic argument. A nonconstant polynomial reaches its least absolute value inside some sufficiently large rational square, since its leading term dominates the lower terms outside such a square. The minimum is obtained by repeatedly subdividing the square into four equal closed squares and retaining one whose infimum is the original infimum. The infima can be computed to arbitrary precision on rational grids by the derivative bound on the initial square. Equalities of these real numbers are arithmetical comparisons. The nested squares determine a point of minimum by their shrinking diameters. If the value there is $a\ne0$, write the expansion after dividing by $a$ as $1+c h^m+O(h^{m+1})$ with $c\ne0$ and $m>0$. There is a unit direction $u$ with $\operatorname{Re}(c u^m)<0$. For example use the roots of unity of a power of two of order greater than $8m$, obtained by successive half angles, and choose an argument nearest to the argument required for $c u^m$ to be negative real. For small positive $t$ the squared modulus at $h=tu$ equals $1+2\operatorname{Re}(c u^m)t^m+O(t^{m+1})<1$, a contradiction. Division by the resulting linear factor and induction give the factorisation. Cyclotomic coefficients and all the roots here are algebraic because each successive root satisfies a polynomial over a finite algebraic extension, whose degree is bounded by multiplying the successive spanning-set sizes. The power-sum pigeonhole therefore entails no choice of an infinite family of extension fields or roots.
+
+## Findings
+
+* FV01. The line draft's §1.1 refers to the earlier unpadded version of CC5 and its introduction has the old local link ending in chebyshev.md. In the assembled proof replace the link by hadwiger-nelson-chords.md and the reference to $s=(d-1)B^2$ by the padded $s=4B^3$ calculation in VL01. This repairs the match to the current congruence argument without changing SL1 or SL2.
+* FV02. The comparative citation to Cochrane and Pinner in SL §2 supplies no theorem used in the proof. The weighted monomial calculation in the text and elementary details above prove the required additive estimate directly. Retain that reference only as historical context or omit it. A separate source claim about published priority is outside this check.
+* FV03. WP5 is conditional on the common strong predicates in WP3. Testing the individual target $t_\ell$ without the other targets would not justify exchanging the line test with the sum over $\ell$. The application must check simultaneous recovery of the probes for each fixed degree. The WP component alone supplies no such inverse theorem.
+
+## Computational evidence
+
+The program hn-word-tests.py uses Python 3.14.7 with assertions enabled and the standard library. On the exact bytes identified above, the command is
+
+~~~console
+python -X utf8 hn-word-tests.py
+~~~
+
+It produced
+
+~~~text
+Progressions pass the interval, residue and two Gram margins
+Verified 43674 finite propagation paths in all blocks up to length 12
+Verified 5660 translation and symmetric two-chord identities
+Both Gram lower bounds pass on 1530 finite masks and progressions
+Stepanov margins and 632 prime-field exponential sums pass
+~~~
+
+These are supplemental exact tests only. The uniform inequalities follow from the mathematical arguments. The numerical kernels in the mask tests are restrictions of additive characters on rational coordinates with denominators powers of five, reduced modulo six. The prime-field comparisons treat degrees below the prime for three and five and use exact quadratic-radical comparisons. None of the proofs relies on a software verdict.
+
+
+===== N338   hn-word-tags.md   5460 bytes =====
+# Rational tags reduce the line algebra to dimension two
+
+The proof (WI7)–(WI15) can be shortened for the transfer. In (WI17) keep $M$ and take
+
+$$
+ \mathcal U=\left\{\mathrm i^j\frac{M^2-r^2+2\mathrm i Mr}{M^2+r^2}:
+     0\le j<4,\quad 0\le r<M/4\right\}.
+ \tag{WT1}
+$$
+
+There are $M$ distinct points because the chart for $0\le r<M/4$ lies in an arc shorter than a quarter turn and has strictly increasing angle. Each point has denominator at most $2M^2$. Any two nonparallel differences $c=u-v$, $c'=u'-v'$ have determinant at least $1/(16M^8)$ in absolute value, by clearing four tag denominators.
+
+The proof of (WP5) requires only invariance of the uniform tag list under $\mathrm i$. In (WP7) the two tags are independent and in (WP11) and (WP12) the kernel is invariant under $\mathrm i$ and $-1$. The discarded mean implies (WP4) by Cauchy–Schwarz because $E$ is placed on $R$ before sampling either tag. Neither invariance of $E$ under tags nor subgroup closure occurs in these steps.
+
+Replace the strong cap by $H=256 p M^8(H_0+1)$ and keep $H_c=16n_0 H$. Use the rational list $\mathcal S$ of (WI19) and $\mathcal B=\{uSz_i:u\in\mathcal U,\ S\in\mathcal S,\ i=1,2\}$. For all $z,w\in\mathcal B$ and every nonparallel pair $c,c'$ of tag differences, put the two real coordinates $x,x'$ solving
+
+$$
+ w/z=cx+c'x'
+ \tag{WT2}
+$$
+
+in the list $\mathcal X$. The algebra is $\mathcal A=\mathbb Q[Y]/(Y^2-m)$ for the pair in (WI16), with physical value $Y_0=\sqrt m$ and other value $Y_1=-\sqrt m$. This includes square $m$. In either component the ratio of two basic vectors in the pair is one or one of
+
+$$
+ \frac{(a-\mathrm i b)Y}{a^2+b^2},
+ \qquad \frac{(a+\mathrm i b)Y}{m}.
+$$
+
+The rest of $w/z$ is the product of two tags and two preliminary rotations, using conjugation to invert a rotation. Each preliminary rotation has common denominator at most $2^{B^{14}}$ by (WI19). The two component values of $x,x'$ have modulus at most $128pM^8$ by the determinant bound and $|w/z|\le2p$. Clear each column of the two by two rational matrix in (WT2) by a factor at most $4M^4$. Its resulting integer determinant has absolute value at most $128M^8$. The original inverse has denominator dividing that absolute determinant by the adjugate formula. Thus each $x,x'$ has a denominator into $\mathbb Z[Y]$ at most
+
+$$
+ 2p^2\cdot(2M^2)^2\cdot2^{2B^{14}}\cdot128M^8\le2^{B^{16}}.
+$$
+
+There are at most $2|\mathcal B|^2 M^4\le B^{41}$ entries. Take their product of denominators for $d_X$, giving $\log_2 d_X\le B^{57}$. This proves (WI3).
+
+## The two-component proof
+
+Use (WI4) with $h=2$, dropping $J$ and taking $F=F_*(2B)!$. Use (WI7) with $v=Y$ fixed and $n',k$ the two independent integers. Then $w_1=w_0-2n'\sqrt m$. Keep the empirical sample by (BB3) with the two integer coefficients in the basis $1,Y$ for each $(AL)^D P(t)$. The size bounds (WI8) follow directly since for any element $x=a+bY$,
+
+$$
+ a=(x_0+x_1)/2,\qquad b=(x_0-x_1)/(2\sqrt m).
+$$
+
+If the empirical mean has modulus at least $\varepsilon$, the full mean has modulus at least $12/B$, hence at least $Q/B$ values of $n'$ give a $k$ mean of modulus at least $2/B$. The elimination (WI9)–(WI11) holds verbatim. In (WI12) no interpolation is required. The value at one vanishes and (SL4) at length $Q$ and density $1/B$ applied to
+
+$$
+ \|n' F_*\omega'(Y Z_D)\|\le2^{B^{24}}/L^{D-1}
+$$
+
+yields the desired bound on the value at $Y$ after multiplication up to $(2B)!$. The real linear lift $\mathcal L$ has $\mathcal L(1)=0$ and $|\mathcal L(Y)|\le2^{B^{28}}/(QL^{D-1})$. For $s\le D-1$ the ordinary size of $\mathcal L(w^s)$ is below one half by (WI8) exactly as before. Thus (WI13) holds on successes.
+
+Write $\mathcal L(x)=a_1(x_1-x_0)$. Select one successful $n'\ge Q/(2B)$. For $s=D-1\ge1$, since $|w_0|\le AL\le Q/(4B)$,
+
+$$
+ |w_1|\ge3Q/(4B),\qquad
+ |w_1^s-w_0^s|\ge (Q/(2B))^s.
+$$
+
+Consequently by (WI13)
+
+$$
+ |a_1|\le \frac{2^{B^{24}}(2B)^{D-1}}{Q^{D-1}L}.
+$$
+
+This proves (WI15) with slack. The same integrality and size calculation proves (WI6), still for every target. For square $m$ the nonphysical component is formally independent and pulling back the character by physical evaluation remains valid.
+
+## Returning to the plane
+
+Use (WI23) and (WI24). At fixed $R,z,d,r$ with $\chi_R\notin G_{d+r}$ call $(u,v)$ successful when the character $x\mapsto\chi_R(z(u-v)x_0)$ has empirical modulus at least $\varepsilon$ in (WI5). If two successful differences $c,c'$ are nonparallel, let their slopes from (WI6) define the values of one ordinary plane linear form on $c,c'$. Applying the two fits in (WT2), including the same multiplier $2T_j(t_{\ell,0})$ on both coordinates when required, gives a fit for $\chi_R(z\,\cdot)$ on every $w/z$ and all its required multiples. The error is below $2\Delta/32$. The inverse matrix has entries of modulus at most $32 M^8$, so after composing with division by $z$ the norm is at most $128 p M^8 H_0$. This contradicts failure of $G_{d+r}$.
+
+All successful nonzero differences must therefore be parallel. For each fixed $u$, a line in that direction through $u$ meets the unit circle in at most one other point. Including the diagonal, at most $2M$ ordered tag pairs succeed. Expanding the kernel directly in the two tags now gives (WI25) with $2/M+\varepsilon$ in place of $3/M+\varepsilon$. Equations (WI26)–(WI27), including the stated common program bound, follow unchanged. The tag construction by (WT1) fits the same $B^4$ budget.
+
+
+===== N339   hn-word-tests.py   7122 bytes =====
+"""Exact examples and inequalities for the progression and prime estimates.
+
+These finite checks illustrate (WP7)-(WP12) and (SL3)-(SL7).
+The arbitrary-length proofs are in the accompanying mathematical notes.
+"""
+from collections import deque
+from fractions import Fraction as F
+from itertools import product
+from math import gcd
+
+
+def margins():
+    gamma = F(1, 2**40)
+    J, K = 2**12, 2**18
+    assert 5*2*256 < J
+    assert 2*K+2 < 2**20
+    assert 20*gamma < (1-gamma)/(8*J*K)
+    # 2^x <= 1+x for 0<=x<=1 by convexity.
+    assert 0 < 12*gamma < 36*gamma <= 1
+    assert F(3*128, 64**2)*(1+12*gamma) < F(1, 8)
+    assert F(2*J, K)*(1+36*gamma) < F(1, 8)
+    # Divide each lower bound after the endpoint and midpoint discards
+    # by alpha^8 N^3, using N >= 2^62 alpha^(-8), alpha <= 1.
+    assert F(1, 512*J*2**32)-F(1, 2**62) > F(1, 2**54)
+    assert F(1, 512*J)-F(1, 2**32)-F(J+1, 2**62) > F(1, 2**54)
+    print("Progressions pass the interval, residue and two Gram margins")
+
+
+def walks():
+    total = 0
+    for length in range(2, 13):
+        for mask in range(1, 2**length):
+            occupied = [i for i in range(length) if mask >> i & 1]
+            if len(occupied) == 1:
+                continue
+            u = min(occupied)
+            steps = [v-u for v in occupied[1:]]
+            L = max(steps)
+            g = gcd(*steps)
+            queue = deque([0])
+            distance = {0: 0}
+            while queue:
+                r = queue.popleft()
+                for step in steps:
+                    t = r + step
+                    w = t % L
+                    if w not in distance:
+                        distance[w] = distance[r] + 1 + int(t >= L)
+                        queue.append(w)
+                    assert 0 <= 2*r <= 2*t <= 4*length
+            assert set(distance) == set(range(0, L, g))
+            for i in range(length):
+                if (i-u) % (2*g):
+                    continue
+                multiples, residue = divmod((i-u)//2, L)
+                assert distance[residue] + abs(multiples) <= 3*length
+                assert 2*(residue+L*multiples)+u == i
+                total += 1
+    print("Verified", total, "finite propagation paths in all blocks up to length 12")
+
+
+def mul(x, y):
+    a, b = x
+    c, d = y
+    return a*c-b*d, a*d+b*c
+
+
+def power(b, j):
+    if j < 0:
+        return power((b[0], -b[1]), -j)
+    out = (1, 0)
+    for _ in range(j):
+        out = mul(out, b)
+    return out
+
+
+def identities():
+    count = 0
+    for b in ((F(3, 5), F(4, 5)), (F(5, 13), F(-12, 13))):
+        terms = {i: power(b, i) for i in range(-40, 41)}
+        for p, x, h in product(range(-2, 3), range(-11, 12), range(1, 12)):
+            for s in (0, 1):
+                lhs = terms[p+x+2*h][s]-terms[p+x][s]
+                rhs = 2*(terms[abs(x+h)][0]*terms[p+h][s]-terms[abs(x)][0]*terms[p][s])
+                assert lhs == rhs
+                count += 1
+        for q in (1, 2, 3):
+            for d1, d2, c in product(range(1, 6), range(1, 6), range(4)):
+                d, r = q*d1, q*d2
+                poly = 2*(terms[d+r][0]-terms[abs(d-r)][0])
+                assert mul(terms[c], (poly, 0)) == tuple(
+                    terms[c+d+r][s]+terms[c-d-r][s]-terms[c+d-r][s]-terms[c-d+r][s]
+                    for s in (0, 1))
+                assert poly == -4*terms[d][1]*terms[r][1]
+                count += 1
+    print("Verified", count, "translation and symmetric two-chord identities")
+
+def actual_gram():
+    # A rational unit b in the Gaussian plane. For powers j>=0 use the
+    # character e((x+2y)/6) on coordinates reduced mod 6, valid because
+    # the chosen real and imaginary denominators are powers of five. Both parity
+    # restrictions and the two Gram comparisons are tested exactly.
+    b = (F(3, 5), F(4, 5))
+    terms = {j: power(b, j) for j in range(-36, 37)}
+
+    def kernel(x):
+        a, b = x
+        def cosine(z):
+            j = z.numerator * pow(z.denominator, -1, 6) % 6
+            return F((2, 1, -1, -2, -1, 1)[j], 2)
+        return F(cosine(a+2*b)+cosine(-b+2*a), 2)**2
+
+    tested = 0
+    for q, offset in product((1, 2, 3), (0, 1)):
+        for mask in range(1, 256):
+            clumps = {}
+            count = 0
+            for parity in (0, 1):
+                positions = [offset + q*i for i in range(parity, 8, 2) if mask >> i & 1]
+                total = 0
+                for i, j in product(positions, repeat=2):
+                    c, d = (i+j)//2, abs(i-j)//2
+                    pair = kernel((terms[i][0]-terms[j][0], terms[i][1]-terms[j][1]))
+                    assert pair == kernel(mul(terms[c], (2*terms[d][1], 0)))
+                    total += pair
+                    if i > j:
+                        clumps.setdefault((d, (c-offset) % (2*q)), []).append(c)
+                assert total >= sum(kernel(terms[i]) for i in positions)**2
+                count += total
+            assert 2*count >= sum(kernel(terms[offset+q*i]) for i in range(8) if mask >> i & 1)**2
+            for (d, _), centres in clumps.items():
+                x = 2*terms[d][1]
+                total = 0
+                for k, l in product(centres, repeat=2):
+                    c, r = (k+l)//2, abs(k-l)//2
+                    P = 2*(terms[d+r][0]-terms[abs(d-r)][0])
+                    total += kernel(mul(terms[c], (P, 0)))
+                assert total >= sum(kernel(mul(terms[k], (x, 0))) for k in centres)**2
+            tested += 1
+    print("Both Gram lower bounds pass on", tested, "finite masks and progressions")
+
+
+def stepanov():
+    # Q >= (100D)^2. Bound the linear-system surplus divided by DQ.
+    assert F(15, 2)-F(15, 10000)-F(15, 10000)-2-F(18, 100) > 0
+    assert 2*(F(1, 2)+16) <= 40
+    # Direct counts over the prime field, with f of degrees below p.
+    # For p=5, the exact cosine of 2 pi/5 is (sqrt(5)-1)/4.
+    # Compare the resulting rational + radical expression by squaring.
+    count = 0
+    for p in (3, 5):
+        for degree in range(1, p):
+            for coeff in product(range(p), repeat=degree):
+                if not coeff[-1]:
+                    continue
+                vals = [sum(c*x**j for j, c in enumerate(coeff, 1)) % p for x in range(p)]
+                counts = [0]*p
+                for x in vals:
+                    for y in vals:
+                        counts[(x-y) % p] += 1
+                assert all(counts[t] == counts[-t] for t in range(p))
+                bound = (degree-1)**2 * p
+                if p == 3:
+                    assert counts[0]-counts[1] <= bound
+                else:
+                    a = 2*(bound-counts[0]) + counts[1]+counts[2]
+                    b = counts[1]-counts[2]
+                    # a >= b sqrt(5)
+                    if b >= 0:
+                        assert a >= 0 and a*a >= 5*b*b
+                    elif a < 0:
+                        assert a*a <= 5*b*b
+                count += 1
+    print("Stepanov margins and", count, "prime-field exponential sums pass")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
+    margins()
+    walks()
+    identities()
+    actual_gram()
+    stepanov()
+
+
+===== N340   hn-word-tower.md   7673 bytes =====
+# Smaller progression constants and the planar tower bound
+
+The double exponential transfer in [the line estimate](hn-word-inverse.md) saves a full power-tower level in the planar example if the constants in [the progression estimate](hn-word-progression.md) are adjusted. This improvement uses parity in the bound for close pairs, and retains the midpoint block when estimating the occupied residues. It works equally with [rational tags](hn-word-tags.md).
+
+## 1. Modified progression lemma
+
+Replace every occurrence of $2^{40}$ in (WP1)–(WP12), including the exponents in (WP1) and (WP5), by $2^{15}$. In §3 of that proof use
+
+$$
+ \gamma=2^{-15},\qquad J=64,\qquad K=24,\qquad
+ m_*=\lceil qN/12\rceil .
+ \tag{WR1}
+$$
+
+The hypotheses and conclusions are otherwise as before. In particular (WP5) reads
+
+$$
+ \mathbb E_{R,d,r} 1_{\neg G_{d+r}}(\chi_R) K_R(P_{d,r}(t_\ell))
+ \ge 2^{-56}\alpha^{9+3\cdot2^{15}}.
+$$
+
+We may use only orders up to $D-2$ at degree $D$. The first part of the proof through (WP8) is unchanged, giving $N\ge2^{62}\alpha^{-8}$. The blocks have lengths $l$ between $N/J-1$ and $N/J+1$, in particular between $0.999N/J$ and $1.001N/J$. All uses of (WP10) in the original walk satisfy
+
+$$
+ 5ql\le 5.005 qN/64\le m_*-2 .
+$$
+
+The indicator implication from the two centres therefore holds with the shorter probe range. We have $m_*\le2n_0$ since $q(N-1)<n_0$ and $N\ge2$.
+
+If $g\le K$, the missing class modulo $2g$ has at least $l/(2g)-1\ge N/(3JK)$ positions. The extremality contradiction in §3.2 is now
+
+$$
+ 1\le (2K+2)^\gamma(1-1/(3JK))^{1-\gamma}<1.
+$$
+
+Indeed $\log_2(2K+2)<6$, $\log_2(1-x)\le-x$ on $[0,1)$ and $6\cdot3JK=27648<2^{15}-1$. Thus (WP9) still holds.
+
+## 2. Two refined discards in §4.1
+
+Retain the initial lower bound $S^2/2$ on the sum over ordered pairs of the same parity. In the following estimates nonnegative inner products allow enlarging the sets of tested pairs. On each product of progressions of lengths $l_1,l_2$, Cauchy–Schwarz and extremality bound the sum by
+
+$$
+ S^2 (l_1 l_2/N^2)^{1-\gamma}.
+ \tag{WR2}
+$$
+
+All decimals below stand for exact rationals. To check fractional exponents use $2^x\le1+x$ for $0\le x\le1$ by convexity.
+
+**Close pairs.** Discard $|i-j|<N/6$. Use $1536$ bins by $\lfloor1536 i/N\rfloor$, each split into the two parities. The bin indices of close pairs differ by at most $256$. Thus for each bin and parity there are at most $513$ possible bins of the same parity. The progression length in any one bin and parity is at most $N/3072+1\le1.001N/3072$. By (WR2) the cost divided by $S^2$ is at most
+
+$$
+ 3072\cdot513\left(\frac{1.001}{3072}\right)^{2-2\gamma}
+ \ \le\ \frac{513}{3072}(1.001)^2(1+24\gamma)
+ \ <\ 0.170 .
+ \tag{WR3}
+$$
+
+Every retained pair now has $q|i-j|/2\ge qN/12$. The offset is integral since the endpoints have the same parity, hence at least $m_*$.
+
+**Occupied midpoints.** For each block with an occupied class $u\bmod g$, discard pairs with $k=(i+j)/2$ in that block and class. If $K<g\le2^{14}$, keep the restriction that $k$ belongs to the block. Partition the first endpoint $i$ into the same $J$ blocks and then modulo $2g$. Each such progression has at most $N/(2Jg)+1\le1.001 N/(2Jg)$ positions. The relation $i+j\equiv2u\bmod 2g$ fixes the residue of $j$. If the bin of $i$ starts at $aN/J$ and that of $k$ at $bN/J$, the relation $j=2k-i$ places $j$ in an interval of length $3N/J$, intersected with the index range. Hence there are at most $3N/(2Jg)+1\le3.001N/(2Jg)$ positions in its progression.
+
+There are $2Jg$ products of progressions for this one midpoint block. By (WR2) the total cost for all blocks of this type, divided by $S^2$, is at most
+
+$$
+ \max_{K<g\le2^{14}}
+ J(2Jg)\left(\frac{1.001\cdot3.001}{(2Jg)^2}\right)^{1-\gamma}
+ \ \le\ \frac{1.001\cdot3.001}{2K}(1+42\gamma)
+ \ <\ 0.064 .
+ \tag{WR4}
+$$
+
+Here $2Jg\le2^{21}$. For $g>2^{14}$ use the original coarser bound. Dropping the midpoint interval restriction leaves $2g$ products of residue classes of lengths at most $\lceil N/(2g)\rceil\le N/g$ since $g\le N$. Their cost over all blocks of this type, divided by $S^2$, is at most
+
+$$
+ 2J(2^{14})^{-1+2\gamma}
+ \ \le\ 2^{-7}(1+28\gamma)<0.008 .
+ \tag{WR5}
+$$
+
+Empty occupied sets have zero cost. The three bounds total less than $0.242<1/4$. Thus more than $S^2/4$ survives out of the initial $S^2/2$. Exchanging the endpoints gives at least $S^2/8$ in the specified order, and (WP11) follows unchanged.
+
+The rest of §4.2 uses the same $G=2^{32}\alpha^{-4}$. All its inequalities improve as $J$ decreases from $2^{12}$ to $64$. For instance the small type leaves at least $(2^{-47}-2^{-62})\alpha^8N^3$ after the diagonal discard. The large type leaves at least
+$$
+ (2^{-15}\alpha^4-2^{-32}\alpha^4-65\cdot2^{-62}\alpha^8)N^3.
+$$
+Both exceed $2^{-54}\alpha^8N^3$. The probability and length losses are unchanged except for the use of $\gamma^{-1}=2^{15}$. This proves the modified lemma.
+
+## 3. Consequence for the graph
+
+In (WI17) replace $2^{40}$ throughout by $2^{15}$. Use (WR1)–(WR5) for the application of (WP5) after (WI24). In (WI1) take
+
+$$
+ Z=X^{2^{31}},\qquad h_*=X^{2^{29}},\qquad I=2^{\lfloor Z/8\rfloor}.
+ \tag{WR6}
+$$
+
+Indeed $\alpha^{-1}=2^{21}u^2\le X^4$. For the tag count, $M\le2^{11}/\rho=2^{67}\alpha^{-(9+3\cdot2^{15})}$. All entries in the maximum defining $B$ are at most $X^{2^{19}}$, since $4(9+3\cdot2^{15})+6<2^{19}$ and $p\le X^{10}$. The line estimate and word counts do not use the previous larger exponents in any other way. We have
+
+$$
+ B^{960}\le X^{960\cdot2^{19}}<h_*,\qquad
+ 12h_*^3\le Z,\qquad I^6\le E_1(Z).
+$$
+
+Thus all claims of (WI2) remain valid with (WR6).
+
+For the planar application write $T_1=2$, $T_{j+1}=2^{T_j}$. Under the geometric input of [the growth argument](../outputs/hadwiger-nelson-growth.md) through (GN17), let $L=T_7/2^{32}$, $q=\lceil(L-13)/2\rceil$, $u=2^{q-6}$ as in the [three-exponential application](../outputs/hadwiger-nelson-chords.md), §7. At $n=2$ one has $\log_2 X\le L$, so
+
+$$
+ \log_2 Z\le 2^{31}L=T_7/2<T_7 .
+$$
+
+Consequently $Z<T_8$. The shared graph has fewer than $T_{10}$ vertices, coordinate degrees below $T_9$, and heights and isolating data below $T_{10}$. It excludes five colours assuming that geometric input. This is a substitution into a quantitative bound and does not separately verify the geometric premise.
+
+## 4. Exact arithmetic checks
+
+~~~python
+from fractions import Fraction as F
+
+g = F(1, 2**15)
+assert 5*F(1001,1000)/64 + F(2,2**62) < F(1,12)
+assert 6*3*64*24 < 2**15-1
+assert F(513,3072)*F(1001,1000)**2*(1+24*g) < F(170,1000)
+assert F(1001,1000)*F(3001,1000)*(1+42*g)/48 < F(64,1000)
+assert (1+28*g)/128 < F(8,1000)
+assert 4*(9+3*2**15)+6 < 2**19
+assert 960*2**19 < 2**29
+assert 3*2**29+4 < 2**31
+print("Progression, program and tower margins pass")
+~~~
+
+## 5. Shorter route if the shell depth may be changed
+
+There is also a way to obtain the same tower level from the original parameters (WI1) with no changes to (WP1)–(WP12). Under (GN17) the actual upper bound for $\log_2(1/\epsilon)$ is $G_7=2^{\lfloor\sqrt{T_6}\rfloor}$. This is at most $T_7/2^{256}$ because $T_6-\sqrt{T_6}\ge256$. Thus one may take $L'=T_7/2^{128}$ instead of $T_7/2^{32}$ in the last step of the growth argument. Indeed
+
+$$
+ \log_2(1/\epsilon)<G_7\le T_7/2^{256}
+ < L'/2-44 .
+$$
+
+It follows that $2^{11}2^{26}\sqrt{2^{13-L'}}\le\epsilon$, so the same shell argument (B8)–(B12) gives the normalized gap with $u=2^{\lceil(L'-13)/2\rceil-6}$. Then (WI1) gives $\log_2 Z\le2^{64}L'=T_7/2^{64}<T_7$ and the same strict bounds $T_{10}$ for vertex count and height, $T_9$ for degree. Sections 1–3 are useful when keeping the earlier shell depth fixed.
+
+

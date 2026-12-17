@@ -1,0 +1,610 @@
+\paragraph{Exact calls.}
+A stage is a sum over descriptors. Each summand is a
+product of identical configurable blocks. Its descriptor
+specifies the settings, exponent and permutation of the
+$T$ elementary labels into equal blocks. Each label
+has $P$ pins including $p$ rail pairs. The descriptor,
+settings and checking circuit take $V^{o(1)}$ bits or
+gates and $|j|\le V^3$. Put $w(g)=\lceil g^{1+\kappa}\rceil$,
+$0<\kappa<1$ rational. A call at height $g$ checks that
+$2^g$ output addresses form a permutation and that each
+output word of $w(g)$ bits is the input word at its address.
+Its volume is $R=2^gw(g)$. A disabled call requires zero
+words and identity addresses.
+
+For a ternary stage of size $e\le Y\le TV$ use
+\[
+      g_0=h-(A_*+10)\log h,\qquad n_0=2^{g_0},\qquad
+      D=Yh^{-a}+e .
+\]
+As in (F.6) group $H$ old blocks as lanes, with
+$I=T/(bH)$ groups if there are $b$ elementary labels
+per old block. We maintain $\log b=O((\log h)^2)$.
+Use equal base bounds $\lceil Y/(IH)\rceil\ge bP$ and
+take
+\[
+ N=\max(1,\min(\lfloor a\log h\rfloor,\lfloor\log(X_0/e)\rfloor)).
+\]
+Thus $X_*=\Theta(D)$ and $z=2048E$ is allowed.
+The exterior action fixes settings and permutes the pin
+groups. Append $\xi$ to the descriptor. Guess and check
+$\tau_i$ inside each group, guessing each shared string
+once and assigning it to both ends.
+
+Here and below the sign of a program is counted with
+multiplicity over accepting guesses. Verify memory by
+sorting records of address, time, old and new word, testing
+agreement at adjacent accesses and the required initial
+value at first access. Verify processor states in time
+order and fix all idle rows and unused guesses. In a
+bitonic merge, at every threshold the large entries form
+a cyclic interval. Comparing opposite positions orders
+the halves at the threshold and leaves a cyclic interval
+in each. Thus the usual recursion sorts with $O(\log^2 L)$
+layers on a power-of-two list of length $L$, each pairing
+indices differing in one bit.
+
+For $O(h)$-bit words, sorting a list of size $\le V^3$
+using sorts of length $n_0$ costs linear volume plus end
+padding $O(n_0)$. Indeed the column construction of
+\cite[\S F1.3]{PA} for base size $B\ge16$ costs
+$O(L(1+\log L/\log B)^C)$ on $L\ge B$ for absolute $C$.
+At length $ku$ sort the $k$ columns of height $u$, deal
+cyclically to $k$ columns and sort again. Counts below
+a threshold differ by at most $k$, so reading by rows
+leaves a window of size $\le k^2$. For $k^2\le u/2$,
+sorting aligned blocks of size $u$ then blocks shifted
+by $u/2$ resolves every such window. The first pass
+preserves the ordered outer parts. Use successive sizes
+$u\mapsto 2^{\lfloor(5/4)\log u\rfloor}$ from $B$,
+padding to powers of two and using the last size strictly
+below a parent. Logarithms grow at least $8/7$-fold and
+the volume multiplier at each step is bounded. A short
+sort uses common guessed addresses on a bounded number
+of calls with the data split into $g_0$-bit fields.
+Verify adjacent order with original positions for ties
+and distinct sentinels. This forces the addresses.
+
+To check a task of cap $L'\le Hh^{O(1)}$ on short
+words, pack its $O(\log h)$-bit trace records in aligned
+packets of $t'$ records where $t'$ is a power of two
+of order $h/\log h$, using at most $h/100$ bits per
+packet. A dictionary query is a marker with length, reads
+of the key and an answer. It is covered by its starting
+packet and the next since $h^{.8}+O(1)<t'$.
+Transitions, queries and signs are verified by tables.
+Each bitonic layer for memory verification is internal
+to a packet or has one partner packet. Use tables on
+these pairs too. Their keys including indices have
+$\le h/4$ bits, so advice fits $V^{1/2}$ bits.
+Verification after the guesses needs
+$O((1+L'/h)\operatorname{polylog}h)$ large word steps.
+
+The open and shared strings are consecutive by intervals.
+Packing thus costs linear time in their word lengths
+plus basic time per endpoint. Public work and table
+installation are bounded by
+$s_i h^{O(1)}+O(V^{.6})\le S_i h^{-1-.04}$
+for large $K$. The total large word cap is
+$(D/h)\operatorname{polylog}h$ using $\sum F_i\le e+V^{o(1)}$.
+Each cap is at most $h^{O(1)}$ times the average
+budget by the uniform $S_i$ and the bound on $W_i$.
+Merge a power of two of groups dominating this ratio.
+Assign the groups in descending order of caps cyclically
+among the new blocks. Each entry after the first is at
+most the preceding cycle average, so twice the new
+average budget suffices in each block. The permutation
+of labels and summaries are public. Use the same hardware
+in each block. Memory checks by short sorts cost
+$O(h\operatorname{polylog}h)$ per word, including shifts
+by successive controlled stages. Full word products if
+needed can use tables on pairs of chunks of at most $h/5$
+bits. End padding costs at most $Tn_0=e/h^{10}$ words.
+Padding both sides of each call to $w(g_0)$ with zeros
+now proves the size bound
+$D h^\kappa\operatorname{polylog}h$ in (F.6).
+
+\paragraph{Probe forcing.}
+We check the uniformity of (F.7)--(F.9) of
+\cite[\S\S F1.4--F1.5]{PA}. Write $n=2^g$, $w=w(g)$,
+$R=nw$, where $(\log h)^2\le g\le h$. Choose
+$1<p_0<1+\kappa/2$ rational and $t=2^{-W}$ sufficiently
+small with $Wp_0$ integral. Constants called structural
+in this part are independent of the numerical precision.
+
+For a given permutation the fixed lists in \cite[\S F1.4]{PA}
+use $N=18(1/t-1)+1$ moves. Each of the $n$ records visits
+a tile, a matched pair in a group, at each move.
+Group sizes are $2^{tg+O_W(1)}$, totaling $\le C_W n$
+per move. To recall the linear count, put
+$D_1=2^{\lfloor tg/9\rfloor}$ and split both current
+lists into blocks of length $L=D_1^9$ with end padding.
+Greedily color the pairs by $D_1$ colors, forbidding a
+color at a block when used $4D_1^8$ times. At most one
+quarter are forbidden on either side. Enter and exit
+by slots of that color in the block. Between these
+two moves one has a separate matching per color with
+list length $4D_1^8\lceil m/L\rceil$ from length $m$.
+After $9(1/t-1)$ splits the central list lengths are
+$\Theta_W(L)$, by the ratios between $4/D_1$ and $8/D_1$.
+
+To implement the coloring take $D_1^4$ strings of
+$\lceil Cg\rceil$ colors such that fewer than $D_1$
+strings have half their entries in any specified
+forbidden set of size $\le D_1/4$. For random strings
+the failure probability is bounded by
+\[
+  2^{D_1}\binom{D_1^4}{D_1}
+    \left(\frac{3/2}{\sqrt 3}\right)^{D_1\lceil Cg\rceil}
+      <1
+\]
+for fixed large $C$, by weighting by $3$ to the count.
+Use the two block positions modulo $D_1^2$ as string
+index. Maintain bit masks of forbidden entries by the
+occurrence lists, in $O(D_1^4g)=O(L)$ total per block.
+Find the first allowed entry with a table on chunks
+of at most $g/2$ bits. A full color scan is charged
+to a block with half the string forbidden. By its final
+forbidden set there are fewer than $D_1$ such strings,
+each tried at most $L/D_1^2$ times at that block.
+Thus the scans too cost $O(L)$. This gives a bounded
+number of $O(g)$-bit word steps per record on average.
+
+Take the three-layer columns described above, including
+fixed identifications. Use joins of length zero given
+by a bounded union of matchings in each group meeting
+every pair of opposite sets of relative size at least
+$\delta$. Indeed on lists of length $l$ the probability
+that $d$ random matchings miss some such pair is at most
+$4^l\exp(-d\delta^2 l)$. Tiles in each layer and probes
+between centers have length one with padding charge
+$t^{p_0}/n$ each in units of $R$. The initial charge
+$3Nt^{p_0}$ is at most one. Set
+\[
+ T_0=t^2,\qquad H_0=\lceil32/T_0\rceil,\qquad
+ \eta=T_0/100,\qquad 4H_0\delta C_W<T_0^2/8 .
+\]
+Use the line tests with this tolerance for the data
+paths and chains of $H_0$ joined tiles. Now fix $M$.
+For each data pair the proposal range is $[0,N]$ and
+for each signed tile pair it is $[0,M+1]$. Normalize
+the inner product by $1/n$ and write $v_i=(x_i-M)_+$.
+For small rational $c_0>0$ with $c_0\|x\|^2\le W^{-4}$
+put
+\[
+ f(x)=c_0\|x\|^2+
+  \frac{W^{-4}}{nN}\sum_{\rm signed}(v_i/T_0)^2,\qquad
+ j(s)=W^{-2}\min(1/s,t^{-8}),\quad 0<s\le1.
+\]
+
+Suppose the core tests pass at sufficiently small mean
+tolerance and $f(x)-j(s)>1/4$, or at $s=1$ the mean
+data proposal exceeds $5/4$. Then
+$s\sum_{\rm signed}(v_i/T_0)^2\ge nN$.
+For $s<t^8$ use $W^{-4}(1+2/T_0^2)<j(s)$.
+For $s\ge t^8$ the reverse strict inequality on the sum
+gives $sf(x)\le2W^{-4}<sj(s)$. At $s=1$ on each good
+path sum the displacements. Each tile contributes at most
+the Euclidean norm of the two readings plus $\sqrt2\eta$.
+Cauchy--Schwarz bounds the mean distance by
+$\eta+N(T_0+\sqrt2\eta)$ plus $N$ times the fraction of
+bad starts. This is below one for large $W$ and small
+mean tolerance.
+
+Mark one eligible sign per tile satisfying
+$s(v_i/T_0)^2\ge1/4$ whenever possible. The unmarked
+tiles account for at most $nN/2$ and each tile contributes
+at most $2/T_0^2$, so at least $T_0^2 nN/4$ are marked.
+Take maximal disjoint chains of $H_0$ tiles of a single
+mark in each group. If $2H_0\lceil\delta l\rceil$
+unused tiles in a group of size $l$ had the same mark,
+divide them into $H_0$ successive equal sets of size
+$2\lceil\delta l\rceil$. At least $\lceil\delta l\rceil$
+in each set are reachable from the previous one by the
+join property. Thus the unused total is at most
+$4H_0\delta C_W nN+o(n)$ by the growing group sizes.
+There are at least $\Delta n$ chains for fixed $\Delta>0$.
+
+Install one probe across each chain, at padding cost
+$P_{\rm new}$ in all. At any sufficiently good new proposal
+$y$ at least three quarters of the chains pass, since their
+starts are distinct. On each passing chain some marked reading
+has dropped by half or more. Otherwise the signed increments
+all exceed $T_0/4-\eta$ and telescope to more than $1+\eta$.
+For the squared positive part the error above the tangent
+dominates the squared change of the positive part.
+Consequently
+\[
+  \frac{s}{2}\left[f(y)-f(x)-\langle\nabla f(x),y-x\rangle\right]
+                         \ge P_{\rm new}+2\xi
+\]
+for fixed $\xi>0$. Indeed each passing chain contributes
+at least $W^{-4}/(32nN)$, more than twice the individual
+padding charge since $N=O(1/t)$ and $p_0>1$.
+This proves (F.7) with a uniform margin.
+
+\paragraph{The finite schedule.}
+Let $w z_i$ be the remaining width of demand $i$ and
+$a_i$ its upper distance. Charge committed routes and
+padding in units of $R$ to $S_0$, subtracting $2M/R$
+for each catalyst bit taken. Leave extra correction
+codes aside for the moment. Use the potential
+\[
+ S_0+F_s(z),\qquad F_s(z)=\max_{0\le x\le a}
+                          \{\langle z,x\rangle-s f(x)\}.
+\]
+At the maximizer $x$ one has
+$z_i\ge s\nabla_i f(x)\ge2sc_0x_i$ by the one-coordinate
+test, including the boundary cases. Clip demands at a
+fixed integer above every gradient coordinate. Routing
+the excess at $a_i$ leaves the potential unchanged.
+Adding the two optimality inequalities gives
+\[
+  2c_0\min(s,s')\|x-x'\|
+                  \le\|z-z'\|+C|s-s'|
+\]
+for $C$ a uniform gradient norm bound. Evaluating
+each maximum at the other's maximizer therefore gives
+linear change $\langle x,\Delta z\rangle-f(x)\Delta s$
+with a uniform quadratic remainder on $s\ge s_0/2>0$.
+For rational $s$ in a fixed list these maxima can be
+computed on rational arguments exactly. Each coordinate
+is obtained by clipping an affine expression on one of
+two intervals. All denominators divide a fixed multiple
+of $w$ for the coordinates, and of $nw^2$ for $f(x)$.
+The coefficients used in the tests are thus given by
+fixed data and $O(\log g)$-bit local factors. The sums
+have $O(g)$ bits. One can use the rational discrepancy
+tables above with their stated slack.
+
+If a mean test fails, greedily select a positive fraction
+of $n$ disjoint marked balls by bounded incidence. Use
+the shortening on each $\lfloor\alpha w/b\rfloor$ times,
+where $b$ is common block width divisible by the selected
+multiplicities. The lower bounds on the selected distances
+give enough available bits for small fixed $\alpha>0$.
+Selectors are communicated on core trees. At a fixed
+histogram each block, even a correction, has the uniform
+saving before its extra correction code. The linear change
+is at most $-c_1\alpha$ for fixed $c_1>0$ and large $g$,
+including ordinary codes and catalyst subtractions.
+The quadratic error is $O(\alpha^2)$, since each affected
+coordinate changes by $O(\alpha)$ with constant independent
+of accuracy and $b$. This gives a fixed decrease
+$\gamma_1>0$. Clip again whenever necessary.
+
+If the core test passes and the excess test for (F.7)
+fires, retain the specified new probes through the following
+operation. Hold back half the current demands and start at
+$(z/2,s/2)$. The new $F$ is initially $F_s(z)/2$.
+Raise the parameter to $s$ restoring demands at the
+constant rate $z/s$ of the old vector. Before each
+increment reduce locally until the core with these probes
+passes. At any such current maximizer $y$ optimality at
+the old $x$ and (F.7) give
+\[
+   \langle z/s,y\rangle-f(y)\le
+           F_s(z)/s-2(P_{\rm new}+\xi)/s .
+\]
+Thus the integrated linear bound leaves a saving $\xi$
+after paying $P_{\rm new}$. A fixed fine rational mesh
+makes the sum of quadratic remainders less than $\xi/4$.
+Round the cumulative widths in bits, returning exact final
+totals. This costs $O(1/w)$ for the fixed mesh, including
+the initial half step. The saving is at least $\xi/2$.
+To bound the number of local rounds in this operation,
+let $B_0$ bound $\langle a,z\rangle$ for clipped demands.
+After $L$ such rounds with
+$L\gamma_1>\max P_{\rm new}+B_0+2\xi$ restore all remaining
+bits directly and finish increasing the parameter. The
+cost of all additions together is at most $B_0$ and raising
+the parameter alone cannot increase $F$. This gives the
+same saving without an unbounded stopping argument.
+
+Start at $s=1$ with zero demands. Inject $w$ bits on every
+data pair, then decrease $s$ to fixed rational $s_0>0$
+with $s_0 f(a)<1$. Before increments use the reductions
+or installations just described until the mean data
+proposal in the first phase is at most $3/2$, respectively
+$f(x)\le j(s)+1/2$ in the second. The linear costs are
+bounded by $3/2$ and
+$\int_0^1(j(s)+1/2)\,ds\le3/2$ since
+$\int_0^1j(s)\,ds=W^{-2}(1+8W\ln 2)$. At fixed fine meshes
+each phase costs at most two including rounding.
+Finish by core paths using
+$\langle z,a\rangle\le F_{s_0}(z)+s_0 f(a)$.
+A global cap times the minimum net saving may be taken
+greater than $N+f(a)+B_0+4$, covering all crude costs
+if the cap is reached, even for negative $S_0$.
+This fixes a structural number $D_0$ of substitution steps,
+with null steps allowed. Earlier probes remain charged but
+are no longer tested. Reserve a common $N_c=O(R)$ catalyst
+bits per parent, sufficient since each column needs $O(w)$
+bits per step. Route unused ones at cost $2M$ canceling
+their subtraction. The total length including padding
+is at most $2MN_c+10R$ plus the extra correction codes,
+as in (F.9). The meshes, tolerances, structural saving
+bounds and operation caps precede the numerical precision.
+The final block size $b$ is then harmless because $b/w$
+tends to zero uniformly on the permitted heights.
+
+\paragraph{Realizing the shorter calls.}
+Group $r\le T$ cells of $m$ calls each and put
+$U=rmR$, $V^{.9}\le U\le V^2$. Sum over permutations
+consistent with the exterior tags and over histograms,
+leaving their ordered words inside each local network.
+A histogram fixes a bundle length and its two end offsets.
+Only the order \emph{inside} it depends on the common word.
+Together with the fixed lists this permits control by
+$O_c(n\operatorname{polylog}g)$ word operations per parent
+at any fixed numerical precision $c$, without scanning
+the individual bits of every word. The fixed radii and
+chain lengths permit direct bounded-neighborhood searches.
+Actual words, selectors, outstanding demands and both
+ends of currently cut demands take structural $O(R)$ bits.
+Given them the local tables are deterministic or reject.
+Their $O_c(w\operatorname{polylog}g)$ gates per site can
+use bitonic sorting on local records with $O_c(\log g)$-bit
+offsets. The possibly large fixed decoders add no guesses.
+Tags and histograms use $O_c(n(g+\log g))=o(R)$ bits.
+
+Apply the two truncations across all cells at each step
+at level $(c+1)U$, choosing the two relative weight bounds
+so small that all extra correction codes together cost
+at most $U$ in length. This is possible by the structural
+buffer bound, the code constants and $D_0$. Each decision
+keeps or removes a whole histogram. The $D_0$ errors sum
+to level $cU$. Record per cell the exponent increments and
+both correction counts at each step, total and interlayer
+lengths, length on tiles and probes including padding,
+and enabled count below. These are $O_c(h)$ bits per cell.
+Fixing the records $\zeta$ permits all coupled tests
+publicly. Remaining histories are independent between
+cells. Thus, writing $I_c$ for the catalyst identity and
+$\operatorname{Tag}$ for the parent call, we obtain (F.8)
+at level $cU$,
+\[
+   (\operatorname{Tag}\otimes I_c)^{\otimes rm}
+       \ \simeq\ \sum_\zeta 2^{a(\zeta)}
+                         \bigotimes_{i=1}^r D_i(\zeta),
+              \qquad |a(\zeta)|=O_c(U),
+\]
+with integral $D_i$. Each history specifies just one
+record, and an impossible record contributes zero.
+
+If interlayer length is below $2MrmN_c-U$, set the term
+aside, retaining it in the sum. Place the three layers
+at $0,\pm1$. In each fixed history all same-layer tables
+are local and the wire cost is at most its interlayer
+length divided by $M$. Folding the histories in a cell
+costs $o(mR)$ by their bit count and width two of the
+triple. Hence the sum of the cell values is at most
+$2rmN_c-U/(2M)$. Otherwise (F.9) leaves at most $12U$
+length for tiles and probes with padding.
+
+Use $g'=\lfloor tg\rfloor-b_0$ and split the last links
+in $w'=w(g')$-bit words. For large $g$,
+$t^{1+\kappa}/2\le w'/w\le t^{p_0}$, paying the final
+padding. The fixed groups have $O(2^{tg})$ slots including
+duplication for splitting. Pack them greedily into larger
+groups of this same order, numbering $O(1+n/2^{tg})$
+per parent with constants independent of $b_0$.
+Make batches of at most $2^{g'-1}$ active transports.
+Full batches use at most $24U$ volume of first children.
+The last batches use at most
+$rm\,O(1+n/2^{tg})\,2^{g'}w'\le U$ for large fixed $b_0$.
+Install one switchable child per possible batch. Physical
+volume is structural $O(mR)$ per cell. Check a prescribed
+enabled count in the ternary part even with child ports
+free, with combined enabled volume at most $100U$.
+
+The sparse compaction used here and below is a finite
+advice calculation. For at most $Ck$ candidates and $k$
+targets, at most $k/2$ active, reserve $\lfloor k/4\rfloor$
+targets. In the rest take a bounded number $d$ of layers
+of random edges so every $\Delta k$ candidates meet
+every $k/5$ targets, rounding set sizes up. Failure has
+bound $2^{(C+1)k}(4/5)^{d\Delta k}$. Greedy matching leaves
+at most $\Delta k$ active candidates. Into the reserve
+of size $R'$ use eight layers. For $j\le\Delta k$ the
+bound for some $j$ candidates having at most $4j$ neighbors
+is
+\[
+  \binom{Ck}j\binom{R'}{4j}(4j/R')^{8j}
+                 \le(C'(j/k)^3)^j .
+\]
+Take $\Delta$ small for the sum to be below one.
+Use permutations on padded blocks of target-set size in
+each layer to bound degrees. Sampling without replacement
+only improves both estimates. In each remaining set some
+target has degree one, by counting its eight incidences
+per candidate. Assign the corresponding candidate and
+remove it, using a fixed-order queue. This takes linear
+time, also for the finitely many small orders by complete
+graphs. Compact source and destination separately, pairing
+unused slots in order with forced zeros.
+
+Verify the word trace of the control by delayed calls at
+height $l$ with
+$(t/2)g^{1-d}\le l\le(2/t)g^{1-d}$.
+Choose $0<d<1/10$ rational with
+$1+d(C+2)<(1+\kappa)(1-d)$ for the absolute exponent
+$C$ in the short sorter bound. A power of two
+$b'\asymp g^{d(C+2)}$ records of $O_c(g)$ bits fit in
+$w(l)$ bits. Use stable radix passes of $\lfloor l/3\rfloor$
+bits. Within aligned blocks of $2^{l-1}$ records sort
+stably, dummies last, and round each real digit run up
+to a multiple of $b'$ by inserting dummies. A scan fixes
+the new positions. For a reversed permutation call
+put old records on the output side with these addresses.
+Force the remaining outputs to dummies with increasing
+addresses. Bijectivity assigns the complementary addresses
+uniquely. Give the blocks a common enlarged length below
+$2^l$ using $O(b'2^{l/3})$ extra records. Sort all packs
+stably by their one real digit, empty packs last. This
+preserves the order within a digit even with intervening
+dummies. In $O(g/l)$ passes the growth factor
+$1+O(b'2^{-2l/3})$ per pass and additive $O(2^l)$ end
+padding leave length $O_c(n\operatorname{polylog}g)$.
+At length $L\ge n$ one pass uses
+$O(L+(L/b')(1+\log L/l)^C)=O(L)$ short slots.
+Thus total delayed volume is
+\[
+   O_c(n\operatorname{polylog}g\, w(l)g/l)
+     =O_c(Rg^{-d\kappa}\operatorname{polylog}g)=o(R).
+\]
+Comparisons, scans and rearrangements have size linear
+in that volume. The other control checks take
+$O_c(ng\operatorname{polylog}g)=o(R)$ gates, with
+$O(h)$ aggregate gates per parent or child negligible
+since $h/2^{g'}=o(1)$. The resulting cell hardware has
+size $O_c(mR\operatorname{polylog}h)$.
+
+Crucially, after freeing all external and child incidences,
+charge even false traces and all delayed sorting bits to
+the $o(mR)$ count. The rest is deterministic given the
+structural buffers and free incidences or rejects. There
+are at most $2^{B mR}$ surviving assignments per cell
+with structural $B$. Thus $c$ can be chosen later and
+the threshold increased to absorb the terms depending
+on $c$.
+
+\paragraph{Acceleration and the rail bound.}
+Take $0<\epsilon<a/10$ and
+$0<\kappa<\min(a/10,\epsilon/8)$, and require also
+$13/\log(1/t)<\kappa$. Starting at the output of (F.6),
+write
+\[
+ g_{i+1}=\lfloor tg_i\rfloor-b_0,\quad
+ J=\min\{i:g_i<(\log h)^2\},\quad
+ R_i=2^{g_i}w(g_i),\quad
+ \mathcal W_i=2^{13i}\lceil Dh^{2\kappa}\rceil .
+\]
+Then $J\le1+\log h/\log(1/t)$,
+$\mathcal W_i=O(Dh^{3\kappa})$ and $TR_i=o(e)$.
+For delayed verification use the first later height
+$\le g_i^{1-d}$, or $\lfloor g_i^{1-d}\rfloor$ if none.
+The latter is already below the final cutoff. The ratio
+bounds on successive heights give the required interval.
+
+Maintain equal physical capacities per block with total
+volume $\le C\mathcal W_i$ and prescribed enabled counts
+with total enabled volume $\le\mathcal W_i/16$ at the
+current height. These hold initially by (F.6).
+Merge a fixed power of two at least $16C$ blocks per
+cell by cyclic assignment in decreasing order of enabled
+counts. With $r$ resulting cells put
+$m=\lceil\mathcal W_i/(rR_i)\rceil$. Each cell has at
+most $m/8$ enabled among at most $Cm$ candidates by
+the average plus the largest entry. Compact to $m$
+ordinary calls, forcing identity tags and zero data on
+spare calls. The compaction control takes $mh^{O(1)}$
+gates by trace verification, negligible relative to
+$mR_i$. Apply (F.8) with
+$\mathcal W_i\le U_i=rmR_i\le2\mathcal W_i$.
+The enabled first-child volume is at most $200\mathcal W_i$,
+and due delayed volume is $o(\mathcal W_i)$ by geometric
+summation with the uniform bound just proved. Since
+$2^{13}/16>200$, the invariant propagates. A common $C$
+suffices since the first-child physical bound uses only
+$U_i$ and structural constants.
+
+For the catalyst identities group $q$ cells at a time,
+$q$ a power of two of order $\mathcal W_i/E$ with
+$(q-1)E/r\ge mN_c$. A cell can therefore borrow distinct
+rail pairs from the other cells in its group. Different
+cells may use the same rail. In cell order splice all
+events on a rail in series, leaving its original two pins
+independent at the owning cell. Identity pairs force
+unique extensions at all other events. After substitution
+the group becomes one block. For a term set aside, fix all
+nonrail pins and put the cell centers three apart on the
+rational spectral line, centered about zero, with terminal
+positions $\pm L$, $L=3q$. Collapse the old hardware into
+its respective centers. Each new catalyst event occupies
+the two sites one unit either side. Thus the connecting
+wires cost exactly $2LE-2rmN_c$. Add the cell bound
+$2rmN_c-U_i/(2M)$, which holds also on translated triples.
+The terminal price is $2L\log\rank$ by the two-point law.
+Dividing by $L$ gives
+\[
+                    2\log\rank\le 2E-U_i/(2ML)
+                                  \le(2-\delta_2)E
+\]
+with fixed $\delta_2>0$, since $U_i/q=\Omega(E)$.
+Here and below a rank bound is automatic for the zero
+matrix. The rank of a rational matrix is unchanged by
+extension to the number field, by Gaussian elimination.
+
+Before substitution cut the current parents, identities
+and outstanding calls. The initial size from (F.6) is
+$o(\mathcal W_0)$, the splices and switches add
+$O(\mathcal W_j)$ bits at each earlier or current layer,
+and the log count for previous hardware is
+$O(\mathcal W_j)$ by the cut bound on (F.8).
+Identifying ports cannot increase the count. Include all
+old descriptors and sum geometrically. Thus at most
+$2^{C_1\mathcal W_i}$ assignments occur before the scalars,
+for structural $C_1$. Choose $c>C_1+5000$ in (F.8).
+Retain old exponents
+\[
+           -2048E-(C_1+2)\mathcal W_i\le j<2048E .
+\]
+Tails give the two errors at level $2048E$. The new
+errors after contraction have this level too, since
+$cU_i+j\ge2048E$ and
+$C_1\mathcal W_i+2048E-cU_i\le-2048E$.
+All resulting exponents have magnitude
+$O_c(\mathcal W_i)\le e h^{O(1)}$. Denominators in a sum
+of these dyadics divide the largest denominator.
+
+The calls below the final cutoff are realized exactly
+by bitonic sorting, with a $\operatorname{polylog}h$
+loss. Thus one descent gives a ternary stage of size
+$\le Dh^{4\kappa}$, terms set aside and two errors at
+level $1800E$. Starting at $Y=TV$, after $j$ descents
+the size divided by $e$ is bounded by
+\[
+ h^{A_*-j(a-4\kappa)}+
+                  h^{4\kappa}/(1-h^{-(a-4\kappa)}).
+\]
+Use a fixed number greater than $A_* /(a-4\kappa)$,
+stopping once the size is $\le e h^{\epsilon/2}$.
+One may use integer upper caps, reserving strict slack
+in the last factor $h^{4\kappa}$.
+
+We detail uniformity in the two loop lengths. In one
+descent there are $O(1+\log h)$ layers, each merging a
+power of two of blocks bounded by a fixed power of $h$,
+since $\mathcal W_i/E=O(h^{A_*+3\kappa})$. Thus even
+after the specified number of descents,
+$\log b\le C'(1+\log h)^2$ by addition. In particular
+all divisions are possible within $\log T=(\log h)^4$.
+Public summaries per layer use at most $T$ lists of
+basic length, with the cases depending on individual
+tags, flags and histories kept inside the hardware.
+Composing a previous public circuit with a new one
+requires the old outputs and the new arithmetic, label
+permutations, sorting of summaries and cap checks.
+Even a fixed polynomial enlargement at each composition
+preserves $V^{o(1)}$ over the fixed number of descents.
+Within a descent one appends the summaries and uses the
+old outputs once at each layer, with copies for fanout,
+adding $(Th)^{O(1)}$ per layer. Thus no polynomial
+enlargement has to be iterated $O(\log h)$ times.
+
+The terms set aside number at most $2^{V^{o(1)}}$
+in all. Rank subadditivity leaves a gap $d_*E$ below
+$2E$ in twice the log rank, for fixed $d_*>0$, at
+each fixing of the nonrail pins. The total errors have
+level $1000E$. Finally group identical blocks in bundles
+of $H$ and implement the descriptor permutation of
+elementary labels by binary switches. Pair indices differing
+in one bit in both lists. The induced bipartite graph
+of pairs has degree two. Alternating on each cycle
+routes one edge per pair into each half-sized network.
+Recurse with fixed bit order. This costs $O(e\log T)$
+in total, with deterministic settings generated publicly.
+Use low bits for lanes, so each connection acts by a
+binary translation. This gives a replicated accelerator
+of size $\le e h^\epsilon$ at fixed exterior pin order.

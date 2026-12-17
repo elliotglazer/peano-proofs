@@ -1,0 +1,13 @@
+# PL-02 · Extracting one phase from a large Fourier list
+
+17 December 2026 UTC. The elementary test on a fully symmetric square needs a correlation from a list of masks with logarithmic size $O(n^2/k)$, where the sample size $k$ itself has order $\log n$. An individual coefficient can be exponentially small. That loses the uniform constant even if the list carries substantial weight.
+
+Let $G$ be the sum of the original Walsh coefficients of a sign $F$ on the chosen masks. In the fair measure $\mathbb E FG=\mathbb E G^2=p$. The unnormalized quantity $\mathbb E FG$ would be the desired answer if one could make a single phase of $G$. Clipping $G$ itself can lose mass. Clipping $2G$ instead gives the pointwise lower bound $2FG-G^2$ after multiplication by $F$. This is the starting point of [PT-I02](../../ledger.md) in R38. Average complex phases with ramps across consecutive pieces of $[-1/2,1/2]$, keep one, approximate the ramp by a Bernstein polynomial on a fixed larger interval and use the second moment of $G$ on the tail. The resulting univariate polynomial $B$ has degree controlled by the desired loss and works on the *real* $G$ before any modular approximation.
+
+The first conversion [in dyadic 01](../drafts/01/dyadic.tex) expands $B(G)$ in the group algebra of Walsh masks. It has at most $(1+|\mathcal A|)^{\deg B}$ terms. A single dyadic grid of sufficiently fine precision controls the sum of rounding errors on the whole cube. Since a parity has expansion $\prod_{j\in M}(1-2x_j)$, every coefficient of degree larger than the precision exponent becomes an integer. These terms disappear modulo one. The resulting ordinary polynomial has the required degree. A non-dyadic denominator does not justify this deletion. PL-C1 exhibits actual failures.
+
+For a fixed weaker numerical coefficient the [second version](../drafts/02/dyadic.tex) includes a shorter estimate from the coding argument. For any $y\ge0$,
+\[
+  0\le y-\sin y\le y^2/\pi .
+\]
+On $[0,\pi]$ the quotient by $y^2$ is increasing, since $\tan(y/2)\ge y/2$. On the rest use $y-\sin y\le2y-\pi$. Oddness handles negative arguments. Setting $y=\pi G/2$ and using $|F|\le1$ yields $\operatorname{Im}\mathbb E F\exp(2\pi\mathrm i G/4)\ge\pi p/4$. Round the coefficients of $G/4$ to $m$ dyadic bits. The mean square of the rounding error is at most $|\mathcal A|\,2^{-2m-2}$ by orthogonality, so $m=\lceil\frac12\log_2|\mathcal A|\rceil+11$ suffices for error $1/256$. This argument turns the concrete list mass into the $1/32$ test in [the threshold theorem](../../../phase-symmetric/log/drafts/04/logarithm.tex). The first version remains useful for arbitrary loss, including the mixed-order extension's use of the ramp proof.

@@ -1,0 +1,13 @@
+# Finite matrix count laws
+
+This component of the [arity research track](../arity/TEAM.md) is a local Protocol A research handoff for later assembly. It contains no release or remote change. The mathematical target is [the counting chapter](counts.tex), with a [reader](read.tex) that carries short declarations of neighboring interfaces. Its [guide and ledger](RESEARCH.md) gives the applied dependencies.
+
+## Scope
+
+Use finite fields given by operation tables, with a specified nonidentity involution in the Hermitian case. Rectangular matrices are uniform linear maps from dimension $n$ to dimension $n+c$, allowing every fixed integer $c$ with nonnegative dimensions. Linked matrices are uniform symmetric, alternating or Hermitian $n$ by $n$ matrices. Alternating means zero diagonal also in characteristic two. The limit takes $n$ to infinity through a fixed parity for the alternating type.
+
+The chapter proves the exact image probabilities and nullity formulas, the limiting joint incidence law on each fixed split space, and the uniqueness and convergence assertions for finite lists of independent model blocks. The comparing laws need not be independent. The linked comparison records individual incidences including the origin, with the stated parity information in alternating type. The rectangular block permits arbitrary internal dependence under the value and tail conditions. Counts of prescribed cosets can be read after passing to the underlying finite incidence table. No uniqueness claim at an arbitrary list of linked sums alone, with the origin and parity omitted, is intended. No sign fields enter the proof. There is no supplied matrix dimension cutoff for all moments simultaneously.
+
+## Provenance
+
+The source of the count approach is [Ryan Alweiss, submitting contributor, *Polynomial density Hales–Jewett*, Hexagon 2612.02600v1, 13 December 2026](https://hexagonmath.org/pdf/2612.02600v1), Chapter 34, printed pages 185–188, Lemmas 34.1–34.3 and the uniqueness discussion. The neighboring count conventions in §§33.1 and 35.1–3 were checked for the application. I used the supplied text, SHA-256 e721127ff02b2b9715eb8ab7effefb049b782c3752494d4efdbb981e5c0a70b5, from the PDF with SHA-256 218e4f3b1e3e2061108791120321b50e82fab0000ef7cfe90ff3c32fd45db8f6. No external theorem in the preprint is assumed. The count laws, matrix facts and moment argument are established directly. The finite polynomial replacement for the uniqueness test was also suggested independently in the project. This handoff carries the project proofs and original checks, without any redistribution of the supplied preprint.

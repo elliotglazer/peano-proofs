@@ -1,0 +1,1453 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\defn}{\operatorname{Def}}
+\newcommand{\cT}{\mathcal T}
+
+\begin{document}
+\title{Effective presentations in a transfer of countable model spectra}
+
+\begin{abstract}
+We study the first-order construction by finite diagrams, strong
+subsets and marked ultrametric spaces proposed by Conant, Freitag,
+Harrison-Trainor and Terry. We decide which finite extension requests
+are possible from the finite tables at the levels in the request.
+For an infinitary sentence of code $r$ having a model on $\N$ and
+no perfect antichain of models, we obtain a choice of tables for
+which the resulting complete theory is recursive in the hyperjump
+$\cO^r$. We also give a computable presentation after changing the
+source by coding finite words and adding countably many exceptional
+isomorphism types. This applies to the stage-$\omega$ density
+conditions of Ackerman, Freer and Knight. Claims about preservation
+of the spectrum by the first-order construction are conditional.
+We give separate proofs of the projective bounds and absoluteness
+for the two alternatives in Vaught's conjecture.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We work in ZFC. By a spectrum we mean the set of isomorphism types
+of models on $\N$. A class of such models is \emph{thin} if it
+contains no nonempty perfect set of pairwise nonisomorphic models.
+Perfectness is taken in the ambient product space of labelled
+structures. Equivalently there is no continuous map from Cantor
+space into the class taking distinct points to nonisomorphic models.
+Indeed the image of such a map is compact and perfect, and inside
+any nonempty closed perfect set one can split basic neighbourhoods
+in two with disjoint closures and diameters tending to zero.
+
+The construction in \cite{CFHT}, with the ordered tuple conventions
+of \cite{TR}, passes from an infinitary sentence to finite diagrams,
+then to first-order axioms. Two choices affect effectivity. The
+diagrams carry full truth tables, even in a countably infinite
+signature. Moreover, the proposed test for including an extension
+axiom quantifies over an entire model of the local laws. We give
+explicit procedures for both steps. The first-order argument uses
+the amalgamation and marking ideas of \cite[Sections 3--6]{CFHT}.
+The proof here includes the finite existence test and all arguments
+for consistency, completeness and the stated bounds.
+
+\begin{theorem}\label{thm:main}
+The following assertions hold for the construction defined below.
+\begin{enumerate}
+\item Given a sequence of finite tables as in
+Section~\ref{sec:tables}, the complete first-order theory is
+recursive in a procedure returning those tables. Possibility of an
+extension request is decidable using only the tables through its
+finite height.
+\item Let $r$ code a well-founded countable infinitary sentence in
+a countable relational language, with a model on $\N$ and a thin
+class of such models. There is a choice of numerical codes and
+finite tables in the diagram construction of
+Section~\ref{sec:diagrams} giving a complete theory recursive in
+$\cO^r$.
+\item For the density conditions of Section~\ref{sec:ordinal}
+one can instead use the word presentation of
+Section~\ref{sec:words}. The resulting complete first-order theory
+is decidable. Passage to the word presentation preserves thinness
+and every uncountable spectrum cardinality.
+\end{enumerate}
+\end{theorem}
+
+Here $\cO^r$ denotes the set of indices for well-founded trees
+recursive in $r$, using the bounded test convention below. We do
+not require an effective well-ordering of the reals or a computable
+choice from an arbitrary countable class. The choice in part (2)
+concerns one presentation. Unrestricted numberings in an existential
+construction carry no such guarantee.
+
+Two further hypotheses would give a decidable theory with exactly
+$\aleph_1$ types and no perfect antichain by part (3). The first is
+that the density conditions have an uncountable thin spectrum.
+The second is that the first-order theory built from the specified
+word presentation and tables also has an uncountable thin spectrum
+whenever that presentation does. We do not prove either hypothesis.
+Section~\ref{sec:pointclasses} gives the cardinal bound.
+The direct graph construction reported in \cite{AFKs} is separate.
+
+\section{Finite tables and local laws}\label{sec:tables}
+
+At level $n\ge0$ we are given a finite nonempty list of distinct
+block codes. A code has a positive arity $k$ and a finite partially
+ordered set on $k$ positions, with a greatest element and binary joins.
+It may carry further data. The same code denotes the same object
+wherever it occurs. For a nonempty set $S$ of positions put
+$\cl_b(S)=\downarrow\bigvee S$, and put $\cl_b(\varnothing)=\varnothing$.
+For each code $b$ the table specifies the codes of the restrictions
+to each principal ideal under all numberings. We require the following
+usual conventions, satisfied by the diagrams below.
+\begin{itemize}
+\item The lists increase with $n$. All restrictions, including
+renumberings, occur at the same level. The test
+$\mathrm{Part}(b,c,f)$ is true precisely when $f$ injects the
+positions of $c$ onto a principal ideal of $b$ with induced data
+$c$. It is false for out-of-list codes when $b$ is in the list.
+\item Restriction is by pullback, with identity and composition.
+For each arity, the complete finite test on a given $b$ is part
+of the table. More than one code on the same vertex tuple is
+permitted, for instance for different numberings of auxiliary labels.
+\end{itemize}
+Let $b_n$ be the largest arity in the list. Put $q_n=2^{b_n}+1$,
+$N_n=3q_n^{b_n}$ and
+\[
+       F_n(k)=N_n-3q_n^{b_n-k}\qquad(0\le k\le b_n).
+\]
+The particular values agree with the convention in \cite{TR}.
+In the local argument we need only that $N_n\ge2$ and the prescribed
+values are computable from the finite data.
+
+\subsection{Order, tree and fibres}
+
+Use a countable relational language. Each sort is specified by a
+unary predicate. Require the sorts to be nonempty and disjoint and
+all relations to have the stated sorts. There may be elements in
+no named sort. All maps are represented by their graphs.
+
+There is a dense linear order $I$ without endpoints with designated
+points $\theta_0<\theta_1<\cdots$. There is a tree with one root
+at height zero, separate node sorts at heights $1,2,\dots$, unique
+parents and at least one child at the next height for each node.
+At level $n$ there is a sort of representatives with an owner map
+to the nodes at height $n+1$. Individual fibres of this map may be
+empty. Each edge between such nodes gives a partial map of fibres
+from parent to child. The map need not be injective. There are
+also row sorts, described in Section~\ref{sec:rows}.
+
+In a level $n$ fibre put $N=N_n$. Attach a natural number $d(A)$ to
+each finite set $A$, with $d(\varnothing)=0$. On each finite set
+$B$ it must be possible to choose sets $S_x$, $x\in B$, each of
+size at most $N$, such that for every $A\subseteq B$
+\begin{equation}\label{eq:num}
+ d(A)=\left|\bigcup_{x\in A}S_x\right|,\qquad
+ \delta(A):=d(A)-|A|\ge0,\qquad |A|+1\le 2^{\delta(A)} .
+\end{equation}
+The choices on different $B$ need not agree. A finite set $A$ is
+\emph{strong} if $\delta(Y)>\delta(A)$ for every proper finite
+superset $Y$ in the fibre.
+
+\begin{lemma}\label{lem:closure}
+Every finite set $X$ has a least finite strong superset $\cl X$.
+Strength and this closure are preserved and reflected inside a
+finite strong set. Strength on $k$ entries is tested by considering
+supersets of size strictly below $2^{Nk}$.
+\end{lemma}
+
+\begin{proof}
+The union formula on a common finite set implies submodularity of
+$d$ and hence of $\delta$. For strong $A$ and any finite $Y$ not
+contained in $A$,
+\begin{equation}\label{eq:strong}
+ \delta(Y)-\delta(Y\cap A)\ \ge\
+ \delta(Y\cup A)-\delta(A)>0 .
+\end{equation}
+Conversely this implies strength. Intersecting successively proves
+transitivity of strong inclusion and strength of intersections. For
+instance, if $C$ is strong inside strong $A$, first intersect $Y$
+with $A$, then with $C$. Every proper cut strictly reduces $\delta$.
+For $C\subseteq A$ strong in the whole fibre, restricting the test to
+$A$ gives strength there.
+
+Minimize $\delta$ among finite supersets of $X$ and among the
+minimizers maximize cardinality, possible by \eqref{eq:num}.
+The result is strong. By \eqref{eq:strong} it lies in every finite
+strong superset of $X$, proving leastness and the restriction
+claim. A violation of strength has $|Y|+1\le 2^{\delta(A)}
+\le2^{Nk}$. This also covers the empty set, which is strong.
+\end{proof}
+
+\subsection{Blocks, deadlines and edges}
+
+A block is an injective tuple in one fibre carrying a listed code
+$b$ of the corresponding arity. Write the following requirements
+for every such occurrence.
+\begin{enumerate}
+\item On a tuple obtained by a map $f$ of positions, the assertion
+of code $c$ is equivalent to $\mathrm{Part}(b,c,f)$.
+\item The whole tuple is strong. For a subtuple with index set $S$
+its strong closure is the tuple on $\cl_b(S)$, as a set, and its
+$d$-value is $F_n(|\cl_b(S)|)$. For nonempty $S$ that closure
+carries a block code.
+\end{enumerate}
+A nonempty set contained in a block is \emph{resolved}. Its
+closure is a block. Any other nonempty finite set is \emph{pending}
+and has a deadline $\lambda(A)\in I$ with
+$\theta_n<\lambda(A)$. On pending sets deadlines are nondecreasing
+under inclusion. Empty sets have no deadline.
+
+For an edge map $f$ write
+\[
+                    A^+=\cl(f[A\cap\dom f]).
+\]
+On a block the live part, its intersection with $\dom f$, must be
+empty or a block. Every fully live ordered block maps to a block
+with the same code in the same order. In particular on such a
+tuple $f$ is injective. If $A,A^+$ are both pending require
+\begin{equation}\label{eq:deadline}
+                   \lambda(A^+)\le\lambda(A).
+\end{equation}
+If $A$ is resolved, its image lies in the image of the live part
+of a containing block. Thus $A^+$ is empty or a block.
+
+These are effective first-order schemes relative to the tables.
+Use relations indexed by level, positive tuple length and numerical
+value or block code, and a final order argument for deadlines.
+They are false on repeated tuples and off the indicated fibres.
+For $d$ and deadlines all enumerations give the same answer.
+For blocks all enumerations are covered by the restriction rule.
+For length $k$, only the values $0$ through $Nk$ and the listed
+codes need be considered. Impose falsity by individual axioms for
+every excluded symbol. Test \eqref{eq:num} by enumerating the
+subsets of a fixed $Nk$-element pool, since the union of the
+auxiliary sets has at most this size. The finite table of
+$d$-values on subtuples is thereby tested simultaneously.
+By Lemma~\ref{lem:closure} a proposed closure can be checked by
+strength and the absence of a smaller strong intermediate set.
+For a fixed tuple, resolution is a finite disjunction over the
+list and its possible placements. Deadlines are required exactly
+on pending tuples. Monotonicity in both directions for equal sets
+enforces uniqueness. For the edge laws enumerate the live positions
+and the equality pattern of their images. A missing image is
+expressed by negating an existential formula. One can use a scheme
+over all proposed sizes of the image closure in \eqref{eq:deadline}.
+No size oracle is required.
+
+\subsection{Rows and marks}\label{sec:rows}
+
+Let $B_0$ be the root singleton with its point marked and labelled
+by itself. At stage $n$ take a new sort $B_{n+1}$ with a surjection
+$\pi:B_{n+1}\to B_n$ and a label map to nodes of height $n+1$.
+The parent of the label of $a$ is the label of $\pi a$.
+Each $B_{n+1}$ has a symmetric similarity $s$ on distinct pairs
+with values in $I$. Use $s(a,a)=+\infty$ as a convention, also
+on $B_0$. At each $t\in I$ demand that $s\ge t$ be an equivalence
+relation. The closed and open balls about $a$ at $t$ are defined
+by $s(a,b)\ge t$ and $s(a,b)>t$ respectively. Require the following.
+\begin{enumerate}
+\item Every closed ball projects onto the closed ball at the
+same threshold about the projected centre.
+\item In the fibre over $\pi a$ the closed ball about $a$ at $t$
+meets arbitrarily many different open balls at $t$.
+\item In that fibre the open ball about $a$ at $t$ represents every
+child of the label of $\pi a$.
+\item The marked set in $B_{n+1}$ is one closed ball at $\theta_n$
+and projects into the marked set of $B_n$.
+\end{enumerate}
+These conditions are first order, with a scheme over all finite
+multiplicities in (2).
+
+\begin{lemma}\label{lem:rows}
+Over every countable tree as above and countable value order these
+rows can be added without changing any previously specified data.
+\end{lemma}
+\begin{proof}
+Let $D$ be the countable set of finitely supported functions
+$I\to\N$. Use $B_{n+1}=B_n\times D$ and the first projection.
+The similarity is the smaller of the similarity downstairs and
+the first index where the functions disagree, using $+\infty$
+for agreement. Equality on indices below a given threshold is an
+equivalence relation and the same function lifts any point of
+the closed ball downstairs. Varying the value at the threshold
+gives (2). At each parent list its children with repetitions if
+necessary. A nonzero function whose last nonzero value is $j+1$
+takes label number $j$ on this list, starting at zero. The zero
+function takes label number zero. Adding a final nonzero value
+above the threshold and the old support gives (3). Pick a marked
+point downstairs and lift it by zero. Its closed ball at $\theta_n$
+projects into the old mark by monotonicity of thresholds, with the
+singleton convention at $n=0$.
+\end{proof}
+
+\section{Which extension axioms to include}\label{sec:requests}
+
+A finite configuration contains the root and finitely many nodes
+closed under parents, with a finite fibre over each included nonroot
+node. Keep the partial maps on all included edges and impose all
+numerical, block, deadline and edge laws internally. Include a finite
+ordered parameter set containing all the deadlines and at least the
+thresholds through the largest fibre level. Extra parameters and
+additional initial thresholds are allowed. No rows, infinite branching
+conditions or density conditions on the order enter a configuration.
+
+An inclusion is \emph{closed} when the smaller fibres are strong in
+the larger ones, the data on them are induced, and on every included
+edge each selected source point having an image has that image in
+the selection. A closed copy records absence of an image as well as
+presence. No inverse-image requirement is imposed.
+
+\begin{lemma}\label{lem:finite}
+A proposed pair of finite descriptions and maps between their
+parameter and point slots is realized as closed copies in a model on
+$\N$ of the local laws exactly when it passes the finite configuration
+and closed inclusion tests.
+\end{lemma}
+\begin{proof}
+In the forward direction restrict to the larger of the two copies.
+The finite laws \eqref{eq:num} persist. Lemma~\ref{lem:closure}
+preserves strengths and closures. If a selected nonempty subset
+lies in an ambient block, its closure in that block carries a code
+and lies in the selection. Thus resolution and pending status are
+reflected, a point needed to justify the deadline test. The maps on
+included edges keep all relevant images and nonimages. The image
+closure in \eqref{eq:deadline} is computed in a strong target
+fibre and therefore agrees in the two structures. The smaller copy
+satisfies the same checks.
+
+Conversely embed the finite parameter order into $\Q$, keep its
+specified thresholds and extend these by a strictly increasing
+sequence. Add child chains with empty fibres below leaves as needed.
+To meet the nonemptiness of every representative sort, add a fresh
+branch from the root having one representative at each positive
+height. Give each singleton $d=2$, no block, and a deadline strictly
+above its threshold. Here $2\le N_n$ and $1+1=2^{2-1}$.
+Give every new edge empty domain, so every new image closure is
+empty. All local laws hold. Lemma~\ref{lem:rows} supplies the rows.
+The union of the disjoint sorts can be numbered by $\N$. No old
+fibre, order comparison or included edge has changed.
+\end{proof}
+
+Here are precise coding details for this test. Use natural numbers
+for finite sizes and finite arrays for all functions and predicates.
+A description of height $h$ has distinct order slots with an order
+table and designated indices of $\theta_0,\ldots,\theta_{h-1}$.
+It has distinct node and representative slots with levels, parents
+and owners as appropriate. On each included edge specify for each
+source representative a target slot or the absence symbol. For each
+injective nonempty tuple from one fibre record its value, the full
+subset of applicable block codes and either a deadline index or
+absence. Check the root, level bounds through $h$, typing, order
+and consistency of these data, and the finite laws above. Require the
+inclusion maps to identify all corresponding data and the smaller
+fibres to pass the strong tests. All loops are finite. The test
+also works for descriptions with unused entries. For a map table
+indexed by a child and \emph{all} representative slots, absence is
+forced outside the parent fibre whenever the edge is tested.
+At heights zero and one there is no representative edge.
+For a block table tested only against the level list, ignore tags
+outside that list and require a negative answer for every tested
+tag of wrong arity. Entries on which the description imposes no
+predicate are discarded. If the two heights differ, check the union
+of the two initial threshold lists, including the places specified
+by the parameter map. These conventions also cover the empty fibre
+and the configuration consisting of the root alone.
+
+For every possible inclusion $P\subseteq Q$ require that every
+closed copy of $P$ extend to one of $Q$. Quantify first over
+\emph{all} assignments to the order parameters of $Q$ satisfying
+its specified order and thresholds, then over the point slots of
+$P$, then existentially over the point slots of $Q$. The antecedent
+requires the indicated copy of $P$ including its parameter conditions.
+The extension must agree on all old slots. Equivalently, allowing
+redundant description entries as above gives exactly the requests
+tested by \texttt{Possible} in \cite{TR}. In one direction erase
+the unused entries. In the other use descriptions listing exactly
+the finite data of both copies. These axioms and the local laws
+form the first-order theory $\cT$. Lemma~\ref{lem:finite} gives
+an enumeration relative to the finite tables.
+
+\subsection{Existence}
+
+\begin{lemma}\label{lem:amal}
+Two finite configurations over the same value order amalgamate
+over a common closed part with closed inclusions.
+\end{lemma}
+
+\begin{proof}
+Use disjoint copies over the common part. Keep all children distinct
+away from it. In a common node write $A$ for the common fibre and
+$B,C$ for the two fibres. Choose realizations of \eqref{eq:num}
+on the whole finite fibres. The numbers of auxiliary symbols in the
+union over $A$ with any given nonempty exact incidence set $R\subseteq A$
+agree. Indeed, the number whose incidence on $A$ is nonempty and
+contained in $R$ is $d(A)-d(A\setminus R)$. Subtracting successively
+the counts for proper subsets recovers the exact counts. Match
+these auxiliary symbols accordingly. All other auxiliary symbols
+of the two sides are kept disjoint.
+
+Use union cardinalities for the new $d$. If $Y\subseteq B\cup C$
+and $Z=Y\setminus B$ is nonempty, then
+\[
+ \delta(Y)-\delta(Y\cap B)\ \ge\
+                \delta_C(A\cup Z)-\delta_C(A)>0 .
+\]
+Only symbols already used by $A$ could cause an overlap between
+the sides. The same argument holds with sides exchanged. Thus each
+side is strong, and on a mixed set $Y$ the new $\delta$ is at least
+one more than both old values on its two traces. Consequently
+\[
+ |Y|+1\le 2^{\delta(Y\cap B)}+2^{\delta(Y\cap C)}-1
+           \le 2^{\delta(Y)} .
+\]
+This proves \eqref{eq:num}.
+
+Keep precisely the old blocks. On common tuples all block assertions
+agree. The restriction rule still holds because subtuples of an old
+block are on the same side. Closure and strength are preserved by
+Lemma~\ref{lem:closure}. A set in $B$ newly seen inside a block
+from $C$ lies in $A$. Its closure there was already a block for a
+nonempty set, so no old pending set becomes resolved. Keep the old
+deadlines. For all mixed sets at all common nodes use one value
+strictly greater than every old deadline and every threshold in the
+two configurations. This works because both configurations are
+finite. Inclusion of a mixed set in an old set is impossible.
+
+On common edges take the union of the maps, which agree on the
+overlap including absence of images. On a one-sided edge retain
+only that side's map. For example, on a $B$-only edge a block
+$U$ in $C$ meets $A$ in an empty set or a block. Indeed the
+intersection is strong, and for nonempty intersection the closure
+rule inside $U$ makes that intersection a block. Thus the live
+part condition is inherited from $B$, and a fully live $U$
+already belongs to $A$. Common edges respect every old block.
+
+A mixed pending source satisfies \eqref{eq:deadline} by construction.
+On a common edge an old source has unchanged image closure. On a
+$B$-only edge a nonempty pending $Y\subset C$ has the same image
+closure as $Y\cap A$. If this image closure is pending then
+$Y\cap A$ is nonempty and pending, since resolved sets map into
+blocks or have empty image. Its deadline bounds the target deadline
+by the $B$ law and is at most the deadline of $Y$ by the $C$ law.
+This proves \eqref{eq:deadline} in the remaining case, and the
+argument is symmetric.
+\end{proof}
+
+\begin{proposition}\label{prop:complete}
+For every sequence of tables as above $\cT$ has a countable model.
+All its countable models satisfy the same first-order sentences.
+\end{proposition}
+
+\begin{proof}
+Fix $I=\Q$ and $\theta_n=n$. Start with the root. Enumerate finite
+requests, assignments of their parameters and placements of
+their smaller copies on numbered slots, returning to each infinitely
+often. At a stage where the smaller copy is present and closed,
+use Lemma~\ref{lem:amal} to add the larger configuration over it.
+The order assignment already fixes every comparison required in
+the new configuration. For the finite amalgam only the finitely
+many relevant thresholds need be retained. Also add children to
+all nodes successively and ensure a representative at every positive
+height, using finite initial pieces of the constructions in
+Lemma~\ref{lem:finite}. Each step leaves the old configuration
+closed.
+
+In the union a violation of strength of any old strong set would
+appear in a finite stage. Hence all old closures persist. A new
+resolution of an old pending set would likewise occur in a finite
+stage and is excluded by the restriction argument of
+Lemma~\ref{lem:finite}. Images and nonimages on old edges persist,
+so every local law on the tree holds. Any finite closed copy in
+the union is closed at a stage containing it, by the same
+restriction argument. The schedule therefore meets all extension
+axioms. Add rows by Lemma~\ref{lem:rows}.
+
+For uniqueness of the truth of sentences fix a height $h$.
+Keep the value order, the first $h$ thresholds, the tree through
+height $h$, its fibres and edges through that height, and the
+rows through $B_h$. In two countable models first match their
+value orders preserving the indicated thresholds. Extend the
+finite order match alternately in both directions, inserting
+new elements in the appropriate intervals by density and absence
+of endpoints. For $h>0$ choose a marked point in each $B_h$ and
+follow its projections down to $B_0$. These projections are marked
+at each level. Their labels give two paths to match. For $h=0$
+just match the roots. The paths with empty selected fibres are
+closed configurations.
+
+Extend the match on nodes and representatives alternately in both
+directions. To include any finite additional selection, include
+owners and ancestors. Proceed in increasing height, adding all
+images of selected points on included edges and taking finite
+strong closures at the target nodes. This terminates at height
+$h$. Record the full data including nonimages and order parameters.
+The extension axiom applies because the enlarged configuration
+and the old one occur together in the source model. Use the fixed
+order match for all parameters, reversing it for a step in the
+opposite direction. Exhaustion gives an isomorphism of the indicated
+tree and fibre data carrying the prescribed path to its mate.
+
+Now lift the match one row at a time, starting each row with the
+chosen pair of projected points. A marked point can serve as the
+centre of its marked ball. Given a finite nonempty row match
+preserving projections, labels and similarities, let $a$ be a new
+point. Choose a matched point $a_0$ of maximum similarity $t$ to
+$a$. In the other structure lift the required projection of $a$
+to the closed ball at $t$ about the mate of $a_0$. By the second
+row condition choose such a lift outside the open $t$-balls of
+all the finitely many matched points. By the third condition change
+it within the same open $t$-ball and projection fibre to get the
+required label. Its similarity to every old mate at the maximum
+is exactly $t$. For all others the smaller similarity is forced
+by the equivalence relations $s\ge u$ at each threshold $u$.
+The prescribed marked ball is respected since its centre is matched.
+Alternating gives an isomorphism of the whole row and completes
+the induction.
+
+The full structures outside the retained sorts each have countably
+infinitely many elements, since the higher sorts are disjoint and
+nonempty. Match those elements arbitrarily. Every first-order
+sentence uses symbols in some such finite-height reduct, so its
+truth agrees in the two models.
+\end{proof}
+
+\begin{proof}[Decision procedure for Theorem~\ref{thm:main}(1)]
+For clarity, a contradiction in a countable recursively enumerable
+relational theory is recognizable relative to the enumeration
+oracle. Add countably many constants, with at least one present,
+and for every existential sentence with parameters in these
+constants require a witness at a fresh constant if the sentence is
+true. Choose distinct witnesses in an effective enumeration, each
+not occurring in its request or previous ones. Any model of the
+old sentences expands to meet these requirements by choosing values
+successively, assigning arbitrary values to as yet unassigned
+parameters first.
+
+Use propositional variables for the sentences with these constants.
+Require the Boolean truth tables, equality and congruence for all
+ground atoms, the witness implications and all implications from
+individual instances to existential sentences. Use negation and
+existence for universal quantifiers. Include the given axioms.
+A solution gives a countable model on the equality classes of
+constants by induction on formulas. If each initial finite list
+has a solution, the binary tree of assignments satisfying the first
+constraints whose variables have been assigned has a branch. More
+precisely, at length $m$ test the first $m$ constraints supported
+on the first $m$ variables. Inductively take a child of unbounded
+remaining height. This proves the recognition claim by finite search
+and also shows that agreement of countable models suffices.
+Enumerations may repeat tautologies to run indefinitely.
+For $\cT$ run the two searches adjoining a sentence and its negation.
+Exactly one terminates by Proposition~\ref{prop:complete}.
+\end{proof}
+
+\section{Counting and listing infinite tables}\label{sec:list}
+
+We use two elementary tree arguments. A real is coded by a sequence
+of natural numbers, and countably many reals by a single such
+sequence. An analytic description relative to $r$ has the form
+$\exists z\,R(x,z,r)$ with $R$ arithmetical. It can be put uniformly
+in the form
+\[
+         x\in A\quad\Longleftrightarrow\quad
+         \exists z\ \forall m\ (x\upharpoonright m,
+                                z\upharpoonright m)\in T
+\]
+for a tree $T$ recursive in $r$. Indeed, put the number quantifiers
+in prenex form, store witnesses for existential quantifiers as
+functions of the preceding universal choices, and test all resulting
+computations. On strings of length $m$ perform $m$ steps of the
+first $m$ tests, postponing computations needing unavailable bits,
+and forbid any detected failure. Every false instance is eventually
+detected. This is the bounded test convention for the tree indices
+used in $\cO^r$. It gives a decision with this oracle for the
+existence of a real satisfying any given arithmetical predicate in
+$r$. It also shows that all witness coordinates can be retained
+as continuous coordinates on the closed set of branches.
+
+\begin{lemma}\label{lem:thin}
+Let a class of structures on $\N$ and, at each fixed tuple length,
+a real-valued invariant of pointed structures have analytic codes
+with real parameters. More precisely, suppose the structures with
+the simultaneous table of invariants for all their finite tuples
+have an analytic description, and the invariant is unique and
+preserved under isomorphisms taking tuple to tuple. If the class
+is thin, only countably many values occur.
+\end{lemma}
+\begin{proof}
+Otherwise, fix a tuple $\bar a$ of indices for which uncountably
+many values occur. Use the preceding tree with the distinguished
+value as first coordinate, keeping the whole table and structure.
+From any node with uncountably many projected values one can choose
+two extensions with incompatible projected strings and uncountably
+many values each. Otherwise the countably many nodes with countable
+projection, together with at most one remaining projected sequence,
+would account for the projection. Iterate, increasing the lengths,
+to obtain a continuous Cantor family of witnesses with distinct
+distinguished values.
+
+For each tuple $\bar b$ of the same length, equality of the
+distinguished value on one branch with the value at $\bar b$ on a
+second branch is a closed condition on pairs. Its interior is empty
+since for any second branch there is at most one first branch.
+Construct a Cantor subset avoiding all these conditions on distinct
+ordered pairs. At step $m$ split each current cylinder into two,
+then shrink the finitely many cylinders to avoid the first $m$
+conditions on products of distinct cylinders in both orders. For
+each pair this is possible by empty interior and closedness, and
+shrinking preserves earlier avoidances. Distinct limit branches
+cannot give isomorphic structures, contrary to thinness.
+\end{proof}
+
+The next argument gives the effective perfect set bound with a
+specific enumeration of the countable case.
+
+\begin{lemma}\label{lem:list}
+From an analytic description relative to $r$ of a countable set
+$A$ of reals, the oracle $\cO^r$ computes a list with decidable
+index domain and no repetitions. The reals at these indices are
+uniformly computable in the same oracle. Any fixed arithmetical
+test in $r$ and finitely many listed reals is decidable in it.
+\end{lemma}
+\begin{proof}
+Let $T$ be as above, adding the empty string if necessary. Form
+the tree of finite full binary systems of nodes of $T$, starting
+with its root. A successor extends each leaf by two proper extensions
+with incompatible first-coordinate strings. An infinite branch
+would inject Cantor space into $A$, so this recursive-in-$r$ tree
+is well founded. Order its nodes by extensions first and otherwise
+by the first differing natural code of a level, smaller first.
+This is a well-order. In an infinite descending sequence the first
+coordinates would eventually stabilize, then the next, and so on,
+producing a branch. The possible node terminating at any fixed
+prefix occurs at most once.
+
+Starting with $T^0=T$, retain in $T^{\alpha+1}$ the nodes having
+two extensions in $T^\alpha$ with incompatible projected strings.
+Intersect at limits. The trees decrease and are closed under initial
+segments. If all leaves of a binary system lie in $T^\alpha$, its
+position in the displayed well-order is at least $\alpha$. This
+follows by induction, extending all leaves simultaneously in the
+successor case. Thus the order, with two extra last positions,
+suffices to reach the empty derivative. The sequence of derivatives
+is specified by arithmetical recursion clauses on this coded
+well-order, and those clauses have exactly one solution by
+transfinite induction and recursion.
+
+On any branch of $T$ the first stages of deletion of the successive
+nodes are nonincreasing successor ordinals. Eventually they equal
+some $\alpha+1$. Use as tentative indices the pairs $(\alpha,u)$
+of an order position and a node with
+\[
+           u\in T^\alpha\setminus T^{\alpha+1}
+           \quad\text{and a branch of }T^\alpha\text{ through }u .
+\]
+All these branches project to the same real by the failure of the
+next splitting test. Every real in $A$ occurs. Existence of the
+derivative sequence and of a witnessing branch is an analytic test
+relative to $r$. Likewise add any arithmetical test of the projected
+values from finitely many valid indices. The result is again an
+analytic existence test, deciding the original condition since the
+projections are unique. Code pairs by natural numbers and discard
+an index if an earlier valid index has the same value. This last
+test is finite. The proof includes the case $A=\varnothing$.
+\end{proof}
+
+\section{The diagram construction}\label{sec:diagrams}
+
+We give the conventions for converting an infinitary sentence into
+the finite tables of Section~\ref{sec:tables}. This also specifies
+the choices to which our decision result applies. Use well-founded
+syntax trees with equality, relation symbols, negation, countably
+indexed conjunction and one-variable existential quantification
+in finite contexts. Finite Boolean operations and disjunctions are
+expressed in this syntax. Include the context length in the
+subformula name. With an $r$-coded syntax tree, equality of names
+is arithmetical in $r$, by comparing all finite addresses and their
+labels. Assign to each name the least natural code of one of its
+addresses. In a model expand the language by a relation for the
+truth of each named subformula. The simultaneous truth table on all
+assignments satisfies arithmetical clauses and is unique by
+well-foundedness.
+
+For a finite set of distinct labels taken from a single model,
+retain the values of every original and expanded relation on
+all tuples of these labels, allowing repetitions and including
+nullary relations. A finite diagram consists of the following.
+\begin{enumerate}
+\item A nonempty finite partially ordered set with greatest element
+and binary joins, on numbered vertices.
+\item A nonempty list without repetitions of labels at each vertex.
+The underlying sets increase along the order. The top list contains
+all labels. Use finite initial segments of $\N$ for the vertex and
+label sets, with their sizes coded separately.
+\item The induced full table on the labels just described.
+\end{enumerate}
+We specify the finite admissibility test of \cite[Section 2]{CFHT}
+with the name convention of \cite{TR}. For a vertex $v$ let $L_v$
+be the union of the label sets strictly below $v$. For each chain
+of $h$ strict steps ending at $v$, test every named existential
+formula with code at most $h$ on all input tuples from $L_v$.
+If true it must have a witness from the list at $v$ making its
+named matrix true. Include chains of length zero and tuples of
+length zero.
+
+There is also a recursive copy condition at $v$. Run over admissible
+diagrams $D$ of strictly smaller vertex count $m$ with all labels
+from $L_v$ and the corresponding induced table. Identify an empty
+or principal part of $D$ with an empty or principal part strictly
+below $v$, by an order isomorphism preserving the lists literally.
+When a chain from an upper bound of the identified image to $v$
+has at least $2m$ steps, require the identification to extend to a
+copy of $D$ onto a principal ideal strictly below $v$, preserving
+the lists. For the empty identification allow one extra initial
+step from a formal bottom. This includes every applicable partial
+identification. In the empty case the chain can start anywhere
+below or at $v$ before counting the extra step. These conditions
+depend only on the principal ideal at $v$. Indeed all tested labels
+are among the top labels, all lists have bounded length, and every
+smaller diagram is enumerated by finite order and list data.
+To test admissibility of a smaller diagram use its own vertex
+count as the new bound. Thus the recursion terminates. On passing
+to a principal ideal the conditions persist, since every smaller
+test in that ideal was also required in the original diagram.
+
+For a diagram use restriction to a principal ideal with all
+renumberings of the retained vertices and labels. Pull back both
+tables and retain the order of the lists. This defines the
+restriction relation $\mathrm{Part}$ on vertex maps by trying all
+label injections. Identity and composition are immediate from
+pullback. Keep only diagrams induced from actual source models.
+A one-vertex diagram exists whenever the sentence has a model on
+$\N$. Its lower label set is empty, and at most one existential
+name, of code zero and empty input, can need a witness. Choose a
+singleton list containing such a witness when required.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+For each length the complete induced tables are pointed invariants.
+They form simultaneous arithmetically witnessed data by the
+subformula recursion. Thus Lemma~\ref{lem:thin} gives countably
+many possible tables. Encode each admissible diagram by a real
+giving the finite data and the two tables, padding invalid queries
+by zero. The set is countable and analytic relative to $r$. A
+witness gives a model on $\N$, its truth table and the distinct
+labels. The admissibility tests use finite recursion and the
+arithmetical-in-$r$ naming convention. They can therefore be
+included in the arithmetical part of the witness test.
+
+Apply Lemma~\ref{lem:list}. Use the resulting indices as permanent
+block codes. Find a one-vertex code by search. At level $n$ include
+that code, every valid code at most $n$, and all their principal
+restrictions in all numberings. To find the code for a particular
+restriction, compare the pulled-back tables and the finite data
+with valid indices in increasing order. The comparisons, including
+equality on all queries, are arithmetical tests on the listed reals.
+The search terminates by the restriction property. This constructs
+the finite increasing exhaustive tables in $\cO^r$. Apply part (1).
+\end{proof}
+
+In particular the semantic test on extension requests costs no
+further ordinary Turing jump. If only $r\le_T\cO'$ were available,
+where $\cO=\cO^\varnothing$, the bound would be at most
+$\cO^{\cO}$, since arithmetical predicates in $r$ in the analytic
+tests can then be written arithmetically in $\cO$. Finite iterations
+here are lightface $\Delta^1_2$ as reals. To see this, existentially
+supply the successive oracle sets together with branches for all
+their negative well-foundedness answers, and universally exclude
+branches for the positive answers. This is a $\Sigma^1_2$
+description with uniquely determined sets. For either desired
+bit value of the output append the finite oracle computation. This
+gives a $\Sigma^1_2$ definition of each bit test and its complement.
+
+\section{The density conditions at the first limit stage}\label{sec:ordinal}
+
+Here we give the finite decisions needed for the density presentation
+of \cite{AFK,AFKcode}. The argument for eliminating ordinal
+quantifiers follows \cite[Appendix C]{M}. We use the density
+conditions themselves, without any equivalence with another
+axiomatization.
+
+Take a linear order $E$ with endpoints $\bot,\top$ and intermediate
+labels $(\beta,r)$ in lexicographic order, $\beta$ an ordinal below
+a fixed infinite limit ordinal $\Lambda$ and $r\in\N$. For instance
+$\Lambda=\omega_1$ gives the countable ordinal labels
+$\omega\beta+r$. The tests below give identical results for
+$\Lambda=\omega$. A block of labels has fixed $\beta$. For
+$i\le k$ in $\N$, $v_{ki}$ fixes the endpoints and replaces $r<k$
+by $i$, leaving other residues alone. Visibility at $k$ means
+$v_{kk}(x)=x$.
+
+A plan on a finite set of positions is obtained as follows. On zero
+or one position take all subsets. Otherwise use two plans on
+different one-point deletions, requiring their intersection of
+ground sets to be a face in each and the two plans to agree on
+its subsets. Take the union of the two families of faces and add
+the full set. This is a finite recursive test. A graded face is
+$(B,j)$ with $B$ a face and $1\le j\le |B|$, ordered by inclusion
+and the ordinary order on grades together. Take a finite ordered
+list of cells indexed by graded faces, each graded face occurring at
+least once. A lower set at a graded face consists of the cells with
+indices at most that face. A cell $c$ carries a row $a$ on its
+lower set with entries $\bot$ or $(b,r)$ for $b,r\in\N$.
+There is no uniform residue bound required in the input.
+
+A row transforms to labels $z$ on its lower set if there are
+an antitone $g:\N\to E$ visible at each argument and a nondecreasing
+$\sigma:E\to E$ fixing $\bot$, such that
+\begin{align}
+ \sigma(x)\le g(k),\quad i\le k
+      &\ \Longrightarrow\ \sigma(v_{ki}(x))=v_{ki}(\sigma(x)),
+                      \label{eq:guard}\\
+ z_d&=\min(\sigma(a_d),g(j_d)) . \label{eq:transform}
+\end{align}
+Here $j_d$ is the grade of argument cell $d$. Equation~\eqref{eq:guard}
+is required for all $x,k,i$ in its stated range.
+
+A labelling $p$ on a lower set or on the whole scheme is lawful if
+each $p_c$ is visible at its grade, each included row at $c$
+transforms to $(\min(p_d,p_c))_{d\le c}$, and the following
+availability condition holds. Whenever cells $s,t$ in the labelling
+have the same grade and the scope of $s$ is contained in that of
+$t$, some cell of the same index as $t$ has label at least $p_s$.
+Here scope means the underlying face. Each given row must itself
+be lawful on its lower set.
+
+For each comparable pair of graded faces $X\le Y$, impose capped
+lifting. For all lawful $p,q$ on their respective lower sets and
+each cap $\gamma$ visible at the grade of $Y$, if
+$\min(q,\gamma)$ restricts to $\min(p,\gamma)$, there is a lawful
+$q'$ extending $p$ on the larger lower set with
+$\min(q',\gamma)=\min(q,\gamma)$. A legal stage-$\omega$ type adds
+a lawful labelling of the entire resulting scheme by $\bot,\top$
+or $(0,r)$ for $r\in\N$. The restrictions along injections of
+positions are absent outside the plan. On a face pull back the
+plan, retain the cells having scopes contained in the face in
+their old order, and restrict the rows and labels. All lower sets
+of retained cells are retained.
+
+\begin{lemma}\label{lem:finiteord}
+Legality, restriction, and equality of capped observations at a
+specified finite cutoff are decidable uniformly in the finite data.
+\end{lemma}
+\begin{proof}
+First replace the functions of \eqref{eq:guard} by finite tables.
+Let $K$ be the largest argument grade of the given row, and let
+$R$ be the maximum of $K$ and the ordinary residues in that row.
+Each row contains the indexing cell, so $K$ exists. Keep
+$g(0),\ldots,g(K)$, and for each block occurring in the row
+retain the values of $\sigma$ at residues $0,\ldots,R$.
+Check the finite monotonicity, visibility and row equations and
+\eqref{eq:guard} at stored arguments and thresholds $k\le K$,
+with $\sigma(\bot)=\bot$. Require that in any stored block either
+all stored images are bottom or none are. This last requirement
+is necessary. Given an ordinary argument with bottom image, take
+$k$ greater than its residue and any desired replacement residue.
+The guard holds and forces bottom at that replacement.
+
+For sufficiency extend $g$ by bottom. Give an unrecorded ordinary
+argument the value at the last recorded argument below it, or
+bottom if there is none, and set $\sigma(\top)=\top$. This is
+monotone and keeps the images of entire blocks either bottom or
+nonbottom. For $k\le K$ the last stored residue $R$ is fixed by
+every relevant $v_{ki}$. Thus its image is fixed whenever the guard
+applies. This verifies \eqref{eq:guard} on constant tails of stored
+blocks and on whole intervening blocks. Below the first stored
+block the image is bottom. For $k>K$ only a bottom image can meet
+the guard, and replacement stays in the same block. The endpoints
+satisfy the equations as well. This proves the equivalence, even
+if no ordinary block is recorded.
+
+Consequently lawfulness is an existential finite-tuple test in
+$E$ using order, equality, endpoints, minima and the finitely many
+operations $v_{ki}$ in the input. In the capped lifting condition,
+the witnesses for lawfulness of $p$ and $q$ may be universally
+quantified since these tests occur in the antecedent. The witnesses
+for $q'$ remain existential. We need only decide formulas
+$\forall x\,\exists y\,P(x,y)$ for finite tuples and a Boolean
+combination $P$ of the preceding tests.
+
+Write $s=|x|$, $t=|y|$. Choose a natural number $L$ bounding every
+block number and residue of an ordinary constant in the formula,
+and all $k,i$ used there. Set
+\[
+ E_a=\{\bot,\top\}\cup\{(b,r): b,r\in\N,\ b,r\le a\}.
+\]
+It suffices to test
+\[
+       \forall x\in E_{L+s}^{\,s}\quad
+       \exists y\in E_{L+s+t}^{\,t}\quad P(x,y).
+\]
+To compress a tuple of length $u$ above a bound $a\ge L$,
+fix the block indices through $a$ and send the distinct larger
+indices present, in order, to the consecutive indices starting at
+$a+1$. In each block perform the same operation independently on
+residues. Keep both endpoints. The results lie in $E_{a+u}$.
+This preserves order and commutes with minima and each $v_{ki}$,
+including new small residues produced by terms. Thus it preserves
+the whole matrix.
+
+For a tested $x$ compress a genuine witness $y$ above $L+s$.
+Conversely compress an arbitrary $x$ above $L$ and take a finite
+test witness. The inverse block map is defined on an initial
+segment. Extend it to the further indices needed by the witness
+by taking successive ordinals above its last value. This is
+possible since $\Lambda$ is a limit. The inverse residue maps also
+have initial segments as domains. Extend each by successive
+naturals and start with the identity through $L$ in any new block.
+There is no gap to fill between two prescribed images. This restores
+$x$ and carries the witness to a genuine solution. The same argument
+allows either tuple to be empty. Pure finite checks now suffice for
+restrictions and capped observations.
+\end{proof}
+
+Use one relation symbol per legal stage type, of the corresponding
+arity. A tuple with repetitions has no type. Each injective tuple
+has at most one type. A typed tuple prescribes on every injected
+subtuple exactly the indicated restriction, including absence.
+Every injective tuple, including the empty one, is an initial
+segment of a typed tuple of some finite length, possibly its own.
+Finally, for each tuple of type $p$, each legal one-point extension
+$d$ restricting to $p$ on the initial face, and each $l\in\N$,
+require an appended point giving the scheme of $d$ with the same
+labels after taking minima with $(0,l)$. This is a separate
+request for each cutoff, with no demand for one point working for
+all cutoffs. The cutoff for this receiving condition is distinct
+from the arbitrary visible cap in the legality test. Include
+nonemptiness of the domain.
+
+These requirements have a recursive infinitary syntax tree.
+Enumerate finite codes of types and injections using
+Lemma~\ref{lem:finiteord}. Express absence by negating the
+disjunction of all possible types of the given arity. Express
+covering by a disjunction over lengths and types with finitely
+many existential quantifiers in each disjunct. In the receiving
+clause test the scheme and capped equalities of each candidate
+type. At any countable connective use all natural-number codes and
+pad failed tests by the neutral truth value. In particular an
+empty indexing set causes no wait for the first member. There are
+only finitely many nested schemes, and every chosen quantifier
+block is finite. Hence the syntax is well founded.
+
+It follows from part (2) of Theorem~\ref{thm:main} that if these
+conditions have a model on $\N$ and a thin class of such models,
+their direct diagram construction has a presentation recursive in
+$\cO$. A decision of all ordinary finite type tests would not by
+itself decide the full tables of named subformulas, which may ask
+about extensions outside the given tuple.
+
+\section{A computable choice after a change of source}\label{sec:words}
+
+The purpose of the following coding is to make all finite tables
+of the \emph{expanded} language computable. We allow countably many
+additional isomorphism types in the input to the diagram
+construction. This is harmless for the two spectrum properties in
+Theorem~\ref{thm:main}(3).
+
+\subsection{Words and an optional exceptional point}
+
+A model has all the finite words on a nonempty alphabet $A$,
+including the empty word and words with repetitions. It may also
+have a single additional point $*$ carrying a positive integer $m$,
+in which case $|A|\le m$. Each word of length $n$ has either no
+type or one legal type of arity $n$. Words with repetitions have
+no type. We impose the face, covering and receiving conditions of
+Section~\ref{sec:ordinal} exactly when the additional point is
+absent. We also require $A$ to be infinite in that case.
+
+Here are the relational syntax and the positions of the quantifiers.
+They are important for the claim about names. There are unary
+predicates $W_n$ for length, $E_m$ for the exceptional point with
+bound $m$, $D$ for a word with no type, and $P_p$ for a word with
+type $p$. Include binary predicates
+\[
+                  R_{ni,kj}(x,y)\quad(i<n,\ j<k)
+\]
+for equality of position $i$ of an $n$-word and position $j$ of
+a $k$-word. All positions start at zero. A nullary predicate is
+required to be true for use in padding the syntax.
+
+Impose the following conditions.
+\begin{enumerate}
+\item Require exactly one length or exceptional tag on each point,
+at most one exceptional point, and the stated typing and exclusivity
+of $D,P_p$. For each $m$, an $E_m$ point forbids $m+1$ distinct
+one-letter words. Require $R$ to be typed and to give an equivalence
+relation on the positions of words. Words of the same length
+matching at every position are equal. A word with equal positions
+at two distinct indices carries $D$.
+\item Require an empty word and a one-letter word. Each position
+of every word agrees with a position of a one-letter word. Every
+word and one-letter word have a concatenation, tested by length
+and position equalities. These are universal conditions followed
+by one existential variable, with the length guards inside its
+matrix. They force precisely the complete word domain. Indeed
+each position has a unique letter, the empty word is unique,
+and inductive concatenation gives existence of each word with
+uniqueness by extensionality.
+\item Write $E(y)$ for $\bigvee_{m\ge1} E_m(y)$. For each face
+condition on a pair of words $x,u$ with given lengths and an
+injection, let $C(x,u)$ be the finite implication from the type of
+$x$ and the indicated coordinate agreements to the required type
+or absence on $u$. Use
+\[
+             \forall x\,\forall u\,\exists y\,
+                       (E(y)\lor C(x,u)).
+\]
+For covering at length $n$ use $\forall x\,\exists y$ with
+matrix saying that $E(y)$ holds, the length or distinctness
+guard at $x$ fails, or $y$ is a typed word extending $x$ as an
+initial segment. Express the last case by disjunction over
+lengths $k\ge n$, using $W_k(y)\land\neg D(y)$ and the finite
+prefix test. For each receiving request use $\forall x\,\exists y$
+with matrix
+\[
+ E(y)\ \lor\ \neg P_p(x)\ \lor\
+ \left(\text{$y$ has length $n+1$ and prefix $x$}
+       \ \land\ \bigvee_q P_q(y)\right),
+\]
+where the disjunction uses the prescribed scheme and cutoff
+test on $q$. Finally for each $n$ require that for every $x$
+some $y$ is exceptional, or $x$ fails the injective $n$-word
+guard, or $y$ is an injective $(n+1)$-word extending $x$.
+This forces an infinite alphabet in the absence of $*$.
+\end{enumerate}
+All the clauses in (1) are universal, with countable disjunctions
+only for the exhaustive unary alternatives. In (2) each matrix is
+finite. In (3) the use of the \emph{same quantified variable} for
+the exceptional alternative and the proposed witness avoids
+naming a sentence asserting that an exceptional point exists.
+All clauses have the prescribed meaning. In particular, in the
+presence of $*$ no face or witness condition relates the labels of
+different words.
+
+\begin{lemma}\label{lem:words}
+For this sentence the complete expanded tables on finite lists of
+distinct points admit a computable coding with decidable membership,
+equality and restriction, and uniformly computable entries.
+\end{lemma}
+\begin{proof}
+Record the length or tag of each point, the partition into equal
+letters of all positions in the list, and the type or absence on
+each word. Use canonical codes of partitions by order of first
+occurrence. Check the typing, uniqueness of the exceptional point,
+distinct word data, legality of each nonempty type assignment
+and the repetition rule. If a bound $m$ is specified, check that
+the partition has at most $m$ parts.
+
+These tests are sufficient even for a list intended to describe
+part of an ordinary model. Use an alphabet of size the maximum of
+one and the number of parts, and include the indicated exceptional
+point or add one with this size as bound. Take all finite words
+on this alphabet, assigning no type to every unspecified word.
+This gives a countably infinite model realizing the list exactly.
+All the finite data can be read back from the atomic relations on
+the list. Restriction uses the induced partition with its parts
+renumbered, and retains exactly the designated word and tag data.
+The empty list causes no exception.
+
+We specify a recursive naming convention to deal with repetitions
+of subformulas. Use a single countable conjunction of the stated
+clauses with their universal closures. Translate the Boolean
+operations and quantifiers into the syntax of
+Section~\ref{sec:diagrams}. Finite conjunctions can be padded to
+countable length. At every conjunction put as its first child a
+tautological tag, an even number of negations of the true nullary
+predicate, with the half-number coding the distinct address of
+that conjunction. This can be done during recursive generation of
+the tree using the addresses before insertion. An assertion of
+the nullary predicate is itself among the clauses. Tags preserve
+truth in the required models, and the assertion still forces the
+predicate to be true.
+
+Syntactic equality of named occurrences is now decidable. Compare
+context, constructors and any initial unary chains, then compare
+atoms or conjunction tags. A matching conjunction tag identifies
+one occurrence. Termination follows from well-foundedness. The
+least address code in each equality class is recognizable by
+checking smaller codes, and the direct child of an existential
+name can be named effectively.
+
+All atomic queries are settled by the recorded finite data.
+Truth of the infinite disjunctions of predicates on a given word
+is decided by its single tag or label. The disjunction over
+extensions in the covering clause needs only the length of the
+proposed word and the indicated prefix test. The disjunction over
+receivers needs only the actual type of the proposed word and a
+finite test. More explicitly use one disjunct per code, padding
+invalid codes by false, with no infinite tail formulas. The
+conjunctions of negated disjuncts used to express these operations
+then have decidable truth as well. The top conjunction is true.
+Each universal prefix of a required clause has all its suffixes
+true after arbitrary assignments to the variables already removed.
+This includes the single existential suffix in (2) and (3) because
+the length and request guards are inside it. On expressing each
+universal by negation and existence, the corresponding existential
+counterexample is always false. All remaining operations are
+finite Boolean operations or tags. Thus every named value on
+every tuple of the list is computable, including tuples with
+repetitions. No quantifier over unseen completions is left.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(3)]
+By Lemma~\ref{lem:words} and the finite recursion of
+Section~\ref{sec:diagrams}, valid diagrams have decidable canonical
+codes. Enumerate the level lists as in part (2), now computing
+restrictions directly. There is a one-vertex seed because the
+exceptional construction gives a model. Part (1) gives decidability.
+
+There are only countably many exceptional isomorphism types.
+For each finite alphabet there are only finitely many injective
+words. Their labels range over a countable set, and repeated
+words have no type. In an ordinary model the one-letter words
+recover the alphabet, and all other words are determined by
+their positions. Reading off the $P_p$ gives precisely the
+structure of Section~\ref{sec:ordinal} on that alphabet. Every
+such structure yields a word model, and isomorphisms correspond
+by applying them letter by letter.
+
+The correspondence also preserves the presence of a perfect
+antichain. In one direction fix a recursive numbering of the
+words on $\N$. In the other list the one-letter words of a
+given ordinary model by increasing index. Both transformations
+of structure codes are arithmetical. In particular testing the
+absence of all possible types uses only number quantifiers.
+In any perfect antichain of word models at most countably many
+members can be exceptional. Start with a Cantor antichain on
+either side and consider the pairs consisting of an ordinary
+member and its image, with the Cantor parameter included.
+This has an analytic description relative to a code of the Cantor
+map. The image is uncountable and pairwise nonisomorphic. The
+binary splitting argument at the start of Lemma~\ref{lem:thin}
+gives a continuous Cantor family of distinct images. This proves
+the assertion about thinness. Adding countably many types does
+not alter an uncountable cardinality.
+\end{proof}
+
+The extra point changes the input syntax and the set of diagrams.
+The conclusion of part (3) gives no decision procedure for an
+arbitrarily fixed numbering of the original transfer, nor for the
+truth of every named subformula over a partial tuple in an
+arbitrary model of the original density sentence.
+
+\section{Two projective alternatives}\label{sec:pointclasses}
+
+We give the back-and-forth proof of Morley's cardinal bound and
+the tree proof of Shoenfield absoluteness in the form needed here.
+Use a fixed recursive relational signature allowing
+countably many relation symbols of each finite arity. A countable
+language can be coded this way by naming graphs of functions,
+including constants, and interpreting unused symbols as empty.
+The graph representations are required to be total and single
+valued. Isomorphism is preserved. Relative to a numbering of the
+symbols, the graph relations are read from the original tables
+by arithmetical tests, and conversely one recovers function values
+by search. The same Cantor splitting argument as in
+Section~\ref{sec:words} applies to the change of coding.
+
+For a real $T$ coding a set of first-order sentences, let $C(T)$
+mean that there are at most countably many isomorphism types on
+$\N$, and $P(T)$ that there is a perfect antichain. In the
+parameter-free assertions below we take complete theories, coded
+with all consequences included. We can require arithmetically
+that for every sentence exactly one of it and its negation is
+listed. Failure of $C(T)$ then guarantees existence of a model,
+so this condition makes $T$ its full theory. A complete theory
+with a finite model cannot be a counterexample.
+
+\begin{theorem}\label{thm:absol}
+Both $C$ and $P$ are lightface $\Sigma^1_2$ predicates and are
+absolute between a transitive inner model of ZFC and the universe
+for a theory code belonging to the inner model. If both fail, the
+spectrum has cardinality $\aleph_1$ in each universe.
+If the constructible universe contains a code of a complete theory
+for which both fail, one such code in the ambient universe is a
+parameter-free $\Delta^1_3$ real. In particular this conclusion
+holds if ZFC proves the existence of such a theory.
+\end{theorem}
+
+\subsection{Back-and-forth}
+
+For two structures with tuples of the same finite length write
+$\equiv_0$ for agreement on all atomic formulas including equality.
+At a successor stage require the preceding equivalence and require
+that each one-point extension of either tuple has a matching
+extension on the other side at the preceding stage. At a limit
+intersect all preceding relations. Induction shows that these are
+decreasing equivalence relations on pointed structures. For
+transitivity at a successor stage pass each extension through
+the middle tuple.
+
+Inside a fixed structure $M$ the relations stabilize at some
+countable ordinal $\alpha$. There are only countably many pairs
+of finite tuples to separate, and an equality of successive
+relations internally is preserved by the recursion. If the empty
+tuples in $M$ and $N$ agree at $\alpha+\omega$, the structures
+are isomorphic. Indeed, each tuple of length $k$ in $N$ has
+a match in $M$ at $\alpha+1$, by starting at $\alpha+1+k$.
+If it already matches a given tuple of $M$ at $\alpha$, the two
+tuples of $M$ agree at $\alpha$ and hence at $\alpha+1$.
+Transitivity upgrades the given match to $\alpha+1$. Alternating
+one-point extensions at level $\alpha$ now gives an isomorphism.
+
+Code a countable ordinal by a well-order on a subset of $\N$.
+The clauses for a sequence of all back-and-forth relations on
+given structures up to a specified level are arithmetical, as
+are the clauses for a full satisfaction table for first-order
+formulas. For well-founded codes the tables exist uniquely by
+recursion. This avoids treating uniform first-order truth as an
+arithmetical predicate of a bare structure.
+
+To witness $C(T)$ give an at most countable list of models, possibly
+empty, a common countable ordinal $\alpha$, and tables witnessing
+internal stabilization at $\alpha$ for all listed models. Demand
+that each model of $T$ on $\N$ agree on the empty tuple at
+$\alpha+\omega$ with some listed model. Well-foundedness is a
+universal real test. For the last demand quantify universally over
+the test structure and all proposed satisfaction and comparison
+tables, requiring the agreement whenever their recursion clauses
+and the model condition hold. The index of the listed model is
+just a number quantifier. The countable union of countable
+stabilization ordinals supplies a common bound for a genuine list
+of representatives. The preceding paragraph on back-and-forth
+proves the converse. This gives a $\Sigma^1_2$ formula.
+
+For $P(T)$ existentially give a continuous Cantor map into the
+space of structure codes. One code assigns to each output bit a
+finite input length and a Boolean table on strings of that length.
+This suffices by compactness of Cantor space, or by following a
+branch of any unbounded tree of prefixes on which the bit is
+undetermined. Universally test that its values model $T$, using
+the satisfaction clauses as before. For two distinct inputs
+universally forbid a permutation of $\N$ identifying their outputs.
+The resulting predicate is again $\Sigma^1_2$.
+
+\subsection{The cardinal bound}
+
+Assume $P(T)$ fails. At each countable stage $\beta$ there are
+only countably many $\equiv_\beta$ classes of pointed models of
+$T$. We prove this simultaneously for all finite lengths by
+induction. At zero the code is the table of atomic answers.
+At a successor code the preceding class and the set of preceding
+classes of one-point extensions. Use a fixed enumeration of
+the countably many previous classes to code this set by bits.
+At a limit use the sequence of all earlier codes. For a fixed
+countable stage bundle all earlier enumerations and the order of
+stages into one real. The requirements on the simultaneous
+table for all tuples are arithmetical in this real and the
+proposed tables. For example, the bit of an extension class is
+one exactly when some element realizes the indicated earlier
+code, which can be tested by comparing all coordinates. Together
+with the satisfaction table these give analytic descriptions.
+Recursion gives uniqueness, so Lemma~\ref{lem:thin} applies at
+each step.
+
+Now group the models by their least internal stabilization
+ordinal $\alpha$. Within such a group the empty-tuple code at
+$\alpha+\omega$ determines isomorphism. There are at most
+$\aleph_1$ groups and countably many types per group. This proves
+the bound, with equality if $C(T)$ also fails.
+
+\subsection{Absoluteness}
+
+A $\Sigma^1_2$ assertion in a real parameter can be written
+$\exists x$ such that a tree computed from $x$ and the parameter
+is well founded. Indeed the negation of the inner universal real
+test has the analytic tree form in Section~\ref{sec:list}.
+Well-foundedness of a given tree in an inner model is preserved
+upwards by its ordinal rank function. Conversely, given an outer
+witness, choose an ordinal $\eta>0$ above the ranks of the nodes
+of its well-founded tree. The inner model contains $\eta$.
+In that model form the search tree of simultaneous finite
+approximations to a witness $x$ and a labelling of the numbered
+nodes by ordinals below $\eta$, decreasing strictly on every edge
+present in the tree computed from $x$. Check the first finitely
+many computations to increasing time and use bounds, rejecting
+only a detected violation. Labels on absent nodes are irrelevant.
+An outer witness and ranking give a branch. If the inner model
+had no branch, its ordinal ranking of this search tree would
+exclude even the outer branch. Thus it has a branch and hence
+a witness. This proves both absoluteness assertions without
+identifying the two versions of $\omega_1$.
+
+\subsection{The constructible choice}
+
+We include the coding details for the least witness. Write
+$L_0=\varnothing$, $L_{\alpha+1}=\defn(L_\alpha)$, the subsets
+first-order definable there with finite parameters, and take
+unions at limits. Order the new elements at a successor stage
+by their least description, comparing formula codes first and
+then the fixed-length parameter tuples lexicographically in the
+previous order. Put them after all old elements. Take the union
+of orders at limits. This gives a well-order of each level with
+earlier levels initial.
+
+We recall why the facts about $L$ used here hold. The hierarchy
+is definable by set recursion using satisfaction on set structures.
+Inductively the levels are transitive and nested, since each old
+element is a subset defined using itself. The ordinals of
+$L_\alpha$ are precisely the ordinals below $\alpha$, by defining
+the subset of ordinals at each successor step. Thus $L$ is
+transitive and has all ordinals. Pairing and union are obtained
+by definable subsets at sufficiently high levels, and infinity
+follows from the ordinals. For the internal power set of $a$,
+bound the levels of occurrence of all constructible subsets of
+$a$ by taking the supremum over the ambient power set and define
+the required subset of a higher level.
+
+For any finite collection of formulas closed under subformulas,
+starting above given parameters, choose an increasing sequence
+of levels each containing witnesses for the existential subformulas
+true in $L$ on parameters from the previous level. Such bounds
+exist by taking the supremum of least levels of witnesses over
+a set of tuples, for the finitely many fixed formulas relativized
+to $L$. The union level agrees with $L$ on those formulas by
+induction. For separation and replacement in $L$ include the
+defining formula and the formula asserting existence of an image,
+then form the required subset of the union level at the next step.
+Extensionality and foundation follow by transitivity.
+Finally the internal construction of levels and the displayed
+well-orders agrees with the outer one, by absoluteness of
+satisfaction for fixed set structures and induction. Their
+restrictions therefore well-order every set in $L$ inside $L$.
+This proves the needed inner model assertion.
+
+Every constructible real occurs in a countable level in the
+ambient universe. Here are details to justify the descriptive
+bound on initial segments. Take a limit level containing the
+real and expand its membership structure by the relation
+$x\in L_\alpha$ for ordinals $\alpha$ in it. Form a countable
+elementary substructure $H$ containing the real, $\omega$ and
+every natural number by iteratively adjoining witnesses for all
+existential formulas with the current parameters. The union
+is elementary by induction on formulas. Collapse membership by
+sending $u\in H$ to
+\[
+              \pi(u)=\{\pi(v):v\in H,\ v\in u\}.
+\]
+Distinct elements have a distinguishing member in $H$ by
+elementarity, so rank induction gives injectivity. The collapse
+fixes the given subset of $\omega$. For $\alpha\in H$ an ordinal,
+\[
+              \pi[H\cap L_\alpha]=L_{\pi(\alpha)}.
+\]
+At a limit use elementarity to find a smaller stage in $H$ for
+each element. At a successor, $H\cap L_\alpha$ is elementary in
+$L_\alpha$ by relativizing formulas to that level. For each
+element of $H$ defined over $L_\alpha$, fix a defining formula
+and use elementarity to obtain its parameters in $H$. Conversely
+each definition with such parameters has its value in $H$ by
+the same argument. This gives exactly the definable subsets
+after collapse. The base case is empty. Taking a stage in $H$
+containing the real proves the assertion.
+
+A countable limit level with its order and a specified real has
+a code verified by a $\Pi^1_1$ test. Give a well-order of stages,
+numbered elements, membership and order tables, and truth tables
+for formulas over each stage. Apart from well-foundedness all
+tests are arithmetical. Start with the empty level, use unions at
+limits and at each successor check that each formula and tuple
+has a representing element with exactly the specified members,
+that every element arises this way, and that duplicate subsets
+are identified. Check persistence on old elements and the
+least-description ordering. The specified real is tested by its
+natural-number members, requiring that there be no others.
+Recursion along a genuine well-order identifies the coded level
+and its order with the intended ones. Require a level containing
+$\omega$. Earlier reals are then read off as a list by number
+quantifiers.
+
+Let $B(T)$ be the $\Pi^1_2$ assertion that the complete-theory
+coding condition holds and both $C(T)$ and $P(T)$ fail. The
+property of $T$ being constructible with every earlier real
+failing $B$ is $\Sigma^1_2$. Use the countable level code and
+pack the existential witnesses to the $\Sigma^1_2$ failures of
+$B$ on earlier reals in a single real. All earlier reals occur in
+that level by the initial-segment convention. Conjoining $B(T)$
+now gives a $\Sigma^1_3$ definition. Under the hypothesis there
+is exactly one such $T$, by the absoluteness just proved. Each
+bit and its complement are therefore $\Sigma^1_3$, by quantifying
+over this unique real. This completes the proof of
+Theorem~\ref{thm:absol}.
+
+\section{Scope of the application}
+
+An uncountable thin spectrum of size $\aleph_1$ contradicts the
+countable-or-continuum alternative only when the continuum
+hypothesis fails. The perfect-set alternative is a separate
+statement. Neither the least constructible choice nor
+decidability of a theory verifies the number of isomorphism
+classes of its models. In particular, an existential spectrum
+transfer for some complete theory would not by itself identify the
+spectrum of the computable presentation in
+Theorem~\ref{thm:main}(3).
+
+\begin{thebibliography}{9}
+
+\bibitem{AFK}
+N.~L. Ackerman, C.~E. Freer and R.~W. Knight,
+\emph{A counterexample to Vaught's Conjecture for $L_{\omega_1,\omega}$},
+\href{https://arxiv.org/abs/2610.15217v1}{arXiv:2610.15217v1},
+preprint, 2026.
+
+\bibitem{AFKcode}
+C.~E. Freer and contributors,
+\emph{Vaught conjecture counterexample},
+\href{https://github.com/cameronfreer/vaught-conjecture-counterexample/tree/abcfb65416cccd5021b99c90e696daa7ed95a5cb/VaughtConjecture}{source revision \texttt{abcfb65}},
+especially \texttt{Language/Density.lean}.
+
+\bibitem{AFKs}
+N.~L. Ackerman, C.~E. Freer and R.~W. Knight,
+\emph{A short counterexample to the first-order Vaught conjecture},
+\href{https://hexagonmath.org/2612.02175v1}{Hexagon 2612.02175v1},
+preprint, December 15, 2026.
+
+\bibitem{CFHT}
+G.~Conant, J.~Freitag, M.~Harrison-Trainor and C.~Terry,
+\emph{Vaught's conjecture is false},
+\href{https://hexagonmath.org/pdf/2612.01919v1}{Hexagon 2612.01919v1},
+preprint, December 13, 2026.
+
+\bibitem{TR}
+M.~Harrison-Trainor and contributors,
+\emph{Vaught's conjecture},
+\href{https://github.com/MatthewHT/Vaughts-conjecture/tree/7caf260bfc27d6bbb0c4fdc7f3f4072913dc6357/lean/Transfer}{source revision \texttt{7caf260}},
+especially \texttt{DiagramTypes.lean} and \texttt{ExtensionTheory.lean}.
+
+\bibitem{M}
+\emph{An open manifold with exactly $\aleph_1$ smooth structures up
+to diffeomorphism}, manuscript, December 15, 2026,
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/99a2c7c7f521829d96122f5bb322f777369e7480/smoothings-and-vaught/manuscript/smoothings-and-vaught.tex}{version 1.3.0}, Appendix C.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,492 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+
+\title[Certificates for unit-distance graphs]{Exact certificates for finite unit-distance graphs}
+
+\begin{abstract}
+We describe how to pass from a Fourier inequality for a labelled colouring to a finite list of algebraic points with a verifiable chromatic number. The vertex domain depends only on the dimension and the normalized gap. One linear program on this domain recovers the infimum of periodic agreement at distance one to a prescribed additive accuracy. We give rational tests for the Fourier inequality and finite certificates for the geometry, colourings and optimal edge weights. Examples in dimensions two through eight include a five-chromatic graph on thirty points in three dimensions and a thirteen-chromatic graph on twenty-six rational points in eight dimensions. On four of the examples with computed optima, arbitrary edge weights give a strictly larger minimum monochromatic fraction than the uniform distribution on any subset of edges.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose that a finite collection of inequalities on colours, together with positivity of a matrix on a half-line, implies a lower bound on the probability of agreement at unit distance. What data would suffice to check a finite geometric consequence of such an argument?
+
+There are two quite different scales in this question. A uniform construction must allow an arbitrary number of sites, arbitrary algebraic coordinates and an arbitrarily small gap. Even for a fairly large gap it may specify far too many points to list. On the other hand, a small part of the resulting domain may already contain a witness. We give exact tests for both stages. The small examples below have short proofs which can be read without repeating the choice of points.
+
+Benjamin Przybocki \cite{Prz} used finite averages over translations and rotations in his construction of a six-chromatic graph in the plane. Davies \cite{Davies} studied transfer of measurable obstructions by means of lattices in dimensions at least four. We use the quantitative form of transfer in \cite[Theorem~15]{HX}, including its three-dimensional case. In that dimension the comparison is over all characters of a rank-six group, and the directions are sampled on the whole sphere. Only the bounds for the coordinate boxes and the comparison with periodic colourings are needed here.
+
+For a finite graph $F=(V,E)$ with $E\ne\varnothing$, put
+\begin{align*}
+ b_c(e)&=\mathbf 1_{\{c(x)=c(y)\}}\qquad(e=\{x,y\}),\\
+ q_k(F)&=\max_{w\in\Delta_E}\ \min_{c:V\to[k]}\sum_{e\in E}w_e b_c(e),\\
+ s_k(F)&=\max_{\varnothing\ne S\subseteq E}\ \min_{c:V\to[k]}
+                    \frac1{|S|}\sum_{e\in S} b_c(e).
+\end{align*}
+Here $\Delta_E$ is the probability simplex. In particular $s_k(F)\le q_k(F)$ and both numbers vanish precisely when $F$ is $k$-colourable. Always allow the full edge set in the second maximum. We use the induced unit-distance graph on a set of points unless we specify a selection of edges.
+
+For $d\ge2$ let $\mu_{d,k}$ be the infimum of the agreement probability of periodic grid colourings of $\mathbb R^d$ with $k$ labels. Such a colouring is constant on half-open standard cubes of side $1/p$ and periodic of period $T$ along each axis, with $p,T$ positive integers. The probability is taken at $x$ and $x+Y$, with $x$ uniform modulo the periods and $Y$ independently uniform on the unit sphere.
+
+\begin{theorem}\label{un:main}
+For every $d\ge2$ and integer $u\ge1$ there is an explicitly enumerable finite set $W_{d,u}$ of algebraic points, independent of $k$, with unit graph $F_{d,u}$. Simultaneously for every $k\ge1$,
+\[
+ q_k(F_{d,u})\le\mu_{d,k}\le q_k(F_{d,u})+
+ \begin{cases}1/(16u)&d=2,\\1/(32u)&d\ge3.\end{cases}
+\]
+If the labelled tests of \S\ref{un:input} hold with normalized gap at least $1/u$, this graph contains
+\begin{enumerate}
+\item an induced graph of chromatic number exactly $k+1$, and
+\item a simple subgraph of maximum degree at most $2u\lceil\log_2\max(4,k)\rceil$ on which every $k$-colouring makes more than a proportion $1/(16u)$ of the edges monochromatic.
+\end{enumerate}
+The bounds in Table~\ref{un:domains} apply to the whole set and to its individual coordinates. In the plane the two subgraphs may be taken in a single multiquadratic box. The finite implication is uniform in $\mathrm{ACA}_0$.
+\end{theorem}
+
+The estimates for the two subgraphs are those of \cite{HX}. The point of using the union is that it gives one vertex set and one linear program, without any choice of a favourable denominator. Sections~\ref{un:domain} and \ref{un:proof} give the construction and its proof. Sections~\ref{un:geometry}--\ref{un:examples} treat the extraction and verification of smaller examples. No assertion of minimal order is intended.
+
+\section{The input inequalities}\label{un:input}
+
+Write $\Phi_d(x)=\mathbb E\cos(xY_1)$. We use angular frequency throughout. Fix positive rationals $a,g$, a rational symmetric $k$ by $k$ matrix $D$, and finite sets $U_j$ of algebraic points in $\mathbb R^d$. On each $U_j$ take a rational number $A_j$ and a list of terms $(v,w,B)$, where $v,w\in U_j$ and $B$ is a rational $k$ by $k$ matrix, possibly asymmetric. With $B^+=(B+B^t)/2$, put
+\[
+ M(x)=D+a\Phi_d(x)I-\sum_j\sum_{(v,w,B)}\Phi_d(|v-w|x)B^+ .
+\]
+The tests are
+\begin{align}
+ A_j+\sum_{(v,w,B)} B_{c(v)c(w)}&\ge0
+          &&(c:U_j\to[k]),\label{un:local}\\
+ M(x)|_{\mathbf 1^\perp}&\succeq0 &&(x>0),\label{un:radial}\\
+ m^t M(0)m-\sum_iD_{ii}m_i-\sum_j A_j&\ge g &&(m\in\Delta_{[k]}).\label{un:gap}
+\end{align}
+The normalized gap is $g/a$. One term on distinct sites gives the two ordered blocks $B/2,B^t/2$ in \cite[(25)--(27)]{HX}. On a single site take $B^+$. This preserves both the oriented score and the symbol. Conversely each ordered block can be entered as a term. Replacing $B$ by $B^+$ in \eqref{un:local} before testing the words could change the score.
+
+For clarity, the periodic comparison gives $\mu_{d,k}\ge g/a$ as follows. For the vector of colour indicators $f$, integrate \eqref{un:local} over a common translation and rotation of the sites. At a nonzero Fourier frequency the coefficient of $f$ has sum zero. The restriction \eqref{un:radial} bounds the total of the site terms there by the contributions of $D$ and the unit shift. At frequency zero the vector is the mean $m$. The term involving $D$ summed over all frequencies is $\sum_i D_{ii}m_i$ since precisely one indicator is one. The result is
+\[
+ a\Pr[f(x)=f(x+Y)]\ \ge\
+ m^tM(0)m-\sum_iD_{ii}m_i-\sum_j A_j .
+\]
+The passage from finite trigonometric polynomials to cube indicators, including the error in the averaged products, is proved in \cite[Corollary~5]{IS}. The constant colouring also shows $g\le a$.
+
+\subsection{A finite test on the simplex}
+
+Enumerate the nonempty subsets $S$ of $[k]$. On a face supported in $S$ solve
+\[
+ 2M(0)_{SS}m_S-\lambda\mathbf1=(D_{ii})_{i\in S},
+ \qquad \mathbf1^tm_S=1 .
+\]
+Retain the unique solutions of nonsingular systems for which $m_S\ge0$. The least value in \eqref{un:gap} on this list is the true minimum. Indeed choose a minimizer of smallest support and use stationarity on its face. A nonzero homogeneous solution $(z,t)$ would have $z\ne0$, $\mathbf1^tz=0$ and $2M(0)_{SS}z=t\mathbf1$. The linear and quadratic terms of the change along $z$ both vanish. Moving to the boundary contradicts the choice of support. For $M(0)=cI$ with $c\ge0$ and $D$ of constant diagonal, the uniform vector suffices.
+
+\subsection{Rational estimates for the half-line}
+
+Group terms by squared distance and write
+\[
+       M(x)=M_\infty+\sum_{r>0} H_r\Phi_d(rx).
+\]
+The constant term includes all diagonal contributions. Algebraic distances can be compared in a common isolated real embedding. For example, let the coordinates be rational polynomials in a root of a square-free polynomial $P$ isolated in a rational interval. A polynomial vanishes at this root precisely when its greatest common divisor with $P$ has a root in the interval. This also handles reducible $P$. Use polynomial remainders modulo $P$ before making the comparisons. Refine the interval by bisection to enclose each positive $r$, using rational square root bounds.
+
+\begin{lemma}\label{un:decay}
+For $x>0$ one may use the following bounds together with $|\Phi_d(x)|\le1$.
+\[
+ \begin{aligned}
+ |\Phi_2(x)|&\le4x^{-1/2},\\
+ |\Phi_d(x)|&\le(d-2)/x &&(d\ge3),\\
+ |\Phi_d(x)|&\le2(d-2)(d-4)/x^2 &&(d\ge5).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+For $d=2$ take $x\ge1$. In the angular integral of $\exp(ix\cos\theta)$ discard arcs of radius $\delta=x^{-1/2}$ about $0$ and $\pi$. Their normalized length is $2\delta/\pi$. On each of the remaining four intervals where the sine is monotone, integration by parts costs at most $2/(x\sin\delta)$ before normalization. Use $\sin\delta\ge2\delta/\pi$.
+
+For $d\ge3$ the density on $[-1,1]$ is proportional to $(1-t^2)^{(d-3)/2}$, by slicing the sphere. Its maximum is at most $(d-2)/2$, since the normalizing integral is at least $2\int_0^1(1-t)^{d-3}\,dt$. Extend by zero. Its total variation is twice its maximum, including the jumps for $d=3$. This gives the second estimate by integration by parts.
+
+The even moments have initial value one and successive ratios $(2j+1)/(d+2j)$ by integration by parts in the density (also for $d=2$). With $\Phi_1(x)=\cos x$, comparison of the coefficients in the cosine series gives
+\[
+ x^2\Phi_d(x)=(d-2)(d-4)(\Phi_{d-2}(x)-\Phi_{d-4}(x)).
+\]
+The term of degree zero on the right vanishes. At degree $2j+2$ the difference of the two moment products cancels the factor $(2j+2)(2j+1)$ in the factorial. This proves the last estimate.
+\end{proof}
+
+Let $T$ be a positive integer and $\Delta=T/N$ the mesh. For each $r$ choose $\widetilde r$ with rational square $s_r$ and rational error $|r-\widetilde r|\le e_r$. Take $s_r=r^2$ and $e_r=0$ when the square is known rational. Otherwise a positive dyadic lower bound and the width of its enclosing interval suffice. At each node compute the scalar polynomial
+\[
+ P_{d,J}(s_rx^2)=\sum_{j=0}^J
+       \frac{(-s_rx^2)^j}{2^j j!\prod_{i=0}^{j-1}(d+2i)} .
+\]
+Write $\|H\|_\infty$ for the largest absolute row sum. Require positivity on $\mathbf1^\perp$ of the resulting matrix at each node after subtracting $\epsilon I$, where
+\begin{equation}\label{un:error}
+ \epsilon=\sum_r\|H_r\|_\infty
+ \left(Te_r+\frac{s_r\Delta^2}{8d}
+                   +\frac{(s_rT^2)^{J+1}}{(2J+2)!}\right).
+\end{equation}
+Indeed the first term uses $|\Phi_d'|\le1$. Linear interpolation of $\Phi_d(\widetilde r x)$ costs at most the second term, since $\mathbb E Y_1^2=1/d$ and the interpolation error is bounded by $\Delta^2\sup|f''|/8$. Taylor's formula through the odd order $2J+1$ gives the last term. For a symmetric matrix the absolute row sum bounds the quadratic form on unit vectors, by $2|z_i z_j|\le |z_i|^2+|z_j|^2$.
+
+On the tail test $M_\infty-\sum_r\|H_r\|_\infty L_r I$ on the same space, with $L_r$ from Lemma~\ref{un:decay} using a lower bound on $rT$. Rounding the lower bound and its square root down is allowed, using $L_r=1$ if the denominator would vanish. Also test the exact $M(0)$. In the basis $e_i-e_k$ the subtracted identity becomes $I+\mathbf1\mathbf1^t$. A positive pivot permits completion of a square, a zero pivot requires a zero row in the remaining matrix, and a negative pivot fails. For $k=1$ the subspace has dimension zero.
+
+These sufficient tests can always be met after an arbitrarily small loss in a valid positive gap. For rational $0<\eta<g$ replace $D$ by $D+\eta I$ and $g$ by $g-\eta$. The objective changes by $\eta(|m|^2-1)\ge-\eta$. The spectral margin is at least $\eta$, including the limiting matrices. First enlarge $T$ to handle the tail, then increase the precision, $N$ and $J$ to make \eqref{un:error} smaller than $\eta/2$. This gives an effective search by enumeration of the four integers. The loss is unnecessary when the original inequality has a separate proof.
+
+\section{The vertex sets}\label{un:domain}
+
+In the rest of the paper write $\ell(t)=\lceil\log_2 t\rceil$. Set
+\[
+\begin{aligned}
+ B&=2^{66}u^4,& J&=2^{40}B^4\ell(B)^2,& p&=2^{\ell(2^{25}u^2)},\\
+ X&=2^{\max(2^{664},\ell(1024u))},&
+ H&=2^{14}u(16+\ell(u)),&
+ L&=2^{26}u+32\ell(d).
+\end{aligned}
+\]
+Take $C,V$ from the following table. The last column bounds the field degree for a single box.
+\begin{table}[ht]
+\centering
+\caption{Bounds for the vertex domain. $V$ bounds the number of vertices, the polynomial heights and the absolute numerators and denominators of the dyadic endpoints.}\label{un:domains}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+$d$ & $\log_2 C$ & $\log_2 V$ & degree\\
+\midrule
+$2$ & $B^{13}$ & $2^{2J}$ & $2^{2J}$\\
+$3$ & $X^{52003}$ & $X^{53000}$ & $2$\\
+$4$ & $10H+73+5\ell(u)$ & $96H$ & $2$\\
+$\ge5$ & $1030+32\ell(d)+17\ell(u)+48\cdot2^{20}u$ & $dL$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $d\ge3$ use all points
+\begin{equation}\label{un:quad}
+ \frac{a+b\sqrt2}{q},\qquad 1\le q\le C,\qquad
+ a,b\in[-C,C]^d\cap\mathbb Z^d,\qquad \gcd(q,a,b)=1.
+\end{equation}
+The greatest common divisor includes every entry of the vectors. Require $b=0$ for $d\ge5$.
+
+In dimension two use the boxes of \cite[\S8.4]{LR}. Take lists of at most $R=J+p^2$ positive integers bounded by $M=2^{B^4}$. Let $\mathcal A$ be the square-free parts of all subproducts, including one. The points are
+\begin{equation}\label{un:plane}
+  \frac1D\sum_{r\in\mathcal A}a_r\sqrt r,\qquad
+  a_r\in[-C,C]^2\cap\mathbb Z^2,\qquad
+  p\mid D,\quad 1\le D\le 2^{B^{12}}.
+\end{equation}
+Use the union over all lists and denominators. In particular all unit pairs across different boxes are included.
+
+\subsection{An enumeration with small initial terms}
+
+Use a common primitive representation
+\[
+                 q^{-1}\sum_{r}a_r\sqrt r
+\]
+with the zero blocks omitted. The origin has denominator one. In \eqref{un:plane} the smallest admissible denominator for this description is $D=\operatorname{lcm}(p,q)$. Indeed every admissible denominator is a multiple of this one. The conditions on $D$ and $\max_r\|a_r\|_\infty D/q$ can therefore be checked at this smallest value.
+
+At stage $h=1,2,\ldots$ take $q\le h$ and $\sum_r\|a_r\|_1\le h$. In the plane use lists of at most $\min(h,R)$ distinct integers between $2$ and $\min(M,h^2)$, discarding points seen earlier. A repeated generator does not enlarge a square class group. Stop at $h=2^{R+1} C$, which covers all the coefficients, all possible lists and all denominators. In higher dimensions take just the points for which the larger of $q$ and the coefficient sum equals $h$, and stop at $2dC$ or at $dC$ when $b=0$. To test $v\le2^m$ for $v>0$ one need only test $\ell(v)\le m$. This can be iterated, so the initial stages require no expansion of the final bound.
+
+For each new point compute its unit pairs with the earlier points. Equality and squared distance use ordinary integer operations after clearing denominators. In \eqref{un:quad}, if the difference is $(a+b\sqrt2)/q$, test
+\[
+                  |a|^2+2|b|^2=q^2,\qquad a\cdot b=0 .
+\]
+In \eqref{un:plane} use
+\begin{equation}\label{un:root}
+             \sqrt r\sqrt s=\gcd(r,s)\sqrt{rs/\gcd(r,s)^2}.
+\end{equation}
+The coefficient of one in the squared difference must equal one and all other coefficients must vanish.
+
+Here and below we use independence over $\mathbb Q$ of the roots of distinct positive square-free integers. To recall the proof, adjoin the square roots of the primes in question one at a time. In the field already reached, the products of the prime roots form a basis with distinct characters under the sign changes, by induction. An element whose square is a new prime would be a simultaneous eigenvector, hence a rational multiple of one basis product, contrary to prime factorization. Thus the degree doubles and all sign changes extend. Restricting to the span of a subgroup of square classes gives a field by \eqref{un:root} and finite dimension. Every sign character of the subgroup extends, by completing a basis over $\mathbb F_2$. This proves the claimed independence and the degree formula.
+
+\section{Comparison with periodic agreement}\label{un:proof}
+
+\begin{proof}[Proof of Theorem~\ref{un:main}]
+The planar construction, including the count over all descriptions, is that of \cite[Theorem~1 and \S8.4]{LR}. To see the size of the union directly, pad lists by ones. Its logarithmic order is at most
+\[
+     B^{12}+RB^4+(B^{13}+2)2^{R+1}\le 2^{2J}
+\]
+since $p^2\le B$ and $J\ge B^4$. The degree in a single box is at most $2^R$.
+
+For $d\ge3$ let $l=2d$ in dimensions three and four, and $l=d$ otherwise. Counting the tuples in \eqref{un:quad} gives
+\[
+ \log_2 |W_{d,u}|\le (l+1)\log_2 C+2l\le\log_2 V .
+\]
+For $d=3$ the second inequality follows from $7X^{52003}+12<X^{53000}$. For $d=4$ use $9(73+5\ell(u))+16\le6H$. For $d\ge5$ the excess
+$(16d-48)2^{20}u$ covers $(d+1)(1030+17\ell(u))+32\ell(d)+2d$, using $\ell(u)\le u$ and $\ell(d)\le d$.
+
+We verify containment of the supporting sets used in the transfer estimates. In three dimensions the proof of \cite[Theorem~1]{HX} gives a common denominator $Q$ and numerator coefficients of modulus at most $A$ with
+\[
+                  \log_2 Q\le X^{52002},\qquad
+                  \log_2(2A+1)\le X^{52003}.
+\]
+For $d=4$ use \cite[Theorem~1]{QU} with the single length one and size parameter one. There $\log_2 Q\le10H$ and $A=2^{73}u^5Q$. For $d\ge5$ use \cite[Theorem~1]{IS} with the same input. Its final box satisfies
+\[
+         Q\le A,\qquad
+         \log_2(2A+1)\le1029+32\log_2 d+17\log_2 u+48\cdot2^{20}u .
+\]
+Passing to primitive tuples can only decrease the bounds. The planar support lies in a single box of \eqref{un:plane} by \cite[\S8.4]{LR}.
+
+Each cited construction gives an edge probability on its support whose minimum monochromatic weight is at least $\mu_{d,k}$ less the indicated error, for every $k$. Extend the probability by zero to the union. Conversely, for any edge probability on the union, rotate and translate the whole set in a periodic grid colouring. The expectation of its monochromatic weight is exactly the agreement probability. This proves both bounds on $q_k$.
+
+Under the gap hypothesis, $\mu_{d,k}\ge1/u$. The simple graph in each of the cited constructions is consequently available within our domain. One may find such a graph by enumerating nonempty edge subsets and testing the degrees and all words. In the plane carry out the search one box at a time. Restore the other unit edges on its vertex set and delete vertices while non-$k$-colourability persists. Deletion of any remaining vertex now permits $k$ colours. Reinsertion costs just one new colour.
+
+Section~\ref{un:geometry} proves the bounds on coordinate descriptions. The comparison and its arithmetic interpretation are those of \cite[Theorem~15]{HX}. The additional searches use integer codes for finite lists, rational linear algebra and bounded enumeration. In particular the estimate with $\mu_{d,k}$ can be used in its two separate forms, a bound for each periodic table and a comparison of a finite colouring with a distribution of such tables. The implication from the tests to finite witnesses does not require forming an infimum over arbitrary colourings. The enumeration is uniform in the dimension.
+\end{proof}
+
+For completeness, the linear program for the first assertion maximizes $z$ over $w\in\Delta_E$, $0\le z\le1$, with $\sum_e w_e b_c(e)\ge z$ for every word. Its rationality follows by moving a maximizer within the tight constraints to a vertex, as in \cite[Proposition~16]{HX}. Any direction preserving those constraints must preserve $z$ since a short motion either way is feasible. Boundedness then allows the addition of a new independent tight equation at each step. At a vertex the determinant bound gives a common denominator at most $(|E|+1)!$. If $q_k>0$ this gives a certificate in the other direction. Take one configuration, $a=1$, $D=0$, one term $w_e I$ on each edge, $A=-q_k$ and $g=q_k$. The symbol is identically zero and \eqref{un:local} is exactly the family of constraints.
+
+\section{Algebraic descriptions}\label{un:geometry}
+
+Here are details of an algorithm which returns the polynomial of each coordinate and singles out the intended root. Write
+\[
+                   x=y/q,\qquad y=\sum_r t_r\sqrt r
+\]
+with integral coefficients and $q>0$. Let $G$ be the group generated by the square classes with $t_r\ne0$, and let $m=|G|$. The stabilizer of $y$ among the sign characters of $G$ is trivial by independence. Thus the $m$ sign conjugates are distinct, also when $y=0$ and $m=1$.
+
+Compute the powers $y^j$ by \eqref{un:root}. Write $p_j$ for $m$ times the coefficient of one in $y^j$. These are the power sums over the conjugates, since every nontrivial class has sum zero over the sign characters. With $c_0=1$ use
+\begin{equation}\label{un:newton}
+                 j c_j=-\sum_{i=1}^j c_{j-i}p_i
+                        \qquad(1\le j\le m).
+\end{equation}
+Indeed differentiating $\prod_\sigma(1-z\sigma(y))$ and comparing coefficients after expanding each logarithmic derivative proves the recurrence. The coefficients are integers since the product is invariant under all sign changes and the integral span of the basis is closed under multiplication. The polynomial in $x$ is $\sum_{j=0}^m c_j(qX)^{m-j}$, divided by its content.
+
+For a rational coordinate use the endpoints $\lfloor x\rfloor-1,\lfloor x\rfloor+2$. Otherwise approximate every square root downwards on the mesh $2^{-w}$ by integer square root, enclosing it with one more mesh unit. Use the coefficient signs, divide by $q$, round outwards to the mesh and enlarge if necessary to put the value strictly inside. One may take the floor of the two scaled bounds and displace the lower one by $-1$ and the upper one by $+1$. The width is at most $(\sum_r |t_r|+4)2^{-w}$. Double $w$ from one until the endpoints are nonroots and the interval contains exactly one real root.
+
+For root counting use the signs of the polynomial, its derivative and successive negative remainders, omitting zeros. For a square-free polynomial the number of variations drops by one at a root of the polynomial, since the derivative gives the crossing sign. At a zero of an internal member the neighbours have opposite signs, by the division identity. Adjacent members cannot vanish together. The last member is a nonzero constant. This proves the count by subtracting the endpoint variations. For repeated factors one can divide the sequence by its last member, the common divisor up to scale. At each remaining simple root the second member has the sign of the derivative of the first, since the original multiplicity is positive. The same count gives distinct roots.
+
+We check the sizes for this particular isolation procedure. In the plane put $K=B^{14}$. The bounds on the coefficients, radicands and denominator give
+\[
+ \log_2\max(1,q,\textstyle\sum|t_r|,\max_\sigma|\sigma(y)|)
+ \le B^{12}+B^{13}+R+RB^4/2<K.
+\]
+The polynomial has height at most $2^{(K+1)m}$. The norm of a nonzero difference of two conjugates of $y$ is a nonzero integer, by the same sign product calculation. Hence the separation for $x$ is at least $2^{-(K+1)m}$. Precision $w=3(K+1)m$ suffices and doubling uses at most $6(K+1)m$. The logarithms of the endpoint data are at most $8(K+1)2^R\le 2^{2J}$.
+
+In dimensions three and four the possible quadratic is $(qX-a)^2-2b^2$ with height at most $3C^2$. Distinct roots are at distance at least $2\sqrt2/C$. Since $\sum|t_r|\le 2C$, precision $2\ell(C)+3$ suffices. Even with doubling the endpoint data are bounded by $2^{5\ell(C)+12}\le V$. In higher dimensions the height is at most $C$ and the rational interval above has endpoints of modulus at most $C+3\le V$.
+
+A separate test of a reported coordinate is useful. Substitute its radical expression directly into the polynomial by \eqref{un:root}, check the root count, and compare the expression with the two endpoints. The sign of any nonzero rational linear combination $\sum z_r\sqrt r$ is determined once
+\[
+         \left|\sum_r z_r\lfloor2^w\sqrt r\rfloor\right|>\sum_r|z_r|.
+\]
+Independence ensures termination after zero coefficients have been removed. This last test rejects an interval containing a different conjugate even when both the polynomial and the root count are correct.
+
+\section{Proofs on a fixed set of points}\label{un:fixed}
+
+Suppose the complete list of unit pairs of a finite set has been computed. Number them by increasing later endpoint, breaking ties by increasing earlier endpoint. The following certificates use no precision parameter.
+
+\subsection{Minimum conflict}
+
+Give the edges nonnegative integral penalties $p_e$ of positive sum $P$. To certify a lower bound $t/P$ supply a positive integer $t$ and a list of vertices in preorder. At a node with assigned labels $0,\ldots,j-1$ and accumulated penalty $L<t$, read one previously unassigned vertex $v$. For each
+\[
+                  a=0,\ldots,\min(k,j+1)-1
+\]
+in turn, add to $L$ the penalties of the edges from $v$ to the earlier vertices labelled $a$. If the sum is below $t$, recurse with $v$ assigned $a$ and restore the previous state on return. Otherwise read no child. Reaching a complete assignment with cost below $t$, exhausting the list early, or leaving unused entries invalidates the proof. The initial state has $L=j=0$.
+
+Every possible word occurs up to a permutation of the labels, except where its cost has already reached $t$. Indeed, after any prefix all unused names are interchangeable, and the list offers exactly one unused name if one is available. Each edge is charged when its second endpoint is assigned, and subsequent costs are nonnegative. This proves the lower bound. A proper $(k+1)$-colouring, checked separately on every unit pair, proves that the chromatic number is $k+1$.
+
+To prove $q_k(F)=t/P$, supply also words $c_i:V\to[k]$ and positive integer multiplicities $m_i$ such that
+\[
+                \sum_i m_i=P,\qquad
+                \sum_i m_i b_{c_i}(e)\le t \quad(e\in E).
+\]
+For any edge distribution, averaging its conflict over these words gives at most $t/P$. It is essential to check this even at edges with $p_e=0$. The two finite tests together prove optimality without relying on the optimization method used to choose the weights.
+
+\subsection{Uniform weights on subsets}
+
+If $t=1$ and the positive penalties are all one then already $s_k=q_k$. For the other examples we use a covering argument. For a word $c$ let $B(c)=\{e:b_c(e)=1\}$.
+
+\begin{lemma}\label{un:cover}
+Suppose an $m$-edge set $S$ meets $B(c)$ for every word. Given a finite family of words, let $D$ consist of all $e$ for which one of its sets $B(c)$ is $\{e\}$. Suppose $D\ne\varnothing$. If for every $(m-1)$-edge set containing $D$ some word of the family has no conflict on that set, then $s_k(F)=1/m$.
+\end{lemma}
+\begin{proof}
+A set omitting an edge of $D$ admits a proper word. A smaller set containing $D$ can be enlarged to size $m-1$ if needed, and the hypothesis applies. On any set of size at least $m$ containing $D$, a singleton word has fraction at most $1/m$. The original $S$ attains at least $1/m$.
+\end{proof}
+
+The first hypothesis uses the same preorder proof with the indicator of $S$ and threshold one. For the second, take the dual words above and any additional words supplied. In enumerating the possible $(m-1)$-edge sets one need only choose $m-1-|D|$ indices outside $D$, and test disjointness against conflicts contained in $E\setminus D$. When $|D|=m$ this part is empty.
+
+\section{Finite examples}\label{un:examples}
+
+The supplementary \href{https://github.com/elliotglazer/peano-proofs/tree/public-v1.39.0/research/hn-unit}{point lists and certificates} are part of this paper. All indices in the files start at zero. Each of the following two groups of computations can be checked separately.
+
+\subsection{Optimal fractions}
+
+\begin{proposition}\label{un:fractions}
+There are induced unit-distance graphs with the parameters and exact fractions in Table~\ref{un:laws}. The chromatic number in each row is $k+1$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Exact agreement optima on specified sets. $P$ is the sum of the penalties, $t$ the threshold, and $m$ the number of edges in a maximizing uniform subset.}\label{un:laws}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$d$ & $k$ & $|V|$ & $|E|$ & $P$ & $t$ & $m$ & $q_k$ & $s_k$\\
+\midrule
+2&2&3&3&3&1&3&$1/3$&$1/3$\\
+2&3&7&11&11&1&11&$1/11$&$1/11$\\
+3&4&20&61&54&1&54&$1/54$&$1/54$\\
+4&5&23&91&165&2&84&$2/165$&$1/84$\\
+5&5&23&93&91&1&91&$1/91$&$1/91$\\
+6&6&12&48&84&2&45&$1/42$&$1/45$\\
+6&7&15&70&70&1&70&$1/70$&$1/70$\\
+7&9&20&134&248&2&130&$1/124$&$1/130$\\
+7&10&29&242&475&2&238&$2/475$&$1/238$\\
+8&10&17&111&108&1&108&$1/108$&$1/108$\\
+8&11&19&136&136&1&136&$1/136$&$1/136$\\
+8&12&27&240&240&1&240&$1/240$&$1/240$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For each row use the file with stem $\mathtt{d}\langle d\rangle\mathtt{-k}\langle k\rangle$. The first two sets are an equilateral triangle and the spindle of Leo and William Moser \cite{Mos}. In the plane each numerator has four blocks of two coefficients in the basis $1,\sqrt3,\sqrt{11},\sqrt{33}$. In the other dimensions it has two blocks of $d$ coefficients in the basis $1,\sqrt2$, with zero second block for $d\ge5$. Each file gives a single denominator.
+
+The calculation in \texttt{hn\_unit.py} tests all $2145$ pairs on the twelve sets by \S\ref{un:domain}, obtaining $1240$ unit pairs. It checks the proper words, the preorder lower bounds and the weighted words of \S\ref{un:fixed}. The first trees use $37659$ entries and the dual lists contain $1202$ words. For $t=2$ the indicator trees use another $26000$ entries and the covers of Lemma~\ref{un:cover} use $65$ additional words. All the tests pass, giving the values displayed.
+\end{proof}
+
+For example, with twelve points in dimension six the total penalty is $84$. A budget of one cannot suffice with six labels. The dual words put at most $2/84$ of their mass on a conflict at any specified edge. In contrast, forty-five is the smallest size of a non-six-colourable edge subset there, and every larger subset admits a word with at most one conflict. Both optima concern only these twelve points.
+
+\subsection{Search without a prescribed witness}
+
+We used two finite samples. Fix a positive integer $q$ and a basis of square roots as above. A coefficient ball of parameter $l$ takes the points with denominator $q$ and
+\[
+                     \sum_r r |a_r|^2\le l .
+\]
+The other sample takes all endpoints of walks from zero of at most $l$ unit steps in the lattice with this denominator. Every step satisfies $\sum_r r |a_r|^2=q^2$ by the rational coefficient of the squared norm. Enumerate solutions and keep just those with all other coefficients zero in the squared norm. Starting with the origin, apply these steps in successive layers. A final pass over the last layer includes the edges between boundary points.
+
+In dimension eight we retain only endpoints with the first three numerator coordinates nonpositive and with parity vector in the extended binary Hamming code. Explicitly the number of odd coordinates must be even and the sum in $\mathbb F_2^3$ of their positions, numbered $0,\ldots,7$ in binary, must be zero. Apply this test to the numerator before cancelling common factors. There are $16+\binom84 2^4=1136$ possible unit steps before restriction. Every three distinct positions determine a unique fourth with sum zero. Thus fourteen four-element sets pass the parity test. Together with the sixteen axial vectors this gives $240$ steps before the sign condition.
+
+\begin{proposition}\label{un:search}
+Each sample of Table~\ref{un:searches} contains an induced subgraph with the listed order, size, maximum degree and chromatic number $k+1$. Each such subgraph also meets the selected-edge bounds of Theorem~\ref{un:main} at the indicated $u$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Extraction from a walk $W(q,l)$ or coefficient ball $B(q,l)$. The middle columns count all sampled vertices and edges. The last column counts the vertices read in the preorder proof, with repetition.}\label{un:searches}
+\begin{tabular}{@{}rrrcrrrrrr@{}}
+\toprule
+ $d$&$k$&$u$&sample& vertices&edges&$|V|$&$|E|$&$\Delta$&entries\\
+\midrule
+ 2&3&18&$W(12,2)$&1801&7440&7&11&4&9\\
+ 3&4&20&$W(4,1)$&187&714&30&88&29&262\\
+ 4&5&25&$B(2,6)$&1769&32268&19&68&10&312\\
+ 5&5&25&$B(4,8)$&1093&23765&28&116&13&1228\\
+ 6&7&49&$B(2,4)$&485&13278&15&70&10&230\\
+ 7&9&81&$W(2,1)$&575&24094&17&101&16&232\\
+ 8&12&144&$W(2,1)^*$&104&1840&26&226&25&3243\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+The plane uses the four roots in the preceding subsection. In this case multiply the denominator and the coefficients by $\operatorname{lcm}(q,p)/q$ to see membership in \eqref{un:plane}. All remaining samples satisfy \eqref{un:quad} after cancellation. The asterisk denotes the parity and sign restriction.
+
+At each partial colouring choose a vertex with fewest available labels, breaking ties by largest remaining degree and then by the listed order. Try all available previously used labels and, if possible, one new label. A failed search keeps only vertices that occur in its tree. Attempt to delete the remaining vertices in increasing order of their original degree, retaining a deletion whenever the smaller graph is still not $k$-colourable. A successful colouring after a trial deletion persists under subsequent deletions. On the final set record a $(k+1)$-colouring and the failed $k$-colour tree.
+
+The seven files with the stems \texttt{spindle}, \texttt{sphere} and \texttt{space4} through \texttt{space8} followed by \texttt{-output} contain the final coordinates, indices and proofs. The search in \texttt{hn\_find.py} and \texttt{hn\_extract.py} reproduces the samples and these indices. The separate calculation in \texttt{hn\_read.py} checks the radical expressions against the isolating data, recomputes the complete edge sets and reads both proofs on each set. It checks the trees with unit penalties and threshold one. The resulting counts are given in Table~\ref{un:searches}. In every row $|E|<16u$ and $\Delta\le2u\ell(\max(4,k))$, so one forced conflict suffices for the last assertion.
+\end{proof}
+
+In particular the thirty-point set consists of the origin and twenty-nine points of the unit sphere in three dimensions. The origin is adjacent to all the others. Removing it gives a four-chromatic graph on the sphere with fifty-nine edges. The same argument in the last row gives a twelve-chromatic graph on twenty-five rational points of the unit sphere in eight dimensions.
+
+\subsection{The Fourier inputs}
+
+We specify the source of the parameters $u$ in Table~\ref{un:searches}. The chromatic number calculations there can be checked independently of these inputs.
+
+For $d=3$ take $a=1$, $g=1/20$ and
+\[
+       D=\operatorname{diag}(1/4,13/50,6/25,51/200).
+\]
+The single configuration has sites $0$ and $((1+\sqrt2)/2,0,0)$, with $A=1/300$. The only term, in that order, is
+\[
+ B=\begin{pmatrix}
+  1/250&1/400&0&0\\
+  -1/400&0&0&0\\
+  0&0&0&0\\
+  0&0&-1/300&0
+ \end{pmatrix}.
+\]
+The least entry verifies all sixteen inequalities. The simplex calculation gives the minimum in \eqref{un:gap} as
+\[
+                  \frac{824866267}{14179124400}>\frac1{20}.
+\]
+For the two radii use $T=6$, $N=32$, $J=16$ in \eqref{un:error}, with length bounds on the mesh $2^{-12}$. The tail subtraction is $439/2625$. All thirty-three node tests and the tail test are positive semidefinite after subtraction. The calculations are reproduced by \texttt{hn\_matrix.py} on \texttt{angular.json}.
+
+For the last five rows use $D=I/k$, $a=1$, $g=1/k^2$ and no local terms. The simplex minimum is $1/k^2$. The files \texttt{diagonal4} through \texttt{diagonal8} use $T=32$, $N=96$, $J=55$ at the exact squared length one. The respective tail costs are
+\[
+                1/16,\quad 3/512,\quad 1/64,\quad 15/512,\quad 3/64 .
+\]
+The same rational tests verify the remaining compact intervals. 
+For the planar input \texttt{plane2.json}, let $f=\Phi_2$. On $[0,6]$ truncate
+\[
+                         f(x)=\sum_{j\ge0}\frac{(-x^2/4)^j}{(j!)^2}
+\]
+after $j=15$, giving a lower bound by alternation. At $x=i/16$, $0\le i\le96$, the smallest truncated value occurs at $i=61$ and is greater than $-403/1000$, by rational substitution. The interpolation cost is at most $1/4096$. For $x\ge6$ put $v=\sqrt{x}\,f(x)$. The series gives $v''+(1+1/(4x^2))v=0$, so $v'^2+(1+1/(4x^2))v^2$ is decreasing. Summing through $j=11,12$ at six bounds $f(6)$ between zero and $0.15065$ and $f'(6)$ between zero and $0.27669$. Thus the energy at six is at most
+\[
+             6\big((0.27669+0.15065/12)^2+
+                    (145/144)(0.15065)^2\big)<16/25 .
+\]
+It follows that $5/12+f(x)>0$ on the whole half-line. In \eqref{un:radial} take $k=3$, $a=3/2$ and $D=(5/24)(3I-\mathbf1\mathbf1^t)$ with no local terms. The restricted eigenvalue is $(3/2)(5/12+f(x))$ and the minimum in \eqref{un:gap} is $1/12$, giving $u=18$.
+
+\subsection{The five-label obstruction}
+
+The separate planar theorem \cite[Theorem~1]{BA} gives a five-label certificate with normalized gap greater than $2^{-259025}$. Taking $u=2^{259025}$ in \eqref{un:plane} gives $\ell(B)=1036166$ and
+\[
+       \log_2(2J)=41+4\ell(B)+2\log_2\ell(B)<4144745 .
+\]
+Hence the graph specified by the enumeration has fewer than $2^{2^{2^{4144745}}}$ vertices and contains an induced six-chromatic subgraph. The program \texttt{hn\_domain.py} can enumerate its initial vertices without constructing the bound. The proof uses the full domain and the paper inequality in \cite{BA}. A prefix alone would require a further non-five-colourability certificate.
+
+\begin{thebibliography}{99}
+
+\bibitem{BA}
+\emph{Angular bands and a quantitative obstruction to five-colourings of the plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/0bfa426b1d00-bands.pdf}{companion paper}, 2026.
+
+\bibitem{Davies}
+James Davies,
+\emph{Measurable obstructions for unmeasurable colourings},
+\href{https://arxiv.org/abs/2610.12301v1}{arXiv:2610.12301v1}, 2026.
+
+\bibitem{HX}
+\emph{Unit-distance graphs in three dimensions from quaternion rotations},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.18.0/hopf.pdf}{companion paper}, 2026.
+
+\bibitem{Mos}
+L.~Moser and W.~Moser,
+\emph{Solution to problem 10}, in \emph{Solutions},
+\href{https://doi.org/10.1017/S0008439500025765}{Canad. Math. Bull. \textbf{4} (1961), 187--194}.
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{LR}
+\emph{Reflection parity and the size of finite unit-distance graphs},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/c6021bdfed44-reflection.pdf}{companion paper}, 2026.
+
+\bibitem{IS}
+\emph{Finite rational distance graphs from averages over integer spheres},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.17.0/lattice.pdf}{companion paper}, 2026.
+
+\bibitem{QU}
+\emph{Distance graphs in four dimensions over a fixed quadratic field},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.17.0/quaternion.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+\end{document}

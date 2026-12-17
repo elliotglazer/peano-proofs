@@ -1,0 +1,17 @@
+# Direct audit of the truncated lens coefficient argument in §10.2
+
+Audited the algebra from (42) and the stated same-representative/naturality inputs to (43) in the [pinned draft](308-smith-toda.md#L1236-L1278). This is a check of a step of the draft, not another free-sector replacement. There is no gap in this coefficient calculation under the inputs listed below. I have not discharged those geometric inputs or the comparison (24).
+
+## Lens filtration
+
+Let R be the even p-local coefficient ring, p regular in R, and write f(X)=[p](X)=pX+O(X²). In R[X]/(X^m,f), the associated graded for X-adic order is R at zero and R/p in orders 1,…,m−1: any nonzero multiple of f in the truncation has least nonzero coefficient p times the least coefficient of its multiplier, provided that product has not crossed X^m. There is no hidden cancellation from combinations of multiples since their sum is a single multiple. Conversely every p-multiple occurs as a leading coefficient. The complement of order p−1 acts on each positive associated-graded layer by the indicated faithful character to the ith power (or inverse), and averaging is exact. For m=2(p−1), only order p−1 contributes to the positive invariant part. The Euler class ε has leading coefficient (p−1)!, a unit mod p, on this layer. Therefore the map R/p→(positive invariants) by multiplication by ε is an isomorphism; pε=0 because the higher invariant filtration is zero, not because the unaveraged lens has exponent p. Also ε²=0 by X-adic order. Constants split, so a point-normalized degree-zero unit acts as one on ε. This checks the algebraic part of (42), given the scalar lens ring and the complement/Thom identifications.
+
+## Formula (43) without a formal-power-series step
+
+Fix a≥0, s=p^a, r=ps, work modulo Z^(r+1), and assume the corrected power has h(Z)=Z^p+εg(Z), g(0)=0, g₁≡1 mod p. For u>s, the uncorrected monomial of h^u begins above r. The correction also cannot reach r: p(u−1)+1≥r+1. At u=s its coefficient in degree r is 1+sεg_p, equal to 1 for a≥1 and an invertible point-normalized factor for a=0. This includes the potentially nonzero a=0 correction from the coefficient g_p; it is not necessary to prove g_p=0.
+
+For u<s, (9) puts k_u in I_a, and expansion into homogeneous generators followed by the sum/product rules modulo transfers puts the corresponding power in the ideal of earlier powers. For the left side h(f(Z)), the terms of [Z^r]f(Z)^p and of [Z^r]εg_jf(Z)^j for j≥2 are products of at least two k_i with positive i<r; by (9) they lie in I_(a+1)². The remaining term is εg₁k_r=εx_(a+1). This proves the identity with the two unit factors and an error in the transfer ideal exactly as in (43). All operations on the coefficients are finite at r. For this implication it is enough that transfer errors stay transfer errors under the finite projective coordinate projections; it does not need a sum of germ chains indexed by the number of primewise summands.
+
+## Scope of this audit
+
+The geometric proof still has to show that the Z-linear coefficient of the corrected power really is ε (using §6.2 evaluation and the reduced diagonal on CP¹) and that (41) compares the same positive representative *before* Euler inversion. The transfer step must supply the same one-join null on the chosen finite free source. Nothing here implies those facts just from an equality after localization. Likewise this calculation does not validate the global realizability of the triples in (24); the displayed chain-cone formulas there alone do not give a spectrum-level relative lift.

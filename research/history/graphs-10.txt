@@ -1,0 +1,663 @@
+===== N305   hn-full-planar-audit.md   28825 bytes =====
+# Independent audit of the planar sampler and the power-sum bound
+
+This review concerns the versions of `hadwiger-nelson-planar.md`, `hadwiger-nelson-sparse.md`, `hadwiger-nelson-compass.md`, `hadwiger-nelson-powers.md` and `hadwiger-nelson-slices.md` in the working directory. The reference is Benjamin Przybocki, *A finite construction of a six-chromatic unit-distance graph*, November 2026, Appendix A, especially A.6–A.12 and A.16–A.19. I reconstructed the estimates separately and compared the assumptions. This is a paper review. It is neither a formal derivation in a proof assistant nor an enumeration of the returned graph.
+
+## Verdict
+
+I found no substantive gap in (P1) or its use in (A1)–(A14). The argument needs the **single root starting at positive cube order**, the **actual prior powers of the generators on one finite probability space**, the **subgroup common to all residual tags**, and the **fixed distribution over all scales**. The current draft has all four. The point where a union over exceptional frequencies would be incorrect is handled by averaging.
+
+The shorter route to the final bound is P1–P3 and P5–P8 with the substitutions in (D2)–(D13), (K7)–(K9), (K19), (A3)–(A14), then (Y6)–(Y14). This route avoids the Gaussian periodisation in P4. I checked that version of P4 too, since it supports the original general algebraic result.
+
+The file `work/check_hn_plane_sampler.py` contains an additional exact finite audit. With Python 3.14 it passed 715 four-column Cramer calculations and 1,152 diagonal cube and three-term tests on the group of order 24. It also checks the nested-tag comparison at each frequency and the two conditional-overlap projections. The executable examples exercise sign-sensitive algebra. They do not certify the analytic proof.
+
+## 1. Positive cubes and why one root suffices
+
+Let the fixed cell have mass $\alpha$ in the stationary source. For a bounded function $g$ supported in it, let $Q_s(g)$ be its unnormalised alternating cube averaged against independent $J$ directions. Keeping every direction but the last fixed gives $\langle H,JH\rangle$ or its conjugate with $H$ the old face. The multiplier of $J$ is real and nonnegative. This argument works for every $s\ge1$, and it explains exactly why the root count can drop from two in Appendix A to one here. At order zero the corresponding average may be a general complex number. Starting the arithmetic at $s=1$ removes that issue.
+
+For $g=1_C f_z$, each individual face is an indicator times a character in $z$. Thus $Q_s(1_C f_z)/\alpha=M_s(z)$ is a positive combination of characters, as well as a nonnegative real function. Positive definiteness in $z$ and the real sign are separate properties and both are used. The kernel inequality in the packing argument is legitimate before one raises any scalar thresholds to fractional powers.
+
+For (P11), $\alpha^{-1}\langle J1_C,g\rangle$ differs from the conditional mean of $g$ by at most the exit probability. This follows on $C$ because $0\le J1_C\le1$ and $g=0$ elsewhere. Cauchy–Schwarz with the positive operator $J$, followed by $\langle1_C,J1_C\rangle\le\alpha$, proves (P11). Applied to the old masked face, Jensen and the triangle inequality prove retention. There is no inverse power of $\alpha$ in an error.
+
+For (P12), keep the directions common and take **independent** stationary points $x,y$. The left side is the cube for $(1_C f_A)\otimes\overline{(1_C f_B)}$ divided by $\alpha^2$. This explains why the left side is real despite the individual conditional means being complex. When a direction acts diagonally, its multiplier at frequencies $k,l$ is $j(k+l)$. Under (P8) replace that one direction by the positive operator $(J^{32}\otimes J^{32})/4$, keeping the other **probability kernels** fixed. Each replacement is legitimate inside a quadratic form. At the end the independent cube factors have directions $J^{32}$. For each face $H$ in each factor, $\|H\|_2^2\le\alpha$ since its unshifted corner requires membership in $C$. Complete its spectral mass to $\alpha$ with weight at zero, apply Jensen for the power 32 and then average over the other directions. The resulting normalized exponent is $32^s$. In the sparse construction the stronger inequality $j(k+l)\ge j(k)j(l)/3$ replaces the two powers by 1 and the cost by $3^{-s}$.
+
+## 2. Fourier multipliers, the overlap, and the exceptional modes
+
+The two versions of the construction use different actual word probabilities.
+
+### 2.1. Full boxes
+
+In (P7) the Poisson formula at distance $y$ from an integer has main exponential $e^{-\pi A y^2}$ and ratio at least one. On $y\le1/4$, the ratio is at most $1+12\pi^2 A^2 y^2e^{-\pi A/2}$ by the geometric sum with a quadratic weight. On $y\ge1/4$ the fourfold estimate follows by bounding the two nearest terms explicitly. The estimates are more than sufficient at $A\ge64(m+1)$. In (P8) use $s(2k+2l)\le2s(2k)+2s(2l)$, and $s(2k)\le4s(k)$. The exponent 16 already suffices. The value 32 is safe.
+
+On the unwrapped lattice, conditioning $v-w'=r$ yields a shifted Gaussian at scale $A/2$. The law of the difference is a Gaussian at scale $2A$ times a normalisation ratio bounded by $((1+3e^{-\pi A/2})/(1-3e^{-\pi A/2}))^{2m}<2$. Wrapping makes the conditional law a positive mixture over lifts. Its squared Fourier multiplier after multiplying by $b=\pm1,\pm2$ is bounded by $4e^{-\pi A s(bk)/2}$. Since $j(k)\ge e^{-\pi A s(bk)}/4$ this gives (P9). The tag of $w'$ remains independent uniform after conditioning on the tag difference. Here invertibility of two holds because the original tag order is odd.
+
+### 2.2. Sparse and nested groups
+
+Write $P_i$ for uniform averaging on $A_i$. At old scale $i$, $K_i$ has independent uniform tag on $A_i$ and $D_i$ has tag on $A_{i-1}$. Even a nonsymmetric ordinary empirical probability is allowed. For $J_i$ in (K8) the spectrum vanishes outside $A_{i-1}^{\perp}$ and lies in $[1/3,1]$ inside it. This set of frequencies is a subgroup, so the stronger diagonal inequality holds even when $A_i^\perp$ is strictly smaller.
+
+For any attained difference of two independent main words the conditional second tag is uniform on $A_i$ independently of the ordinary component. Multiplying the second word by $\pm1$ or $\pm2$ therefore gives a conditional averaging operator $L$ with $L^*L\le P_{i-1}\le3J_i$. The pushed-forward **difference** law is pointwise bounded by $3J_i$, since reflection preserves a difference law and the two relevant convolutions occur in (K8). These statements remain true on all aliases of the finite word box. In particular one cannot assume that $D_i$ annihilates the frequencies trivial on $A_{i-1}$ but nontrivial on $A_i$. This construction correctly includes those modes.
+
+For (P13) choose the tested index $j$ and remove $F_b$ at cost $d_b$ after shifting the conditional root by $bv$. Squaring and writing $v=w'+r$ gives the two differences
+$F_j(x+(j-b)r)\overline{F_j(x)}$ and $F_{c'}(x+(c'-b)r)\overline{F_{c'}(x)}$ at their respective translated roots. Shifting once more by $(c'-b)w'$ costs $d_{c'-b}$ in the squared bound because the unconditioned marginal of $w'$ is $K$. For the first difference $f_r$ we have $\|f_r\|_2^2\le\alpha$. Dropping the root restriction in the squared norm retains one divisor $\alpha$. The sparse projection and pointwise comparisons above bound the resulting mean by $9Q_2(F_j)/\alpha$. Therefore the sharper term $(9Q_2(F_j)/\alpha)^{1/4}$ suffices. In the Gaussian case (P9) and spectral Cauchy–Schwarz give $8(8Q_2(F_j)/\alpha)^{1/2}$ in the same place, whence the stated $4(Q_2(F_j)/\alpha)^{1/8}$. The normalization cancels in both cases.
+
+## 3. One cell and the quantifier order
+
+The main shifts, their doubles, all old face corners, their translates and the equal-modulus comparison shifts are finite as soon as the main word list is fixed. They all use the **enlarged** generator list at that scale. Smoothing is chosen afterwards. The next main generators are their square roots. A shift of scale $i$ is represented by multiplying its old ordinary indices by $2^{R+1-i}$ under the final generators. Taking the last ordinary period only after all widths makes the physical wrap estimate uniform over every requested sum. A wrap correction multiplied by the number of corners would be unnecessary. The width $L_{\rm word}$ bounds the sum of lengths with signs, so all partial sums are safe as well.
+
+At a frequency written in the next coordinates, the old coordinates have double that frequency. In the Gaussian case $A_{i+1}=2(T+4A_i)$ suffices in (P20). The ideal lazy walk has multiplier $w(x)=1-\sin^2(\pi x)/2$ with $w(2x)\ge w(x)^4$. This gives (D9) with $A_{i+1}=T+4A_i$, including after extra coordinates are introduced. For (K9) the extra requirement is exactly $P_i P_{i-1}=P_i$, which holds. These comparisons are on the **same** final probability space. No increasing-dimensional comparison of unrelated source measures is needed.
+
+In (D10) the actual sampled $D_i$ is not assumed positive. Changing it to $D_i^0$ costs at most $2\beta$ in the squared norm by contraction. The ideal squared operator is bounded by $D_i^0-D_{i+1}^0$. The proof correctly splits this last difference before replacing directions, because the difference may have a signed kernel. Each of the two nonnegative final kernels allows the direction replacement at cost $4\beta/3$. Thus the total cost $1/R+2\beta+(8/3)S\beta$ is below $v$ by (D6). The same common energy handles the initial $s=0$ statistic and all larger orders at once.
+
+Binning at width $v$ is done only after selecting that scale. The boundary event simultaneously controls every captured shift of length at most $L_{\rm word}$ in the current enlarged coordinates. For a fixed such shift, the $L^1$ projection difference is at most the sum of incoming and outgoing masses, not an inverse minimum cell mass. The squared $L^2$ error is at most twice this, since the functions are bounded by one. In the full version add at most $2v_*$ before squaring for omitted words. The mixed estimates in (P22) and (D13) follow with room. In the sparse version the additional binned function $H_i f$ for the band indicator $f$ is real and so its binning error is bounded by $v$. From (D12),
+$
+ V\le(\sqrt{2(\Delta+v)}+\beta+v)^2
+   \le 4(\Delta+v)+8v^2\le a\rho/1024 .
+$
+The second inequality uses $\beta\le v$. Replacing the complementary band by cells of mass in the band at most $\rho/64$ costs at most $128V/\rho\le a/8$. The surviving selected-cell mass before the two further deletions is at least $3a/8$, and $2v/h+512Nv/h^2<3a/8$. The selected cell controls every statistic for at least $7/8$ of the empirical list by the threshold $h^2/(8N)$. This requires $N$ to count the statistics for one target, which is how (D6) and (A11) are written.
+
+On the selected cell the estimate of (P26) uses only the second input of a gate. Its error consists of $2h$ for removing the mask, $4h$ for covariance, $h$ for mixing and $4h$ for masking both means, totalling $11h$. The upper side incurs $14h$ for the equal-modulus move, $6h$ for removing the mask and covariance, and $2h$ for inserting the old mask in the tested factor. The conditional translation errors in (P13) are at most $4h+2\sqrt h$. The total at most $37h+2\sqrt h$ is below $64q$ for $h=q^2$, $0<q<1$. In the sparse case the geometric test appends two independent new cube directions. The resulting masked two-cube divided by $\alpha$ is **exactly** $M_{s+2}$, because its old directions are treated as auxiliary variables and the four copies of the old mask multiply to the full mask.
+
+The comparison polynomials satisfy $Q(u)/u=A-B+2\mathrm i\sqrt{AB}\operatorname{Im}u$ for unit $u$, so they have equal modulus even when one gate input is zero. If both polynomials vanish, there is no quotient to take. These cases are required for padding and modular additions. Retention remains valid at zero.
+
+## 4. Arithmetic on columns and powers
+
+The four numerator polynomials in P2 have degrees $4,1,3,2$ and real denominator $l^4-2l^2+9$. For a rational linear functional the numerator therefore vanishes identically only for the zero functional. Five distinct columns span. With $D$ the absolute determinant of the **numerator** columns, a unit vector in the rational coordinate basis has coefficients with denominators dividing $D$ and magnitude bounded by $6B^4$. This includes multiplying each numerator coefficient by its own column denominator. Applying these bounds to $1$ and $\mathrm i$ shows that the imaginary parts of all four unit columns times a given unit $z$ cannot all have modulus below $c_0$, since then both $|\operatorname{Re}z|$ and $|\operatorname{Im}z|$ would be below $24B^4c_0<1/4$.
+
+In the original P2 use the common factorial $D_0$, which is a multiple of every $D$. In the short version use $D$ itself, separately for each of four bases for an occurrence. The signed integer sums follow by expanding $(\sqrt2-1)^{g'}$ with coefficient sum at most $3^{g'}$. For (A6), $g'\le15+8L$ and the absolute sums are bounded by $R^2 3^{15+8L}$. Their bit length is at most $20L$ for $L\ge16$. Modular addition is legitimate even when an input is at the cap $p$, by converting it to zero. Given residues $x,y<p$, compute $d=|(p-x)-y|$. If $x+y<p$ return $p-d$, else return $d$. Each bit can be handled by doubling a running residue and then adding at most four selected signed inputs, costing at most 15 differences. The desired scaled coordinates are below $p$, so the final residues equal the desired lengths. Choosing the overall sign and all branches before any character is possible for each proposed recipe separately.
+
+In P2 the rooted factor identity is
+$
+ (x+y+C)(x+y-C)=x^2-2xy\operatorname{Re}\zeta+y^2,\qquad
+ C^2=(2+2\operatorname{Re}\zeta)xy .
+$
+Each coefficient is supplied by the stated doubling-angle recursion, and the balanced tree raises its product to the correct reciprocal power. The product padded to $N_0$ has an even number of unit factors and uses inverse pairs. This yields the target $t$ at the first component of the root. In (A8) the only root needed after paired products is a square root. The two inputs have squares $DD'\lambda^2|\operatorname{Re}z\operatorname{Re}z'|$ and $DD'\lambda^2|\operatorname{Im}z\operatorname{Im}z'|$. Choosing the actual relative sign gives (A8), including cases with zero component.
+
+For the counting claim (A4), a collision among the first $r$ left entries costs at most $\binom r2 N\,\mathbb E|f|^{2s-2}$. Thus if collisions provide half the count, Hölder gives $(r^2N)^s$. Otherwise a Vandermonde product is nonzero, and the product of the $R^3$ chosen primes is larger since $R^3/r>r(r-1)/2$. The prime count follows from the central binomial coefficient bound given there. Cauchy–Schwarz for the restricted sum followed by the power mean bound over residues costs $4R^6p^{2(s-r)}$. It is important that only the **remaining** variables are put in a common residue class. The first $r$ variables on the left remain free, distinct modulo the chosen prime. Translation by the common residue imposes the stated mixed congruences mod $p^j$. There are $p^{r(r-1)/2}$ lifts to target power sums mod $p^r$, and at most $r!$ ordered solutions for each. Newton identities mod $p$ and the invertible Jacobian of the distinct entries suffice at every step.
+
+For fixed prefixes the prescribed tail differences after division need not vanish. Their number of solutions is bounded by the zero-difference count by Cauchy–Schwarz on the two copies of the same finite histogram, with one translated. The power of $p$ remaining in (A5) is exactly $r^2-\alpha_{t-1}$, nonnegative. The new power of $N$ is $r+(2(s-r)-D_r+\alpha_{t-1})+(r^2-\alpha_{t-1})/r=2s-D_r+\alpha_t$. The count of matching lower powers inside $A$ then beats the full-system upper bound by the displayed $K^{1/2}$ slack. Degrees and iteration counts vary, but all the recursions are finite inductions over integers.
+
+At one shift in (A7) there are at most $J^2$ pairs of centres, hence a repeated pair at difference $1\le d\le J^2$ among $J^2+1$ exponents. The pigeonhole colour $(d,C_+,C_-)$ requires at most $J^2R^4\le R^5$ classes. Once that colour is fixed, the coefficient of degree $d-1$ in
+$
+ T_d(x+i/(2K))-(-1)^d T_d(x-i/(2K))
+$
+as a polynomial in the **integer** $i$ is $2d x/K^{d-1}$. The top powers cancel and the lower degree terms of $T_d$ have degree at most $d-2$. The formula is valid also for $d=1$. The matched tuples give (A9), where the positive difference $m$ is at most $4(d-1)^3 K^{d-1}$ for $d>1$. For $d=1$ there is a single shift and $m=1$. Multiplying each sign's squared contribution by the *other* determinant product gives (A10). The expression under the root is positive even if some summands vanish.
+
+There are at most $2R^4$ occurrences and at most $4R^6$ entries after duplicating squared contributions. Each entry has length at most $R\lambda$, so every encoded subtotal is at most $2R^4\lambda$. Even internal lengths of size $8R^4\lambda$ fit under $2/R$. The depth is at most $300L+4+32+32(6L+3)<1024L$. With at most four coordinate bases per occurrence the work is at most $2R^4\cdot4\cdot2000L+32\cdot 8R^6$ plus the initial quadratic combinations, below $R^{10}$. One specification per occurrence has at most $KP_*^2 J^2(4J+1)^{16}$ choices. Since $P_*>K>R^{100}$, this is at most $(KP_*)^3$. Raising to $2R^4$ and including the choice of $d$ fits $R_*=(KP_*)^{R^6}$. The recipe can be checked locally. There is no need to prelist a full centre assignment on all $P_*$ directions.
+
+With the strengthened diagonal comparison, at depth $l$ and order $1+2l$ the next lower term on the left of (P27) is at least $4^{-S}d_l^2$. Set $b_l=4^{-S}d_l^2$. Then $d_{l+1}=(b_l/32)^8$ and $64q<b_l/2$ since $\rho\le d_G$. The inequality forces the next value above $(b_l/8)^8$, which more than suffices. Retention follows from two uses of (P11). Every possible recipe is covered by the same good-target event, and each step uses the same cell. Thus precision depends on the depth, while the event count in (D6) depends on the total work as required.
+
+## 5. The line tests, scales and simultaneity
+
+The P3 line test needs no lattice basis. Given a line character, choose a lift $\theta_0$ of the phase at 1. Write the tested value as
+$
+ \psi(y_0)e(-\theta_0 y_0)K(t)e(\theta_0 t)
+$
+before normalisation. The last two factors form the periodised modulated tent. The normaliser is at least $w/4$ by the independent uniform grid. After division, the high frequencies cost at most $32/(w^2H_0)\le\rho/128$. The other terms cost at most $2(2H_0+1)/(Q\delta')\le\rho/512$ by a single failed generator test per frequency, adding to less than $\rho/32$. The empirical approximation via (D2)–(D3) costs another $\rho/32$, uniformly in the additive character, including every scaled character.
+
+For three successful root tags in (P6), fit the differences of the three ordinary line frequencies to the two nonparallel chords. Their determinant has magnitude at least $M^{-3}$, so the resulting frequency norm is at most $8M^3(H_0+1)$ before the scale enlargement. Each descendant vector is one sum of two chord multiples. Each chord comparison costs at most twice the line tolerance, hence the bound $4\delta'$. For each later factor two successful tags suffice. The coefficients in (P4) are applied to the **arguments** of the two approximating characters, which were already queried at the descendant points. They are never applied to a phase modulo 1. Therefore the phase error only doubles while the norm grows by $2M$. This is the reason the integrality of the chord inverses in Appendix A.18 is dispensable. There are at most $2/M$ root exceptions and $1/M$ for each factor after successively freezing all remaining factors. A zero factor for a particular tag is harmless. The identity never requires its inverse.
+
+In (A13)–(A14) the following order matters.
+
+1. Before the line test is constructed, list every $\gamma$ allowed by (A10), with $|\mathcal L|\le R^9K^R$ and $\max(\gamma,1/\gamma)\le R^6K^R$. Use $\rho=\rho_g/|\mathcal L|$ in the probability and line parameters, and keep the raw gate threshold $\rho_g=d_G$.
+2. The line list is the concatenation of $X_{\rm old}/\gamma$ for all listed scales. If a scaled character $t\mapsto\psi(\gamma t)$ passes the ordinary line test there with frequency $\lambda_0$, then $\psi$ passes on $X_{\rm old}$ with frequency $\lambda_0/\gamma$. This is exactly the factor $R^6K^R$ in (A13). The original empirical test works for all these characters simultaneously. No multiplier bound on arbitrary unbounded probes has entered the norm cap.
+3. At every good target the selected cell has $M_S(\gamma t)\ge\rho_g$ for **some** scale. All the other terms are nonnegative. Thus uniform averaging over the entire scale list gives the lower bound (A14) irrespective of the dependence of that scale on the target and character.
+4. In the upper estimate, erase the masks and the physical wrap event first. This costs at most $6h$ uniformly in the argument. Freeze the ordinary coordinates, auxiliary variables and cosets of all tags modulo $A_0$. Each root residual tag is uniform because the selected cell is invariant under $A_i$, and each direction residual tag is independently uniform because all three terms of (K8) are invariant under $A_{i-1}$. The frozen character and non-tag multipliers are then fixed independently of the empirical target and scale in the subsequent average.
+5. If the frozen character matches the ordinary band on $B^+$, all actual root tags in that coset give the desired band on $B'$. This costs at most $\rho/64$ in the **average over frozen data**, not for each frozen value. Else fix one scale and apply the tag calculation. The conditional exception probability is at most $(S+2)/M$. Average over scales now. The exceptional sets for different scales may be different. Selecting a worst scale after viewing the residual tags would not be justified.
+
+These steps give the strict upper bound $6h+\rho/64+(S+2)/M+\rho/16<7\rho/8$ on the very same quantity as (A14).
+
+The non-sparse argument uses $B_{i+1}$ containing all ratios of actual words, so that the complete-fibre event is sandwiched between two consecutive bands. Its complement is a union of full stage fibres, and conditioning preserves the selected stage's uniformity independently of the other coordinates. The sparse argument instead uses $B_{j+1}$ containing **all** smoothing shifts at all scales and for all initial probes. Thus before fixing the query one selects a stage whose band loss is small. With full-source smoothing the partition can depend on the query being tested, because the discarded set is already fixed as $\mathcal A_j^c$ for the **entire** list. A large discarded coefficient for even one query is impossible. This supplies a common retained subprobability on actual words. It is this step that licenses subsequently multiplying by the preliminary circle samples in (Y6).
+
+## 6. Degree, growth and the physical graph
+
+I checked both the arithmetic-operation count and the distinction between descriptions of selected rotations and the time to find them.
+
+* The line integer-part bound survives the scale enlargement. Each old real coordinate obtained by the chord solve has modulus at most $4M^{S+3}/c$ for normalised initial lengths at most $2/c$. Multiplication by any reciprocal scale costs at most $R^6K^R$, already present in (A13). The floor of the entire sum costs the further $Q X_0$ factor and a constant, covered by the program bound. In fact (D3) can take fractional parts of each entry first.
+* All quantities in (A7) and (A10) are constructible from the previous inputs. The algebraic search that chooses the sparse samples in (D2) can use nondyadic roots of unity for comparison. Those roots do not occur in the returned coordinates. The tag orders and the preliminary circle sample are dyadic, hence half angles suffice. The ordinary odd period is used only to list integer exponents of physical generators.
+* In (A1), $\eta^{-1}=256u\le X^3$, $J\le X^{20}$, $B\le X^{85}$ and $R\le X^{341}$. Thus $5G\le5\cdot1024\cdot341\cdot(17/16)\log_2 X<2^{21}\log_2 X$. With $\theta^{-1}\le J\le R$ the recurrence in (A12) gives $\log_2(1/\rho_g)\le(16S+40+L)16^G\le X^{2^{21}}$. The large list size enters its logarithm at most additively. The counts $K,P_*,R_*,G_*,N_*$ have log bounded by $R^{20}$ as stated.
+* For the one-layer calculation let $z$ bound the predetermined quantities, current list and parameters. The enlarged $X_0\le z^2$, and $C(d,B,\beta)\le2^{20}(d+1)(B+1)\beta^{-3}$ gives $t_0\le z^{20}$ and $\ell\le z^{10}$. Thus $U\le z^{22}$, $m'\le z^{34}$, $L_{\rm word}\le z^{38}$ and $\xi^{-1}\le z^{28(S+1)}$. The smoothing length and the next width fit $z^{140(S+1)}$, the sparse smoothing count $z^{210(S+1)}$. The scale-independent initial bounds include $M_f$ and $2^{R_{\rm en}+1}$. The closure $b_{j+1}\le z^5$ uses the sparse reference update, so the power update $z\mapsto z^{4096(S+1)}$ needs only $(R_{\rm en}+2)r_*+2$ applications.
+* The estimates in §6.1 of the power proof consequently give $Y_0\le E_3(4V)$ and $2^{Y_0^{10}}\le E_4(5V)$. The operation padding in the last step is within $E_4(6V)<I$. This includes the final rotation products, literal construction from 0 and 1 and (Y13). No coordinate is requested from the auxiliary spherical quadrature.
+* In an ordered square-root tower of length $I$ the whole field degree is at most $D_*=2^I$. For each stored value clear its denominator by a positive integer and bound the denominator and the conjugates of the integral numerator by $Y$. Division uses the product of all other conjugates of the integral divisor and its nonzero integer norm, giving the stated update $Y\mapsto(2Y)^{2D_*+2}$. The nonzero polynomial over all embeddings has integer coefficients and degree at most $D_*$. Repetitions cause no issue after the squarefree part is taken. The bound $I^6\le E_4(Z)$ absorbs the isolating endpoints and degree inequalities. There are at most $2^{I^4}$ candidate points by (K12), hence at most $E_5(Z)$.
+* In the slice proof, $h=0$ or $\lVert v\rVert\ge1$ is explicitly charged. The error in the rounded squared norm has expectation at most $5/(4p)$, and the integral of the truncated reciprocal of the original horizontal length is at most $4\sqrt n$. The resulting loss in (Y14) is at most $(3+8+8+40)\delta/512=59\delta/512<\delta/8$. It is legitimate for completed unit steps to be absent from the support difference set. The finite Fourier argument uses the group enlarged by all of those steps. Their correlations are then exactly zero, and a constant-colour test still bounds the total available edge weight from below.
+
+All finite searches in the proof are over bounded tuples or exact arithmetic on algebraic codes. The finite Fourier comparisons use a fixed type of phase and band table at all stages. The nested choices of a successful scale, a cell, a good target and a suitable recipe do not require a new arithmetical comprehension for each cube order. I see no further uniformity issue for the stated informal $\mathsf{ACA}_0$ proof.
+
+## 7. Suggested clarity patches
+
+I would make the following optional insertions if revising the paper. None changes the constants or the construction.
+
+1. In P5 following (P10) add “At order zero the average of the masked character could be complex. Beginning at order one is precisely what permits this version with a single stationary root.”
+2. In P3 after (P4) add “The multipliers $\alpha,\beta$ act on the queried vectors. They never multiply a phase modulo one. Including their descendants in the list is what makes this possible even when a chord is not an algebraic unit.”
+3. In the power-sum proof before (A14) add “The cell, order, prelisted scale set and direction law are now fixed. In taking the upper bound below one draws the target and the scale independently of the stationary root and all cube directions. The witnessing scale in the lower bound need not be independent.”
+4. In the power-sum proof after (A12) add “Writing $b_l=4^{-S}d_l^2$, we have $d_{l+1}=(b_l/32)^8$ and $64q<b_l/2$ since $\rho\le d_G$. Thus (P27) forces at least $(b_l/8)^8$, and the unchanged retention inequality carries every old length through that depth.”
+5. In §6.2 of the power-sum proof replace the compressed floor reference by “An entry of $X_{\rm old}/\gamma$ has modulus at most $4M^{S+3}R^6K^R/c\le H_*/c$ by the determinant bound and (A13). Thus a floor before taking a fractional part has magnitude at most $2+QX_0H_*/c$, covered by the same literal budget.”
+
+These statements expose where an unjustified common scale or a nonintegral phase manipulation would have broken the argument.
+
+
+===== N306   hn-sparse-count.md   10454 bytes =====
+# A fixed tower for the sparse universal construction
+
+This is a numerical audit of the proposed sparse recurrences. It assumes their character estimate and the arrangement in at most two successive layers of independent disjoint planes. The estimate counts the geometric descriptions and their values. It does not bound the time needed to find empirical samples or verify the character estimate.
+
+Put
+
+$$
+ E_0(x)=x,\quad E_{j+1}(x)=2^{E_j(x)},\quad
+ u=\lceil1/\delta\rceil,\qquad X=65536+16n+u .
+$$
+
+Write $E_j$ without argument for $E_j(X)$. Use $1/u$ as the requested error in (U8), which suffices for error $\delta$. This also removes any large denominator in the original error from the estimates. The bounds below give $E_{26}$ for the degree and coefficient height of each coordinate and $E_{28}$ for the size of the full induced graph on the corresponding root grid, including the magnitudes of its isolating-interval parameters. The weighted universal graph itself fits within $E_{22}$ vertices. The round bound $E_{32}$ therefore suffices for all of these statements.
+
+## 1. Parameters independent of the plane lists
+
+For $x\ge65536$, $x^{4096}\le2^x$. All the following bounds allow absolute sizes and reciprocals for positive thresholds. Distinguish the planar $\rho=d_G$ from any objective ratio.
+
+1. The grid parameters $p,T,N_{\rm grid}$, the reciprocals of $\epsilon=1/(32u),\eta=\epsilon/(8n),c=1/(4r)$ from (9), and the stencil up to $J_0,B,c_0^{-1},24B^4$ and $P_*=(4J_0+1)(J_0+1)$ are at most $X^{1024}\le E_1$. Indeed $\eta^{-1}\le X^3$, $a^{-1}\le X^4$, $a_0^{-1}\le X^9$, $\theta^{-1}\le X^{19}$, $J_0\le X^{20}$, $B\le X^{85}$ and $24B^4,100B^4\le X^{341}$. The grid list size is at most $(2p+1)^n$.
+2. With $y=E_1$, the factorial $D_0$ and the lcm in P2 are at most $y^y$, $g\le3y^2$, and $N_0$ is at most four times the lcm. Thus $B_1,w^{-1},G,S$ and the reciprocal bounds $4^g$ for $\gamma,\lambda$ all fit below $2^{y^{10}}$. The same joint bound holds for $R_*=(J_0+1)^2(P_*(4J_0+1)^4)^{J_0+1}$, $G_*=GR_*$ and $N=(S+1)(G_*+1)$. For instance $\log_2 R_*\le y^3$, $\log_2 B_1\le 10 y^2$ and $\log_2 G\le y^4$. Use $E_3$ for this group.
+3. For $y=E_3$, put $a'=16\cdot32^S$, $c'=16S+40$. The closed recurrence gives
+
+   $$
+   \log_2(1/\rho)\le(c'+\log_2(1/\theta))(a')^G
+   \le 2^{y^4}.
+   $$
+
+   Thus $\rho^{-1}\le E_6$. The intermediate P2 margins lie between $\rho$ and one. In particular the sum of their reciprocal ceilings costs at most $2(G+1)(1+\lceil1/\rho\rceil)$.
+4. The reciprocals of $q=\rho 2^{-S-30}$, $h=q^2$, $\delta'=\delta_{\rm P}2^{-S-4}$ and
+
+   $$
+   v=\frac{a h^2}{2^{24}N(S+1)^2},\qquad \beta=\frac{v}{16(S+1)}
+   $$
+
+   fit below $E_7$, as do $M,H_0,L,Q$ of P3 and the integers $r_*=\lceil2^{20}/(a\rho)\rceil$, $R=\lceil2/v\rceil$. These expressions use only products of fixed powers below $(E_6)^{100}$ since $2^{S+30}\le E_5$.
+5. At $y=E_7$, the planar cap $H_*$, the coefficient $X_{\rm coef}=2M^4(S+1)(2M^2)^S$, $2^{R+1}$, the frequency cap $T$, the quadrature degree $D$ and count $\mathcal Q=2^{n-1}(D+1)^{n(n-1)/2}$, and $|W|\mathcal Q$ are bounded by $2^{y^{100}}\le E_9$. The initial powers have bases at most $2y^2$ and exponents at most $y+1$, followed by a quadrature power of exponent at most $n^2$ and the grid estimate $(2p+1)^n$.
+
+Start the first layer with $Z=E_{10}$, allowing also the preliminary sums of fixed thresholds and ceilings. Constants such as $G_*,N,R,r_*,S$ have no dependence on $d$, $b$ or the evolving word counts.
+
+## 2. One layer
+
+Suppose $Z\ge E_{10}$ bounds the preliminary parameters and budgets, the preceding word count $D_{\rm in}$, and $|W|D_{\rm in}$. Each initial list has $d\le |W|D_{\rm in}$. Empty lists can return the identity. We show that $E_5(Z)$ bounds the corresponding data for the next layer. In particular the number of planes in this layer does not multiply the number of successive tower operations.
+
+**Quantities used again in the recurrences.** For $0<\zeta\le1$ the sample bound satisfies
+
+$$
+ C(a,b,\zeta)\le2^{20}(a+1)(b+1)\zeta^{-3}.
+$$
+
+Use one update $y\mapsto y^P$, with $P=4096(S+1)$ fixed, for the start of each reference stage, one per scale and one to close the stage. Here $y\ge Z$ bounds the current integers and threshold reciprocals. For $X_0=X_{\rm coef}b$ we have $X_0\le y^2$ and $t_0=C(X_0+1,4LQ(X_0+1),\rho/32)\le y^{20}$. Start each scale loop at $m=1,A=128$. The following estimates hold by the sample bound and the stated recurrences, allowing $t_0\le y^{20}$ even within the scale calculation.
+
+| Parameter | Upper bound |
+| --- | --- |
+| $\ell=C(m,mA,\beta)$, $U=M(1+2\ell^2)$ | $y^{10},\,y^{22}$ |
+| $m'=m+t_0(2P_*^2+G_*M\ell)$ | $y^{34}$ |
+| $L_*=1+t_0NU^S$, $L_{\rm word}=100(m'+1)(S+2)(A+1)$ | $y^{24(S+1)},\,y^{38}$ |
+| $\xi^{-1}=32L_*/v^2$ | $y^{28(S+1)}$ |
+| $T=\lceil(8L_{\rm word}/\xi)^2\rceil$, $A'=T+4A$ | $y^{136(S+1)},\,y^{140(S+1)}$ |
+| $c_i=C(m',m'T,\beta)$ | $y^{210(S+1)}$ |
+| $L_{\rm word}+m'T$ | $y^{176(S+1)}$ |
+
+The same update covers the running maximum in $L_{\max}$, the running sum of $c_i$ and the parameter sums for P9 except for the final word counts. At stage closure $2^{R+1}\le Z$ is already available, so $L_{\max}\le y^2$ and $P_0\le y^8$. The reference update
+
+$$
+ b'=b(1+dM\textstyle\sum_i c_i)\le y^5
+$$
+
+is essential. The number $V=M P_0^m$ of choices of the stage box is kept separately. It is never used to enlarge $b$.
+
+Across one plane there are at most $t=(R+2)r_*+2\le4Z^2$ updates and $P\le Z^2$. Hence every quantity in these recurrences is bounded by
+
+$$
+ Z^{P^t}\le 2^{\,2^{Z^5}}\le E_3(Z)=Y.
+$$
+
+Indeed $t\log_2 P\le8Z^2\log_2 Z$ and the extra $\log_2\log_2 Z$ from the base still leaves the exponent below $Z^5$.
+
+**Word counts and descriptions.** The product over all stages satisfies
+
+$$
+ \mathcal P=\prod_{j<r_*}(M P_{0,j}^{m_j})^d\le2^{Y^6}.
+$$
+
+Here $m_j$ denotes the final generator count of the stage. The sum of the base-two logarithms is at most $dr_*(1+Y)\log_2 Y$. An optional budget for the entire line candidate list $LQ^{X_0}$ and the full integer word cubes before empirical sampling is also below $2^{Y^6}$.
+
+The P9 counting argument applies with chosen finite sample indices included. This uses the ordinary and smoothing word coordinates bounded by $A,T$ respectively, or the corresponding total length bounds $mA,m'T$. Cardinalities alone would not control word exponents. Each selected target uses a tuple $(j,(n_x))$ with $j<L$, $0\le n_x<Q$. Use division for normalizing references and the P3 fractional-part instruction for targets. The choices of signs, bases and Chebyshev root indices can be retained. Each requested comparison uses a bounded number of complex operations after its word is evaluated. Each scale has at most $m'$ comparisons and then $m'$ roots. The sparse lists can be evaluated by repeated multiplication for the bounded exponents. The coefficients of $(\sqrt2-1)^g$ can be prepared once with $4g$ scalar operations.
+
+For example, let the sum used in P9 include the new sample counts, lengths, raw candidate counts if desired, every $b_j$, and $\mathcal P$. It is at most $2^{Y^7}$, since the number of terms before expanding box words is bounded by $Y^{20}$ even with repetition over the $d$ initial probes, stages, scales, targets, recipes and intermediate margins. Each term is at most $2^{Y^6}$. Its hundredth power, the P9 allowance for scalar operations and input integers, is at most $2^{Y^8}$. This counts a description using the chosen sample indices. The search for the indices is a separate matter.
+
+More explicitly, enlarge this P9 sum to at least $65536$ and call it $B_{\rm op}$. The P9 stencil, directions and arithmetic recipes for one selected target use fewer than $B_{\rm op}^{10}$ scalar operations by the bounds in that section. There are at most $B_{\rm op}$ targets per box. Each scale uses at most $B_{\rm op}$ main and smoothing words of each kind with separate tags, and a word takes at most $100(B_{\rm op}+1)^2$ scalar operations by repeated multiplication before the tag. Including the tag loop, pair products, comparisons and roots costs fewer than $B_{\rm op}^7$ per scale. Even repeating over all scales, boxes and stages, each counted by $B_{\rm op}$, leaves the total below $B_{\rm op}^{20}$. This also covers forming at most $B_{\rm op}$ new references per stage and the P9 tabulation of the final box rotations and their products.
+
+Multiply at most $n$ independent word counts and the preceding count to obtain $D_{\rm out}$. Then $|W|D_{\rm out}$, and also the running sum of at most $n$ plane costs and list sizes, are at most $2^{Y^{10}}\le E_2(Y)=E_5(Z)$. Two such layers give $Z_{\rm end}=E_{20}$. Disjoint planes must receive the same preceding-layer input bound, with their word counts multiplied only after their construction. In odd dimension the overlapping triple is the only source of a second layer.
+
+## 3. Final bounds
+
+Let $z=E_{20}$. With the substitutions of (U14), $Y_{\rm main}$ in (16) is at most $z^4$, $I\le z^{400}$ and $H_{\rm quad}\le2^{z^{30}}$. Thus $F=E_{22}$ bounds $I,d^{(0)},H^{(0)}$, the support size $N_{\rm grid}^{nD_{\max}}$, and the common edge denominator from (U14).
+
+For (17) put $d_l=d^{(l)}$, $U_l=3+\log_2 H^{(l)}$. Then
+
+$$
+ d_l=(I+2)^{2^l-1}d_0^{2^l},\qquad
+ U_{l+1}=3+16d_{l+1}U_l\le17d_{l+1}U_l .
+$$
+
+In particular $\log_2 d_I\le2^{2F}$ and $\log_2 U_I\le \log_2 U_0+I(5+\log_2 d_I)\le2^{3F}$. Both the degree and the coefficient height therefore fit below
+
+$$
+ 2^{\,2^{\,2^{3F}}}\le E_4(F)=E_{26}=B .
+$$
+
+For this cutoff the full induced graph on the $n$-fold Cartesian power of the real roots of nonzero integer polynomials of degree and height at most $B$ contains the support of the weighted graph. Its cardinality is at most $[B(2B+1)^{B+1}]^n\le2^{B^4}\le E_{28}$. The isolating-interval denominators and absolute numerators given by (18) fit below $E_{28}$ as well. Adding vertices and unit edges preserves the chromatic conclusion. Only the original graph carries the weighted estimate.
+
+All the displayed estimates can use integer comparisons. Logarithms in the majorisations stand for inequalities between integer powers of two or their rounded binary lengths. The loops involve finite products, elementary growth inequalities and ordinary induction on their integer counters. This gives a fixed-height bound uniformly in $n,\delta$ under the stated sparse recurrences. No hierarchy whose level varies with the dimension is used.
+
+
+===== N307   hn-unweighted-review.md   26466 bytes =====
+# A simple unit-edge graph for every finite palette
+
+**UW-R0. Author-side check of the proposed extension.** The starting point is [R2, *Finite Fourier transfer with two layers of square roots*, v1.1.0](../releases/v1.1.0/radicals.pdf), in particular Part III §§4–7, Part VI §§1–3 and [RG-C3](../verification/radicals.md). The growth and sampling argument in the proposal gives the stated $3/(16u)$ loss. A direct construction below also gives a bound on the maximum number of neighbours, with no dependence on the dimension. The proof checks the new implication from the indicated R2 results. It does not reverify the underlying rotation theorem or claim an independent review of R2.
+
+## 1. Statement
+
+**UW-T1.** Fix integers $n\ge2$, $u\ge1$ and write $\delta=1/u$. Use the R2 parameters
+$$
+ X=65536+16n+u,\qquad h=X^{2^{23}},\qquad Z=16h,
+$$
+$$
+ p=2^{\lceil\log_2(2^{16}nu^2)\rceil},\qquad
+ T=\lceil64\sqrt n\,u\rceil,\qquad N=pT,\qquad
+ D=\{0,1/p,\ldots,(N-1)/p\},\qquad V=N^{n-2}.
+$$
+For a nonempty finite simple graph $G$ with at least one edge let
+$$
+ m_k(G)=\min_{c:V(G)\to[k]}
+ \frac{1}{|E(G)|}\sum_{\{x,y\}\in E(G)} 1_{c(x)=c(y)}.
+$$
+Here $V$ on its own is the number of vertical grid tuples, including $V=1$ in the plane. The number $\mu_{n,k}$ is the infimum of the mean unit agreement of periodic grid tables as in R2 (U2), allowing all integer periods and mesh parameters.
+
+There is a finite construction depending only on $n,u$ of one simple graph $G_{n,u}$ with vertices in (RG4), every selected edge of exact length one, such that simultaneously for all integers $k\ge2$
+$$
+ 0\le\mu_{n,k}-m_k(G_{n,u})\le\frac{63}{512u}<\frac1{8u},
+ \qquad \max_x\deg_{G_{n,u}}(x)<2^{27}u^2 .
+ \tag{UW1}
+$$
+For $k=1$ both agreement fractions are one. The first two coordinates use **one common** list of (RG2) and one common denominator in (RG3), with $b_i=0$ throughout in dimension two. The final $n-2$ coordinates belong to $D$. As in R2, the vertex count is at most $2^{2^Z}$, the algebraic degree of each coordinate at most $2^Z$, and the integer polynomial height and dyadic isolating data at most $2^{2^Z}$. The bound on graph degree is additional. Edges not selected are omitted even when their length is one. The approximation claim concerns a subgraph and does not assert the same lower bound after adding all unit edges.
+
+## 2. R2 inputs and a fibre estimate
+
+**UW-A1.** Let $H$ denote the finite support of (Y13) after coincident vertices have been combined. Under its law $\lambda$ each vertical tuple has total mass $1/V$ because the single vertical block is independent and uniform. In (Y10) a rounded step with horizontal part zero or vertical part of length at least one contributes zero to the completed-edge expression. Every retained displacement $d_i^*$ has nonzero horizontal projection, since its squared horizontal length is $1-|v|^2>0$. This holds in dimension two with the empty vertical block.
+
+Combine the contributions of (Y14) on actual unordered edges of $H$ and write $b_e$ for the resulting nonnegative weights. Omit zeros. Put $b_0=\sum_e b_e$. For every finite colouring $c$ the expression $B(c)$ in (Y14) is $\sum_e b_e1_{\rm same}$. The law producing these coefficients uses no choice of palette. Every periodic table obtained there has at least the infimum $\mu_{n,k}$ of its own palette, so
+$$
+ B(c)\ge \mu_{n,k}-59\delta/512,\qquad
+ 1-\delta/8\le b_0\le1 .
+ \tag{UW2}
+$$
+The first bound uses the displayed sum $3/512+1/64+1/64+5/64=59/512$ in (Y14) before the final rational rounding. The lower total follows from the constant colouring, and the upper total from Cauchy–Schwarz for $K(d_i^*)$. In particular at least one edge occurs.
+
+For a vertical tuple $z$ let $\iota_z(e)$ count endpoints of $e$ on that fibre, taking values in $\{0,1,2\}$. For a fixed displacement $d$ in the law, the total contribution of starts on that fibre is
+$$
+ \sum_{x:\,x_v=z}\sqrt{\lambda(x)\lambda(x+d)}
+ \le
+ \left(\sum_{x:\,x_v=z}\lambda(x)
+       \sum_{x:\,x_v=z}\lambda(x+d)\right)^{1/2}\le1/V.
+$$
+The second sum is at most the mass of the fibre at $z+d_v$, or zero if absent. The corresponding bound for ends follows by reversing $d$. After averaging, combining repetitions and normalising, $\sum_e\iota_z(e)b_e/b_0\le2/(Vb_0)$, also when some edges stay in a single fibre.
+
+**UW-A2.** Use the same finite rounding as in the paragraph after (Y14), with increased denominator $Q=512uV a_E$, where $a_E$ is the number of positive unordered edges before rounding. Floor $Qb_e/b_0$ and allocate the deficit of units to distinct entries of positive fractional part. The sum of those fractions is the integer deficit, so there are enough such entries. This changes the normalized law in sum of absolute errors by at most $a_E/Q=\delta/(512V)$ and never introduces a new positive edge. The coefficients used for rounding are algebraic by R2's finite quadrature, adjacent rounding and square roots of support probabilities. Denote the new weights by $w_e$. Then
+$$
+ \sum_e w_e=1,\quad
+ \sum_e w_e 1_{\rm same}\ge \mu_{n,k}-60\delta/512,\qquad
+ \sum_e \iota_z(e)w_e\le \frac{2}{Vb_0}+\frac{2\delta}{512V}<\frac3V .
+ \tag{UW3}
+$$
+For the agreement lower bound, $B(c)/b_0\ge B(c)$ since $B(c)\ge0$ and $b_0\le1$. The factor two in the last rounding cost allows both endpoints on one fibre. This sharper rounding and the fibre calculation use the actual construction in (Y13)–(Y14). The coarser result in §7 can start with the weights already in (Y5).
+
+## 3. Rotations and literal coordinate sizes
+
+**UW-A3.** Set
+$$
+ \tau=\delta/512,\qquad
+ s=\lceil\log_2(16V/\tau^2)\rceil,\qquad r=2^s .
+$$
+Then $2^{22}u^2V\le r<2^{23}u^2V$. Identify the plane with the complex numbers. Use all subset products of the $s$ rational rotations
+$$
+ \rho_j=\frac{1+\mathrm i\,4^{-j}}{1-\mathrm i\,4^{-j}}
+        =\frac{16^j-1+2\mathrm i\,4^j}{16^j+1}
+ \quad(1\le j\le s),\qquad
+ P=\prod_{j=1}^s (16^j+1).
+$$
+Each rotation has modulus one. Each subset product has Gaussian integer numerator over $P$ of modulus $P$. Distinct products differ even up to sign. Indeed cancel common factors and take the first index $j$ present in just one product. The displacement
+$$
+ |1-\rho_j|=\frac{2\cdot4^{-j}}{\sqrt{1+16^{-j}}}>4^{-j}
+$$
+exceeds the sum of all later displacements, which is at most $(2/3)4^{-j}$. Telescoping after the common factors are cancelled proves inequality of the products. Their distance is also at most the sum of all displacements, below $2/3$, so they cannot be negatives. There are precisely $r$ rotations. The denominator satisfies $\log_2P\le2s^2+3s$.
+
+**UW-A4.** Let $R=\max(B,p)$ as in R2 Part VI §1, where $B$ is its resource parameter. By (RG5) we have $R^{1024}\le h$, and $R\ge p\ge2^{16}nu^2$. In particular $n,u\le R$, $T\le p$ and $N\le R^2$. Thus
+$$
+ s\le23+2\log_2u+2(n-2)\log_2R\le R^2 .
+$$
+For the last inequality one may use $\log_2R\le R/4$ for $R\ge16$ and $R\ge2^{17}$. The same estimates hold if one uses the smaller rotation count in §7.
+
+Part VI §1.3 and the calculation just before (RG7) give a common list of $a\le R^{446}$ triples for all of $H$, a common horizontal denominator $d$ with $\log_2 d\le R^{855}$ and each integer coordinate coefficient of magnitude at most $2^{R^{860}}$. These are the unpadded list and the common presentation before taking the union in (RG4). After any of the rational rotations the same monomials suffice with denominator $dP$ and each coefficient bounded in magnitude by
+$$
+ A=2^{R^{860}+1+2s^2+3s}.
+$$
+Indeed each new coefficient is a signed sum of two old ones times the corresponding integer components of a numerator of modulus $P$. Let $d_c=2\cdot4^a$ be the number of integer coefficient slots for the two horizontal coordinates, and $\phi:\mathbb Z^{d_c}\to\mathbb R^2$ be the additive map given by the monomials and denominator $dP$. We have
+$$
+ \log_2(dP)\le R^{855}+R^5,\quad
+ \log_2((4d_c+2)A)\le R^{860}+R^5+2R^{446}+4
+ <R^{861}\le h/8 .
+ \tag{UW4}
+$$
+No root is adjoined by rotating or adding. In particular every point used below satisfies the literal integer caps of (RG2)–(RG3), and the one-layer convention in dimension two persists.
+
+## 4. A finite horizontal set with room for the copies
+
+**UW-A5.** Write $[a,b)_{\mathbb Z}=\{j\in\mathbb Z:a\le j<b\}$. Take $K=4d_cA$ and use the actual sets of distinct horizontal points
+$$
+ B_0=\phi([A,A+K)_{\mathbb Z}^{d_c}),\qquad
+ B_+=\phi([0,K+2A)_{\mathbb Z}^{d_c}).
+$$
+Every translate by $t\in B_0$ of every rotated horizontal vertex of $H$ belongs to $B_+$. Moreover
+$$
+ 1\le |B_0|\le |B_+|\le 2 |B_0| .
+ \tag{UW5}
+$$
+This counting step needs care when a radical list has dependencies. To verify it, fix a nonempty finite set $F$ in an additive group and a group element $v$. Put $f(j)=|F+[0,j)_{\mathbb Z}v|$ for $j\ge1$ and $f(0)=0$. Its increments are
+$$
+ f(j+1)-f(j)=\left|F\ \setminus\ \bigcup_{i=1}^j(F-iv)\right|,
+$$
+which are nonincreasing. Therefore $f(K+2A)\le(1+2A/K)f(K)$. Translating the original coefficient box to start at zero preserves the cardinality of its image. Enlarge the lengths of the box one coordinate at a time, taking as $F$ the image of the other coordinates and as $v$ the image of the current unit vector. The ratio is bounded by $(1+1/(2d_c))^{d_c}<2$ by the finite binomial expansion and the geometric sum. Coincident coefficient representations therefore cause no multiplicity loss. By (UW4), $B_+\times D^{n-2}$ is a subset of (RG4).
+
+## 5. Collision bound, fibre bound and agreement
+
+**UW-A6.** For every subset rotation $S$ above and $t\in B_0$, map each original vertex $x=(x_h,x_v)$ to $(Sx_h+t,x_v)$. This is an isometry and an injection on $H$. Regard it as one weighted copy, with weights from (UW3). On the common vertex set $B_+\times D^{n-2}$ let $q_e$ be the sum of all copy weights on an actual unordered edge $e$. Use only the support $q_e>0$. Then, writing $L=r|B_0|$,
+$$
+ 0<q_e\le1,\qquad \sum_e q_e=L,\qquad
+ \sum_{e\ni x} q_e\le 3r/V< D_0,\qquad D_0=3\cdot2^{23}u^2 .
+ \tag{UW6}
+$$
+
+For the upper bound on $q_e$, fix an original edge with a chosen order. Its horizontal difference is nonzero. To give a fixed unordered physical edge, a rotation must send this difference to a fixed nonzero difference up to sign. There is at most one rotation in the list because its members are distinct modulo sign. With the rotation fixed, the nonzero horizontal difference also fixes the order on the physical edge. The translation is unique. Therefore an original edge contributes at most once to this physical edge. Summing over the original edges gives $q_e\le\sum w_e=1$. This argument requires both the omission of zero horizontal differences and the use of distinct physical translations. The total follows by summing over all copies. To bound the incident mass at a fixed physical vertex, for each rotation every original endpoint in its vertical fibre can reach it by at most one translation. Apply the last inequality of (UW3) and sum over rotations.
+
+A colouring of the common vertex set restricts to a colouring of every copy, whether or not copies meet. Thus for every palette and colouring $c$ we have
+$$
+ Q_c=\frac1L\sum_e q_e1_{\rm same}\ \ge\ \mu_{n,k}-60\delta/512 .
+ \tag{UW7}
+$$
+This is an average of valid lower bounds, with no independence assumption on assignments to different copies.
+
+## 6. Simultaneous choice of unweighted edges
+
+**UW-A7.** Independently keep each physical edge with probability $q_e$, writing $I_e$ for its indicator. Put $m=|B_+|V\le2|B_0|V$. For every sign function $\sigma$ on the $m$ vertices consider the signed discrepancy
+$$
+ S_\sigma=\sum_{e=\{x,y\}}(I_e-q_e)\sigma(x)\sigma(y).
+$$
+For $|t|\le1$ and $\epsilon=\pm1$,
+$$
+ \mathbb E\exp(t\epsilon(I_e-q_e))
+ =\exp(-t\epsilon q_e)\big(1+q_e(\exp(t\epsilon)-1)\big)
+ \le\exp(q_e t^2).
+$$
+This uses $1+x\le\exp(x)$ and $\exp(x)-1-x\le x^2$ for $|x|\le1$, the latter by the power series and $\sum_{j\ge2}1/j!<1$. Taking products and applying Markov with $t=\tau/2$ in both directions shows
+$$
+ \Pr\{|S_\sigma|>\tau L\}\le2\exp(-\tau^2L/4).
+$$
+The probability of failure anywhere among the $2^m$ sign assignments is bounded by
+$$
+ 2^{m+1}\exp(-\tau^2L/4)
+ \le 2^{2|B_0|V+1}\exp(-4|B_0|V)<1/2,
+ \tag{UW8}
+$$
+since $|B_0|V\ge1$ and $\exp(1)>2$. No union over colour palettes is involved.
+
+For any colouring $c$, assign one independent uniform sign to each used label and give a vertex the sign of its label. The mean product of the two endpoint signs is exactly the indicator of equal labels. Thus on success in (UW8) every colouring, with any finite number of labels, satisfies
+$$
+ \left|\sum_e I_e1_{\rm same}-L Q_c\right|\le\tau L .
+ \tag{UW9}
+$$
+This is a finite average of signed inequalities on the same outcome. The constant sign assignment also gives $\left|\sum_e I_e-L\right|\le\tau L$.
+
+**UW-A8.** To control the maximum degree, let $d_x=\sum_{e\ni x} I_e$ and $m_x=\mathbb E d_x\le D_0$. The generating polynomial at two gives
+$$
+ \mathbb E[d_x2^{d_x}]
+ =2\sum_{e\ni x}q_e\prod_{\substack{f\ni x\\ f\ne e}}(1+q_f)
+ \le2m_x\exp(m_x)\le2m_x2^{2D_0}.
+$$
+Consequently $\mathbb E[d_x1_{d_x>3D_0}]\le m_x2^{-D_0}$, since such an integer degree is at least $3D_0+1$. The total expected count over all these vertices, counting an edge twice if necessary, is at most $2L2^{-D_0}$. The probability that the count exceeds $\tau L$ is at most $2^{1-D_0}/\tau<1/2$, using $u\le2^u$ and the stated $D_0$. Together with (UW8) this gives an outcome satisfying both tests. There is no union bound proportional to the number of vertices in this degree argument.
+
+Delete all selected edges incident to any vertex of degree above $3D_0$ in that outcome. At most $\tau L$ edges are lost. The resulting simple graph has maximum degree at most $3D_0=9\cdot2^{23}u^2<2^{27}u^2$, and its edge count $M$ satisfies
+$$
+ 0<(1-2\tau)L\le M\le(1+\tau)L .
+$$
+All remaining edges are exact unit pairs. For every colouring, the monochromatic count is at least $L(Q_c-2\tau)$ by (UW9). Its fraction is at least $Q_c-3\tau$, because $(Q_c-2\tau)/(1+\tau)\ge Q_c-3\tau$ for $0\le Q_c\le1$ and a negative target is automatic. This proves $m_k(G_{n,u})\ge\mu_{n,k}-63\delta/512$ by (UW7). Isolated vertices may be dropped. If a spanning subgraph of (RG4) is desired, one may instead leave all other vertices isolated. The smaller graph retains the common presentation.
+
+**UW-A9.** The reverse inequality holds for any finite graph of unit edges with equal edge weights. For every periodic table, use the rotation and translation calculation after (Y14). A common uniform translation over a period makes each edge's agreement the table correlation at its rotated displacement. R2 (U5) approximates it uniformly by a finite Fourier sum, and the finite rotation quadrature (10) averages that sum arbitrarily close to its radial value on every unit displacement. The starting translation can be taken on a sufficiently fine finite mesh using the endpoint estimate (U4). Every resulting assignment has agreement fraction at least the minimum of this graph. Thus this minimum is at most the table mean plus an arbitrarily small positive error. Take the infimum over tables. This proof is unaffected by omitted unit edges. It gives $m_k(G_{n,u})\le\mu_{n,k}$, finishing (UW1).
+
+In particular the error tends to zero uniformly in $n$ and $k$ as $u$ increases. For a fixed $n,k$, the supremum of minimum agreements over simple finite unit-edge subgraphs is $\mu_{n,k}$. The lower approximation already holds with the specified algebraic coordinates. No attainment of the supremum by a single graph is asserted. If a certificate gives $\mu_{n,k}\ge1/u$, this same finite unweighted construction has minimum agreement at least $449/(512u)>0$ and hence no proper $k$-colouring. This consequence requires no additional passage to the limit.
+
+## 7. Direct check of the proposed alternative
+
+**UW-A10. Growth stopping bound.** The original proposal also works with $\tau=\delta/128$, $r$ the least power of two at least $16V/\tau^2$, and the same rational rotations. Write $F$ for the finite set of all rotated horizontal vertices and $B_j$ for the distinct physical sums of at most $j$ members of $F$, including the empty sum. Let $J=2^{\lfloor h/8\rfloor}$. Every $B_j$ for $0\le j\le J$ is represented by the same $a$ triples and $dP$ above, with coefficient magnitudes at most $JA\le2^{h/4}$ by (UW4). Thus these points are admitted by (RG3). The relevant cardinality bound uses the short list of triples, giving
+$$
+ \log_2|B_J|\le 2\cdot4^a(h+2) < J.
+$$
+Indeed $1+2a\le h/64$ by $a\le R^{446}$ and $R^{1024}\le h$, and $\log_2(h+2)\le h/64$ for $h\ge1024$. Hence the base-two logarithm of the middle expression is at most $h/32<\lfloor h/8\rfloor$. The bound for the full (RG4) union alone would be too large for this step. If every ratio exceeded two before $J$, then $|B_J|>2^J$ as $|B_0|=1$, a contradiction. Pick the first $j<J$ with $|B_{j+1}|\le2|B_j|$. Use $B_j$ for translations and $B_{j+1}$ for horizontal vertices. This proves the claimed stopping and containment without any linear independence assumption. The box construction of §4 gives another option without a growth search.
+
+**UW-A11. Binary hashing with the original tolerances.** Take the rational probability already built in R2 (Y5), supported on the retained displacements. The collision proof of UW-A6 gives $q_e\le1$ and $\sum q_e=L=r|B_j|$. For each binary assignment ask that the raw monochromatic count differ by at most $\tau L$ from its weighted counterpart. The bound (UW8) holds here as well, using coefficients zero or one in the exponential estimate. The constant assignment controls the total count $M$. For any colouring $c$, assign an independent fair bit to each used label. An equal pair stays equal, and a distinct pair becomes equal with probability $1/2$. Therefore the expected binary discrepancy is one half the sum of $M-L$ and the raw monochromatic discrepancy for $c$. The latter has absolute value at most $3\tau L$ on simultaneous success. As $M\le(1+\tau)L$, the fraction is at least $Q_c-4\tau$, trivially so for a negative bound. This gives
+$$
+ m_k(G)\ge\mu_{n,k}-5\delta/32-4\tau
+ =\mu_{n,k}-3\delta/16 .
+$$
+Thus either formulation succeeds for all palettes simultaneously. The signed tests in §6 avoid the factor three from hashing raw binary agreement. They also allow room for trimming vertices of high graph degree. Only §§2–6 are needed for the strengthened (UW1).
+
+## 8. Arithmetic and findings
+
+**UW-A12. Finite construction.** Construct (Y13) and its exact coefficients by the finite procedures of R2. Choose the indicated denominator and compute the rounded weights with algebraic comparisons. Form the products in fixed binary order, enumerate the finite coefficient boxes in lexicographic order, and merge equal points by the algebraic tests of R2 Part VI §2 and Appendix A. Compute the physical edge list and rational $q_e$ by merging unordered pairs. In §§5–6 one may enumerate subsets of the positive support in fixed order and take the first subset satisfying all $2^m$ signed inequalities and the stated count of incidences above the degree cutoff. These are rational inequalities, with at most $2^{\binom m2}$ subsets. Trim as in UW-A8. In §7 there are at most $J$ ratios to check instead of the box construction, and only the binary tests are needed at the last step. Both algorithms terminate. The output has vertices given by the finite radical and grid codes and an explicit unweighted sublist of the exact unit edges. Exponential estimates prove existence in finite probability spaces. The elementary real inequalities may be read in $\mathsf{ACA}_0$ using the power series and its factorial tails. No approximation to $\mu_{n,k}$, evaluation of a transcendental decision predicate, or quantification over palettes enters the search.
+
+**UW-F1. Coincidences.** A vertical edge would be fixed under every horizontal rotation and would defeat the bound $q_e\le1$. The exclusion in (Y10) and the support-preserving rounding in UW-A2 resolve this. Including rotations differing by a half-turn could also duplicate an edge after a translation, as illustrated in UW-C1. The strict subset-product separation prevents that. Distinct original edges may still coincide, and their weights have already been combined before the Bernoulli trial.
+
+**UW-F2. Rounding and fibre counts.** The source bound (Y5) by itself has no fibre conclusion and the displayed rounding error $\delta/32$ need not be small compared with $1/V$. The degree estimate uses the distribution preceding that rounding and explicitly reruns the rounding with a larger denominator. Both endpoints of a horizontal edge were charged. The proposed $3\delta/16$ estimate has no such dependency.
+
+**UW-F3. Coordinate growth.** Distinct coefficient descriptions need not give distinct points, and the global R2 vertex bound does not suffice to give the proposed $j$. UW-A10 uses the actual unpadded presentation from Part VI. UW-A5 instead works with images of boxes and decreasing increments and permits arbitrary dependencies, even zero monomials.
+
+**UW-F4. Simultaneous approximation.** Individual colourings of overlapping copies can be dependent. Their deterministic average retains the lower bound of each copy. Randomness is introduced once per physical edge. The sign event is chosen before any palette, and the finite sign average on classes applies afterwards to the same outcome. The opposite inequality needs only the last translation argument of R2 Part III. A dense induced graph on the same points can have a different unweighted agreement fraction. The extension gives no estimate for that induced fraction.
+
+## 9. Reproducible checks and versions
+
+**UW-C1.** As checks on possible counterexamples, I replayed the following exact finite tests with CPython 3.14.7, standard library only, assertions enabled. The first uses three original edges of two orientations with repeated contributions to a physical edge. The deliberate half-turn example produces a coefficient two, illustrating why distinct rotations modulo sign matter. The additive box has nontrivial dependencies. For an abstract four-vertex graph the test then tries every subset of the six edges and every map to four labels, comparing the agreement discrepancy to the maximum signed discrepancy. These are corroborating examples. The general estimates use the proofs in §§2–7. Run the block as Python with normal assertion settings.
+
+~~~python
+from fractions import Fraction as F
+from itertools import combinations, product
+def add(a,b):
+    return a[0]+b[0],a[1]+b[1]
+def mul(a,b):
+    return a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]
+one,zero,neg=(1,0),(0,0),(-1,0)
+r=(F(15,17),F(8,17))
+def merge(weights,rots,translations):
+    q={}
+    for rot,t in product(rots,translations):
+        for a,b,w in weights:
+            e=tuple(sorted((add(mul(rot,a),t),add(mul(rot,b),t))))
+            q[e]=q.get(e,0)+w
+    return q
+weights=[(zero,one,F(1,5)),(zero,r,F(2,5)),(neg,zero,F(2,5))]
+q=merge(weights,[one,r],[zero,one,r])
+assert max(q.values())==1 and sum(q.values())==6
+q_bad=merge([(zero,one,1)],[one,neg],[zero,one])
+assert max(q_bad.values())==2
+print("collision test",len(q),max(q.values()),sum(q.values()),max(q_bad.values()))
+A=2
+K=12*A
+B={a+2*b+3*c for a,b,c in product(range(A,A+K),repeat=3)}
+Bp={a+2*b+3*c for a,b,c in product(range(K+2*A),repeat=3)}
+assert len(Bp)<=2*len(B)
+print("dependent box",len(B),len(Bp))
+E=list(combinations(range(4),2))
+weights=[F(1,5),F(2,5),F(4,5),F(1,7),F(1,2),F(7,10)]
+checks=0
+for keep in product((0,1),repeat=len(E)):
+    d=[a-w for a,w in zip(keep,weights)]
+    err=max(abs(sum(t*s[i]*s[j] for (i,j),t in zip(E,d)))
+            for s in product((-1,1),repeat=4))
+    for c in product(range(4),repeat=4):
+        assert abs(sum(t for (i,j),t in zip(E,d) if c[i]==c[j]))<=err
+        checks+=1
+assert F(3,512)+2*F(1,64)+F(5,64)==F(59,512)
+assert F(16,7)+F(2,512)<3
+assert 9*2**23<2**27
+assert F(59+1+3,512)<F(1,8)
+print("sign tests",checks,"and constants passed")
+~~~
+
+~~~text
+collision test 13 1 6 2
+dependent box 139 163
+sign tests 16384 and constants passed
+~~~
+
+**UW-V1.** The version of record is [R2 v1.1.0, *Finite Fourier transfer with two layers of square roots*](../releases/v1.1.0/radicals.pdf). I checked pp. 3–4 for the target and coordinate representation, pp. 15–18 for (Y5), (Y10) and (Y13)–(Y14), and pp. 37–39 for (RG5)–(RG7) and the unpadded coefficient and denominator counts. The fixed TeX was used to resolve exponents and the displayed sums alongside the PDF text extracted by pypdf 6.21.4 on CPython 3.12.14. The [internal record](../verification/radicals.md) identifies the starting implication as RG-C3. The argument is new work beyond the frozen R2 claim, with review at the scope of [Protocol A, edition 2](Protocol_A.md).
+
+| Reviewed file | SHA-256 |
+| --- | --- |
+| [radicals.pdf](../releases/v1.1.0/radicals.pdf) | `2CA016E9B3414330102FC2C49B10333E791026B53C4AC8D9BE6D96F3E6AEB0D9` |
+| [radicals.tex](../releases/v1.1.0/radicals.tex) | `F7A83DCF130B96BBB683D6D807D426136D56CE296AE7EAF86A1C8B0F29FAB18A` |
+| [radicals.md](../verification/radicals.md) | `79818A06843586A227D7B4CDA15FBA3D48CB7DA2291224BFFD0B470B4FEF863D` |
+| [hadwiger-nelson-radicals.md](../research/hadwiger-nelson-radicals.md) | `6366A09D83C8531AC2A8F4286B686D75818F12E074C1DAEF3C5E6F648273C8D2` |
+| [Protocol_A.md](Protocol_A.md) | `9C68DC7758B5198BA5C7188414329F63F7F7A1C41E1CEE9C9A6BDA36F482DC7F` |
+
+**UW-V2.** Elapsed UTC intervals, 2026-12-12. The figures cover this assignment through preparation of this record.
+
+| UTC | Activity | Seconds |
+| --- | --- | ---: |
+| 12:26:54–12:27:32 | Check of frozen sources and starting assumptions | 38 |
+| 12:27:32–12:28:53 | Signed estimate, coefficient boxes and fibre-degree argument | 81 |
+| 12:28:53–12:29:28 | PDF comparison with the TeX and size bounds | 35 |
+| 12:29:28–12:30:44 | Cost, uniformity, stopping and limit derivations | 76 |
+| 12:30:44–12:32:25 | Mathematical text for §§1–6 | 101 |
+| 12:32:25–12:32:52 | Exact tests and negative control | 27 |
+| 12:32:52–12:33:35 | Proof for the original parameters and arithmetic details | 43 |
+| 12:33:35–12:33:55 | Recheck of text and source hashes | 20 |
+| 12:33:55–12:34:24 | Reproduction, versions and time record | 29 |
+
+Total 450 seconds, comprising 301 seconds of mathematics, 120 of review and 29 of record preparation. No repository edits or publication were made.
+
+
+===== N308   hn-wp-adversarial.md   19297 bytes =====
+# Adversarial check of the double-exponential transfer
+
+The review covers the application of WP, WI, WT and SL to the transfer paper, with the rational tags of WT and the original exponents of (WP1), (WP5) and (WI1). I found no blocking mathematical error with the replacements below. There are two genuinely false invariance statements if the group wording is carried into the rational version. Neither is needed in the progression proof. The bound from (SM16) already permits $L=T_6/2^{128}$. No sharpening of the progression exponents or new geometry is needed for the $T_9$ application.
+
+## Scope and two essential edits
+
+**WA-F1. Do not assume tag closure.** In WP §1 take a nonempty finite uniform list of algebraic unit complex numbers invariant with multiplicity under multiplication by $\mathrm i$. In the application it is (WT1) and contains $1$. Take the probe set to consist of nonzero algebraic vectors and all extra rotations to be algebraic. Replace the assertion about invariance of $K_R$ by
+$$
+ K_R(\mathrm i w)=K_R(-w)=K_R(w).
+$$
+Omit the aside on changing $R$ to $Ru$ in the predicate. In WI §3.1 drop “tag-closed” and keep the displayed set $\mathcal B$. Use the direct two-tag expansion in WT in place of the old $u',u'v$ change of variables. The latter would require closure under every tag.
+
+Here is an exact counterexample to a careless merger. Take (WT1) with $M=8$, $c=(63+16\mathrm i)/65$ and the probe set equal to the tags. Then $c$ is present and $c^2$ is absent. For $\chi(x)=e(65\operatorname{Re} x)$, $z=1$, we have $K_1(1)=1$ but $K_1(c)<1$. The two terms at tags $1,c$ already differ since $65\operatorname{Re}(c^2)=57+8/65$. With weak cap and tolerance both $1/100$, the identity rotation is weakly good by the zero form but rotation $c$ fails even on the probe $c$. This illustrates the issue for the abstract WP hypotheses. It does not contradict the WT construction. In particular the shift and indicator argument in Part V §5 of the old transfer proof should not be imported into this version.
+
+**WA-F2. Use the padded moment.** In SL §1.1 the informal instruction with $s=(d-1)B^2$ and lower coefficient boxes does not match the current (CC5), including its dimension. Use the replacement already indicated in WI §2.2. For $B^{20}\le\log_2 L\le B^{1000}$ take $N=L$, pad through degree $B$ and retain all $B$ coordinates. Use (A4) with $R=r=B,t=4B^2,s=4B^3$. The factor from the residual exponent costs at most one bit since $B^{1002}e^{-4B}<1$ at $2^{16}$ and decreases thereafter. The grid of denominator $2^{14}B^4N^{B+1}$ and radii $1/(100B^2N^j)$ then give at most $2^{B^8}$ disjoint boxes, as in Part V §2.1. The shifts assigned to one box cluster in *every* coordinate within arc length $4/(100B^2N^j)$. Project onto $1\le j<d$ now to get (SL3), with one common set of shifts. This uses no degree-$d-1$ moment at $d=2$. The rest of SL §§1–2 and the preliminary circle in §4 suffice. SL §3 and the original tree of reference lists are unnecessary.
+
+## Progression and signs
+
+**WA-A1. Quantifiers and conditioning.** The bad event is on $R$ alone before an independent tag. The squared discarded mean is bounded by $\mathbb E_R1_E K_R(1)$ by Cauchy–Schwarz. With $2\alpha=a_*^2$ this proves (WP4) under the contradiction hypothesis. Freezing all exponent coordinates except the specified one gives (WP6) on frozen mass at least $\alpha$ since values are in $[0,1]$. This works separately for each specified index. Coinciding generators or rotation products do not identify the underlying indices. The vector identity (WP7) follows by expanding the two independent tags. It is a squared modulus, so each inner product is real and nonnegative. The full interval is a competitor for the normalized maximum in (WP8). Using $S\le N$ gives its length bound, and any subprogression is a competitor for the very same maximum.
+
+**WA-A2. No approximate invariance step.** For $t=(b+b^{-1})/2$ the two expansions on the right of (WP10) contain the same term $b^{p-x}$, leaving $b^{p+x+2h}-b^{p+x}$. The reverse move subtracts the correction. Add or subtract the two strong fitting forms composed with real scalar multiplication on probes. This costs $4H$ in norm and two phase errors $\Delta$, because the strong fits already test the scaled probes. Multiplying a modular error itself by a noninteger would not justify this estimate.
+
+Write $l$ for a block length. A shortest positive walk modulo the largest gap $L$ visits no repeated residue, and the possible subtraction of $L$ can be done as a separate move. It reaches the residue of $(i-u)/2$ for $i\equiv u\bmod 2g$ by the gcd condition. The final straight walk uses at most $N+1$ additional moves. At most $3N$ moves are needed. The intermediate exponent may leave the sampled interval, but is a well-defined algebraic rotation. The orders used satisfy
+$$
+ |x|,|x+h|\le5ql\le10qN/4096\le\lceil qN/256\rceil-2
+$$
+by $N\ge2^{62}$. Thus (WI24) with orders only through $D-2$ supplies all the fits. Also $q(N-1)<n_0$, so $m_*=\lceil qN/256\rceil$ is in the allowed range. Both $(1+12N)H$ and $(1+6N)\Delta$ fit the weak bounds. This transports a fit, without transporting any indicator or conditioning a tag on a shifted event.
+
+**WA-A3. Residues and discards.** For $g\le K$ the missing residue modulo $2g$ has length at least $N/(8JK)$. The exponent loss from splitting into at most $2K+2$ pieces is smaller than the missing mass since $20\gamma<(1-\gamma)/(8JK)$. Concavity contradicts (WP8). The singleton and empty cases permit $g=N$ directly. On the parity pairs the first Gram sum is at least $S^2/2$. Bounding the equal or adjacent bins and then the complementary classes modulo $2g$ separately costs at most
+$$
+ \left(3\cdot128(1/64)^{2-2\gamma}+2JK^{-1+2\gamma}\right)S^2<S^2/4 .
+$$
+Here the two residues have length at most $N/g$, even for $g>N/2$. Nonnegativity permits the larger counting sets. One order survives with mass at least $S^2/8$. Endpoints determine $(d,k)$ and conversely, with $d=q|i-j|/2\ge m_*$ integral. The factor $\mathrm i$ in the first chord disappears by the quarter-turn permutation.
+
+**WA-A4. Second midpoint.** For fixed $d$ the constant projection in (WP12) is $\sum_{k\in F}K_{A(k)}(x_d)$. The other chord gives another quarter turn and $x_dx_r=-P_{d,r}(t)$. Negation preserves the kernel. For the small type, grouping by $k\bmod 2g$ puts the midpoint in the same block and in the same unoccupied residue modulo $g$. In at most $2NJG$ groups the post-diagonal bound divided by $\alpha^8N^3$ is at least $2^{-53}-2^{-62}$. For the large type the at most $2NJ$ groups have at most $N/G+J$ forbidden midpoint indices in total across blocks, costing at most $(N/G+J)N^2$ before diagonal removal. The resulting ratio is at least $2^{-21}-2^{-32}-(J+1)2^{-62}$. Both exceed $2^{-54}$. For each $d$ there are only two orders for a given positive $r$ and physical midpoint. Both offsets lie in $[1,n_0]$. Since the midpoint fails $G_{m_*}$ it also fails $G_{d+r}$ by nesting. The change of denominator costs $(N/n_0)^3\ge\alpha^{3\cdot2^{40}}$. The frozen mass supplies the final factor $\alpha$ and leaves a factor two spare in (WP5).
+
+## From the line law to the graph
+
+**WA-A5. Simultaneous denominator and ordinary lift.** Take $D_0$ integral and the application tolerances rational. In (SL4) a short positive gap has $\theta=\|p\beta\|\le2r$. For $\theta>0$, at most $L\theta/p+2$ lifted intervals are hit, leaving $4r/\theta\ge\sigma L/(2p)$ with the stated length and radius bounds. For $\theta=0$ the result is immediate. The descending updates give $U\le2^{4B^9}$ and the last residue sum handles the linear term. The reduction of the common denominator by the gcd with all numerators is needed before (SL5). Otherwise a large prime could see a constant reduction. On the reduced denominator each prime above $B^4$ is excluded by (SL6) for exponent one or by the nonzero derivative and last-digit sum at higher exponents. The orders fit $W$ since $q\le C$. In the finite proof of (SL6), reduced weights distinguish the top monomial. The product over the $p$ translates has no $Y$ term by translation invariance and degree below $p$. The common displacement must indeed be extended to precision $pM_1$, as the text does. Trace multiplicities, cancellation in the $d$-th coefficient of each monic polynomial and the eighth-turn argument yield the power sum bound without importing a prime-field theorem.
+
+In WT use $F=F_*(2B)!$, $v=Y$ and the order $1,Y$ in $\mathbb Q[Y]/(Y^2-m)$, including perfect squares. Physical evaluation need only be a homomorphism. (BB3) applies to the concatenated integral vectors $(AL)^D P(t)$, with frequency coordinates the given phase at $1/(AL)^D,Y/(AL)^D$ in the relevant block. This explains why the empirical choice works even for a character depending on the whole sample. The full mean is at least $12/B$ in modulus when (WI5) holds. Mass at least $1/B$ of $n'$ then has a $k$ average of modulus at least $2/B$.
+
+The leading correction $Wc_D\omega'(Z_D)=0$ is exact modulo one. At degree $D-s$ the earlier term indexed by $i=r-(D-s)<s$ has an integer multiple of $F_i$ after multiplication by $\prod_{j<s}m_j$ in (WI10). All $F_i$ divide $F_*$, so these operations never divide a phase. At $s=1$ the constant shift $p'$ vanishes. Applying (SL4) at length $Q$ and multiplying by the missing factor up to $(2B)!$ gives (WI12) for $Y$. The ordinary lift vanishes on $1$ and has value on $Y$ bounded by $2^{B^{28}}/(QL^{D-1})$. For $s\le D-1$ its absolute value on $w^s$ is at most $2^{B^{110}}R_0^{D-2}/L<1/2$ since $\log_2 L\ge B^{400}$ and $D\le B$. Only now can (WI11) be read as an ordinary bound. A success with $n'\ge Q/(2B)$ exists, and $w_1=w_0-2n'\sqrt m$ gives $|w_1|\ge3Q/(4B)$, $|w_0|\le Q/(4B)$. Subtracting the absolute powers gives the lower bound $(Q/(2B))^{D-1}$ even for even exponents. This proves the two-component version of (WI15).
+
+For every empirical target, even a failed one, $(AL)^D y/F$ belongs to the integer order on all the probes in (WI6). Indeed $m_{\rm probe}\le D-2$ and $Fd_X\mid L$. Multiplying the ordinary bound by the size of that integral vector leaves $2^{B^{125}}/R_0<\delta'$. In particular degree two recovers the references and their doubles. This use of every target is essential to WA-A4.
+
+**WA-A6. Rational tags and order of averaging.** Each tag has denominator at most $2M^2$. For nonparallel differences the determinant has magnitude at least $1/(16M^8)$, so the inverse entries cost at most $32M^8$. Clearing the two columns separately gives an integer matrix of entries at most $8M^4$ and determinant of magnitude at most $128M^8$. Its inverse followed by the column scales shows why the original inverse denominators divide that integer determinant. For square $m$, retain one expression for each physical probe or keep duplicates. Each has nonzero radius in both components. The denominator product over at most $B^{41}$ real entries has base-two logarithm at most $B^{57}$, within (WI3).
+
+For two independent tags a successful difference gives its own bounded slope. Two nonparallel successes give a single plane form by (WT2), with error below $2\Delta/32$ for every scaled and unscaled test and norm at most $128pM^8H_0$ after composition by $1/z$. This contradicts failure of $G_D$ with $H=256pM^8(H_0+1)$. Otherwise a line through each tag meets the circle in at most one different tag, so even with diagonals at most $2M$ pairs succeed. In the expansion
+$$
+ \mathbb E_\ell K_R(P_{d,r}(t_{\ell,0}))=
+ \mathbb E_{u,v}\mathbb E_\ell\chi_R(z(u-v)P_{d,r}(t_{\ell,0}))
+$$
+the upper bound on a failing word is therefore $2/M+\varepsilon<\rho$. Freeze the word and both offsets before the fresh uniform index $\ell$ is averaged. The failing predicate is the same for every such $\ell$ at that degree. This contradicts (WP5) averaged over the index. The discarded bound holds at $Sz_i$ because $1$ is a tag. Good words use a fit at $uSz_i$ because this is an actual member of $\mathcal B$. The slope norm is unchanged after the tag rotation, so a common radial mixture works on the pair. The error is bounded by $(1/4+2\pi/64+3/4)\eta<2\eta$ with $\eta=1/(256u)$. For (WI19), $80/2^{17}<1/1024$ covers the dyadic circle error, the empirical grid comparison adds at most $1/1024$ and the chart rounding adds less than $1/1024$, all in units $1/u$.
+
+**WA-A7. Dimensions and graph.** In the current transfer manuscript replace the use of the joint list (Y6) in Part III §4 by (WI26) and the product over all pairs. This only recovers the needed two entries for each (Y9). It makes no assertion of a single mixture on the full list in (Y6) or the all-character estimate (7) in Part II. Use Part II §2 and Part VI §3 for extension on the physical subgroup, including all completed steps, in place of WI's old §3.2 reference. All the new phase arguments are algebraic. One may lift on a basis of the actual group, complete the basis over $\mathbb Q$ in a finite number field and evaluate there. The line characters are obtained by precomposition with physical evaluation. There is no need to assign independent phases to coincident vertices.
+
+For a rounded increment with $h\ne0$ and $|v|<1$, the pair $(h,z_v)$ occurs in (WI16) since $p^2-\|pv\|^2\in[1,p^2]\cap\mathbb Z$. Freeze all other factors. Planar commutativity puts their product into the horizontal character. The vertical phase is the same on both steps. Under $D_w\le |h|^2/2$, the common conditional mixture and (B2) give
+$$
+ 2/(128u)+2\sqrt{D_w}/|h|.
+$$
+This bound does not depend on the frozen factors. Averaging therefore gives (Y9) before any averaging in $y$ or $r$. The omitted cases use the correlation bound one in (Y10). The full spherical quadrature of Part III §6 still supplies (Y11) and (Y12), covering dimension three where the projected tail uses $1/(1+2j)$, and dimension two where it vanishes. The wrap comparison in §7 is after averaging the frozen *table blocks*, a different averaging from the rotation argument. Keeping word multiplicities supplies the uniform blocks in (Y13). Thus (Y14) and the palette-independent weights of (Y5) still follow.
+
+**WA-A8. Programs and coordinates.** Use the program and common-prefix definitions of Part I, with $I,h_*,Z$ from (WI1) in place of the old sizes. The rational-tag cap still satisfies $\log_2(H_c+1)\le B^{12}$. There is no loop in the choices, as $H_0$ precedes $\mathcal S$, which precedes $\mathcal X$ and $L$. Compute each empirical index and integer correction by the finite searches before writing its binary literals. In WT the physical generator uses only $\sqrt m$, field operations and $\sqrt{1-t_{\ell,0}^2}$. There is no Vandermonde interpolation to evaluate in a program. The rational rotations need at most $B^{16}$ operations each by their bit sizes. The at most $10p^4$ independent pair samplers use at most $B^{960}$ common instructions by the prefix estimate in WI §4. The logarithm of the full word count is bounded by $B^{450}$ by (WI27). For each summand of (Y13), the rotations are multiplied from that prefix using only field operations. Binary powers, multiplication over all pairs and the integers in the summand fit $B^{960}$ by the same count. In particular this does not require one new radical per term.
+
+By $960\cdot2^{50}<2^{60}$ and $B\le X^{2^{50}}$, both budgets fit $h_*$. Also $2^{2h_*}\le I$, so the smaller graph is included in the larger. The counts in Part VI §2 apply with these new parameters. Use $I^6\le 2^Z$ in (K12) and the general height bounds. In the smaller graph each coordinate belongs to one field of degree at most $2^{h_*}$. The product of the at most $2^{h_*}$ denominators and the discriminant estimate give height and dyadic data at most $2^{2^{12h_*^3}}$, bounded by $E_2(Z)$ since $12h_*^3\le Z$. Vertical grid entries have dyadic denominator $p$, and direct binary construction fits the budget. No degree bound on the compositum of fields from *different* coordinate programs enters this calculation.
+
+## The planar substitution
+
+**WA-A9.** (SM16) gives the stronger intermediate comparison
+$$
+ \log_2(1/\epsilon)<2^{2^{25520}}\le T_6/2^{256}
+$$
+since $2^{25520}+256<2^{65536}$. The field and interval choices in SM §§1–6 are independent of the eventual shell depth. Take $L'=T_6/2^{128}$, $q'=\lceil(L'-13)/2\rceil$ and $u'=2^{q'-6}$. Then $T_6/2^{256}<L'/2-44$, so $2^{11}M\sqrt{2^{13-L'}}<\epsilon$. This gives (B8) for the new table. Recompute its shell and coefficients at $L'$. The direct check keeps $g=3/4$, Fourier margin $17/80$ and normalized gap at least $1/u'$ exactly as in Part VII §2. The substitution into the shell proof changes the finite table.
+
+For (WI1) with $n=2$ and $u=u'$, $\log_2 X\le L'$ and hence
+$$
+ \log_2 Z=2^{64}\log_2 X\le T_6/2^{64}<T_6,\qquad Z<T_7 .
+$$
+On the smaller graph in (WI2) this gives fewer than $T_9$ vertices, coordinate degrees below $T_8$, and heights and endpoint magnitudes below $T_9$. The inclusion-minimal induced obstruction has chromatic number exactly six. The old (CC24) graph alone does not give this numerical conclusion.
+
+## Replays and versions
+
+The two local verification scripts were replayed with CPython 3.14.7, bytecode output disabled and assertions on. The first checked its scalar margins, 43,674 short walks, 5,660 identities, 1,530 masks and 632 prime-field sums. The second checked 35 real algebras, 124 original group-tag identities, 1,980 recovery coefficients and 897 triangular steps. The original tag checks apply to the group construction. As a separate exact stress test I formed (WT1) with $M=4,8,16,32$, enumerated directions of nonzero tag differences and counted ordered parallel pairs including zeros in each direction. Each count was at most $2M$. For $M\le16$ the 8,456 unordered nonparallel pairs of distinct chord vectors passed the determinant and inverse-entry bounds. The example in WA-F1 used exact fractions. These finite tests are supplementary. The uniform arguments above use the inequalities and identities directly.
+
+| File | SHA-256 |
+| --- | --- |
+| hn-word-progression.md | 2978f44c3760126c34324ec5be3b617564a81f17ca33fc3fe6f9865f20072cd7 |
+| hn-word-inverse.md | 0998efaef19376c372637f9157a45c7e30b1ac295b00a7228e9420353abbdc15 |
+| hn-word-tags.md | ded79fa248b242cbd5d59c87088174fc125397aad406ad5b121cd1a964482586 |
+| hn-short-line.md | 38ea38b1d473b28ed209d493cd210a91480f62bc3279d26e0f65103f76ec737d |
+| hadwiger-nelson-core.md | 3a2a7ae2d24bcb673534a44c988c8e251d189abcd823de49e1ef13411bcee17f |
+| hadwiger-nelson-plane-simultaneous.md | 3f28702b11b3345e5938a432ce2537b4d9873057033eab62490724f30cae9623 |
+| hn-word-tests.py | d0f4371ff54da2c64a76d4c030ecde09a69d5e0eb77d264058527b5fae976676 |
+| hn-word-inverse-tests.py | 6f547ec2b69aeda4c1db8f8b1314221ec4af1f59a6980f2cf8fe2a97472bf42c |
+
+## Time record
+
+On 12 December 2026 UTC, 11:36:34–11:41:20, this pass took 286 agent-seconds. Estimated split by activity was 178 seconds review, 108 seconds mathematical checks and repairs, and zero release preparation. The initial source comparison and proof analysis occupied 11:36:34–11:37:57, adversarial examples and replays 11:37:57–11:39:18, and the written mathematical comparison 11:39:18–11:41:20. No repository changes or publication were made.
+
+
+===== N311   quant-next.txt   3624 bytes =====
+R2 (radicals at old tag) RG1-4 Y2: n≥2, integer u≥1, δ=1/u, p least pow2≥2^16nu²,T=ceil(64√n u),N=pT, X=65536+16n+u, h=X^(2^23),Z=16h. R3 unweighted simultaneous U, one grid labelled transfer. Use f periodic table on q∈[0,N)^n. R_d(y)=prob floor(py+U)=d, U independent uniform[0,1)^n. Choose z=2X/D−1 with independent binomial coords X_i~Bin(D,(1+y_i)/2), D=(4096 n p u)^2, ε=δ/4096. Coupling same U, TV≤p||y−z||1, expected TV≤ε, hence sphere mix v_d of R_d(z) rational sum1 within ε for every [0,1] test. Exact denominator divides D^n 2^{nD} ∏_{j<floor(nD/2)}(n+2j) by expansion (poly gen fixed n, no efficiency claim for optimization). Keep d≠0, in [-p,p]^n, ||d|/p−1|≤√n/p (always true for real law). Ordered (q,q+d) inside ordinary box weight v_d/N^n, combine h_e total W. A(c)=sum h_e I_same. True expected wrap≤√n/T≤δ/64=64ε hence A−ε≤μ(f)≤A+65ε, W≥1−65ε. λ=(k−1)/k, B2 gives all freq perturb ≤2√(√n/p)≤δ/128=32ε. For any b≤m=min A, use A_const=W/k−b,S=λ h_e/2 per order,a=λW,z≥λWδ/128, g=b−z>0, norm gap=g/W. max(0,m/W−λδ/128)≤μ_{n,k}≤m+65ε width≤97ε. Given uniform lower γ≥δ from certificate ρ=γ via U7 or even just one grid mean lower γ take b=γ−4δ/128,z=δ/64,g=γ−6δ/128≥61γ/64 both margins ≥δ/128. Same formulas independent of sites. Quantifier order and minimax, strict finite arithmetic work.
+For simple unweighted graph m_k approximates μ uniformly within δ/32, maximum combinatorial degree <2^23 u² independent n, same RG4 vertex/coord bounds common list. Adapt work/hn-unweighted-review.md proof with improved constants. Law v_d above replaces quadrature in R2 Y14 weighted graph on Y13. Keep shell, loss vs true spherical completion ≤ε. Use R2 planar Y6 and WI19 at auxiliary tolerance parameter U=32u BUT same p,T, same pairs. 1/alpha=2^21U²=2^31u²≤X^4, so RG5 remains R≤X^8192 and R^1024≤h, rest unchanged. Y6 error≤δ/(128·32) per probe. Sharpen Y10: s horizontal length of true unit vector, for s≥1/√p, actual rounded |horiz|≥255s/256. good radius ratio≥1/√2 yields relative error≤(3/5)D_w/|horiz|²; B2 cost≤2√(3/5)√D_w/|horiz|. bad or omitted cost≤1≤√2√D/|h|. E D_w≤(1+2^-18)/p. Thus extra cost ≤(8/5)/(√p max(s,p^-1/2)), covers small s. Sphere P(s≤t)=1−(1−t²)^((n−2)/2)≤nt²/2 all n≥2 separate n=2,3, moment integral and Cauchy as in R2, E1/s≤√(2n). √2<10/7. Weighted discrepancy ≤ (16+64/7+1/2+1/4)δ/1024 including wrap 16. Use weights b_e/b0 exactly algebraic, no rational rounding needed. Signed edge sample τ=δ/512, r=4V/τ²=2^20u² V exactly V=N^(n−2), first r rotations s=ceil(log₂ r); K=32 d_c A in work/hn-unweighted-review.md so |B+|/|B|≤16/15, |B|≥K. prob≤2exp((16 ln2/15−1)|B|V)<1/2. b0≥31/32 gives incident weight≤9/(4V), D0=9·2^18u² bound expected degrees, trim >3D0, 27·2^18<2^23. error after trim ≤3τ=6δ/1024, total≤δ/32. Application γ lower ⇒ v=ceil(1/(16γ)) suffices for fraction ≥γ/2 directly, ≥29γ/64 after compressed input. Include code for exact expanded small checks and symbolic generator, rigorous math. Strong uniform bound and procedure for all k. Review proofs before release.
+Next spatial quantification v1.3.0 using work/hn-spatial-{analysis-proof,analysis-review,geometry-proof,geometry-review,cross-analysis,cross-geometry}.md and HN-D18–D25 in research. Verify all details; use supplemental CG-P1–4 etc and SX-A8 doubling γ for both k=7 and 8. SG,H3 records plus 2 followups 1331+1051+726+CGs overlapping. Use v1.2.0 above for generator.
+
+
+===== N312   selection-note.txt   4354 bytes =====
+Selection article after R22
+Define q maximum over all edge probability laws of minimum conflict of a k-labeling. s same over uniform laws on subsets; t minimum edges in a non-k-colorable subgraph, infinity for proper. q/s <= kn+1 by sampling ceil(kn/q) independent edges from optimum, failure union k^n exp(-kn), discard duplicates.
+Exact graph G(F) from F with n vertices m>0 edges; n+2+16m vertices; 1+30m edges. Gate pq. Per edge ij, create U,V,X,Y; four equality diamonds (K4 delete edge between terminals, introduce two new joined internal vertices) between i-U, U-X, j-V, V-Y. 20 edges. Add pab triangle with Xa,Yb and qcd triangle with Xc,Yd (10). All internal vertices unique by edge and role. Diamonds force equality. For X,Y distinct any triangle output allowed, for X=Y=d output must be d. Deleting gate allows 3-color (all terminals/output constant), so chi<=4, s3(G)=1/t(G) for noncolorable. If inputs on ij both d, gate proper, force only one chosen conflict in any of 20 wire edges by transitioning one terminal along that diamond; any edge feasible in broken diamond (internal edge both third, prescribed spoke takes tip value and other third). Also when d matches p or q choose the only conflict at any of 5 edges of opposite triangle using same broken diamond. Gate cost alpha=q3(F), distribute w_e on ALL 30 edges each, normalized by alpha+30. Conversely gate mass g. minimize summed block masses under 3 coloring of F (cost <=(1-g)alpha); fix distinct gate, permute base labels uniformly. Monochromatic d matches p with prob 1/3 (q likewise), then choose with prob 1/2 a random edge on opposite triangle as only conflict else random wire. For third d always random wire. Each of 30 hit with prob 1/30. q3(G)=alpha/(alpha+30) by optimizing min(g,(1-g)alpha/30). t(G) between 1+20t(F) and 1+30t(F) by extending coloring on fully wired blocks, exploiting missing edge. If F edge-critical 4-chromatic G likewise. Investigate sharpening t via triangle partial property.
+Faithful embedding Q(sqrt2)^3. p=(0,0,0),q=(0,0,1). e=sqrt2/2. One block X=(2e,0,0),Y=(0,2e,0),a=(e,0,-e),b=(0,e,-e),c=(e+1/4,1/4,1/2+e/2),d xy swap, U=(e,-e,-1), V swapped. anchor v=(0,0,-2). Check all pairs exact; desired gate & two triangle sets, no others. Perturb inputs i to (0,0,-t_i), U_i=(e,beta_i,-t_i/2), V_j=(beta_j,e,-t_j/2) by tiny distinct rational plane rotations of (1,-e) to (t_i/2,beta_i), preserves |U-X|=|U-i|=sqrt2, same for V. t_i strictly increasing. Quantify near via explicit min off-edge bounds. Rotate 8-point blocks around z-axis by rational parameters avoiding coincidence and any interblock unit by <=2 roots per pair, O(m) trials. Diamond internal vertices midpoint +-1/2 unit perpendicular (Householder map), rational rotations avoid undesired coincidences/units: only forced units for axial points at midpoint +-sqrt3/2 unit, impossible in Qsqrt2 along normalized direction. O(n+m) trials. All coordinate bits O(log(n+m)). Exact Python pairs, K4, cycle, full tests.
+Random F n>=96 edge 96/n. P(m>192n)<1/4. At least n^2/8 mono pairs for any 3-coloring. E 2^-X <= exp(-6n), union Pr some X<n <= 2^-3n. P(small subgraph inducing >=3s/2 edges s<=delta n, delta=2^-28) union over s>=4 of (3n/s)^s*(96s/n)^(3s/2) <= (1/4)^s. Small subgraphs 2-degenerate. Hence q>=1/192, t>delta n, |G|<=3074n, q3(G)>=1/5761, s<=1/(20delta n); ratio linear, pad isolated for all large N.
+Fixed rational dimension construction for any k>=3. Join G with clique k-3. Reserve 1 unit mass per clique edge and every original distribution vertex-degree mass per link to each clique point. Proper clique forces remaining palette 3, repair old vertices using extra color by unused clique label (i.e. one of 3 nonclique colors); conflict cost charged to those links. s upper via t of old restriction. Faithful rational radius 1/sqrt2 orthogonality rep from distinct role types (n inputs, gate singletons, 16 edge roles, clique). Same type private plane with positive code to distinguish. Each pair types private plane; if nonadjacent types, same vector, if desired adjacency equality of indices (e-e, incidence e-i by mapping to endpoint, singleton gate/clique all) represent by angle vector/perp, dot zero iff indices match. Pad by private coordinates to S=2M^2 unit contributions, divide by 2M. Improve ambient dimension by fewer coordinates/vectors as worthwhile.
+
+

@@ -1,0 +1,16 @@
+# PW. R38 research guide
+
+17 December 2026 UTC. See the [scope](PROJECT.md), [verification ledger](LEDGER.md), [diagnostics](checks/README.md), and [integrity list](SHA256SUMS). This guide covers the original Walsh work and the subsequent phase equality, sign and density sections of *Sharp counts for square changes in binary arrays*. The earlier projects remain separate, with [R37 phase inputs](../higher-bias/RESEARCH.md) and [numerical conventions](../higher-root/tables.tex).
+
+## Development
+
+1. The first question was the worst Walsh character against every legal-pair law. [Incidence](notes/incidence.md) gives the support-polynomial reduction and exact optimizers, and [Gap](notes/gap.md) gives the sharp next weight and discusses a weak intersection estimate. The original [Walsh draft](drafts/01-walsh.tex) and [article source](walsh.tex) coincide.
+2. [Odd order](notes/odd.md) develops a partial estimate using a six-term relation. The [companion disk induction](../phase-bias/bias.tex) supplies the general result. [Boundary](notes/boundary.md) develops the equality argument and records two alternate comparisons for scalar limits. The [first equality draft](drafts/01-equality.tex) and [article source](equality.tex) coincide.
+3. [Integer tests](notes/cut.md) explains the alternative Galois filters, the [floating search](notes/initial-search.py), its [saved output](notes/initial-search.txt), the replacement by a two-site odd-integer test and the handling of fixed crossing bits. The [partial draft](drafts/01-cut-prefix.tex) stopped at a needed erasure argument. The [next draft](drafts/02-cut.tex) and [revised sign draft](drafts/03-cut.tex) predate the [article source](cut.tex) with normalized covariance and the direct quadratic route. The sign assumption is on the mixture and need not hold separately on its parts.
+4. [Localization](notes/density.md) records the earlier 3319/10000 calculation, a failed direct prediction rule, the repair by a telescoping rank estimate, and the higher gain on positive frequencies. The [incomplete draft](drafts/01-density-prefix.tex) records the issue. The [first complete proof](drafts/02-density.tex) and [article source](density.tex) use one common Fourier mask on the ordered suffixes. The theorem gives a rational common law, not a complexity bound for its search.
+
+The TeX drafts, argument notes and programs are original project files. The two notes on sign filters and localization identify mathematical extracts written from the development and preserved drafts. No raw communications or externally authored source pages are included. Drafts are historical and may be incomplete. The final modules are the top-level TeX files. No omitted historical build output is needed for the mathematics. The internal ledger identifies the exact companion versions used during these checks.
+
+## Further work
+
+The projection estimate uses all sums of two full-rank masks with a common comparison lower bound. A possible refinement separates the three positive means and investigates a joint projection onto the next negative finite-group component. This would require quantitative control of mixed and repeated products of nonbinary phase vectors. Those questions are outside the R38 claim here. The article does not assert that 81/250 or the tolerance at that threshold is optimal.

@@ -1,0 +1,68 @@
+For addition of $Z$ consider $(X+Z)^n$ from $(Y+Z)^n$.
+Take $0<\theta<1$ with $r_X^\theta<2^{u/8}$. The
+single child request has rate $u/4$ and precision
+$p'$ with $\theta p'>p+U_Z+3$. Given $b$, collect the
+whole seeds into groups of sizes in $[D,3D]$, with
+$D\ge b$ large enough that $(3D+1)^{1/D}<2^{u/8}$.
+Use child seed bound $3D$, and increase the final
+threshold so $n\ge 2D$ and $\theta n$ is at least the
+child threshold.
+
+Order the groups and the positions of each group once.
+Classify the branch words by their counts $j_i$ of
+first-summand positions in these groups. There are at
+most $(3D+1)^{n/D}$ classes. For a class with
+$j=\sum j_i\ge\theta n$, take one answer on $j$ copies
+with seeds the successive intervals of positive lengths
+$j_i$. Each block in one of its terms specifies a union
+of whole groups in the original $n$ positions. Keep the
+zero-count groups separately. The new block size is at
+most $3D\max(1,B')$ for child block bound $B'$.
+Within a union use a block diagonal matrix controlled by
+the local branch word, with zero on words of wrong counts.
+In group $i$ the selected positions are identified, in
+order, with the interval starting after $\sum_{h<i}j_h$.
+Thus the same child matrix works for every word of this
+class without inspecting any position outside the union.
+Keep the other positions by identity maps. The input
+enforces matching words at all parties. The errors on
+different words have disjoint supports, and tensoring with
+$Z^{n-j}$ preserves divisibility and costs at most
+$2^{U_Z n}$ in magnitude.
+
+For $0<j<\theta n$ use at most $r_X^j$ coordinate terms
+for $X^j$. At each selected position extract a fixed
+nonzero entry $y$ of $Y$ and supply the target coordinate,
+including the corresponding integral entry at one party.
+The same ordering and word control work on the whole
+groups. Round the common scalar $y^{-j}$ in the integral
+basis as for an exact restriction, choosing the accuracy
+to pay for the coordinate count and the bounds on
+$X,Y,Z$. For $j=0$ use the identity on the indicated
+branch. All edited matrices have finite bounds from
+the group and child block sizes. The product of the
+class count and the largest term count in a class
+fits the rate $u$.
+
+For the deletion rule take the functional integral by
+scaling. Choose the additional child precision using an
+integer upper bound for the binary logarithm of the
+largest conjugate absolute row sum of this functional.
+On each child block pull the tensor power of the
+functional through the matrix at the deleted party.
+On the summand specified by a word $i_1,\ldots,i_l$
+the result there is an integral matrix between bundles
+of dimensions $2^{\sum_h u_{i_h}}$ and
+$2^{\sum_h v_{i_h}}$. The supplied wire exponent satisfies
+\[
+  \sum_h\lceil(u_{i_h}+v_{i_h})/2\rceil
+          \ \ge\ \min\{\textstyle\sum_h u_{i_h},
+                                \textstyle\sum_h v_{i_h}\}.
+\]
+Retain the smaller index at one end, apply the matrix
+at the other, and pad by zeros. The old parties all
+know the word on that block before applying their old
+matrices. Consequently the whole sum over words uses
+one local map per party on the same block. The entries
+have a computable bound in terms of the block size
+and the fixed data. No extra terms are required.

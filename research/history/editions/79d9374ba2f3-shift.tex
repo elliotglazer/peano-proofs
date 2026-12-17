@@ -1,0 +1,804 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Averages over scales in five-colourings]{Averages over scales and the five-colour problem in the plane}
+
+\begin{abstract}
+For a five-colouring by rectangles of the square of side $8192$, we give a lower bound $\epsilon$ on the integral of monochromatic unit pairs, with ordinary area at the first point and uniform probability on directions. We obtain $\log_2\log_2(1/\epsilon)<186$. The finite Fourier transfer theorem then gives a six-chromatic unit-distance graph with fewer than $E_4(212)$ vertices, where $E_0(t)=t$ and $E_{j+1}(t)=2^{E_j(t)}$. The coordinates belong to one multiquadratic field. The main estimate concerns points at which two colours have large averages over a list of radii. Unless both colours are scarce on a common circle nearby, one can cover these points by squares of small total side. We prove this by projecting the colour distributions onto unit neighbours and counting the resulting losses of area at separated scales. A Fourier estimate for inverse local proportions gives one continuous map whose exclusions hold at every target outside a locally sparse set.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $D=[-4096,4096]^2$, $M=|D|=2^{26}$ and $e(t)=(\cos t,\sin t)$. Write
+\[
+ Sg(x)=\int_0^{2\pi}g(x+e(t))\,\frac{dt}{2\pi},\qquad
+ \mathcal E(f)=\sum_{i=1}^5\int_D f_i(x)Sf_i(x)\,dx .
+\]
+We use ordinary area, and measure angular sets by length in radians unless otherwise indicated. A rectangular step colouring assigns a label to each cell of a finite rectangular partition. The functions $f_i$ are the indicators of the labels, extended by zero. For a vector of proportions we use the same quadratic form. All logarithms have base two.
+
+\begin{theorem}\label{sh:main}
+There is an explicit rational $\epsilon>0$ with $\log\log(1/\epsilon)<186$ such that every rectangular step colouring of $D$ by five labels satisfies
+\[
+ \mathcal E(f)>\epsilon .
+\]
+In particular, for $L=2^{188}$ and $s=2^{13-L}$ one has
+$\mathcal E(f)>2^{11}M\sqrt s$.
+\end{theorem}
+
+\begin{corollary}\label{sh:graph}
+Put $E_0(t)=t$ and $E_{j+1}(t)=2^{E_j(t)}$. There is an explicitly specified six-chromatic unit-distance graph in the plane with fewer than $E_4(212)$ vertices, all coordinates in a single multiquadratic extension of $\mathbb Q$. Each coordinate has a defining integer polynomial of degree less than $E_3(212)$ and height less than $E_4(212)$, and a dyadic isolating interval with endpoint numerators and denominators of absolute value less than $E_4(212)$.
+\end{corollary}
+
+Benjamin Przybocki \cite[Theorem~1]{Prz} gave a finite algebraic construction by combining rotation averages with the geometric argument of \cite{OpenAI}. In particular the use of a map into the edges of a simplex, exceptional circles and crossing paths in an annulus here descends from \cite[\S\S2--5 and Appendices B and C]{Prz}. We use the quantitative versions in \cite{plane}, the two families of exceptional squares of \cite{op}, and the finite transfer of \cite{transfer}. For $T_1=2$ and $T_{j+1}=2^{T_j}$ the earlier upper bounds are $T_{48}$ in \cite{Prz}, $T_9$ in \cite{plane} and $E_5(50)$ in \cite{op}. The new upper bound satisfies $E_4(212)<E_5(8)<T_8=E_5(16)$.
+
+The problem with taking an average over many radii is that two large coordinates of the average can come from quite different radii. We need a circle on which \emph{both} labels are scarce, and can afford to lose only a small sum of side lengths in covering the failures. Suppose the second label has mass near a point at a fine radius $\sigma$, while the first has mass there at many radii $R\ge\sigma$. If there is no such circle, the unit neighbours of the second mass see the first label with appreciable probability. Yet the unit neighbours of the first mass have to avoid that label. We first show that at each $R$ there can be only $O(1/R)$ separated centres of this type, with a specified constant independent of $R/\sigma$. A dyadic decomposition of the circle operator is important for this uniformity. We then show that the projected second mass would have to encounter a fixed fractional loss of area at many scales. This gives the covering estimate of Proposition~\ref{sh:cover}.
+
+Two further arguments require control of exceptional sets. For the angular argument we choose sample circles on which the actual integrals of collisions are small, including collisions between different samples. For the annular argument it suffices to bound the relative exceptional area in each disk used for a translation. For the conditional estimate we observe that the average of $k$ successive dyadic square kernels has Fourier multipliers bounded below by $-1/k$. We obtain a bound for inverse neighbourhood proportions in each cell of a preliminary grid. The angular constants and the test radii in the annular argument can then be extremely small without a comparable increase in the number of conditioning steps.
+
+\section{Geometric constants and depths}
+
+\subsection{Two families}
+Let $Q=[-2000,2000]^2$ and use $Q^{+c}$ for enlargement by $c$ on each side. We fix the constants in \cite[\S2, (2)--(11)]{op}, with precisely the order of choice there. We give the constants entering the new estimates here and the full angular schedule in Section~\ref{sh:angular}. There are two counts $n_j$ of squares with initial half-sides $t_j$, and allowances $D_j$ for their total half-sides after growth. With $[w]_2$ the largest power of two at most $w$,
+\begin{equation}\label{sh:families}
+\begin{aligned}
+ D_1&=2^{-300},& l_j&=\lceil\log(2n_j)\rceil,&
+ \rho_j&=\frac{D_j}{n_j2^{1024l_j}},\\
+ t_j&=[\rho_j/64]_2,& B_j^0&=\frac{2^{-1700}\rho_j^4}{(n_j+1)^2},&
+ D_{j+1}&=[2^{-8}\min(t_j,B_j^0)]_2 .
+\end{aligned}
+\end{equation}
+The sample displacement and angular leakage bounds are $r$ and $\tau$ of \cite[(11)]{op}. Use
+\[
+ R_v=2^{-10}\min(D_3,r),\qquad
+ P=10(1+\lceil2^{20}/r\rceil)^2,\qquad
+ A=2^{46},\qquad Y=2^A .
+\]
+Here $R_v$ is the allowance for an additional family with no count restriction and $P$ bounds the total number of sample requests.
+
+For clarity, writing $\nu w=\log(1/w)$, the calculation of \cite[\S5.1]{op} gives
+\[
+\begin{array}{lr@{\qquad}lr}
+ \nu\tau&823537510&\nu r&13524462713885\\
+ \nu D_3&13512823385585&\nu R_v&13524462713895\\
+ \nu t_1&13725055&\nu t_2&3376558770932\\
+ \lfloor\log n_1\rfloor&13388&\lfloor\log n_2\rfloor&3294150088 .
+\end{array}
+\]
+In particular
+\begin{equation}\label{sh:geom}
+ P<Y^{1/2},\qquad R_v>Y^{-1/4},\qquad
+ \tau/8>Y^{-1/32},\qquad
+ \frac{2^{-80}(2^{-166}\rho)^2}{n_j+1}>Y^{-1}
+ \quad(\rho\ge\rho_j).
+\end{equation}
+Indeed $\log P<44+2\nu r$ and $\rho_j>t_j$. The last radius in \eqref{sh:geom} is the smallest kind of test disk needed during growth. We will also use that the positive angular tolerances of \cite[(6)--(11)]{op}, including $d_f,b_{\min},m,\varepsilon_i,u_i,\chi,\omega$, exceed $Y^{-1}$. This follows from the same calculation, with $\nu d_f=10147849041076$, $\nu b_{\min}=\nu r$ and $\nu m=54902234$. The other geometric details are used in Section~\ref{sh:angular}.
+
+\subsection{Choice of the radii}
+At depth $v$ use a nested partition of $D$ into squares of side $d_v=2^{13-v}$. Cells are half open with the final outer endpoints included. Define
+\[
+ v_0=2^{100},\qquad n=63,\qquad K_0=2^{118},\qquad
+ \mathcal J=nK_0,\qquad \delta=2^{-128}.
+\]
+Use $n$ depth intervals $[v,l]$, the first starting at $v_0$ and each later one starting at $l+1$ after the preceding endpoint. In each interval list the $K_0$ radii
+\begin{equation}\label{sh:radii}
+ H=2^{-2220-v}r,\qquad h=H2^{-j}\quad(0\le j<K_0),\qquad
+ h_{\min}=H2^{1-K_0}.
+\end{equation}
+Choose $l>v$ least with
+\begin{equation}\label{sh:end}
+ d_l\le 2^{-1200}\delta^4 h_{\min}^2 .
+\end{equation}
+In the last interval set $h_*=h_{\min}$, define
+\begin{equation}\label{sh:eps}
+ \epsilon=Y^{-10000} h_*^8 ,
+\end{equation}
+and impose also $M\sqrt{d_l}\le\epsilon$ in choosing this last $l=l_*$. All $\mathcal J$ radii are distinct and dyadic. They are smaller than $d_{v_0}<Y^{-10000}$, and $h_*$ is the smallest one.
+
+The count follows from
+\[
+ \nu h_{\min}=v+2219+\nu r+K_0,\qquad
+ v_{\rm next}=1214+4\nu\delta+2\nu h_{\min}
+\]
+before the last interval. The recurrence has the form $v_{\rm next}=2v+c$ with $c<3K_0$, so $v_{\rm last}\le (v_0+c)2^{n-1}-c$. Consequently
+\begin{equation}\label{sh:depth}
+ \nu h_*<2^{182},\qquad \nu\epsilon<2^{186},\qquad
+ \Delta:=1+\nu h_*<2^{183}.
+\end{equation}
+No subsequent mesh choice changes $\epsilon$.
+
+\subsection{Projection and the terminal colouring}
+Write $A_h$ for averaging over $[-h,h]^2$ and $P_s$ for averaging on the cells of a square grid of side $s$. We use \cite[Lemma~10, (B6)]{plane} on the torus of side $32768$,
+\begin{equation}\label{sh:proj}
+\begin{aligned}
+ \|(1-P_s)S\|_{2\to2}=\|S(1-P_s)\|_{2\to2}&\le\sqrt{s}/2,\\
+ |\langle w,Sw\rangle-\langle P_sw,SP_sw\rangle|
+ &\le\sqrt{s}\,\|w\|_2^2 .
+\end{aligned}
+\end{equation}
+The first estimate applies to translated grids by conjugating by a translation. All grids have dyadic sides dividing the period. We work far enough inside a period that ordinary planar integrals agree with the periodic ones.
+
+Suppose that $\mathcal E(f^0)\le\epsilon$ for a rectangular step colouring $f^0$. Put $p_i^v=P_{d_v}f_i^0$ on the aligned grid, $p_i=p_i^{l_*}$, and choose at each terminal cell a largest coordinate of $p$, breaking ties by index. Denote this colouring by $f$, writing $f(x)=i$ for $f_i(x)=1$. By \eqref{sh:proj}, positivity and the last depth condition,
+\begin{equation}\label{sh:terminal}
+ f_i\le5p_i,\qquad \mathcal E(p)\le 2\epsilon,\qquad
+ \int p_i Sf_i\le10\epsilon,\qquad
+ \mathcal E(f)\le50\epsilon .
+\end{equation}
+
+\section{One map and its exact exclusions}\label{sh:mapsec}
+
+We average over the entire list, with the same weights at all source points. On $Q^{+2}$ put
+\begin{equation}\label{sh:map}
+ a_i(x)=\frac{1}{\mathcal J}\sum_h A_h p_i(x),\qquad
+ \alpha=\frac{51}{256},\qquad
+ q_i(x)=\frac{(a_i(x)-\alpha)_+}{\sum_k(a_k(x)-\alpha)_+}.
+\end{equation}
+The denominator is at least $1-5\alpha=1/256$. Translating each averaging square gives a Lipschitz bound $2^{14}/h_*$ for each $q_i$.
+
+\subsection{An inverse-proportion inequality}
+
+Let $C$ be a square with opposite sides identified, endowed with probability area. For a list of $k$ successive dyadic radii put
+\[
+ \mathcal A=\frac1k\sum_{j=0}^{k-1} A_{H2^{-j}}
+\]
+using periodic square averages on $C$.
+
+\begin{lemma}\label{sh:inverse}
+If $G$ is a union of cells of a finite rectangular grid in $C$, then
+\begin{equation}\label{sh:inverseineq}
+ \mathbb E_C\frac{1_G}{\mathcal A1_G+1/k}\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All nonconstant Fourier multipliers of $\mathcal A$ are at least $-1/k$. Indeed at frequency $\xi$ in the dual lattice the multiplier of $A_h$ is
+\[
+ \prod_{j=1}^2\frac{\sin(2\pi h\xi_j)}{2\pi h\xi_j},
+\]
+with a zero argument giving the factor one. For $2\pi h\|\xi\|_\infty\le\pi$ both factors are nonnegative. On the other radii the absolute multipliers sum to at most $2/\pi$ by the geometric series beginning with the smallest such radius. The constant multiplier is one. Hence for
+$v=1_G/(\mathcal A1_G+1/k)$ we have
+\[
+ (\mathbb E_C v)^2\le
+ \langle v,\mathcal A v\rangle+k^{-1}\|v\|_2^2 .
+\]
+On the other hand the averaging kernel is symmetric and nonnegative. Restrict both variables in the first inner product to $G$ and use $2v(x)v(y)\le v(x)^2+v(y)^2$. This bounds the right side by
+$\mathbb E_C[v^2(\mathcal A1_G+1/k)]=\mathbb E_C v$, as required.
+\end{proof}
+
+\begin{remark}
+The order $1/k$ of the additive term is necessary in general. In the unit square torus take alternating vertical strips of width $w=1/(3\cdot2^m)$ for $G$, where $m>k$. Use the $k$ dyadic radii $3w/2,3w,6w,\ldots$ in reverse order. Except at the smallest radius, every square averages over whole periods and gives $1/2$. On a strip of $G$ with local coordinate $0\le t<w$, the smallest radius gives $(w+|t-w/2|)/(3w)$, of mean $5/12$. Thus the mean of $\mathcal A1_G$ on $G$ is $1/2-1/(12k)$. By convexity of the reciprocal, replacing $1/k$ by any $0\le c<1/(12k)$ in \eqref{sh:inverseineq} would make its left side greater than one.
+\end{remark}
+
+\subsection{Conditioning at the target}
+
+\begin{lemma}\label{sh:unit}
+There is a union $N$ of terminal cells with
+\begin{equation}\label{sh:local}
+ |N\cap C|<3\cdot 2^{-19}|C|
+ \qquad\text{on every cell $C$ of depth $v_0$}.
+\end{equation}
+The colouring $f$ is proper on $D\setminus N$. For all $x\in Q^{+2}$ and $z\in D\setminus N$,
+\[
+ |x-z|=1,\quad q_i(x)>0\quad\Longrightarrow\quad f(z)\ne i .
+\]
+\end{lemma}
+
+\begin{proof}
+For $[v,l]$ and a starting cell $C$ of depth $v$, apply Lemma~\ref{sh:inverse} with $k=K_0$, the radii in this interval and
+\[
+ G=\{x\in C:p_i^l(x)\ge\delta\}.
+\]
+For $x$ in a depth-$l$ cell with centre $z_0$ put
+\begin{equation}\label{sh:mark}
+ U_i^{v,l}(x)=\mathcal A1_G(z_0),\qquad
+ W_i^{v,l}(x)=\frac{1_G(x)}{U_i^{v,l}(x)+2^{-12}} .
+\end{equation}
+The oscillation from $z_0$ to $x$ in each square average is at most $d_l/h_{\min}\le2^{-16}$ by translation, also for the periodic averages. Thus $W_i^{v,l}\le1_G/(\mathcal A1_G+1/K_0)$ and $\mathbb E_C W_i^{v,l}\le1$. All previous factors are constant on each starting cell. Conditioning backwards gives
+\begin{equation}\label{sh:moment}
+ \mathbb E_{C_0}\prod_{[v,l]} W_i^{v,l}\le1
+ \qquad\text{on each initial cell $C_0$ of depth $v_0$}.
+\end{equation}
+
+Put $\beta=411/512$. Include in $N$ the following points.
+\begin{itemize}
+\item In any interval the depth-$l$ cell centre is within $4H$ of the boundary of its starting cell.
+\item For the terminal label $i$ one has $p_i^l<\delta$ in some interval.
+\item For the terminal label $i$ the mean $n^{-1}\sum_{[v,l]}U_i^{v,l}$ is at most $\beta$.
+\end{itemize}
+The first clause costs at most $20H/d_v\le20\cdot 2^{-2233}$ per interval in relative area in every initial cell. For the second, the cells of first drop are disjoint for a given label, and $f_i\le5p_i$ bounds their part of that label by $5\delta$ in relative area. On the third event outside the second, the arithmetic-geometric mean inequality gives
+$\prod W_i^{v,l}\ge(\beta+2^{-12})^{-n}$.
+Using \eqref{sh:moment} for all five labels proves \eqref{sh:local}, since
+\[
+ 20n\cdot2^{-2233}+25\delta+5(\beta+2^{-12})^n<3\cdot2^{-19}.
+\]
+
+Choose $h$ uniformly from the entire list, writing $l$ for its interval endpoint. Fix $z\notin N$ of label $i$. Conditionally on $h$ let $Y_h$ be uniform in a square of half-side $h$ centred within $2^{-10}h$ of $z$, allowing also mixtures of such laws. Then
+\begin{equation}\label{sh:target}
+ \Pr\{p_i^l(Y_h)<\delta\}<\zeta_0:=1-\beta+2^{-10}+2^{-16}.
+\end{equation}
+Indeed the squares are within the actual starting cell by the boundary clause. The total variation distance to a uniform square at the depth-$l$ cell centre $z_0$ is at most $2^{-10}+d_l/h$. Averaging first in each interval therefore gives the estimate by \eqref{sh:mark} and the third clause.
+
+For a unit pair $x,z$, conditionally on $h$ draw $X_h$ uniformly in $x+[-h,h]^2$ and independently draw a unit vector in the arc of half-width $2^{-10}h$ about $z-x$. Add the vector to $X_h$ to give $Y_h$. Both marginals meet the respective square requirements. The density in source and unit vector against area times angular probability is at most $2^{10}h^{-3}$. Let $U$ be the union of depth-$l$ cells in $D$ meeting either of the squares of half-side $(1+2^{-10})h$ about $x,z$. Its area is at most $16h^2$. Applying \eqref{sh:proj} to $1_U f_i^0$ as in \cite[(33)]{op}, we obtain
+\begin{equation}\label{sh:joint}
+ \mathbb E[p_i^l(X_h)p_i^l(Y_h)\mid h]
+ \le 2^{10}h^{-3}(\epsilon+16h^2\sqrt{d_l})
+ < 2^{-580}\delta^2 .
+\end{equation}
+Here the projection is $1_U p_i^l$, and the first energy is at most $\epsilon$ by positivity. The inequalities follow from \eqref{sh:end} and \eqref{sh:eps}.
+
+If both endpoints have label $i$ outside $N$, averaging \eqref{sh:joint} contradicts the lower bound $(1-2\zeta_0)\delta^2$ from \eqref{sh:target}. For $x\in Q^{+2}$ with $q_i(x)>0$, complete depth-$l$ cells have equal averages of $p_i^l$ and $p_i$. Only boundary strips of relative area at most $8d_l/h$ are lost, so $\mathbb E p_i^l(X_h)>\alpha-8\cdot2^{-16}$. If $z$ bears label $i$ outside $N$, the joint expectation is at least
+\[
+ (\alpha-8\cdot2^{-16}-\zeta_0)\delta
+ =55\cdot2^{-16}\delta>2^{-580}\delta^2 .
+\]
+This gives the second contradiction, including at cell boundaries.
+\end{proof}
+
+\section{Projecting two local colour distributions}\label{sh:projectionsec}
+
+We now estimate the size of the set where two coordinates of \eqref{sh:map} are positive without a corresponding common circle. We work locally near a point $z\in Q^{+2}$, called the nominal pole. Give $z$ a graph on the five labels by joining $i,j$ when the open set
+\begin{equation}\label{sh:edge}
+ \{p:|p-z|<r/2,\ S(f_i+f_j)(p)<\tau/4\}
+\end{equation}
+contains a finite union of closed rational rectangles of union area at least $h_*^4$. Circle averages of the step functions are continuous. Thus for a missing edge the area of \eqref{sh:edge} is at most $h_*^4$.
+
+For a listed radius $s$ call $i$ active at $(x,s)$ if $A_s p_i(x)>1/16$. In that case let $\mu_{i,x,s}$ be the probability measure with density proportional to $p_i$ in $x+[-s,s]^2$ and zero outside. Its density is at most $4p_i/s^2$. We identify such measures with their densities. All centres in the following estimates are in $B(z,r/3)$.
+
+\begin{lemma}\label{sh:lower}
+Suppose $ij$ is missing. For any probability mixture $\mu$ of finitely many $\mu_{j,x,\sigma}$, with fixed listed $\sigma$, we have
+\[
+ \int f_i S\mu>Y^{-1/32}.
+\]
+\end{lemma}
+
+\begin{proof}
+Each supporting square lies in $B(z,r/2)$, and the mass given to \eqref{sh:edge} is at most $4h_*^4/\sigma^2$. Also $\int\mu Sf_j\le40\epsilon/\sigma^2$ by \eqref{sh:terminal}. Self-adjointness gives
+\[
+ \int f_i S\mu\ge (\tau/4)(1-4h_*^4/\sigma^2)-40\epsilon/\sigma^2
+ >\tau/8>Y^{-1/32}.
+\]
+\end{proof}
+
+\subsection{Two elementary bounds on a circle projection}
+We give the estimates with slack in the constants. Suppose a probability density $\mu$ is supported in a disk of radius $r$ and let $g=S\mu$. The planar density of a sum of two independent uniform unit vectors is
+\[
+ k(w)=\frac{1}{\pi^2|w|\sqrt{4-|w|^2}}\quad(0<|w|<2)
+\]
+and is zero beyond radius two, by the two inverse branches of the sum map. Consequently, for $s\le d_{v_0}$,
+\begin{equation}\label{sh:kernel}
+ \|g\|_2^2=\iint k(u-v)\,d\mu(u)d\mu(v),\qquad
+ \|P_sg\|_2^2\le 4\iint A_s k(u-v)\,d\mu(u)d\mu(v).
+\end{equation}
+Indeed $P_s g\le4 A_s g$ for $g\ge0$ and $\|P_sg\|_2^2=\int gP_sg$. For $|w|\le2r$ we have $k(w)\le1/|w|$ and $A_s k(w)\le 2^6/(s+|w|)$. For the latter use the distance bound when $|w|\ge 3s$ and integrate $1/|u|$ in $B(0,5s)$ otherwise.
+
+Suppose that $x_1,\ldots,x_m$ are $R$-separated, $\sigma\le R$ are listed radii and $\mu$ is the equal mixture of $\mu_{j,x_a,\sigma}$. Here and below separation uses Euclidean distance. Suppose also that $R\le L_0\le1$ and every disk of radius $t\ge R$ contains at most $4tm/L_0$ centres. Then
+\begin{equation}\label{sh:packingnorm}
+\begin{aligned}
+ \|P_s g\|_2^2 &\le 2^{30}\left(\Delta/L_0+1/(ms)\right)
+      &&(\sigma\le s\le R),\\
+ \|g\|_2^2 &\le 2^{30}\left(\Delta/L_0+1/(m\sigma)\right).
+\end{aligned}
+\end{equation}
+For $t\ge R$ the mass of any $t$-disk is at most $12t/L_0$, by enlarging it by $\sqrt2\sigma$. For $t\le R$ this mass is at most $2^6/m$ by packing disjoint disks of radius $R/2$ around the centres. The density is at most $2^8/(m\sigma^2)$ by the same packing. In \eqref{sh:kernel} sum over dyadic shells from $R$ to one, at most $\Delta$ shells, giving at most $24\Delta/L_0$ before the kernel constants. Below $R$ use $2^6/(ms)$ for the smoothed kernel with numerator one. For the unsmoothed kernel split at $\sigma$ and bound the innermost integral by $2\pi\sigma$ times the density bound. This proves \eqref{sh:packingnorm}.
+
+We will also use the following version. If $0<\theta<1$, the support has diameter at most $2r$, and
+\begin{equation}\label{sh:frost}
+ \mu(B(u,t))\le 2^8 t/\theta\quad(t\ge\sigma),\qquad
+ \|\mu\|_\infty\le 2^{10}/(\theta\sigma),
+\end{equation}
+then the same shell calculation down to $\sigma$ gives
+\begin{equation}\label{sh:fnorm}
+ \|S\mu\|_2^2\le 2^{20}\Delta/\theta .
+\end{equation}
+
+\subsection{A packing estimate independent of the ratio of radii}
+
+\begin{lemma}\label{sh:packing}
+Suppose that $ij$ is missing at $z$ and $\sigma\le R$ are listed radii. Any finite $R$-separated set of centres in $B(z,r/3)$ at which $i$ is active at $R$ and $j$ at $\sigma$ has cardinality at most $Y^2/R$.
+\end{lemma}
+
+\begin{proof}
+If this fails, consider disks centred at points of the set and of dyadic radii from $R$ to one. Choose one maximising the count divided by the radius. Let $L_0$ be its radius and $m$ its count. Here the disks in the maximisation are closed. Retain only these $m$ centres. Since any unit disk centred in the original set contains all of it,
+\begin{equation}\label{sh:dense}
+ mR/L_0>Y^2 .
+\end{equation}
+For a $t$-disk with $t\ge R$ containing a retained point, enclose it in a disk about that point of dyadic radius at most $4t$, using the total count when $4t\ge1$. This gives the disk count in \eqref{sh:packingnorm}.
+
+Let $\mu,\nu$ be the equal mixtures over these points of $\mu_{j,x_a,\sigma}$ and $\mu_{i,x_a,R}$ respectively, and put
+\[
+ g=S\mu,\qquad G=A_R g,\qquad \xi=A_R\mu-\nu .
+\]
+The cells of side $R$ meeting the support of $g$ lie within $5L_0$ of the unit circle about the chosen disk centre. Their total area is at most $2^{10}L_0$ by the annulus formula, also when $5L_0\ge1$. Since $G\ge P_R(f_i g)/4$, Cauchy--Schwarz and Lemma~\ref{sh:lower} give
+\begin{equation}\label{sh:cs}
+ \int f_i gG\ge \tfrac14\|P_R(f_i g)\|_2^2
+ >2^{-12}Y^{-1/16}/L_0 .
+\end{equation}
+By bounded overlap $\nu\le 2^8p_i/(mR^2)$ and $\|g\|_\infty\le4/\sigma^2$. Hence
+\begin{equation}\label{sh:small}
+ \int f_i g S\nu\le \frac{2^{14}\epsilon}{\sigma^2mR^2}<Y^{-10}
+\end{equation}
+by \eqref{sh:terminal} and $\sigma,R\ge h_*$.
+
+We compare these two integrals using the cancellation in each summand of $\xi$. Before the factor $1/m$, each summand has integral zero, absolute integral at most two, support in $x_a+[-2R,2R]^2$, and absolute value at most $5/R^2$. The supports overlap at most $2^6$ times by $R$-separation. Thus $\|\xi\|_2^2\le 2^{10}/(mR^2)$, also for each partial sum with the same factor $1/m$. Assign a summand to one of the four grids of side $16R$ shifted by $0$ or $8R$ in each coordinate, so its support lies in a single cell. Each group has zero projection onto its grid. By \eqref{sh:proj} and the triangle inequality,
+\[
+ \|S\xi\|_2\le 2^{10}/\sqrt{mR}.
+\]
+
+On a fixed nested grid decompose
+\[
+ S\xi=P_R S\xi+
+ \sum_{s=R/2,R/4,\ldots,\sigma}(P_s-P_{2s})S\xi
+ +(1-P_\sigma)S\xi ,
+\]
+with an empty sum when $\sigma=R$. The first term has norm at most $2^{10}\sqrt{s}/(\sqrt m R)$ with $s=R$. The same bound at the indicated $s$ holds for each difference by \eqref{sh:proj} at $2s$, and for the last term with $s=\sigma$. A term $T$ constant on $s$-cells satisfies
+\[
+ \left|\int f_i gT\right|\le\int g|T|
+ \le\|P_sg\|_2\|T\|_2 .
+\]
+Use $\|g\|_2$ instead for the last term. Thus the cost per term is at most
+\[
+ 2^{25}\left(\frac{\sqrt{s\Delta/L_0}}{\sqrt m R}+\frac{1}{mR}\right).
+\]
+The sum of $\sqrt s$ is at most $5\sqrt R$ including the last term, and there are at most $2\Delta$ terms. It follows that
+\begin{equation}\label{sh:difference}
+ \left|\int f_i g S\xi\right|\le
+ \frac{2^{30}}{L_0}
+ \left(\sqrt{\frac{\Delta L_0}{mR}}+\frac{\Delta L_0}{mR}\right)
+ <Y^{-1/2}/L_0 .
+\end{equation}
+The last inequality uses \eqref{sh:dense} and \eqref{sh:depth}. But $S\xi=G-S\nu$, contradicting \eqref{sh:cs} and \eqref{sh:small}. The use of $P_sg$ in this calculation avoids a power loss in $R/\sigma$.
+\end{proof}
+
+\section{A covering by squares of small total side}\label{sh:coversec}
+
+\begin{proposition}\label{sh:cover}
+For at most $P$ requests, each consisting of a nominal pole $z$ with $B(z,r/3)\subset Q^{+2}$ and a missing pair $ij$ there, the union of the sets
+\[
+ \{x\in B(z,r/3):q_i(x)>0,\ q_j(x)>0\}
+\]
+can be covered by the open interiors of finitely many squares of total half-side at most $R_v/16$.
+\end{proposition}
+
+\begin{proof}
+Each label with $q_i(x)>0$ is active at more than $\mathcal J/8$ radii. Otherwise its mean would be at most $1/16+(15/16)/8<\alpha$. Compare the smallest active radii of the two labels. Interchanging the names if necessary, the smaller of these is a radius $\sigma$ active for $j$, and $i$ is active at more than $\mathcal J/8$ radii $R\ge\sigma$. For fixed names and $\sigma$ write $F$ for the set of points in the disk with these latter two properties. It is enough to cover each such $F$ with total half-side at most
+\[
+ \theta=Y^{-2},
+ \qquad 2P\mathcal J\theta<R_v/16
+\]
+by \eqref{sh:geom}.
+
+\subsection*{A measure on occupied squares}
+Use the dyadic tree in $D$ down to side $\sigma$ and mark the leaves meeting $F$. Compute the minimum sum of sides of tree cells covering all marked leaves. At a marked leaf the cost is $\sigma$, at an unmarked one zero, and at a parent it is the smaller of its side and the sum of the children's costs. If this minimum is at most $\theta$, double the selected squares about their centres to obtain the desired open cover. Otherwise distribute mass $\theta$ from the root down the tree with each child's mass at most its cost. This is possible at each node by the recurrence. Divide by $\theta$ and put each positive leaf mass at one point $x$ of $F$ in the leaf. Every tree cell of side $t$ has point mass at most $t/\theta$.
+
+Replace each point by the probability density $\mu_{j,x,\sigma}$ with the corresponding weight, giving $\mu$. It satisfies \eqref{sh:frost}. Indeed a $t$-disk for $t\ge\sigma$ draws mass only from points within $3t$ of its centre, covered by at most $64$ grid cells of dyadic side in $[t,2t)$. For $t$ exceeding the root side one uses the total mass. At any point at most $16$ leaves can contribute to the density and each has weight at most $\sigma/\theta$. All supports lie in $B(z,r/2)$. Put $g=S\mu$ and $d\lambda_0(y)=f_i(y)g(y)\,dy$. By Lemma~\ref{sh:lower} and \eqref{sh:fnorm},
+\begin{equation}\label{sh:mass}
+ \lambda_0(\mathbb R^2)>Y^{-1/32},\qquad
+ \|g\|_2^2\le 2^{20}\Delta/\theta<Y^3 .
+\end{equation}
+
+\subsection*{Cells containing projected mass}
+For each listed $R\ge\sigma$, take a maximal $R$-separated subset $x_a$ of the positively weighted points at which $i$ is active at $R$. Its size is at most $Y^2/R$ by Lemma~\ref{sh:packing}. Define
+\[
+ u_a=p_i1_{x_a+[-3R,3R]^2},\qquad H_a=Su_a .
+\]
+Then $0\le H_a\le16R$ by the chord bound on a circle meeting a disk of radius $3\sqrt2 R$, and
+\begin{equation}\label{sh:unorm}
+ \sum_a\|u_a\|_2^2\le 36Y^2R .
+\end{equation}
+
+Consider any $y=v+e(t)$ with $v\in x+[-\sigma,\sigma]^2$ for a positively weighted $x$. Whenever $i$ is active there at $R\ge\sigma$, take $x_a$ within $R$ of $x$. Then $x+[-R,R]^2$ lies in the square defining $u_a$ and has $p_i$-mass greater than $R^2/4$. Every point of that square of half-side $R$, translated by $e(t')$ with $|t'-t|\le R$, belongs to $B(y,5R)$, since $2\sqrt2 R+R<5R$. Therefore
+\begin{equation}\label{sh:hole}
+ \int_{B(y,5R)} H_a>R^3/16 .
+\end{equation}
+
+Take four nested dyadic grids, with a fixed offset in each coordinate of zero or $1/3$. For any dyadic side $d\le1$ the two boundary sets in a coordinate have separation $d/3$. Thus $B(y,5R)$ lies in a square of side $32R$ in at least one grid. In each grid take the finer side
+\[
+ s=Y^{-9}R,\qquad b_0=\log(32R/s)=5+9A,\qquad c=2^{-20}.
+\]
+Call an $s$-cell a hole for this radius and grid if $P_sH_a>cR$ there for some $a$, with $P_s$ taken in this grid. Mark a parent of side $32R$ if at least a fraction $c$ of it consists of holes. By \eqref{sh:hole} the parent just found is marked. Its mean of $H_a$ exceeds $2^{-14}R$, whereas if the hole fraction were less than $c$ the mean would be at most $(16c+c)R$.
+
+\subsection*{The area of the surviving targets}
+The part of the holes on which $f_i=1$ costs little area. For fixed $R$ and grid, the area of holes where no $H_a$ exceeds $cR/2$ is at most
+\begin{equation}\label{sh:badhole}
+ \frac{4}{c^2R^2}\sum_a\|(1-P_s)H_a\|_2^2
+ \le\frac{s}{c^2R^2}\sum_a\|u_a\|_2^2
+ \le 36c^{-2}Y^{-7}
+\end{equation}
+by \eqref{sh:proj} and \eqref{sh:unorm}. Where some $H_a>cR/2$, we have $Sp_i>cR/2$. The area there with $f_i=1$ is at most $20\epsilon/(cR)$ by \eqref{sh:terminal}. Summing over the four grids and all $\mathcal J$ radii gives area less than $Y^{-6}$, since $\mathcal J<2^{124}$ and $R\ge h_*$. By \eqref{sh:mass} the $\lambda_0$-mass lost on deleting all holes is less than $Y^{-3/2}$.
+
+On the other hand every point with $g(y)>0$ has a representation as above from a positively weighted $x$. Thus it lies in marked parents for more than $\mathcal J/8$ different radii, allowing the grid to vary. Group the parent depths by grid and by residue modulo $b_0$. One of the $4b_0$ groups gives at least
+\[
+ N_0=\left\lfloor\frac{\mathcal J}{32b_0}\right\rfloor
+\]
+marked parents at the point. Within a group, the hole cells at one radius are at least as large as the parent cells at the next smaller radius. All partitions in this group are nested.
+
+Here is the elementary count of points avoiding the holes. Start on the union of unit grid cells meeting $D$, of area below $2^{30}$, with density one. At each parent depth in the group, in order of decreasing sides, set the density to zero in the holes of marked parents and multiply by $(1-c)^{-1}$ in the rest of each marked parent. On other parents leave it unchanged. The incoming density is constant on each parent, so its integral never increases. A point avoiding all holes and lying in at least $N_0$ marked parents has final density at least $(1-c)^{-N_0}$. The support of $g$ is in $D$. Hence the area of such survivors, summed over the groups, is at most
+\begin{equation}\label{sh:survive}
+ 4b_0\,2^{30}(1-c)^{N_0}<Y^{-6}.
+\end{equation}
+Indeed $b_0=5+9\cdot2^{46}$ and $\mathcal J=63\cdot2^{118}$ give $cN_0>12A$, while $(1-c)^{1/c}<1/2$. By \eqref{sh:mass} these points have $\lambda_0$-mass less than $Y^{-3/2}$. Together with \eqref{sh:badhole} this contradicts $\lambda_0(\mathbb R^2)>Y^{-1/32}$. This proves the proposition.
+\end{proof}
+
+\section{Choosing the sample circles}\label{sh:angular}
+
+Use a grid of nominal poles in $Q^{+2}$ of mesh $r/64$ covering $Q^{+1}$, with a margin of at least $1/2$ to the boundary of $Q^{+2}$. One may take the grid points within $r/16$ of $Q^{+1}$. There are at most $P/10$ of them. Assign graphs by \eqref{sh:edge}. We shall perturb each pole by less than $r/512$, keeping its graph. Every point of $Q^{+1}$ is then within $r/32$ of a perturbed pole.
+
+The next proposition is the angular conclusion of \cite[Proposition~3]{op} for these graphs. Its proof there assumes a colouring proper outside a small set having small traces on the samples. Our set $N$ has only the local estimate \eqref{sh:local}. We supply the modifications allowing the use of the collision integral \eqref{sh:terminal} in place of that hypothesis.
+
+\begin{proposition}\label{sh:forest}
+There are perturbations as above and two families of at most $n_j$ squares of half-side $t_j$ such that for $y\in Q^{+1}$ outside their open interiors, every perturbed pole within $r/32$ of $y$ has a forest for its graph.
+\end{proposition}
+
+\subsection{Two angular integrals}
+Use the branches
+\[
+ A_z^\pm(t)=\arg(e(t)+z)\pm\arccos(|e(t)+z|/2)
+\]
+of \cite[(O16)]{plane}. For $|z|\le1/1024$ each is a circle diffeomorphism with derivative in $[1/2,2]$. For a sample centre $p$ and a pair $p,q$ use the nonnegative quantities
+\begin{equation}\label{sh:collisions}
+\begin{aligned}
+ B(p)&=\sum_i\int_0^{2\pi} f_i(p+e(t))Sf_i(p+e(t))\,dt ,\\
+ C(p,q)&=\sum_{\pm,i}\int_0^{2\pi}
+ f_i(p+e(t))f_i(q+e(A_{p-q}^\pm(t)))\,dt
+ \qquad (|p-q|\le1/1024).
+\end{aligned}
+\end{equation}
+Set $C=0$ beyond this range. These are integrals in angular length, including when $p=q$.
+
+\begin{lemma}\label{sh:sampling}
+Write $\xi_0=Y^{-100}$. The poles can be perturbed and one sample $p$ chosen from \eqref{sh:edge} per edge so that $B(p)<\xi_0$ and $C(p,q)<\xi_0$ for all samples and all ordered pairs of samples, including a sample paired with itself. For each perturbed pole $x$, writing $u(t)=x+e(t)$, we can also require
+\begin{equation}\label{sh:auxcoll}
+ \int\big(B(u(t))+C(u(t),u(t))\big)\,dt
+ +\iint C(u(t),u(t'))\,dt\,dt'<\xi_0^2 .
+\end{equation}
+The sample displacement from the corresponding perturbed pole is less than $r$.
+\end{lemma}
+
+\begin{proof}
+We have $\int B(p)\,dp=2\pi\mathcal E(f)$ and, for every fixed $z$,
+\[
+ \int C(p,p-z)\,dp\le8\pi\mathcal E(f).
+\]
+For the second bound use
+$e(A_z^+(t))+e(A_z^-(t))=e(t)+z$. The displacement from the first point to the second in \eqref{sh:collisions} is $-e(A_z^\mp(t))$. Changing from $t$ to its direction costs at most two, with the first point translated to the variable of area integration. This calculation includes $z=0$.
+
+Choose the perturbations independently and uniformly in their disks. Each pole density is at most $2^{20}r^{-2}<Y$. Independently choose each sample uniformly on a witnessing union of rectangles, with density at most $h_*^{-4}$. For two distinct sample requests change variables from $(p,q)$ to $(p,z=p-q)$, integrating over $|z|\le 1/1024$. This bounds the expected $C$ by $8\pi h_*^{-8}\mathcal E(f)$. For a single request the expectation of $B+C(p,p)$ is at most $10\pi h_*^{-4}\mathcal E(f)$. For \eqref{sh:auxcoll} integrate first in the pole, since at fixed angles the difference of the two centres is fixed. The expected left side is at most $2^{12}Y\mathcal E(f)$. The sum of these expectations over all tests is below $\xi_0^2$ by \eqref{sh:geom}, \eqref{sh:eps} and \eqref{sh:terminal}. This proves the simultaneous choice. The displacement follows from the radius in \eqref{sh:edge}.
+\end{proof}
+
+\subsection{The angular parameters}
+We spell out the schedule of \cite[\S2]{op} used in \eqref{sh:families}. Define
+\[
+\begin{aligned}
+ F(\beta)&=2^{48}\beta^{-4},&
+ \mathcal C(b)&=2^{12}(1+\lceil2^{16}/b\rceil)^2,\\
+ \mathcal L(\beta,a)&=2^{381}a^{-3}(\beta/2)^{-21},&
+ J_*&=2^{262}.
+\end{aligned}
+\]
+Take $\beta_0=2^{-60}$ and $b_*=2^{-256}$. For each $i=1,3$ and prescribed $\varepsilon_i$, put
+\begin{equation}\label{sh:aux}
+\begin{aligned}
+ a_i^{\rm aux}&=2^{-24}\varepsilon_i/F(\beta_0),&
+ J_i^{\rm aux}&=64\mathcal L(\beta_0,a_i^{\rm aux})/\beta_0,\\
+ u_i&=\frac{2^{-272}}{128J_i^{\rm aux}}\frac{2^{-20}\varepsilon_i}{J_*},&
+ \beta_i&=2^{-30}u_i\varepsilon_i .
+\end{aligned}
+\end{equation}
+For a row of index $i$ in family $j$, after computing $t_j$ use
+\[
+ L_i=\mathcal L(\beta_i,t_j/8),\qquad J_i=64L_i/\beta_i.
+\]
+All mesh counts are powers of two, and we use equal angular cells with fixed half-open endpoints. Start with $\varepsilon_1=2^{-16}$ and $n_1=F(\beta_0)+F(\beta_1)+\mathcal C(b_*)$, using rows 0 and 1. Set
+\begin{equation}\label{sh:margin}
+\begin{aligned}
+ m&=2^{-272}t_1/(32J_0),&
+ E&=m/64,&
+ \lambda&=2^{-16},\\
+ \lambda'&=2^{-16}m,& K&=2^{128}\lambda^{-16},&
+ \zeta&=2^{-24}/(KJ_1),\\
+ \gamma&=2^{-36},& \chi&=2^{-16}E,&
+ b&=\min(b_*,\zeta,2^{-40}\lambda^2\lambda').
+\end{aligned}
+\end{equation}
+Use $\omega=2^{-16}\gamma\chi\min(K^{-1},2^{-5}\lambda\lambda')$ and $\varepsilon_3=2^{-16}\chi\omega$ in \eqref{sh:aux}, and $n_2=F(\beta_3)+\mathcal C(b)$ with row 3. Put $J=J_3$ and
+\[
+ d_f=\frac{\chi}{8JK},\qquad b_{\min}=\frac{2^{-12}\chi\lambda't_2}{4J},
+ \qquad \tau=\min(\beta_0,\beta_1,\beta_3).
+\]
+The displacement $r$ is the minimum of
+\[
+ \frac{\beta_0}{L_0},\quad\frac{\beta_1}{16L_1},\quad
+ \frac{\beta_3}{16L_3},\quad\frac{2^{-130}\chi}{J},\quad d_f,\quad
+ \frac{4m}J,\quad b_{\min},\quad \frac{t_1}{16},\quad \frac{t_2}{16}.
+\]
+In particular $E<2^{-10}\zeta$ since $\nu m=54902234$ and $\nu\zeta=41249360$.
+
+\subsection{Binary comparisons}
+We now follow the angular comparison of \cite[\S\S3--4]{op}. At accuracy $\beta$ and exceptional radius $a_{\rm row}$, the five functions $Sf_i(x+e(t))$ are approximated by $Sb_i(x+e(t))$ with $b_i$ Lipschitz of constant $\mathcal L(\beta,a_{\rm row})$. By \cite[Lemma~26]{plane} the mean absolute error for each label is at most $\beta/2$ outside at most $F(\beta)=2^{48}\beta^{-4}$ exceptional balls together. This applies to the terminal step colouring without a properness assumption. For the principal rows use indices $0,1$ in family one and index $3$ in family two, with radius $t_j/8$, Lipschitz bound $L_i$ and angular mesh count $J_i$ of \cite[(5)]{op}. A perturbed pole is eligible if its maximum-norm distance from every such ball centre is at least $t_j/2$ for the corresponding family. The same approximations then hold at its samples since $r\le t_j/16$.
+
+We give a form of the binary comparison \cite[Lemma~4]{op}. Two centres have separation $0<a'\le d\le b_*=2^{-256}$. At each centre fix at most five sample centres and select one of them on each of $J''$ equal angular cells. Write $r'$ for the maximum displacement and $J'$ for the count in the common approximating row of accuracy $\beta_0=2^{-60}$. All centres are at least four from the boundary of $D$. Require row accuracy with the same approximants at both centres and all samples, $r'J''\le q_0$, $r'L'\le\beta_0$ for the common Lipschitz bound $L'$ with $J'=64L'/\beta_0$, and membership of the prescribed sample labels in a common pair except on length at most $q_0$ at each centre, where
+\[
+ q_0=2^{-272}a'/J'.
+\]
+We need the comparison when $q_0>Y^{-1}$ and all the selected samples satisfy $B,C\le\xi_0$, with both orders and self-pairs. These hypotheses are impossible, as follows.
+
+Give the two labels opposite signs, extending the choice over failures. One of them has angular mean of its row at the first centre exceeding $2^{-14}$. To see this, rotate the seven-point Moser spindle of \cite[\S3.2]{plane} uniformly about its common diamond vertex and translate that vertex uniformly in the disk of radius $1/8$ about the centre. All vertices lie within radius two of the centre. For each edge the probability of equal labels is at most $(64/\pi)\mathcal E(f)$ by translating the source at each rotation. Thus with probability greater than $1/2$ the spindle uses at least one of the two labels, since it requires four colours. Their combined area in the radius-two disk is at least $\pi/(128\cdot7)$. The density $k$ in \eqref{sh:kernel} is at least $1/(2\pi^2)$ there, proving the row bound.
+
+As in \cite[proof of Lemma~4]{op}, the $J'$-cells meeting the set where the corresponding approximating row is at least $2^{-16}$ have combined probability at least $2^{-16}$, and the approximating row is at least $2^{-17}$ throughout them. The actual row of that label integrated on the portion of its sample circle bearing the label has integral at most $B(p)$. By the row displacement estimate the fraction failing to bear the opposite sign on some such cell is at most
+\[
+ 2^{16}\big(q_0+5\cdot2^{17}(2\beta_0+\xi_0)\big)<2^{-22}.
+\]
+
+We record the transport step to locate the use of collisions. Use $R(t)=t+\kappa$ with $\kappa=\pi/3$, and for centres $x,y$ the three words
+\[
+ F_j=R^{j-2}A_{y-x}^+A_{x-y}^+R^{-j}\qquad(j=-2,0,2),
+\]
+where composition is from right to left and the lifts are the identity at zero displacement. By \cite[(12)]{op} at each angle some word has displacement at least $d/2$ and some word has derivative at least $1+d/2$. The displacements and their first two derivatives are all bounded in absolute value by $2d$. These estimates follow from the linear term in (O19) of \cite{plane}, with three phases spaced by $2\pi/3$ and remainder at most $2^{224}d^2$ through two derivatives.
+
+To use these words on displaced samples, take the sample prescribed by the ideal cell at each of the at most eight unit moves. As in the proof of \cite[(13)]{op}, discard starts for which an intermediate ideal angle, including either endpoint, is within $2^{160}r'$ of a cell boundary. Ignore also the finitely many boundary hits. Each actual move uses the branch for the two prescribed sample centres, with the corresponding sign for a rotation. By \cite[(O16)]{plane} each one-step derivative lies in $[1/2,2]$, and over at most eight moves the angular errors are at most $2^{50}r'$ and the derivative errors at most $2^{110}r'$ as estimated in \cite[proof of Lemma~4]{op}. Thus the actual angles have the intended cells. Each actual partial word is injective on the retained starts. Indeed equal images give ideal images within $2^{51}r'$ and all previous ideal angles within $2^{59}r'$ by the inverse bounds, so the two paths used the same cells and the same injective composition. For $r'=0$ this is immediate. Delete also starts giving an equal-label move. At each step and for each actual ordered sample pair the disallowed initial angles of the step have length at most $\xi_0$ by \eqref{sh:collisions}. Pulling back through a partial word costs at most $2^8$, so the further loss of starts is bounded by $8\cdot25\cdot2^8\xi_0$. Here each step has fixed nominal source and destination centres with at most five prescribed samples each. Their distances are at most $d+2r'<1/1024$. The same bounds apply to the rotations about a single centre. Delete also hits of the two-label failures. Along all remaining paths the two signs alternate. Even multiplying the additional loss by $2^8$ for the image length leaves the error $2^{224}q_0$ in \cite[(13)]{op} valid. Indeed the boundary and sign losses there are at most
+$9\cdot2^8(2^{161}r'J''+q_0)$ before the image derivative, and the angle and derivative errors are at most $2^{50}r'$ and $2^{110}r'$.
+
+For a sign set $A'$ at $x$ integrate the actual final derivative over retained starts in $A'\cap I$, with $I$ an interval of length at most one turn. Its image has the prescribed parity of signs and protrudes by at most $2^{50}r'$ at each end of the ideal image. Subtracting the integrated derivative error and the deleted starts, and using injectivity, gives
+\[
+\begin{aligned}
+ |F_j(I)\setminus A'|&\le \sup_I F_j'\,|I\setminus A'|+e_0,\\
+ |R(I)\cap A'|&\le |I\setminus A'|+e_0,\qquad e_0=2^{224}q_0 .
+\end{aligned}
+\]
+Each $F_j$ uses an even number of moves and $R$ uses one. Starting from the cell of length $\ell_0=2\pi/J'$ just found, enlarge by a word with large derivative at the midpoint until the length $l$ first reaches $1/128$. The growth factors are at least $1+d/8$, $l\le3/256$, and the distortion product is at most $\exp(32l)<2$ by the second derivative bound. As in \cite[proof of Lemma~4]{op} the fraction missed by the dominant sign $A'$ is at most $2(2^{-22}+8e_0/(d\ell_0))<2^{-20}$. Move the right endpoint forward in steps of at least $d/2$ until reaching the right endpoint of the $\kappa$-translate, using at most $3/d$ steps. The derivative products are between $2^{-9}$ and $2^9$. Hence the overlap has length at least $2^{-9}l-2d$. The final interval misses $A'$ on length at most $2^9(2^{-20}l+3e_0/d)$, whereas the $\kappa$-translate meets $A'$ on length at most $2^{-20}l+e_0$. Their sum is smaller than the overlap, since $e_0/d\le 2^{-48}$. This is impossible.
+
+\subsection{Auxiliary centres and masks}
+Call rows 1 and 3 coarse and fine respectively. For $i=1,3$ the mask on a $J_i$-cell of midpoint $t_0$ at an eligible pole $x$ consists of the labels $k$ with $Sb_k(x+e(t_0))\le u_i$ in this row. For a cycle in the graph, call an angle a raw error if the mask has more than two labels, misses an actual cycle sample label there, or a cycle sample bears one of its forbidden labels. We show that the raw error has length at most $\varepsilon_i$ as in \cite[Lemma~5]{op}.
+
+For the auxiliary row of accuracy $\beta_0$ use the radius $a_i^{\rm aux}$ and mesh $J_i^{\rm aux}$ in \cite[(6)]{op}. On the circle $u(t)=x+e(t)$, delete the angles meeting its exceptional balls, costing at most $2^{-21}\varepsilon_i$. Delete $B(u(t))>\xi_0$ or $C(u(t),u(t))>\xi_0$, costing at most $\xi_0$ by \eqref{sh:auxcoll}. Consider three labels with $Sf_k(u(t))\le 2u_i$ for each of them. On the circle centred at $u(t)$ the complementary pair is used except on length at most $12\pi u_i$. Take
+\[
+ J_*=2^{262},\qquad a'=2^{-20}\varepsilon_i/J_*,
+ \qquad q_0=2^{-272}a'/J_i^{\rm aux}=128u_i>Y^{-1}.
+\]
+Within each of $J_*$ equal arcs the separations of these auxiliary centres are below $b_*$. For a fixed complementary pair, two surviving centres at distance at least $a'$ must violate $C\le\xi_0$ in one order by the preceding binary comparison with $J'=J_i^{\rm aux}$, $J''=1$ and $r'=0$. The area of these ordered pairs of angles is at most $2\xi_0$ by \eqref{sh:auxcoll}. If the surviving length in the arc for this complementary pair is $l$, the same area is at least $l(l-4a')$ since a chord below $a'$ costs at most $4a'$ in length. Thus $l\le4a'+2\sqrt{\xi_0}$. All ten complements and all arcs cost at most
+\[
+ 40J_*a'+20J_*\sqrt{\xi_0}.
+\]
+
+The mean discrepancy of each actual row at a pole or one of its samples from the row at the mask midpoint is at most $2\beta_i$ by \cite[(3), (5), (11)]{op}. This includes the Lipschitz error $L_i(r+\pi/J_i)$. A mask of three labels outside the preceding exceptions therefore costs at most $10\beta_i/u_i$ in probability. Leakage of the forbidden sample labels costs at most $\tau$ per sample by \eqref{sh:edge}. Where a sample bears label $k$, the integral of its actual row for $k$ is bounded by $B(p)\le\xi_0$. Allowing even ten samples, the further cost in length is at most
+\[
+ 2\pi\big(10\beta_i/u_i+10\tau+50(2\beta_i+\xi_0)/u_i\big)
+ \le 2^{12}\beta_i/u_i=2^{-18}\varepsilon_i .
+\]
+Together these costs are below $\varepsilon_i$. Only the displaced centres $u(t)$ have required the auxiliary approximation.
+
+\subsection{Cycle separation and disks}
+\begin{proof}[Proof of Proposition~\ref{sh:forest}]
+Take the samples of Lemma~\ref{sh:sampling}. The state rules in \cite[\S3.1]{op} use only the raw errors just bounded. A successful mask is nonempty and contained in no edge of the cycle. At a triangle the mask contains at most one triangle label. A sample forbidding it carries a label of the complementary pair. If the mask has no triangle label use any sample. At a four-cycle use the singleton state $X$ of the outside label whenever that label occurs in the mask, and otherwise the diagonal $U$ or $V$ given by the mask. At a five-cycle in cyclic order the mask is one of the five groups $\{j,j+2\}$ modulo five. For each label of the state at a four- or five-cycle a prescribed sample on the cell bears that label outside the raw errors. In a two-element mask take a sample forbidding the other label and avoiding the desired one, and for a singleton take any sample. Two successful masks give the same state since different states would force at least three actual sample labels.
+
+For four- and five-cycles use the fine cells $J=J_3$ and the set $G_x$ of good directions in \cite[\S3.2]{op}. Thus one removes cells of raw error fraction above $\omega$, both end strips of width $\chi/J$, the raw errors and their preimages under the positive unit branches between the cycle samples. In addition remove the angles of actual collisions under these branches. Take all six rotations of the removals by multiples of $\kappa=\pi/3$. The omitted length is at most
+\[
+ 6(\varepsilon_3/\omega+2\chi+51\varepsilon_3+25\xi_0)<E=m/64
+\]
+by \cite[(9)]{op}. Consecutive states on $G_x$ are disjoint. Indeed the endpoint of a positive unit branch lies within $2^{41}r<\chi/J$ of the $\kappa$-rotate, so it uses the intended cell, and both a raw error at the endpoint and an actual collision have been excluded.
+
+As in \cite[Lemma~6]{op}, call a state rare if its length in $G_x$ is below $m$. Fix a consistent cyclic order for each labelled cycle and choose a rare state when one exists. At a four-cycle with a specified rare state, choose one label in each of the other two states. At a five-cycle renumber the rare state as $\{4,1\}$. Each other state meets $\{2,3\}$. Use the corresponding samples cell by cell, with arbitrary fixed choices on the remaining cells. For triangles apply the complementary pair rule directly on the fine cells. In the binary comparison for two poles of the same labelled class we have $J'=J_0$, $J''=J$, $a'=t_1/4$, $q_0=8m>Y^{-1}$, $rJ\le4m$ and $rL_0\le\beta_0$. Here $L_0$ denotes the Lipschitz constant of the initial row. The two-label failures cost at most $\varepsilon_3$ for triangles and $m+E$ otherwise, both below $q_0$. Thus the same labelled class cannot occur twice at separation in $[t_1/4,b_*]$.
+
+For the other cycles we specify the replacement for the two disk estimates of \cite[(15) and proof of Proposition~9]{op}. A label $k$ of the prescribed first state occurs on its sample circle except for raw errors in its fine cell. For a target of that same label, the contribution in angle pairs from successful first angles is bounded by
+\[
+ \iint f_k(p+e(t))f_k(p+e(t)+e(s))\,dt\,ds
+ \le 2\pi B(p)\le 2\pi\xi_0 .
+\]
+The area Jacobian is at most one. Hence this part costs at most $2\xi_0/d_0^2$ as a fraction of a disk of radius $d_0$. In the ordinary disk estimate $d_0=d_f$ and in the opposite-direction estimate $d_0=b_d=2^{-12}\chi\lambda'd/J\ge b_{\min}$ for pole separation $d$. Both costs are below $2^{-20}\gamma$ by \eqref{sh:geom} and the angular bounds following it.
+
+For the ordinary disk take $t\in G_x$, $k$ in its state and $|\sin(t-s)|\ge\lambda$. Each point of $B(x+e(t)+e(s),d_f)$, measured from the prescribed sample centre, differs from $e(t)+e(s)$ by at most $d_f+r\le2d_f$. Inverting the sum by \cite[(O14)]{plane}, the first-angle displacement is at most $2Kd_f<\chi/J$. This keeps the first angle in the chosen fine cell. The raw first angles have length at most $2\pi\omega/J$ there and each permits at most $2\pi d_f$ in the second angle. The total fraction of the disk carrying $k$ is therefore at most
+\[
+ 2^{-20}\gamma+4\pi\omega/(Jd_f)<\gamma .
+\]
+
+We describe the geometric uses of this estimate. As in \cite[Lemma~7]{op}, suppose that both diagonals $U,V$ of a four-cycle have good length at least $1/8$, and that two good $U$-angles $t_0,t_1$ have separation within $\zeta$ of $\pm\kappa$. Put $W=e(t_0)-e(t_1)$ and $u=\arg W$. Then $\big||W|-1\big|\le\zeta$. From the good $V$-angles $s$ discard those with any of $|\sin(s-t_0)|$, $|\sin(s-t_1)|$, $|\sin(s-u)|$ below $2\lambda$. Correct $e(s)+e(u)$ to $e(s)+W$ by \cite[(O14)]{plane}, calling the new first angle $s'$. Its deviation from $s$ and the derivative error from one are at most $K\zeta$. On the two determinant arcs this gives a pullback cost at most four. Discard also $s$ within $K\zeta$ of a coarse boundary, $s'$ outside $G_x$ and either angle in the coarse raw error. The total loss is at most
+\[
+ 48\lambda+2J_1 K\zeta+4E+5\varepsilon_1<1/8 .
+\]
+A survivor has the same state $V$ at $s,s'$ since both share a successful coarse cell. The two centres $x+e(t_0)+e(s)$ and $x+e(t_1)+e(s')$ are at distance one by the correction. Both meet the determinant cutoff $\lambda$ and at each centre the ordinary disk estimate in the two orders excludes the four cycle labels except on a fraction at most $4\gamma$.
+
+Draw the first point uniformly in the disk of radius $d_f/2$ about the first centre and independently turn the unit displacement uniformly through an angle in $[-d_f/4,d_f/4]$. The second point stays in the second disk of radius $d_f$. Both marginal densities are at most $4/(\pi d_f^2)$, so the probability of two outside labels is at least $1-32\gamma$. The joint density in the first point and direction with respect to area times angular probability is at most $16/d_f^3$. This contradicts \eqref{sh:terminal}. It proves the separation assertion of \cite[Lemma~7]{op}.
+
+We recall the resulting count from \cite[Lemma~8]{op}. At a five-cycle the six increments of the state indices under successive $\kappa$-rotations are $\pm1$ modulo five. Their sum as integers is even, divisible by five and at most six in magnitude, hence zero. With three signs of each kind, at most two starts have three identical successive increments. At each other start the opposite states have neighbouring indices, hence disjoint groups. Some unordered neighbouring pair occurs in either order on length at least $4(2\pi-E)/(6\cdot5)>1/2$.
+
+At a four-cycle a six-letter word with every opposite pair equal repeats a permutation of $U,V,X$ twice. If each diagonal is frequent in the sense of the preceding separation assertion, such a word forces the identical word at every good angle within $\zeta$. Indeed neither diagonal can move into a slot adjacent to any of its previous slots. Thus both old $X$ slots remain $X$, and adjacency then forces the other four. Since $E<\zeta/4$, any two good angles can be joined by a chain with successive distances below $\zeta$, by partitioning the circle into arcs of lengths between $\zeta/4$ and $\zeta/2$. Propagation around a $\kappa$-step would contradict the change of state. If a diagonal has length below $1/8$, starts with such repeated words cost at most $6/8$ by rotating to that diagonal. In either case at least two slots have distinct opposite states except on length at most $6/8$ of the good set. Some unordered pair occurs in either order on length at least $2(2\pi-E-6/8)/(6\cdot3)>1/2$.
+
+Thus there is a pair of disjoint groups on length greater than $1/2$ in both cases. Its complement is one group at a four-cycle and a singleton at a five-cycle.
+
+Take two eligible poles $x,y$ with the same labelled four- or five-cycle and no rare state, $y-x=dH$, $|H|=1$, $t_2/4\le d\le b$. Use the pair at $y$. At $x$ take a state containing its complement and a good direction $e$ for that state with $|e\cdot H|\ge\lambda'$, possible since $8\lambda'<m$. For an opposite pair $u,-u$ as above at $y$, require $|u\cdot H|,|\det(u,e)|\ge\lambda$. Correct $u-e$ by $dH$ to $\widehat u-\widehat e$ using \cite[(O14)]{plane}. By \cite[Proposition~9, (16)--(17)]{op} one can retain $u,-\widehat u$ good with the desired states. Indeed the projections, the trim at the coarse boundaries, the omissions at $-\widehat u$ and the two coarse raw errors cost at most
+\[
+ 32\lambda+2J_1 Kb+4E+5\varepsilon_1<1/2 .
+\]
+The directions $-u,-\widehat u$ share a successful coarse cell, which suffices for preservation of the state.
+
+The common disk centre is
+\[
+ z=y+u-\widehat u=x+e-\widehat e .
+\]
+The two vector lengths $\ell_y=|z-y|$, $\ell_x=|z-x|$ are at most $2d/\lambda$ by the inverse derivative with determinant at least $\lambda/2$. Projecting the correction onto $e$ and $u$ gives
+$\ell_y\ge d|H\cdot e|-\ell_x^2/2$ and
+$\ell_x\ge d|H\cdot u|-\ell_y^2/2$.
+Since $2d/\lambda^2\le 2^{-39}\lambda'$, both lengths are at least $\lambda'd/2$. In the disk of radius $b_d$ the shift from either vector to the target vector at an actual sample is at most $2b_d$. For the inverse branches $\arg w\pm\arccos(|w|/2)$ the derivative norm is at most $4/\ell_q$ along this shift at pole $q$, since $\ell_q/2\le |w|\le 2\ell_q<1/2$. The first-angle change is at most $8b_d/(\lambda'd/2)<\chi/J$. The area Jacobian is bounded by the length of the sum of the unit vectors, at most $4d/\lambda$. Using the same raw-angle bounds with $b_d$ in place of $d_f$, the raw-angle part and the collision bound give a fraction at most
+\[
+ 2^{-20}\gamma+\frac{16\pi d\omega}{\lambda J b_d}
+ \le 2^{-20}\gamma+\frac{\pi}{32}\gamma<\gamma .
+\]
+As in that proposition, the two first directions at one pole and the one at the other together account for all five labels. This contradicts $5\gamma<1$.
+
+Finally put the row squares of half-side $t_j$ at the exceptional ball centres. For the binary classes take one eligible representative in each occupied cell of mesh $b_*/4$ and class, with a square of half-side $t_1$. For the remaining classes do the same with mesh $b/4$ and half-side $t_2$. By the two separation conclusions every eligible pole carrying a cycle is within $t_j/4$ of the appropriate representative. There are at most $10+3\cdot15+5\cdot12$ binary classes and $15+12$ remaining ones, so the counts fit $n_j$ by \cite[(2), (7), (10)]{op}. Ineligible poles are within maximum-norm distance $t_j/2$ of a row centre. Since $r\le t_j/16$, a point within $r/32$ of any pole carrying a cycle is inside a square, as required.
+\end{proof}
+
+\section{Filling the squares with a locally sparse exception}\label{sh:growth}
+
+We apply the topological argument of \cite[\S\S9--10]{plane} to the single map \eqref{sh:map}. We give details of the area hypotheses, since \eqref{sh:local} does not imply the absolute area condition (GN2) of that paper.
+
+\subsection{Local forests}
+Take the two families of Proposition~\ref{sh:forest}. For the additional family use Proposition~\ref{sh:cover} at all nominal poles and missing pairs. Merge touching additional squares first by (I16) of \cite{plane}, which encloses two touching squares by a square with half-side the sum of theirs. Write $U$ for $Q^{+1}$ outside the open interiors of all these squares and the two ordered families.
+
+At $y\in U$ take a perturbed pole within $r/32$. Its graph is a forest. Whenever $x\in U$ has $|x-y|\le r/4$, its distance from the \emph{nominal} pole is at most
+$r/4+r/32+r/512<r/3$. Proposition~\ref{sh:cover} ensures that every two distinct positive coordinates of $q(x)$ are joined in this forest. Thus $q(x)$ belongs to its geometric realisation in the probability simplex. Triangulate $U$ at mesh below $r/128$ with coordinate oscillation below $1/4$ on every simplex. At vertices choose a largest coordinate and interpolate the corresponding unit vectors affinely. A largest coordinate is at least $1/2$ since a clique in a forest has at most two vertices. Each chosen coordinate remains positive on the simplex. The resulting piecewise linear map into $K_5$ therefore has the exclusions of Lemma~\ref{sh:unit} at all unit neighbours outside $N$.
+
+\subsection{Translation disks}
+Set $s_0=r/4$. The numerical growth hypotheses of \cite[(I2), (GN1)]{plane} apart from the initial area condition are
+\begin{equation}\label{sh:growthbounds}
+\begin{aligned}
+ &R_v<s_0/8,\qquad R_v+D_1+D_2<1/32,\qquad t_j<\rho_j/16,\\
+ &D_j\le 2^{-300},\qquad
+ R_v+\sum_{k>j}D_k<\min(t_j,B_j^0)
+ \qquad (1\le j\le 2).
+\end{aligned}
+\end{equation}
+These follow from \eqref{sh:families}, since each tail is less than $2D_{j+1}$. Use the enclosure and contact resolution of \cite[\S9.7]{plane} with these allowances. In particular recorded additional squares have boundary images in forests since their diameters are less than $s_0$, and so can be filled. Growth processes the ordered families in descending order, with the weight of an active square equal to the number of its initial constituents. The total half-side of the recorded additional squares is at most $R_v$ and that of the recorded squares in family $j$ at most $D_j$. As in that construction an enclosing rectangle with sides missing all recorded squares can be chosen between $Q$ and $Q^{+1}$. We work only inside it. At an actual filling of half-side $t$ add to $N$ the annulus about the square centre given by $\big||x|-1\big|\le\sqrt2 t$ in translated coordinates. Its area is less than $20t$. Every exclusion still holds off the accumulated exception, since every unit neighbour of the filled square is in this annulus.
+
+For any disk $B$ of radius $b\ge Y^{-1}$ we have
+\begin{equation}\label{sh:diskdensity}
+ |N\cap B|
+ \le 3\cdot2^{-19}\pi(b+\sqrt2 d_{v_0})^2
+ < 7\cdot2^{-20}|B| .
+\end{equation}
+Indeed all initial cells meeting it lie in the enlarged disk. During the comparison in family $j$ the true exception consists of $N$ and the annuli of the earlier completed stages, whose added area is at most
+$20(R_v+\sum_{k>j}D_k)<20 B_j^0$. For each comparison radius $\rho\in[\rho_j,D_j]$ use the test disks of \cite[(GN4)]{plane},
+\[
+ b=\frac{2^{-80}(2^{-166}\rho)^2}{n_j+1},\qquad
+ A_b=\pi b^2,\qquad u_b=2^{-17}A_b .
+\]
+By \eqref{sh:geom} and $20B_j^0<2^{-20}A_b$, the true exception in \emph{every} such disk has area at most $u_b$. Properness holds everywhere off the true exception.
+
+\begin{lemma}\label{sh:annulus}
+In the proof of \cite[Lemma~33]{plane} one may replace the area hypothesis (GN2) by the bound $u_b$ on the true exception in every disk of radius $b$ as above, with $n_j$ as the bound on the number of temporary annuli. The same impossibility holds.
+\end{lemma}
+
+\begin{proof}
+We check the uses of area in that proof. Keep the temporary annuli of (GN3), which weaken the path exclusions only. A safe disk avoids them. The angular bands, choice of safe radii and the paths of four unit edges in (GN4)--(GN9) depend on their widths and geometry alone. The labels at good points on the bands are constrained by the same crossing test. In propagating a label to an adjacent disk, translate along the chosen unit displacement. Good targets bearing the source label have area bounded by the error in the source disk. Adding the true exception in the target costs at most $u_b$.
+
+In the binary argument, fix an endpoint displacement of norm at most $2b$ and the corresponding path through three safe intermediate centres. Translate the path by a vector in the radius-$b$ disk with the required endpoint restrictions. The cost of bad intermediate points is at most $3u_b$, since each translated vertex ranges over a subset of a disk of radius $b$. Integrating the resulting endpoint inequality over displacements costs at most $12A_bu_b$. The good starts occupy more than half the disk, so a single label is represented there with error at most $25u_b$, including bad endpoints. For two nearby safe centres the two errors and three intermediate exceptions cost at most $53u_b<A_b$. Thus the chain of safe choices in (GN10)--(GN11) gives the same propagation even across disconnected sets of centres.
+
+Finally in (I10) choose the prescribed safe neighbours first and translate each test graph and its neighbours together over a radius-$b$ disk. The exception at each test vertex costs at most $u_b$ even when that vertex lies in a temporary annulus. The error of a prescribed neighbour is at most $30u_b$ as in \cite[\S10.4 and Appendices C.5--C.7]{plane}. For the three tests the numbers $(v,l)$ of vertices and requested exclusions are $(7,14)$, $(3,9)$ and $(2,8)$ respectively. In each case $(v+30l)u_b<1000u_b<A_b$. Nonemptiness of the lists and the singleton propagations likewise need only $A_b>5u_b$. This verifies every area estimate used in those cycle contradictions.
+\end{proof}
+
+\subsection{Extension and the final obstruction}
+In the induction of \cite[Theorem~32, \S10.5]{plane} use times
+$\rho_j\Lambda^i$, $0\le i\le l_j$, where $\Lambda=2^{1024}$. We recall the comparison to make explicit which disks are needed. A square whose boundary has nonempty cyclic reduction must have a nontrivial predecessor, since otherwise all predecessors can be filled. The induction bound is weight at least $2^i$. Two nontrivial predecessors, or one of weight at most half the current weight, give the next bound. In the other case put the centre of the unique nontrivial predecessor at the origin and let $k$ be the current weight. By (GN13)--(GN14) the current square contains a concentric square of half-side
+$\rho=k\rho_j\Lambda^{i+1}/4\in[\rho_j,D_j]$.
+The predecessor lies within radius $\rho/2^{336}$. Temporarily fill the remaining predecessors. They have centres within $16\rho$ and half-sides totalling at most $4\rho/\Lambda$, with at most $n_j$ of them.
+
+Choose a simple cycle in the nonempty reduced word. For each edge, \cite[Lemma~31]{plane} supplies a path across the annulus in the fibre of its midpoint. At unit neighbours both labels are excluded off the true exception and the additional annuli of half-widths twice the temporary half-sides. The same assertion holds for every edge by Lemma~\ref{sh:unit}, with no dependence on the crossing point or its target. Lemma~\ref{sh:annulus} now rules out this case. Since $2^{l_j}>n_j$, all surviving terminal squares can be filled. These comparisons are completed before actually filling the squares of the current family, so only the earlier stages have been charged in \eqref{sh:diskdensity}.
+
+Restricting to $Q$ gives a finite piecewise linear map $g:Q\to K_5$. Write $N'$ for the final true exception. It contains $N$, and $|N'\setminus N|\le20(R_v+D_1+D_2)$. In particular, for \emph{every} disk $B$ of radius $1/64$ or $1/10$, \eqref{sh:diskdensity} gives
+\begin{equation}\label{sh:finaldensity}
+ |N'\cap B|<2^{-17}|B| .
+\end{equation}
+For $z\in Q^{+4}\setminus N'$ and $x\in Q$ with $|x-z|=1$ the label of $z$ has zero coordinate in $g(x)$. The colouring is proper outside $N'$.
+
+If a component of an edge-midpoint fibre has points $x_0,x_1$ separated by at least $1.95$, place the seven-point spindle of \cite[\S3.2]{plane} with its enclosing disk of radius $0.91$ centred at $x_0$. Some common translation of length below $1/64$ avoids $N'$ at every vertex by \eqref{sh:finaldensity}. The vertices remain within $0.93$ of $x_0$ and farther than one from $x_1$. A path in the component crosses the unit circle about each vertex, excluding the same two labels at all seven vertices. This contradicts the impossibility of a proper three-colouring of the spindle.
+
+Thus every such component has diameter less than $1.95$. By \cite[Lemma~14]{plane} some label $i$ has the property that each $z\in[-1900,1900]^2$ has a unit neighbour $x\in Q$ with $g_i(x)>1/2$. This label is absent throughout the smaller square off $N'$. Use the graph of \cite[Lemma~15 and Appendix~F.1]{plane}, from the linkage of de Grey \cite{deGrey} and the configuration of Heule \cite{Heule}. It has at most $100585$ vertices in a disk of radius nine and admits no proper four-colouring. Translate it in the disk of radius $1/10$ about the origin. By \eqref{sh:finaldensity} the probability of any vertex meeting $N'$ is at most $100585\cdot2^{-17}<1$. A surviving translation gives the contradiction.
+
+This proves $\mathcal E(f^0)>\epsilon$. Since $(L-13)/2-11-\log M>2^{186}$, the asserted grid bound in Theorem~\ref{sh:main} follows from \eqref{sh:depth}.
+
+\section{The finite graph}
+
+\begin{proof}[Proof of Corollary~\ref{sh:graph}]
+Apply the certificate of \cite[Proposition~11]{plane} with the new $L$. We give the parameters for clarity. Put $s=2^{13-L}$, $q_*=\lceil (L-13)/2\rceil$, $r_*=2^{-q_*}$, $u=2^{q_*-6}$. Use the $4^L$ centres of the depth-$L$ grid of $D$, taking the unordered pairs $e$ of length in $[1-2s,1+2s]$ with weights
+\[
+ w_e=\frac{s^3}{2048Mr_*},\qquad W=\sum_e w_e .
+\]
+From a point in a first cell the arc reaching a second cell has probability at most $s/4$ by the chord bound. Thus an unordered pair contributes at most $s^3/2$ to $\mathcal E$, and only selected pairs contribute. By Theorem~\ref{sh:main} any five labels on the centres give weighted agreement greater than $2\sqrt s/r_*\ge2$. For a fixed first centre the selected second cells lie in an annulus of area at most $12\pi s<48s$. Hence $W\le12/(1024r_*)$.
+
+For the simplex products $(5\,1_{i=j}-1)/4$ of \cite[Definition~1]{transfer} take one matrix with entries $2w_e/5$ in both orders of the selected pairs, zero otherwise, and constant term $W/5-1$. The local expression is weighted agreement minus one. Use $a=4W/5$ and $z=1/4$, so the gap is $a/4-z-(W/5-1)=3/4$. For the circle multiplier $\Omega_2$, \cite[Corollary~9]{plane} gives
+\[
+ \sum_e w_e\sup_{t\ge0}|\Omega_2(|e|t)-\Omega_2(t)|
+ \le 2\sqrt{2s}\,W\le 3/64
+\]
+since $\sqrt s/r_*\le\sqrt2$. Thus the Fourier inequality has margin at least $1/4-(4/5)(3/64)=17/80$. The normalised gap is $3/(4W)\ge64r_*=1/u$.
+
+Set $X=65568+u$, $h=X^{2^{23}}$ and $Z=16h$. By \cite[Theorem~2 and \S6]{transfer} we can use a single list of at most $h$ pairs of integers $(m_j,a_j)$ with $1\le m_j\le 2^h$ and $0\le a_j\le 2^h$, and one integer $1\le d\le 2^h$. Form all products $M_\beta$ taking one factor from $1,\sqrt{m_j},\sqrt{a_j},\sqrt{m_ja_j}$ at each index. Take all points
+\[
+ \left(d^{-1}\sum_\beta c_\beta M_\beta,\ d^{-1}\sum_\beta c'_\beta M_\beta\right),
+ \qquad c_\beta,c'_\beta\in[-2^h,2^h]\cap\mathbb Z .
+\]
+Identify equal points and use all exact unit pairs. In order of length and then lexicographically take the first list and denominator giving no proper five-colouring. The transfer theorem ensures success with bounds $E_2(Z)$ for the vertex count, polynomial heights and dyadic endpoint data, and $E_1(Z)$ for the degrees. Delete vertices in a fixed order whenever the remaining induced graph still fails to admit a five-colouring. The final graph is six-chromatic since deleting any one remaining vertex allows a five-colouring and restoring it takes at most one extra colour. Finally $\log X\le L$, so
+\[
+ \log Z\le4+2^{23}L<2^{212}=E_1(212).
+\]
+This gives $Z<E_2(212)$ and the claimed bounds.
+\end{proof}
+
+\subsection*{Finite interpretation}
+All the estimates for rectangular tables have an interpretation in $\mathsf{ACA}_0$ as in \cite[\S10.7 and Appendices A and E]{plane}. We specify the additional points needed here. All depths and the list of averaging radii precede the construction of the map. The tests in \eqref{sh:mark} use only finite rectangle intersections. For Lemma~\ref{sh:inverse} the multiplier calculation first applies to trigonometric polynomials. The denominator in $v$ is bounded below by $1/k$ and has a known Lipschitz bound by translating squares. Thus $v$ has explicit square-mean approximations by steps, and one may use the product Fej\'er means of \cite[Appendix~A.2]{plane}, since the averaging operators are contractions.
+
+The test in \eqref{sh:edge} is arithmetical by continuity with a modulus for step-function circle averages. An open set there of area greater than the threshold admits the stated finite witness by inner grid approximation. Each occupied leaf in Proposition~\ref{sh:cover} can likewise be detected by a rational witness, since the activity tests are strict and the intersection with the interior of the leaf is nonempty whenever the leaf meets $F$. Only finitely many such points and finitely many grids enter the proof. The estimates for translated projections apply directly to step functions and by square-mean approximation to the square averages of step functions. In \eqref{sh:kernel} the only kernel singularity on the differences used is bounded by $1/|w|$ and its integral inside a disk of radius $t$ is bounded by $2\pi t$. Together with the finite density bounds this permits truncation with an explicit error.
+
+In Lemma~\ref{sh:sampling} strict choices may be made in the interiors of the sample rectangles and perturbation disks, avoiding the finitely many equalities $|p-q|=1/1024$ between independent samples. The angular integrals on each side of this cutoff have moduli from the finite cell boundaries. For example a coordinate strip of width $t$ on a unit circle costs at most $16\sqrt t$ in length, with at most a factor two for a change by $A_z^\pm$. In \eqref{sh:auxcoll} the cutoff depends only on the angles, and the same strip bounds apply when the pole varies. The sample choices can therefore be made by rational approximation.
+
+For the auxiliary comparison use an angular mesh on which each $Sf_k(u(t))$ oscillates by less than $u_i/8$. Test the value at one endpoint with error below $u_i/8$ against $9u_i/4$. The selected arcs cover $Sf_k(u(t))\le2u_i$ and satisfy $Sf_k(u(t))<5u_i/2$. Thus the complementary pair misses length at most $15\pi u_i<128u_i$. Similarly cover the diagonal failures by arcs where $B(u(t))+C(u(t),u(t))>\xi_0/2$, at cost at most $2\xi_0$ by \eqref{sh:auxcoll}. Off these arcs two surviving centres in the same short arc at distance at least $a'$ still force $C>\xi_0$ in one order. The bound using $l(l-4a')$ is unchanged and the extra $\xi_0$ fits in the error allowance. This avoids any assumption on the size of a level set.
+
+The actual raw errors and the branch collisions of the selected samples are finite unions of arcs up to endpoints. The growth argument uses finite polygonal subdivisions, comparisons of coded reals and translated disks as in \cite[\S9.8]{plane}. The concluding graph search involves algebraic comparisons and finite colour tables only.
+
+\begin{thebibliography}{99}
+
+\bibitem{deGrey}
+Aubrey D. N. J. de Grey,
+\emph{The chromatic number of the plane is at least 5},
+\href{https://arxiv.org/abs/1804.02385v3}{arXiv:1804.02385v3}, 2018.
+
+\bibitem{Heule}
+Marijn J. H. Heule,
+\emph{Computing small unit-distance graphs with chromatic number 5},
+\href{https://arxiv.org/abs/1805.12181v1}{arXiv:1805.12181v1}, 2018.
+
+\bibitem{OpenAI}
+OpenAI,
+\emph{The Euclidean plane is not five-colorable},
+\href{https://github.com/openai/math/tree/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026}{preprint}, September 2026.
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{plane}
+\emph{A quantitative obstruction to five-colourings of the Euclidean plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.0.0/plane.pdf}{companion paper}, 2026.
+
+\bibitem{op}
+\emph{Opposite directions and simultaneous scales in the five-colour problem},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/63f6a7be463e-opposite.pdf}{companion paper}, 2026.
+
+\bibitem{transfer}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/d4cc89a5ff80-radicals.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+
+\end{document}

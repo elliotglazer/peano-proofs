@@ -1,0 +1,432 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Finite rational distance graphs]{Finite rational distance graphs from averages over integer spheres}
+
+\begin{abstract}
+For a finite family of lengths with rational squares in dimension $d\ge5$, we construct finite rational distance graphs which approximate the minimum probability of colour agreement on a periodic grid to within $1/(32u)$. The same vertices and edge distributions work for every palette and every probability distribution on the lengths. For unit distance the logarithm of the order is at most $2^{26}du+32d\lceil\log_2 d\rceil$. A lower bound $1/u$ for periodic colourings gives a simple graph of maximum degree at most $2u\lceil\log_2\max(4,k)\rceil$ which forces a positive proportion of agreements in every $k$-colouring. The construction uses a nested sequence of lattices. A rational frequency of denominator $t$ costs $O(t^{-3/2})$ on an integer sphere. We impose divisibility by larger denominators less often, making both the total error and the number of bits per refinement summable over dyadic ranges.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $d\ge5$ and let $\mathcal D$ be a nonempty finite set of positive numbers with rational squares. We use a common denominator and an integer bound
+\[
+ s=\sqrt{a_s}/b\quad(s\in\mathcal D),\qquad
+ 1\le b\le B,\qquad 1\le a_s\le B^2,
+\]
+where $a_s,b,B$ are integers. The unit-distance problem has $B=1$. A periodic grid colouring is constant on the half-open cubes of the standard grid of mesh $1/p$ and has period $T$ in each coordinate for positive integers $p,T$. Write $Y$ for a uniform point on the unit sphere. If $f$ is such a colouring let
+\[
+ p_s(f)=\Pr[f(x)=f(x+sY)]
+\]
+for $x$ uniform modulo the periods and independent of $Y$. Given a probability vector $\lambda$ on $\mathcal D$, put
+\[
+ \mu_{k,\lambda}=\inf_{f:\mathbb R^d\to[k]}
+                    \sum_{s\in\mathcal D}\lambda_s p_s(f),
+\]
+taking the infimum over periodic grid colourings. For a probability distribution $w$ on the unordered edges of a finite graph write $m_k(w)$ for the minimum weight of monochromatic edges over its $k$-colourings. Logarithms are to base two.
+
+\begin{theorem}\label{is:main}
+For every integer $u\ge1$ put
+\[
+ L=2^{26}u+32\lceil\log d\rceil+2\lceil\log B\rceil .
+\]
+There is a set $W\subset\mathbb Q^d$ of at most $2^{dL}$ points with absolute numerators and a common coordinate denominator all at most $2^L$. For each $s\in\mathcal D$ there is a rational probability distribution $w_s$ on the pairs in $W$ at distance $s$. Simultaneously for all $k\ge1$ and all $\lambda$,
+\begin{equation}\label{is:mainineq}
+ m_k\Big(\sum_s\lambda_s w_s\Big)
+ \le \mu_{k,\lambda}
+ \le m_k\Big(\sum_s\lambda_s w_s\Big)+\frac1{32u}.
+\end{equation}
+Each $w_s$ has a common denominator at most $2^{(2^{20}u+2)dL}$.
+
+If $\mu_{k,\lambda}\ge1/u$, some simple graph on $W$ with edge lengths in the support of $\lambda$ has maximum degree at most $2u\lceil\log\max(4,k)\rceil$ and forces more than a proportion $1/(16u)$ of its edges to be monochromatic in every $k$-colouring. There is also a subset of $W$ whose induced $\mathcal D$-distance graph has chromatic number exactly $k+1$.
+\end{theorem}
+
+James Davies \cite[Theorem~1.1 and \S\S4--7]{Davies} proved equality of the ordinary and measurable chromatic numbers for these lengths in dimensions at least four, with a rational-point conclusion from dimension five on. His Theorems~5.2 and~6.3 transfer Fourier inequalities to lattices. A key device in his proof is to make proximity to a nonzero rational point of small denominator exceptional among the terms of an average. We use this principle with the entire $d$-dimensional integer sphere. Our refinement uses the size of the multiplier at each rational point and assigns a separate frequency of lattice refinement to each range of denominators.
+
+Benjamin Przybocki \cite[\S1 and Appendix~A]{Prz} used finite averages over rotations and translates of grids in constructing a six-chromatic graph in the plane. The comparison with periodic grids and the use of a matching distribution below follow \cite[\S\S7--8]{LR}. Its Theorem~1 gives a double exponential bound for unit distance in every dimension $d\ge2$. Here we obtain singly exponential order and linear dependence of the coordinate bit bound on $u$ in the rational range of Davies's theorem. The estimates apply to every character of the additive group generated by the construction. The argument can compare all ordered pairs of labels simultaneously, as shown in Section~\ref{is:graph}.
+
+\section{Integer spheres}
+
+Use $e(x)=\exp(2\pi\mathrm i x)$ and $\Omega_d(t)=\mathbb E e(tY_1)$. For $R>0$ such that $R^2$ is an integer, set
+\[
+ S_R(\alpha)=\sum_{n\in\mathbb Z^d:\,|n|^2=R^2}e(\alpha\cdot n),
+ \qquad N_R=S_R(0),
+ \qquad P=2^{160}d^5u^2.
+\]
+Here $|x|$ is Euclidean length. Compare the integer sphere to the rounded multiplier
+\[
+ H_R(\alpha)=\mathbb E e(\alpha\cdot\lfloor RY+V\rfloor),
+ \qquad V\text{ uniform on }[0,1)^d,
+\]
+with independent $Y,V$. The floor is coordinatewise. We use the common denominator of a rational vector $z$, namely the least positive $t$ with $tz\in\mathbb Z^d$.
+
+\begin{lemma}\label{is:shell}
+Suppose $R\ge P^6$. Then $N_R\ge 2^{53}u^4$. At most one rational vector $z$ of denominator $t\le P$ satisfies
+\begin{equation}\label{is:close}
+                  \|\alpha-z\|_\infty\le P^2/R.
+\end{equation}
+For every $\alpha\in\mathbb R^d$ we have
+\begin{equation}\label{is:bound}
+ \left|S_R(\alpha)/N_R-H_R(\alpha)\right|
+ \le \frac1{1024u}+
+ \begin{cases}
+  180t^{-3/2}&\text{if such a $z$ exists with $t>1$},\\
+  0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Two distinct candidate vectors differ by at least $P^{-2}$ in some coordinate. We prove the estimate by isolating the contribution from this single possible centre.
+
+\smallskip
+\noindent\emph{Gaussian expansion.}
+For coprime $a,q$ with $q\ge1$ put
+\[
+ g_q(a,m)=q^{-1}\sum_{r\bmod q} e((ar^2+mr)/q),
+ \qquad
+ F(\theta,x)=\sum_{n\in\mathbb Z}e^{-\pi n^2/R^2}
+                                      e(\theta n^2+xn).
+\]
+For $q=1$ take $a=0$. Squaring the absolute value of the finite sum and grouping by the difference $h$ of the two variables leaves only terms with $q\mid2h$. Thus $|g_q|\le\sqrt{2/q}$, and $|g_q|=q^{-1/2}$ for odd $q$. Orthogonality gives
+\begin{equation}\label{is:circle}
+ e^{-\pi}S_R(\alpha)=
+ \int_{\mathbb R/\mathbb Z}e(-R^2\theta)\prod_{j=1}^d F(\theta,\alpha_j)\,d\theta.
+\end{equation}
+If $\theta=a/q+\beta$, $h=R^2\beta$ and $w=1-2\mathrm i h$, then
+\begin{equation}\label{is:poisson}
+ F(\theta,x)=R w^{-1/2}
+   \sum_{m\in\mathbb Z}g_q(a,m)
+                 \exp\big(-\pi R^2(m/q-x)^2/w\big).
+\end{equation}
+The branch is positive at $h=0$. Indeed periodize $\exp(-\pi w y^2/R^2)e(xy)$ with period $q$ and take its Fourier series at each residue. Its coefficient at $m$ is the Gaussian integral $R(q\sqrt w)^{-1}\exp(-\pi R^2(m/q-x)^2/w)$. This integral follows by differentiating in the frequency and integrating by parts, with the zero-frequency value obtained by differentiating in $h$ from $0$. Both series converge absolutely. For the Fourier identity one may take the arithmetic means of the partial sums, whose kernels on the unit circle are $n^{-1}|\sum_{j=0}^{n-1}e(jx)|^2$. They have integral one and mass tending to zero outside each neighbourhood of zero by the geometric sum formula.
+
+Take $U=\lfloor R\rfloor$. Partition the circle among the reduced $a/q$ with $1\le q\le U$ so that the piece assigned to $a/q$ contains $|\beta|<1/(2qU)$ and is contained in $|\beta|\le1/(qU)$. The inner arcs are disjoint by spacing. The outer arcs cover by applying the pigeonhole principle to the $U+1$ points $j\theta$ modulo one for $0\le j\le U$. Assign the inner arcs first and any ties in a fixed order.
+
+On these pieces $q|w|/R\le q/R+2R/U\le5$. Even with half the real exponent in the Gaussian, we have
+\[
+ \sum_m\exp\left(-\frac{\pi R^2(m/q-x)^2}{2|w|^2}\right)
+                   \le 2+\sqrt2 q|w|/R\le10
+\]
+by comparison with the integral on the two sides of the maximum. Thus after multiplication of \eqref{is:circle} by $R^{2-d}$ and change to $h$, the absolute sum in the integrand is bounded by
+\begin{equation}\label{is:arc}
+                    16^d q^{-d/2}|1-2\mathrm i h|^{-d/2}.
+\end{equation}
+This bound allows the other half of the Gaussian exponent to be used separately.
+
+\smallskip
+\noindent\emph{Isolation of the centre.}
+Write
+\begin{align*}
+ \mathfrak S_R(z)
+   &=\sum_{q:\,qz\in\mathbb Z^d}
+      \sum_{a\bmod q}^{*} e(-R^2a/q)\prod_{j=1}^d g_q(a,qz_j),\\
+ J(\eta)&=\int_{\mathbb R}e(-h)(1-2\mathrm i h)^{-d/2}
+                 \exp(-\pi|\eta|^2/(1-2\mathrm i h))\,dh,
+\end{align*}
+where the star restricts to units. Both expressions converge absolutely. If $z$ exists as in \eqref{is:close}, then
+\begin{equation}\label{is:central}
+ \left|e^{-\pi}R^{2-d}S_R(\alpha)
+       -\mathfrak S_R(z)J(R(\alpha-z))\right|
+              \le 2^{10d}P^{2-d/2}.
+\end{equation}
+If there is no such $z$, use zero in place of the product.
+
+To verify this, the integral of the last factor of \eqref{is:arc} is at most $4$ and its tail on $|h|>P$ at most $2P^{1-d/2}$. The sum of $q^{1-d/2}$ is at most $3$ and its tail for $q>P$ at most $2P^{2-d/2}$. Discarding $q>P$ and $|h|>P$ thus costs at most $14\cdot16^d P^{2-d/2}$. The remaining intervals $|h|\le P$ are entirely inside their assigned pieces since $R\ge P^6$. Each term in the product expansion with $m/q$ other than the candidate vector is at distance greater than $P^2/R$ in some coordinate. As $|w|\le3P$, the reserved half of its Gaussian contributes at most
+\[
+                 \exp(-\pi P^2/18)\le P^{2-d/2}.
+\]
+Their total cost is at most $12\cdot16^d P^{2-d/2}$. The remaining term has $m=qz$, and completing the truncated sum and integral costs at most the first tail bound again. This proves \eqref{is:central}.
+
+The integral has the value
+\begin{equation}\label{is:integral}
+ J(\eta)=c_d\Omega_d(|\eta|),
+ \qquad c_d=e^{-\pi}\frac d2\operatorname{vol}\{x:|x|\le1\}
+                 \ge d^{-d/2}.
+\end{equation}
+Indeed insert a factor $\exp(-\pi h^2/H^2)$, use the Gaussian integral in $d$ variables and integrate in $h$ first. This gives
+\[
+ \int_{\mathbb R^d} e^{-\pi |x|^2}e(\eta\cdot x)
+                H\exp\big(-\pi H^2(|x|^2-1)^2\big)\,dx .
+\]
+In polar coordinates with variable $v=|x|^2$, the last kernel has mass tending to one at $v=1$ as $H\to\infty$. The other factors after angular averaging are continuous there and bounded on $[0,\infty)$. This proves the formula, using absolute convergence in $h$ to remove the cutoff. The ball contains the cube of side $2/\sqrt d$, giving the stated lower bound.
+
+\smallskip
+\noindent\emph{The arithmetic factor.}
+We have
+\begin{equation}\label{is:series}
+ \mathfrak S_R(0)>1/10,\qquad
+ |\mathfrak S_R(z)|\le18 t^{-3/2}\quad(t\ge2).
+\end{equation}
+For the first inequality split the series into an odd factor and a power-of-two factor by the Chinese remainder theorem. Indeed the reduced characters at coprime moduli multiply to the reduced characters at their product, and the sum over residues in $g_q(a,0)$ splits accordingly. The factors are real by conjugation. In the odd factor the total absolute contribution beyond $q=1$ is bounded by
+\[
+ \sum_{\substack{q\ge3\\q\ {\rm odd}}} q^{-3/2}
+               \le\tfrac12\int_2^\infty v^{-3/2}\,dv=1/\sqrt2
+\]
+by convexity. In the other factor $q=2$ contributes zero. The remaining absolute sum is at most
+$\sum_{\ell\ge2}2^{-3(\ell-1)/2}=1/(2^{3/2}-1)$.
+The product of the two lower bounds exceeds $1/10$. For the second inequality only multiples $q=jt$ occur. The sum is at most
+\[
+ \sum_{j\ge1}jt(2/(jt))^{d/2}
+   \le 2^{5/2}t^{-3/2}\sum_{j\ge1}j^{-3/2}<18t^{-3/2},
+\]
+since $jt\ge2$.
+
+Dividing the error in \eqref{is:central} by $c_d$ costs at most
+\[
+      2^{10d}d^{d/2}P^{2-d/2}
+          =2^{320-70d}d^{10-2d}u^{4-d}\le 2^{-30}/u .
+\]
+Consequently $N_R\ge c_d R^{d-2}/16\ge2^{53}u^4$, using $R\ge P^6$. Also $S_R(\alpha)/N_R$ differs from
+\[
+ \frac{\mathfrak S_R(z)}{\mathfrak S_R(0)}\,\Omega_d(R|\alpha-z|)
+\]
+by at most $32\cdot2^{-30}/u$, with the convention of zero if there is no candidate. To see the error bound, multiply the difference by $\mathfrak S_R(0)$ and use $|S_R(\alpha)|\le N_R$ in the error at zero.
+
+\smallskip
+\noindent\emph{Rounding.}
+If the candidate $z$ is integral we may subtract it from $\alpha$ in $H_R(\alpha)$. Rounding each coordinate then changes the spherical average by at most $2\pi dP^2/R$, and $\mathfrak S_R(z)=\mathfrak S_R(0)$. In all other cases every integer vector $m$ satisfies $R|\alpha-m|>P^2$. The identity
+\begin{equation}\label{is:tent}
+ H_R(\alpha)=\sum_{m\in\mathbb Z^d}
+   \left(\prod_{j=1}^d
+    \left(\frac{\sin(\pi(\alpha_j-m_j))}{\pi(\alpha_j-m_j)}\right)^2\right)
+                   \Omega_d(R|\alpha-m|)
+\end{equation}
+has nonnegative weights summing to one, with continuous values in the quotients. In one variable the expectation over the rounding shift is the piecewise linear interpolation of $n\mapsto e(\alpha n)$. Multiply it by $e(-\alpha x)$ to obtain a periodic function. Its Fourier coefficients at $-m$ are the displayed squares, by integrating the tent function $(1-|x|)_+$ against $e((m-\alpha)x)$. The series converges absolutely, and evaluation at zero gives the normalization. Taking products and averaging over $Y$ proves the identity.
+
+For $r>0$ one has $|\Omega_d(r)|\le2d/r$. In fact the density of $Y_1$ is proportional to $(1-x^2)^{(d-3)/2}$ on $[-1,1]$, as follows by slicing the sphere. Its maximum is at most $d$, since the unnormalized function is at least $1/2$ for $|x|\le1/d$. The variation is at most $2d$, so integration by parts suffices. Thus the absolute value of \eqref{is:tent} here is at most $2d/P^2$. Combining these estimates with \eqref{is:series} proves \eqref{is:bound}.
+\end{proof}
+
+\section{The sequence of lattices}
+
+A fixed cutoff for the denominators in Lemma~\ref{is:shell} would lead to a high cost at each change of scale. Instead the larger denominators can be allowed to recur more often. Write
+\[
+ M=2^{20}u,\qquad X_\ell=2^\ell,\qquad
+ H_\ell=2^{\lfloor5\ell/4\rfloor},
+ \qquad C_\ell=\operatorname{lcm}(1,\ldots,X_\ell).
+\]
+
+Use the $M$ grid denominators
+\begin{equation}\label{is:chain}
+        D_1=b P^6,\qquad
+        D_{j+1}=D_j\prod_{\ell\ge1:\,H_\ell\mid j} C_\ell
+                  \qquad(1\le j<M).
+\end{equation}
+Only finitely many factors occur. We have
+\begin{equation}\label{is:bits}
+       \log D_M\le\log b+6\log P+48M .
+\end{equation}
+Indeed $C_\ell\mid C_{\ell-1}\binom{2n}{n}$ with $n=2^{\ell-1}$ and $C_0=1$. For each prime its largest power at most $2n$ can exceed the previous power by at most one prime factor. If it increases, the new power contributes one in the factorial valuation of the binomial coefficient, and the other summands are nonnegative. Thus $\log C_\ell\le2X_\ell$ by summation. Even using $4X_\ell$, the total growth is at most $8M\sum_{\ell\ge1}2^{-\ell/4}<48M$.
+
+For each $s\in\mathcal D$ take $j$ uniform on $\{1,\ldots,M\}$, put $R=sD_j$, and compare two laws on $\Gamma=D_M^{-1}\mathbb Z^d$,
+\begin{equation}\label{is:laws}
+ \begin{aligned}
+  \pi_s&:\quad n/D_j\quad(n\text{ uniform on }|n|=R,\ n\in\mathbb Z^d),\\
+  \rho_s&:\quad\lfloor RY+V\rfloor/D_j .
+ \end{aligned}
+\end{equation}
+Our hypotheses ensure $R^2\in\mathbb Z$ and $R\ge P^6$. The first law is symmetric and supported at exact distance $s$.
+
+\begin{proposition}\label{is:char}
+Every character $\chi$ of $\Gamma$ satisfies
+\[
+  |\mathbb E_{\pi_s}\chi-\mathbb E_{\rho_s}\chi|
+                  <1/(128u)\qquad(s\in\mathcal D).
+\]
+The laws are fixed before the choice of the character.
+\end{proposition}
+
+\begin{proof}
+There is $\xi\in\mathbb R^d$ with $\chi(x)=e(\xi\cdot x)$ on $\Gamma$, by taking arguments on a lattice basis. This includes restrictions of arbitrary additive characters of $\mathbb R^d$. Apply Lemma~\ref{is:shell} with $\alpha=\xi/D_j$. A nonintegral candidate $z_j$ of denominator $t_j$ has
+\[
+           \|\xi-D_jz_j\|_\infty\le P^2/s,\qquad 2\le t_j\le P.
+\]
+For any fixed $\ell\ge1$ such candidates with $t_j\le X_\ell$ occur at most $H_\ell$ times. Otherwise two of their indices $j<j'$ differ by at least $H_\ell$. The interval $[j,j')$ then contains a multiple of $H_\ell$, so that $D_{j'}z_{j'}\in D_j\mathbb Z^d$. The distance from $D_j z_j$ to this lattice in the maximum norm is at least $D_j/P>2P^2/s$, a contradiction.
+
+Group the candidates by $X_\ell/2<t_j\le X_\ell$. The mean of the right side of \eqref{is:bound} is at most
+\[
+ \frac1{1024u}+\frac{512}{M}\sum_{\ell\ge1} H_\ell X_\ell^{-3/2}
+   \le\frac1{1024u}+\frac{512}{M}\sum_{\ell\ge1}2^{-\ell/4}
+   <\frac1{128u}.
+\]
+\end{proof}
+
+\section{From characters to finite graphs}\label{is:graph}
+
+We give the comparison for the joint distribution of ordered labels. For a colouring $c$ of a finite set and a symmetric probability measure on ordered pairs let $P(c)$ be the $k$ by $k$ matrix of probabilities of their labels. The analogous matrix for the periodic test at length $s$ is denoted by $P_s(f)$. The trace is the probability of agreement. Write $\|A\|_*$ for the sum of the singular values of $A$.
+
+\begin{proposition}\label{is:graphlemma}
+For this proposition let $d\ge2$ and let $\Gamma$ be an additive subgroup of $\mathbb R^d$ with a finite $\mathbb Z$-basis. Use a finite distribution of pairs $(O,D)$, with $O$ orthogonal, $D$ a positive integer and $OD^{-1}\mathbb Z^d\subset\Gamma$. Use the same distribution for every length $s$ in a nonempty finite $\mathcal D$. Let $\rho_s$ be the law of
+\[
+                 O\lfloor sDY+V\rfloor/D
+\]
+and $\pi_s$ a symmetric probability of finite support in $\Gamma$ at distance $s$. Assume the character comparison of Proposition~\ref{is:char} and
+\[
+       \sup_w\pi_s(w)\le 1/(2r),\qquad
+       r=2^{52}u^4,\qquad \zeta=1/(256r).
+\]
+Let $T$ be a positive integer with $T\ge128du\max\mathcal D$. Suppose $\varnothing\ne W\subset\Gamma$ is finite and
+\begin{equation}\label{is:boundary}
+ \Pr[X+w\notin W]\le\zeta\qquad(X\text{ uniform on }W)
+\end{equation}
+for all exact steps in the supports and all $w=OI/D$ with $I\in\{0,\ldots,TD-1\}^d$ for the grid choices.
+
+For each $s$ normalize the symmetric matrix $A_s(x,y)=\pi_s(y-x)$ on $W\times W$ to a probability, and write $P^W_s(c)$ for its matrix of ordered labels. For every $c:W\to[k]$ there is a distribution of periodic grid colourings $f$ with
+\begin{equation}\label{is:trace}
+         \|P^W_s(c)-\mathbb E P_s(f)\|_*<1/(32u)
+                         \qquad(s\in\mathcal D).
+\end{equation}
+The unordered probabilities satisfy \eqref{is:mainineq} and the two graph conclusions of Theorem~\ref{is:main} on $W$, without any restriction on the arithmetic of the lengths.
+\end{proposition}
+
+\begin{proof}
+Put $m=|W|$. With $e_i$ the standard basis vectors use
+\[
+ K(w)=m^{-1}\sum_{x,x+w\in W} e_{c(x)}e_{c(x+w)}^t .
+\]
+On all the tests in the two laws this has an expansion
+\[
+            K(w)=\sum_\chi\overline{\chi(w)}\,B_\chi,\qquad
+ B_\chi\succeq0,\qquad \sum_\chi\operatorname{tr}B_\chi=1.
+\]
+Indeed reduce basis coordinates modulo an integer greater than twice the largest absolute coordinate of a test or a difference of points of $W$. This preserves all equalities and inequalities between differences and tests. Extend $v(x)=m^{-1/2}e_{c(x)}$ by zero on the finite torus and use the unitary Fourier transform. The matrices $B_\chi=\widehat v(\chi)\widehat v(\chi)^*$ have the asserted properties by orthogonality. In particular,
+\begin{equation}\label{is:kcomp}
+       \|\mathbb E_{\pi_s}K-\mathbb E_{\rho_s}K\|_*<1/(128u).
+\end{equation}
+
+Choose $(O,D)$ and independently $X$ uniform on $W$. Give index $I$ of the table of mesh $1/D$ and period $T$ the colour $c(X+OI/D)$ if defined, and any fixed colour otherwise. The rounded second index for the periodic test is $I+\lfloor sDY+V\rfloor$ modulo $TD$, with $I$ uniform. The probability of wrapping is at most
+\[
+            s\,\mathbb E\|Y\|_1/T\le1/(128u)
+\]
+by the signs and means of the rounded coordinates. For an unwrapped pair, fix all choices except $X$. Both endpoints are present except with probability at most $2\zeta$ by \eqref{is:boundary}. Their contribution with both present is entrywise bounded by $K(w)$ at the corresponding rounded step, since translating $X$ to the first point is injective. Both the omitted mass of $K(w)$ and the remaining table mass are at most $2\zeta$. An elementary matrix of mass one has trace norm one, so the cost on these pairs is at most $4\zeta$ and on wrapped pairs at most two.
+
+The unnormalized exact average $\mathbb E_{\pi_s}K$ has mass $q_s=m^{-1}\sum_{x,y}A_s(x,y)\in[1-\zeta,1]$ by \eqref{is:boundary}. Normalization therefore costs at most $\zeta$. Together with \eqref{is:kcomp} this gives \eqref{is:trace}, since $3/(128u)+5\zeta<1/(32u)$. This estimate also holds with the unnormalized exact average. Taking traces, then averaging in $s$, proves the right inequality of \eqref{is:mainineq}. For the other inequality, rotate $W$ uniformly and translate it uniformly modulo the periods of any fixed table. Each ordered pair of length $s$ has exactly the table's ordered label law $P_s(f)$. Thus some colouring attains at most the expected weighted agreement.
+
+For the simple graph conclusion use $A=\sum_s\lambda_s A_s$ with no normalization. It has zero diagonal, row sums at most one, mean row sum at least $1-\zeta$ and entries at most $1/(2r)$. If $\mu_{k,\lambda}\ge1/u$, the unnormalized trace comparison gives
+\[
+               m^{-1}\sum_{x,y} A(x,y)1_{c(x)=c(y)}
+                 >\frac{31}{32u}>\frac{123}{128u}.
+\]
+Also $k\le u$. Indeed, with cell diameter less than $\min\mathcal D$ and period greater than $2\max\mathcal D$, the two test points always occupy distinct cells modulo the periods, and independent labels give expected cost $1/k$. These are precisely the numerical hypotheses of the matching argument of \cite[\S8.1]{LR}, with its $s$ there equal to $r$ here. That argument uses only the matrix and these bounds. The union of $2u\lceil\log\max(4,k)\rceil$ matchings in its support, counting each edge just once, can be chosen to have more than a proportion $1/(16u)$ of monochromatic edges for every colouring. Finally add all pairs of distances in $\mathcal D$ and pass to a minimal induced subgraph of chromatic number greater than $k$. Deleting a vertex and giving it one new label on reinsertion proves equality with $k+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{is:main}]
+Use \eqref{is:laws} in Proposition~\ref{is:graphlemma}, with $O$ the identity and $D=D_j$. Every sphere is uniform on at least $2r$ points by Lemma~\ref{is:shell}. Take
+\[
+    T=128duB,\qquad A=dTD_M/\zeta=2^{67}d^2u^5 B D_M,\qquad
+    W=D_M^{-1}\{-A,\ldots,A\}^d.
+\]
+Every shift in \eqref{is:boundary} has maximum norm at most $T$, giving a loss at most $dTD_M/(2A+1)\le\zeta$. By \eqref{is:bits},
+\[
+ \log(2A+1)
+    \le 1029+32\log d+17\log u+2\log B+48\cdot 2^{20}u
+    \le L .
+\]
+This proves the asserted vertex and coordinate bounds. In particular a coordinate $h/D_M$ has defining polynomial $D_M X-h$ of height at most $2^L$, and $[-2^L,2^L]$ isolates its only root.
+
+For each $s$ the entries of $A_s$ have common denominator dividing $M\prod_{j=1}^M N_{sD_j}$. Each factor $N_{sD_j}$ is at most $(2BD_M+1)^d\le2^{dL}$. After clearing denominators, the total of the entries is at most $|W|M\prod_j N_{sD_j}$ by the row bound. This total is a common denominator for the probabilities $w_s(\{x,y\})=2A_s(x,y)/(|W|q_s)$ and gives the claimed estimate.
+\end{proof}
+
+The trace norm in \eqref{is:trace} also controls any cost matrix of operator norm at most one. Thus for any real matrices $C_s$ and any $\lambda$, the minimum of
+$\sum_s\lambda_s\operatorname{tr}(C_s^t P_s^W(c))$ differs from the corresponding infimum on periodic grids by at most $(32u)^{-1}\sum_s\lambda_s\|C_s\|_{\rm op}$. The direction from a table to the finite graph again follows by one common rotation and translation.
+
+\section{Labelled certificates and finite computation}
+
+Here is one form of the input for the simple graph conclusion. It keeps the labels in all local tests, as in \cite[Theorem~2.2]{Davies} and \cite[\S9]{LR}. For unit distance the normalized simplex certificates of \cite[Proposition~5]{RG} also give $\mu_{k,\lambda}\ge1/u$ whenever their normalized gap is at least $1/u$.
+
+\begin{corollary}\label{is:cert}
+Let $d\ge2$, $k,u\ge1$ be integers, let $\mathcal D$ be any nonempty finite set of positive lengths and let $\lambda$ be a probability on it. Let $U_q\subset\mathbb R^d$ be finitely many finite configurations. For $x,y\in U_q$ take real $k$ by $k$ matrices $S^q_{xy}$ with $S^q_{yx}=(S^q_{xy})^t$. Suppose that for every $q$ and every labelling $c:U_q\to[k]$,
+\begin{equation}\label{is:local}
+             -\sum_{x,y\in U_q}(S^q_{xy})_{c(x)c(y)}\le A_q .
+\end{equation}
+Use a real symmetric $D_0$, a scalar $a>0$ and
+\[
+ F(t)=D_0+a\sum_s\lambda_s\Omega_d(st) I_k
+            -\sum_{q,x,y}\Omega_d(|x-y|t) S^q_{xy}.
+\]
+Suppose $F(t)$ is positive semidefinite on $\{\sum z_i=0\}$ for all $t>0$ and that
+\begin{equation}\label{is:zero}
+ m^t F(0)m-\sum_i(D_0)_{ii}m_i-\sum_q A_q\ge a/u
+             \qquad(m_i\ge0,\ \textstyle\sum_i m_i=1).
+\end{equation}
+Then $\mu_{k,\lambda}\ge1/u$. Under the dimension and rationality assumptions of Theorem~\ref{is:main}, both its graph conclusions hold.
+\end{corollary}
+
+\begin{proof}
+For a periodic grid colouring $f$ put $v(x)=e_{f(x)}$. Apply \eqref{is:local} to the labels of a uniformly translated and rotated copy of each $U_q$ in the table. Use normalized Fourier coefficients on the period torus. Translation pairs equal frequencies and averaging over rotations gives the factor $\Omega_d(|x-y|\,|\xi|/T)$ at index $\xi\in\mathbb Z^d$. Consequently
+\[
+ \sum_{\xi}\widehat v(\xi)^* F(|\xi|/T)\widehat v(\xi)
+  \le \sum_i(D_0)_{ii}m_i+a\sum_s\lambda_s p_s(f)+\sum_q A_q,
+       \qquad m=\widehat v(0).
+\]
+The Fourier manipulations follow by approximating $v$ in mean square by the product of the arithmetic-mean kernels used in \eqref{is:poisson}. For a translation by $h$ the squared error from $v$ is at most $2p\|h\|_1$ by counting cell crossings. This gives convergence and the sums of paired coefficients converge absolutely by Cauchy--Schwarz. The nonzero coefficients have coordinate sum zero, while $m$ is a probability vector. Dropping the nonzero terms and applying \eqref{is:zero} proves the claim.
+\end{proof}
+
+For algebraic sites, algebraic lengths and rational coefficients and length weights the finite local tests are literal enumerations. Condition \eqref{is:zero} can be checked one support at a time. At an interior minimum on a face the partial derivatives on its support agree. The derivative equations with the simplex and support conditions are linear, and the objective is constant among their solutions since its derivative along a joining segment is affine and zero at both ends. Thus rational linear feasibility and one value per feasible support suffice.
+
+One may supply a finite proof of the radial condition by interval enclosures. For example, in dimensions $d\ge4$ use $|\Omega_d(t)|\le2d/t$ on the tail and $|\Omega_d'(t)|\le 2\pi$ on a bounded interval. In dimension three use $\Omega_3(t)=\sin(2\pi t)/(2\pi t)$. In dimension two use $|\Omega_2(t)|\le4/\sqrt t$ for $t\ge1$. Indeed put $a=1/\sqrt t$ and exclude angular distance at most $a$ from $0,\pi$ on the circle. This costs $2a/\pi$ in normalized length. On the four remaining pieces split at the extrema of the sine, integrate the exponential by parts with divisor $-2\pi\mathrm i t\sin\theta$. Each unnormalized integral has absolute value at most $2/(2\pi t\sin a)$ by monotonicity of the reciprocal, and $\sin a\ge2a/\pi$.
+
+At the mesh points the Taylor expansion of the cosine has the usual factorial remainder and the even moments of $Y_1$ satisfy
+\[
+       \mathbb E Y_1^{2j+2}
+         =\frac{2j+1}{d+2j}\mathbb E Y_1^{2j},
+\]
+by integration of the one-coordinate density. A uniform entry error $\epsilon$ in a symmetric matrix costs at most $k\epsilon I_k$ in the semidefinite test. If the left side of \eqref{is:zero} exceeds $a/u$ throughout the simplex, increasing $D_0$ by a sufficiently small rational multiple of $I_k$ preserves \eqref{is:zero} and gives a uniform positive margin on the zero-sum space. The loss in \eqref{is:zero} is at most that multiple. Refinement then terminates, including at zero by continuity and at infinity by the tail estimate. From a strictly positive gap one can always choose $u$ leaving such slack.
+
+All finite graphs are obtained by bounded arithmetic enumeration. For the maximum degree conclusion one can search the edge subsets, testing all labellings, and for the induced conclusion delete vertices while the chromatic number stays above $k$. This assertion concerns size, with no comparable claim on running time. The estimates also give an argument in $\mathrm{ACA}_0$ with $d,u,k$ and the finite data as variables. To detail its analytic scope, \eqref{is:circle} and \eqref{is:poisson} use Gaussian series with integral tail bounds, uniformly on each of finitely many assigned pieces. Formula \eqref{is:central} gives summable majorants for the completed series and integral. For \eqref{is:integral} one can first truncate $h$ by the same bounds. In the radial variable, separate $|v-1|\le\epsilon$ from its complement, using a derivative bound on $[1/2,3/2]$ from the displayed density and $|\Omega'_d|\le 2\pi$, and the Gaussian tail outside. The radial density before the last kernel is bounded by a constant times $v^{d/2-1}\exp(-\pi v)$.
+
+For the averages over rotations one may take a random orthonormal frame by successively choosing uniform unit vectors in the orthogonal complements. Orthogonal invariance makes the image of every fixed unit vector uniform. Equivalently apply Gram--Schmidt to independent standard Gaussian columns. For a column conditioned on the preceding ones the probability of residual length below $\epsilon$ is at most $2\epsilon$, by projection onto any one unit normal. Truncating large coordinates and small residuals therefore leaves bounded continuous calculations with explicit error control. After translation averaging the correlations of a grid are continuous in displacement by the same crossing estimate as in Corollary~\ref{is:cert}. These constructions use coded integrals and elementary finite-dimensional linear algebra. The graph implication needs only characters of finite groups, with the matching calculation in \cite[\S8.1]{LR} applied to one finite matrix. No selection of a limiting colouring is involved.
+
+\begin{thebibliography}{99}
+
+\bibitem{Davies}
+James Davies,
+\emph{Measurable obstructions for unmeasurable colourings},
+\href{https://arxiv.org/abs/2610.12301v1}{arXiv:2610.12301v1}, 2026.
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{RG}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/d4cc89a5ff80-radicals.pdf}{companion paper}, 2026.
+
+\bibitem{LR}
+\emph{Reflection parity and the size of finite unit-distance graphs},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/c6021bdfed44-reflection.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+\end{document}

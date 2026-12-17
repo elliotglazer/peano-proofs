@@ -1,0 +1,300 @@
+\section{Multilinear forms and their biases}\label{hg:14}
+
+The phase and comparison arguments in Sections~\ref{hg:14}--\ref{hg:22}
+develop the approach of \cite[Chapters~14--22]{H}. We supply the
+mathematical arguments and their numerical interfaces. In particular
+we give a triangular finite-list argument for common factors. This
+allows the inverse argument to keep one countable coefficient table
+throughout the induction step.
+
+Let $R=\Z/Q\Z$, $Q\ge1$. Inputs to a multilinear form are free
+$R$-modules of finite or countable rank. For a nonempty set of slots,
+a proper product uses multilinear factors on the parts of a partition
+into at least two nonempty parts. The rank is the least number of such
+products in a sum giving the form, or infinity if none exists.
+Bipartitions suffice by grouping. In one slot only zero has finite
+rank. A bound on rank holds exactly when it holds on every finite box
+of coefficients. Indeed use the finite lists of bipartitions, then
+the compact finite-alphabet tables of the corresponding factors.
+Finite feasibility of coefficient equations gives a full solution by
+successively choosing the first still extendible entry.
+
+Use $e(t)=\exp(2\pi\mathrm i t)$, and on finite inputs put
+\[
+ \operatorname{bias}(T)=\E_x e\big(T(x_1,\ldots,x_m)/Q\big)
+\]
+with the inputs independent uniform. Averaging in one slot tests
+whether the resulting homomorphism vanishes. Thus bias is nonnegative
+and cannot decrease on a linear pullback in any one slot. On countable
+inputs take the infimum over finite coordinate boxes, equivalently
+the decreasing limit on any exhaustion. The pullback rule continues
+to hold, by applying it on each finite box. A sum of forms has bias
+at least the product of their biases, by using independent inputs and
+then restricting to the diagonal in each slot. A proper product has
+bias at least $Q^{-1}$, since one side of a bipartition vanishes
+with probability at least $Q^{-1}$ by averaging one of its inputs,
+and otherwise averaging a slot on the other side gives a nonnegative
+answer. Rank at most $u$ therefore gives bias at least $Q^{-u}$.
+
+\begin{theorem}\label{hg:14.1}
+For $m\ge1$, $Q\ge1$ and rational $\delta>0$, bias at least $\delta$
+on $m$ slots implies rank bounded in terms of $m,Q,\delta$ alone,
+including for countable inputs.
+\end{theorem}
+
+\subsection{Eliminating extra tables}
+
+First work over $k=\Z/p\Z$ for a prime $p$. The following convention
+will let us use only number induction on finite lists. With a
+given coefficient table as parameter, a table expression is a finite
+circuit on the coordinate indices using entries of that table at
+specified indices, substitutions of constants and finite scalar
+tables. We allow finite sums and products. Thus coefficients of
+contractions at fixed finitely supported vectors, and contractions of
+any such expression, are again table expressions. An array of
+coefficients specifies a form by multilinear extension. Products on
+disjoint slots have the expected coefficient array.
+
+If a table expression $T$ has finite rank, it has a proper expansion
+all of whose factors are contractions of $T$ itself, with scalar
+multipliers permitted. Here a contraction fixes all slots outside a
+given block. To see this, start with any finite expansion and process
+each proper block $J$ in decreasing size. Collect the terms with $J$
+as one block as
+\[
+ \sum_i f_i(x_J)c_i(x_{J^c})
+\]
+using an independent sublist of the original complementary products
+as the $c_i$. Evaluate the complementary slots at as many points as
+there are $c_i$, with invertible evaluation matrix. Such points exist
+since the evaluation rows span the full space by independence. A
+term outside the collection either splits $J$, giving a proper product
+on $J$ after evaluation, or has a block strictly containing $J$,
+already converted and hence giving a contraction of $T$ on $J$
+times a scalar. Solving for $f_i$ introduces only contractions and
+factors on smaller blocks, with the unchanged complementary products.
+There are no split terms at size one. This proves the assertion. The
+argument applies to a finite collection of tables at once, and an
+ordinary expansion in fixed basis indices suffices for all the pinned
+vectors.
+
+For clarity about uniformity, the preceding elementary finite
+eliminations can start with the single table of a given finite
+expansion chosen by the coefficient equations. Every intermediate
+factor is coded by a finite expression over the given data and that
+one table. Existence of the final expression over $T$ alone follows,
+and can be tested by equality on all coefficients. Thus the next
+application requires no retained auxiliary table.
+
+For each nonempty slot set $J$, write $L_J$ for the linear space
+of forms of finite rank there. In a finite calculation choose lists
+of representatives independent modulo $L_J$, one list per $J$,
+initially empty if desired. Any finite collection of forms can be
+expanded into linear combinations of products over partitions,
+using such lists extended while keeping the earlier representatives.
+For a single form on $J$ we may use the one-block partition. To
+expand, process the needed blocks in decreasing size. Extend each
+list by an independent sublist of the required factors modulo $L_J$
+and express all remainders of finite rank by the preceding paragraph.
+The introduced blocks still to be processed are strictly smaller.
+Independence here is an arithmetic test over the input table,
+because finite rank is an existential bound on the ranks of all finite
+boxes. The representatives, coefficients and decompositions used in
+this procedure need only numbers coding table expressions.
+
+The resulting partition products of representatives are linearly
+independent. In a relation take a block $J$ of maximum size occurring,
+fix the arguments off $J$ and reduce modulo $L_J$. Every term missing
+the block splits it. Independence leaves a relation on the remaining
+slots for the coefficient of each representative on $J$.
+Induction there, with scalars on the empty complement, gives zero
+coefficients throughout. In particular expansion coordinates are
+unchanged by further list extensions. For a partition $\pi$ with at
+least two parts, the coefficients using exactly $\pi$ form a tensor
+on those parts, indexed in each part by its representative list.
+If the original form has rank at most $u$, this tensor has rank
+at most $u$. Indeed also expand the factors of a witness of rank
+at most $u$, extending the lists. Only bipartitions refined by $\pi$
+contribute, and each gives a product of the two coefficient tensors
+on its sides. Restrict back to the old indices. To retain the exact
+number $u$ here one can use an additional compact table of witness
+factors in this calculation, without requiring its construction from
+contractions.
+
+\begin{lemma}\label{hg:14.2}
+Let $\Lambda$ be a linear family of forms on $I$, $|I|\ge2$, of
+rank at most $u$. In the numerical application these are given by
+a number-indexed list of table expressions over a common parameter.
+There are finitely many fixed forms $B_j$ on proper nonempty subsets
+$J_j$ of $I$ such that every member is of the form
+\[
+ \sum_j B_j(x_{J_j})\,D_j(x_{I\setminus J_j}).
+\]
+The $D_j$ may vary with the member.
+\end{lemma}
+
+\begin{proof}
+Suppose no such finite list suffices. Start with empty representative
+lists. At each step choose a member not expressible as above using
+the earlier representatives and expand it, extending the lists. This
+test of expressibility only requires solvability of a linear system
+on every finite coefficient box. Every chosen member has a nonzero
+term on a proper partition using entirely new representatives.
+Indeed there is no one-block term by the rank hypothesis, and if each
+term had an earlier factor we could collect them by that factor.
+
+Repeat sufficiently many times to obtain $N$ steps exhibiting the
+same partition $\pi$, with $b=|\pi|\ge2$. At each such step keep
+one indicated nonzero term and denote the member by $T_i$ in time
+order. In each slot of the $\pi$ coefficient tensor keep only the
+$N$ labels so selected. The resulting $b$-linear form $F_i$ uses
+indices at most $i$ and its coefficient of $\prod_{j=1}^b x_{j,i}$
+is nonzero. On independent uniform inputs reveal these columns in
+order. Conditional on all earlier columns, the probability of
+$F_i\ne0$ is at least $(1-1/p)^b$. Indeed the polynomial in the
+new column is affine in each variable with full product coefficient
+nonzero. Induct on the number of variables, requiring the leading
+coefficient in the last variable to be nonzero.
+
+Every linear combination of the $F_i$ has rank at most $u$ by
+applying the coefficient observation to the same combination of the
+$T_i$. Averaging also over independent uniform $\lambda_i\in k$ gives
+\[
+ p^{-u}\le
+ \E_\lambda\operatorname{bias}\Big(\sum_i\lambda_i F_i\Big)
+ =\Prob_x(\forall i,\ F_i(x)=0)
+ \le\big(1-(1-1/p)^b\big)^N .
+\]
+Choose $N$ making this impossible for every $2\le b\le |I|$, and use
+at most $N$ times the number of partitions in the construction.
+This proves the lemma with only finite lists.
+\end{proof}
+\subsection{The inverse and the set of biases}
+
+\begin{proof}[Proof of Theorem~\ref{hg:14.1}]
+We first prove the numerical assertion on finite boxes over a prime
+field by induction on $m$, for all rational $0<\delta\le1$ at once.
+For $m=1$ positive bias forces zero. In the induction step consider
+a countable table $T$ of bias at least $\delta$. We first show it
+has some finite rank.
+
+On any finite box a proportion at least $\delta/2$ of first-slot
+vectors have slices of bias at least $\delta/2$, by averaging.
+These slices have rank bounded by the preceding induction case,
+say by $u_0$. A set $A$ of density $\theta\ge\delta/2$ in a finite
+$k$-space has $A+A-A-A$ containing a subspace of bounded codimension.
+Indeed take the common kernel of the characters with normalized
+Fourier coefficient of $\ind_A$ of modulus at least $\theta^{3/2}/2$.
+By character orthogonality at most $4/\theta^2$ characters qualify.
+In the normalized convolution counting the four-term representations
+the Fourier coefficients are the fourth powers of the moduli.
+On this kernel the trivial term gives $\theta^4$ and the small
+terms together have absolute value at most $\theta^4/4$ by the
+same orthogonality. Thus on a subspace cut out by a bounded number
+of linear equations all slices have rank at most $4u_0$.
+
+Pad those equations by zeros to a common number and take their
+coefficient tables consistent on all finite boxes, by compactness.
+Indeed any finite set of requirements is met by restriction from one
+larger box. Each first input satisfying the equations has all its
+slice boxes of rank at most $4u_0$. For $m=2$ all these slices are
+zero, giving finite rank. Otherwise apply Lemma~\ref{hg:14.2} to the
+actual slices from this subspace. Choose the decomposition there
+linearly in the first input, for instance by choosing it on a basis
+of the subspace. Such a basis can be obtained by taking a maximal
+independent list of images of the standard vectors under the equations
+and subtracting their linear combinations from the remaining vectors.
+Simultaneous choices of decompositions for this countable basis are
+linear equations with finite feasibility, since each basis vector
+admits one. Extending by zero on the finite dimensional complement
+gives a proper expansion on these slices. The complement contributes
+finitely many products with linear first factor. This proves
+finiteness on the countable table, hence the existence of a finite
+contraction expression over $T$ alone.
+
+To obtain uniformity, suppose the ranks on finite boxes of bias at
+least $\delta$ were unbounded. Construct in each slot growing lists
+of vectors, permitted to be dependent. At each stage retain a finite
+table of values on the lists realizable by such finite examples of
+arbitrarily large rank. First extend the lists by at least one vector
+per slot so their lengths grow. Schedule all proposed proper formulas
+whose factors are contractions at list indices with field scalar
+multipliers. For example use the first untested formula of code at
+most the stage number whose required indices are present, if any.
+In each sufficiently large rank example append a vector per slot
+witnessing failure of the scheduled formula. This is possible since
+the number of products is fixed before choosing the example.
+Among the finitely many possible extended tables one still has
+realizations of unbounded rank. Choose the first such table. Its
+restriction records the failure, which persists at every later stage.
+Each formula is eventually tested since it has finitely many earlier
+codes.
+
+The resulting table on countable free inputs has bias at least
+$\delta$, since every finite box is a linear pullback. Its contraction
+expression from the first part expands by multilinearity into one
+of the scheduled formulas, a contradiction. This construction uses
+only a fixed arithmetic test of unboundedness on finite data.
+The table is given by the first admissible extensions through each
+finite length. The induction on $m$ proves an assertion solely about
+finite forms. In particular its step did not require induction on a
+hierarchy of predicates on infinite tables. The uniform bound on
+finite forms also gives the countable bound by finite feasibility.
+
+Over $\Z/p^a\Z$ restrict one input to multiples of $p^{a-1}$.
+The reduction modulo $p$ has bias at least $\delta$. Lift its bounded
+proper expression coefficientwise in the factors, obtaining $B$ of
+rank at most some $u$. Then $T-B$ has bias at least
+$\delta(p^a)^{-u}$ and is $p$ times a form modulo $p^{a-1}$ with
+this same bias, by uniform reduction of the inputs. Induct on $a$,
+lifting and multiplying a factor by $p$ in the resulting expression.
+For general $Q$ combine the prime powers by the Chinese remainder
+identity. Their primitive characters can be rescaled by units and
+the bias is the product of their biases, each at most one. The
+one-element ring needs no terms. This completes the proof.
+\end{proof}
+
+\begin{lemma}\label{hg:14.3}
+All biases above belong to a single arithmetically presented countable
+subset of $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+First take $R=\Z/p^a\Z$. Express the reduction of a coefficient
+table modulo $p$ in finite representative lists independent modulo
+proper products as above, now allowing the full block. Lift these
+representatives coefficientwise, subtract the lifted expansion and
+divide by $p$. Continue through the powers, keeping the existing
+representatives and extending the lists at each step. All expressions
+are finite circuits in the original coefficients, since the required
+lifts and divisions are finite scalar tables. This gives an expression
+as a polynomial on finitely many lifted forms, on their various
+nonempty slot sets.
+
+On independent uniform input vectors in increasing finite boxes the
+values of all these distinct lifted forms converge jointly in law
+to independent uniforms on $R$. To check a nontrivial character
+choose an inclusion-maximal slot set $J$ with a nonzero coefficient.
+Every other contributing slot set misses a member of $J$. Apply
+Cauchy--Schwarz successively in the complementary variables to
+duplicate each variable of $J$ once, cancelling factors independent
+of that variable. Explicitly each step bounds the squared absolute
+mean by the mean with the phase replaced by its difference on two
+independent values of that variable. This bounds the $2^{|J|}$-th
+power of the absolute character mean by the bias of the combination
+on $J$, since the final arguments are independent uniform
+differences. Divide the coefficients of this combination by their
+largest common power of $p$, reducing the modulus accordingly. Its
+reduction modulo $p$ has infinite rank by independence, so has zero
+limiting bias by Theorem~\ref{hg:14.1}. Restriction in one input to
+the corresponding multiples of $p$ bounds the original bias by this
+vanishing bias. Character inversion proves the claim.
+
+The desired bias is therefore an average of a fixed character of
+a polynomial in finitely many independent residues. Enumerate the
+finite codes for these averages and their finite products to allow
+general $Q$. One may take the real parts clipped to $[0,1]$ for
+irrelevant codes. The values are arithmetic reals, for instance by
+the convergent elementary series for roots of unity. This gives a
+covering sequence independent of the original tables.
+\end{proof}

@@ -1,0 +1,189 @@
+\section{A finite phase bound on separated size intervals}\label{pa:window}
+
+For each $S$ in the power set of a finite ground set $V$, consider
+\begin{equation}\label{pa:product}
+    F(S)=\prod_{I\subseteq S,\ |I|\le d} z_I,\qquad
+           z_I\in\C,\quad |z_I|\le1 .
+\end{equation}
+The constant $z_\varnothing=F(\varnothing)$ is allowed. We call
+this a product of degree at most $d$, and a phase when all
+$|z_I|=1$. All the $z_I$ may be
+deterministic. In particular one need not assume that their joint
+law is dissociated.
+
+\begin{theorem}\label{pa:finite}
+Let $d,L\ge1$, $0<\epsilon<1$, and choose integers
+\[
+ R\ge 32/\epsilon,\quad J\ge R^{3d+1},\quad t_1\ge1,\qquad
+                    t_{i+1}\ge4R^2 t_i \quad (1\le i<J).
+\]
+On $|V|\ge4Lt_J$ sites choose $i$ uniformly in $[J]$, then $k$
+uniformly in the integer interval $[t_i,2t_i]$, and $S$ uniformly
+among the $Lk$-subsets. For every product \eqref{pa:product},
+\begin{equation}\label{pa:disc}
+   \big|\E F(S)-2^{-d} F(\varnothing)\big|
+                       \le 1-2^{-d}+\epsilon .
+\end{equation}
+In particular if $F(\varnothing)=1$ then
+$\Rea\E F(S)\ge\lambda_d-\epsilon$.
+\end{theorem}
+
+We first give the estimate for copying a small sample inside
+a larger one.
+
+\begin{lemma}\label{pa:variance}
+For $1\le a\le u\le |V|$ choose a uniform $u$-subset $U$ of $V$,
+then a uniform $a$-subset $A$ of $U$. For any complex function $f$
+on the $a$-subsets,
+\[
+ \E\big|\E[f(A)\mid U]-\E f(A)\big|^2
+                 \le\frac au \E|f(A)-\E f(A)|^2.
+\]
+\end{lemma}
+\begin{proof}
+Use the uniform inner products at each size. Let $T_s$ take a
+function on the $s$-subsets to its average inside each
+$(s+1)$-subset. Its adjoint averages over supersets. With
+$n=|V|$ and $1\le s<n$ we have
+\[
+ T_s^*T_s=(1-b)I+bT_{s-1}T_{s-1}^*,\qquad
+             b=\frac{s(n-s+1)}{(s+1)(n-s)} .
+\]
+Indeed off the diagonal only a single exchange is possible, with
+probabilities $1/((s+1)(n-s))$ and $1/(s(n-s+1))$ respectively.
+The rows sum to one. Both operators preserve the mean. On the
+mean-zero subspaces $T_0$ has norm zero, and induction gives
+$\|T_s\|^2\le s/(s+1)$ there. For a centered unit vector take the
+quadratic form of the identity, bounding only the final term by
+$b(s-1)/s$ using the adjoint norm. The result is at most
+$1-b/s\le s/(s+1)$, also when $1-b<0$. Successive uniform deletions
+give a uniform subset, so the product of the squared norm bounds
+is $a/u$. Apply this to the centered function.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:finite}]
+For $L>1$ first choose a uniform ordered list of $4t_J$ disjoint
+$L$-sets and evaluate $F$ on unions of these blocks. Group the
+factors supported on the list by the set of blocks they meet.
+The induced product still has degree at most $d$ and the same
+constant. For a uniform $k$-subset of blocks the union is uniform
+of size $Lk$ after randomizing the list. Thus the case $L=1$
+suffices, by averaging the disk bound.
+
+Now use $L=1$ and first take all factors of modulus one. Denote by $b_i$ the expectation of $F(A)$
+for a uniform size in $[t_i,2t_i]$ and a uniform subset of that
+size. For $i<j$, take the sizes $a,h$ in the two intervals
+independently and choose disjoint $A,H$ uniformly at these sizes.
+We claim
+\begin{equation}\label{pa:coupling}
+ \big|\E F(A\cup H)\overline{F(A)} - b_j\overline{b_i}\big|
+                                    \le 2/R .
+\end{equation}
+Indeed at fixed sizes, given the union, $A$ is uniform in it.
+Write $m_s$ for the mean of $F$ on the $s$-subsets. By
+Lemma~\ref{pa:variance} and Cauchy--Schwarz the product mean
+differs from $m_{a+h}\overline{m_a}$ by at most
+$\sqrt{a/(a+h)}\le 1/R$. For each fixed $a$, averaging $m_{a+h}$
+over $h$ differs from $b_j$ by at most $2a/(t_j+1)\le1/R$ by
+translation of the interval. This proves \eqref{pa:coupling}.
+
+Put $\delta=16/R$. We prove by induction on $m\ge0$ that for
+any phase of degree at most $m$, on any nonempty list of these
+separated intervals with ground set of size at least four times
+its largest left endpoint, at most $R^{3m}$ indices violate
+\begin{equation}\label{pa:good}
+           |b_i-c F(\varnothing)|\le1-c+\delta,\qquad c=2^{-m}.
+\end{equation}
+For $m=0$ there is no violation. Suppose $m\ge1$ and there are
+more than $R^{3m}$ violations. Partition $[-1,1]^2$ into $R^2$
+squares of side $2/R$, assigning boundary points consistently.
+Some square contains more than $R^{3m-2}$ violating means.
+Take their last index $j$ and a list $D$ of $R^{3m-2}$ earlier
+ones in that square. Thus $|b_i-b_j|\le3/R$ for $i\in D$.
+
+Choose $H$ according to interval $j$. For each fixed $H$ take
+on $V\setminus H$ the phase
+\[
+          G_H(A)=F(A\cup H)\overline{F(A)} .
+\]
+The remaining factors meet $H$, so grouping by their intersection
+with $V\setminus H$ gives degree at most $m-1$. Its constant is
+$F(H)\overline{F(\varnothing)}$. There are at least $2t_j$
+sites left, enough for the entire sublist $D$. Write $b_i(G_H)$
+for its means there. We have, with $i$ uniform on $D$,
+\begin{equation}\label{pa:lower}
+ \Rea\E_i\big[b_i(G_H)-2c F(H)\overline{F(\varnothing)}\big]
+     \le
+ \begin{cases}
+  0 & (m=1),\\
+  1-2c+\delta+2/R & (m\ge2).
+ \end{cases}
+\end{equation}
+In the first case $G_H$ is constant. In the second, the preceding
+degree has at most $R^{3(m-1)}$ exceptions, a fraction at most
+$1/R$. Each can cost at most two beyond the asserted disk
+radius, by $|b_i(G_H)|\le1$. The exceptional indices are allowed
+to depend on $H$.
+
+Average \eqref{pa:lower} over $H$. By \eqref{pa:coupling} and
+the diameter of the square, the left side differs by at most
+$5/R$ from
+\[
+    |b_j|^2-2c\,\Rea\big(b_j\overline{F(\varnothing)}\big)
+      =|b_j-cF(\varnothing)|^2-c^2 .
+\]
+As $j$ violates \eqref{pa:good}, this expression is greater than
+$1-2c+2(1-c)\delta$. For $m=1$ this is greater than $5/R$.
+For $m\ge2$ we have $2(1-c)\ge3/2$ and
+$\delta/2>7/R$, again a contradiction. This proves the induction.
+At $m=d$ the fraction of exceptions in the full list is at most
+$1/R$. The average lies in the stated disk by
+$\delta+2/R\le\epsilon$.
+
+To include the disk factors, the expression inside the modulus
+in \eqref{pa:disc} is affine $A+Bz$ in each individual factor
+$z$. Its modulus attains a maximum on the circle by aligning $Bz$
+with $A$ when $AB\ne0$, and otherwise any unit value suffices.
+Apply this one coordinate at a time.
+
+Here are details for the elementary arithmetic bound. One may
+use just a finite rational circle mesh. If there are $p$ factors,
+take $q=\lceil16p/\epsilon\rceil$ and the two signs of
+\[
+    \frac{q^2-r^2+2\mathrm iqr}{q^2+r^2},
+                          \qquad -q\le r\le q .
+\]
+Every unit number is within $2/q$ of this list. Indeed after
+choosing the sign with nonnegative real part, the parameter
+$y/(1+x)$ for $x+\mathrm i y$ belongs to $[-1,1]$ and the
+parameterization has chord distance at most twice the parameter
+difference by direct squaring. As $|B|\le2$, choosing a best
+mesh point in every step loses at most $4p/q$ in all.
+The total error is at most $18/R+4p/q\le\epsilon$.
+For rational data the alignment comparison needs only square
+roots of nonnegative rationals, tested by squaring, and the
+mesh choices themselves use just rational ordering of squared
+moduli. General disk data follow by uniform approximation,
+since changing each factor by $\alpha$ within the disk costs
+at most $2p\alpha$ by telescoping.
+
+In the phase induction use the fixed initial ground set size
+$n$ and the single denominator $D=((2q^2)!)^p$. At every step
+the new factors group disjoint lists of the initial ones and
+discard the rest. Thus the product of their reduced common
+denominators divides $D$, and this can be required in the
+induction assertion itself. All subset means and interval tests
+are finite sums of bounded rationals, with table lengths and
+denominators bounded by elementary functions. For example the
+choice counts at fixed sizes divide $n!$ for subset sampling
+and interval lengths are at most $n$. In the variance proof
+one can avoid any supremum by bounding the adjoint on $f$ with
+Cauchy--Schwarz applied to
+$\langle T_{s-1}^* f,g\rangle=\langle f,T_{s-1}g\rangle$
+at $g=T_{s-1}^*f$. Test centered functions of modulus at most
+two, with denominators dividing $D(n!)^{2n+2-s}$ at step $s$.
+An adjoint averaging consumes at most one factor $n!$, and
+the initial centering and up to $n$ forward averages fit these
+bounds. Thus all inductions can be made with bounded numerical
+tables for the finite rational statement.
+\end{proof}

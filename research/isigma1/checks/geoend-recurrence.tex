@@ -1,0 +1,85 @@
+% clock.tex, replace lines 117--151.
+Partition the slots into $B_0$ colors, with one
+letter per color. Different colors may use the
+same letter. With commuting letters the coefficient
+on a \emph{specified} set of slots depends only
+on its count vector $\nu$. In a product the number
+of choices giving the subcounts $\rho,\nu-\rho$
+is $\binom\nu\rho=\prod_c\binom{\nu_c}{\rho_c}$.
+The coefficient $E_\rho$ is a word of length
+$|\rho|$, and $(E^{-1})_\rho=(-1)^{|\rho|}E_\rho$
+by reversing the order and negating each letter.
+
+Write $F(u)$ for the upper factor at threshold
+$u$ and $\pi_{u,h}$ for retention of blocks with
+displacement at least $hu$. Since
+$E^{-1}F(u)$ has all its positive degrees below
+this cut, for $|\nu|>0$
+\[
+ F(u)_\nu=-\pi_{u,|\nu|}
+   \sum_{\substack{0<|\rho|\\\rho\le\nu}}
+       \binom\nu\rho(-1)^{|\rho|}E_\rho F(u)_{\nu-\rho}.
+\]
+Let $J_0$ be the number of cells and $\lambda$
+the target count vector, with $r=|\lambda|>0$.
+Put $D_1=\prod_c(1+\lambda_c)$ so
+$r+1\le D_1\le(r+1)^{B_0}$. The instructions
+below operate on vectors and require only letter
+applications and linear combinations with integer
+coefficients allowed to depend on the output cell.
+\begin{enumerate}
+\item For each starting cell $C$ retain only that
+component of the given input. For $\nu\le\lambda$
+in order of increasing degree store the vector
+resulting from $F(u)_\nu$ on this input. At degree
+zero use the input itself. In the recurrence apply
+$E_\rho$ to a stored vector and use a single sum
+whose rows outside $t(C')\ge t(C)+|\nu|u$ have
+coefficient zero. Sum over $C$. There are at most
+$D_1^2$ pairs per starting cell, each using at
+most $r$ letter operations and tables of length
+$J_0$ for its coefficients.
+\item For $W=F(u)^{-1}$ store its successive
+outputs on the given vector $x$ starting with
+$W_0x=x$. At $\nu\ne0$ use
+\[
+              W_\nu x=-\sum_{0<|\rho|,\ \rho\le\nu}
+                     \binom\nu\rho F(u)_\rho(W_{\nu-\rho}x).
+\]
+For each pair make a fresh copy of the first
+construction on the stored input $W_{\nu-\rho}x$.
+There are at most $D_1^2$ calls. The circuits
+giving these stored inputs are shared, so their
+instructions are not replicated inside the calls.
+\item For $u<v$ refinement gives
+$F(u)=F(v)F_{[u,v)}$. Use
+$W_{[u,v)}=F(u)^{-1}F(v)$, with at most $D_1$
+pairs of calls and the displayed binomial
+multiplicities.
+\end{enumerate}
+The size including edges and coefficient tables
+is polynomial in $J_0 D_1$. In the first recurrence
+a jump by $h=|\rho|$ uses $h+O(1)$ edges and
+weight at most $h\log(2r)$, with weight the
+logarithm of the larger of one and the largest
+absolute edge coefficient. In the second, one
+such jump uses the first construction at degree
+$h$, and one more edge of weight at most
+$h\log(2r)$. The jumps along a path sum to the
+output degree in each recurrence. The degrees
+of the two calls in the last step sum to $r$.
+Thus each path has length $O(r)$ and weight
+$O(r\log(2r))$.
+
+Record the full count at every node, adding
+the input count of a call to all its internal
+counts. A letter adds one in its own color.
+All inputs of each sum have the same count,
+including edges with a zero coefficient in
+some or all rows. These assertions are bounded
+checks on the finite instructions, with paths
+of length at most the number of nodes. The
+resulting circuit is prescribed without choosing
+a group. The number of formal paths used to
+prove its identities in the two groups may
+be much larger than the size of the circuit.

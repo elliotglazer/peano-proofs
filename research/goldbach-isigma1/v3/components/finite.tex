@@ -1,0 +1,61 @@
+\section{Two prime tables}\label{tg:cover}
+
+\begin{lemma}\label{tg:finite}
+Every odd integer from $7$ to $2^{32}-1$ is a sum of three primes.
+This finite assertion has a proof in $\IS$.
+\end{lemma}
+\begin{proof}
+Write $X=2^{32}-1$, $B=10^6$. The first table supplies all even
+sums from $4$ through $B$. Each prime in a much sparser second
+list then supplies an interval of odd sums. The point is that
+successive intervals meet or are adjacent among the odd integers.
+
+For even $h>0$ and $Y\ge 1$ form one bit for every $i$ from zero
+through $\lfloor(Y-1)/h\rfloor$. Initially set all bits except
+bit zero. For each odd integer $3\le d\le\lfloor\sqrt Y\rfloor$
+with $(d,h)=1$, put
+\[
+ b=\lceil(d^2-1)/h\rceil,\qquad
+ i_0=b+\bigl((-h^{-1}-b)\bmod d\bigr)
+\]
+using the inverse modulo $d$. Clear bits $i_0,i_0+d,\ldots$
+through the end. A bit is cleared in this loop precisely when
+$1+hi$ has a divisor $d$ in the indicated list with $d^2\le1+hi$.
+Every odd composite has such a divisor, since its least prime
+factor is coprime to $h$. Thus the final bits are the primality
+indicators for $1+hi$.
+
+Here is the closed calculation. Bit zero is the least significant
+bit and a shift by $j$ moves bit $i$ to $i+j$.
+\begin{enumerate}
+\item With $(h,Y)=(2,B)$ let $A$ be the integer given by the
+resulting bits. Set $D=2^{500000}-4$. For each set bit $j$ of $A$
+in increasing order clear in $D$ the bits set in $2^j A$.
+Stop at zero. There are $500000$ bits in the table, $78497$ set.
+The loop reaches zero at shift number $98$, for $2j+1=523$.
+\item With $(h,Y)=(30030,X-4)$ take the list consisting of $3$
+and then $1+hi$ at the set bits in increasing order. There are
+$143023$ bits, $35252$ set. The first and last primes after $3$
+are $120121$ and $4294950661$. The maximum gap in the list is
+$990990$ and $X$ exceeds the last entry by $16634$.
+\end{enumerate}
+
+A position $k$ initially set in $D$ represents $2k+2$. Clearing
+it exhibits $2k+2=(2j+1)+(2(k-j)+1)$ with both terms prime.
+This handles $6$ through $B$ among the even numbers. Add $4=2+2$.
+Each prime $q$ in the second list therefore covers the odd numbers
+in $[q+4,q+B]$. The first such interval starts at $7$. Since
+$990990+2\le B$, no odd number is skipped between intervals,
+and the last interval reaches at least $X$.
+
+These instructions involve only bounded loops on integers. For
+example the first loop over the set bits can instead run through
+all positions with $D$ unchanged at an unset bit or after reaching
+zero. A bit may be read by division by a power of two and taking
+the remainder modulo two. The sieve invariant, the meaning of
+the remaining bits of $D$ and the covered initial interval all
+use bounded induction with these operations. Each displayed
+numerical output can be proved by evaluating the indicated
+primitive recursive calculation on numerals.
+\end{proof}
+

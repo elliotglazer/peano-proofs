@@ -1,0 +1,64 @@
+% ---- finite ----
+\section{An elementary cover of the finite range}\label{tg:cover}
+
+\begin{lemma}\label{tg:finite}
+Every odd integer from $7$ through $2^{26}-1$ is a sum of three
+primes. This finite assertion has a proof in $\IS$.
+\end{lemma}
+\begin{proof}
+Set $X=2^{26}-1$, $W=7560$, $B=16W=120960$, $H=120120$.
+Bit $j$ of $P$ records primality of $2j+1$, $0\le j<4096$.
+Start at $2^{4096}-2$ and for odd $3\le d\le89$ clear positions
+$(d^2-1)/2+kd$ for $k\ge0$ within the word. This removes exactly
+the odd composites by their least factors, since $91^2>8191$.
+Let $M$ be the product of the $1027$ indicated primes.
+
+Use bitwise unions and zero-based bit positions. The union of
+$P$ shifted left by $(p-1)/2$ for the $39$ odd primes $p\le173$
+contains bits $2$ through $3779$. Bit $j$ gives the even sum
+$2j+2$. Include $4=2+2$. To extend these sums, read the following
+hexadecimal integer one bit at a time from its least significant
+end, starting at the bottom right.
+{\small
+\begin{verbatim}
+cc32500e54d5888067ac0001824822826c08502590118824406cf09004024501
+20c6070118c421c0096cc22da845201f84308021402220959294d04d1068c0a0
+43800c0481416502a38a41c1f1801500482920640065a400443b4c4329192048
+3404886aca4802c6821a200000eae820c43210a00624c9005440806e85488c89
+405022221194e04861da3cb1a50a8a43070630016382aa1a9022c8841db2804c
+011c48150c0c02740858005bf118340c868a00b2b88521400e0001520a045d28
+0400a832080a3488500481060d448251e84d2194200c14448431b98415600474
+d1486e320babff43280300c9d62d04842f3ca01a832aa145c008b980b2550e0c
+88218808560c52200ce7830342bc8048d6462ac38b98901d204423888f34841b
+44c48d525f0500836ec688526f34c649150edcb011b8b5602c0b4609a89448d0
+7609a0a2ba9288b10c733698a019407b21a80a32cb5c63b1223117e567b922d4
+3481019a242864491de714d5234c0635905a5850b9c039d0f94d6855a883215a
+a9a09659882312cf55b7
+\end{verbatim}
+}
+In each row scan the specified positive offsets $a$ increasingly,
+consuming one bit per offset. Skip zeros. In rows $1\le i\le15$
+use $a\le463$ coprime to $W$, starting each row with the
+empty union. At a one retain $iW-a$ and adjoin $P$ shifted
+right by $(a+1)/2$. Stop when bits $0$ through $3779$ are set. This covers the
+even sums through $B$, since bit $k-1$ gives
+$iW+2k=(iW-a)+(2k+a)$ for $1\le k\le3780$.
+Next in rows $1\le i\le558$ use $a\le103$ coprime to $H$.
+At the first one retain $iH+a$ and stop that row.
+
+Here are the integer evaluations. Every row finishes within its
+list. The two scans consume $1321$ and $1831$ bits and retain
+$526$ and $558$ entries. The $34$ in the first row have their
+prime bits set in $P$. The other $1050$ lie in $(8191,X]$ and
+their product has gcd one with $M$. Thus every entry is prime,
+since $\lfloor\sqrt X\rfloor=8191$ and the entries are odd.
+These are closed bounded calculations in $\IS$, using
+shifts and bit tests by powers of two, products below
+$2^{26\cdot1050}$ and Euclidean division. No assertion about
+skipped candidates is required.
+
+Prepend $3$ to the second list. Successive gaps are at most
+$H+102\le B-2$, and $X=558H+81903$ leaves a final difference
+in $[4,B]$. Translating the even interval $[4,B]$ by these primes
+therefore covers every required odd integer.
+\end{proof}

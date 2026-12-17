@@ -1,0 +1,730 @@
+% ===== preamble.tex =====
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.20in,textheight=8.91in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deep}{HTML}{16344E}
+\definecolor{accent}{HTML}{126658}
+\definecolor{soft}{HTML}{516170}
+\usepackage[unicode,colorlinks,linkcolor=deep,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{bookmarksdepth=2,pdftitle={Fermat's Last Theorem in Peano arithmetic},pdfsubject={A reduction to an explicit radical estimate and a bounded sentence},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{soft}Fermat's Last Theorem}
+\fancyhead[R]{\small\color{soft}Peano arithmetic}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\parindent}{1.4em}
+\setcounter{tocdepth}{1}
+\linespread{1.038}
+\setlength{\parskip}{0.11em plus 0.07em minus 0.03em}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\num}[1]{\overline{#1}}
+\newcommand{\FLT}{\mathsf{FLT}}
+\newcommand{\BoxedF}{\mathsf{Box}}
+\newcommand{\Rmax}{\mathsf{Max}}
+\newcommand{\Rprod}{\mathsf{Prod}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\tow}{tow}
+\newcommand{\OpenAIPaper}[2]{\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1}{\emph{#2}}}
+\newcommand{\AlpogePath}[2]{\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/#1}{#2}}
+
+\begin{document}
+
+% ===== front.tex =====
+\title[Fermat's Last Theorem in Peano arithmetic]
+{Fermat's Last Theorem in Peano arithmetic}
+\begin{abstract}
+We reduce the provability of Fermat's Last Theorem in first-order
+Peano arithmetic to one explicit radical estimate in that theory
+and an ordinary theorem on rational numbers. The estimate is the
+case of exponent three halves in the companion arithmetic proof of the
+\emph{abc} inequality. It leaves a single bounded sentence, with
+standard numerical bounds on both the exponent and the bases.
+We use Wiles's theorem to prove that a specified finite expansion
+of this sentence has a Peano arithmetic derivation. This use of
+the published theorem is external to the derivation. We give the
+reduction, the expansion rule and the descents for exponents
+three and four.
+\end{abstract}
+\maketitle
+
+\section{The distinction between a bound and a closed bound}
+\label{int:question}
+
+Fermat's Last Theorem and the assertion that Peano arithmetic
+proves it are different mathematical statements. This distinction
+matters even after one has proved that all possible primitive
+counterexamples have bounded height. A bound obtained under an
+existential quantifier inside the theory could be nonstandard in a
+model of the theory. A fixed expression built from numerals by
+addition, multiplication and exponentiation has a standard value
+in every such model. That difference lets us use the classical
+theorem on just one finite set.
+
+Write $\PA$ for first-order Peano arithmetic. We use the
+definitional notation $x^0=1$, $x^{n+1}=x^n x$, explained
+in Section~\ref{nt:codes}. Let $\FLT$ denote the sentence
+\begin{equation}\label{int:sentence}
+ \forall n,x,y,z\quad
+ \big( n\ge3\ \wedge\ x,y,z\ge1
+       \ \longrightarrow\ x^n+y^n\ne z^n\big).
+\end{equation}
+We abbreviate conjunctions of bounds in this way throughout.
+
+\begin{theorem}\label{int:main}
+There is a proof of $\FLT$ in $\PA$.
+\end{theorem}
+
+Here are the two substantive inputs to the argument. We separate
+the mathematical assertions they supply.
+\begin{enumerate}
+\item The companion paper \cite{ABCpa} gives a proof \emph{in
+$\PA$} of an explicit estimate for coprime positive triples
+$a+b=c$. Section~\ref{bd:section} gives the precise numerical
+instance used here.
+\item For an \emph{ordinary} odd prime $p\ge5$, Wiles
+\cite[pp.~447--448, Theorem~0.5]{Wiles} rules out a zero sum of
+three $p$th powers of nonzero rationals. See also Taylor and Wiles
+\cite{TaylorWiles}. We apply this result to standard integers.
+\end{enumerate}
+Only the first input has to give a derivation in the number
+theory under consideration. For the second we use an elementary
+syntactic fact. If a finite box of \emph{standard} numbers
+contains no counterexample to a fixed primitive recursive test,
+one gets a proof of the box assertion by expanding the bounded
+quantifiers and evaluating the closed tests. We spell out this
+expansion in Section~\ref{ex:section}. The correctness argument
+does not require running a search through the box. Its dimensions
+make such a search quite impractical.
+
+The proof has one unbounded exponent variable throughout the
+arithmetic reduction. A separate proof for each ordinary
+exponent would not suffice. Nor do we invoke a formalization
+of the modularity argument inside $\PA$. The output here is a
+paper proof of derivability, with no claim about the feasibility
+of writing out its formal proof tree.
+
+\subsection*{Relation to the two arithmetic approaches}
+
+OpenAI's manuscript on Beal's conjecture \cite{Beal} bounds the
+powered values explicitly when at least two exponents are
+at least four. In the equal-exponent case, cancellation of a
+common divisor preserves the equation. This makes it possible
+to use a much weaker height bound. We take it from the arithmetic
+treatment of the three-marked line \cite{ABCpa}, which follows the
+explicit construction of \cite[Appendix~A]{Vojta}. The cubic
+descent below follows the elementary part of \cite{Beal}.
+
+A second approach to rational $abc$ is recorded in the
+project~11 development of \cite{Alpoge}. Its numerical statement
+uses a multiplicative constant. We give the separate reduction
+for that shape of bound as well. The strength of the final bound
+affects the size of the finite expansion. For derivability, its
+status as a closed numerical bound is enough. The theorem uses
+the companion argument for its arithmetic input. No verification
+claim about a computer proof is required.
+
+% ===== notation.tex =====
+\section{Arithmetic conventions}\label{nt:codes}
+
+The basic language has $0$, successor, addition and multiplication,
+with equality. We write $1=S0$, $\num b=S^b0$ for an ordinary
+natural number $b$, and
+\[
+           u\le v\quad\Longleftrightarrow\quad
+                  \exists w\ (u+w=v).
+\]
+All inductions in the arithmetic part are on number formulas,
+with parameters. We recall enough coding to justify the finite
+lists, prime tests and powers in those formulas. Compare
+\cite[\S2]{PeERH}.
+
+\subsection{Number lists and recursion}
+
+Addition and multiplication with the usual successor equations
+give the semiring identities by induction. For example, induction
+on the second argument gives $0+x=x$ and $Sx+y=S(x+y)$, hence
+commutativity of addition. The recursive equations for products
+give both distributive laws and commutativity in the same way,
+and induction on the last factor gives associativity. Additive
+cancellation follows from injectivity of successor. Induction on
+one of two numbers, separating zero from successor in the other,
+gives trichotomy. A positive factor preserves strict order by
+distributivity. We use signed integers as differences, identifying
+two pairs by equality of their cross sums. Division of a natural
+number by a positive number, with a unique remainder below the
+divisor, follows by induction on the dividend, resetting the
+remainder when it reaches the divisor. For signed dividends
+one adjusts the sign and, if necessary, the quotient by one.
+A least positive integer linear combination of two positive
+integers divides both by the remainder rule. This proves the
+B\'ezout identity and the prime divisor rule for a product.
+Every number above one has a least divisor greater than one,
+necessarily prime.
+
+For a list of length $l$ one can read entry $i<l$ as the remainder
+of $c$ modulo $1+(i+1)b$. Use a positive $b$ divisible by
+$1,\ldots,l$ and larger than all entries. A common multiple
+exists by induction, at each stage multiplying by the next
+index. Two different moduli are coprime. A common prime
+would be prime to $b$ but divide an index difference dividing
+$b$. A simultaneous $c$ exists by number induction. Keep the
+current solution and a positive common multiple of the used
+moduli coprime to each remaining modulus, starting at $0,1$.
+Add to the current solution a multiple of the second number
+chosen by B\'ezout to solve the next congruence. Then multiply
+the second number by that modulus. This induction works also
+when the entry of index $i$ is given by a number formula with
+a unique output. A common upper bound for all those outputs is
+obtained first by induction on the prefix length. In particular
+an old code can be extended by recoding its entries and appending
+one new entry. The parameters $l,b,c$ may be passed separately
+or paired by $(x,y)\mapsto(x+y)^2+x$, with bounded decoding.
+
+A recursion with fixed initial and step formulas defining
+total functions is represented by a list of values satisfying
+the equations up to the requested argument. Existence follows
+by appending one value, uniqueness of entries by induction
+comparing two lists. Composition uses the intermediate numerical
+values. This justifies primitive recursive function symbols by
+induction on their fixed definitions. They can be eliminated
+from proofs by replacing terms from the inside out by variables
+with their graph conditions. Existence and uniqueness justify
+substitution and equality, and each translated induction is
+again a number induction. In particular
+\[
+ \rad(m)=\prod_{\substack{p\le m\\p\ \mathrm{prime}\\p\mid m}}p
+                 \qquad (m\ge1)
+\]
+uses a bounded divisor test and a running product, starting at
+one. Set $\rad(0)=1$ for definiteness. The proof has no use
+for a radical at zero.
+
+\subsection{Powers and factors}
+
+Induction on $i$ in the multiplication recursion proves
+$(xy)^i=x^iy^i$, $x^{j+i}=x^jx^i$, and then $(x^j)^i=x^{ji}$.
+For $i>0$ powers are strictly increasing in the nonnegative
+base. For $x\ge2$ they are strictly increasing in the exponent,
+and $2^i\ge i+1$ by induction. In particular a bound on
+$z^n$ with $z\ge2$ bounds $n$.
+
+A prime divides $m^i$ for $i>0$ exactly when it divides $m$,
+by induction using the prime divisor rule. Distinct primes
+are coprime, so the product of all distinct prime divisors of
+a positive integer divides that integer. Indeed after dividing
+out those already used, each remaining prime divides the
+quotient by the prime divisor rule. Consequently
+\begin{equation}\label{nt:rad}
+  \rad(x^ny^nz^n)=\rad(xyz)\le xyz
+       \qquad (n,x,y,z\ge1).
+\end{equation}
+Equating the two bounded products is legitimate since the
+larger range merely inserts factors one.
+
+% ===== small.tex =====
+\section{Two descents}\label{sm:section}
+
+\begin{lemma}\label{sm:small}
+In $\PA$ there are no positive integers $a,b,c$ with
+$a^n+b^n=c^n$ for $n=3$ or $n=4$.
+\end{lemma}
+
+Both arguments below use the least number principle on integer
+data. We give details of factorization for the cubic argument to
+specify its arithmetic content. The descent follows the three-cubes
+calculation in \cite[\S2, lines 401--532 of the source]{Beal}.
+
+\subsection{A norm on integer pairs}
+
+Write a signed integer pair as $u+v\omega$, multiplying by the
+rule $\omega^2=-1-\omega$. Conjugation replaces $\omega$ by
+$\omega^2$. These rules give a commutative ring $\E$ with norm
+\[
+ N(u+v\omega)=(u+v\omega)(u+v\omega^2)
+             =u^2-uv+v^2,\qquad 4N=(2u-v)^2+3v^2.
+\]
+The norm is multiplicative and positive away from zero, giving
+cancellation. Its value is one exactly at the units, by
+conjugation. The last identity gives the list
+$\pm1,\pm\omega,\pm\omega^2$ by taking $v=0,1,-1$.
+
+For $b\ne0$ round the two rational coordinates of
+$a\bar b/N(b)$ to nearest integers and call the result $q$.
+Each error is of modulus at most $1/2$, so their norm is at most
+$3/4$ and $N(a-qb)<N(b)$. A nonzero combination of $a,b$ of
+least norm divides both by division with remainder. Thus an
+irreducible dividing $ab$ and failing to divide $a$ divides $b$,
+by multiplying a unit combination of the irreducible and $a$ by
+$b$. Induction on norm gives factorization of every nonzero
+nonunit by splitting into two smaller factors whenever possible.
+To compare two lists match the first irreducible to an associate
+on the other list by the prime divisor rule, cancel and induct on
+length. Here combinations and finite lists are number codes,
+so these are number inductions. The same arguments with ordinary
+division and absolute value apply to signed integers.
+For an irreducible $\pi$ in either ring, the order of $t\ne0$
+at $\pi$ counts the factors of $t$ associated to $\pi$.
+For integers write this as $v_p(t)$ at a positive prime $p$.
+Orders add under multiplication.
+Pairwise coprime nonzero factors with cube product are
+each cubes up to units.
+
+\subsection{Three signed cubes}
+
+Suppose three cubes of nonzero signed integers sum to zero.
+Minimize the absolute product of their bases. Any prime common
+to two bases divides all three and could be cancelled, so the
+bases are pairwise coprime. The cube residues modulo nine are
+$0,1,-1$, hence exactly one base is divisible by three.
+Rearrange and, if necessary, reverse all signs to obtain
+\[
+ x^3+y^3=z^3,\qquad z>0,\qquad 3\mid z .
+\]
+Set $S=x+y$, $\rho=\omega-\omega^2=1+2\omega$ and
+$\beta=\omega x+\omega^2y=\omega S-\rho y$. Then
+\[
+ \rho^2=-3,\qquad \beta+\bar\beta=-S,\qquad
+ Q=N(\beta)=S^2-3xy,\qquad SQ=z^3.
+\]
+We have $3\mid S$ by reduction modulo three and $3\nmid xy$,
+so $Q$ has order exactly one at three. In particular
+$v_3(S)=3v_3(z)-1\ge2$.
+
+The element $\rho$ is irreducible since $N(\rho)=3$.
+For $m\in\Z$, $\rho\mid m$ is equivalent to
+$3\mid m$ by the norm and $\rho^2=-3$. Thus $\omega S$
+is divisible by $\rho^2$ while $\rho y$ has order one at
+$\rho$. Both $\beta$ and $\bar\beta$ have order one, since
+$\bar\rho=-\rho$. An irreducible common to two of
+$S,\beta,\bar\beta$ divides all three by the sum relation,
+so it divides $\rho y$ as well as $S$. The integer identity
+expressing $\gcd(S,y)=1$ as a combination then shows it divides
+$\rho$. It follows that
+\[
+ S/\rho,\quad \beta/\rho,\quad \bar\beta/\rho
+\]
+are pairwise coprime in $\E$ and their product is
+$(z/\rho)^3$ with $z/\rho\in\E$. In particular
+$\beta/\rho=\epsilon\alpha^3$ for a unit $\epsilon$.
+
+We need the stronger reduction modulo $3\E$. As $9\mid S$,
+the expression $\omega S/\rho-y$ is congruent to $-y$, which
+is $1$ or $-1$ modulo $3\E$. The cube of $u+v\omega$ reduces
+to $u+v$ there. Consequently $\epsilon$ reduces to $1$ or $-1$.
+Only those two units have these reductions, by the coordinate
+list above. Absorb the sign into $\alpha$, giving
+$\beta=\rho\alpha^3$.
+
+Write $\alpha=u+v\omega$. The $\omega$ coefficient of $\alpha^3$
+is $3uv(u-v)$. Hence
+\[
+ S=-\rho(\alpha^3-\bar\alpha^3)=9uv(u-v),\qquad
+ z^3=(3N(\alpha))^3uv(u-v).
+\]
+A common rational prime of $u,v$ would divide both coordinates
+of $\beta=-y+(x-y)\omega$, contrary to $\gcd(x,y)=1$.
+Thus $u,v,u-v$ are nonzero pairwise coprime integers. The last
+display shows that every rational prime order in their product
+is a multiple of three. Using signed cubes write
+$u=d^3$, $v=e^3$, $u-v=f^3$. The new sum
+$d^3+(-e)^3+(-f)^3=0$ has
+\[
+ |def|=\frac{z}{3N(\alpha)}\le \frac z3<|xyz|,
+\]
+contradicting the minimum.
+
+\subsection{A sum of fourth powers}
+
+First consider coprime positive integers $X,Y$ with
+$X^2+Y^2=Z^2$, $Z>0$, $X$ odd and $Y$ even. Then $Z$ is odd
+and $\gcd(X,Z)=1$. The positive integers $(Z+X)/2,(Z-X)/2$
+are coprime since their sum is $Z$ and their difference $X$.
+Their product is $(Y/2)^2$, so each is a square, say $R^2,S^2$
+in this order. Taking positive roots gives
+\[
+ X=R^2-S^2,\qquad Y=2RS,\qquad Z=R^2+S^2,
+\]
+where $R>S$ are coprime and of opposite parity.
+
+Now suppose $a^4+b^4=c^2$ in positive integers, with $c$ least.
+A common prime of $a,b$ would have its square dividing $c$,
+allowing reduction. Two odd bases give residue two modulo four,
+so we may take $a$ odd and $b$ even. Apply the preceding
+parametrization to $X=a^2,Y=b^2,Z=c$. Since
+$a^2=R^2-S^2\equiv1\bmod 4$, we have $R$ odd and $S$ even.
+The identity $(b/2)^2=R(S/2)$ gives
+$R=h^2$, $S=2k^2$ for positive $h,k$ by coprimality.
+
+Apply the parametrization again to $a^2+S^2=R^2$.
+The legs $a,S$ are coprime since a prime dividing both would
+divide $R$. This gives positive coprime $u,v$ with
+$R=u^2+v^2$ and $S=2uv$. Then $uv=k^2$, so $u=j^2,v=l^2$
+for positive $j,l$. Consequently
+\[
+                   j^4+l^4=h^2,\qquad h\le R<c .
+\]
+This contradicts minimality. A fourth power is a square,
+and the signed cubic argument includes $a^3+b^3=c^3$,
+proving Lemma~\ref{sm:small}.
+
+% ===== bound.tex =====
+\section{From a radical inequality to one finite box}
+\label{bd:section}
+
+Use $\tow_0(t)=t$ and $\tow_{i+1}(t)=2^{\tow_i(t)}$.
+For a numerical parameter $B$ define $\Rmax(B)$ as follows.
+For all positive integers $a,b,c$ with $a+b=c$ and
+$\gcd(a,b)=1$ one has
+\begin{equation}\label{bd:max}
+       c\le B\quad\text{or}\quad c^2\le\rad(abc)^3 .
+\end{equation}
+For numerical parameters $B,D$, write $\BoxedF(B,D)$ for
+\begin{equation}\label{bd:box}
+ \begin{split}
+ \forall p\le D\ \forall x,y,z\le B\quad
+ \big(&p\ge5\ \wedge\ p\ \mathrm{prime}\ \wedge\ x,y,z\ge1\\
+       &\longrightarrow\ x^p+y^p\ne z^p\big).
+ \end{split}
+\end{equation}
+The test for primality can use fixed truth values $0,1$
+computed by bounded recursion. In particular its negation at
+a closed argument can be used in an arithmetic proof.
+
+\begin{proposition}\label{bd:reduction}
+Peano arithmetic proves
+\[
+ \forall D\quad
+ \big(\Rmax(2^D)\ \wedge\ \BoxedF(2^D,D)
+       \ \longrightarrow\ \FLT\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Work in $\PA$. Suppose the hypotheses hold and that
+$x^n+y^n=z^n$ with positive bases and $n\ge3$.
+If $3\mid n$ or $4\mid n$, use the power laws to
+obtain an equation of exponent three or four, contrary
+to Lemma~\ref{sm:small}. Otherwise $n$ has an odd prime
+divisor $p\ge5$. Indeed if $n$ is even, $n/2$ is odd and
+greater than one, and in either case a least divisor greater
+than one of the odd number in question suffices. Raising the
+three bases to $n/p$ gives a solution at exponent $p$.
+
+For this $p$ take a positive solution $X^p+Y^p=Z^p$
+with $Z$ least. If a prime divides $X$ and $Y$, it
+also divides $Z$. Cancelling its $p$th power gives a
+smaller positive solution. Thus $X,Y$ are coprime,
+so $X^p,Y^p$ are coprime as well. Moreover
+$1\le X,Y<Z$ and $Z\ge2$. By \eqref{nt:rad},
+\[
+   \rad(X^pY^pZ^p)^3
+       \le (XYZ)^3<Z^9<Z^{2p}.
+\]
+Apply \eqref{bd:max} with $(a,b,c)=(X^p,Y^p,Z^p)$.
+Only $Z^p\le 2^D$ is possible. Hence
+\[
+               X,Y,Z\le 2^D,\qquad
+               2^p\le Z^p\le 2^D,\qquad p\le D.
+\]
+This contradicts \eqref{bd:box}.
+\end{proof}
+
+The smallest-base argument is applied \emph{after} the reduction
+of the exponent. A common divisor could otherwise make the
+original solution arbitrarily large even when all primitive
+solutions were small.
+
+\subsection{The numerical input}\label{bd:instance}
+
+Put
+\begin{equation}\label{bd:constants}
+    D_*=\tow_5(3\cdot10^{15}),\qquad B_*=2^{D_*}.
+\end{equation}
+Both are closed terms. In the notation of \cite{ABCpa}
+we take the index $1$, so the exponent on the radical is
+$1+1/(1+1)=3/2$. The integer form has, for all the triples
+in \eqref{bd:max}, the alternative
+\[
+      c\le \tow_6(10^{15}(1+2))
+          \quad\text{or}\quad c^{1+1}\le\rad(abc)^{1+2}.
+\]
+This is exactly the required assertion
+\begin{equation}\label{bd:input}
+                     \PA\vdash\Rmax(B_*).
+\end{equation}
+The companion proof gives the numerical alternative
+uniformly in the triples. Merely knowing that an explicit
+classical $abc$ bound is true would not give \eqref{bd:input}.
+For comparison, the fixed-real-parameter specialization
+of \cite[Appendix~A]{Vojta} has
+$1+\lceil1/(1/2)\rceil=3$ and the same cutoff.
+
+\subsection{A multiplicative version}\label{bd:product}
+
+To make clear what would suffice with a different normalization,
+let $\Rprod(K)$ denote the assertion for the same triples
+\[
+                        c^2\le K^2\rad(abc)^3 .
+\]
+
+\begin{proposition}\label{bd:alt}
+Peano arithmetic proves
+\[
+ \forall t\quad
+ \big(\Rprod(2^t)\ \wedge\ \BoxedF(2^{2t},t+4)
+       \ \longrightarrow\ \FLT\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the same descent to exponent $p\ge5$ and a primitive
+solution. We get
+\[
+    Z^{2p}\le 2^{2t}\rad(XYZ)^3\le 2^{2t}Z^9,
+          \qquad Z^{2p-9}\le 2^{2t}.
+\]
+Since $2p-9\ge1$ and $Z\ge2$, this gives $Z\le 2^{2t}$
+and $2p-9\le 2t$. The latter implies $p\le t+4$.
+\end{proof}
+
+For instance, the project~11 rational statement
+\cite{Alpoge} specializes at its index $1$ to this shape
+with $t=\tow_2(102)$ on squaring. In general, at its
+index $j$ the integer expression is
+\[
+        c^{j+1}\le
+        \tow_3(12j+90)^{j+1}\rad(abc)^{j+2}.
+\]
+The exponents $j+1$ are positive, so passage to integer
+powers preserves the order. This is a comparison of
+formulations. Proposition~\ref{bd:alt} would use a proof
+\emph{in arithmetic} of the indicated instance. It is
+Proposition~\ref{bd:reduction} with \eqref{bd:input}
+that we use below.
+
+% ===== expansion.tex =====
+\section{The finite expansion}\label{ex:section}
+
+This section is an ordinary mathematical argument about the
+existence of proofs. We use $b,d$ for ordinary natural numbers
+of the surrounding mathematics. The box assertion at
+$\num b,\num d$ is a single sentence of arithmetic.
+
+\begin{lemma}[Expansion on numerals]\label{ex:lemma}
+Suppose that, for every ordinary prime $5\le p\le d$
+and positive ordinary integers $x,y,z\le b$, one has
+$x^p+y^p\ne z^p$. Then
+\[
+                 \PA\vdash \BoxedF(\num b,\num d).
+\]
+\end{lemma}
+
+\begin{proof}
+We describe the proof for the given $b,d$. All uses of primitive
+recursive notation have the elimination described in
+Section~\ref{nt:codes}.
+
+\paragraph{Closed equations.}
+For a fixed primitive recursive definition $f$, evaluation
+on ordinary numbers supplies a derivation
+\[
+ \PA\vdash f(\num{a_1},\ldots,\num{a_j})=\num{f(a_1,\ldots,a_j)} .
+\]
+For the initial functions take their defining equations.
+For compositions first generate the equations for the
+arguments, then one for the outer function and use substitution.
+For a recursion first evaluate its initial function. At each
+successor instantiate the step equation, substitute the previous
+numeral equality and evaluate the step function. Concatenate
+the derivations up to the specified ordinary argument. These
+instructions are justified by induction on the fixed definition
+and, at a recursion, by ordinary induction on the number of steps.
+For distinct numerals a proof of their inequality strips the
+common successors by injectivity until one side is zero. For
+order tests one may either use a characteristic function or
+apply the same stripping to the two-sided comparison.
+
+\paragraph{The leaves.}
+Use four nested lists in the order $p,x,y,z$, from zero
+through $d,b,b,b$, respectively. At a tuple of numerals
+test the antecedent of \eqref{bd:box}. When a bound or
+primality test fails, use its evaluated value to prove the
+negation of that conjunct, hence the implication. Otherwise
+generate the equalities for $x^p+y^p$ and $z^p$ as above.
+The hypothesis of the lemma says that their two output
+numerals differ. Prove their inequality and substitute the
+evaluations. This gives the implication at the tuple.
+These rules specify a proof at every leaf.
+
+\paragraph{The case splits.}
+For any ordinary $m$ one can form a proof
+\begin{equation}\label{ex:cases}
+      \PA\vdash u\le\num m\ \longrightarrow\
+                      \bigvee_{i=0}^{m}u=\num i .
+\end{equation}
+For zero use $u+w=0\Rightarrow u=0$. For the step
+$u+w=S\num m$ split the witness $w$ into zero or a successor.
+In the former case $u=S\num m$, and in the latter case
+$u\le\num m$ by successor injectivity. Append one disjunct
+using the preceding derivation. This constructs the finite
+disjunction with a separate equality for each numeral.
+
+Given proofs of $\phi(\num i)$ for all $i\le m$, take a
+fresh variable $u$. Use equality substitution in each branch
+of \eqref{ex:cases}, combine by disjunction elimination and
+generalize to get $\forall u\le\num m\ \phi(u)$.
+Apply this rule from the last coordinate towards the first.
+After the four rounds the conclusion is the asserted box
+sentence.
+\end{proof}
+
+The description specifies a finite generator. One can make it
+total on arbitrary cutoffs by returning the first failing tuple
+if a leaf with true antecedent has equal output numerals. For
+fixed test definitions its loops, the numeral evaluations, and
+the operations on finite derivation lists are primitive
+recursive. It suffices to use a fixed proof template for each
+defining equation, substitution, case split and generalization.
+The lengths of the numeral evaluations at the leaves are bounded
+by primitive recursions on the same arguments, as is the
+concatenation at each of the four rounds. The proof of
+Lemma~\ref{ex:lemma} specifies the branch that succeeds when
+its hypothesis holds. We make no assertion that $\PA$ can
+infer that hypothesis from its own proof predicate.
+
+\begin{lemma}[The standard box]\label{ex:wiles}
+For every pair of ordinary natural numbers $b,d$,
+$\PA\vdash\BoxedF(\num b,\num d)$.
+\end{lemma}
+
+\begin{proof}
+In the surrounding mathematics fix $b,d$, an ordinary prime
+$5\le p\le d$ and ordinary positive integers $x,y,z\le b$.
+If $x^p+y^p=z^p$, take the rational numbers
+\[
+                       u=x,\qquad v=y,\qquad w=-z .
+\]
+The prime $p$ is odd, so $u^p+v^p+w^p=0$ and $uvw\ne0$.
+This contradicts \cite[Theorem~0.5]{Wiles}, with the odd-prime
+convention on p.~447 there. Lemma~\ref{ex:lemma} applies.
+\end{proof}
+
+The distinction between the two universal assertions is
+important. Lemma~\ref{ex:wiles} gives a proof for each pair
+of ordinary bounds. Nothing in this step introduces a
+universally quantified arithmetic bound into the conclusion.
+All the leaves are proved by arithmetic calculation. The
+published theorem is used only in establishing, externally,
+that the calculation always produces unequal output numerals
+at the leaves with true antecedent.
+
+% ===== conclusion.tex =====
+\section{One derivation}\label{cl:section}
+
+\begin{proof}[Proof of Theorem~\ref{int:main}]
+Evaluate the two fixed expressions in \eqref{bd:constants}
+in the ordinary natural numbers. Call their values $d$ and $b$,
+respectively. These are fixed natural numbers since only finitely
+many multiplications and exponentiations on ordinary inputs
+occur. The closed-equation construction of
+Lemma~\ref{ex:lemma} gives
+\[
+            \PA\vdash D_*=\num d,\qquad
+            \PA\vdash B_*=\num b .
+\]
+Take the single derivation supplied by Lemma~\ref{ex:wiles}
+at this pair, and substitute these equalities. The result is
+$\PA\vdash\BoxedF(B_*,D_*)$. Combine it with
+\eqref{bd:input} and instantiate Proposition~\ref{bd:reduction}
+at $D_*$. This yields \eqref{int:sentence}. Eliminating the
+definitional symbols as in Section~\ref{nt:codes} gives the
+claimed first-order proof.
+\end{proof}
+
+There is also a direct way to check the order of quantifiers.
+In any model of $\PA$, the initial segment below a fixed numeral
+consists of the numerals in \eqref{ex:cases}. The closed terms
+$B_*,D_*$ take those same standard values by the recursion
+equations. If a counterexample occurred in the model,
+Proposition~\ref{bd:reduction} and the companion estimate would
+therefore produce a counterexample at a tuple of ordinary
+numerals. Evaluation there is absolute. Replacing the companion
+estimate by a bare existence assertion for the cutoff would
+remove this last reason for the tuple to be standard.
+
+% ===== bibliog.tex =====
+\begin{thebibliography}{9}
+
+\bibitem{Alpoge}
+L.~Alp\"oge, Anonymous and Claude,
+\emph{Lean proofs, readable edition},
+\AlpogePath{projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/AbcOverRationals/RationalAbcTheorem.lean}{project~11, rational abc}
+and
+\AlpogePath{statements/AbcInequalityRationals.lean}{the associated statement},
+revision 91ea0fd9 (December 2026).
+
+\bibitem{Beal}
+OpenAI,
+\OpenAIPaper{Beals-conjecture-and-primes-of-order-three-December-14-2026}{Beal's conjecture and primes of order three},
+preprint (14 December 2026), revision d8a83e95.
+
+\bibitem{Vojta}
+OpenAI,
+\OpenAIPaper{Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{Vojta's conjecture and strong Bombieri--Lang},
+preprint (11 December 2026), revision d8a83e95.
+
+\bibitem{ABCpa}
+\emph{An explicit abc inequality in Peano arithmetic},
+companion article, Peano proofs (2026).
+
+\bibitem{PeERH}
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.24.0/erh.tex}{\emph{The extended Riemann hypothesis in Peano arithmetic}},
+Peano proofs, version 1.24.0 (2026).
+
+\bibitem{TaylorWiles}
+R.~Taylor and A.~Wiles,
+\href{https://doi.org/10.2307/2118560}{Ring-theoretic properties of certain Hecke algebras},
+\emph{Ann. of Math.} (2) 141 (1995), 553--572.
+
+\bibitem{Wiles}
+A.~Wiles,
+\href{https://doi.org/10.2307/2118559}{Modular elliptic curves and Fermat's Last Theorem},
+\emph{Ann. of Math.} (2) 141 (1995), 443--551.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,17 @@
+# Shifts in the variable-degree argument
+
+17 December 2026 UTC. Component scope in the [joint brief](../higher-root/BRIEF.md) and [interfaces](INTERFACE.md). The final arithmetic target in the larger paper is polynomial density Hales–Jewett for lists of finite alphabets, arbitrary positive density, arity and number of successive variable blocks, with ordered tuples and repeated sites. This component addresses five intermediate chapters. It does not claim the whole theorem in isolation.
+
+## Statements and representation
+
+All dimensions, class sizes, thresholds, exponents of groups, parameter counts and cardinalities below are numerical parameters. Numerical here includes all numbers of a model of PA, without a restriction to standard values. Claims about laws use the fixed arithmetic tables and moment indices of [the arithmetic chapter](../higher-root/tables.tex). Aiming at a proof in PA does not imply any estimate of proof length, search complexity or growth of dimension functions.
+
+* [Products](products.tex) gives the projected single-copy width bound $g^2/(|A||L|)$, contact versions, two-space thinning, a uniform collision test and the fourth-power identity on the block action. It uses $1\le s<d$, $r=d-s$, $g=|G|$, $E=\widehat G$, $A\le G$ and $L\le E$. The genuine shifts act on the internal $r$-sets of each finite block, with infinitely many copies of every block size at least $r$. Comparisons take fresh distinct ordinary sites.
+* [Diagonal](diagonal.tex) gives an absolute atom or a free signed rectangle on a lower square if one pin comparison on the increasing-zero relative square survives diagonal averaging by a nonzero subgroup. It invokes the independent first kernel lemma of [Compact](../higher-compact/kernel.tex).
+* [Replicas](replicas.tex) converts a nonzero pairing of a strictly smaller-width kernel against the product of two independent entire scalar charts into a nonzero pairing of a lower scalar on one copy. The hypotheses use plain ordered grouping with every common exterior before symmetrization.
+* [Preparation](preparation.tex) gives the smaller-width kernel, prepares the independent whole charts, uses lower alignment to exclude either of two tests, and deduces diffuseness after a strict projected comparison. Its second use is conditional on the later harmonic construction, independently of the first use on ordinary probes.
+* [Visible](visible.tex) works on the original group with $A$ maximal among nonzero subgroups with absolute atoms. It proves diffuse strict projections, atom coverage, mask compression and positive expected squared atomic mass after each positive integral power of the comparison operator, allowing $A=G$ throughout.
+
+## Status and boundaries
+
+These modules are manuscript arguments with explicit dependencies on the companion chapters, including several in preparation. They do not rely on a theorem in an unpublished preprint. The proposed strategy is attributed in [the sources](sources.md). No external theorem or code computation is imported here as an axiom. [Checks](checks/README.md) are finite diagnostics with negative controls, not assumptions. [The working ledger](ledger.md) records the proof obligations and adverse tests. The initial [interface](drafts/01/INTERFACE.md) predates the adjustable growth convention. Working versions and links are for the cumulative research handoff, with no publication or change of repository state in this component.

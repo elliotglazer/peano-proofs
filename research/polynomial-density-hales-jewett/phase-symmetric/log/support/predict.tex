@@ -1,0 +1,121 @@
+\section{Prediction on supports of arbitrary size}
+\label{psd:learn-section}
+
+Work on the support cube with one bit per nonempty subset of
+size at most $d$, $d\ge2$. The prediction will use only the
+bits on the $d$-sets. We record the dependence on $d$, since
+two different counts matter. The number of labels to learn on
+a sample of $k$ sites may have logarithm of order $k^{d-1}$,
+whereas the number of anchor outcomes in the global prediction
+has logarithm of order $kn^{d-1}$.
+
+\begin{lemma}\label{psd:learn}
+Let $k\ge4d$, $a=\lfloor k/2\rfloor$, $b=k-a$. Suppose the
+disk entries on $d$-sets admit
+\[
+           \sum_{|e|=d}(|z_e-w_e|^2+1-|z_e|)\le Ck^{d-1}
+\]
+for some member $w$ of a common permutation-invariant list
+of at most $2^{Ck^{d-1}}$ arrays on these sets, taking values
+in a palette of $q$ unit complex numbers, $C\ge1$.
+Choose $a$ uniform anchors. Use the readings of
+Lemma~\ref{ps:learn-lemma} on $d$-sets meeting the anchors,
+and predict the entries $u_e$ of the remaining $d$-sets from
+them. There is a rule using just the anchors and the sites
+of $e$, with finite independent randomization, for which
+the independent test signs of conditional means
+$\Rea(\bar u_e z_e)$ have expected negative count at most
+$512Ck^{d-1}$.
+\end{lemma}
+
+\begin{proof}
+Restrict the list to $a+d$ sites and use the rule of
+Lemma~\ref{ps:learn-lemma} in a separate uniform order on
+their $d$-sets for each test prediction. Among the anchors
+and the $d$ sites of a test set $e$, every other $d$-set
+meets an anchor. Hence the entire preceding list of readings
+is available. The squared loss calculation there depends
+only on the upper bounds for total error and logarithm of
+the list size, now both at most $Ck^{d-1}$. In detail the
+product of the multipliers is at most $2^{Ck^{d-1}}$, the
+mean total squared error of the successive weighted means
+is at most $201Ck^{d-1}$, and that of the nearest entries
+is at most $1610Ck^{d-1}$. A uniform test set is uniform
+among the $\binom{a+d}d$ possibilities given the union.
+Since $\binom bd\le\binom{a+d}d$, summing the resulting
+mean over the test sets and adding $2Ck^{d-1}$ for modulus
+loss before division by four gives the claim.
+\end{proof}
+
+Use the same protocol as a family \eqref{pc:frame}, ignoring
+every bit on smaller supports. In the measurement on a uniform
+$k$-site injection write $P(F)$ for the mass with at most
+$H k^{d-1}$ negative test signs, averaging all the choices
+as before. The kernel is $F(x)F(y)$ for real $|F|\le1$.
+Use the degree test $\rho_m$ on the independent bits of this
+cube.
+
+\begin{lemma}\label{psd:project}
+Let $0<\delta<1$ be rational,
+\[
+ H=\lceil512C/\delta\rceil,\qquad
+ T=\lceil 4^{d+1}(d+1)H/\delta\rceil,\qquad
+ N=\lceil8/\delta\rceil .
+\]
+When $k\to\infty$, $k^3/n\to0$ with $q,C,d,\delta$ fixed,
+for all sufficiently large $n$ and every integer
+$m\ge N^6(T+4)n^d/k$ we have
+\[
+                   P(F)\le \rho_m(F)+4\delta.
+\]
+\end{lemma}
+
+\begin{proof}
+Measure all $d$-sets meeting a uniform set of $a$ anchors
+among $n$ sites, then all remaining $d$-sets. A uniform
+$b$-set on the latter sites gives the original test after
+forgetting unused readings. As in Lemma~\ref{ps:project},
+each retained prediction uses only retained anchor readings.
+For any outcome with $r$ negative test signs in all, the
+number $X$ induced on this $b$-set satisfies
+\[
+ \E X=r\frac{\binom bd}{\binom{n-a}d}
+             \ge r\left(\frac{k}{4n}\right)^d,\qquad
+ \Var X\le (d+1) k^{d-1}\E X.
+\]
+Indeed $b-d+1\ge k/4$. Disjoint $d$-sets have nonpositive
+covariance since conditioning on including one can only lower
+the successive probabilities of including the sites of the
+other. Conditional on one being sampled there are at most
+$d\binom{b-1}{d-1}$ sampled sets intersecting it, by counting
+all those through each of its sites. Thus for $r>T n^d/k$
+the mean is greater than $Tk^{d-1}/4^d\ge2Hk^{d-1}$ and
+the local success probability is at most
+$4^{d+1}(d+1)/T\le\delta$.
+
+Fix the auxiliary choices with mass of $r\le T n^d/k$ at
+least its mean. As in \eqref{ps:proj} the sum of the
+corresponding effects is a positive contraction $A$ with
+$P(F)\le\delta+\langle F,AF\rangle$. The same factorization
+\eqref{ps:span} holds on the test $d$-sets with $|D|\le T n^d/k$.
+There are at most $a n^{d-1}$ anchor readings, by choosing
+one anchor site first, so at most $2^{a n^{d-1}}$ arrays $u$
+to handle. For each array and palette entry use the sum of
+bits predicted to have that entry. Off one exceptional set of
+probability at most
+\[
+                2q\,2^{a n^{d-1}}\exp(-n^d/(2q^2 k^2))
+                     \le\delta ,
+\]
+all these sums are within $n^d/(qk)$ of their means. This
+uses the same exponential estimate as Lemma~\ref{ps:project},
+now with at most $n^d$ summands. The final inequality follows
+from $k^3/n\to0$. The $q$ interpolations thus use total
+degree at most $2n^d/k$. All arbitrary factors use at most
+$(a+d)n^{d-1}\le n^d/k$ bits, including all supports of
+size below $d$. With the same real projection on polynomials
+of degree $\lfloor(T+4)n^d/k\rfloor$ plus the point indicators
+of the exceptional set, \cite[Lemma pt:truncate]{R38} costs
+at most $8/N+2\delta$ in addition to the initial $\delta$.
+This proves the inequality.
+\end{proof}

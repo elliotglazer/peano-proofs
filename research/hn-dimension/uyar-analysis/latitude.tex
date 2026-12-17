@@ -1,0 +1,489 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage{amsmath,amssymb,booktabs,lmodern}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sn}{\operatorname{sinc}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\T}{\mathcal T}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\title{Latitude pairs and a bound for nine colours in three dimensions}
+\begin{document}
+\begin{abstract}
+Every measurable periodic eight-colouring of three-space
+has agreement probability greater than $2^{-67}$ at unit distance.
+This gives an induced nine-chromatic unit-distance graph on at most
+$2^{2^{1022}}$ points. Two changes to the finite-difference method
+yield this estimate. We use a unit chord between two points at the
+same latitude to bound a conditional mean. We also average the
+differences over radii before forming their Gram matrices.
+\end{abstract}
+\maketitle
+
+\section{The statement and its inputs}
+Let $x$ be uniform modulo a full lattice of periods in $\R^3$
+and let $u$ be uniform on $S^2$ independently. We may use Borel
+representatives, since for any fixed translation a null set of
+points has null preimage in the period torus.
+
+\begin{theorem}\label{main}
+For any measurable periodic colouring $c$ with eight labels,
+\[
+                   \Pr[c(x)=c(x+u)]>2^{-67}.
+\]
+Some finite subset of $\Q(\sqrt2)^3$ has induced unit-distance
+graph of chromatic number nine and order at most $2^{2^{1022}}$.
+Its coordinates have integer defining polynomials of degree at most
+two and height at most $2^{2^{1022}}$.
+\end{theorem}
+
+The graph conclusion follows by applying \cite[Theorem~1(1),(3)]{HF}
+at unit distance, with parameter $2^{63}$. The infimum of periodic
+grid agreement is at least $2^{-67}$. Subtracting $1/(32\cdot2^{63})$ leaves
+strictly positive monochromatic edge weight on the graph of the
+transfer theorem. Its induced unit-distance graph thus needs at least
+nine labels. Take a minimal induced subgraph needing more than eight.
+Removing a vertex permits eight labels, so it needs exactly nine.
+In the notation there $X=2^{73}$, giving $2^{X^{14}}=2^{2^{1022}}$.
+
+We use the Stage~2 data \texttt{record.json} of Ali Uyar
+\cite[Part~I]{U}, with the matrix and profile checks in
+\cite[\S3 and the supplement \texttt{BASE.md}]{N}.
+Our proof starts at the trace comparison in that work. We recall
+the input in detail to specify which of its properties apply with
+the new field. The additional rational estimates in this paper are
+reproducible by \texttt{check\_latitude.py} on the same data.
+
+Assume the probability bound fails and fix a largest colour class
+with indicator $X$ and proportion $\rho\ge1/8$. For sphere probability
+measure $du$, put
+\[
+ \E_X=\rho^{-1}\E_x X(x)\,\cdot,\quad
+ Y_s(x,u)=X(x+su),\quad
+ f(s)=\E_X\int Y_s(x,u)\,du,\quad \eta=f(1)\le2^{-64}.
+\]
+The last bound uses the contribution $\rho\eta$ of this one class.
+Use angular frequency $t$. The probability measure
+$\mu=\rho^{-1}\sum_\xi|\widehat X(\xi)|^2\delta_{2\pi|\xi|}$
+has $\mu(\{0\})=\rho$ and
+$f(s)=\int\sn(st)\,d\mu(t)$, with $\sn z=\sin(z)/z$ and $\sn 0=1$.
+These are Parseval and the spherical mean of a plane wave.
+
+\section{Averaging before forming the Gram matrices}
+For now average over any distribution of $h$ in $[2^{-54},2^{-21}]$,
+writing an overline for this average. Define a single field $Z=\av{Z_h}$ by
+\[
+ Z_h=
+   \frac{(1+h)Y_{1+h}-(1-h)Y_{1-h}}{2h}-Y_1,
+ \quad A_h=\frac{(1+h)f(1+h)+(1-h)f(1-h)}2 .
+\]
+The spatial mean of $Z$ is zero. Write $p_\ell=2\ell+1$, $P_\ell$
+for the Legendre polynomial with $P_\ell(1)=1$, and
+$\mathrm i^\ell j_\ell(t)=\int_{-1}^1e^{\mathrm i st}P_\ell(s)\,ds/2$.
+The spherical multipliers of $Z$ are
+\[
+ D_\ell(t)=\av{d_{\ell,h}(t)},\qquad
+ d_{\ell,h}(t)=
+ \frac{(1+h)j_\ell((1+h)t)-(1-h)j_\ell((1-h)t)}{2h}-j_\ell(t).
+\]
+Put $a(t)=\av{\sn(ht)}$ and $c(t)=a(t)\cos t$. The identities for
+the sum and difference of sines give
+\begin{equation}\label{ident}
+ \begin{gathered}
+ c=D_0+j_0,\qquad \left|\int c\,d\mu\right|\le\av{A_h/h},\\
+ \E_X\int Z\,du=\int c\,d\mu-\eta,\qquad
+ A_h=\int j_0(t)\cos(ht)\,d\mu(t).
+ \end{gathered}
+\end{equation}
+Indeed the absolute difference of two nonnegative numbers is bounded
+by their sum. Every field is bounded for this fixed range of $h$,
+so these averages also commute with spherical projections.
+
+\subsection*{The certificate input}
+Follow \cite[\S\S2--3]{N}. Write $\I$ for the 18 indices of ordinary
+shells with radii $r_i$ in the data in thousandths, and
+$\J=\I\cup\{*\}$ with $r_*=1$. At degree $\ell$ take the spherical
+projections of $Y_{r_i}$, $i\in\J$. For $\ell\le134$ adjoin the
+projection of $Z$ at $\Delta$. At $\ell=0$ adjoin the constant field
+one at $b$. Let $Q_\ell,T_\ell$ be the Gram matrices in the occupied
+and full means $\E_X,\rho^{-1}\E_x$, respectively. Thus
+$0\preceq Q_\ell\preceq T_\ell$. Increase the $bb$ entry of $T_0$
+from $1/\rho$ to $1/.1234$. In $T_0$ the $b$ entries against
+$\J,\Delta$ are ones and zero. In $Q_0$ they are $f(r_i)$ and
+$\int c\,d\mu-\eta$, with $bb$ entry one.
+
+Divide the data multipliers by $10^{12}$. Take $V_\ell$ from
+\texttt{V}, augmented by \texttt{deriv} and \texttt{background}
+for the indicated indices, and continued by \texttt{tailV}
+according to parity above degree 134. Write $q_{\ell i}=V_\ell(i,\Delta)$
+for $i\in\J$, $v_\ell=V_\ell(\Delta,\Delta)$, and
+$w_j=V_0(b,j)$. Write $M_\ell$ for the $\J$ block less the
+corresponding parity matrix. Set $J_\ell(t)=(j_\ell(r_it))_{i\in\J}$.
+The scalar coefficients $K,C_s$ use the same parity expansion and
+upward rounding of the background charge as in \cite{N}. Put
+\[
+ U=.1241,\quad \lambda=3.515182582761,\quad
+ K=.048250630394,\quad \gamma=.003136164011 .
+\]
+In this paper the modified profile is
+\begin{equation}\label{profile}
+ \mathcal W(t)=K+\sum_{s>0}C_s j_0(st)+\gamma c(t)
+ -\sum_{\ell=0}^{134}p_\ell
+ \left(J_\ell^\top M_\ell J_\ell+2D_\ell q_\ell^\top J_\ell
+                         +v_\ell D_\ell^2\right).
+\end{equation}
+In particular the last term uses the square of the average.
+The original profile $W$ uses $d_\ell(t)=t j_\ell'(t)$ and $\cos t$
+in place of $D_\ell$ and $c$. We use the Stage~2 certificate checks
+\begin{equation}\label{original}
+                  W(t)\ge0\quad(t\ge0),\qquad W(0)\ge1.
+\end{equation}
+
+Here is the trace inequality with our single averaged field.
+For each $\ell$ use $A=\{*,\Delta\}$ and $B=\I\cup\{b\}$,
+omitting absent indices. Then
+\begin{equation}\label{trace}
+ \int\mathcal W\,d\mu\le U+\lambda\eta+\gamma\int c\,d\mu
+       -2\sum_\ell\sum_{i\in B,j\in A}V_\ell(i,j)Q_\ell(i,j).
+\end{equation}
+To see the precise dependence on $Z$, the projection of a plane wave
+in direction $v$ contributes the factor
+$\mathrm i^\ell p_\ell P_\ell(u\cdot v)$ times $J_\ell$ and $D_\ell$.
+Its Legendre factor has squared mean $1/p_\ell$. Thus off $b$ the
+full Gram matrix is the integral of $p_\ell$ times the corresponding
+outer product against $\mu$. For the occupied matrix,
+let $\widetilde Q_\ell$ retain only the $B$ block. The trace of
+$V_\ell(T_\ell-\widetilde Q_\ell)$ dominates the cross sum in
+\eqref{trace} with positive sign, by positivity of $V_\ell$, of
+$T_\ell-Q_\ell$, and of both principal $A$ blocks. The remaining
+triangle, trace and scalar tests in the elimination in
+\cite[\S3]{N} involve only the ordinary occupied block, its augmentation
+by $b$ and the pair probabilities. Their signs and cancellations
+are unchanged. In particular the upper bound on a triple with
+a unit side uses $f(1)$, with no assumption of vanishing. The
+background's full mean against $\Delta$ is still zero. Consequently
+the same elimination gives \eqref{trace}. The infinite trace tails
+are absolutely summable by Parseval on the ordinary and unit shells.
+
+\section{Two points at the same latitude}
+We bound the cross terms in \eqref{trace}. The terms with $j=*$
+cost at most $80\sqrt\eta$. Indeed, for ordinary $i$, Parseval and
+Cauchy--Schwarz give
+$\sum_\ell |Q_\ell(i,*)|\le\sqrt{f(r_i)\eta}\le\sqrt\eta$.
+We have $Q_0(b,*)=\eta$ and the data give
+\[
+       2\left(\sum_{i\in\I}\sup_\ell |V_\ell(i,*)|+|w_*|\right)<80 .
+\]
+
+For the terms with $j=\Delta$, put
+\[
+ L_i(s)=\sum_{\ell=0}^{134}p_\ell q_{\ell i}P_\ell(s),
+      \qquad i\in\I,\quad -1\le s\le1 .
+\]
+Write $\langle\,\cdot\,\rangle$ for integration against $ds/2$
+on $[-1,1]$. Let $\T_i(r,s)$ be the mean, over occupied centres
+and uniform rotations of a pair of directions $u,v$ with $u\cdot v=s$,
+of the product $Y_{r_i}(x,u)Y_r(x,v)$. Set
+\[
+ R(r)=2\sum_{i\in\I}\langle L_i(s)\T_i(r,s)\rangle,\qquad
+ \mathcal D R=\av{\frac{(1+h)R(1+h)-(1-h)R(1-h)}{2h}}-R(1).
+\]
+The projection kernel in degree $\ell$ is $p_\ell P_\ell(u\cdot v)$.
+For two independent uniform directions the dot product has law $ds/2$.
+Thus $\mathcal D R$ is exactly the part of the cross sum, with its
+factor two, for $i\in\I,j=\Delta$.
+
+Subdivide $[-1,1]$ into 256 equal intervals. On each interval
+put $\alpha_i=1/2$ if $4r_i^2(1-s^2)\ge1$ throughout it, and
+$\alpha_i=1$ otherwise. Endpoints can be assigned either value
+given by the incident intervals. Then
+\begin{equation}\label{chord}
+      0\le\T_i(r,s)\le\alpha_i(s)f(r)+(1-\alpha_i(s))\eta.
+\end{equation}
+Indeed, the bound by $f(r)$ always holds. In the other case the
+circle at latitude $s$ perpendicular to $v$ on the sphere of radius
+$r_i$ has diameter at least one. Choose $u'$ with $u'\cdot v=s$
+and $r_i|u-u'|=1$. Rotate the triple uniformly. The two pairs
+$(u,v),(u',v)$ have the same law. For
+$Y=Y_{r_i}(x,u)$ and $Y'=Y_{r_i}(x,u')$ use
+$Y+Y'\le1+YY'$. Multiply by $X(x)Y_r(x,v)$, average and divide
+by $\rho$. On the term with $YY'$ drop both extra indicators.
+The remaining pair contributes exactly $\eta$ by translation
+and rotation invariance. This gives $2\T_i(r,s)\le f(r)+\eta$,
+including the diameter case.
+
+Define
+\[
+ L=\sum_i\langle\alpha_i L_i\rangle,\qquad
+ B_1=\sum_i\langle\alpha_i |L_i|\rangle,\qquad
+ C_1=\sum_i\norm{L_i}_2,
+\]
+where these sums run over $\I$. By \eqref{chord},
+$|2\T_i(r,s)-\alpha_i(s)f(r)|\le\alpha_i(s)f(r)+\eta$.
+Consequently $|R(r)-L f(r)|\le B_1f(r)+C_1\eta$, whence
+\[
+ |\mathcal D R-L\mathcal D f|
+ \le B_1\big(\av{A_h/h}+\eta\big)+C_1\eta\big(1+\av{1/h}\big).
+\]
+Here $\mathcal D f=\int c\,d\mu-\eta$. The contribution of $b$
+to the $\Delta$ cross sum is $2w_\Delta\mathcal D f$.
+Combining with the scalar term $\gamma\int c\,d\mu$ before using
+\eqref{ident}, the relevant data bounds are
+\begin{equation}\label{coef}
+ \begin{gathered}
+ C_1<.481,\qquad B_1+|L+2w_\Delta-\gamma|<.28,\qquad
+ B_1+C_1+|L+2w_\Delta|<2.
+ \end{gathered}
+\end{equation}
+In particular $\lambda<4$ gives
+\[
+ \int\mathcal W\,d\mu
+       \le U+80\sqrt\eta+6\eta+.481\eta\av{1/h}+.28\av{A_h/h}.
+\]
+Write $g(s)=(1-\cos s)/s$ for $s>0$, $g(0)=0$, and $G(t)=\av{g(ht)}$.
+By \eqref{ident},
+$\av{A_h/h}=\eta\av{1/h}-\int\sin(t)G(t)\,d\mu(t)$.
+We have proved
+\begin{equation}\label{debit}
+ \int(\mathcal W-.28G)\,d\mu
+      \le U+80\sqrt\eta+6\eta+.761\eta\av{1/h}.
+\end{equation}
+
+\subsection*{Checking the latitude coefficients}
+Set $m_i$ equal on each interval to the mean of $L_i$ there. This
+is 128 times the increment across the interval of
+\[
+ q_{0i}s+\sum_{\ell=1}^{134}q_{\ell i}
+                         \big(P_{\ell+1}(s)-P_{\ell-1}(s)\big).
+\]
+We may replace $L_i$ by $m_i$ in $L$. For $B_1$ we use
+\[
+ B_1\le\sum_i\langle\alpha_i|m_i|\rangle+
+    \sum_i\sqrt{\langle\alpha_i^2\rangle
+       \big(\norm{L_i}_2^2-\langle m_i^2\rangle\big)},
+ \qquad \norm{L_i}_2^2=\sum_{\ell=0}^{134}p_\ell q_{\ell i}^2 .
+\]
+This is Cauchy--Schwarz on the mean-zero remainders and Legendre
+orthogonality. The two sums are below $.262622$ and $.008076$.
+The absolute value in the middle of \eqref{coef} is below $.004387$.
+For reproducibility the script rounds each square root to the next
+strictly larger multiple of $10^{-10}$.
+
+\section{The distribution of radii}
+Put $H=2^{21}$, $\alpha=2/25$, $\beta=\sqrt{1.1}$. Use
+$h=e^{-v}/H$, where $v$ has cumulative distribution $F$ and density
+$\psi$ on $[0,\tau]$ given by
+\[
+ \begin{gathered}
+ \tau=\frac{\ln(\sqrt{11}+\sqrt{10})}{\alpha\beta},\quad
+ F(v)=1-\beta\tanh\big(\alpha\beta(\tau-v)\big),\\
+ \psi(v)=F'(v)=\alpha\big(.1+2F(v)-F(v)^2\big).
+ \end{gathered}
+\]
+Here $F(0)=0$, $F(\tau)=1$. Since $\beta>1.048$, $\ln 2>.69$
+and $e^{1.9}>6.5>\sqrt{11}+\sqrt{10}$, we have
+$\tau<33\ln 2$. Thus indeed $2^{-54}\le h\le2^{-21}$. The density
+increases from $.008$ to $.088$ and
+$(\ln\psi)'=.16(1-F)$ decreases to zero. In particular
+$\psi(v)\le.008e^{.16v}$, so
+\begin{equation}\label{mom}
+ \av{h}\le\frac{.008}{.84H},\qquad
+ m_2=\av{h^2}\le\frac{.008}{1.84H^2},\qquad
+ \av{1/h}\le.088\cdot2^{54}.
+\end{equation}
+
+For all $t\ge0$ we have $G(t)\le t\av{h}/2$. To compare $G$
+and $a$ for $t\ge H$, write $x=\ln(t/H)$ and extend $F$ by 1 and
+$\psi$ by $.088$ to $x>\tau$ for the following estimates only.
+Then
+\begin{equation}\label{gain}
+ G(t)\le\tfrac53\psi(x),\qquad
+ a(t)^2\le(1-F(x))^2+2\psi(x).
+\end{equation}
+For the first bound take $\theta=(\ln\psi)'(x)\in[0,.16]$.
+Log-concavity gives $\psi(v)\le\psi(x)e^{\theta(v-x)}$. Substitute
+$s=e^{x-v}=ht$ in the defining integral for $G$. Then
+\[
+ G(t)\le\psi(x)\int_0^\infty\frac{1-\cos s}{s^{2+\theta}}\,ds
+ \le\psi(x)\left(\frac{\pi}{2}+\frac{\theta}{2(1-\theta)}\right)
+ \le\tfrac53\psi(x).
+\]
+Indeed the integral at $\theta=0$ is $\pi/2$, by writing
+$s^{-2}=\int_0^\infty y e^{-ys}\,dy$ and integrating first in $s$.
+The increase on $(0,1)$ is bounded using $1-\cos s\le s^2/2$,
+and on $[1,\infty)$ there is no increase. The last bound uses
+$\pi<22/7$.
+
+For the second bound in \eqref{gain}, we have
+\[
+ a(t)\le1-F(x)+\int_0^{\min(x,\tau)}e^{v-x}\psi(v)\,dv
+         \le1-F(x)+\psi(x),
+\]
+since $\sn s\le\min(1,1/s)$ for $s>0$. For $a(t)\ge0$ the claim
+follows by taking the difference of squares and using $a(t)\le1$.
+For negative $a(t)$ use $\sn s\ge-.22$ and
+$(1-F)^2+2\psi\ge.176$. To see the sinc bound, the first negative
+minimum has argument $s>4.45$. Indeed $\tan s-s$ increases on
+$(\pi,3\pi/2)$ and $\tan(4.45)<1/(3\pi/2-4.45)<4.45$.
+At a negative minimum the absolute value is
+$1/\sqrt{1+s^2}<.22$.
+
+The same sinc bound limits the mass at large frequencies. With
+$p=\mu((H,\infty))$ we have
+\begin{equation}\label{mass}
+ \eta\ge\rho-.22(1-\rho-p)-p/H,\qquad p<.31,
+\end{equation}
+using $\rho\ge1/8$, $\eta\le2^{-64}$ and $\sn t\ge-1/t$ for $t>0$.
+
+\section{Bounds for the modified profile}
+Put $T=2^{15}$. We prove
+\begin{equation}\label{comp}
+ \begin{aligned}
+ \mathcal W(0)&\ge1,\\
+ \mathcal W(t)&\ge-.000002&&\qquad(0<t\le T),\\
+ \mathcal W(t)&\ge.0022+.0456(1-a(t)^2)-26/t-54000/t^2
+                                      &&\qquad(t\ge T).
+ \end{aligned}
+\end{equation}
+The origin follows from \eqref{original}. For $0\le\ell\le134$
+write $b_\ell=1+\ell(\ell+1)/2$ and $u_\ell(y)=y j_\ell(y)$.
+The spherical Bessel recurrences give
+\begin{equation}\label{phase}
+ u_\ell'(y)=\cos(y-\ell\pi/2)+\sum_{k=0}^{\ell}c_{\ell k}j_k(y),
+             \qquad\sum_{k=0}^{\ell}|c_{\ell k}|\le b_\ell-1 .
+\end{equation}
+Indeed, with $z_0=\cos y$, $z_\ell=y j_{\ell-1}(y)$ for $\ell>0$,
+we have $z_1=\sin y$, $z_{\ell+2}=(2\ell+1)j_\ell-z_\ell$ and
+$u_\ell'=z_\ell-\ell j_\ell$. The sum of the absolute coefficients
+is at most $\ell$ plus the sum of $2k+1$ at
+$k=\ell-2,\ell-4,\ldots\ge0$. These recurrences follow by
+integrating the Legendre derivative identities against the plane
+wave. The defining integral bounds $j_k$ and its first two derivatives
+by one. Thus $|u_\ell'|,|u_\ell'''|\le b_\ell$.
+
+For larger arguments use $u=u_\ell$ and $m=\ell(\ell+1)$.
+The Legendre equation, integrated against the same wave, gives
+$u''+(1-m/y^2)u=0$. The energy $u'^2+(1-m/y^2)u^2$ has
+derivative $2mu^2/y^3$ and tends to one by the fixed-degree
+recurrences. For $y\ge511$ this yields
+\[
+ |u'|\le1,\qquad |u|\le1.04,\qquad
+ |u'''|\le|u'|+2m|u|/y^3\le1.001.
+\]
+For $y\ge.048T$ we have $|u|\le1.01$.
+
+\subsection*{Low and intermediate frequencies}
+For fixed $h$ the sum $d_{\ell,h}(t)+j_\ell(t)$ is the mean
+of $u_\ell'(rt)$ over $1-h\le r\le1+h$, and
+$d_\ell(t)+j_\ell(t)=u_\ell'(t)$. Symmetric averaging and
+Taylor's inequality give
+\[
+ |D_\ell-d_\ell|\le b_\ell m_2 t^2/6,\qquad
+ |D_\ell|,|d_\ell|\le 1+b_\ell,\qquad |c-\cos t|\le m_2t^2/6 .
+\]
+For $t\ge512$ one may replace $b_\ell$ in the first estimate
+by $1.001$ and $1+b_\ell$ in the second by $2$.
+Use the two data sums
+\[
+ \begin{aligned}
+ \sum_\ell p_\ell b_\ell
+       \bigg(\sum_{i\in\J}|q_{\ell i}|+(1+b_\ell)v_\ell\bigg)&<2671,\\
+ \sum_\ell p_\ell
+       \bigg(\sum_{i\in\J}|q_{\ell i}|+2v_\ell\bigg)&<4 ,
+ \end{aligned}
+\]
+with $\ell=0,\ldots,134$. Splitting at 512 and applying \eqref{mom}
+and \eqref{profile} now gives, for $t\le T$,
+\[
+ |\mathcal W-W|\le\frac{m_2}6
+ \max\{(2\cdot2671+.004)512^2,(2\cdot1.001\cdot4+.004)T^2\}
+ <.000002.
+\]
+This proves the second bound in \eqref{comp} by \eqref{original}.
+
+\subsection*{High frequencies}
+For $t\ge T$ we have $|j_\ell(r_it)|\le1.01/(r_it)$ for all
+$i\in\J$ since $r_i\ge.048$. Averaging \eqref{phase} gives
+\[
+ |D_\ell|\le1.001,\qquad
+ |D_\ell-a(t)\cos(t-\ell\pi/2)|\le1.02 b_\ell/t .
+\]
+In fact the oscillating term averages exactly to the displayed
+cosine times $a(t)$. For the remainder and the subtracted
+$j_\ell(t)$ we use $1.01/(1-h)<1.02$.
+The data inequalities, with $i,j\in\J$, are
+\begin{align*}
+ \sum_{s>0}|C_s|/s&<6,&
+ \sum_{\ell,i,j}p_\ell |M_\ell(i,j)|/(r_ir_j)&<52015,\\
+ \sum_{\ell,i}p_\ell |q_{\ell i}|/r_i&<31/4,&
+ \sum_{\ell}p_\ell b_\ell v_\ell&<7/4 .
+\end{align*}
+The sums of $p_\ell v_\ell$ over even and odd degrees are
+$E=.038777820464$ and $O=.045687400404$. Hence \eqref{profile}
+differs from
+\[
+          K+\gamma a\cos t-a^2(E\cos^2t+O\sin^2t)
+\]
+by at most
+\[
+ \frac{6+2\cdot1.001\cdot1.01\cdot31/4+2.001\cdot1.02\cdot7/4}{t}
+                      +\frac{1.01^2\cdot52015}{t^2}
+ \le\frac{26}t+\frac{54000}{t^2}.
+\]
+Complete the square in $a\cos t$. Since
+$K-O-\gamma^2/(4(O-E))>.0022$ and $O>.0456$, this proves
+\eqref{comp}.
+
+\section{Conclusion}
+Apply \eqref{comp} and \eqref{mom} to the left side of
+\eqref{debit}. For $0<t\le T$ we have
+\[
+     \mathcal W(t)-.28G(t)\ge-.000002-.28T\av h/2>-.000023 .
+\]
+For $T\le t\le H$ the lower bound
+$.0022-26/T-54000/T^2-.28H\av h/2$ is positive.
+For $t\ge H$ use \eqref{gain} and
+$\psi=\alpha(.1+2F-F^2)$. They give
+\begin{align*}
+ .0456(1-a^2)-.28G
+ &\ge .0456(2F-F^2-2\psi)-.28\cdot\tfrac53\psi\\
+ &=\big(.0456/\alpha-.0912-.28\cdot\tfrac53\big)\psi-.00456
+ \ge-.00456.
+\end{align*}
+Thus $\mathcal W(t)-.28G(t)\ge .0022-.00456-26/H-54000/H^2
+>-.00238$ on this last range. At the origin the value is at least
+one. Integrating and using \eqref{mass} and \eqref{debit} yields
+\[
+ \begin{aligned}
+ \rho&\le.1241+.000023+.31\cdot.00238+80\sqrt\eta+6\eta
+                  +.761\eta\cdot.088\cdot2^{54}\\
+     &<.124927<1/8 .
+ \end{aligned}
+\]
+This contradicts the choice of $X$ and proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{HF}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/releases/v1.22.0/hopflight.pdf}{\emph{Rotations with squarefree norms and finite distance graphs in three dimensions}}, Theorem~1, 2026.
+\bibitem{N}
+\emph{A quantitative eight-colour obstruction in three dimensions},
+companion paper, \S\S2--3 and the verification supplement
+\texttt{BASE.md}, 2026.
+\bibitem{U}
+A.~Uyar,
+\href{https://doi.org/10.5281/zenodo.25132596}{\emph{Unit-distance avoidance in three-space: a density bound and a ten-color lower bound}}, Part~I, December 2026.
+The \href{https://github.com/aliuyar1234/verified-math-bounds/tree/446dcfe64dc98fa6cf2015844a116bbc12b0162e/175-chromatic-number-r3}{Stage~2 data and analytic reduction}
+are used at revision \texttt{446dcfe6}.
+\end{thebibliography}
+\end{document}
+

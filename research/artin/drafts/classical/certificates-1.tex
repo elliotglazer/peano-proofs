@@ -1,0 +1,304 @@
+\section{A rational test for a pole}\label{az:section}
+
+We turn the order criterion into a single number sentence. The
+test uses a signed list of induced characters and counts zeros
+of every regularized linear function on \emph{one common disk}.
+This permits cancellations at coincident zeros of arbitrary orders.
+In particular it requires no test of equality of computed zeros.
+
+\subsection{The record}
+
+Use the finite list codes of \cite[\S\S1--2]{PeERH}.
+For precision, the pair code of $x,y\in\N$ is
+$(x+y)(x+y+1)/2+y$. A list of length $l$ is the pair of its
+length and a pair $(b,c)$ with $b>0$ divisible by $1,\ldots,l$.
+Its entry at $j$ for $0\le j<l$ is
+$c\bmod(1+(j+1)b)$, required to be less than $b$.
+Code an integer $z$ by $2z$ if nonnegative and $-2z-1$
+otherwise, a rational by a pair of an integer numerator code
+and a positive natural denominator. Fractions need not be reduced.
+All ordered tuples below except the indicated pairs use list codes.
+A complex rational during a computation is a pair of rationals.
+Use the convention $0^0=1$.
+
+\begin{definition}\label{az:bad}
+The predicate $\operatorname{ArtinBad}(w)$ uses a record
+\[
+             (f,\mathbf t,\mathcal D,T,r,J,L,U,W,V).
+\]
+Malformed records and failures of any requirement give false.
+Here $T,r$ are rational, $0<r<1/8$, and $J,L,U,W,V$ are
+positive natural numbers. The following are the data and tests.
+
+\smallskip
+\noindent\textbf{The field and the character.}
+Use for $f$ the integer coefficient list in increasing order of
+a monic irreducible polynomial in $\Z[X]$ of degree $d\ge1$.
+Put $M=\Q[X]/(f)$, $\vartheta=X\bmod f$. The list $\mathbf t$
+must give $d$ distinct roots of $f$ in $M$, each specified by
+$d$ rational coordinates on $1,\vartheta,\ldots,\vartheta^{d-1}$.
+Use the resulting automorphisms $g$ sending $\vartheta$ to
+these roots as the ordered group $G$, with multiplication by
+composition.
+
+The nonempty list $\mathcal D$ has entries
+$(a_i,H_i,t_i,k_i)$. Use signed integers $a_i$, a list of
+$d$ membership bits for a subgroup $H_i$ and a list $t_i$
+of $d$ residues in $\{0,\ldots,d-1\}$, zero off $H_i$,
+giving a homomorphism $H_i\to\Z/d\Z$ on the subgroup.
+Require $0\le k_i\le J$. Put $e_i=1$ if $t_i$ is zero on
+$H_i$ and $e_i=0$ otherwise. For $i,j$ let $m_{ij}$ count
+double cosets $H_i xH_j$ such that
+$t_i(b)=t_j(x^{-1}bx)$ for every $b\in H_i\cap xH_jx^{-1}$.
+Require
+\begin{equation}\label{az:character}
+    \sum_i a_i [G:H_i]>0,\qquad
+    \sum_i a_i e_i=0,\qquad
+    \sum_{i,j}a_i a_j m_{ij}=1 .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Local lists.}
+Compute the integral basis and absolute discriminant $D$ of $M$
+as in \cite[\S3.1]{PeERH}. For each rational prime $p\le L^4$
+take the finite ring $\OO_M/p\OO_M$. List its proper prime
+ideals by subsets, using the multiplication table. Choose the
+first one, representing $Q$ over $p$. Compute its stabilizer
+$\Delta$ in $G$, the subgroup $I$ of $\Delta$ acting trivially
+on the residue field, and the first $\sigma\in\Delta$ inducing
+the $p$th power there.
+
+For each $i$ and each $\Delta$-orbit on $G/H_i$ choose a
+representative $xH_i$. Let $l$ be the number of $I$-orbits
+inside that orbit. If $t_i$ vanishes on $x^{-1}Ix\cap H_i$,
+choose $b\in I$ with $h=x^{-1}b\sigma^l x\in H_i$ and
+include in the list for $i$ one entry
+\[
+                          (p^l,t_i(h)).
+\]
+Otherwise include nothing for this orbit. Keep separate entries
+even when equal. In these instructions any finite selection can
+use the least code or first representative in the specified
+orders. Failed selections give false.
+
+For $1\le n\le L^4$, $0\le h<d$, let $A_{i,n,h}$ count
+tuples of exponents $0\le b_j\le n$ on the list
+$(N_j,t_j')$ for $i$, satisfying
+\[
+              \prod_j N_j^{b_j}=n,\qquad
+              \sum_j b_j t_j'\equiv h\pmod d.
+\]
+The empty product is one and the empty sum zero.
+
+\smallskip
+\noindent\textbf{Rational approximations.}
+Put $c=2+iT$, $y=1/2+iT$ with the imaginary unit denoted by
+$i$ in complex expressions. Form $B$ of Lemma~\ref{ac:hadamard}
+and the following rationals and complex rationals, using indices
+starting from zero in sums without a lower limit:
+\begin{align*}
+ x_n&=\frac{n-1}{n+1},&
+ u_n&=2\sum_{j<U}\frac{x_n^{2j+1}}{2j+1},&
+ b_n&=\frac{2x_n^{2U+1}}{(2U+1)(1-x_n^2)},\\
+ \pi_W&=4\sum_{j<W}\frac{(-1)^j}{2j+1},&
+ t_{n,h}&=2\pi_W h/d-Tu_n,&
+ E_{n,h}&=\sum_{j<V}\frac{(\sqrt{-1}\,t_{n,h})^j}{j!},\\
+ \eta_{n,h}&=\frac{8}{2W+1}+|T|b_n+\frac{|t_{n,h}|^V}{V!}.
+\end{align*}
+For each list index $i$ separately put $w_{-1}=b'_{-1}=0$.
+For $0\le j\le J$ compute
+\begin{align*}
+ w_j&=\sum_{n=1}^{L^4}\sum_{h=0}^{d-1}
+              \frac{A_{i,n,h}}{n^2 j!}(-u_n)^j E_{n,h},\\
+ b'_j&=\frac{4^j3^d}{L}+
+       \sum_{n=1}^{L^4}\sum_{h=0}^{d-1}
+       \frac{A_{i,n,h}}{n^2 j!}
+       \big((u_n+b_n)^j-u_n^j+u_n^j\eta_{n,h}\big).
+\end{align*}
+Form by binomial expansion the polynomial
+\[
+ P_i(s)=\sum_{j=0}^J
+  \big((c-1)^{e_i} w_j+e_i w_{j-1}\big)(s-c)^j
+          =\sum_{j=0}^J p_{i,j}(s-y)^j
+\]
+and the error allowance
+\begin{equation}\label{az:error}
+ E_i=9B(8/9)^{J+1}+
+        \sum_{j=0}^J 2^j\big((1+|T|)b'_j+b'_{j-1}\big).
+\end{equation}
+Use $|z|_\infty$ and $|z|_1$ for the maximum and sum of the
+absolute values of the real and imaginary parts. The last tests
+are
+\begin{equation}\label{az:test}
+ |p_{i,k_i}|_\infty r^{k_i}>
+        E_i+\sum_{\substack{0\le j\le J\\j\ne k_i}} |p_{i,j}|_1 r^j
+     \quad(\text{every }i),\qquad \sum_i a_i k_i<0.
+\end{equation}
+The predicate holds just when all requirements hold.
+\end{definition}
+
+Every test is primitive recursive. The field test uses the
+bounded interpolation and lattice searches of
+\cite[\S3.1]{PeERH}. The integral basis gives the group matrices
+on $\OO_M$ by rational matrix multiplication, with integer
+entries since all automorphisms preserve integrality. Reduction
+modulo $p$ therefore computes the finite actions. The local
+selection loops range over subsets of $p^d$ elements or the
+given group tables. The exponent tuples are bounded by a product
+of explicit finite ranges. The polynomial, powers, factorials,
+sums and inequalities use rational arithmetic. No roots of unity
+or transcendental values enter the verifier. Its primitive
+recursive notation can also be expanded by computation traces
+as in \cite[\S1]{PeERH}.
+
+\begin{theorem}\label{az:target}
+In the number language,
+\[
+                 \PA\ \vdash\ \forall w\ 
+                                  \neg\operatorname{ArtinBad}(w).
+\]
+\end{theorem}
+The proof of this number theorem concludes in
+Theorem~\ref{ap:final}. We first show that the test detects
+exactly the failures in question.
+
+\subsection{Exactness}
+
+\begin{proposition}\label{az:exact}
+In the arithmetic interpretation, given the Dedekind zero theorem
+of \cite{PeERH}, a record satisfying $\operatorname{ArtinBad}$
+exists if and only if some nontrivial irreducible Artin product
+over a finite Galois extension of number fields has no entire
+continuation.
+\end{proposition}
+
+\begin{proof}
+First, the group and character data are exact. The field is
+Galois over $\Q$ because $f$ splits into distinct roots in $M$,
+and the given automorphisms exhaust its group by degree.
+For $\zeta_d=\exp(2\pi\sqrt{-1}/d)$ put
+$\xi_i(h)=\zeta_d^{t_i(h)}$. Then
+$\psi=\sum_i a_i I_{H_i,\xi_i}$ is a virtual character. By
+\eqref{fa:double} and reciprocity, \eqref{az:character} asserts
+positive degree, no trivial constituent and norm squared one.
+Since its coefficients on the simple characters are integers,
+exactly one coefficient is nonzero, equal to $1$ or $-1$.
+Positive degree gives $1$. Conversely every nontrivial simple
+character is represented by such data by Theorem~\ref{fa:brauer},
+and the normal field can always be put in the indicated format.
+
+In the local lists the choices of $Q$ correspond to primes by the
+quotient map, and the inertia and residue power tests use their
+full residue fields. Lemma~\ref{al:factor}, including the return
+map on an inertia orbit, gives a reciprocal Euler factor
+$(1-\zeta_d^{t_i(h)}(p^l)^{-s})^{-1}$ for exactly the recorded
+orbits. Each $N_j$ is the norm of the corresponding prime of
+$M^{H_i}$. Expanding the geometric series, the coefficient of
+$n^{-s}$ in $L(s,\xi_i,M/M^{H_i})$ for $n\le L^4$ is
+\[
+                      \sum_{h=0}^{d-1} A_{i,n,h}\zeta_d^h .
+\]
+No larger prime or exponent is needed since $N_j\ge2$.
+The sum of the counts over $h$ is at most the number of
+integral ideals of norm $n$ in $M^{H_i}$ by ideal factorization.
+The same bound holds for the absolute values of all the series
+coefficients, including the tail.
+
+Write $F_i=F_{H_i,\xi_i}$. We verify
+\begin{equation}\label{az:bound}
+             |P_i(s)-F_i(s)|\le E_i\qquad(|s-c|\le2).
+\end{equation}
+The logarithm expansion gives $0\le\log n-u_n\le b_n$ by
+bounding the positive tail geometrically. Integration of the
+finite geometric expansion for $(1+x^2)^{-1}$ on $[0,1]$
+gives $|\pi-\pi_W|\le4/(2W+1)$. Consequently the true phase
+$2\pi h/d-T\log n$ differs from $t_{n,h}$ by at most
+$8/(2W+1)+|T|b_n$. The complex exponential of an imaginary
+argument is Lipschitz with constant one on the real parameter,
+and its Taylor remainder of order $V-1$ is bounded by
+$|t_{n,h}|^V/V!$ by the integral remainder. Hence $\eta_{n,h}$
+bounds the phase factor error.
+
+The degree-$j$ coefficient at $c$ of the unregularized series
+has terms
+\[
+       \frac{(-\log n)^j}{n^2 j!}
+                    \exp\big(\sqrt{-1}(2\pi h/d-T\log n)\big)
+\]
+for each occurrence of a phase $h$. First replace the power
+of $\log n$ keeping the true phase, then replace the phase
+with $E_{n,h}$. This costs at most the summand of $b'_j$ per
+occurrence. For $n>L^4$ use
+$(\log n)^j/j!\le4^j n^{1/4}$ and
+$n^{-7/4}\le L^{-1}n^{-3/2}$. The ideal bound of
+\cite[\S4.1]{PeERH} gives
+$\zeta_{M^{H_i}}(3/2)\le3^d$. Thus $w_j$ has error at most
+$b'_j$. After multiplication by $(s-1)^{e_i}$ the coefficient
+error through degree $J$ is at most
+$(1+|T|)b'_j+b'_{j-1}$. The remaining exact Taylor terms of
+$F_i$ have sum of absolute values at most $9B(8/9)^{J+1}$
+on radius two by Cauchy's estimate on radius $9/4$ from
+Lemma~\ref{ac:hadamard}. This proves \eqref{az:bound}.
+
+Suppose \eqref{az:test} holds. On $|s-y|=r$ we have
+$|s-c|\le3/2+r<2$. Thus
+\[
+ |F_i(s)-p_{i,k_i}(s-y)^{k_i}|
+                     < |p_{i,k_i}(s-y)^{k_i}|.
+\]
+By the boundary comparison of \cite[\S2.5]{PeERH} this gives
+exactly $k_i$ zeros in the disk, counted with multiplicities,
+and none on its boundary. This includes $k_i=0$. By
+\eqref{al:product} and the last inequality of \eqref{az:test}
+the sum of the local orders of $L(s,\psi,M/\Q)$ in the disk
+is negative. Indeed one may use the union of the finite zero
+lists of all $F_i$, deleting repeated points and using order
+zero for units. At least one order is negative, proving that
+there is no entire continuation.
+
+Conversely, by Proposition~\ref{ac:reduction} a failure gives a
+nontrivial simple character over a normal $M/\Q$ and a point
+$\rho=1/2+\sqrt{-1}\,\gamma$ with negative order. Take its
+finite character data above. Put $k_i=\operatorname{ord}_\rho F_i$
+and write $f_{i,j}(z)$ for the degree-$j$ Taylor coefficient of
+$F_i$ about $z$. Then $\sum_i a_i k_i<0$. Choose a rational
+$0<r<1/8$ simultaneously so small that
+\[
+ |f_{i,k_i}(\rho)|_\infty r^{k_i}
+           -\sum_{j\ne k_i}|f_{i,j}(\rho)|_1r^j>0
+                         \qquad(\text{every }i).
+\]
+Terms below $k_i$ vanish and the higher tail is $O_i(r^{k_i+1})$
+by Cauchy's bound on radius one. For centers within $1/4$ of
+$\rho$ the same geometric bound on coefficients with one
+common constant follows by bounding the functions on radius
+two about $\rho$. Each coefficient is continuous there. Thus
+the sums are continuous and a rational $T$ close enough to
+$\gamma$ gives these same inequalities at $y$, with a common
+positive rational margin $\delta$. All choices are from finite
+lists of comparisons or geometric tail bounds using the tables
+of the given functions. In particular the order of these choices
+leaves $T,r$ fixed before using $B$ in the precision search.
+
+Now make all $E_i<\delta/5$. First increase $J$ beyond all
+$k_i$ to control the geometric tail. Then increase $L$ to
+control the finite sum of the terms with $1/L$. For the
+now fixed finite lists take $U,W$ large for the logarithm and
+arctangent errors and finally $V$ large for the exponential
+remainders. The powers of $u_n$ remain bounded for these fixed
+lists and the factorial remainder tends to zero by the ratio
+bound. This gives one choice for all the inequalities.
+
+On $|s-y|\le2r$ the error is still bounded by $E_i$ by
+\eqref{az:bound}. Extend the coefficient list of $P_i$ by
+zeros beyond $J$. Cauchy's estimate gives
+\[
+     \sum_{j\ge0}|p_{i,j}-f_{i,j}(y)|_1 r^j
+                      \le \sqrt2 E_i\sum_{j\ge0}2^{-j}
+                      = 2\sqrt2 E_i.
+\]
+The loss in the margin, including the extra $E_i$ in the
+verifier, is at most $(1+2\sqrt2)E_i<\delta$. Thus every test
+in \eqref{az:test} holds. Finite list coding produces the
+required number record.
+\end{proof}

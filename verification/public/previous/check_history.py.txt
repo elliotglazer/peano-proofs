@@ -1,0 +1,108 @@
+"""Check archived research notes as data. No historical program is executed.
+Use --show N030 to read a note or see its tagged location.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / "research" / "history"
+EVIDENCE = ROOT / "verification" / "evidence"
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def require(value, reason):
+    if not value:
+        raise ValueError(reason)
+
+
+def inspect(entries, parts, versions):
+    pos, number, payloads, by_id = {}, {}, {}, {}
+    for i, row in enumerate(entries, 1):
+        name, ident, topic = row["name"], row["id"], row["topic"]
+        require(ident == f"N{i:03d}", "index order")
+        require(re.fullmatch(r"[\w.-]+", name) and re.fullmatch(r"[a-z0-9]+", topic), "name")
+        if "omissions" in row:
+            require(row["omissions"] and set(row["omissions"]) <= {
+                "local path omitted", "first line omitted", "coordination text omitted"
+            } and re.fullmatch("[a-f0-9]{64}", row["source_sha256"])
+                    and row["source_sha256"] != row["sha256"], "omission")
+        if "version" in row:
+            hit = versions.get(row["version"], {}).get(row["path"])
+            require(hit and hit == row["sha256"], "tag pointer")
+        elif "duplicate" in row:
+            target = by_id.get(row["duplicate"])
+            require(target and (target["sha256"], target["bytes"]) ==
+                    (row["sha256"], row["bytes"]), "duplicate pointer")
+        else:
+            fn = row["path"]
+            require(re.fullmatch(topic+r"-[0-9]{2}\.txt", fn) and fn in parts, "volume")
+            block = parts[fn]
+            header = f"===== {ident}   {name}   {row['bytes']} bytes =====\n".encode()
+            p = pos.get(fn, 0)
+            q, end = p+len(header), row["offset"]+row["bytes"]
+            require(q == row["offset"] and block[p:q] == header, "boundary")
+            require(row["line"] == number.get(fn, 1)+1, "line number")
+            payload = block[q:end]
+            require(payload and digest(payload) == row["sha256"], "body")
+            require(block[end:end+2] == b"\n\n", "separator")
+            payload.decode("utf8")
+            pos[fn] = end+2
+            number[fn] = row["line"]+payload.count(b"\n")+2
+            payloads[ident] = payload
+        by_id[ident] = row
+    require(pos == {k: len(b) for k, b in parts.items()}, "unindexed bytes")
+    return payloads
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--show", help="print a note or a reference to a Git tag")
+    args = cli.parse_args()
+    parts = {p.name: p.read_bytes() for p in ARCHIVE.glob("*.txt")}
+    items = json.loads((ARCHIVE/"index.json").read_text("utf8"))
+    versions = {}
+    for pin in json.loads((ARCHIVE/"tags.json").read_text("utf8")):
+        v = pin["tag"]
+        require(re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", v) and v not in versions, "tag")
+        raw = (EVIDENCE/(v+".json")).read_bytes()
+        require(digest(raw) == pin["evidence_sha256"], "changed record")
+        doc = json.loads(raw)
+        require(doc["version"] == v, "wrong release")
+        versions[v] = doc["files"]
+    data = inspect(items, parts, versions)
+    if args.show:
+        index = {x["id"]: x for x in items}
+        entry = index.get(args.show)
+        if entry is None:
+            cli.error("unknown note")
+        if "version" in entry:
+            print(entry["version"], entry["path"])
+        else:
+            print(data[entry.get("duplicate", args.show)].decode("utf8"), end="")
+        return
+    one = next(x for x in items if "offset" in x)
+    two = next(x for x in items if "version" in x)
+    for changed, key, value, reason in [
+        (one, "line", 0, "line number"), (one, "offset", -1, "boundary"),
+        (one, "sha256", "0"*64, "body"), (two, "sha256", "0"*64, "tag pointer"),
+    ]:
+        try:
+            inspect([x if x is not changed else dict(x, **{key: value}) for x in items],
+                    parts, versions)
+        except ValueError as err:
+            require(str(err) == reason, "wrong failure")
+        else:
+            raise ValueError("accepted altered item")
+    print(len(versions), "historical manifests;", len(items), "entries;",
+          len(data), "local payloads in", len(parts), "volumes")
+    print(sum("omissions" in x for x in items), "marked omissions; 4 rejected changes")
+
+
+if __name__ == "__main__":
+    main()

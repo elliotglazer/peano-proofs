@@ -1,0 +1,807 @@
+\section{Prime excess on a common band}\label{sec:primes}
+
+We prove the implication from an off-line zero to the prime data
+of \cite[\S3]{ERH}, and the fixed-interval estimate used later in
+\cite[\S12]{ERH}. Two choices of finite data are important here.
+A single rectangle suffices for the analytic argument, and we can
+select the entire prime band using finitely many tests on algebraic
+dilations. For related constructions see
+\cite[\texttt{Primes/Gaussian}, \texttt{Primes/Select} and
+\texttt{Primes/Round}]{LeanERH}. We give the arguments below, using
+the arithmetic of the preceding sections. Throughout, a fixed
+number field, group, or list may have arbitrary internal size.
+
+\subsection{The prime data and their normalization}\label{pr:data}
+
+Let $K/\Q$ be finite Galois, $G=\operatorname{Gal}(K/\Q)$,
+$d=|G|$. For a conjugacy class $C$ of $G$ put
+\[
+ F_C=\frac{\mathbf 1_C}{|C|},\qquad d_p=\frac{p-1}{p^2}.
+\]
+For a rational prime $p$ unramified in $K$ let $\sigma_p$ be
+any representative of its class of arithmetic Frobenius elements.
+Take $h\in G$ and let $C$ be the class of $h^{-1}$. Then
+\begin{equation}\label{pr:placeweight}
+ \sum_{\substack{v\mid p\\ \operatorname{Frob}_v=h^{-1}}}
+              \frac{[K_v:\Q_p]}d=F_C(\sigma_p).
+\end{equation}
+Indeed, by \ref{fi:frob}, the reductions into $\overline{\F}_p$
+form a free transitive right $G$-set, with $[K_v:\Q_p]$ maps above
+$v$. Composing a reduction on the right by $g$ conjugates its
+Frobenius $\sigma$ to $g^{-1}\sigma g$. If $\sigma\in C$ there
+are $d/|C|$ such $g$ giving $h^{-1}$, and otherwise none. At each
+selected place,
+\[
+                         h(z)^p\equiv z\pmod v
+                         \qquad (z\in\OO_K).
+\]
+This explains the inverse in the choice of class, which may differ
+from the class of $h$.
+
+For a finite union $B$ of bounded intervals with positive endpoints
+let $|B|_{\log}$ be the length of $\log B$, counting overlaps just
+once. Endpoints have length zero. We call finite unions of closed
+such intervals bands. We count components after merging touching
+intervals.
+
+\begin{definition}[Regular data]\label{pr:regular}
+Fix $K,G,d,h$ as above, a rational prime $q$ split completely in
+$K$, a principal prime $(\alpha)$ over $q$, and a rational
+$0<\delta<10^{-3}$. Write
+\[
+ a=\tfrac12-\delta,\qquad \xi=\delta/1000,\qquad
+ X\longrightarrow\infty,\qquad m=q^u\asymp X^a,\quad u\in\N .
+\]
+A regular family has, at each scale, bands
+\[
+ L^\circ\subset L\subset[m^{-\xi},m^\xi],\qquad
+ \mathcal H\subset[m^{-\xi},m^\xi].
+\]
+Here $L^\circ$ denotes a closed trimmed band. The following
+conditions hold for all sufficiently large scales, with constants
+independent of the scale.
+\begin{enumerate}
+\item For some fixed $B$, each band has at most $m^B$
+components. Their lengths and intervening gaps in the ordinary
+coordinate are at least $m^{-B}$. The number of components of
+$\mathcal H$ is $\asymp\log m$, and their logarithmic lengths and
+intervening logarithmic gaps are bounded above and below by fixed
+positive constants.
+\item Multiplying $L$ by $q^\Z$ tiles the positive half-line
+with overlaps allowed only at endpoints. In particular
+$|L|_{\log}=\log q$. The trim satisfies
+\[
+ \dist(L^\circ,\R\setminus L)\ge m^{-B},
+       \qquad |L\setminus L^\circ|_{\log}\le m^{-3}.
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Prime excess]\label{pr:target}
+Suppose the zeta function of some number field has a zero off the
+critical line in $0<\Re w<1$. There are $K,\delta,h$ as in
+Definition~\ref{pr:regular} such that for every fixed $q,(\alpha)$
+as there, a regular family satisfies
+\begin{equation}\label{pr:excess}
+ \sum_{\substack{p\ {\rm unramified}\\ sp/X\in L^\circ}}
+ d_p\log p
+ \sum_{\substack{v\mid p\\ \operatorname{Frob}_v=h^{-1}}}
+        \frac{[K_v:\Q_p]}d
+       \ \ge\ \frac{\log q}{d}+m^{-1+\xi}
+                     \qquad(s\in\mathcal H)
+\end{equation}
+at every sufficiently large scale. Such $q$ can be taken
+arbitrarily large by \ref{rc:principal}. If $a=A_0/B_0$ with
+positive integers $A_0,B_0$, we can take
+\[
+ X=q^{B_0 n},\qquad m=q^{A_0 n}=X^a\qquad(n\longrightarrow\infty),
+ \qquad B=16.
+\]
+The bands have endpoints that are rational powers of $q$ and
+admit a simultaneous arithmetic table.
+\end{lemma}
+
+The two prime estimates will use the same class series. We first
+establish their analytic properties, then give the fixed-interval
+estimate, and finally prove Lemma~\ref{pr:target}.
+
+\subsection{Cyclic restriction and transfer of zeros}\label{pr:cyclic}
+
+For every cyclic subgroup $U$ of $G$, take the modulus of
+\ref{rc:cyclic} for $K/K^U$. Include $U=\{1\}$. Choose one finite
+set $S$ of rational primes containing the ramified primes for
+$K/\Q$ and all primes below these moduli. We may enlarge $S$ at
+will. A superscript $S$ on an Euler product deletes every factor
+over $S$. For a character $\chi$ of $U$, let $L^S_{U,\chi}$ be
+the ray function supplied by composing $\chi$ with the map of
+\ref{rc:cyclic}, with this deletion. At a retained prime
+$\mathfrak p$ of $K^U$ its character value is
+$\chi(\operatorname{Frob}_{\mathfrak p}(K/K^U))$. It has trivial
+ray character exactly when $\chi$ is trivial. By
+\eqref{an:log}, \ref{an:continuation} and \ref{an:nonzero} the
+functions are meromorphic on $\Re w>0$ and have no zeros on
+$\Re w\ge1$. The trivial character has a simple pole at $1$,
+and there are no other poles. Indeed each further deletion
+multiplies by a factor
+$1-\lambda (N\mathfrak p)^{-w}$ with $|\lambda|=1$, nonzero in
+this half-plane and throughout $\Re w>0$. The same assertions
+apply to the corresponding zeta functions with their simple
+pole at $1$.
+
+For a class function $f$ write, initially for $\Re w>1$,
+\begin{equation}\label{pr:series}
+ D(f)(w)=\sum_{p\notin S}\sum_{\nu\ge1}
+                  f(\sigma_p^\nu)(\log p)\,p^{-\nu w},
+ \qquad D_C=D(F_C).
+\end{equation}
+The majorant is $\max|f|\sum_{n\ge2}(\log n)n^{-\Re w}$. For
+any subgroup $H\le G$ and one-dimensional character $\chi$ set
+\[
+ I_{H,\chi}(\sigma)=
+   \sum_{\substack{xH\in G/H\\ \sigma xH=xH}}
+              \chi(x^{-1}\sigma x).
+\]
+This is well defined since $\chi$ is invariant under conjugation
+in $H$. The identities we need are
+\begin{equation}\label{pr:cycle}
+ D(I_{U,\chi})=-\frac{(L^S_{U,\chi})'}{L^S_{U,\chi}},\qquad
+ D(I_{H,1})=-\frac{(\zeta^S_{K^H})'}{\zeta^S_{K^H}} .
+\end{equation}
+To verify the first identity take an orbit of $\sigma_p$ on $G/U$
+of length $l$ through $xU$. It corresponds by \ref{fi:frob}
+to a prime of norm $p^l$. At a compatible lift the relative
+Frobenius is $x^{-1}\sigma_p^l x$. Only powers $\nu=lj$ contribute
+from this orbit, giving $l$ copies of
+$\chi(x^{-1}\sigma_p^l x)^j$. Thus $(\log p)l=\log(p^l)$ gives
+exactly the local negative logarithmic derivative by
+differentiation in \eqref{an:log}. For $H$ arbitrary the identical
+cycle count with constant character gives the second identity.
+
+For \emph{every} $g\in U$, with $C=[g]$, we have
+\begin{equation}\label{pr:invert}
+ F_C=\frac1d\sum_{\chi\in\widehat U}\overline{\chi(g)}I_{U,\chi}.
+\end{equation}
+The character sum for one coset is $|U|$ if
+$x^{-1}\sigma x=g$ and zero otherwise, by the geometric sum of
+roots of unity. Each such coset gives $|U|$ elements $x$
+satisfying the equation, since $U$ is abelian. Counting these
+elements proves \eqref{pr:invert}. Taking $U=\langle g\rangle$
+continues $D_C$ meromorphically to $\Re w>0$ by
+\eqref{pr:cycle}. Its residue at $1$ is $1/d$.
+Continue $D(f)$ linearly using the basis $F_C$. All identities
+above hold there by \ref{fo:complex}, clearing denominators and
+poles in the finitely many expressions before using uniqueness.
+In particular \eqref{pr:invert} also computes $D_C$ using a
+larger cyclic group containing $g$.
+
+At a point $\rho$ of the open strip set
+\[
+ r_C(\rho)=\operatorname{res}_{w=\rho}D_C(w),\qquad
+ \Theta_\rho(g)=-d\,r_{[g]}(\rho),\qquad
+ m_F(\rho)=\operatorname{ord}_\rho\zeta_F.
+\]
+Indeed for $L(w)=(w-\rho)^m u(w)$, with $u(\rho)\ne0$,
+$-L'/L=-m/(w-\rho)-u'/u$. There can be at most simple poles,
+and we take residue zero at a regular point. From
+\eqref{pr:invert} and \eqref{pr:cycle},
+\[
+ \Theta_\rho(g)=
+ \sum_{\chi\in\widehat U}\overline{\chi(g)}
+              \operatorname{ord}_\rho L^S_{U,\chi}
+                  \qquad(g\in U).
+\]
+These orders are nonnegative integers. At $g=1$ the sum is
+$m_K(\rho)$ by also taking $U=\{1\}$. Consequently
+$|\Theta_\rho(g)|\le m_K(\rho)$ for all $g$. For every $H\le G$,
+\begin{equation}\label{pr:transfer}
+ m_{K^H}(\rho)
+ =\frac1d\sum_{x\in G} I_{H,1}(x)\Theta_\rho(x)
+ =\frac1{|H|}\sum_{x\in H}\Theta_\rho(x)\le m_K(\rho).
+\end{equation}
+The first equality follows by taking residues in the basis $F_C$,
+the second by summing over fixed cosets. The final inequality uses
+that the left side is real. This proves transfer of zeros to
+a normal closure. It also confines all possible poles of $D_C$ in
+the strip to zeros of $\zeta_K$ and gives
+\begin{equation}\label{pr:residue}
+ |r_C(\rho)|\le m_K(\rho)/d,\qquad
+ r_{\{1\}}(\rho)=-m_K(\rho)/d .
+\end{equation}
+
+The real coefficients of $D_C$ in \eqref{pr:series} give conjugate
+residues at conjugate points. If $\rho$ is a real strip zero of
+$\zeta_K$, applying \eqref{pr:transfer} to $H=G$ and
+\ref{an:nonzero} to $\zeta_\Q$ gives
+\begin{equation}\label{pr:sign}
+       \sum_C |C|r_C(\rho)=0,\qquad \max_C r_C(\rho)>0.
+\end{equation}
+The second assertion follows from the strictly negative identity
+term. It will ensure the correct sign at a dominant real zero.
+
+All the finite data here can be formed together. Subgroups,
+characters, cosets, fields, moduli and the maps on the ray groups
+are number codes, with their required identities given by arithmetic
+tests. Use the simultaneous tables of \S\ref{sec:analysis} for all
+their functions and derivatives. Products of a list of values use
+ordinary finite precision traces, for example by bounding each
+factor by $M\ge1$ and taking individual errors at most
+$\epsilon/(l(M+1)^l)$ for $l\ge1$ factors and $0<\epsilon<1$.
+Logarithmic derivatives on compact zero-free edges can be evaluated
+using positive lower bounds for the denominators. Orders and the
+finite zero lists in the argument below are those of
+\ref{fo:complex}. Thus all the continuations are obtained from
+one list of cyclic extensions.
+
+\subsection{Fixed intervals at small dilations}\label{pr:ordinary}
+
+Use positive atomic notation
+\[
+ \mu_C=\sum_{p\notin S}\sum_{\nu\ge1}
+      F_C(\sigma_p^\nu)\frac{\log p}{p^\nu}\,\delta_{\nu\log p}.
+\]
+An integral against $\mu_C$ means the indicated sum. Each unit
+interval $[y,y+1]$ with $y\ge0$ has mass $O(1+y)$ by counting
+integers $n=p^\nu\le e^{y+1}$ with weight at most
+$(y+1)e^{-y}$. The measure vanishes on the negative half-line.
+
+\begin{lemma}[Fixed-interval class estimate]\label{pr:density}
+For $0<A<B$ fixed,
+\begin{equation}\label{pr:fixed}
+ \lim_{s\downarrow0}
+  \sum_{\substack{p\notin S\\ A\le ps\le B}}
+        d_p\log p\, F_C(\sigma_p)
+             =\frac{\log(B/A)}d .
+\end{equation}
+Either endpoint may be omitted. We can take all unramified
+rational primes or exclude any fixed finite list. A finite table
+of classes and intervals with prescribed positive tolerances
+admits one threshold for all smaller $s>0$.
+\end{lemma}
+
+\begin{proof}
+Put $D^*(z)=D_C(1+z)-1/(d z)$. By the preceding analysis this
+function is holomorphic on a neighborhood of every compact
+segment of the imaginary axis, including at zero by removal.
+For example, in the cyclic formula use the logarithmic derivatives
+of $(w-1)^{e_\chi}L^S_{U,\chi}(w)$ at $w=1+z$, where
+$e_\chi=\mathbf1_{\chi=1}$. Their denominators are all nonzero
+on the segment. For
+$R>0$ and a continuous kernel
+\[
+ J(x)=\int_{-R}^R A_1(v)e^{ivx}\,dv,\qquad
+          |J(x)|\ll(1+|x|)^{-4}
+\]
+with $A_1$ continuous, we claim
+\begin{equation}\label{pr:kernel}
+ \int J(t-y)\,d\mu_C(y)-\frac1d\int_0^\infty J(t-y)\,dy
+             =\int_{-R}^R e^{ivt}A_1(v)D^*(iv)\,dv .
+\end{equation}
+Insert damping $e^{-\epsilon y}$ on the left for $\epsilon>0$.
+Absolute tails are bounded using the unit intervals, so finite
+sums and bounded integrations give the right side with
+$D^*(\epsilon+iv)$. For fixed $t$, the undamped tails on the left
+are summably bounded by $O_t((1+y)^{-3})$ per unit interval.
+Uniform continuity in a compact neighborhood of the segment
+handles the right side as $\epsilon\downarrow0$. This proves
+\eqref{pr:kernel}. The right side tends to zero as $t\to\infty$,
+by uniform step approximation to $A_1(v)D^*(iv)$ and the bound
+$2/t$ for the integral of $e^{ivt}$ over any interval. Thus
+\begin{equation}\label{pr:translate}
+             \int J(t-y)\,d\mu_C(y)
+                      \longrightarrow \frac1d\int_\R J(x)\,dx .
+\end{equation}
+
+Take $P(x)=c_P(\sin x/x)^4$ with the continuous value at zero and
+$c_P>0$ making the integral one. The normalizing integral has a
+positive lower bound from $[-1,1]$ and tails $O(R^{-3})$ beyond
+$R\ge1$. The identity
+$\sin x/x=\tfrac12\int_{-1}^1e^{ivx}\,dv$
+gives the required representation by squaring twice. The
+coefficient after the first squaring is the tent
+$(2-|v|)_+/4$, and the coefficient for $P$ is $c_P$ times
+the convolution of this tent with itself.
+Since $P$ has a positive minimum on $[-1,1]$, positivity and
+\eqref{pr:translate} first give
+\begin{equation}\label{pr:unitmass}
+                   \mu_C([y,y+1])\le M_C
+                           \qquad(y\in\R).
+\end{equation}
+For bounded remaining $y$ the original integer count suffices.
+
+For a compactly supported Lipschitz function $\phi$, use
+$J=\phi*P_\lambda$, where
+$P_\lambda(x)=\lambda P(\lambda x)$ and $\lambda\ge1$.
+It has the required representation on $[-4\lambda,4\lambda]$
+by inserting the formula for $P$ in the convolution. Its integral
+is $\int\phi$. We have
+\[
+ \|J-\phi\|_\infty\le
+   \lambda^{-1}\operatorname{Lip}(\phi)\int |x|P(x)\,dx .
+\]
+If $\phi$ is supported in $[-D,D]$, outside $[-D-1,D+1]$
+we also have $|J(x)|\ll_\phi\lambda^{-3}(|x|-D)^{-4}$.
+Thus by \eqref{pr:unitmass} replacing $J(t-y)$ by $\phi(t-y)$
+in the sum costs $O_{\phi,C}(\lambda^{-1})$ uniformly in $t$.
+First using \eqref{pr:translate} at fixed $\lambda$, then making
+$\lambda$ large, proves \eqref{pr:translate} for $\phi$.
+
+Sandwich the indicator of $[-\log B,-\log A]$ between two
+piecewise linear cutoffs, using ramps on the inner and outer sides
+of the endpoints of arbitrarily small width. This gives the
+desired limit for $y\in[t+\log A,t+\log B]$, $t=-\log s$, with
+all endpoint conventions. For $Y\ge2$ there are
+$O(\sqrt Y\log Y)$ pairs $(p,\nu)$ with $p^\nu\le Y,\ \nu\ge2$,
+by bounding the exponents by $\log_2 Y$ and the bases by
+$\sqrt Y$. Thus such powers in the translated interval have total
+weight $O_{A,B}(e^{-t/2}(1+t)^2)$. Changing $1/p$ to $d_p$ costs
+$O_{A,B}(e^{-t}(1+t))$ by counting integers. Finite exclusions
+disappear for $t$ large. This proves \eqref{pr:fixed}.
+
+For arithmetic uniformity, a proposed threshold $t\ge j_0$ with
+$j_0$ a positive integer can be tested on the strips
+$j\le t\le j+1$, $j\ge j_0$. On each strip only primes up to
+$Be^{j+1}$ can occur. Sort the finitely many entry and exit
+points $\log(p/B),\log(p/A)$ in the strip with its endpoints and
+test the endpoints and one midpoint between successive points.
+The sum is constant in each intervening open interval. These are
+arithmetic tests in the supplied real tables, allowing equality
+at cuts. Hence the property of $j_0$ quantifies only over numbers.
+Least such thresholds and their finite maximum are available even
+for a list of nonstandard length. All analytic approximations above
+use finite frequency intervals and the stated numerical tails.
+\end{proof}
+
+\begin{corollary}\label{pr:split}
+For all sufficiently large $m$ there is a completely split rational
+prime $\ell$ with $m^2\le\log\ell\le2m^2$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{pr:density} to $C=\{1\}$, $[A,B]=[1,2]$ and
+$s=e^{-m^2}$. The limit is positive and
+$m^2+\log 2\le2m^2$ eventually. Identity Frobenius is equivalent
+to complete splitting here by \ref{fi:frob}.
+\end{proof}
+
+\subsection{A Gaussian sum at finite height}\label{pr:gaussian}
+
+Assume the hypothesis of Lemma~\ref{pr:target}. Take $K$ to be
+the normal closure of the field in that hypothesis. By
+\eqref{pr:transfer} and the reflection in \ref{an:functional},
+$\zeta_K$ has a zero
+$\rho_*=\beta_*+i\gamma_*$ with $1/2<\beta_*<1$.
+Choose a rational $0<\delta<10^{-3}$ with
+$\beta_*>1/2+10\delta$ and fix $a,\xi$ as in
+Definition~\ref{pr:regular}. We take $m=X^a$.
+For $\rho=\beta+i\gamma$ put
+\[
+ f_{\rho,c}(w)=(\beta-1)w+
+                   \frac c2\big((1-\beta)^2-\gamma^2\big).
+\]
+Fix $0<c_0<c_1<1/100$ rational so small that for
+$c_0\le c\le c_1$
+\begin{equation}\label{pr:variance}
+ f_{\rho_*,c}(1)>-\tfrac12+9\delta,\qquad
+                   \frac{\xi^2a^2}{18c}>4 .
+\end{equation}
+The first inequality holds at $c=0$. Choose an integer
+$H_0>|\gamma_*|+2$ with $c_0 H_0^2/4>5$.
+
+Use the finite zero list of $(z-1)\zeta_K(z)$ in
+$1/5\le\Re z\le2,\ |\Im z|\le H_0+1$. Its value at $1$ is
+nonzero. Choose rational $\sigma_0\in(1/5,1/4)$ and
+$H\in(H_0,H_0+1)$ so that the rectangle
+\[
+              \sigma_0\le\Re z\le 2,\qquad |\Im z|\le H
+\]
+has no zero on the boundary. The zero list $\mathcal Z$ inside
+this rectangle consists of strip zeros and includes $\rho_*$.
+In this list take distinct zeros just once. For any two zeros
+other than equal or conjugate ones, $f_{\rho,c}(1)$ are distinct
+affine functions of $c$, since equality of both coefficients would
+give the same $\beta$ and the same $\gamma^2$. Choose rational
+$c\in(c_0,c_1)$ avoiding all their points of equality. In each
+avoidance here more rational candidates than the number of
+exclusions suffice.
+
+Thus the largest rate at $1$ is attained by a single real zero
+or by one conjugate pair. Write $\rho_0=\beta_0+i\gamma_0$ for a
+maximizer, $\gamma_0\ge0$. There exist fixed rationals $\eta>0$,
+$0<\epsilon<1/100$ such that for $|w-1|\le\epsilon$,
+\begin{align}
+ f_{\rho_0,c}(w)&>-\tfrac12+8\delta,\label{pr:dominance}\\
+ f_{\rho,c}(w)&\le f_{\rho_0,c}(w)-\eta
+       \qquad(\rho\in\mathcal Z\setminus
+                        \{\rho_0,\overline{\rho_0}\}).\nonumber
+\end{align}
+Indeed all slopes are bounded by one. At $1$ use
+\eqref{pr:variance} and the minimum of the positive gaps, omitting
+the gap condition for an empty list. In the real case choose $C$
+with $r_C(\rho_0)>0$ by \eqref{pr:sign}. In the nonreal case take
+$C=\{1\}$ by \eqref{pr:residue}. Fix $h^{-1}\in C$. All these
+choices precede the choice of $q$.
+
+Now fix $q,(\alpha)$ as in Definition~\ref{pr:regular}, and set
+\[
+ b=\log q,\qquad T=\log X,\qquad t=T-\log s,\qquad w=t/T.
+\]
+For positive $T$ define
+\[
+ G_T(x)=\frac{1}{\sqrt{2\pi cT}}e^{-x^2/(2cT)},\quad
+ W(v)=\int_0^b G_T(v-y)\,dy,\quad
+ B_b(z)=\int_0^b e^{zy}\,dy .
+\]
+We claim uniformly for $|w-1|\le1/100$ that
+\begin{equation}\label{pr:shift}
+ \int W(y-t)\,d\mu_C(y)
+ =\frac bd+\sum_{\rho\in\mathcal Z}r_C(\rho)B_b(\rho-1)
+       e^{(\rho-1)t+cT(\rho-1)^2/2}+O(e^{-7T/10}).
+\end{equation}
+Throughout the remaining argument constants may depend on all
+fixed data including $q$. By the Gaussian integral and Fourier
+formula of \ref{fo:fourier},
+\[
+ \int_\R W(v)e^{zv}\,dv=B_b(z)e^{cTz^2/2},\qquad
+ W(v)=\frac1{2\pi i}\int_{\Re z=1}B_b(z)e^{cTz^2/2-zv}\,dz .
+\]
+In fact $e^{xv}G_T(v)=e^{cTx^2/2}G_T(v-cTx)$ for real $x$.
+Applying the Fourier formula at frequency $-\Im z/(2\pi)$ and
+integrating the translations over $[0,b]$ gives the first
+identity. Fourier inversion for $e^vW(v)$ then gives the second,
+since the transform on the vertical line is absolutely integrable.
+Inserting it in the left side of \eqref{pr:shift} gives the
+vertical integral with integrand
+\[
+                       D_C(1+z)B_b(z)e^{zt+cTz^2/2}.
+\]
+The line is oriented upward and carries the factor $1/(2\pi i)$.
+The sum and integral interchange by the majorant of
+\eqref{pr:series} at exponent two and the Gaussian in the
+imaginary coordinate.
+
+Move only the part of this line from $1-iH$ to $1+iH$ to
+$\Re z=\sigma_0-1$. The pole at $z=0$ contributes $b/d$ and
+the remaining residues give the indicated sum by
+\ref{fo:complex}. All possible denominator zeros on the new
+edges are excluded. Indeed if any cyclic $L$ vanished in the
+strip, its order contributes to $m_K$ by the identity calculation
+above. The other points are covered by nonvanishing and the
+locations of the poles. Thus $D_C(1+z)$ is bounded on these fixed
+edges. Also $|B_b(z)|\le b e^b$ for $\Re z\le1$.
+At $z=x+iy$ the log modulus of the exponential divided by $T$ is
+\[
+                           xw+c(x^2-y^2)/2.
+\]
+On the left it is at most $-(3/4)(99/100)+1/200<-7/10$.
+On the horizontal edges and the original line beyond height $H$
+in either direction it is at most
+$1.01+1/200-c_0H^2/4-c_0 y^2/4<-2-c_0 y^2/4$.
+The original line has bounded $D_C(1+z)$ by absolute convergence,
+so its omitted tails satisfy the required bound too. This proves
+\eqref{pr:shift} without taking the rectangle height to infinity.
+
+The modulus of the exponential at $\rho$ in \eqref{pr:shift} is
+$\exp(T f_{\rho,c}(w))$. Moreover
+$B_b(\rho-1)=(q^{\rho-1}-1)/(\rho-1)\ne0$, since $\Re\rho<1$.
+In the real case the leading coefficient
+$r_C(\rho_0) B_b(\rho_0-1)$ is strictly positive. In the nonreal
+case put $P_0=r_C(\rho_0) B_b(\rho_0-1)\ne0$. Then the sum for the
+leading pair is
+\[
+ 2|P_0| e^{T f_{\rho_0,c}(w)}
+      \cos\big(\theta_T-\gamma_0\log s\big),\qquad
+ \theta_T=\arg P_0+\gamma_0T(1+c(\beta_0-1)).
+\]
+All other zero terms total $O(\exp(T(f_{\rho_0,c}(w)-\eta)))$
+on $|w-1|\le\epsilon$ by \eqref{pr:dominance}. This constant
+uses only a finite sum of absolute coefficients independent of $T$.
+
+We construct $\log\mathcal H$ in the interval
+$[-\kappa T,\kappa T]$, where $0<\kappa<\min(\epsilon,\xi a)$
+is fixed rational. In the nonreal case take all complete components
+in this interval of
+$\cos(\theta_T-\gamma_0 x)\ge1/2$. In the real case take the
+complete intervals $[2j,2j+1]$, $j\in\Z$. In either case these
+have fixed positive length and spacing, with fixed positive
+gaps, and their number is $\asymp T\asymp\log m$.
+Round each endpoint inward to the lattice $(b/M)\Z$ with $M$ a
+fixed positive integer so large that $b/M$ is smaller than one
+tenth of the common length and gap. This preserves the stated
+bounds, even with length and gap constants independent of $q$.
+The new endpoints exponentiate to rational powers of $q$. Their
+ordinary lengths and gaps are $\gg m^{-\xi}$ by the derivative
+of the exponential on the range used. All operations are arithmetic
+on the fixed zero and real tables. For instance, choose a single
+argument of $P_0$ by the signs of its coordinates and inverse
+trigonometric functions, then enumerate the period translates
+meeting the bounded window by integer parts. The rounded intervals
+satisfy $|w-1|\le\epsilon$ and, when required, retain the cosine
+inequality including endpoints.
+
+Set $E_X=X^{-1/2+7\delta}$. Positivity of the leading coefficient
+or the cosine bound, \eqref{pr:dominance} and \eqref{pr:shift} give
+\begin{equation}\label{pr:gain}
+       \int W(y-t)\,d\mu_C(y)\ge b/d+4E_X
+                            \qquad(s\in\mathcal H)
+\end{equation}
+for all sufficiently large scales. Indeed, after division by
+$e^{T f_{\rho_0,c}(w)}$ the errors tend uniformly to zero and
+the leading term is bounded below by a fixed positive constant,
+whereas $E_X$ divided by this factor is at most $e^{-\delta T}$.
+
+\subsection{A compact weight for ordinary primes}\label{pr:compact}
+
+Let $R=(\xi/3)\log m$ and replace $G_T$ by
+\[
+ G_T^0(x)=\frac{\mathbf1_{[-R,R]}(x) G_T(x)}
+                       {\int_{-R}^R G_T(u)\,du},
+           \qquad W_0(v)=\int_0^b G_T^0(v-y)\,dy .
+\]
+Then for all sufficiently large $T$,
+\begin{equation}\label{pr:partition}
+ \begin{gathered}
+ 0\le W_0\le1,\qquad
+ \operatorname{supp} W_0\subset[-R,b+R]
+       \subset[-(\xi/2)\log m,(\xi/2)\log m],\\
+ \sum_{k\in\Z}W_0(v+kb)=1,\qquad
+       |W_0(v)-W_0(v')|\ll |v-v'|.
+ \end{gathered}
+\end{equation}
+Indeed $W_0(v)$ is the mass of $[v-b,v]$ for a bounded probability
+density. The shifted intervals tile the line, and moving both
+endpoints by $|v-v'|$ proves the Lipschitz estimate using the
+uniform density bound.
+
+To check the error, \eqref{pr:variance} gives
+$R^2/(2cT)>4T$. The Gaussian beyond $R$ in either direction
+has integral $O(e^{-2T})$ by retaining half the Gaussian exponent
+and using $e^{-2T}$ for the other half. Thus normalization costs
+a factor $1+O(e^{-2T})$. On each of the tails $|x|>R$ we have
+\[
+                 G_T(x)\ll T^{-1/2}e^{-2T}e^{-x^2/(4cT)}.
+\]
+By \eqref{pr:unitmass}, uniformly in $v\in\R$ the integral of
+$T^{-1/2}\exp(-(y-v)^2/(4cT))$ against $\mu_C$ is bounded.
+Indeed sum the unit interval suprema to either side of $v$ and
+compare with the Gaussian integral. The same estimate handles
+the normalization error. Integrating over the interval of
+length $b$ shows that replacing $W$ by $W_0$ in
+\eqref{pr:gain} costs $O_b(e^{-2T})$ with the field data fixed.
+
+Only prime powers in
+\[
+                 Y_-=Xm^{-2\xi}\ \le\ p^\nu\ \le\
+                 Y_+=Xm^{2\xi}
+\]
+can now contribute for $s\in\mathcal H$. For $\nu\ge2$ the
+count used in Lemma~\ref{pr:density} gives total weight
+$O(Y^{-1/2}(1+\log Y)^2)$ per interval $[Y,eY]$.
+Summing for $Y=e^j Y_-\le Y_+$, $j\ge0$, costs
+$O(X^{-1/2}m^\xi T^2)$ by the geometric sum of $e^{-j/2}$.
+On the same range, replacing $1/p$ by $d_p$ costs
+$O(X^{-1}m^{2\xi}T)$ by summing $(\log n)/n^2$ from $Y_-$.
+Both errors are $o(E_X)$ because $a\xi<\delta$.
+Put
+\[
+ \mathcal P=\{p\notin S:Y_-\le p\le Y_+\},\qquad
+ x_p=\log(p/X),\qquad w_p=d_p\log p\,F_C(\sigma_p) .
+\]
+We obtain
+\begin{equation}\label{pr:weighted}
+ \sum_{p\in\mathcal P} w_p W_0(x_p+\omega)
+              \ge b/d+3E_X\qquad(\omega\in\log\mathcal H).
+\end{equation}
+Here $\omega=\log s$. We use
+\begin{equation}\label{pr:samples}
+ \begin{gathered}
+ |\mathcal P|\le Y_+<m^3,\qquad
+ 0\le w_p\le M_X:=\frac{\log Y_+}{Y_-},\qquad
+ \sum_{p\in\mathcal P}w_p\ll T^2,\\
+ |x_p-x_{p'}|\ge1/Y_+\quad(p\ne p').
+ \end{gathered}
+\end{equation}
+The weight sum follows by comparison with the harmonic sum and
+the spacing follows from the derivative of $\log$. The power
+bound uses $1/a+2\xi<3$.
+
+\subsection{One choice of cells for all dilations}\label{pr:rounding}
+
+In $\R/b\Z$ we choose $N=m^4$ cells. For each cell we will keep
+one translate by $b\Z$ in the real line and trim both ends by
+$\tau=b m^{-15}$. The first choice, the mesh, ensures that the
+cost of trimming is small for every translation of the samples.
+The second choice, the lifts, retains their weighted gain. All
+tests on the lifts will be simultaneous.
+
+\paragraph{Mesh.}
+Choose a common step $D$ from
+\[
+   D=\frac bN+j b m^{-20},\qquad
+         j=0,1,\ldots,\left\lfloor m^{12}/4\right\rfloor .
+\]
+Require for $p,p'\in\mathcal P$, $p\ne p'$,
+\begin{equation}\label{pr:avoid}
+ |x_p-x_{p'}-kD|>2\tau
+                 \qquad(k\in\Z,\ 0<|k|\le N).
+\end{equation}
+A single triple excludes at most $1+4m^5/|k|$ grid points by
+their spacing. The total exclusions, counting repetitions, are
+$O(m^6(N+m^5\log N))=O(m^{11}\log m)$. Thus a step remains.
+Let $a_i=iD$ for $0\le i<N$, $a_N=b$. Each interval
+$I_i=[a_i,a_{i+1}]$ has length between $3b/(4N)$ and $2b/N$,
+including the last since $D-b/N\le b/(4N^2)$.
+
+For any $\omega\in\log\mathcal H$ call $p$ exceptional if $x_p+\omega$ is
+within $\tau$ of a cut $a_i+lb$, $0\le i<N$, $l\in\Z$.
+At a given $l$ at most one $p$ is exceptional there. Two at
+different indices would contradict \eqref{pr:avoid}, and two
+at the same index would contradict \eqref{pr:samples} since
+$1/Y_+>2\tau$. This count includes a cut at $b+lb$ by using
+index zero in the next period. Since $|x_p+\omega|\le3\xi\log m$,
+the total exceptional weight is at most
+\begin{equation}\label{pr:loss}
+                  O_b(T M_X)=o(m^{-1+\xi}).
+\end{equation}
+
+\paragraph{Lifts.}
+Let $v_i$ be the midpoint of $I_i$. Independently for each $i$
+choose a lift $I_i+lb$ with probability $W_0(v_i+lb)$, omitting
+options of zero probability. This is a finite product by
+\eqref{pr:partition}, with $O_b(1+T)$ choices for each $i$.
+Use the whole closed interval in $\log L$ and its closed trim
+\[
+                    [a_i+lb+\tau,a_{i+1}+lb-\tau]
+\]
+in $\log L^\circ$. For any outcome these sets lie in
+$[-\xi\log m,\xi\log m]$ by the support condition and the mesh
+bound. The lifted cells tile modulo $b\Z$ and have disjoint
+interiors. They are cells of the same periodic partition. Hence
+a positive gap between successive selected cells has length at
+least $3b/(4N)$, and after trimming even two cells originally
+touching have gap $2\tau$. Trimming costs $2N\tau\le m^{-3}$ in
+logarithmic length. Each point of the trim is at least $\tau$
+from the ends of its parent cell in log coordinates. For large
+$m$ the resulting ordinary lengths, positive gaps and distance
+from the trim to $\R\setminus L$ are at least $m^{-16}$, since
+the derivative of the exponential is at least $m^{-\xi}$ on
+the log range and $\tau m^{-\xi}\ge m^{-16}$. This also proves
+the conditions for $L$ when consecutive cells merge. Together
+with the bounds for $\mathcal H$ all regularity conditions follow.
+
+For fixed $\omega\in\log\mathcal H$ consider the random score
+\[
+                  Z(\omega)=\sum_{p\in\mathcal P}
+                       w_p\mathbf 1_{\log L^\circ}(x_p+\omega).
+\]
+A nonexceptional point is in a unique cell $I_i+lb$ of the
+periodic partition, in its trim, and is kept with probability
+$W_0(v_i+lb)$. This differs from $W_0(x_p+\omega)$ by $O_b(1/N)$
+by \eqref{pr:partition}, also when the lift has zero probability.
+Writing $D_X=m^{-1+\xi}$, \eqref{pr:weighted}--\eqref{pr:loss}
+therefore give
+\[
+ \E Z(\omega)\ge b/d+3E_X-O_b(T M_X+T^2/N)
+                             \ge b/d+3D_X
+\]
+uniformly, since $D_X/E_X=X^{-6\delta+a\xi}\to0$.
+
+The score is a sum of independent scores of the $N$ cells. A
+single lifted cell can contain at most one point since
+$2b/N<1/Y_+$. Thus each cell score lies in $[0,M_X]$.
+Moreover at most $|\mathcal P|$ cells can have nonzero score
+for any of their options at this $\omega$, since each point belongs
+to at most one trim in the entire periodic partition. Thus we
+may bound the sum of squared ranges by
+\begin{equation}\label{pr:variancebound}
+           V_X=Y_+ M_X^2\ll m^{6\xi}T^2/X.
+\end{equation}
+Here using $N$ in place of $Y_+$ would lose essential precision.
+For a finite random variable $Y$ in an interval of length $r$,
+$\log\E e^{t(\E Y-Y)}$ has value and first derivative zero
+at zero and second derivative equal to the variance under the
+exponentially reweighted probabilities. This variance is at most
+$r^2/4$ by bounding mean square distance to the interval midpoint.
+Hence the logarithm is at most $t^2 r^2/8$. Multiply the
+exponential moment bounds by independence and bound the
+probability of a loss at least $D_X$ by dividing by $e^{tD_X}$.
+Taking $t=4D_X/V_X$ gives
+\begin{equation}\label{pr:probability}
+ \Pr\{ Z(\omega)\le \E Z(\omega)-D_X\}
+        \le \exp(-2D_X^2/V_X),\qquad
+ \frac{D_X^2}{V_X}\gg\frac{m^{1/a-2-4\xi}}{T^2}.
+\end{equation}
+The exponent $1/a-2-4\xi$ is positive, as $1/a-2>4\delta$.
+
+\paragraph{Finite simultaneous test.}
+Cut $\log\mathcal H$ at every point in it of the form
+\[
+               a_i+lb+\tau-x_p,\qquad
+               a_{i+1}+lb-\tau-x_p
+\]
+for every $p\in\mathcal P$ and every possible lifted cell.
+Include all original component endpoints. Test these points and
+one midpoint in each remaining open piece. The number of tests
+is $O_b(T+|\mathcal P|N(1+T))$, bounded by a fixed power of $m$.
+The probability bound in \eqref{pr:probability} times this number is
+less than one for all sufficiently large scales. The finite
+union bound gives one choice with $Z(\omega)>b/d+2D_X$ at all tests.
+For any fixed choice the score is constant on each open piece.
+Thus the bound holds throughout $\log\mathcal H$, including all
+cut points. Restoring any excluded unramified primes can only
+increase the sum. By \eqref{pr:placeweight} this proves
+\eqref{pr:excess}.
+
+For clarity about the arithmetic of the choice, the product
+experiment is just a finite sum over tuples with weights given
+by products. Normalization and factorization are finite
+distributivity identities, proved for prefixes by arithmetic
+induction on the lists. All probabilities are values in common
+real tables. For the actual search one may even include every
+lift with midpoint in $[-(\xi/2)\log m,(\xi/2)\log m]$ in the
+cut list and as an option, regardless of probability. The list
+is still polynomial in $m$, all such options satisfy the support
+bounds used for regularity, and the successful tuple proved above
+is included. The tests of \eqref{pr:avoid} and the endpoint
+sorting compare logarithms of positive algebraic numbers.
+Indeed the lifted cuts exponentiate to rational powers of $q$,
+and translating by $-x_p$ introduces only the factor $X/p$.
+Exponentials of midpoints are geometric means. For each tuple
+and each test the weights are finite expressions in logarithms
+of integers. Search over a tuple and a precision certifying
+$Z(\omega)>b/d+D_X$ simultaneously by rational enclosures. The strict
+margin just proved guarantees success, without any equality test
+on these weighted sums. Least witnesses give one table for all
+sufficiently large $n$. The finite estimates and choices use
+ordinary number induction with the analytic tables fixed. This
+completes the proof of Lemma~\ref{pr:target}.
+
+\subsection{Digit representatives and widths}\label{pr:widths}
+
+We say a family of algebraic integers in $K$ has \emph{log width}
+at most $H_0\ge0$ when every absolute value under every embedding
+is at most $e^{H_0}$. Fix an integral basis of $\OO_K$. A bound on
+the integer coordinates and the corresponding bound under the
+embeddings differ by at most $O_K(1)$ in log width, using the
+row sums of the absolute values of the embedding matrix and its
+inverse. The inverse exists by separability.
+
+For the chosen $(\alpha)$ we have, for every $j\ge1$,
+\begin{equation}\label{pr:digits}
+              \Z/q^j\Z\xrightarrow{\ \sim\ }\OO_K/(\alpha^j).
+\end{equation}
+Indeed the intersection of $(\alpha^j)$ with $\Z$ is $q^j\Z$ by
+ramification index one. The target has size $q^j$ by residue
+degree one. We can choose generators, simultaneously in $j$, with
+\begin{equation}\label{pr:balanced}
+ \beta_0=1,\qquad(\beta_j)=(\alpha^j),\qquad
+       \log|\sigma(\beta_j)|=\frac{j\log q}d+O_K(1)
+          \quad(j\ge0,\ \sigma:K\hookrightarrow\C).
+\end{equation}
+To see this, subtract $(j/d)\log q$ in each coordinate of the
+log vector of $\alpha^j$ at the infinite places. Its weighted
+sum is zero by the absolute norm, with weights one for real
+places and two for complex places. By \ref{fi:units}, subtracting
+a combination with integer coefficients of the unit log basis
+brings the vector into a bounded parallelepiped, including the
+rank-zero case. Equivalently multiply the generator by the inverse
+of the corresponding unit. Integer parts of the basis coordinates
+are arithmetic in the fixed log tables. This gives
+\eqref{pr:balanced} uniformly, with a bound depending only on the
+field. We may replace $\alpha$ by $\beta_1$ before use. No
+multiplicative condition on the different $\beta_j$ is required.
+
+For $x\in\OO_K$ expand $x/\beta_j$ in the basis and round the
+rational coordinates to nearest integers with ties downward. If
+$y$ is the resulting algebraic integer, take $x-\beta_j y$.
+The rounding commutes with integer translations, so this choice
+depends only on the residue of $x$ modulo $(\alpha^j)$. The error
+box in the basis is fixed. Thus the representatives have log
+width at most $j(\log q)/d+O_K(1)$ by \eqref{pr:balanced}.
+More generally multiplication by $\beta_i$ identifies
+$\OO_K/(\alpha^j)$ additively with
+$(\alpha^i)/(\alpha^{i+j})$, by cancellation in the ring and
+the generator identity. Hence successive blocks of digits can
+use these representatives and independent balanced generators.
+Whenever $i\ge r l$, the quotient $\beta_i/\beta_r^l$ is integral
+and at every embedding its log absolute value is
+$(i-rl)(\log q)/d+O_K(1+l)$. This last error allows the separate
+unit choices in the later multiplications.

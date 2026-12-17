@@ -1,0 +1,27 @@
+# HJ-M10–11. A local covariance calculation for binary blocks
+
+These original working calculations explain two differences between [the additive argument](../small.tex) and [the proof used for binary blocks](../binary.tex). Equation numbers W1–W18 refer to the latter. The renewal argument for the laws is in [the separation chapter](../../root/plateau.tex).
+
+## HJ-M10. Project first, retain the exterior
+
+A global norm tending to zero gives no automatic estimate on a few positions. A random active set of size $\lfloor\sqrt n\rfloor$ misses a specified prefix of length $j$ with probability at least $1-j/\sqrt n$. If most labels are frozen conditional on the active set, long-window and fixed-prefix projections can be radically different. The hypothesis that identifies the law of every smaller wave table is needed even before forming the singular pair.
+
+Let $x,y$ denote the $A,E$ letters of the split. Equivalently write the exterior wave as a vector in $L^2_y$ at fixed $X,x$. Its contraction with the companion $V$ is exactly $\sigma U$. For $j$ sites retain $y_{\rm out}$ until the $E^j$-component contraction has been made. In the expression for the $A^j$ coefficient vector we obtain
+\[
+ \sigma u[j]_\alpha=\mathbb E_{y_{\rm out}}
+             \sum_\beta c[j]_{\alpha,\beta}\overline{v[j]_\beta}.
+\]
+The average norm square of $v[j]$ is one on the active event. Thus by Cauchy–Schwarz the reduction to any $D\le A$ is dominated in positive order by the averaged original reduction divided by $\sigma_0^2$. This is domination of reduced matrices. A termwise estimate for individual Weyl traces would be false for arbitrary positive-order pairs. The fourth moment is monotone because an entire sum of tensor powers is positive. The other structural input is smallness of all proper singular norms through minimality of $A$. These two estimates are simultaneous for all sufficiently long prefixes, uniformly in every later ambient dimension.
+
+Define $t_j$ and $\lambda_j$ as in (W10). Total-label matching explains the two entries. On equal-sign slots, the relation allowed by the total label must be the graph of negation. The loop test then imposes $q(x)+q(-x)=B(x,x)=0$ everywhere on that relation. This requires $2A=0$ by nondegeneracy. In particular the filtered labels now really coincide, so $\lambda_j$ is a sum of squares of the **same** coefficients. It survives precisely when all edit phases on that group are real.
+
+The covariance $\Sigma_j$ is invariant under edits of the $j$ sites. But the marked damping argument uses many more sites. A multiplier depending on $\Sigma_j$ directly need not be invariant under those extra edits and permutations. For an arbitrarily prescribed schedule $F(j)$ use a drop in $\mathbb E\|\Sigma_j\|^2$ smaller than the tolerance between $j$ and $s=F(j)$. Then a multiplier at $\Sigma_s$ can be left in place for the transfer. Replace the pair contractions at $j$ by those at $s$ only after removing conditioning. The number of iterations depends on the target accuracy and fourth moment bound alone. The final weights may depend on the common $s$ chosen for this dimension using expectations. Choosing it from individual states instead would require another invariance argument.
+
+## HJ-M11. Singular covariance, including a zero cell
+
+Diagonalize the complex number into two real coordinates. An inverse on the support of a random covariance can have arbitrarily large norm at matrices with a tiny second eigenvalue. A rank cutoff does not by itself justify substituting these discontinuous functions in moment comparisons. Instead add independent isotropic noise before taking the variance ratio and average it away in the definition of the weight. A fixed positive $\gamma$ makes the ratio continuous on each trace-bounded set, with a numerical modulus there. The ratio cap $K$ is chosen before $\gamma$. After standardizing, the law of the ratio does not depend on the covariance. The residual outside the zero label therefore costs at most $2\theta(L+2\gamma)+4K\gamma$ under the capped change. This remains valid at $\Sigma=0$.
+
+For two disjoint windows their label sums are the row and column sums of one common Gaussian array. Use independent noises in the two ratios. Their noisy totals need not be equal or independent. The covariance calculation in (W16) shows that the two deviation lists are independent of one another and of the **pair of totals together**. At a single noisy total $T$ denote the expected capped ratio after averaging deviations by $A_0(T)$. Multiplying the capped ratio by $A_0(T)$ and integrating gives $\mathbb E A_0(T)^2$. Bounding the first factor by the full ratio and using unchanged total law gives $\mathbb E A_0(T)\le1$. Cauchy–Schwarz controls the two-window product without any conditional density theorem or second moment of the uncapped ratio. The latter may diverge already for a single inflated direction of variance more than two.
+
+Finally truncate the event $t_s>L$. Only the informative probe is set to zero there. Retain the normalized eligibility weight so that the complementary contribution to the first and second moments is exactly its probability. On collisions of the two lists use the square of the capped bound including the reciprocal of the bit event. The ambient supply $s$ can absorb the resulting exponential loss because it is chosen after the block size. These are the reasons the order of choices in (W18) matters.
+

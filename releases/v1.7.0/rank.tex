@@ -1,0 +1,1382 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Square classes in planar rotation averages]{Square classes and the size of finite planar rotation averages}
+
+\begin{abstract}
+We study the size of finite planar unit-distance graphs obtained by averaging over products of algebraic rotations. The construction uses a list of rational cosines satisfying an inverse estimate for polynomial phases at accuracy set by a positive integer $u$. If $r$ is the rank of the square classes of one minus the squared cosines, the full translation set has size doubly exponential in $r$, up to a polynomial factor in the logarithm of its size. We prove that every admissible list has $r\ge 2^{32506}u^{3090}-1$. A single polynomial of degree eight suffices for this obstruction. The proof uses second differences of reciprocal chords to control cyclic groups of additive phases. It follows that a singly exponential bound over a polynomial in $u$ is impossible for the full translation set. We also give bounds for arbitrary weights under two approximate invariance assumptions. For $r$ independent square classes, allowing the rotations and measures to vary under those assumptions alone, the least support size has double logarithm $55r/63+\Theta(\log r)$ in base two. In contrast one square class suffices for a restricted family of real and primary phases.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A lower bound for the probability of agreement at a random unit displacement can be transferred to a finite graph without assumptions on the colour classes of that graph. In the plane one way to do this is to average over rotations and then to use many translates of a finite grid. Benjamin Przybocki \cite[\S1 and Appendix~A.1]{Prz} used rotation averages to compare nearly unit displacements with exact unit displacements in his construction of a six-chromatic graph. We consider the version of this method for general finite Fourier certificates in \cite{RG}.
+
+The upper bound in \cite[Theorem~2]{RG} has two exponentials over a polynomial in the reciprocal of the normalized gap. There are two large finite sets in its proof. The rotations are products of independently chosen powers. To a list of rotations one associates a sum of independently rotated grids. The latter set can have many coincident points. We determine which arithmetic parameter controls its size, and prove a lower bound that persists for more general averages under explicit approximate invariance assumptions.
+
+Write $\mathrm i=\sqrt{-1}$ and identify the plane with $\mathbb C$. For a list of rational numbers $t_j$ with $1/2<t_j<1$, use the rotations
+\[
+ b_j=t_j+\mathrm i\sqrt{1-t_j^2}.
+\]
+The parameter in question is
+\begin{equation}\label{rk:rank}
+ r=\dim_{\mathbb F_2}\langle [1-t_j^2]:1\le j\le J\rangle
+ \quad\text{in}\quad
+ \mathbb Q_{>0}^{\times}/(\mathbb Q_{>0}^{\times})^2 .
+\end{equation}
+The brackets denote square classes. In the first result the rotations $b_1,\ldots,b_r$ correspond to an independent list of classes. For a probability $\pi$ of finite support write
+\[
+ d_{\rm TV}(\pi,\pi')=\tfrac12\sum_x|\pi(x)-\pi'(x)|.
+\]
+Write $b\pi$ for the law of $bU$ for $U$ of law $\pi$.
+
+\begin{theorem}\label{rk:entropy}
+Suppose $r\ge1$ and $[1-t_1^2],\ldots,[1-t_r^2]$ are independent. Let $\pi$ be a finitely supported probability on the unit circle, and $\lambda$ a finitely supported probability on the plane. If
+\begin{equation}\label{rk:hyp}
+ \frac1r\sum_{j=1}^r d_{\rm TV}(\pi,b_j\pi)\le\frac18,\qquad
+ \mathbb E_{U\sim\pi}\sum_x\sqrt{\lambda(x)\lambda(x+U)}
+ \ge 1-\frac1{64},
+\end{equation}
+then
+\[
+ |\operatorname{supp}\lambda|\ge 2^{2^{6r/7}} .
+\]
+The measures may have arbitrary nonnegative real weights and their supports need not be algebraic.
+\end{theorem}
+
+The first inequality of \eqref{rk:hyp} holds, for example, for products of independent uniform powers with exponents in $[0,n_0)$, $n_0\ge8$, also after multiplication by any independent rotation. The second is a bound on the total retained weight of unit translations, tested on the constant colouring. Theorem~\ref{rk:entropy} does not assume that all rotations act on the support of $\lambda$.
+
+We next describe the transfer problem. Write $e(x)=\exp(2\pi\mathrm i x)$ and
+\[
+ \Omega(t)=\frac1{2\pi}\int_0^{2\pi}e(t\cos\theta)\,d\theta.
+\]
+Fix $k\ge2$ and put $L_k(i,j)=(k1_{i=j}-1)/(k-1)$. A Fourier certificate in the sense of \cite[Definition~1]{RG} consists of finitely many nonempty finite sets $U_q$ of algebraic points in the plane, symmetric rational matrices $S_q$ indexed by $U_q$ and rational numbers $A_q,z,a,g$, with $g>0$, such that
+\begin{align*}
+ A_q+\sum_{v,w\in U_q}S_q(v,w)L_k(c(v),c(w))&\ge0
+     &&(c:U_q\to[k]),\\
+ z-\frac{a}{k-1}+\sum_q A_q&\le-g,\\
+ z+a\Omega(t)-\sum_{q,v,w} S_q(v,w)\Omega(t|v-w|)&\ge0
+     &&(t\ge0).
+\end{align*}
+The sums use both orders. Constant colourings and $t=0$ give $ka/(k-1)\ge g$, and the normalized gap is $(k-1)g/(ka)$.
+
+For an integer $u\ge1$ set
+\begin{equation}\label{rk:params}
+\begin{aligned}
+ X&=65568+u,& R&=X^{8192},& h&=R^{1024},\\
+ p&=2^{\lceil\log(2^{17}u^2)\rceil},&
+ T&=\lceil64\sqrt2\,u\rceil,& N&=pT .
+\end{aligned}
+\end{equation}
+All logarithms have base two. Section~\ref{rk:secdef} defines an admissible list of cosines using $u$ alone, by a finite test on $\mathbb Q$. There is always at least one such list. The next theorem refers to the full set of sums of rotated grids, specified in \eqref{rk:vertices}.
+
+\begin{theorem}\label{rk:main}
+For any admissible list of rank $r$, the unit-distance graph on the set $V$ in \eqref{rk:vertices} has chromatic number greater than $k$ whenever there is a Fourier certificate of normalized gap at least $1/u$. One has
+\begin{equation}\label{rk:two}
+ N^{2\cdot 2^r}\le |V|\le 2^{8h\,2^r}.
+\end{equation}
+All coordinates lie in one multiquadratic field of degree $2^r$. Each has a defining integer polynomial of degree at most $2^r$ and height at most $2^{8h\,2^r}$, and a dyadic isolating interval with endpoint numerators and denominators bounded in absolute value by the latter number.
+
+The minimum rank $r(u)$ among admissible lists is computable and satisfies
+\[
+ r(u)\ge 2^{32506}u^{3090}-1.
+\]
+Some coordinate of $V$ has degree exactly $2^r$. In particular no choice of admissible lists makes $|V|\le 2^{P(u)}$ for a fixed polynomial $P$ and all $u$.
+\end{theorem}
+
+This lower bound concerns the full set of translations. It places no restriction on the size of a critical subgraph or of a graph obtained by another method. Section~\ref{rk:secprime} gives the first arithmetic constraints. The main point in Section~\ref{rk:forced} is that a single polynomial and a restricted collection of phases already force large rank. In fact any list of fixed positive proportion has comparable rank from below, which lets us average the variation hypothesis over all entries. Section~\ref{rk:secrandom} gives a stronger conclusion for independent samples. Section~\ref{rk:secpartial} gives a construction in one square class when the allowed phases are restricted at the outset.
+
+\section{Dimension and approximate invariance}\label{rk:secentropy}
+
+\subsection{The field and the action}
+
+For a positive rational $w$ write $d(w)$ for the squarefree positive integer in its square class. Let $d_j=d(1-t_j^2)$. If the first $r$ classes form a basis of the classes of the whole list, then
+\[
+ K=\mathbb Q(\sqrt{d_1},\ldots,\sqrt{d_r})
+\]
+has degree $2^r$. Its sign changes act independently. To recall the proof, suppose both facts hold through $r-1$. If $\sqrt{d_r}$ lay in the smaller field, every sign change would act on it by a sign. In the basis of products of the previous roots, any two different products have different sign characters. Thus only one basis coefficient could be nonzero, contradicting independence. The degree doubles and both extensions of each sign change are obtained by choosing either image of $\sqrt{d_r}$. The argument starts with $\mathbb Q$. In particular a basis consists of the $\sqrt d$ for the $2^r$ squarefree representatives $d$ of the whole subgroup. These real numbers remain independent over $\mathbb Q(\mathrm i)$ by separating real and imaginary parts.
+
+For independent classes the map
+\begin{equation}\label{rk:action}
+  m\longmapsto\prod_{j=1}^r b_j^{m_j}
+          \qquad(m\in\mathbb Z^r)
+\end{equation}
+is injective. The $j$th sign change, fixing $\mathrm i$, replaces $b_j$ by $b_j^{-1}$ and fixes the other generators. No $b_j$ is a root of unity. Indeed, $b_j^l+b_j^{-l}$ for $l\ge1$ is a monic integer polynomial of degree $l$ in $2t_j$, by the two-term recursion starting at $2,2t_j$. If $b_j^l=1$, the rational number $2t_j\in(1,2)$ would be an integer. Applying a sign change to a relation in \eqref{rk:action} now gives injectivity. The same argument shows that any two distinct powers of $b_j$ are independent over $\mathbb Q(\mathrm i)$ in the two-dimensional space with basis $1,\sqrt{d_j}$.
+
+\subsection{A dimension inequality}
+
+For a finite probability vector $p$ put
+\[
+ \psi(p)=H_2(\max(1/2,\max_j p_j)),\qquad
+ H_2(t)=-t\log t-(1-t)\log(1-t)
+\]
+with $0\log0=0$. This function is concave since $H_2$ is decreasing and concave on $[1/2,1]$ and its argument is convex. Also $\psi(p)\ge1-\max_j p_j$ by the chord bound on that interval.
+
+\begin{lemma}\label{rk:tensor}
+Let $m=(m_1,\ldots,m_r)$ have any finite probability law on $\mathbb Z^r$. Write $m_{-j}$ for all coordinates except the $j$th. In the case of independent classes the dimension $D$ over $\mathbb Q(\mathrm i)$ of the span of \eqref{rk:action} on the support satisfies
+\begin{equation}\label{rk:dim}
+ \log D\ \ge\
+ \sum_{j=1}^r\mathbb E\psi\big(\Pr(m_j=\cdot\mid m_{-j})\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplication identifies the tensor product of the $r$ two-dimensional spaces with $K(\mathrm i)$ over $\mathbb Q(\mathrm i)$ by the basis just proved. Slice by the first exponent. Write $p_l=\Pr(m_1=l)$ and let $D_l$ be the dimension for the remaining exponents in a nonempty slice. When there are at least two such slices, order their dimensions $D_1'\ge D_2'\ge\cdots$. We have $D\ge D_1'+D_2'$ since the two first-coordinate vectors are independent. Put $v=\max(1/2,\max_l p_l)$. Then
+\[
+ \sum_l p_l\log D_l
+ \le v\log D_1'+(1-v)\log D_2'
+ \le\log(D_1'+D_2')-H_2(v)
+\]
+by concavity of the logarithm, applied to $D_1'/v$ and $D_2'/(1-v)$. For a single slice $\psi(p)=0$ and the corresponding bound is immediate. Induct in each slice starting with dimension one for the empty product. Concavity of $\psi$ gives
+$\psi(p)\ge\mathbb E\psi(\Pr(m_1=\cdot\mid m_{-1}))$, and the other conditional terms are precisely the averages of the terms in the slices.
+\end{proof}
+
+\begin{lemma}\label{rk:large}
+Let $\pi$ be as in Theorem~\ref{rk:entropy}, and let $W$ be a finite set
+of mass $P>0$ under $\pi$. For independent classes put
+$\beta=r^{-1}\sum_j d_{\rm TV}(\pi,b_j\pi)$. Then
+\[
+ \log\dim_{\mathbb Q(\mathrm i)}
+       \operatorname{span}_{\mathbb Q(\mathrm i)} W
+ \ \ge\ r\left(1-\frac{\beta}{P}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Partition the support of $\pi$ into orbits of the free action
+\eqref{rk:action} by multiplication, choosing a base point in each
+orbit. This gives integer exponent coordinates on each orbit. For a
+fixed $j$, partition each orbit into fibres by fixing all exponents
+other than the $j$th. Write $F$ for such a fibre. Then
+\[
+ \sum_F\max_{x\in F}\pi(x)\le d_{\rm TV}(\pi,b_j\pi).
+\]
+Indeed, in each fibre meeting the support take the half-line of
+exponents ending at an atom of greatest mass. The difference between
+the two probabilities of the union of these half-lines is the sum
+on the left, since the shift preserves the fibres.
+
+For the probability $\pi_W$ obtained by conditioning on $W$, the
+corresponding sum of maximal atoms is at most $1/P$ times the
+original sum. This new sum is the expected largest conditional atom
+of the $j$th exponent given the orbit and the other exponents.
+Apply Lemma~\ref{rk:tensor} in each orbit of positive $\pi_W$-mass,
+using $\psi(p)\ge1-\max_l p_l$. Multiplication by the base point
+preserves dimension, so the logarithm of the dimension of the span
+of $W$ bounds the average of the logarithms of the orbit dimensions.
+Summing the preceding estimates over $j$ gives the assertion.
+\end{proof}
+
+\subsection{From dimension to cardinality}
+
+\begin{proof}[Proof of Theorem~\ref{rk:entropy}]
+For $U$ in the support of $\pi$ write
+\[
+ A(U)=\sum_x\sqrt{\lambda(x)\lambda(x+U)} .
+\]
+We have $0\le A(U)\le1$ by Cauchy--Schwarz. For $0<\theta<1$
+let $W=\{U\in\operatorname{supp}\pi:A(U)\ge\theta\}$.
+The second inequality in \eqref{rk:hyp} gives
+\[
+ P=\pi(W)\ge1-\frac{1}{64(1-\theta)} .
+\]
+Whenever this lower bound is positive, Lemma~\ref{rk:large}
+gives $s$ elements of $W$ independent over $\mathbb Q(\mathrm i)$,
+hence over $\mathbb Q$, with
+\[
+ \log s\ge r\left(1-\frac{1}{8P}\right).
+\]
+
+Complete these elements to a rational basis of their rational span
+together with the support of $\lambda$. Let $Y$ be the vector of
+coordinates of a point drawn from $\lambda$, using the selected
+elements first. Translation by any one of these elements has
+total variation cost at most $\sqrt{1-\theta^2}$. Indeed, for two
+probabilities of overlap $a=\sum_x\sqrt{\lambda(x)\lambda'(x)}$,
+Cauchy--Schwarz applied to the difference and sum of their square
+roots gives $d_{\rm TV}\le\sqrt{1-a^2}$.
+
+For each $j\le s$ the expected largest atom of the conditional law
+of $Y_j$ given $Y_{-j}$ is therefore at most $\sqrt{1-\theta^2}$.
+Here the same half-line argument works on the rationals, since the
+interval of length one ending at an atom includes at least its mass.
+The entropy $H(p)=-\sum_l p_l\log p_l$ of a probability vector is at
+least $-\log\max_l p_l$. Convexity of $-\log$ gives
+$H(Y_j\mid Y_{-j})\ge-\tfrac12\log(1-\theta^2)$. Consequently
+\[
+ \log|\operatorname{supp}\lambda|\ \ge\ H(Y)
+ \ge\sum_{j=1}^s H(Y_j\mid Y_{-j})
+ \ \ge\ -\frac{s}{2}\log(1-\theta^2) .
+\]
+The first inequality is Jensen's inequality for the logarithm with
+weights $p_l$ at $1/p_l$ on the support. The second follows from the
+chain rule, by writing the log probability as the sum of successive
+conditional log probabilities and using concavity of entropy to
+condition on the remaining coordinates.
+
+Take $\theta=7/8$. Then $P\ge7/8$, so $\log s\ge6r/7$.
+Also $\sqrt{1-\theta^2}=\sqrt{15}/8<1/2$, giving at least one bit
+per selected coordinate. This proves the theorem.
+\end{proof}
+
+\subsection{The minimum support under the two measure hypotheses}
+
+For $r\ge64$ let $L_r$ be the smallest possible cardinality of the support of
+$\lambda$ in Theorem~\ref{rk:entropy}, allowing the rotations as well
+as the two measures to vary. Here we impose only independence of the
+square classes, the interval $1/2<t_j<1$ and \eqref{rk:hyp}.
+In particular no inverse estimate for polynomial phases is imposed.
+
+\begin{theorem*}
+For every $r\ge64$ one has
+\[
+ \frac{55}{63}(r+\log r)-5
+ \ \le\ \log\log L_r
+ \le\ \frac{55r}{63}+6+2\log r+\log\log r .
+\]
+In particular
+$\log\log L_r=55r/63+\Theta(\log r)$.
+\end{theorem*}
+
+\begin{proof}
+To detect the logarithmic correction, for a nonempty finite set
+$W$ of rotations let $d(W)$ be the largest length of a sequence
+of its elements such that each one is outside the additive subgroup
+generated by its predecessors. We claim that for $P=\pi(W)>0$,
+\[
+ \log d(W)\ \ge\ (r-1+\log(r-1))(1-\beta/P),
+ \qquad \beta=\frac1r\sum_j d_{\rm TV}(\pi,b_j\pi).
+\]
+Work first with the conditional probability on a single orbit
+meeting $W$ in positive mass. Let $p_i$ denote the conditional law of
+the $i$th exponent given all the others, $M_i$ its largest atom and
+$l_i$ the cardinality of its support.
+
+Fix $j$. The slicing proof of Lemma~\ref{rk:tensor}, leaving
+coordinate $j$ to the end, gives
+\[
+ \log d(W)\ \ge
+ \sum_{i\ne j}\mathbb E\psi(p_i)+\mathbb E\log l_j .
+\]
+Indeed at every split the two selected slices have spans with zero
+intersection over $\mathbb Q(\mathrm i)$ after multiplying by the
+respective powers in the splitting coordinate. Thus sequences
+from the two slices can be concatenated, giving the same addition
+inequality as for dimensions. The Jensen and conditioning steps are
+unchanged. At the last coordinate all $l_j$ powers, in increasing
+order of exponents, form such a sequence. Otherwise, dividing an
+integer relation by the smallest power would give a monic integer
+polynomial vanishing at $b_j$. This is impossible since its minimal
+polynomial $X^2-2t_jX+1$ has nonintegral rational coefficient $-2t_j$.
+Here one can use the elementary fact that monic rational factors of
+a monic integer polynomial have integer coefficients. To see this,
+clear denominators in both monic factors to obtain primitive integer
+polynomials. Their product is primitive by reduction modulo each
+prime, so the product of the leading coefficients is one.
+
+For every $i$ one has
+\[
+ (r-1)\psi(p_i)+\log l_i
+ \ \ge\ (r-1+\log(r-1))(1-M_i).
+\]
+For $M_i\ge1/2$ use $\psi(p_i)\ge2(1-M_i)$ by concavity.
+Otherwise $\psi(p_i)=1$ and
+$(r-1)M_i+\log l_i\ge\log(r-1)$, since $l_i\ge1/M_i$
+and $x\ge\log x$ for $x>0$. Average the preceding slicing bound
+over $j$ and then over the orbits for the law conditioned on $W$.
+The fibre estimate of Lemma~\ref{rk:large} gives the claim.
+
+Suppose $A(U)\ge\theta$ throughout $W\subseteq\operatorname{supp}\pi$.
+We next show
+\[
+ q=\log|\operatorname{supp}\lambda|\ge d(W)\theta^2/2 .
+\]
+Take a sequence $U_1,\ldots,U_{d(W)}$ as above and let $H_j$ be
+the additive subgroup generated by its first $j$ terms, $H_0=\{0\}$.
+Let $Y_j$ be the coset modulo $H_j$ of a point drawn from $\lambda$.
+The entropy of $Y_0$ is at most $q$ and is at least the sum of
+$H(Y_{j-1}\mid Y_j)$ by the chain rule. Given $Y_j$, translation
+by $U_j$ permutes the cosets modulo $H_{j-1}$ without fixed points.
+For a probability vector of largest atom $M$, the variation distance
+$v$ under such a permutation is at least $2M-1$ by testing that atom.
+The entropy is at least $1-v$, since it is at least one for
+$M\le1/2$ and at least $2(1-M)$ otherwise. The average of the
+conditional distances is at most the distance of $\lambda$ from its
+translate, by identifying points in the finer cosets and using
+invariance of each coarser coset. Thus every conditional entropy
+in the sum is at least $1-\sqrt{1-\theta^2}\ge\theta^2/2$.
+
+Write $a=\mathbb E_\pi A(U)$,
+$P_\theta=\Pr_\pi\{A(U)\ge\theta\}$ and
+$R=r-1+\log(r-1)$. Applying the two estimates to each
+threshold set for $0<\theta<1$ gives, also when $P_\theta=0$,
+\[
+ P_\theta(\log q+1)+2\log(1/\theta)\ge R(P_\theta-1/8).
+\]
+The integral of $P_\theta$ from zero to one is $a$, by summing
+the lengths of the intervals $(0,A(U)]$ with their weights.
+The integral of $\log(1/\theta)$ is $1/\ln2$. Thus
+\[
+ \log q\ge R(1-1/(8a))-1-\frac{2}{a\ln2}
+   \ge \frac{55}{63}(r+\log r)-5 ,
+\]
+using $a\ge63/64$, $\log(r/(r-1))<1/32$ and $\ln2>0.69$.
+The integration amounts to
+finite sums between successive values of $A(U)$ and the elementary
+logarithm integral, obtained by taking the value at zero of
+$\theta\log\theta$ to be zero.
+
+For the upper bound choose $r$ distinct primes $p_j\ge5$ at most
+$N=2r^2$. Indeed the central binomial coefficient $\binom N{N/2}$
+is at least $2^N/(N+1)$. At each prime $p$ its valuation is at most
+$\lfloor\log_p N\rfloor$, since each power of $p$ contributes at most
+one in the difference of the factorial valuations. If there were
+at most $r+1$ primes through $N$, the coefficient would be at most
+$N^{r+1}<2^N/(N+1)$, since $\log N\le r/2$ for $r\ge64$.
+Use the rotations
+\[
+ b_j=\frac{p_j-1+2\mathrm i\sqrt{p_j}}{p_j+1}.
+\]
+Their real parts lie in $(1/2,1)$ and the square classes are $[p_j]$.
+Set
+\[
+ m=\lceil55r/63\rceil+2\le r,\qquad w=63/64+1/r\le1 .
+\]
+With probability $w$ take the product of the first $m$ rotations
+raised to independent uniform powers in $\{0,\ldots,r-1\}$.
+With the remaining probability take the corresponding product
+of all $r$ rotations. Let $\pi$ be the resulting law. Shifting the
+exponent of an included generator costs at most $1/r$ in total
+variation. For the other generators use the bound one. By convexity,
+\[
+ \begin{aligned}
+ \frac1r\sum_{j=1}^r d_{\rm TV}(\pi,b_j\pi)
+ &\le w(1-m/r)+1/r\\
+ &\le (63/64+1/r)(8/63-2/r)+1/r<1/8 .
+ \end{aligned}
+\]
+
+Put $D=\prod_{j=1}^m(p_j+1)^r$ and use the rational basis
+$e_1,\ldots,e_K$ consisting of
+\[
+ \sqrt{\prod_{j\in A}p_j},\qquad
+ \mathrm i\sqrt{\prod_{j\in A}p_j}
+ \qquad(A\subseteq\{1,\ldots,m\}),
+ \qquad K=2^{m+1}.
+\]
+For every product $U$ from the first component of $\pi$ the
+coefficients of $DU$ in this basis are integers by expansion.
+They have absolute value at most $D$. Indeed every sign change of
+the $m$ roots, fixing $\mathrm i$, sends $U$ to a number of modulus
+one. For each $A$, averaging the conjugates of $DU$ against the
+product of the corresponding signs isolates its Gaussian integer
+coefficient times $\sqrt{\prod_{j\in A}p_j}$.
+
+Let $\lambda$ be uniform on the $H^K$ distinct points
+\[
+ D^{-1}\sum_{\nu=1}^K x_\nu e_\nu,\qquad
+ x_\nu\in\{0,\ldots,H-1\},\qquad H=rKD .
+\]
+For every such $U$ the overlap under translation by $U$ is at least
+$1-KD/H=1-1/r$ by the union bound over coordinates. The remaining
+component of $\pi$ contributes nonnegative overlap, so
+\[
+ \mathbb E_\pi A(U)\ge w(1-1/r)
+      =63/64+1/(64r)-1/r^2\ge63/64 .
+\]
+Finally $\log D\le r^2(2+2\log r)$ and $\log H\le3r^2\log r$. Thus
+\[
+ \log\log|\operatorname{supp}\lambda|
+   =m+1+\log\log H\le55r/63+6+2\log r+\log\log r ,
+\]
+as required.
+\end{proof}
+
+In the entropy calculation only finitely many cosets meet the two
+supports being compared. Equality modulo a generated subgroup
+amounts to existence of a tuple of integer coefficients giving the
+specified difference. This is arithmetical relative to names for
+the finitely many points.
+
+\section{A finite test on the rational line}\label{rk:secdef}
+
+We give the parameters to specify the family over which we minimize the rank. The inverse estimate used here is \cite[Lemma~11]{RG} in the rational algebra. We use one list for all the grid directions.
+
+\subsection{The rational data}
+Use \eqref{rk:params}. As in \cite[(83)--(85)]{RG} set
+\begin{equation}\label{rk:angular}
+\begin{aligned}
+ \eta&=1/(256u),&
+ \alpha&=\eta^2/32,&
+ n_0&=\lceil 2^{62}\alpha^{-520}\rceil,\\
+ D_0&=2n_0,& \rho_*&=2^{-56}\alpha^{1545},&
+ \Delta&=\eta/(1024n_0),\\
+ \delta'&=\Delta/32,&\varepsilon&=\rho_*/32,&
+ M&=2^{\lceil\log(1024/\rho_*)\rceil}.
+\end{aligned}
+\end{equation}
+Let $B=\lceil\max(2^{16},D_0,M,16/\varepsilon,1/\delta')\rceil$, and put
+\begin{equation}\label{rk:caps}
+ A=64D_0^2,\quad H_0=2^{B^{17}}A^{D_0},\quad
+ H=256p M^8(H_0+1),\quad H_c=16n_0H .
+\end{equation}
+We have $B\le R$, $p,T,N\le X^{10}$ and $\log(H_c+1)\le R^{19}$ by \cite[(90)]{RG}. In that calculation the auxiliary integer may be enlarged to $R=X^{8192}$.
+
+Take a fixed list $\mathcal S$ of at most $R^{24}$ rational unit complex numbers, with a common denominator for the two coordinates of each point at most $2^{R^{21}}$, as in \cite[\S6.1.1, (91)]{RG}. For every real linear form $\xi$ of norm at most $H_c$ this gives
+\begin{equation}\label{rk:cir}
+ \left|\mathbb E_{S\in\mathcal S} e(\xi(Sz))
+                 -\Omega(\|\xi\||z|)\right|
+ <3/(1024u)\qquad(|z|\le2).
+\end{equation}
+To fix the choice, use the two charts, rounding and finite frequency grid of that construction, with ties towards the smaller parameter. Use the first successful sample in lexicographic order of the indices of the original equally spaced directions, starting at $1$ and proceeding counterclockwise. That search compares real and imaginary errors at rational turns, so only algebraic comparisons are needed.
+
+Define
+\begin{align*}
+ \mathcal U&=\left\{\mathrm i^l
+   \frac{M^2-j^2+2\mathrm i Mj}{M^2+j^2}:
+                0\le l<4,\ 0\le j<M/4,\quad l,j\in\mathbb Z\right\},\\
+ \mathcal Z&=\left\{\frac{a+\mathrm i b}{p}:
+      a,b\in[-p,p]\cap\mathbb Z,\quad (a,b)\ne(0,0)\right\},\\
+ \mathcal D&=\{Sz:S\in\mathcal S,\ z\in\mathcal Z\},\qquad
+ \mathcal B=\{Uz:U\in\mathcal U,\ z\in\mathcal D\}.
+\end{align*}
+In particular $1\in\mathcal Z$, $|\mathcal U|=M$ and $\mathcal U$ is invariant under quarter turns. Form a list $\mathcal X$ of rational numbers. For each $z\in\mathcal D$, $w\in\mathcal B$, and each nonparallel pair $c_1,c_2$ of differences of elements of $\mathcal U$, include both coordinates in
+\begin{equation}\label{rk:coords}
+ w/z=c_1 x_1+c_2 x_2 .
+\end{equation}
+The basis here is real. Its inverse entries have magnitude at most $32M^8$, since the columns can each be cleared by an integer at most $4M^4$.
+
+\subsection{Admissibility}
+Write $T_m$ for the Chebyshev polynomial $T_m(\cos\theta)=\cos(m\theta)$. For $1\le d,l\le n_0$ put
+\[
+  P_{d,l}(t)=2(T_{d+l}(t)-T_{|d-l|}(t)),\qquad D=d+l.
+\]
+Let $\|a\|_{\mathbb T}$ denote distance from $a$ to the nearest integer.
+
+\begin{definition}\label{rk:def}
+An admissible list consists of $1\le J\le R^{440}$ rational cosines $t_j$ in $[1-2/A,1-1/A)$, each of denominator at most $2^{R^{404}}$. Repetitions are allowed. For every additive phase $\omega:\mathbb Q\to\mathbb R/\mathbb Z$ and every $P=P_{d,l}$ require that
+\begin{equation}\label{rk:largephase}
+ \left|\frac1J\sum_{j=1}^J e(\omega(P(t_j)))\right|\ge\varepsilon
+\end{equation}
+implies that some $\lambda\in[-H_0,H_0]$ satisfies
+\begin{equation}\label{rk:fit}
+ \|\omega(y)-\lambda y\|_{\mathbb T}<\delta'
+ \quad\left(y\in\mathcal X\ \cup\
+      \bigcup_{\substack{1\le j\le J\\0\le m\le D-2}}2T_m(t_j)\mathcal X\right).
+\end{equation}
+\end{definition}
+
+In particular the conclusion tests every entry in the list. No continuity is imposed on $\omega$.
+
+\begin{lemma}\label{rk:decide}
+Admissible lists exist, and admissibility is decidable by a finite algorithm.
+\end{lemma}
+
+\begin{proof}
+For existence take the quotient by $Y$ in \cite[\S5.1]{RG}, so the algebra is $\mathbb Q$ with lattice $\mathbb Z$. We verify the enlarged input. The two vectors of $\mathcal Z$ used in a ratio give a Gaussian rational with common denominator at most $2p^2$ and magnitude at most $2p$. Multiplication by two rational circle factors and an auxiliary rotation, and the inverse in \eqref{rk:coords}, give denominators at most
+\[
+  2p^2 2^{2R^{21}}(2M^2)\,128M^8\le 2^{R^{23}} .
+\]
+Indeed the cleared basis matrix has determinant an integer of absolute value between one and $128M^8$. Each entry of $\mathcal X$ has magnitude at most $128pM^8$. Since $|\mathcal D|\le R^{24}(2p+1)^2\le R^{25}$ and $|\mathcal B|\le R^{26}$, the number of entries is at most $2R^{51} M^4\le R^{56}$. Take $d_X$ to be the product of the reduced denominators. Then $\log d_X\le R^{79}$, as needed in \cite[(56)]{RG}. The root $0$ is simple and there is no separation condition with another root. There are at most $B^2$ polynomials, with degree at most $D_0$, leading coefficient $2^D$ and absolute coefficient sum at most $4\cdot3^D$ by the recurrence for $T_m$. Thus \cite[Lemma~11, (57)--(61)]{RG} gives the required list. The sampling denominator there is $AL$ with $\log L\le2R^{400}$.
+
+For the decision, fix a candidate list and $P$. Clear all denominators of the arguments in \eqref{rk:largephase}--\eqref{rk:fit} with one integer $Q$. Every phase on these arguments is determined by $\theta=\omega(1/Q)\in[0,1]$ modulo one. Conversely every $\theta$ occurs, for example from $x\mapsto Q\theta x$ modulo one. Existence of a fit is a finite disjunction of rational linear systems in $(\theta,\lambda)$ with strict error bounds. In fact the integers being subtracted are bounded by $1+(Q+H_0)\max(1,\max_y|y|)$. Eliminate $\lambda$ by comparing lower and upper endpoints, keeping track of strictness. The failure set is a finite union of closed intervals with rational endpoints, including possible points. It is relatively closed since a successful fixed $\lambda$ still works on a relative neighbourhood.
+
+On each such interval the squared modulus in \eqref{rk:largephase} is a trigonometric polynomial in $\theta$ with integral frequencies and rational coefficients. At endpoints it has algebraic values. Unless constant, its maximum occurs at an endpoint or a zero of the derivative. Multiplying the derivative divided by $2\pi\mathrm i$ by a power of $e(\theta)$ gives an ordinary polynomial in $e(\theta)$. Isolate its roots on the unit circle, test arc membership by circular order and compare all candidate values with $\varepsilon^2$, requiring strict inequality. These are exact operations on algebraic numbers as in \cite[Appendix~A]{RG}. Finally the rank in \eqref{rk:rank} is obtained by factoring the numerator and denominator of each $1-t_j^2$ and taking the rank of the prime exponent vectors modulo two. The size and denominator bounds in Definition~\ref{rk:def} make minimization a finite procedure.
+\end{proof}
+
+\section{The planar transfer and its size}\label{rk:secsize}
+
+For each admissible list let $U_1,\ldots,U_b$ be the list, with multiplicities, of all
+\begin{equation}\label{rk:rot}
+ S U\prod_{j=1}^J b_j^{m_j},
+ \quad S\in\mathcal S,\quad U\in\mathcal U,\quad
+ m_j\in[0,n_0)\cap\mathbb Z .
+\end{equation}
+We use uniform independent choices in this formula. Define
+\begin{equation}\label{rk:vertices}
+ V=\left\{p^{-1}\sum_{\ell=1}^b U_\ell(a_\ell+\mathrm i c_\ell):
+    a_\ell,c_\ell\in[0,N)\cap\mathbb Z\right\}.
+\end{equation}
+The graph uses all unordered pairs of distinct points at distance one. Coincident points are identified.
+
+\subsection{How the inverse test enters}
+We verify that the single list in \eqref{rk:rot} can replace all the separate lists used in the proof of \cite[Theorem~6]{RG}. We give the details of the step from admissibility to the planar average since it involves the order of the quantifiers over characters and powers.
+
+Fix an additive character $\chi$ on the group of all the tests. We may work on the algebraic plane by extension. For the finite arguments used below it suffices to take a free basis of the original finitely generated group, extend it to a rational basis of the rational span after adjoining all needed points and lift the phases of the original basis to arbitrary real representatives. Take their rational linear extension, assigning zero on the extra basis vectors, then exponentiate. This need have no continuous extension.
+
+Let $V_0=\prod b_j^{m_j}$ be the random product before $S,U$ and write $\chi_{V_0}(x)=\chi(V_0 x)$. Call the product bad if the phases of $\chi_{V_0}$ on $\mathcal B$ cannot all be fitted by one real linear form of norm at most $H_c$ with errors strictly below $16n_0\Delta$ in turns. Denote this event by $E$. Call $G_D$ the stronger fit with norm at most $H$, errors strictly below $\Delta$, and arguments
+\[
+ \mathcal B\ \cup\
+ \bigcup_{\substack{1\le j\le J\\0\le m\le D-2}}2T_m(t_j)\mathcal B .
+\]
+For $z\in\mathcal D$ use
+\[
+ K_{V_0}(w)=|\mathbb E_{U\in\mathcal U}\chi_{V_0}(Uzw)|^2 .
+\]
+If $|\mathbb E_{V_0,U}1_E\chi_{V_0}(Uz)|\ge\eta/4$, then
+$\mathbb E_{V_0}1_E K_{V_0}(1)\ge2\alpha$ by Cauchy--Schwarz. The progression and two chord estimates \cite[\S5.2, (69)--(73)]{RG} therefore give for every $j$
+\begin{equation}\label{rk:chord}
+ \mathbb E_{V_0,d,l}
+ 1_{\neg G_{d+l}}K_{V_0}(P_{d,l}(t_j))\ge \rho_* ,
+\end{equation}
+where $d,l$ are independent uniforms on $[1,n_0]\cap\mathbb Z$. The powers, the common strong sets, the threshold on $n_0$ and the quarter-turn invariance here are exactly those of that estimate.
+
+Fix $V_0,d,l$ for which $G_D$ fails. Expand the square using two auxiliary rotations. For $c=U-U'$ call an ordered pair successful if \eqref{rk:largephase} holds at the phase given by $x\mapsto\chi_{V_0}(zcx)$, $x\in\mathbb Q$. Two nonparallel successful differences would give slopes $\lambda_1,\lambda_2$ from \eqref{rk:fit}. Define a real form by its values $\lambda_i$ at $zc_i$. It has norm at most $128p M^8H_0<H$ by the inverse bound in \eqref{rk:coords} and $|z|\ge1/p$. Applying additivity to the two coordinates of each $w/z$ fits $w$ with error below $2\delta'$. Using both coordinates multiplied by the same $2T_m(t_j)$ fits all the other arguments of $G_D$ with the same error. This is impossible. Thus at most $2M$ ordered pairs succeed, since each line in a fixed direction through a point of the circle meets the circle at most once more, and the diagonal has size $M$. Consequently
+\[
+ \mathbb E_j K_{V_0}(P_{d,l}(t_j))\le 2/M+\varepsilon<\rho_* .
+\]
+Averaging \eqref{rk:chord} in $j$ gives a contradiction. In particular no independence of $\chi_{V_0}$ from a chosen exponent has been assumed.
+
+For each product outside $E$ use one fitting form $\xi$ and precompose it with $U$. Give these forms their original masses and omit the bad products. This gives one mixture for all of $\mathcal D$ with complex error at most $\eta/4+2\pi\,16n_0\Delta<\eta/2$. Averaging over $S$ with \eqref{rk:cir}, we obtain common $a_j,s_j\ge0$ of total mass $\sum_j a_j\le1$, with $s_j\le H_c$, and
+\begin{equation}\label{rk:radial}
+ \left|\mathbb E_\ell\chi(U_\ell z)-\sum_j a_j\Omega(s_j|z|)\right|
+          <1/(128u)\qquad(z\in\mathcal Z).
+\end{equation}
+This is stronger than the pairwise requirement of \cite[(33)]{RG}.
+
+\subsection{Translation of a grid}
+\begin{proof}[Proof of Theorem~\ref{rk:main}, chromatic assertion]
+Give $V$ the law $\lambda$ induced by the independent uniform pairs in \eqref{rk:vertices}. Suppose $c:V\to[k]$ is proper. For a displacement $w$ let
+\[
+ C(w)=\sum_x\sqrt{\lambda(x)\lambda(x+w)}\,1_{c(x)=c(x+w)},
+\]
+where terms are zero off the support of either weight. On the finitely many tests $U_\ell z$, $z\in\mathcal Z$, this is a convex combination of real parts of additive characters. Indeed take a free basis of the group generated by the support and the tests, and reduce the coordinates modulo an integer larger than twice the largest absolute coordinate of any test or support difference. This preserves equality between a test and a support difference, and distinguishes the points. Extend $\sqrt{\lambda(x)}e_{c(x)}$ by zero on the resulting finite torus, using the standard basis vectors of $\mathbb R^k$. Fourier orthogonality gives the claim with weights the squared norms of the unitary Fourier coefficients. They sum to one. Pull the characters back to the original group before using \eqref{rk:radial}.
+
+For a unit vector $y$ round it to $w=p^{-1}\lfloor py+a\rfloor$ with $a$ uniform on $[0,1)^2$. This chooses one of at most four values. We have $w\in\mathcal Z$ and $\big||w|-1\big|\le\sqrt2/p$. The multiplier estimate \cite[(30)]{RG} gives
+\[
+ \sup_{t\ge0}|\Omega(|w|t)-\Omega(t)|\le 2\sqrt{\sqrt2/p}<1/(128u).
+\]
+Use \eqref{rk:radial} at $w$ and $1$ for each character. Since $C(U_\ell)=0$ by properness, it follows that
+\[
+ 0\le \mathbb E_\ell C(U_\ell w)\le 3/(128u).
+\]
+
+Choose $\ell$ uniformly, freeze the other grid variables independently and use the $\ell$th pair as the argument of a periodic table of period $T$ and mesh $1/p$ with labels given by $c$ in \eqref{rk:vertices}. For a fixed $y$ the agreement under displacement $y$ from a uniformly chosen point in a period is given by a uniform grid index shifted cyclically by $pw$, with the stated random rounding. At fixed $\ell,w$, after averaging the frozen variables, the nonwrapping part starting at $x$ has mass at most each of $\lambda(x),\lambda(x+U_\ell w)$, by injectivity of the grid shift. Its agreement is therefore at most $C(U_\ell w)$. The wrap probability is at most $\|pw\|_1/N$ and its rounding average at most $\|y\|_1/T\le1/(64u)$, since rounding preserves sign and mean. The average agreement of the tables is thus at most $5/(128u)$ at every unit displacement.
+
+By \cite[Proposition~5]{RG} each periodic table has agreement averaged over the unit circle at least the normalized gap. This contradicts $5/(128u)<1/u$. The only periodic colourings in this argument were formed from finite tables after the original colouring was supplied.
+\end{proof}
+
+\subsection{Counting distinct points}
+\begin{proof}[Proof of Theorem~\ref{rk:main}, size and coordinate bounds]
+Fix one occurrence of $S,U$ in \eqref{rk:rot}. Set all exponents outside a basis of square classes to zero. On that basis use just exponents zero and one. The resulting $2^r$ directions are linearly independent over $\mathbb Q(\mathrm i)$ by the tensor product basis of Section~\ref{rk:secentropy}. Varying the corresponding $2^r$ pairs and setting all other pairs to zero in \eqref{rk:vertices} gives the lower bound even after identifications.
+
+Write $t_j=a_j/q_j$ in reduced form with $q_j>0$. Each rotation $b_j$ has numerator $a_j+\mathrm i\sqrt{q_j^2-a_j^2}$ over $q_j$. For a common denominator $D_*$ take $p$ times the product of all $q_j^{n_0}$ and the product of the point denominators over $\mathcal S$ and $\mathcal U$. We have
+\begin{align*}
+ \log b&\le25\log R+R^{440}\log R<R^{442},\\
+ \log D_*&\le\log p+R^{45}+M\log(2M^2)+R^{845}<R^{847}.
+\end{align*}
+In particular $2D_* bN<2^h$. For a real coordinate $x$ of a point, $D_*x$ is an integer linear combination of the $\sqrt d$ in the basis of $K$ above. A product of integer square roots reduces to an integer times the square root of its squarefree part. Every sign change $\sigma$ of $K$ sends each rotation to itself or its inverse, fixing the rational circle factors when extended to fix $\mathrm i$. In particular all rotations still have modulus one, and $|\sigma(D_*x)|\le2D_* bN<2^h$.
+
+Averaging $\sigma(D_*x)$ against the sign of $\sigma(\sqrt d)$ picks out just the coefficient of $\sqrt d$ times $\sqrt d$, by cancellation of distinct sign characters. Thus every coefficient has magnitude at most $2^h$. With $s=2^r$ the number of pairs of coefficient vectors is at most $2^{2(h+2)s}$. This proves the upper bound of \eqref{rk:two}.
+
+The polynomial $\prod_\sigma(D_*Z-\sigma(D_*x))$ has integer coefficients. Indeed the coefficients are integer combinations of the basis roots and are invariant under all sign changes. The absolute coefficient sum is at most $2^{(h+1)s}$. If $x_1,x_2$ are distinct roots, the product of all conjugates of the nonzero element $D_*(x_1-x_2)$ is a nonzero integer by the same reasoning. Each factor is bounded by $2^{h+1}$, so
+\[
+ |x_1-x_2|\ge D_*^{-1}2^{-(h+1)(s-1)} > 2^{-(h+1)s}.
+\]
+An interval of two adjacent mesh widths of size $2^{-(h+1)s-3}$ can isolate $x$ even if it is a mesh point. Its endpoint data fit the stated bounds since $|x|\le2^h$. All comparisons can be made exactly by \cite[Appendix~A]{RG}. This includes repeated roots, equal vertices and the unit-distance test.
+
+By Lemma~\ref{rk:decide} one may minimize the rank, resolving ties by length and lexicographic order on rational values. This proves computability of $r(u)$. Its lower bound and the sharpness of the degree bound are proved in Section~\ref{rk:forced}. The impossibility of a bound $2^{P(u)}$ then follows from \eqref{rk:two} since $N\ge2$.
+\end{proof}
+
+The hypotheses of Theorem~\ref{rk:entropy} also occur directly here. For a basis of $r$ generators the uniform rotation law in \eqref{rk:rot} changes by at most $1/n_0$ in total variation per generator, by shifting its exponent. For any particular $U_\ell$ the shift by one in the real coordinate of its block in \eqref{rk:vertices}, repeated $p$ times, retains a submass $1-p/N=1-1/T$. This is a lower bound on the overlap. Consequently even if both distributions are replaced by others retaining the weaker inequalities \eqref{rk:hyp}, the support of the translation law must still have doubly exponential size in $r$.
+
+\section{Characters of prime power order on the circle data}\label{rk:secprime}
+
+One might hope to lower the rank by keeping only a few cosines. We give a lower bound on the number of distinct values in \emph{every} admissible list. We then restrict their possible square classes. For a positive integer $Q$ and a rational $x$ with denominator coprime to $Q$ let $[x]_Q$ denote its residue modulo $Q$.
+
+\begin{lemma}\label{rk:primefit}
+Let $Q$ be a power of a prime $p_0\equiv3\bmod 4$, with $1<Q\le n_0$. If an additive phase on $\mathbb Q$ restricts to
+\[
+ \omega(x)=a[x]_Q/Q\pmod1
+ \qquad (x\text{ of denominator prime to }p_0)
+\]
+for an integer $a\not\equiv0\bmod Q$, it has no fit as in \eqref{rk:fit}, even on $\mathcal X$ alone.
+\end{lemma}
+
+\begin{proof}
+Both coordinates of any rational unit vector are integral at $p_0$. Indeed a primitive triple $v^2+w^2=d^2$ with $p_0\mid d$ would force both $v,w$ divisible by $p_0$, since a square root of $-1$ modulo $p_0$ would have order four in a group of order $p_0-1$. Fix $S_0\in\mathcal S$. Take $z=S_0$, $w=S$ and $c_1=2,c_2=2\mathrm i$ in \eqref{rk:coords}. Thus
+\[
+ x_S=\tfrac12\operatorname{Re}(S\overline{S_0})\in\mathcal X
+ \quad(S\in\mathcal S),\qquad x_{S_0}=1/2 .
+\]
+All these numbers are integral at $p_0$.
+
+If a fit existed, $\|Q\lambda x_S\|_{\mathbb T}<Q\delta'$ for all $S$. The form $S\mapsto Q\lambda x_S$ has norm $Q|\lambda|/2\le H_c$, so \eqref{rk:cir} gives
+\[
+ |\Omega(Q|\lambda|/2)|\ge1-2\pi Q\delta'-3/(1024u)>9/10 .
+\]
+Here $Q\delta'\le\eta/32768$. But $2\pi t|\Omega(t)|^2\le2/3$ for $t>0$ by \cite[(29)]{RG}. Thus $Q|\lambda|/2<1/4$. At $x_{S_0}$ the phase has distance at least $1/Q$ from zero, contradicting $|\lambda|/2+\delta'<1/Q$.
+\end{proof}
+
+Such phases exist without any continuity assumption. With $Q=p_0^b$ define $\omega_Q$ on $x=v/(wp_0^c)$, where $c\ge0$ and $p_0\nmid w$, by
+\begin{equation}\label{rk:padic}
+ \omega_Q(x)=\frac{[v/w]_{p_0^{b+c}}}{p_0^{b+c}}\pmod1 .
+\end{equation}
+Increasing $c$ and multiplying $v$ by the same power of $p_0$ leaves the answer unchanged. Taking common $c$ proves additivity. For example $\omega_Q$ takes the value $1/Q$ on $1/(1+jQ)$ for all nonnegative integers $j$, so it is discontinuous.
+
+\begin{theorem}\label{rk:prime}
+Every admissible list has more than $n_0/6$ distinct cosines. For each prime $p_0\equiv3\bmod4$ with $p_0\le n_0$, the fraction of entries whose reduced denominator is prime to $p_0$ is less than $\sqrt{p_0+1}\,\varepsilon$. Except on a fraction less than $2n_0^{3/2}\varepsilon$, each entry has a squarefree representative $d=d(1-t_j^2)$ satisfying
+\begin{equation}\label{rk:split}
+ d>n_0/8,\qquad -d\ \text{is a nonzero square modulo every such }p_0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use $P=P_{1,1}=4(t^2-1)$. For the largest power $Q$ of three at most $n_0$, take $\theta_j=\omega_Q(P(t_j))$. For $0<|a|<Q$ the mean of $e(a\theta_j)$ has magnitude below $\varepsilon$ by Lemma~\ref{rk:primefit} and admissibility. Group identical cosines with masses $w_v$. Then
+\[
+ \begin{aligned}
+ Q\sum_v w_v^2
+ &\le \sum_{|a|<Q}(1-|a|/Q)
+         \left|\mathbb E_j e(a\theta_j)\right|^2\\
+ &\le 1+(Q-1)\varepsilon^2<2 .
+ \end{aligned}
+\]
+Indeed each pair contributes the nonnegative kernel
+$Q^{-1}|\sum_{l=0}^{Q-1}e(l(\theta_i-\theta_j))|^2$, with value $Q$ at equal entries. The last inequality follows from $n_0\le2^{63}\alpha^{-520}$ and $\varepsilon=2^{-61}\alpha^{1545}$. Cauchy--Schwarz and $Q>n_0/3$ give the first assertion.
+
+Now fix a prime $p_0$ in the theorem. For each $1\le a<p_0$ use the phases $(a+p_0 l)\omega_{p_0}$. Lemma~\ref{rk:primefit} applies to every $l$. Average the complex means in \eqref{rk:largephase} over $0\le l<p_0^b$ with $b$ at least the largest exponent of $p_0$ in any reduced denominator of $P(t_j)$. By \eqref{rk:padic} every term with a pole at $p_0$ averages to zero. The surviving terms are exactly the entries $t_j$ integral at $p_0$, since $p_0$ is odd. Let $w_y$ be their masses by residue $y=[P(t_j)]_{p_0}$, using the original normalization. Write $w=\sum_y w_y$. We have
+\[
+  \left|\sum_y w_y e(ay/p_0)\right|<\varepsilon
+             \qquad (1\le a<p_0).
+\]
+There are at most $(p_0+1)/2$ residues in the image of $4(t^2-1)$. Orthogonality and Cauchy--Schwarz therefore give
+\[
+ \frac{2p_0}{p_0+1}w^2\le p_0\sum_y w_y^2
+        < w^2+(p_0-1)\varepsilon^2 .
+\]
+This proves the asserted bound on $w$.
+
+Sum these bounds over the primes to obtain the exceptional fraction. For any remaining entry $t_j=a/q$ in lowest terms, write $q^2-a^2=dv^2$ with $v$ an integer. At each indicated $p_0$ the denominator $q$ vanishes and $a$ is a unit. Thus $-d$ is a nonzero square there.
+
+Suppose $d\le n_0/8$. No prime $3\bmod4$ divides $d$. When $d$ is odd it is $1\bmod4$. Take $x$ to be the least power of two greater than $\sqrt d$. When $d$ is even it is $2\bmod4$ by squarefreeness, and we take the least power of three greater than $\sqrt d$. In both cases $\gcd(x,d)=1$ and $x^2-d$ is a positive integer $3\bmod4$ of size at most $8d$. It has a prime factor $p_0\equiv3\bmod4$, necessarily at most $n_0$. But $d$ is a nonzero square modulo that prime, so $-d$ cannot be one. This proves \eqref{rk:split}.
+\end{proof}
+
+\subsection{A restriction on the common denominator}
+
+For a rational $x$ write $\operatorname{den}(x)$ for its positive reduced denominator. For each prime $\ell$ put
+\[
+ b_j=\operatorname{ord}_\ell\operatorname{den}(2t_j),\quad
+ b=\max_j b_j,\quad
+ a=(2n_0-2)b-n_0
+\]
+locally in this subsection. Using $2t_j$ makes the estimate valid also at $\ell=2$.
+
+\begin{proposition}\label{rk:lcm}
+For any admissible list, at every prime with $b\ge1$ and $a\ge\operatorname{ord}_\ell d_X$,
+\begin{equation}\label{rk:common}
+ \Pr_j\left\{b_j\le b-b/n_0-1/2\right\}
+        \le \varepsilon+6\delta'+\ell^{-n_0}<1/n_0 .
+\end{equation}
+In particular, under the same hypothesis on $a$, if $1\le b<n_0/2$ the maximum exponent occurs in more than a fraction $1-1/n_0$ of the entries. One also has
+\begin{equation}\label{rk:den}
+ (1-3/n_0)\log\operatorname{lcm}_j\operatorname{den}(2t_j)
+ \le \mathbb E_j\log\operatorname{den}(2t_j)+\frac{2\log d_X}{n_0}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $P=P_{n_0,n_0}$ and $D=2n_0$. The polynomial $2T_m(t)$ is monic integral in $2t$ for $m\ge1$. Thus the denominator exponent of $P(t_j)=2T_D(t_j)-2$ is precisely $D b_j$. Use the phase
+\[
+ \phi(x)=\frac{[v/w]_{\ell^j}}{\ell^j}\pmod1
+       \qquad\left(x=\frac{v}{w\ell^j},\ \ell\nmid w,\ j\ge0\right),
+\]
+with value zero when $j=0$. As in \eqref{rk:padic} this is additive. Take $\omega=c\ell^a\phi$ with $c$ uniform modulo $\ell^{Db+1}$. These phases vanish on $\mathcal X$. The expectation of the complex mean in \eqref{rk:largephase} is exactly the fraction of indices with $Db_j\le a$ by orthogonality. This is the left side of \eqref{rk:common}.
+
+Any fit must have $|\lambda|<2\delta'$. Indeed, testing on $x_S$ as in Lemma~\ref{rk:primefit}, now with zero phases and no multiplier $Q$, first gives $|\lambda|/2<1/4$. At $x_{S_0}=1/2$ we then have $|\lambda|/2<\delta'$. Take $t_*$ attaining $b$. The probe $y=2T_{D-2}(t_*)\cdot(1/2)$ has $|y|\le1$ and denominator exponent at least $(D-2)b=a+n_0$. Consequently $\omega(y)$ is uniform on a cyclic group of order at least $\ell^{n_0}$. A fit would require $\|\omega(y)\|_{\mathbb T}<3\delta'$, an event of probability at most $6\delta'+\ell^{-n_0}$. On the complement admissibility bounds the modulus of the mean by $\varepsilon$. This proves \eqref{rk:common} by \eqref{rk:angular}.
+
+Outside the exception of \eqref{rk:common}, the integer deficit $b-b_j$ is below $b/n_0+1/2$, and hence is at most $2b/n_0$ whether or not it vanishes. Thus $\mathbb E_j b_j\ge(1-3/n_0)b$. At primes with $b\ge1$ and $a<\operatorname{ord}_\ell d_X$ use $a\ge(n_0-2)b\ge n_0 b/2$ and charge $b$ to $2\operatorname{ord}_\ell d_X/n_0$. Multiply by $\log\ell$ and sum to obtain \eqref{rk:den}.
+\end{proof}
+
+\subsection{A restriction on common numerators}
+
+The preceding estimate requires the denominator of a typical entry to carry nearly all the common denominator. There is also a restriction in the other direction when many values lie in a small additive subgroup of the rational line.
+
+\begin{proposition}\label{rk:num}
+Take any $P=P_{d,l}$ and any subset of more than $(1+\varepsilon)J/2$ entries of an admissible list. Let $Q$ be the least common denominator of $P(t_j)$ on this subset, and $g$ the greatest common divisor of the integers $QP(t_j)$ there. Then
+\[
+  g< \frac{\gcd(Q,d_X)}{H_c}.
+\]
+\end{proposition}
+
+\begin{proof}
+All values $P(t_j)$ are nonzero by the sine product formula on the given interval. For every $k\in\mathbb Z$ the ordinary phase with slope $kQ/g$ gives value one after exponentiation on the selected entries. Its mean on the entire list has magnitude above $\varepsilon$ by the triangle inequality. On $\mathcal X$ we can add any integer multiple of $d_X$ to the slope without changing the phases. Thus all multiples of
+\[
+ \frac{\gcd(Q,g d_X)}{g}=\frac{\gcd(Q,d_X)}{g}
+\]
+occur as equivalent slopes on $\mathcal X$, by B\'ezout's identity. Here $\gcd(Q,g)=1$ by minimality of $Q$. If this spacing were at most $H_c$, we could take an equivalent slope $v$ in $[2H_0,2H_0+H_c]$. A fit with $|\lambda|\le H_0$ would give
+\[
+ \|(v-\lambda)x_S\|_{\mathbb T}<\delta'\qquad(S\in\mathcal S)
+\]
+on the tests of Lemma~\ref{rk:primefit}. But $H_0/2\le |v-\lambda|/2\le H_c$, since $3H_0\le H_c$. This contradicts \eqref{rk:cir} and the bound on $\Omega$ used in that lemma.
+\end{proof}
+
+For example, if more than $(1+\varepsilon)J/2$ of the square classes equal $[f]$ for a squarefree integer $f$, then $f<d_X/H_c$. Indeed at $P=P_{1,1}$ we have $P(t_j)=-4f v_j^2/q_j^2$ for integers $v_j$ and reduced denominators $q_j$. Every such $q_j$ is coprime to $f$, since $q_j^2-a_j^2=fv_j^2$ and $\gcd(q_j,a_j)=1$. Thus $f$ divides the corresponding $g$.
+
+\section{A lower bound for the rank of every admissible list}
+\label{rk:forced}
+
+An additive phase that vanishes on a large part of the list need
+not itself give a large average, since the remaining terms may
+cancel it. We use a cyclic group of phases and count the elements
+giving large averages. A second difference of the probes in
+\eqref{rk:coords} will allow us to add many such phases without
+losing control of the error.
+
+\begin{theorem}\label{rk:forcedrank}
+Put
+\[
+ K=\varepsilon^{-1}=2^{32506}u^{3090},
+ \qquad 32K\le M<64K .
+\]
+Every admissible list has
+\[
+ r\ge K-1,\qquad
+ \#\{t_j:1\le j\le J\}>\frac{1024}{1027}K^2 .
+\]
+More generally, if a subset of indices $B_1$ has square-class
+rank $r_1$, then
+\begin{equation}\label{rk:subrank}
+ \frac{|B_1|}{J}<(r_1+1)(K^{-1}+K^{-2}).
+\end{equation}
+For every prime $\ell<K^2$ one has
+\begin{equation}\label{rk:allprimes}
+ \Pr_j\{\ell\nmid\operatorname{den}(2t_j)\}
+       <K^{-1}+64/M^2 .
+\end{equation}
+These conclusions already follow if the implication
+\eqref{rk:largephase}--\eqref{rk:fit} is required only for $P_{4,4}$,
+only for integer multiples of the phases $\omega_\ell$ in
+\eqref{rk:padic} with $\ell$ prime, and only on the probes
+$\mathcal X$ and $2T_6(t_j)\mathcal X$ for all $j$.
+\end{theorem}
+
+The expressions for $K,M$ follow immediately from
+\eqref{rk:angular}. In the next two lemmas fix a polynomial
+$P=P_{d,l}$ of degree $D=d+l$. Write
+\[
+ C_m(t)=2T_m(t),\qquad
+ \mathcal C=\{1\}\cup\{C_{D-2}(t_j):1\le j\le J\}.
+\]
+We use only a simultaneous fit on $c\mathcal X$ for all
+$c\in\mathcal C$, with a common slope in $[-H_0,H_0]$.
+Fix $S_0\in\mathcal S$ and write $a_S=\operatorname{Re}(S\overline{S_0})$,
+so $a_{S_0}=1$.
+
+\begin{lemma}\label{rk:smallprobe}
+If a phase $\omega$ has a fit of slope $\lambda$ as above, then
+for $c\in\mathcal C$, $S\in\mathcal S$ and every integer
+$1\le h_1<M/8$,
+\[
+ \left\|\omega\left(\frac{c a_S}{M h_1}\right)
+             -\lambda\frac{c a_S}{M h_1}\right\|_{\mathbb T}
+       < \frac{2^{10}\delta'}{M^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $U_j=(M+\mathrm i j)/(M-\mathrm i j)$ for
+$0\le j<M/4$, and take
+\[
+ z=S_0,\qquad w=S,\qquad
+ c_1=U_{j+h_1}-U_j,\qquad c_2=\mathrm i c_1
+ \quad(0\le j\le M/8).
+\]
+These are permitted in \eqref{rk:coords}. Indeed $1\in\mathcal Z$
+and $1\in\mathcal U$, the upper index is strictly below $M/4$,
+and $\mathcal U$ is closed under multiplication by $\mathrm i$.
+The second coordinate $x_j$ in \eqref{rk:coords} is the imaginary
+part of
+\[
+ S\overline{S_0}\,
+ \frac{(M-\mathrm i(j+h_1))(M-\mathrm i j)}{2\mathrm i M h_1}.
+\]
+It is a polynomial of degree at most two in $j$, with second
+forward difference $a_S/(M h_1)$.
+
+Lift $\omega(c x_j)-\lambda c x_j$ to $e_j\in(-\delta',\delta')$.
+Every third forward difference of $e_j$ is an integer by additivity.
+It is zero since $8\delta'<1$. The second differences are therefore
+constant. For $L=M/16$,
+\[
+ L^2(e_2-2e_1+e_0)=e_{2L}-2e_L+e_0 .
+\]
+The right side has absolute value below $4\delta'$. Reducing the
+left second difference modulo one gives the asserted estimate.
+\end{proof}
+
+\begin{lemma}\label{rk:cyclic}
+Let $G$ be a finite cyclic group of restrictions of additive phases
+to the subgroup of $\mathbb Q$ generated by the $P(t_j)$ and by all
+$c\mathcal X$ for $c\in\mathcal C$. Put
+\[
+ A(\omega)=\frac1J\sum_j e(\omega(P(t_j))),\qquad
+ F=\{\omega\in G:|A(\omega)|\ge\varepsilon\},
+ \qquad \sigma=\frac{|F|}{|G|}.
+\]
+Suppose every member of $F$ has the required fit. If
+$\sigma\ge3/M^2$, then the subgroup generated by $F$ vanishes on
+every $c/(M h_1)$ with $c\in\mathcal C$ and $1\le h_1<M/8$.
+In particular, if evaluation at any such number has image of
+order $q$ on $G$, then
+\[
+ \sigma\le\max\{3/M^2,1/q\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The numbers in Lemma~\ref{rk:smallprobe} belong to the stated
+subgroup by the second difference identity. The set $F$ is symmetric
+and contains zero. In $H_1=\langle F\rangle$ join two elements if
+their difference belongs to $F$. Along a shortest path of length
+$m$, the translates of $F$ by the vertices at indices
+$0,3,6,\ldots,3\lfloor m/3\rfloor$ are disjoint. Otherwise two
+such vertices could be joined in at most two steps. Hence
+\[
+ (\lfloor m/3\rfloor+1)|F|\le|H_1|\le|G|,
+ \qquad m<3/\sigma .
+\]
+If $\sigma\ge3/M^2$, every element of $H_1$ is a sum of at most
+$M^2$ members of $F$. Choose such a sum for each $\omega$ and let
+$\lambda_\omega$ be the sum of the corresponding slopes. Then
+\[
+ |\lambda_\omega|\le M^2 H_0,\qquad
+ \|\omega(y)-\lambda_\omega y\|_{\mathbb T}
+       <E,\quad E=2^{10}\delta'\le2^{-13},
+ \qquad y=\frac{c a_S}{M h_1}.
+\]
+Here the empty sum has slope zero.
+
+For any $\omega,\omega'\in H_1$ write
+$D'=\lambda_{\omega+\omega'}-\lambda_\omega-\lambda_{\omega'}$.
+Taking $c=h_1=1$ gives
+$\|D'a_S/M\|_{\mathbb T}<3E$ for every $S$. Since
+$|D'|/M\le3M H_0\le H_c$, \eqref{rk:cir} applies, yielding
+\[
+ |\Omega(|D'|/M)|\ge 1-6\pi E-3/(1024u)>9/10 .
+\]
+As in Lemma~\ref{rk:primefit}, this implies $|D'|/M<1/4$.
+At $S=S_0$ we now obtain the real bound $|D'|/M<3E$.
+For fixed $\omega$, averaging the real differences $D'$ over
+$\omega'\in H_1$ gives $-\lambda_\omega$. Thus
+$|\lambda_\omega|/M<3E$.
+
+Since $|c|\le2$, every $\omega\in H_1$ satisfies
+\[
+ \left\|\omega\left(\frac{c}{M h_1}\right)\right\|_{\mathbb T}
+       <7E<1/3 .
+\]
+A nontrivial finite subgroup of the circle contains an element
+at distance at least $1/3$ from zero. All these evaluations
+therefore vanish on $H_1$. The kernel of an evaluation of order
+$q$ has index $q$ in $G$, which gives the final bound.
+\end{proof}
+
+\subsection{A divisibility condition at all primes}
+
+For a positive integer $q$ let $\operatorname{ord}_\ell q$ denote
+its exponent at the prime $\ell$. Set
+\[
+ L_1=M\,\operatorname{lcm}(1,2,\ldots,M/8-1),
+ \qquad L_2=\operatorname{lcm}_{1\le j\le J}\operatorname{den}(2t_j).
+\]
+
+\begin{proposition}\label{rk:divisibility}
+For a fixed $P=P_{d,l}$ suppose the implication for the fits holds
+on $c\mathcal X$ for $c\in\mathcal C$ for the integer multiples
+of $\omega_\ell$ at all primes. For any subset of more than
+$(1+\varepsilon)J/2$ entries, let $Q$ be the least common
+denominator of the corresponding $P(t_j)$ and $g$ the greatest
+common divisor of their integer multiples $QP(t_j)$. Then
+\[
+ g=1,\qquad L_1 L_2^{D-2}\mid Q.
+\]
+In particular $L_1\mid L_2^2$.
+\end{proposition}
+
+\begin{proof}
+For a rational $x$, the phase $\omega_\ell(x)$ of \eqref{rk:padic}
+has order $\ell^{a+1}$ when
+$a=\operatorname{ord}_\ell\operatorname{den}(x)>0$.
+On rationals integral at $\ell$ it has order dividing $\ell$,
+with order exactly $\ell$ on units. All restrictions used below
+therefore generate finite cyclic groups. Whenever a multiple of
+$\omega_\ell$ vanishes on the chosen $P(t_j)$, every multiple of
+that phase has $|A|>\varepsilon$ by the triangle inequality.
+Lemma~\ref{rk:cyclic} with $\sigma=1$ shows that the phase vanishes
+on every $c/(M h_1)$ from that lemma.
+
+As in Proposition~\ref{rk:num}, the $P(t_j)$ are nonzero, and
+$\gcd(g,Q)=1$. If $\ell\mid g$, then $\omega_\ell$ vanishes on the
+chosen values but does not vanish on $1/M$, a contradiction.
+This proves $g=1$.
+
+At any prime $\ell$ put
+\[
+ a=\operatorname{ord}_\ell Q,\qquad b=\operatorname{ord}_\ell L_2,
+ \qquad v=\operatorname{ord}_\ell(M h_1).
+\]
+The phase $\ell^{a+1}\omega_\ell$ vanishes on the chosen values.
+Using $c=1$ gives $v\le a$. If $b>0$ and $D>2$, take $t_*$ with
+$\operatorname{ord}_\ell\operatorname{den}(2t_*)=b$. The polynomial
+$C_m(t)$ is monic integral in $2t$ for $m\ge1$ by the recurrence
+starting with $C_0=2,C_1=2t$. Hence
+$C_{D-2}(t_*)/(M h_1)$ has denominator exponent $(D-2)b+v$.
+This gives $a\ge(D-2)b+v$ in all cases. Maximize over $h_1$.
+This proves the divisibility, since the probes use the full list
+even when $Q$ is computed on a subset. Finally $P$ is integral of
+degree $D$ in $2t$, so $Q\mid L_2^D$.
+\end{proof}
+
+\subsection{The distribution of prime factors}
+
+\begin{proof}[Proof of Theorem~\ref{rk:forcedrank}]
+Use the single polynomial
+\[
+ P(t)=P_{4,4}(t)=C_8(t)-2
+        =-64t^2(1-t^2)(2t^2-1)^2 .
+\]
+For each prime $\ell$ let $G_\ell$ be the cyclic group generated
+by the restriction of $\omega_\ell$ in Lemma~\ref{rk:cyclic},
+and let $\sigma_\ell$ be the fraction of its elements for which
+$|A|\ge\varepsilon$. We show
+\begin{equation}\label{rk:sigmas}
+ \sigma_\ell\le K^{-2}\quad\text{for every prime }\ell,
+ \qquad \sigma_2\le 3/M^2 .
+\end{equation}
+
+Write $b=\operatorname{ord}_\ell L_2$. For $\ell=2$ take $h_1=1$,
+and for an odd prime $\ell$ let $h_1$ be the largest power of
+$\ell$ strictly below $M/8$, allowing $1$. Then
+\[
+ v=\operatorname{ord}_\ell(M h_1)\le2b,\qquad
+ \ell^{v+1}\ge M/8
+\]
+by Proposition~\ref{rk:divisibility} and the choices of $h_1$.
+In particular $b>0$ at two.
+
+Suppose first that $b>0$. For $t_*$ attaining $b$ the evaluation
+at $C_6(t_*)/(M h_1)$ has order
+\[
+ q=\ell^{6b+v+1}\ge\ell^{2(v+1)}\ge M^2/64
+\]
+since $6b\ge v+1$. Thus $\sigma_\ell\le64/M^2$ by
+Lemma~\ref{rk:cyclic}. At two one has $2^v=M$, so the same
+argument gives $\sigma_2\le3/M^2$.
+
+It remains to consider $b=0$. Now $\ell$ is odd and all $t_j$
+are integral at $\ell$. The evaluation at $1/M$ has order $\ell$,
+whence $\sigma_\ell\le\max(3/M^2,1/\ell)$. Suppose that
+$\ell<K^2$. The mean $A(m\omega_\ell)$ depends only on $m$ modulo
+$\ell$, and the zeros of $m$ modulo $\ell$ already account for a
+fraction $1/\ell$ of the group. Hence all nonzero residues give
+$|A|<\varepsilon$. Let $\nu_y$ be the fraction of indices with
+$[P(t_j)]_\ell=y$. Since $P$ is a polynomial in $t^2$ the support
+has at most $(\ell+1)/2$ elements. Orthogonality gives
+\[
+ \frac{2\ell}{\ell+1}
+ \le \ell\sum_y\nu_y^2
+ =\sum_{m=0}^{\ell-1}|A(m\omega_\ell)|^2
+ <1+\frac{\ell-1}{K^2}
+ \le\frac{2\ell}{\ell+1},
+\]
+a contradiction. Therefore $\ell\ge K^2$, which completes
+\eqref{rk:sigmas}.
+
+The same argument gives \eqref{rk:allprimes}. Indeed, for
+$\ell<K^2$ we have proved that $b>0$. In the subgroup generated by
+$\ell\omega_\ell$ the evaluation at $C_6(t_*)/(M h_1)$ has order
+$\ell^{6b+v}\ge M^2/64$ since $6b\ge v+2$.
+Averaging $A$ over this subgroup gives the fraction of entries
+with $P(t_j)$ integral at $\ell$. This is exactly the fraction
+with $2t_j$ integral there, by monicity in $2t$. By
+Lemma~\ref{rk:cyclic}, at most a fraction $64/M^2$ of the
+subgroup can have $|A|\ge\varepsilon$, giving the result.
+
+For each prime put
+\[
+ w_\ell=\Pr_j\{\omega_\ell(P(t_j))=0\}.
+\]
+Averaging $A$ over $G_\ell$ and using \eqref{rk:sigmas} gives
+\[
+ w_\ell\le\sigma_\ell+(1-\sigma_\ell)\varepsilon
+          < K^{-1}+K^{-2}.
+\]
+Write $f_j$ for the positive squarefree integer representing the
+class of $1-t_j^2$. If $\ell\mid f_j$, write $t_j=a/q$ in lowest
+terms. From $q^2-a^2=f_j z^2$ with $z$ integral it follows that
+$\ell\nmid q$, and then the displayed factorization of $P$ gives
+$\omega_\ell(P(t_j))=0$. For $f_j=1$ the denominator is prime
+to three, since a primitive sum of two squares cannot be divisible
+by three. The residue of $t_j$ at three is $0$ or $\pm1$.
+In all three cases $\omega_3(P(t_j))=0$.
+
+For a subset $B_1$ choose $r_1$ primes whose exponent parities
+distinguish the elements of its square-class span. Such a choice
+follows by taking pivot columns of the matrix with rows the parity
+vectors of the $f_j$ for $j\in B_1$. Each $f_j\ne1$ in this subset
+contains one of these primes. Together with three, their zero sets
+therefore cover $B_1$. This gives \eqref{rk:subrank}. On the full list
+we obtain
+\[
+ 1<(r+1)(K^{-1}+K^{-2}).
+\]
+Since $K$ is an integer, this implies $r\ge K-1$.
+
+Finally, if $\mu_t$ denotes the fraction of entries equal to $t$,
+orthogonality on $G_2$ yields
+\[
+ \sum_t\mu_t^2\le\frac1{|G_2|}\sum_{\omega\in G_2}|A(\omega)|^2
+ <K^{-2}+3/M^2\le\frac{1027}{1024}K^{-2}.
+\]
+Indeed identical entries contribute to the same phase class,
+and all coincidences contribute nonnegatively after averaging.
+Cauchy--Schwarz proves the asserted bound on distinct cosines.
+\end{proof}
+
+\begin{remark}
+Even if the fit is required only on $\mathcal X$ itself, the single
+polynomial $P_{4,4}$ forces $r\ge\lfloor 4K/5\rfloor$. Use the two
+lemmas with $\mathcal C=\{1\}$. For each prime choose $h_1$ as in
+the proof above. Evaluation at $1/(M h_1)$ has order at least $M/8$,
+so $\sigma_\ell\le8/M$ and $w_\ell<K^{-1}+8/M\le5/(4K)$.
+The pivot argument gives the assertion.
+
+For $P_{1,1}=4(t^2-1)$ alone with the same unscaled probes one
+still has $r>(4K-7)/5$. Each $\ell\mid f_j$ still gives
+$\omega_\ell(P_{1,1}(t_j))=0$, and the bound $5/(4K)$ on each
+such zero set is unchanged. To cover $f_j=1$ use
+$3\omega_3$ in place of $\omega_3$, since these cosines are
+integral at three. The evaluation order is now at least $M/24$,
+so this one extra set has mass below $K^{-1}+24/M\le7/(4K)$.
+\end{remark}
+
+\begin{remark}
+A list contained in a single square class fails even with a
+mean of modulus one. Choose a prime dividing the common
+squarefree representative, or three if that representative is
+one. Every multiple of the corresponding phase vanishes on all
+the $P_{4,4}(t_j)$. If each had a fit, Lemma~\ref{rk:cyclic}
+would force the phase to vanish on $1/M$, which is impossible.
+In particular taking products of elements of norm one in a
+single imaginary quadratic field cannot give an admissible list
+of their real parts. For $t+s\sqrt{-f}$ of norm one, with
+$t,s\in\mathbb Q$, one has $1-t^2=fs^2$.
+\end{remark}
+
+\begin{corollary}\label{rk:exactdegree}
+For every admissible list at least one coordinate in
+\eqref{rk:vertices} has degree exactly $2^r$ over $\mathbb Q$.
+\end{corollary}
+
+\begin{proof}
+Renumber so that the first $r$ classes are independent. In
+\eqref{rk:rot} take exponent one for these entries and zero for
+the others. Fix $S\in\mathcal S$ and choose $U=1$ or $\mathrm i$
+so that $\operatorname{Im}(SU)\ne0$. The vertex set contains
+$SU\prod_{j=1}^r b_j/p$ by taking just one nonzero grid coefficient.
+In the expansion of its real part in the rational basis of products
+of the roots $\sqrt{1-t_j^2}$, the coefficient of the single root
+with index $j$ is
+\[
+ -\frac{\operatorname{Im}(SU)}p
+       \prod_{\substack{1\le i\le r\\i\ne j}}t_i\ne0 .
+\]
+Every nontrivial sign change alters one of these coefficients.
+The $2^r$ conjugates are therefore distinct. The matching upper
+bound is in Theorem~\ref{rk:main}.
+\end{proof}
+
+\begin{corollary}\label{rk:weightedbarrier}
+Let $b_j=t_j+\mathrm i\sqrt{1-t_j^2}$ for an admissible list.
+Suppose that $\pi,\lambda$ are as in Theorem~\ref{rk:entropy},
+with the variation hypothesis averaged over all $J$ entries,
+counting repetitions, in place of an independent sublist. Then
+\[
+ \log\log|\operatorname{supp}\lambda|\ge 6K/7-2 .
+\]
+\end{corollary}
+
+\begin{proof}
+Put $v_j=d_{\rm TV}(\pi,b_j\pi)$. Process the indices in order
+of increasing $v_j$, keeping each that increases the rank, and
+stop when $m=K-1$ indices have been kept. For $x\in[0,1]$ let
+$F(x)$ be the fraction of all entries with $v_j\le x$ and
+$d(x)$ their rank. Exactly $\min(m,d(x))$ of the retained
+entries have value at most $x$. By \eqref{rk:subrank},
+\[
+ m-\min(m,d(x))\le K-\frac{F(x)}{K^{-1}+K^{-2}} .
+\]
+Indeed the right side is nonnegative even at $F(x)=1$.
+Integrating these step functions shows that the sum of the
+retained values is at most
+\[
+ K-\frac{7K^2}{8(K+1)}<\frac K8+\frac78 .
+\]
+For the overlap threshold $7/8$ in the proof of
+Theorem~\ref{rk:entropy}, the set of rotations with overlap
+at least $7/8$ has mass $P\ge7/8$ under $\pi$. Apply Lemma~\ref{rk:large}
+to the $m$ independent entries and this set of rotations.
+The logarithm of the dimension is at least
+$m-(8/7)(K/8+7/8)=6K/7-2$. The entropy estimate in the same
+proof gives the result.
+\end{proof}
+
+\section{Independent sampling usually has full rank}\label{rk:secrandom}
+
+The proof of \cite[Lemma~11]{RG} obtains a short list by sampling from a long arithmetic progression. We show that even conditional on the success of the approximation, a large saving from coincident square classes is unlikely.
+
+With $d_X$ as in Lemma~\ref{rk:decide}, use \cite[(46), (57)]{RG} to set
+\begin{equation}\label{rk:long}
+ W=((B^4)!)^{2B^{10}},\qquad
+ L=d_X W (2^{D_0}D_0!)^{D_0+1}(2B)!\,2^{R^{400}},\qquad q=AL .
+\end{equation}
+Thus $R^{400}\le\log L\le2R^{400}$. A draw is
+\[
+ t=1-j/q,\qquad j\ \text{uniform in }\{L+1,\ldots,2L\}.
+\]
+
+\begin{proposition}\label{rk:random}
+For any $1\le J\le R^{440}$ independent draws the probability of rank less than $J$ is below $R^{-1000}$. One can take an explicit $J$ in this range for which the list is admissible and of rank $J$ with probability at least $1-2R^{-1000}$.
+\end{proposition}
+
+\begin{proof}
+Put $y=R^{2000}$ and $\sigma=1/10000$. The square class in a draw is that of $j(2q-j)$. We first show that, except with small probability, some prime $p_1>y$ not dividing $2q$ divides $j$ to odd exponent.
+
+The number of positive integers at most $2L$ whose squarefree part has all prime factors at most $y$ is at most
+\[
+ (2L)^{1-\sigma}
+ \left(\sum_{a\ge1}a^{-2+2\sigma}\right)
+ \prod_{\ell\le y,\ \ell\ {\rm prime}}(1+\ell^{-1+\sigma}).
+\]
+Indeed write the integer as $a^2d$ with $d$ squarefree and count it with weight $(2L/(a^2d))^{1-\sigma}\ge1$. The sum is at most three by integral comparison. The product is at most $\exp(y^\sigma/\sigma)$ by summing $m^{-1+\sigma}$ over all positive integers $m\le y$. After division by $L$ the bound is at most
+\[
+ 6L^{-\sigma}\exp(10^4R^{1/5})<R^{-2000}.
+\]
+For the last inequality use $\log L\ge R^{400}$, $\log(\exp(1))<2$ and $R\ge2^{16}$. All sums in this argument can be truncated at $2L$ before integral comparison.
+
+At most $4R^{400}$ different primes divide $2q$. The probability that any one above $y$ divides the draw $j$ is in total at most $4R^{400}(1/y+1/L)$. Outside these failures choose the least eligible $p_1$. It does not divide $2q-j$. Conditional on this draw, for any other draw $j'$ the chance that $p_1$ divides $j'(2q-j')$ is at most $2/y+2/L$, by counting the two possible residues. Thus the total failure probability is at most
+\[
+ J\big(R^{-2000}+4R^{400}(1/y+1/L)\big)
+       +2J(J-1)(1/y+1/L)<R^{-1000}.
+\]
+On success each draw has a prime appearing to odd exponent there and absent at every other draw. This implies independence in the square class group.
+
+For the second assertion use the empirical construction of \cite[\S4.1, (42), and proof of Lemma~11]{RG}. For each draw concatenate the integers $q^D P_{d,l}(t)$ over all $d,l$. Their number is $d'=n_0^2$ and their total absolute value is at most $C=2^{R^{420}}$, since $|P_{d,l}(t)|\le4$. Put $\beta=\varepsilon/4$ and take
+\[
+ D_g=\lceil64(C+1)/\beta\rceil,\qquad
+ J=\left\lceil1024(1+d'\lceil\log D_g\rceil)/\beta^2\right\rceil .
+\]
+Here $d'\le R^2$, $1/\beta\le R$ and $J\le R^{440}$. The probability of failing the frequency grid comparison is at most
+\[
+ 4D_g^{d'}\exp(-J\beta^2/128)<R^{-1000}.
+\]
+For clarity, each real and imaginary test compares the empirical and full means to tolerance $\beta/4$. The exponential moment bound in \cite[\S4.1]{RG} gives $2\exp(-J\beta^2/128)$ per real test. The Lipschitz constant $16C$ for the complex difference in maximum frequency distance extends the comparison to error below $\beta$ everywhere. Taking one frequency $\omega(q^{-D})$ and zero on the other coordinates gives the comparison for each polynomial and every additive phase. In case of \eqref{rk:largephase}, the full average has magnitude at least $3\varepsilon/4$. These are precisely the hypotheses used after sampling in \cite[Lemma~11]{RG}, giving \eqref{rk:fit}. A union bound proves the result.
+\end{proof}
+
+In particular the conditional probability of rank loss given admissibility for this sample is at most $R^{-1000}/(1-R^{-1000})$. The same argument concerns one list chosen for the whole planar test. It makes no independence assertion about a deterministically optimized list.
+
+\section{A rank-one construction for prescribed prime components}\label{rk:secpartial}
+
+The character obstruction of Section~\ref{rk:secprime} is not by itself a rank obstruction. We prove a version of the inverse estimate at rank one in which the primes can be specified before choosing the rational cosines. This includes all the primary characters used in Theorem~\ref{rk:prime}, along with a large interval of ordinary frequencies.
+
+Given a prime $\ell$, write $\mathbb Z_{(\ell)}$ for the rationals integral at $\ell$. Put
+\[
+ E=R^{84},\qquad C_0'=R^{85},\qquad H'=2^{R^{180}}.
+\]
+Let $\mathcal P$ be any finite set of primes containing $2$, with
+$\sum_{\ell\in\mathcal P}\log\ell\le R^{84}$. Consider all additive phases on $\mathbb Q$ of the form
+\begin{equation}\label{rk:mixed}
+ \omega(x)=\xi x+\sum_{\ell\in\mathcal P}\omega_\ell(x)\pmod1,\quad
+ |\xi|\le H',\qquad
+ \ell^{C_0'}\omega_\ell(x)=0\quad(x\in\mathbb Z_{(\ell)}).
+\end{equation}
+There is no restriction on the lift of each $\omega_\ell$ to rationals with $\ell$ in the denominator, other than additivity.
+
+\begin{theorem}\label{rk:partial}
+For every $\mathcal P$ as above there is an effectively specified list of rank one meeting the length, interval and denominator bounds of Definition~\ref{rk:def} and satisfying the implication \eqref{rk:largephase}--\eqref{rk:fit} for every phase in \eqref{rk:mixed}. In fact, whenever the antecedent holds, the conclusion holds with $\lambda=\xi$ and zero error. All the reduced denominators of the cosines have exact exponent $E$ at each prime of $\mathcal P$.
+\end{theorem}
+
+\begin{proof}
+We arrange independence of a real parameter and sufficiently many local digits. Throughout the construction all $d,l$ in the indices of $P_{d,l}$ are handled by the same list.
+
+\subsection*{One conic}
+Write $8\prod_{\ell\in\mathcal P}\ell-1=f a^2$ with $f$ squarefree. Then $f\equiv7\bmod8$, in particular $f>1$, and $f$ is coprime to every prime of $\mathcal P$. We use the rational parametrization
+\[
+ t=t(s)=\frac{1-fs^2}{1+fs^2},\qquad
+ 1-t^2=f\left(\frac{2s}{1+fs^2}\right)^2 .
+\]
+Put $K_0=C_0'+D_0 E$, $F_0=K_0+E+3$. At each $\ell\in\mathcal P$ choose independently a uniform unit residue $v_\ell$ modulo $\ell^{K_0}$. We can arrange
+\begin{equation}\label{rk:local}
+ [\ell^E t]_{\ell^{K_0}}=v_\ell .
+\end{equation}
+Indeed, using positive integer representatives, solve
+\[
+ s^2\equiv\frac{\ell^E-v_\ell}{f(\ell^E+v_\ell)}
+                \pmod{\ell^{F_0}}.
+\]
+For odd $\ell$ the right side is $-1/f\equiv a^2$ modulo $\ell$. The nonzero root lifts one digit at a time since twice the root is a unit. For $\ell=2$ the right side is $1\bmod8$. An odd root modulo $2^j$, $j\ge3$, can be adjusted by $2^{j-1}$ to change its square by $2^j$ modulo $2^{j+1}$, giving the next digit. For any such chosen residue of $s$ we have
+\[
+ 1+fs^2\equiv \frac{2\ell^E}{\ell^E+v_\ell}
+                \pmod{\ell^{F_0}} .
+\]
+Thus the valuation of $1+fs^2$ is $E+\operatorname{ord}_\ell 2$. Dividing the congruence
+$\ell^E(1-fs^2)\equiv v_\ell(1+fs^2)$ proves \eqref{rk:local}. In particular the reduced denominator exponent is $E$, including at two.
+
+Independently choose $t_0$ uniformly among the midpoints of $2^{R^{190}}$ equal subintervals of $I=[1-2/A,1-1/A]$. Let $s_0>0$ solve $t(s_0)=t_0$. Set
+\[
+ C=\prod_{\ell\in\mathcal P}\ell^{F_0},\qquad
+ m=C\,2^{R^{200}}+1.
+\]
+Lift the prescribed residues to $s=j/m$ by taking the nearest $j$ to $ms_0$ in the class given by the Chinese remainder theorem. Ties and choices of local roots can be settled by the least integer. Then $|s-s_0|\le C/m<2^{-R^{200}}$. The derivative of $t(s)$ is bounded by $4\sqrt f$ in absolute value. Since $\log f\le 3+R^{84}$, we have
+\begin{equation}\label{rk:pert}
+ |t-t_0|<2^{-R^{199}}.
+\end{equation}
+This is less than the distance of the midpoints from either endpoint. Also $|s|<1$, $\log C\le 3R^{169}$ and $m^2+fj^2\le(1+f)m^2<2^{R^{201}}$. All the cosines are therefore in the required interval with the required denominator bound. Their square class is $[f]$.
+
+\subsection*{The local averages}
+Fix $P=P_{d,l}$ and $D=d+l$. At a prime $\ell\in\mathcal P$ put $b=DE$. On $\ell^{-b}\mathbb Z_{(\ell)}$, each permitted $\omega_\ell$ takes values killed by $\ell^{C_0'+b}$. Its value on $1/\ell^b$ has order $\ell^h$ for some $0\le h\le C_0'+b$ (here $h$ is local to this calculation). Hence for $x\in\mathbb Z_{(\ell)}$,
+\[
+ \omega_\ell(x/\ell^b)=\frac{c[x]_{\ell^h}}{\ell^h}\pmod1
+\]
+with $c$ prime to $\ell$ when $h>0$, and value zero when $h=0$. This follows by clearing the denominator of $x$, which acts invertibly on this group of phases. In particular $\omega_\ell(P(t))$ is determined by $v_\ell$ alone, using the integer polynomial
+\[
+  G(v)=\ell^b P(v/\ell^E).
+\]
+It has leading coefficient $2^D$ and all lower coefficients are divisible by $\ell^E$. On units the derivative therefore has exact valuation
+$\nu=\operatorname{ord}_\ell(D2^D)\le2D_0<E$.
+
+If $h\ge2\nu+2$, the mean of $e(cG(v_\ell)/\ell^h)$ vanishes. In fact the shifts of $v_\ell$ by $j\ell^{h-\nu-1}$ for $0\le j<\ell$ preserve the uniform law on units. Modulo $\ell^h$ the change of $G$ is exactly $j\ell^{h-\nu-1}G'(v_\ell)$, since $2(h-\nu-1)\ge h$. The corresponding roots of unity sum to zero. This cancellation holds also at two.
+
+If $h<2\nu+2$, the phase $\omega_\ell$ vanishes on all the arguments of \eqref{rk:fit} for this $D$, regardless of the draw. Indeed their denominator exponents at $\ell$ are at most
+\[
+  \log d_X+(D-2)E\le R^{79}+(D-2)E\le b-h .
+\]
+Here $T_j$ has integer coefficients, and $2E-R^{79}>4D_0+2$. The same reasoning applies to every entry of any empirical sample from this law.
+
+\subsection*{The real average}
+On the whole interval $I$ one has $|P'(t)|\le4D_0^2$. For example
+$|T_j'(\cos\theta)|=j|\sin(j\theta)|/\sin\theta\le j^2$ there by the addition formula. We also have $P'(t)\ge1$ there. In fact $\theta=\arccos t$ satisfies $D_0\theta\le\pi/8$ since $\sin(\theta/2)\le1/\sqrt A$. Use
+\[
+ P(\cos\theta)=-4\sin(d\theta)\sin(l\theta)
+\]
+and differentiate with respect to $t$, using $\cos(d\theta),\cos(l\theta)\ge1/2$, $\sin(j\theta)\ge j\theta/2$ for $j=d,l$, and $\sin\theta\le\theta$. In particular for $\xi\ne0$,
+\begin{equation}\label{rk:integral}
+ \left| A\int_I e(\xi P(t))\,dt\right|
+                 \le \frac{2AD_0}{|\xi|}.
+\end{equation}
+To see this, partition at the zeros of $P''$ into at most $D_0$ intervals of monotonicity of $P'$. Integration by parts on each costs at most $(2+1)/(2\pi|\xi|)$ using $0<1/P'\le1$ and variation at most one. The right side of \eqref{rk:integral} is below $\varepsilon/8$ if $|\xi|>H_0$.
+
+For $|\xi|\le H'$ replacing $t$ by $t_0$ in $e(\xi P(t))$ and then comparing the midpoint average with the uniform integral costs at most
+\[
+ 8\pi H'D_0^2(2^{-R^{199}}+2^{-R^{190}})<\varepsilon/8 .
+\]
+The local factors of $e(\omega(P(t)))$ are unchanged in the first comparison, since we use their exact expressions in terms of $v_\ell$. Those expressions are independent of $t_0$. Consequently the full mean has magnitude below $\varepsilon/4$ if any local average vanishes as above, or if $|\xi|>H_0$.
+
+\subsection*{One finite list for all phases}
+Take $J=R^{200}$ independent samples. For each polynomial, use the grid of spacing $R^{-3}$ in $[-H',H']$ and all possible local tables on $\ell^{-DE}\mathbb Z_{(\ell)}$ as represented above. At each prime there are at most $\ell^{K_0}$ such tables. The logarithm of the total number of tests, including all the polynomials, is at most
+\[
+  2\log n_0+\log(2H'R^3+1)+K_0\sum_{\ell\in\mathcal P}\log\ell
+  <R^{181}.
+\]
+For each complex mean the chance that either real or imaginary part differs by more than $\varepsilon/16$ from the full mean is at most $4\exp(-J\varepsilon^2/2048)$ by the same exponential moment estimate as in \cite[\S4.1]{RG}. Since $\varepsilon\ge16/R$, a union bound gives a successful sample. The difference of the two means has Lipschitz constant at most $16\pi$ in $\xi$ as $|P|\le4$. Hence the error is below $\varepsilon/4$ throughout \eqref{rk:mixed}. Choose the first successful sample in the finite order of all input residues and midpoints. The test compares algebraic values, since $t$ and the grid frequencies are rational and all the local factors are roots of unity.
+
+If \eqref{rk:largephase} holds on this sample, the full mean cannot have magnitude below $\varepsilon/4$. We obtain $|\xi|\le H_0$ and the second case of the local calculation at every prime. All the local phases vanish on the probes, so \eqref{rk:fit} holds exactly with $\lambda=\xi$.
+\end{proof}
+
+For example, take every prime up to $n_0$ together with every prime dividing $d_X$. The bound on $\sum\log\ell$ holds by Lemma~\ref{rk:decide}. Any failure of admissibility for the list of Theorem~\ref{rk:partial} must involve a new prime in the reduced denominators of the cosines. More precisely, fix $P$ in a failed test and clear the denominators of all its arguments, including the probes, by their least common multiple $Q$. Subtract the ordinary phase whose slope is the centred representative of $\omega(1)$. The remainder on $Q^{-1}\mathbb Z$ vanishes on $\mathbb Z$ and is a character of $Q^{-1}\mathbb Z/\mathbb Z$. It is a sum of primary components by the Chinese remainder theorem. Each component at $\ell$ extends to a phase on $\mathbb Q$ vanishing on $\mathbb Z_{(\ell)}$. Explicitly one can prescribe any multiple of
+\[
+ x=\frac{v}{w\ell^j}\ \longmapsto\
+          \frac{[v/w]_{\ell^j}}{\ell^j}\pmod1
+        \qquad (\ell\nmid w),
+\]
+where the expression for $j=0$ is zero. At $1/\ell^{\operatorname{ord}_\ell Q}$ this gives all the possible values by choice of the multiple. If every component outside $\mathcal P$ were zero we would have \eqref{rk:mixed} on all the arguments, a contradiction. Since $d_X$ is supported on $\mathcal P$, any remaining prime must divide a reduced denominator of some $t_j$. The parametrization of the conic does not control these additional components.
+
+\begin{corollary}\label{rk:counter}
+Even with $\mathcal P$ containing all primes through $n_0$ and all prime factors of $d_X$, one may meet all the conclusions of Theorem~\ref{rk:partial} and have a phase for which the modulus in \eqref{rk:largephase} equals one but \eqref{rk:fit} fails.
+\end{corollary}
+
+\begin{proof}
+Modify just the choice of rational parameters in the proof. With the same $C,f$ put $m_0=1+fC$. Choose $m$ to be the least power of $m_0$ greater than $C m_0 2^{R^{200}}$. In lifting $s=j/m$ impose also $j\equiv1\bmod m_0$. This is compatible with the other congruences since $\gcd(m_0,C)=1$. The approximation to $s_0$ now has error at most $C m_0/m<2^{-R^{200}}$. The bound on the cosine denominator still holds, since $\log m\le R^{200}+\log C+2\log m_0$ and $\log m_0<4R^{169}$. The estimates of Theorem~\ref{rk:partial} therefore apply unchanged.
+
+For every draw,
+\[
+ P_{1,1}(t)=\frac{-16f j^2 m^2}{(m^2+f j^2)^2},\qquad
+ \gcd(m,m^2+f j^2)=1 .
+\]
+Hence the $g$ of Proposition~\ref{rk:num} for the entire list is divisible by $m^2>d_X$. The proof of that proposition supplies an ordinary phase of possibly very large slope with exponential value one at every $P_{1,1}(t_j)$ and no fit. In particular passing every test of \eqref{rk:mixed} can coexist with maximal failure of an unrestricted test.
+\end{proof}
+
+\section{Application to the five-colour obstruction}
+
+Define $T_1=2$ and $T_{j+1}=2^{T_j}$. The planar result of \cite[Corollary~2]{Shift} gives a six-chromatic unit-distance graph of order below $T_8$. We consider the same normalized gap in the construction of Section~\ref{rk:secsize}.
+
+\begin{corollary}\label{rk:seven}
+Take $u=2^{\,2^{187}-12}$. For every admissible list the unit-distance graph on \eqref{rk:vertices} has chromatic number at least six and more than $T_7$ vertices. The support of any translation measure satisfying the hypotheses of Corollary~\ref{rk:weightedbarrier} also has more than $T_7$ points.
+\end{corollary}
+\begin{proof}
+The certificate in \cite[\S8, proof of Corollary~2]{Shift} has normalized gap at least $1/u$ with $u=2^{\lceil(2^{188}-13)/2\rceil-6}$, the displayed value. Apply Theorem~\ref{rk:main} for the chromatic assertion. With $K$ as in Theorem~\ref{rk:forcedrank} we have
+\[
+ \log(K/2)=32505+3090(2^{187}-12)>65536,
+ \qquad \log\log T_7=2^{65536}.
+\]
+Both $r\ge K-1$ and $6K/7-2$ exceed $K/2$. Thus \eqref{rk:two} and Corollary~\ref{rk:weightedbarrier} give the two size bounds.
+\end{proof}
+
+In particular the numerical condition $r\le(\log X)^{350}$ that would suffice in the upper bound of \eqref{rk:two} is impossible at these parameters. Indeed $\log X<2^{187}$, so it would imply
+\[
+ \log\log |V|\le 3+2^{23}\log X+r
+ <3+2^{210}+2^{65450}<2^{65536}.
+\]
+The lower bound applies before any deletion of vertices. It leaves open whether there is a six-chromatic unit-distance graph on fewer than $T_7$ points.
+
+\subsection*{Finite interpretation}
+For algebraic inputs the constructions, tests and bounds are uniform in $\mathsf{ACA}_0$, with the finite transfer and algebraic arithmetic of \cite[\S6.3 and Appendix~A]{RG}. In the dimension estimates all sign actions and tensor products are finite. For arbitrary finite supports with real coordinates, arithmetic comprehension decides the rational linear relations relative to the names of the coordinates. The orbit partition in Lemma~\ref{rk:large} uses existence of an integer exponent tuple and equality of coded complex numbers, also arithmetical predicates. The entropy inequalities concern finite probability vectors and follow by concavity on their positive coordinates, with value zero for a vanishing summand. The prime power characters are given by the finite residue rule \eqref{rk:padic} on each rational argument. In computing the least rank, Lemma~\ref{rk:decide} avoids quantification over coded phases. No feasibility claim is made for enumerating the resulting finite sets.
+
+\begin{thebibliography}{9}
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{RG}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/d4cc89a5ff80-radicals.pdf}{companion paper}, 2026.
+
+\bibitem{Shift}
+\emph{Averages over scales and the five-colour problem in the plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/f3ffcdc7ea70-shift.pdf}{companion paper}, 2026.
+
+\end{thebibliography}
+
+\end{document}

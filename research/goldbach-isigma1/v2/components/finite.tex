@@ -1,0 +1,78 @@
+\section{A finite cover by three primes}\label{tg:cover}
+
+\begin{lemma}\label{tg:finite}
+In $\IS$, every odd integer from $7$ through $2^{38}+1$
+is a sum of three primes.
+\end{lemma}
+\begin{proof}
+Write $W=2^{22}$. The calculation uses the following three rows.
+\begingroup\setlength{\arraycolsep}{5pt}
+\[
+\begin{array}{rrrrrrr}
+\toprule
+ h&t&K&\text{shifts}&\text{last shift}&\text{first odd}&\text{last odd}\\
+\midrule
+ 2&2&1&132&375&9&8\,388\,609\\
+ 1\,024&1\,024&20&207&1\,369&1\,069\,059&4\,294\,967\,297\\
+ 65\,536&1\,024&71&254&2\,286&71\,761\,923&274\,877\,906\,945\\
+\bottomrule
+\end{array}
+\]
+\endgroup
+Here are the two checks in each row, with nonnegative indices.
+\begin{enumerate}
+\item For each odd $a$ with $1\le a<h$ some $s\le K$
+has $a+hs$ prime.
+\item Every $u$ with $t\le u<W$ equals $i+j$ with
+$1+hi$ and $1+hj$ both prime.
+\end{enumerate}
+Indeed, grant the checks and suppose $n$ is odd with
+\[
+                   h(t+K)+3\ \le n\le\ hW+1 .
+\]
+Write $n-2=a+hv$ with $0\le a<h$. Then $a$ is odd and
+$t+K\le v<W$. Apply the first check to $a$ and the second to
+$u=v-s$. It follows that
+\[
+                  n=(a+hs)+(1+hi)+(1+hj).
+\]
+Thus a single calculation with the quotients works for every
+residue. The last two columns give the endpoints. Successive
+intervals overlap and $7=2+2+3$.
+
+For completeness we give the entire calculation. For each $h$ make
+a binary word $A_h$ with bits numbered $0,\ldots,W-1$ from the
+least significant. Set all bits except bit zero to one, and bit
+zero to zero. For each odd integer $d\ge3$ with $d^2\le1+h(W-1)$ put
+\[
+ b=\left\lceil(d^2-1)/h\right\rceil,\qquad
+ i_0=b+\big((-h^{-1}-b)\bmod d\big).
+\]
+The inverse exists since $h$ is a power of two. Clear the bits at
+$i_0,i_0+d,\ldots$ below $W$. This removes precisely the terms
+divisible by $d$ that are at least $d^2$. Every odd composite
+is removed, by taking its smaller factor in a proper factorization.
+No prime is removed. The resulting bit $i$ therefore tests
+primality of $1+hi$.
+
+For each $a$ take the least $s<128$ for which bit
+$(a-1)/2+(h/2)s$ in $A_2$ is one. The index is below
+$64h\le W$. All these searches succeed and the maxima are the
+column $K$. For the second check put $D=2^W-2^t$. Read the
+set bits $j$ of $A_h$ in increasing order, stopping at $D=0$.
+At each one clear in $D$ every bit set in $2^j A_h$.
+The three words $D$ reach zero after the numbers of shifts in the
+table, the last values of $j$ being listed as well. A bit $u$
+can be cleared only when $u=i+j$ with both bits set in $A_h$.
+The initial set bits are exactly $t\le u<W$, as required.
+
+These loops are bounded. Division by powers of two gives each bit,
+and a modular inverse can be found by testing residues. The sieve
+and clearing invariants use bounded tests on primitive recursive
+words. The success of the three rows is a closed calculation
+on numerals. It can be expanded into a proof by evaluating each
+primitive recursion with its defining equations. This is the role
+of the $593$ shifts in the proof. The accompanying \texttt{cover.py}
+reproduces the calculation, and a second implementation checks
+individual sums independently of the word shifts.
+\end{proof}

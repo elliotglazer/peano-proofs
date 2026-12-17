@@ -1,0 +1,136 @@
+\section{A finite cover by three primes}\label{tg:cover}
+
+This part uses only integers.  We split the target into a residue and
+a quotient.  One prime accounts for the residue.  The two other
+primes are both $1$ modulo the same power of two, so one verification
+for the quotient works for every residue.  Small targets are covered
+by repeating the construction twice with smaller powers of two.
+
+\begin{lemma}\label{tg:finite}
+In $\IS$, every odd integer from $7$ through
+$132\,216\,273\,240\,065$ is a sum of three primes.
+\end{lemma}
+\begin{proof}
+Write $W=2^{21}$ and $C=2^{13}$.  Fix a row $(h,t,B)$ of the
+following table.  The modulus $h$ is a power of two greater than one.
+\begingroup\setlength{\arraycolsep}{3.5pt}
+\[
+\begin{array}{rrrrrrr}
+\toprule
+ h&t&B&K&\text{shifts}&\text{first odd}&\text{last odd}\\
+\midrule
+ 2&2&1&1&132&9&4\,194\,305\\
+ 1\,024&2\,048&1&20&181&2\,117\,635&2\,147\,483\,649\\
+ 131\,072&2\,048&481&75&122\,935&278\,265\,859&132\,216\,273\,240\,065\\
+\bottomrule
+\end{array}
+\]
+\endgroup
+The two numerical checks in each row are
+\begin{enumerate}
+\item for each odd $a$ with $1\le a<h$ there is an $s\le K$
+with $a+hs$ prime, and
+\item each $u$ with $t\le u<BW$ is $i+j$ with
+$1+hi$ and $1+hj$ both prime.
+\end{enumerate}
+Here and below the indices are nonnegative.  Grant these checks
+and take an odd $n$ in
+\[
+             h(t+K)+3\ \le n\le\ hBW+1 .
+\]
+Write $n-2=a+hv$ with $0\le a<h$.  Then $a$ is odd and
+$t+K\le v<BW$.  Apply the first check to $a$ and the second to
+$u=v-s$.  The identity
+\[
+            n=(a+hs)+(1+hi)+(1+hj)
+\]
+proves the assertion on this interval.  The last two columns give
+its endpoints.  Successive intervals overlap, and $7=2+2+3$.
+
+Here are the full finite instructions for the table.  For a power
+of two $g\ge2$ let $A(g,m)$ be a bit vector with indices $0\le i<m$.
+Set all bits except bit zero to one and bit zero to zero.  For
+every odd integer $d\ge3$ with $d^2\le1+g(m-1)$, put
+\[
+       l=\left\lceil(d^2-1)/g\right\rceil,\qquad
+       i_0=l+\big((-g^{-1}-l)\bmod d\big)
+\]
+where the inverse is taken modulo $d$.  Clear the bits at
+$i_0,i_0+d,\ldots$ below $m$.  This clears precisely the terms
+divisible by $d$ that are at least $d^2$.  No prime is cleared.
+Every odd composite has a divisor in the indicated range, by
+taking the smaller factor of a proper factorization.  Hence
+$A(g,m)_i$ is exactly the prime test on $1+gi$.
+
+For the first check use $A(2,64h)$ and take the maximum over
+$a$ of the first $s<128$ with bit $(a-1)/2+(h/2)s$ set.
+The results are the column $K$, with a successful search in
+every class.  This uses at most $2^{23}$ bits in a table. For the
+second check let $A=A(h,W+C)$ and form
+\[
+                  S=\sum_{0\le i<W+C} 2^i A_i .
+\]
+For $0\le b<B$ do the following.
+Initialize a set of missing positions $D=[t,W)$ if $b=0$ and
+$D=[0,W)$ otherwise, using integer half-open intervals.  In order
+for $0\le c<C$, until $D$ is empty, use this rule.
+\[
+\begin{array}{ccl}
+\toprule
+ b& j & \text{word to use on success}\\
+\midrule
+ 0 & c & 2^c S\\
+ b>0 & bW-c & \lfloor S/2^c\rfloor\\
+\bottomrule
+\end{array}
+\]
+At $b=0$ success means $A_j=1$. For $b>0$ the following
+short test suffices, even if it skips some primes.
+
+Put $p=1+hj$. Skip $p$ if it is a proper multiple of any of
+$3,5,7,11,13,17,19,23,29,31$. In order for
+$a=2,3,5,7,11,13,17,19$ compute $a^{(p-1)/2}\bmod p$ by
+repeated squaring. Continue to the next base on $0,1$.
+Stop on the first other result, requiring $p-1$. Also require
+that none of $1+h,1+2h,\ldots$ through $\sqrt p$ divides $p$.
+Declare success only if both requirements hold. There are at most
+$87$ such trial divisors in the last row.
+
+Indeed for each prime $l\mid p$ the order of $a$ modulo $l$
+then divides $p-1$ but does not divide $(p-1)/2$. Thus it is a
+multiple of the entire power of two in $p-1$, in particular of
+$h$. The order divides $l-1$, as multiplication by $a$ permutes
+the nonzero residues, each cycle having length equal to the order.
+Hence $l\equiv1\bmod h$. If $p$ were composite, a prime divisor
+at most $\sqrt p$ would have been tested. All successful $j$
+therefore give primes.
+
+On success remove from $D$ every set-bit position of the word,
+numbering from zero at the least significant bit.
+For $b=0$ removal of $x$ certifies $x=(x-c)+j$.
+For $b>0$ it certifies $bW+x=(x+c)+j$.  In each case the
+first index is in $[0,W+C)$ and has bit one in $S$.
+All $483$ sets end empty. The shifts column counts uses of the
+word in each row, summed over its blocks. There are $123\,248$
+uses altogether. The largest offsets used in the three rows are
+$375,1189,5869$ respectively. The entire last row examines
+$1\,952\,668$ offsets including those skipped.
+
+\smallskip
+\noindent\emph{Arithmetic status of the computation.}
+All loops above are bounded.  The inverse can be found by searching
+$0,\ldots,d-1$ since $d$ is odd.  Finite sets use binary words,
+with digit $i$ given by division by $2^i$ followed by reduction
+modulo two.  The invariants for the sieve and the removal rule
+are bounded statements with primitive recursive definitions.
+Induction on the loop indices proves that success suffices.
+The computation of success itself is closed, with the displayed
+numerals as inputs.  A proof can be expanded by evaluating the
+primitive recursions on numerals, using the defining equations
+at each step.  This is the elementary, external proof by finite
+calculation, with no inference in arithmetic from the soundness
+of a program or theory.  The accompanying \texttt{sparse.py}
+performs this calculation. A second calculation with different
+parameters and an explicit addition of indices is described in
+the accompanying computational record.
+\end{proof}

@@ -1,0 +1,18 @@
+# R35 research guide for the pair activation and count comparison
+
+[Scope](PROJECT.md) · [Sources](INPUTS.md) · [Ledger](LEDGER.md) · [Findings](FINDINGS.md) · [Interface audit](checks/review.md) · [Finite replay](checks/REPLAY.md) · [Manifest](SHA256SUMS)
+
+This is the R35 addition to the continuing Hales–Jewett research folder. R34 concerns one binary square. The new target also prescribes the unary bit independently, giving four simultaneous fillings. This folder holds a set of internal proofs for **four-fillings.tex**, tracked by the local author on 17 December 2026. Keep earlier Hales–Jewett handoffs and their tags unchanged. For the complete claim, integrated manuscript and release verification use the parent edition. The local labels name integration interfaces and remain more useful than section numbers across drafts.
+
+## Mathematical path
+
+1. [The two readings](pair.tex) turn a separated-pair discrepancy into a single correlated scalar with a bounded group order on binary edge tests. Comparing row products up to an arbitrary phase would lose the constant row. The signed rectangle selects the actual row group. [PP-N01 and PP-N02](notes/experiments.md) give the adverse examples.
+2. [Alternation and pins](waves.tex) recover a finite group and uniform frequencies. A detector on distinct edges isolates a single group and uses its pin contacts to read labels. The [restoration argument](restore.tex) works after the tuple is made extreme by the intervening joint-order argument pr:extreme. This is a second use of grouping.
+3. [Partial covariance](split.tex) handles equality of complementary sizes using conditionally independent Gaussian contractions. It extends a degenerate restricted pairing by its radical, with the small nonsplit example in [PP-N03](notes/experiments.md). [The high-energy branch](affine.tex) uses an extra character on an affine hit set to retain the posterior and extract a pure wave. The old marginal remains extreme, and arbitrary finite readings share one tie rule.
+4. [Shear](transport.tex) gives the shift–modulation sign and an orbit cost estimate. [The joint diagram](diagram.tex) compares the counts after an edit for all words at once, even when their separate favorable states differ. It needs the finite algebra and linked forms of the assembly. [PP-N04 and PP-N05](notes/experiments.md) and [the audit](checks/review.md) highlight the role of the fixed data and the order of the probes.
+
+The TeX modules, [working drafts](drafts/) and programs in [checks](checks/) are original project files. This includes the rejected intermediate signs and the early diagnostic version. The mathematical notes in [experiments.md](notes/experiments.md) are labeled edited reconstructions of working arguments, with their evidence. There is no assertion that every scratch variant survives. The older driver snapshots and [read.tex](read.tex) are partial assembly checks with selected sibling inputs. They do not replace the release driver. No external source extracts, generated builds or private conversations are needed for this handoff.
+
+## Continuing from here
+
+First inspect [the change record](FINDINGS.md) before reusing an intermediate version. For simultaneous count transfers, continue from the final diagram and the named helper interfaces, especially lp:law, pr:mix and lg:compress. Reproduce the four [control programs](checks/REPLAY.md) on any changed version. Generalizing the pair alphabet needs fresh work. In particular a new pair colour can lie outside the tested binary clique, so a formula obtained by varying every active edge at once cannot simply be applied on the new alphabet. That extension is outside these claims.

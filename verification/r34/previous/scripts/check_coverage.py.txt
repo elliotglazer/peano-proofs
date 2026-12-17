@@ -1,0 +1,262 @@
+"""Check article and note coverage. Run from this release with Python 3.11+."""
+from pathlib import Path
+from collections import Counter
+from hashlib import sha256
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+V = ROOT / "verification"
+H = ROOT / "research/history"
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def read(f):
+    return f.read_text(encoding="utf8")
+
+
+def digest(f):
+    return sha256(f.read_bytes()).hexdigest()
+
+
+def names(folder, pattern):
+    return {f.relative_to(ROOT).as_posix() for f in (ROOT / folder).rglob(pattern)
+            if f.is_file() and not f.is_symlink()}
+
+
+def once(recorded, actual):
+    require(len(recorded) == len(set(recorded)), "duplicate")
+    require(set(recorded) == actual, "uncovered or absent")
+
+
+def article_rows():
+    section = read(V / "papers.md").split("## Articles\n", 1)[1].split("\n## ", 1)[0]
+    return [s for s in section.splitlines() if s.startswith("| [")]
+
+
+def note_rows():
+    section = read(V / "origins.md").split("## Source register\n", 1)[1].split("\n## ", 1)[0]
+    return [s for s in section.splitlines() if s.startswith("| [")]
+
+
+def links(s):
+    return re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", s)
+
+
+def check_ledger(path):
+    require(re.fullmatch(r"[a-z0-9-]+\.md", path) and (V / path).is_file()
+            and read(V / path).strip(), "application record " + path)
+
+
+def rows(article, note):
+    listed = []
+    pages = 0
+    for s in article:
+        fields = s[1:-1].split("|")
+        require(len(fields) == 4 and fields[0].strip().startswith("["), "article row")
+        pdf, tex, *ledgers = links(s)
+        require(pdf.startswith("../releases/") and pdf.endswith(".pdf")
+                and tex == pdf[:-4] + ".tex", "article pair")
+        require(ledgers, "no ledger")
+        for q in ledgers:
+            check_ledger(q)
+        count = int(fields[2])
+        require(count > 0, "page count")
+        pages += count
+        listed.extend((pdf[3:], tex[3:]))
+    actual = names("releases", "*.tex") | names("releases", "*.pdf")
+    once(listed, actual)
+    for p in listed:
+        f = ROOT / p
+        if p.endswith(".tex"):
+            t = read(f)
+            require(r"\title" in t and r"\begin{document}" in t
+                    and r"\end{document}" in t, "missing paper " + p)
+        else:
+            b = f.read_bytes()
+            require(b.startswith(b"%PDF-") and b.rstrip().endswith(b"%%EOF"), "invalid PDF")
+    recorded = []
+    for s in note:
+        source, *rest = links(s)
+        require(source.startswith("../research/"), "note path")
+        recorded.append(source[3:])
+        n = 0
+        for q in rest:
+            if q.startswith("../") and q.endswith(".pdf"):
+                require(q[3:] in actual, "article missing")
+                n += 1
+            else:
+                check_ledger(q)
+        require(n > 0 and len(rest) == 2*n, "note applications")
+    all_notes = {p for p in names("research", "*.md") if not p.startswith("research/history/")}
+    # The seven Smith–Toda audits and eleven Hales–Jewett files are working material.
+    pending = read(V / "origins.md").split("## Work in progress\n", 1)[1].split("\n## ", 1)[0]
+    drafts = [p[3:] for line in pending.splitlines() if line.startswith("* [") for p in links(line)]
+    once(drafts, {
+        "research/308-audit-common-graded-attachment-roof-2026-12-17.md",
+        "research/308-audit-euler-cone-restriction-2026-12-17.md",
+        "research/308-audit-finite-cube-null-and-lift-2026-12-17.md",
+        "research/308-audit-odd-complement-and-cone-composition-2026-12-17.md",
+        "research/308-audit-path-fiber-prism-2026-12-17.md",
+        "research/308-audit-whole-positive-block-lifting-2026-12-17.md",
+        "research/308-audit-whole-pullback-triple-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/README.md",
+        "research/polynomial-density-hales-jewett/arbitrary-diagonal-chain-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/finite-window-route-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/histogram-invariant-families-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/mixed-influence-dichotomy-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/ordered-square-047-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/ordered-square-short-cycles-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/pair-spectral-obstruction-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/phase-density-increment-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/torus-chart-flattening-2026-12-17.md",
+        "research/polynomial-density-hales-jewett/unate-off-diagonal-families-2026-12-17.md",
+    })
+    once(recorded + drafts, all_notes)
+    return actual, all_notes - set(drafts), pages
+
+
+def reject(reason, call):
+    try:
+        call()
+    except ValueError as error:
+        if str(error) == reason:
+            return
+        raise
+    raise ValueError("accepted altered input")
+
+
+article = article_rows()
+note = note_rows()
+actual, notes, pages = rows(article, note)
+reject("duplicate", lambda: once(["a", "a"], {"a"}))
+reject("uncovered or absent", lambda: once(["a"], {"a", "b"}))
+reject("article pair", lambda: rows([article[0].replace(".tex)", ".texX)")], note))
+reject("no ledger", lambda: rows(["|".join(article[0].split("|")[:4]) + "| |"], note))
+print(len(article), "articles,", pages, "pages,", len(note), "research documents.")
+print("Rejected duplicate, unrecorded file, mismatched source and missing ledger.")
+
+old = json.loads(read(V / "evidence/v1.21.2.json"))["files"]
+previous = {k for k in old if k.startswith("releases/") and k.endswith((".tex", ".pdf"))}
+require(len(previous) == 82 and previous <= actual, "earlier articles missing")
+changes = {k for k in previous if digest(ROOT / k) != old[k]}
+permitted = {"releases/v1.0.0/" + n + suffix
+             for n in ("172", "308", "314") for suffix in (".tex", ".pdf")}
+require(changes == permitted, "unexpected change in earlier papers")
+evidence = {k for k in old if k.startswith("verification/evidence/")}
+require(len(evidence) == 26 and
+        all(digest(ROOT / k) == old[k] for k in evidence), "earlier evidence")
+prior = json.loads(read(V / "evidence/v1.22.0.json"))["files"]
+r26 = {k for k in prior if k.startswith("releases/") and k.endswith((".tex", ".pdf"))}
+require(len(r26) == 126 and previous <= r26 <= actual, "v1.22.0 articles missing")
+require(all(p.startswith("releases/v1.22.0/") for p in r26 - previous), "R26 locations")
+require(all(digest(ROOT / k) == prior[k] for k in r26), "changed v1.22.0 article")
+r27_record = json.loads(read(V / "evidence/v1.23.0.json"))["files"]
+r27 = {k for k in r27_record if k.startswith("releases/") and k.endswith((".tex", ".pdf"))}
+require(len(r27) == 128 and r26 <= r27 <= actual, "v1.23.0 articles missing")
+require(all(digest(ROOT / k) == r27_record[k] for k in r27), "changed v1.23.0 article")
+r28_record = json.loads(read(V / "evidence/v1.24.0.json"))["files"]
+r28 = {k for k in r28_record if k.startswith("releases/") and k.endswith((".tex", ".pdf"))}
+require(len(r28) == 130 and r27 <= r28 <= actual, "v1.24.0 articles missing")
+require(all(digest(ROOT / k) == r28_record[k] for k in r28), "changed v1.24.0 article")
+r29_record = json.loads(read(V / "evidence/v1.25.0.json"))["files"]
+r29 = {k for k in r29_record if k.startswith("releases/") and k.endswith((".tex", ".pdf"))}
+require(len(r29) == 132 and r28 <= r29 <= actual, "v1.25.0 articles missing")
+require(all(digest(ROOT / k) == r29_record[k] for k in r29), "changed v1.25.0 article")
+r30_record = json.loads(read(V / "evidence/v1.26.0.json"))["files"]
+r30 = {k for k in r30_record if k.startswith("releases/") and k.endswith((".tex", ".pdf"))}
+require(len(r30) == 138 and r29 <= r30 <= actual, "v1.26.0 articles missing")
+require(all(digest(ROOT / k) == r30_record[k] for k in r30), "changed v1.26.0 article")
+r31_record = json.loads(read(V / "evidence/v1.27.0.json"))["files"]
+r31 = {k for k in r31_record if k.startswith("releases/") and k.endswith((".tex", ".pdf"))}
+require(len(r31) == 140 and r30 <= r31 <= actual, "v1.27.0 articles missing")
+require(all(digest(ROOT / k) == r31_record[k] for k in r31), "changed v1.27.0 article")
+r31_evidence = {k for k in r31_record if k.startswith("verification/evidence/")}
+require(len(r31_evidence) == 32 and
+        all(digest(ROOT / k) == r31_record[k] for k in r31_evidence), "v1.27.0 evidence")
+r32_names = {"abc4", "coefficients", "double", "erh-isigma1", "goldbach-isigma1",
+             "maxwell-pa", "nine", "oddzeta", "schanuel", "schanuel-isigma1", "tower"}
+r32_record = json.loads(read(V / "evidence/v1.28.0.json"))["files"]
+r32 = {k for k in r32_record if k.startswith("releases/") and k.endswith((".tex", ".pdf"))}
+require(len(r32) == 162 and r31 <= r32 <= actual, "v1.28.0 articles missing")
+require(all(digest(ROOT / k) == r32_record[k] for k in r32), "changed v1.28.0 article")
+r32_evidence = {k for k in r32_record if k.startswith("verification/evidence/")}
+require(len(r32_evidence) == 33 and
+        all(digest(ROOT / k) == r32_record[k] for k in r32_evidence), "v1.28.0 evidence")
+require(actual - r32 == {"releases/v1.29.0/pl-spheres." + ext for ext in ("tex", "pdf")}, "R33 pair")
+require(r32 - r31 == {"releases/v1.28.0/" + p + "." + ext for p in r32_names
+                         for ext in ("tex", "pdf")}, "R32 pairs")
+require(r31 - r30 == {"releases/v1.27.0/pl4." + ext for ext in ("tex", "pdf")}, "R31 pair")
+r30_evidence = {k for k in r30_record if k.startswith("verification/evidence/")}
+require(len(r30_evidence) == 31 and
+        all(digest(ROOT / k) == r30_record[k] for k in r30_evidence), "v1.26.0 evidence")
+require(r30 - r29 == {"releases/v1.26.0/" + title + "." + ext
+                         for title in ("height", "artin", "flt") for ext in ("tex", "pdf")},
+        "R30 three pairs")
+r29_evidence = {k for k in r29_record if k.startswith("verification/evidence/")}
+require(len(r29_evidence) == 30 and
+        all(digest(ROOT / k) == r29_record[k] for k in r29_evidence), "v1.25.0 evidence")
+require(r29 - r28 == {"releases/v1.25.0/abc." + ext for ext in ("tex", "pdf")},
+        "R29 pair")
+r28_evidence = {k for k in r28_record if k.startswith("verification/evidence/")}
+require(len(r28_evidence) == 29 and
+        all(digest(ROOT / k) == r28_record[k] for k in r28_evidence), "v1.24.0 evidence")
+require(r28 - r27 == {"releases/v1.24.0/erh." + ext for ext in ("tex", "pdf")},
+        "R28 pair")
+r27_evidence = {k for k in r27_record if k.startswith("verification/evidence/")}
+require(len(r27_evidence) == 28 and
+        all(digest(ROOT / k) == r27_record[k] for k in r27_evidence), "v1.23.0 evidence")
+require(r27 - r26 == {"releases/v1.23.0/schanuel." + ext for ext in ("tex", "pdf")},
+        "R27 pair")
+old_evidence = {k for k in prior if k.startswith("verification/evidence/")}
+require(len(old_evidence) == 27 and
+        all(digest(ROOT / k) == prior[k] for k in old_evidence), "v1.22.0 evidence")
+follow = read(V / "origins.md").split("## Smith–Toda follow-up", 1)[1]
+entries = [links(x) for x in follow.splitlines() if x.startswith("| [")]
+require(len(entries) == 32, "follow-up inventory")
+for path, paper, target in entries:
+    require(path == "../research/308-followup-2026-12-14.md" and paper[3:] in actual,
+            "follow-up link")
+    check_ledger(target)
+require((len(actual), pages, len(notes)) == (164, 3539, 847), "edition totals")
+print("R26 against v1.21.2: 38 unchanged, 3 revised, 22 new. 26 earlier records checked.")
+print("R27 against v1.22.0: 63 unchanged, 1 new. 27 earlier records checked.")
+print("R28 against v1.23.0: 64 unchanged, 1 new. 28 earlier records checked.")
+print("R29 against v1.24.0: 65 unchanged, 1 new. 29 earlier records checked.")
+print("R30 against v1.25.0: 66 unchanged, 3 new. 30 earlier records checked.")
+print("R31 against v1.26.0: 69 unchanged, 1 new. 31 earlier records checked. 2 working notes separate.")
+print("R32 against v1.27.0: 70 unchanged, 11 additions. 32 earlier records checked. 7 separate audits and 11 Hales-Jewett working documents.")
+print("R33 against v1.28.0: 81 unchanged, 1 new. 33 earlier records checked.")
+print("32 contributions in the Smith-Toda follow-up document.")
+
+# The digest next to an earlier review belongs to the text that was read.
+# Compare the actual archived bytes, even when a later article has the same name.
+integration = read(V / "integration.md")
+review_map, versions = integration.split("## Versions checked\n", 1)
+review_files = names("verification", "stfinal-*.md") | names("verification", "stlast-*.md")
+review_refs = {"verification/" + p for p in links(review_map)
+               if p.startswith(("stfinal-", "stlast-"))}
+require(len(review_files) == 10 and review_files == review_refs, "review map")
+archive = names("verification/assemblies", "*.txt")
+final_texts = {"releases/v1.0.0/308.tex", "releases/v1.0.0/314.tex",
+               "releases/v1.22.0/lens.tex", "releases/v1.22.0/rectification.tex"}
+require(len(archive) == 14 and final_texts <= actual, "assembly coverage")
+pairs = re.findall(r"\]\(([^)]+)\) \| \x60([0-9a-f]{64})\x60 \|", versions)
+records = [(p[3:] if p.startswith("../") else "verification/" + p, h) for p, h in pairs]
+once([p for p, _ in records], archive | final_texts)
+
+
+def check_text(p, h):
+    require(digest(ROOT / p) == h, "assembly digest")
+
+
+for path, sha in records:
+    check_text(path, sha)
+path, sha = records[0]
+bad = ("1" if sha[0] == "0" else "0") + sha[1:]
+reject("assembly digest", lambda: check_text(path, bad))
+print("10 review notes, 14 working texts and 4 final sources. Rejected a changed digest.")

@@ -1,0 +1,19 @@
+# Audit of whole-block augmentation on positive free tests
+
+This discharges one of the inputs isolated in the [same-representative audit](308-audit-same-representative-reduction-2026-12-16.md), for the actual individual positive free words of §6.3. It is not a comparison of whole (24) coefficient diagrams. Use the positive local target and numerical presentation of [§2.1–2.1a of the pinned draft](308-smith-toda.md#L63-L105).
+
+## Whole-block precomposition
+
+At a prime write the retained word as F_A U with |A|>0. A group action on the word may permute A and act on U, compatibly. Write P for the extra permuted block. Forgetting the group action, precomposition by the full λ_P is the map of mapping spaces
+
+    Map_*(U, X(A)) → Map_*(U, Map_*(K^∧P, X(A⊔P))).
+
+Indeed the free smash identification in (3) and the new-slot structure map are literally adjoint to this expression. Order P temporarily and express the inner adjoint as the composite of |P| single-slot adjoints with finite K cotensors. All intermediate levels are positive. A finite simplicial cotensor preserves weak equivalences between Kan targets by the relative boundary and prism tests, or by the mapping-path comparison followed by the same tests. Thus the displayed map is an underlying weak equivalence of Kan complexes. The order is only used to prove this; the full map is equivariant by the associative symmetric structure maps. In particular there is no need to choose a group-invariant ordering of P. Any fixed finite parameter label, with its own action, can be included in U. The same argument applies to the ordinary double augmentation λ_N∧λ_N.
+
+## One program on the free resolution
+
+For the displayed equivariant map of Kan mapping spaces B→C, factor it as B→P(f)→C by the mapping-path construction with ev₀ and ev₁. The second map is an underlying trivial fibration. Retraction P(f)→B is equivariant; the contraction of the path factor to its start uses the simplicial minimum map on Δ¹, fixing the constant paths. Equivalences on program tests with finite relative parameters now follow by lifting against the trivial fibration on the free E-cells. For each nondegenerate E-cell choose a canonical orbit representative and fill its finite boundary request in the underlying Kan space, then translate the filler equivariantly. A face uses a lower-dimensional E-cell; when asking for a simplex with a fixed relative parameter, the product-cell dimensions or their finite prism order break ties. Degenerate simplices use the chosen nondegenerate values by the simplicial identities. The filler search is uniform in the prime, including the size of P and the requested E-simplex. In these tests U is finite at the prime, so specifying a map on U×Δ^i is a finite label problem. For generated group-resolution cells there is no undecidable complement or equality of entire maps to check. The algorithm gives the lift and its path on all finite requests, not just separate solutions on unrelated truncations.
+
+The free parameter can be the usual EG or a specified presented finite free H-label on restriction. The precomposition map is the same actual map on both, and restriction commutes with its two endpoints. Its inverses need not be chosen compatibly to deduce equality: apply the path on the original free domain then restrict that very path. If the starting path is ordinary, its simplex diagonal gives the powered equivariant path before restriction as in the preceding audit. This validates the precomposition input at these free words before Euler inversion, including a further retained support where F_A U would otherwise have A empty.
+
+Still to check: the identification across the comparison (19) in the required actual coefficient diagrams, the relative spans and filtered cones (24), and overall uniform extraction. Neither the proof here nor the lens coefficient check proves those. No contradiction to the draft was found in this step.

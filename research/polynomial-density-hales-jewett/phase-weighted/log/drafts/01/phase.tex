@@ -1,0 +1,194 @@
+\section{Extracting a binary quadratic on many sites}\label{pt:phase}
+
+For a real $u$ let $\ee(u)=\exp(2\pi\mathrm i u)$.
+A quadratic product on a site set $V$ is a function on subsets
+\[
+ F(B)=\prod_{i\in B}z_i\prod_{\{i,j\}\subseteq B}z_{ij}
+\]
+with all factors of modulus at most one. A phase has unit
+factors. We view a subset also as its vector of binary bits.
+The following use of an ordinary uniform subcube lets us
+recover the binary rank without estimating each individual
+entry to an accuracy depending on $|V|$.
+
+\begin{lemma}\label{pt:round}
+Let $F$ be a quadratic phase on $l$ sites, with uniform
+independent bits, and put
+\[
+     e=\E|F^2-1|^2\le2^{-26},\qquad |\E F|\ge1/3.
+\]
+Draw independent signs with means $\Rea z_{ij}$ on the
+unordered pairs. Form the symmetric binary matrix with zero
+diagonal and entries one at the negative signs. Its rank is
+at most two with probability at least $1-128e$.
+\end{lemma}
+
+\begin{proof}
+Write
+$z_{ij}=\sigma_{ij}\ee(c_{ij}/2)$ with
+$\sigma_{ij}\in\{1,-1\}$ and $-1/2\le c_{ij}\le1/2$.
+Take any partition of the sites into $I,J$. Use four copies
+of $F^2$ on $(X,Y),(X',Y),(X,Y'),(X',Y')$ with $X,X'$ and
+$Y,Y'$ independent uniform bit vectors on $I$ and $J$.
+Conjugate the middle two copies. Their product has squared
+$L^2$ distance to one at most $16e$ by telescoping.
+Its exponent is
+$\sum_{i\in I,j\in J}c_{ij}(X_i-X_i')(Y_j-Y_j')$.
+The expectation in $X,X'$ is therefore
+$\prod_{i\in I}(1-S_i)$, where
+\[
+   Z_i=\sum_{j\in J} c_{ij}(Y_j-Y_j'),\qquad
+   S_i=\sin^2(\pi Z_i),\qquad L_i=\sum_{j\in J} c_{ij}^2.
+\]
+For numbers $s_j\in[0,1]$ one has
+$\prod(1-s_j)\le 1/(1+\sum s_j)$ by multiplication.
+Also $|\sin(\pi x)|\ge 2|x|$ for $|x|\le1/2$ by concavity.
+Consequently
+\[
+   \E S_i=\frac{1-\prod_{j\in J}\cos^2(\pi c_{ij})}{2}
+       \ge \frac{2L_i}{1+4L_i}
+       \ge \min(1/4,L_i).
+\]
+Each $Y_j-Y'_j$ is symmetric with second and fourth moments
+$1/2$. In the fourth-power expansion single indices contribute
+$\sum_j c_{ij}^4/2$ and pairs contribute
+$(3/2)\sum_{j<k}c_{ij}^2c_{ik}^2$, so
+$\E Z_i^4\le 3 L_i^2/4$. Thus
+\[
+       \E S_i^2\le\min(1,192L_i^2)\le 192(\E S_i)^2 .
+\]
+With $U=\sum_i S_i$ and $u=\E U$, Cauchy--Schwarz gives
+$\E U^2\le192u^2$ without any independence between rows.
+The four-copy estimate gives
+$\E[U/(1+U)]\le 1-\E\prod_i(1-S_i)\le8e$.
+It follows that
+\[
+    u^2\le\E\left[\frac U{1+U}\right]\E[U(1+U)]
+            \le8e(u+192u^2).
+\]
+Hence $u\le16e<1/4$ and $\sum_{i\in I}L_i\le16e$.
+Averaging over uniform binary partitions yields
+\begin{equation}\label{pt:energy}
+                   \sum_{i<j}c_{ij}^2\le32e .
+\end{equation}
+
+Remove from $F$ the phase with exponent
+$\frac12\sum_{i<j}c_{ij}(x_i-1/2)(x_j-1/2)$.
+Orthogonality of the centered monomials bounds the $L^2$
+change by $2\pi(\sum c_{ij}^2/64)^{1/2}\le6\sqrt e$.
+The remaining phase $V$ is the product of
+$\prod_{i<j}\sigma_{ij}^{x_ix_j}$, a constant and a linear
+phase. Thus $\|V^2-1\|_2\le13\sqrt e$. If $f_i\in[-1/2,1/2]$
+are the linear coefficients of $V^2$ modulo one, then
+\[
+ \prod_i|\cos(\pi f_i)|=|\E V^2|\ge1-85e.
+\]
+Squaring and applying the same product bound gives
+$1-170e\le(1+4\sum_i f_i^2)^{-1}$, hence
+$\sum_i f_i^2\le85e$. Removing the phase with exponent
+$\frac12\sum_i f_i(x_i-1/2)$ costs at most
+$2\pi(\sum f_i^2/16)^{1/2}\le19\sqrt e$.
+
+What remains is a constant times a binary quadratic sign
+$(-1)^{Q(x)}$ with pair signs $\sigma_{ij}$, of absolute
+mean at least $1/3-25\sqrt e>1/4$. Write $A$ for the
+alternating matrix of its pair coefficients. The squared
+mean is at most $2^{-\operatorname{rank} A}$ by averaging
+$(-1)^{Q(x+h)+Q(x)}$ in $x,h$, since the inner average
+vanishes for $Ah\ne0$. Alternating rank is even by splitting
+off the nonsingular plane of two coordinates with a nonzero
+pairing and continuing on the orthogonal complement. Hence
+the rank is at most two. A sampled sign differs from
+$\sigma_{ij}$ with probability
+$(1-\cos(\pi c_{ij}))/2\le4c_{ij}^2$. The union bound and
+\eqref{pt:energy} prove the lemma.
+\end{proof}
+
+\begin{theorem}\label{pt:finitephase}
+Let $R=2^{80}$, $J=R^7$, $t_1\ge2^{160}$ an integer,
+$t_{i+1}=4R^2t_i$ for $i<J$, and $k\ge4t_J$.
+On $k$ sites take any finite law of quadratic products.
+Independently choose $i$ uniformly from $[J]$, a size
+uniformly in $[t_i,2t_i]$, and $B$ uniformly at that size.
+Suppose $\Rea\E F(B)\le -1/2+1/R$.
+Conditional on the factors sample independent signs of
+means $\Rea z_{ij}$ on the unordered pairs. With probability
+at least $1/16$ the matrix of Lemma~\ref{pt:round} restricted
+to an independent uniform $2t_1$-set has rank at most two.
+The diagonal is always set to zero.
+\end{theorem}
+
+\begin{proof}
+First replace every disk factor by a unit factor of the same
+conditional mean, independently given the original factors.
+For example use the chord through it and $1$, taking $1$
+itself unchanged. This preserves every product mean and the
+entire distribution of the sampled signs, since each conditional
+pattern probability is a product of affine functions in the
+individual real parts. We now have a random normalized phase.
+
+Put $R'=2^{72}$. For each interval let $b_i$ denote the mean
+of the phase over its size and subset choices. By
+\cite[Lemma pa:negative]{R38} with $d=2$, $L=1$,
+\[
+ \E_i(\Rea\E b_i+1/2)_+
+ \le 1/R+\E_i(-1/2-\Rea\E b_i)_+\le 19/R .
+\]
+Here the inner means average the phase law.
+Hence at most the fraction $19R'/R<1/2$ of the indices have
+$\Rea\E b_i>-1/2+1/R'$. Retain the others in order, so at
+least $(R')^7$ remain with the required separation for $R'$.
+Now take a uniform index in the upper half of the retained
+list, rounding its length up. On that law
+\cite[Theorem pa:sign]{R38} gives
+\[
+          \E (\operatorname{Im} F(B))^2\le2560/R'.
+\]
+
+For the chosen interval $[t,2t]$ take $l$ uniformly in
+$[2t,4t]$, select a uniform $l$-set $S$, and take a uniform
+subset of $S$ by independent fair bits. Its size law has
+total variation distance at most $5t^{-1/3}$ from uniform
+on $[t,2t]$. Indeed each atom has mass at most $2/(2t+1)$,
+by $\sum_{l=0}^{m}2^{-l}\binom lj\le2$ from Pascal induction
+for $j\ge0$. The excess within the interval is thus at most
+$1/(2t+1)$. At most a fraction $2t^{-1/3}+1/t$ of the
+lengths have mean $l/2$ within $t^{2/3}$ of an endpoint.
+At other lengths the leakage probability is at most $t^{-1/3}$
+by the variance $l/4\le t$. This proves the claimed distance,
+less than $2^{-49}$. Both laws are uniform given the size.
+
+Let $F_S$ be the restricted phase on the $l$ fair bits, and let
+$\E_S'$ mean the average over those bits alone.
+Consequently
+\[
+ \E|\E_S' F_S|>.49,\qquad
+ \E\E_S'|F_S^2-1|^2\le4(2560/R'+2^{-49})<2^{-46},
+\]
+using $|z^2-1|^2=4(\operatorname{Im}z)^2$ for $|z|=1$.
+A variable in $[0,1]$ of mean above $.49$ is at least
+$1/3$ with probability greater than $1/5$.
+By Markov's inequality the second test of
+Lemma~\ref{pt:round} on the squared error fails with
+probability at most $2^{-20}$. With probability greater than
+$1/8$ both tests therefore hold. The lemma gives conditional
+success above $1/2$ in the sign sampling. Finally take a
+uniform $2t_1$-set within $S$. This last set is unconditionally
+uniform and independent of the factors and sign sampling, since
+the retained list uses means of the law and no realized values.
+A principal submatrix cannot have larger rank. This proves
+the claimed bound.
+\end{proof}
+
+The argument involves only finite tables. The chord choice
+is rational for rational disk data as in \cite[Theorem
+pa:finite]{R38}. Circular coordinates of unit factors can be
+chosen on either endpoint of the indicated half-turn interval
+at a tie. For a numerical proof with a margin one may instead
+verify the estimates on rational unit factors from the chord
+construction, taking limits of rational codes with the displayed
+strict slack. All sine, cosine and exponential evaluations used
+in the inequalities are finite-precision comparisons with
+arbitrary rational error, justified by their power series on
+bounded intervals. The inductions, including the elimination
+of each nonsingular binary plane, are on numerical arrays.

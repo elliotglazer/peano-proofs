@@ -1,0 +1,42 @@
+# From a two-color test to arbitrary square letters
+
+**HJ36 · 17 December 2026 UTC · v1.32.0.** [Project and quantifiers](PROJECT.md) · [Findings](FINDINGS.md) · [Application checks](../../../verification/quadratic.md) · [Complete article](drafts/03/quadratic.pdf) · [Earlier handoff](../four/RESEARCH.md)
+
+## Where this fits
+
+The [starting notes](../README.md) ask about two constant settings on a binary square with the whole exterior fixed. The [v1.30.0 argument](../RESEARCH.md) takes this on by an analysis of scalar phases and a separate additive comparison. The [v1.31.0 argument](../four/RESEARCH.md) allows independent site letters and two pair letters. Both were developed in parallel with checks of their component proofs. Their original statements, limitations and dated verdicts stand. This further argument addresses the full degree-two case, with arbitrarily many symbols at both levels. All these papers are proposed PA arguments. They make no claim about higher powers.
+
+For the ordinary word model, allowing a larger alphabet may seem a routine change of parameters. The critical difference here is that the induction assumption permits switches *within* a set $R_\beta$. At a failure we can add a single new color. All remaining colors on a pair of $\beta$-sites may still obstruct the switch. Taking all those sites as one complete binary graph would change the problem.
+
+The [original research brief for this step](BRIEF.md) identifies this issue. We separated the fixed marks, where every word must be retained, from a supply of fresh positions where the two-color comparison applies. The [conditioning argument](ambient.tex) makes explicit when a site can be added to those positions. The cost of a prescribed color can be paid only when that color is in the distribution used for the prescription.
+
+## Working paths and checks
+
+Each row links to original contributions, superseded drafts where available, the authors' scope and the tests performed. The names refer to packages of related calculations. Some authors checked their own arguments as well as adjoining proofs. These are model-assisted author checks.
+
+| Part of the paper | Working material | Issue to check first |
+| --- | --- | --- |
+| §§2–3, 6, 8 | [Probability, prefix laws and arity](../letters-arity/RESEARCH.md), [versions and checks](../letters-arity/LEDGER.md) | Each test is on a complete prefix. The later segments cost one marginal error per restriction, independent of the size of the earlier response alphabet. |
+| §§4, 24, 35–36, 38–39, 41 | [Geometry and freezing](../letters-geometry/RESEARCH.md), [ledger](../letters-geometry/LEDGER.md) | The ordered map retains arbitrary exterior colors. The compressed records must persist at one list of settings, including linked parity data. |
+| §§7, 13, 19 | [Class and factor arguments](../letters-classes/README.md), [sources and earlier versions](../letters-classes/sources.md), [product audit](../letters-classes/ghost-review.md) | Members of a class share a set of switchable colors. The sets need no algebraic structure. The proper summand test still takes place on an actual clique. |
+| §§9–13, 29, 41 | [Activation, shifts and effective diagrams](../letters-activation/RESEARCH.md), [findings](../letters-activation/FINDINGS.md), [ledger](../letters-activation/LEDGER.md) | Common contacts enter a two-reading calculation. Use two separate limiting laws for the averaged product. |
+| §§15–18 | [Diffuse case](../letters-gauss/RESEARCH.md), [verification](../letters-gauss/LEDGER.md), [second reading of the counting case](../letters-gauss/review/poisson.md) | Hold all inputs on the marks together. Gaussian testing requires the appropriate joint covariance even when an edge cannot be switched. |
+| §§20, 22–24 | [Atoms and incidence](../letters-poisson/RESEARCH.md), [scope](../letters-poisson/PROJECT.md), [product comparison](../letters-poisson/notes/two-layers.md) | Threshold selection precedes counting. Retain simultaneous label restrictions and the full law of the counts. |
+| §§25, 27 | [Choosing a pure direction](../letters-ray/RESEARCH.md), [findings](../letters-ray/FINDINGS.md), [application checks](../letters-ray/LEDGER.md) | A projection maximizing one reading can lose its pairing after restriction. Keep finitely many candidates with compatible transports before selection. |
+| §§26, 28, 30–31, 38 | [Packing, selection and projection](../letters-orbit/RESEARCH.md), [ledger](../letters-orbit/LEDGER.md), [nonmaximal projection and deletion](../letters-orbit/notes/projection.md) | The effective vertical space can be strictly smaller than the annihilator. The orbit has to use actual lifts. |
+| §§1, 11–12, 21, 24, 31, 42–43 | [First product comparison](notes/ghost.md), [joint correction](notes/simultaneous.md), [simultaneous counts](notes/counts.md), [counting and translates](notes/patterns.md) | A separate comparison at each reading does not define a joint translation. The same issue recurs when using the common law of the counts. |
+
+The arity proof uses the [ordinary string argument of the previous paper](../four/drafts/06/four-fillings.pdf#page=28) with its precise hypotheses checked in the new text. The [source list](PROJECT.md) distinguishes preprint inspiration from proof inputs. Chapters of the earlier manuscripts also supply unchanged elementary and finite arguments. The [assembly map](drafts/03/lines.tsv) identifies each file actually read in this edition.
+
+## Versions and replay
+
+* [Draft 01](drafts/01/quadratic.tex) was an incomplete compilation for checking interfaces. It still used the earlier rank and diagram modules, and the [partial product argument](drafts/01/ghost-partial.tex) stopped after deletion. Its [input hashes](drafts/01/INPUTS.sha256) and [line map](drafts/01/lines.tsv) identify this state. A successful build was not a verdict. The original [preview assembler](drafts/01/preliminary.py) records the provisional order. The adjacent ordinary assembler was intended for the later replacement of the diagram.
+* [Draft 02](drafts/02/quadratic.tex) incorporated the full product argument, effective projection and the expanded spectral comparison. See [its map](drafts/02/lines.tsv). It gave a weaker frequency for the group consequence. The older argument in that draft remains a valid way to obtain the weaker estimate.
+* Three complete intermediate readings by contributors are preserved by digest prefix. The [activation preview](drafts/1af0d3a4/), [updated activation assembly](drafts/7d41becb/) and [orbit reading](drafts/1b64605a/) have their original TeX, input digests and source maps. The folders and names group these original files by revision. The [bindings](../../../verification/r36/bindings.tsv) locate historical bytes even when the path of a working copy later changed.
+* [Draft 03](drafts/03/quadratic.tex) incorporates the checked wording for fixed versus fresh contacts, the indicator comparison for conditional moments, the four-element example, the sharper translate count and immutable prior paper links. This is the distributed [TeX](drafts/03/quadratic.tex) and [PDF](drafts/03/quadratic.pdf). From this directory use `python3 -I -B -X utf8 assemble.py --check drafts/03`. The [test instructions](../../../verification/r36/README.md) include the printed comparison, selected negative controls and exact outputs.
+
+The [research manifest](../../../verification/r36/research.sha256) covers the new material. These files include original written mathematical notes, drafts, amended arguments and edited working extracts. Source references to material outside the project are metadata. No source pages from the preprint, private conversations, machine-specific build logs or unrelated material are part of this handoff. The compact rendering sheets are reproducible from the supplied driver.
+
+## Resuming
+
+For a proof review start with [the findings](FINDINGS.md) and check the particular settings of Lemmas 24.4–5 and 29.2–3, then the lift of the effective section in Lemma 38.5 and the passage from 41.5 to 42.1. To investigate larger degrees one has to replace the pair dictionary by coefficients indexed by proper partitions. Uniformity in the degree raises further arithmetic questions concerning simultaneous laws and iteration. The current proof by itself also gives no classification of the growth rate of its threshold. The originally suggested ordinary-phase inverse remains a separate possible approach.

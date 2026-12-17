@@ -1,0 +1,963 @@
+"""Replay the mathematical examples in a clean public checkout (Python 3.11+).
+
+    python -E -B -X utf8 scripts/math_replay.py --list
+    python -E -B -X utf8 scripts/math_replay.py --only SZ-PARITY SW-EXAMPLES --show
+    python -E -B -X utf8 scripts/math_replay.py
+
+Use the published files with LF bytes and assertions enabled. No network,
+Git, release record, private snapshot, compiler, or external package is used.
+Only fixed Python commands and mathematical functions listed here are called.
+An ID selects a group of calculations. An ID ending in ARTICLE or INVENTORY
+selects only its numerical examples. No article or version audit is implied.
+The digests compare complete outputs. Use --show to see their contents.
+"""
+
+import argparse
+from contextlib import redirect_stdout
+from fractions import Fraction
+from hashlib import sha256
+from io import StringIO
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+H = ROOT / "research/polynomial-density-hales-jewett"
+G = ROOT / "research/goldbach-isigma1"
+EXTRA = G / "extras"
+PAPER = ROOT / "releases/v1.28.0/goldbach-isigma1.tex"
+OPTS = ["-E", "-B", "-X", "utf8"]
+ISOLATED = ["-I", "-B", "-X", "utf8"]
+
+# Complete standard output plus standard error, normalized by normalise().
+# ID, expected SHA-256, literal arguments after OPTS. The HN test files are
+# checked individually against the list below before unittest discovery.
+DIRECT = """
+SZ-PARITY 7a5d82a51031d16775c7a15a1e2be857f20dff7ac24abba483c451b745c40546 scripts/verify_quadratic_parity.py
+ST-ZERO 947920936105d1051f713de60a53f4bfdd60f9199b1a10b0e1cff200c52cd4fb scripts/check_height_zero.py
+CS-BAR 574581916de643818c64b00a39d52272a4eefc08916fbd4ffca498b50d0a9efe scripts/check_314.py
+CU-BAR 9fd91579b5668085243a1053da3a333967d659207ca117854d90e53d28d0d086 scripts/check_curtis_detector.py
+QA-TEST 943532f44a4c9c839c3d6bea69581cc55cb656158dad2ce44387bdf81adf7dc8 scripts/test_tracked_examples.py
+PA-SZ 3c5b1fd15b73f84eebde5401ff23383e71b31bc22a131638c86cab185a521602 scripts/check_uniformity_sz.py
+PA-164 a5ae4f2aeb4d97d2d42c38772fc5e6db1779b07f8541d46cddc6f25a70ccf6cb scripts/check_uniformity_164.py
+PA-308 463b2f5ee6199e88383bf151e4d054b45a66e87c787aa02e9e0e3b9d9e4af4c2 scripts/check_uniformity_308.py
+PA-314 c727aad3a36e39c0b9882bca1f145900c7d44877a9c20ddda231b4ab724b4b26 scripts/check_uniformity_314.py
+PA-316 bd7360350c9eefef755037870885fd0f3f997db3c225b137b4a002db8c8966d4 scripts/check_uniformity_316.py
+PC-SZ a79dac995e5a8b1bf4682340cd885e7e72280f9b325afbfd3bf7dfbe4697be11 scripts/check_precision_sz.py
+PC-164 6dab407052bef25924a244b5104da5a7479a7114036192802a4650570849457a scripts/check_precision_164.py
+PC-TOPOLOGY e1dca728774d4e722d78dcaf8afec75490369f38edaf0274ad62b1b03c82c5b2 scripts/check_precision_topology.py
+HN-TEST 1b2f18ef5916628066d6aab2b1b5a0928796780813a903050a4516d332b2ba1f -m unittest discover -s scripts -p test_hn*.py -v
+HN-ANGULAR 4b1f655394d6d2dc64438280d92313a5d55bdab87fe814e46a09a307cee44300 scripts/check_hn_angular.py
+HN-ANNULUS c735023185172d3fdd7b24bbad741ff90d011234b2f1b5a13c8d2d26bbc26ffe scripts/check_hn_annulus.py
+HN-ANTIPODES 243df88bd70edb0ccf7bdd00e608fc91b1ec971d94d627e6342d91a0e4b656f7 scripts/check_hn_antipodes.py
+HN-FIVE 96ccc87e86a2d983ab7e38765d73235ad01e5519a50720c2dbc2d01851365264 scripts/check_hn_five.py
+HN-FIXED f1c09a2310ff7b906729cb35315b91a568a64424838ad815341272d8c8354874 scripts/check_hn_fixed.py
+HN-GROWTH bb7e5d87bce51504b238c3e8a37d88f85c80bee543ac08ff7cf7ccdc9bd384fb scripts/check_hn_growth.py
+HN-LACUNARY be4abda542f636638865d65de4be40abafdd212eb8fc636b0e8add429c2e35bc scripts/check_hn_lacunary.py
+HN-LIFTS ba44a0800937b378c9c3eea11f6ff059dcfc3887f77937350156707240cf5949 scripts/check_hn_lifts.py
+HN-NINE c221a7cd7361668506f87b6312d837f7722c63c2bc3d17c8a08e050641bc494b scripts/check_hn_nine.py
+HN-OPPOSITE 17b8e9584ec14b95f748de152a61ed17425f2f84b8bfb319a1dd2a03c3f16765 scripts/check_hn_opposite.py
+HN-PACKING 71cc2156c8ace67474b55a2f57d00ce373fdb29d6464c5f07186da7226b2844c scripts/check_hn_packing.py
+HN-PENCILS 5147fc4f1d70b2201150e8dd140e05bd06b99bdaefb32290fad5947e59b5fffd scripts/check_hn_pencils.py
+HN-PLANE e6a83811b0ee24bcc28c173310763f7b22b075ecbfb31fec819627966b2bce30 scripts/check_hn_plane.py
+HN-PLANE-ANGULAR 3577bc003687ab53d7b9834cb75495f88e612bcace2431029f5b9c200607b3dc scripts/check_hn_plane_angular.py
+HN-PLANE-SAMPLER b6c4efee64a0f843a4a82fa7d5ebc5517f9799eb208893882c37d674d683130a scripts/check_hn_plane_sampler.py
+HN-PROTECTED fc691ea4544f262ed64c00e6da89e69f6de96711c75a83bff85b34ad8c1daa18 scripts/check_hn_protected.py
+HN-RADICALS ab494117ba6ebc9baa1e35c0e850d43a444d3b2f9b4b4b4d40f1f2d58a1c2015 scripts/check_hn_radicals.py
+HN-REFLECTION 5cf8f69ef6e50e53769dd4c716c9817261fdf1acb5ff40d39c9415961524bc00 scripts/check_hn_reflection.py
+HN-SCALES bfbeff4b8e0e4a7f0cd83e82673b9f1ba566467fb3ece552ce45e53608026187 scripts/check_hn_scales.py
+HN-SHELL da8d92004123e7430c424a66b46f5d2873e2ad7af52fd0664ba7b1f99763bea6 scripts/check_hn_shell.py
+HN-SIMULTANEOUS f99164b02b57a090046c850df2dab2b0b5db976162a468885b69706804650042 scripts/check_hn_simultaneous.py
+HN-SPATIAL 839adb0ab5200c0c7e5be483c3f881ac2f2c3152202953274408e74166cdf756 scripts/check_hn_spatial.py
+HN-STRIP 5eb47533a02b8096fab34614a254cac5b8f95e0172f87dc8776021507b6f1423 scripts/check_hn_strip.py
+HN-THREE e3d9268d2fc53d2f664b3e87ba83ff8093fa869341ac82d74737d11089457568 scripts/check_hn_three.py
+RG-PLANE2 566adc932fd2bb15564647cad47790f6d54c210d234a5a29347955f8537cf05b scripts/hn_radicals.py research/hn-radial/plane2.json --example --replay research/hn-radial/plane2-radicals.json
+RG-SPATIAL4 6921921689ff48ba4b8cd98d41f79bf4f554223afec81890420bc1ada28786f0 scripts/hn_radicals.py research/hn-radial/spatial4.json --example --replay research/hn-radial/spatial4-radicals.json
+RG-SPHERE3 df19f3979f3a4772b13c66a75a72d54dd1153895ffd230cf39c897ed1984c957 scripts/hn_radicals.py research/hn-radial/sphere3.json --replay research/hn-radial/sphere3-radicals.json
+RG-SPHERE4 3b9c1422f52406fe5a1d10e2f9c43157ccca3718f6999606de80fbb3ca5f97f0 scripts/hn_radicals.py research/hn-radial/sphere4.json --replay research/hn-radial/sphere4-radicals.json
+SG-PLANE2 a1a20a6c53c6e8b12b0c686ee78eca4ddf6a14cd92869a4f0de0feb361a66480 scripts/hn_sparse.py research/hn-radial/plane2.json --replay research/hn-radial/plane2-sparse.json
+SG-SPATIAL4 e5c385f98332cc441896a80d9c2e41ce697bca8c254f1675188f05a0d53db854 scripts/hn_sparse.py research/hn-radial/spatial4.json --replay research/hn-radial/spatial4-sparse.json
+SG-SPHERE3-SHARP 34c3c45b759e61b6fb7efdc0c1c0745a5679f93c7a2f5119878a528ee69103a1 scripts/hn_sparse.py research/hn-radial/sphere3-sharp.json --replay research/hn-radial/sphere3-sharp-sparse.json
+SG-SPHERE4 ffc48588811410565d284f9480a67ff275218abfa934ab120ff6e2b27eceda74 scripts/hn_sparse.py research/hn-radial/sphere4.json --replay research/hn-radial/sphere4-sparse.json
+FT-OPT bba9340ca7c51ac991bd4c0c3d6490af8f8bb5218e7bc50cdf3f10f981e2d821 scripts/hn_programs.py
+OP-SCALES 7237b058a3971e234e44986925b07b370429e28f488a528fc57545a80cc0462d scripts/hn_opposite_scales.py
+BR-EXAMPLES c4c0b8daa805814c82f87d57815ac0be63938fc6d4e331cbfba27258d2f87574 scripts/hn_branches.py
+SH-SCALES b3aae6b0e546c3ddd5a29eca323cae61d435aeba35e83203098aa0094ee69f73 scripts/hn_shift.py
+PR-SPECTRUM 52fd61fdd3e885027d23289f0d1c60f6361306b347711003357aff6104d4fcc8 scripts/hn_profiles.py
+LB-SCORES eeae8e0952a8ef08f351d415401f9613b5f526ff3880222ba340ddb07be12c50 scripts/hn_scores.py
+LB-TETRA 07188f867538c0410171f83ab4d825253067dabc1e373503c8d891d357611b73 scripts/hn_tetra.py
+LB-SIX 1e8476d8fc13f26784b314816f50387fac948b73bcc793323b73612a122fc9e9 scripts/hn_labelled.py research/hn-labelled/six.json --replay research/hn-labelled/six-output.json
+LB-TWINS c101a79e70d555f4a35b24f07b4e5ea1aac2e6a076bd4655586b22262a0a3283 scripts/hn_labelled.py research/hn-labelled/twins.json --replay research/hn-labelled/twins-output.json
+LB-SKEW b2a44c4315b76bc990c9fea9a0b1c7f81283de39e3871fd01f1d752140abb205 scripts/hn_labelled.py research/hn-labelled/skew.json --replay research/hn-labelled/skew-output.json
+LB-MAJORITY ecd3ddebde38be7dfd585f5e098a7b5e4e531d90da557cd68d8f260f0bc4bb6b scripts/hn_labelled.py research/hn-labelled/majority.json --replay research/hn-labelled/majority-output.json
+LB-JOINT 683759f369728929aa76bb6adf0f8e4decd5c5d4299902f53489ec0be4309e3a scripts/hn_labelled.py research/hn-labelled/joint.json --replay research/hn-labelled/joint-output.json
+LB-SPINDLE beed86a44c6c4a6ca6f29c5f4c03a95f17c23370c39232a40445f4805260ca30 scripts/hn_spindle.py
+CT-FINITE f4d2af8f5db26318e6de6e751b1e8fd0066eec9794af060c715f133d47c5101c scripts/hn_compact.py
+MG-SHELLS b3acb18119740bf1fae809198af165d04dc677c986e98f396e9456c8674e6dfb scripts/hn_merge.py
+RK-SPAN 42e9ad127a05c4ecee71ade6c7de6be746b7748339b252388951f612127ddbd2 scripts/hn_rank.py
+RK-PRIMES 7814511b67ecb9e186bd6fbf0d5fa116bbb73f49f4d1abdbfe2e9baebeda3303 scripts/hn_rank_obstruction.py
+MQ-PHASES 550d4fea7ece94055e1648465c31dde7b0b0f0c0ceb37b61fa13d09de2f842d2 scripts/hn_phases.py
+EN-SCALES 526a62f7641583ed1873e7d4f8ab7e3607ff43930b195005a120d3b46b1176bd scripts/hn_entropy.py
+OB-FORMS 159401c23771a4f838fd74d7ae29a946bd519197cce7a703c907a188642bb4a6 scripts/check_hn_rotation_forms.py
+OB-ARITHMETIC 37375aec7c10c8b33bf8c81601f3448801834396be38845a525d71429a658d9a scripts/check_hn_rotation_arithmetic.py
+OB-BOUNDS d0978404abc086c20ea5087b43ec2d5b6a40b31112c260c281a988d6c486c511 scripts/check_hn_rotation_bounds.py
+MO-MOMENTS b831c95308ba7c2312436e658bd15ae8e5f32ebb4fc796f4e364760aef956bd1 scripts/check_hn_moments.py
+HX-ROTATIONS ca04fdecf4a7d332eb53ed394ef3a8cbaaccaffa8a9a9bcaac25b8e6912b9431 scripts/check_hn_hopf.py
+UN-GRAPHS 3b30d3b2bc1a1ef62338316dd3ca671384f08160bb0c83f078cb7c0fe8ee0280 scripts/hn_unit.py research/hn-unit/d2-k2.json research/hn-unit/d2-k3.json research/hn-unit/d3-k4.json research/hn-unit/d4-k5.json research/hn-unit/d5-k5.json research/hn-unit/d6-k6.json research/hn-unit/d6-k7.json research/hn-unit/d7-k9.json research/hn-unit/d7-k10.json research/hn-unit/d8-k10.json research/hn-unit/d8-k11.json research/hn-unit/d8-k12.json
+UN-SPINDLE bdb51cc43538eb28370f432cdc76fdf772e92f3cedc678f6ad9f09c3bdfd95d2 scripts/hn_extract.py research/hn-radial/plane2.json --walk 12 2 3 11 --replay research/hn-unit/spindle-output.json
+UN-SPHERE 332ad0837463fa1bc5664c964b8686a833e06b31bf7866670736be33e3ca83a9 scripts/hn_extract.py research/hn-unit/angular.json --walk 4 1 --replay research/hn-unit/sphere-output.json
+UN-SPACE4 d654a99b97a7d1122dd487195572ae9bd9316d3c4f63a8ded44ccd8c1f69d959 scripts/hn_extract.py research/hn-unit/diagonal4.json --ball 2 6 --replay research/hn-unit/space4-output.json
+UN-SPACE5 65acb77246aaca199f094fe991a1396fda3c3493df9c76a49f76de190227630d scripts/hn_extract.py research/hn-unit/diagonal5.json --ball 4 8 --replay research/hn-unit/space5-output.json
+UN-SPACE6 c4619407853c423e87dc91aa1243b3480ed3fe65229a843453465e8f5c3263c7 scripts/hn_extract.py research/hn-unit/diagonal6.json --ball 2 4 --replay research/hn-unit/space6-output.json
+UN-SPACE7 c5cdaa6962af50b8c3cac013e2ff71ebd0d9dd0c6d985f0a204772a834f03be4 scripts/hn_extract.py research/hn-unit/diagonal7.json --walk 2 1 --replay research/hn-unit/space7-output.json
+UN-SPACE8 62c11081e109bb42c8e2eaed9ba3dc5197be76cb79953c811dcee602a473e8cc scripts/hn_extract.py research/hn-unit/diagonal8.json --walk 2 1 --hamming 3 --replay research/hn-unit/space8-output.json
+UN-WEIGHTED ea69be8f6a228a5e8eabbf24e7dc153c49d4500d6fad54806948f4ff5da4360b scripts/hn_extract.py research/hn-unit/d6-k6.json --replay research/hn-unit/weighted-output.json
+UN-FIVE f3d1e1ade231a5a0fff2d4212647bf6e39a2e5123ad407b3768167f2085f01fc scripts/hn_extract.py research/hn-labelled/six.json --replay research/hn-unit/five-output.json
+UN-READ 877c8600d8871467e9cfa579e81755e1b6400e924022b1540b1c0ba9bc2ada38 scripts/hn_read.py research/hn-unit/spindle-output.json research/hn-unit/sphere-output.json research/hn-unit/space4-output.json research/hn-unit/space5-output.json research/hn-unit/space6-output.json research/hn-unit/space7-output.json research/hn-unit/space8-output.json research/hn-unit/weighted-output.json
+UN-PREFIX faf60497322e1f519e04fe3eb98a2bebf421fbd3bccf6cab5abf3cd5e66c884d scripts/hn_domain.py --plane-five --count 108
+UN-SPACE 2af2c428dbaceb028299e115f217737f62cf0a4f2007d3f2aacbdf3f8523e2f3 scripts/hn_domain.py --input research/hn-unit/angular.json --count 22
+DE-ESTIMATES bc8ca7eebc33ddf2b0d613462870a2131095bbf388f22fcd0b4f976a2fd3c42b scripts/check_hn_double.py
+DE-PREFIX fbca50d41297aba53aa0aaa8ef07cf91e312bbad15706d2858b07f46e329da3d scripts/hn_double.py --gap-bits 259025 --count 961
+SQ-AXES 5b667093c3c68c3314251e7f7d5b7e0819e11dfe9695144469beda2009ef7153 scripts/check_hn_squares.py
+IS-SHELL 806c8b11082be01c2fe53d90da0c511e514515d27d694bd96220932e80af2759 scripts/check_hn_lattice.py
+QU-SHELL b1cb59ea84fb1d23b7c4811566ff7edcb6b8f57bfccdac5ad88b8151ee9cd475 scripts/check_hn_quaternion.py
+BA-SCALARS 49678f22d59948f93ead94cdef86a8e6a89cb1f0f097f669952d46b280473dfc scripts/check_hn_bands.py
+BA-RAYS b365cbf203081aad6f4f5636bb8cabfee4a85749ffeb79d236ef8919c7116600 scripts/hn_transport.py --sample --expand --power 259025 --replay research/hn-transport/bands.json
+BA-FULL f01c45da8526e4d07326b721208afe70a262a8b568587ed81305519e779c56c3 scripts/hn_transport.py --column 1 2 0 1 0 --power 259025 --exact
+AR-ESTIMATES 4a084ffa8878d5e200c75d4781a0b6816f077f55912f4572c583a0fe8e107f49 scripts/check_hn_arcs.py
+AR-STRIPS 80e57302e92d4854b2dff6edb47a8dd09172e213012f6a6564354ea38bcfa801 scripts/check_hn_strips.py
+DR-RESIDUES 7735e66107346d6bc5827888712885ea85b2cc7fde1b563f19220305562f8198 scripts/check_hn_residues.py
+AT-SCALARS 5cc8e850acda46a7ccd3f83058125b407b374778c72c2fa3e215fdefc1550c23 scripts/check_hn_transport.py
+AT-RAYS 37760425a4c8214639fe1fb0bfe6b8f69db5ff8bd1796b8c6849c07d19a8c712 scripts/hn_transport.py --sample --expand --replay research/hn-transport/sample.json
+AT-FULL 05a076c6c8382656f944d56e4dfc7b7df840810cf74a76025bdba4fe37a35934 scripts/hn_transport.py --column 1 2 0 1 0 --exact
+DP-PLANAR 2f09a6678f3091af3b9059532b11b89c949e3df98ff042a95669c33748ef4c65 scripts/hn_packing.py --planar --replay research/hn-packing/planar-output.json
+DP-PLANE3 46d6934d4bcc2a7abe0277b2f565e9c85033f2c2040b769d337dbaafc0015665 scripts/hn_packing.py --verify research/hn-packing/plane3.json --example --replay research/hn-packing/plane3-output.json
+DP-SPATIAL4 4426a15bb507d842f15eb39a9bd12a76c78d58d7578cfd0600abba9bf5d2fe55 scripts/hn_packing.py --verify research/hn-packing/spatial4.json --example --replay research/hn-packing/spatial4-output.json
+LR-PLANE2 bdb51cc43538eb28370f432cdc76fdf772e92f3cedc678f6ad9f09c3bdfd95d2 scripts/hn_reflection.py research/hn-radial/plane2.json --example --replay research/hn-reflection/plane2.json
+LR-SPATIAL4-U12 5340a1474840868b96aaa24503093dfa43a3e572926d6d189d60307cb9ab0485 scripts/hn_reflection.py research/hn-radial/spatial4-u12.json --example --replay research/hn-reflection/spatial4-u12.json
+LR-SIX f3d1e1ade231a5a0fff2d4212647bf6e39a2e5123ad407b3768167f2085f01fc scripts/hn_reflection.py research/hn-labelled/six.json --replay research/hn-reflection/six.json
+LR-SPHERE3-U1123 dab8e99b3702d20d857d25820f4f6fb55734eb17093aeb0f07eee4ded02b0cba scripts/hn_reflection.py research/hn-radial/sphere3-u1123.json --replay research/hn-reflection/sphere3-u1123.json
+FT-SPATIAL4-U13-TRANSFER a3366c255dab7a771e08faccb51b60bf02796fd8aae15c2ca786b307763fa810 scripts/hn_transfer.py research/hn-radial/spatial4-u13.json --replay research/hn-radial/spatial4-u13-transfer.json
+FT-SPATIAL4-U13-RADICALS 50223d4b4e8c910ef04a11351e56a3d078825b4412bc6e5e4041cd42d35017c6 scripts/hn_radicals.py research/hn-radial/spatial4-u13.json --example --replay research/hn-radial/spatial4-u13-radicals.json
+FT-SPATIAL4-U13-SPARSE de40944cd90f52ee6e2b041037d03b13feb1d2f1c9637b19e0b2d913ac3a980d scripts/hn_sparse.py research/hn-radial/spatial4-u13.json --replay research/hn-radial/spatial4-u13-sparse.json
+FT-SPATIAL4-U12-TRANSFER 0ae1d811adef0603afb5db3fac75e38ffc101101605be47228a1641f2c861731 scripts/hn_transfer.py research/hn-radial/spatial4-u12.json --replay research/hn-radial/spatial4-u12-transfer.json
+FT-SPATIAL4-U12-RADICALS e73c7f6c7ae563a93e2ee8dfc63d1623be7048ae7839c53731191052d8acfd8e scripts/hn_radicals.py research/hn-radial/spatial4-u12.json --example --replay research/hn-radial/spatial4-u12-radicals.json
+FT-SPATIAL4-U12-SPARSE 3568d57ae1cb9afb36ba0db9b729a294679691796661099adb44296bca3380a1 scripts/hn_sparse.py research/hn-radial/spatial4-u12.json --replay research/hn-radial/spatial4-u12-sparse.json
+FT-SPHERE3-U1123-TRANSFER 0f5da69743ded172c162f8cdbf28e738e23ce468205a34eb2af143e5996b15b4 scripts/hn_transfer.py research/hn-radial/sphere3-u1123.json --replay research/hn-radial/sphere3-u1123-transfer.json
+FT-SPHERE3-U1123-RADICALS bf5c4d111493871ac104a8c30ba989d06a072026fc6f4a91ea246d08867df9a5 scripts/hn_radicals.py research/hn-radial/sphere3-u1123.json --replay research/hn-radial/sphere3-u1123-radicals.json
+FT-SPHERE3-U1123-SPARSE 0d5d5f8cb4508a43fdff561cf1004873a81c0db95d22a12ce4a7d3e724b01425 scripts/hn_sparse.py research/hn-radial/sphere3-u1123.json --replay research/hn-radial/sphere3-u1123-sparse.json
+LD-G29 ece934d43de6fc0bc75aa7bdc70c58207c1df35d72ab2e6a07c45fcbc77d98d2 scripts/hn_g29.py
+LD-BOUNDS 781afc8f088e2f812827824546441d32518328c85462cd2bc329824669d6ff89 scripts/hn_distances.py
+V-SPACE7 318f2f4d859deb2b767bcf8d0d2f4e742c15813422dcc974b71028f0b09dcbde scripts/hn_space.py 7 --replay research/hn-radial/space7.json
+V-SPACE8 039e37fce1c5fa06c2972b94f51c15dd3882c172baccd68489b7070e10c0b157 scripts/hn_space.py 8 --replay research/hn-radial/space8.json
+HN-COMPASS f8e6ad363b7079a3d4e75f163a8b84a64bab04e078ab2795c7fd26ac132a45a1 scripts/hn_compass.py research/hn-radial/sphere3.json --chords --replay research/hn-compass/sphere3-chords.json
+HN-NEAR 68e3053e7395fef5ce3ffbdf1817c30d0293c596a8d7dce4d1ab8c5b9e1300f3 scripts/hn_near.py research/hn-near/bipyramid.json --recover-height 128 --replay research/hn-near/bipyramid-output.json
+DF-CARRIER 30d0a4b72e614100f4e4a4ade7bc315fb859ac5259060954a65c78fa54389ddf scripts/check_carrierfour.py
+CA-CARRIERS e5b3b4373041f5730a6191a1d75f2dc9e0d9775119e4ddf0a6a05b09171282d0 scripts/check_carriers.py
+CL-K1 c75db9a3b4518af3a40624c1dcdb93cd7329edf5c256f5b56c0adf2f03945258 scripts/check_collars.py
+EU-K1 1cc0245d471697ee1c3c86cd33bfbd7494ef754681448073a165c2c43b969ae7 scripts/check_euler.py
+FL-K1 3c42f8d7249696a53b698a60e5ea1726c9235f54786f367890364232e14f79e4 scripts/check_flags.py
+HF-ESTIMATES 0fe5c2c4d08710772dd1e3c40e5a686cc5a3c62da4725a130b271ad61e56585b -I scripts/check_hn_hopflight.py
+PU-M1 7f2ed592ac48a7d87219764ed83726fb9c4128ad6a3e833bf479591c152eadfe scripts/check_hn_purity.py
+SX-M1 c3c4a6d82141db14f4eb3e60475f7aa5f314baeccc373b8d57e735e128ccf656 scripts/check_hn_spatialplus.py
+GT-M1 c7f0b0a141b53fbbb321e9779a5ad5374061037475f7eecf7cc6958cdfe5e08d scripts/check_hn_tree.py
+LV-K1 5562bc36031f8197f9f09da04a1566629c51b334401e4c67b8b16ec8bb86db90 scripts/check_lens.py
+MK-EXAMPLES 374c7517b62d3e214158f908dd5d2712faba0e6632f10bef53acb25452264f03 scripts/check_marking.py
+MY-MAY 8e0e208876ae5f86f9519d1ebc69b74263fbd06dbc2c8e16a58dd38054151e5a scripts/check_may.py
+SC-PARITY 5b42a7332130f6feeb2dfa5e39d3320f5539e536555cba799afb61d6cc29667a scripts/check_parity_supplement.py
+SW-EXAMPLES 8edf1cc8a2ab54a1b13f2aa05265d091df7162d576499cbb37a2398b35eab54d scripts/check_swaps.py
+ZI-EXAMPLES 8b9f2e45c4c336365f887286c656854d540f94222b8e402921d9b4f6a3f52f56 scripts/check_zeros.py
+PX-FRONTIER 7b72ee5298980bdeb5ca49c3ff69ffe9af480c293c0f039d68e4bedb0ad7e3c2 scripts/hn_frontier.py
+PX-CHECK 3cb93d380127bad7b675d3c1f2b37c659034d8f7bd60f02ed8ea5f09faf792ca scripts/hn_prefix.py --search
+SC-TEST 597017a140b067a6679427d1e60c20eb58b1088a838dd348af4aca356a22d3d7 scripts/test_parity_supplement.py
+RT-CHECK 380956781bc4f1577a4e7a6f4f4da0e996e7ade0bfb962f2ba596bd94e5e264b scripts/check_rectification.py
+PSX-M1 c6dbd73c9d3478daab69228a180a809dee01c7f55046ff5b263f90e57dda51c9 -I scripts/check_hn_planesample.py
+AD-PAIRS 3078946efa99314cc5114faec6a8e42e01e9da274c7b5c08becef5160d38837f -I scripts/check_hn_directions.py
+AD-CHAR 141ba50e7d19161b42aee95af09850cfe2ec96c482b0b9a1e821445d70a2d10d -I scripts/check_hn_additive.py
+AD-PLACE 7f7ebf1dfaf4abe1eb80a2597e6410de978f5619dddf286b4b9077cbd302e6c8 -I scripts/check_hn_placements.py
+ER-ZERO f13a45eb9619ec9d899a97424e794aa3e4381986e8804243d4fab9ba093a1435 research/erh/continuation/checks/check_zero.py
+ER-STATEMENT 056e3caca6d5d3ec13492c91bfb4745256f219d8afc4f936a8515576d203d752 research/erh/continuation/checks/check_statement.py
+ER-TRACE 011f9f97d8b42ed414439373818734499fd21b6df0d98a818b2537558b5e3b3e research/erh/continuation/checks/check_trace.py
+ER-HEIGHT 91aa7d3b9f0e1d1b6a6dbe1bdfb3d12318ff5b874644ff28ed9eec3391728876 research/erh/continuation/checks/check_height.py
+ER-CLOCK ecb3f6021c9c46cac7068ff77388e53042220dedaf6da5c5595bdf6b0ce86f23 research/erh/continuation/checks/check_clock.py
+ER-ACTIVATION 73c1b7b97a7330d421952f9314e46b15203e0e34b940c2b11ca04399821de660 research/erh/continuation/checks/check_activation.py
+ER-CONTINUATION 3222c4f2a918669cdb211114eb8121961fb70142be5fb8fd7662b2884aefe991 research/erh/continuation/checks/check_continuation.py
+ER-FROBENIUS 260ec961d72a11fe06564d85c0a5220b8be17302918dcdb83bad65ded4d100f4 scripts/check_erh_frobenius.py
+ABC-TRANSPORT b5241770556d80077c8f196c2c6d511467f5006908c7ec77746e083bccc37df8 research/abc/checks/test_transport.py
+HEIGHT-JOINT 49040e6bcb7ca35e4098311bf0e75fac72a6745f57b74cc41bb2131fe0ef1490 research/height/checks/joint_examples.py
+ARTIN-CLASSICAL 2956900e8a047910c3af3937638f2ec9c0d21307724c20fa0afc53296111cb91 research/artin/checks/classical_examples.py
+ARTIN-SIGN 02ef586c42ac128445632191a21656118a9a427601397c4cd960462a5dd3bb70 research/artin/checks/line_examples.py
+FLT-ARITHMETIC bb28fd54012e43878ca0988f914ab909bf9341123a9095daa66f27f429ec3c76 research/flt/checks/diagnostics.py
+FLT-INTERVAL 2bd842dfd8d891a69d9aece509206eb8865a52aa31b662cd2313bb2874cf3a10 research/flt/extra/packet_check.py 1024
+FLT-CONSTANTS eb482b057102bc62dd33ca7da08d5fcdd12ad6f9e05755c8eb7f5877cbc2c59f research/flt/compare-grid/check_constants.py
+FLT-EXAMPLES 69a339fbd77cfa8d62c8512b224acfc32a998272560c1d2607bd92c1e93ff242 research/flt/compare-grid/test_small_triples.py
+QUADRATIC-TESTS a1e03fdadfbc14358f3fc6386e7322e789e60d64adcc4f163e47596627e20e8d scripts/check_quadratic_tests.py
+POLYNOMIAL-TESTS f5882d6e5df741d973c10180a2127fcad91faa1138fe00d90d1256a4b875c991 scripts/check_polynomial_tests.py
+""".strip().splitlines()
+
+HN_MODULES = """
+test_hn_branches test_hn_chords test_hn_compass test_hn_distances
+test_hn_double test_hn_fields test_hn_g29 test_hn_labelled
+test_hn_near test_hn_opposite_scales test_hn_packing test_hn_powers
+test_hn_programs test_hn_radicals test_hn_reflection test_hn_root_grid
+test_hn_shift test_hn_space test_hn_sparse test_hn_transfer
+test_hn_transport test_hn_uniform test_hn_unit test_hn_witness
+""".split()
+
+# Fixed numerical parts of larger suites. Each line has the expected SHA-256
+# of stdout after CRLF conversion, a mode, a working directory and a command.
+# A plus joins consecutive outputs. @ marks a path from the checkout root.
+# I = isolated, L = allow local modules, O = isolated optimized repeat,
+# T = unittest report, V = check and remove a runtime version line,
+# W = line-ending adapter on Windows, S = bounded floating search below.
+# A directory header names a group, never a shell instruction or a data file.
+PARTS = """
+[PS-ARTICLE]
+cf15790d3b4f8c8c9b956426e78962b98136533bf79cd4dec0d70ca5867469a0 I scripts schanuel_examples.py
+
+[ER-WORKING]
+3136223a3d6d5e333836a765f7d8425ba0f53f6880087f70af72f71e4e3974d5 L research/erh zero_test.py --self-test
+7c36d4ef3c44c54465dedb0dada1f3372b7a1ab97b6cec7153260c9ee80e8cd2 L research/erh notes/dwork.py
+3d8a822a82450bcb279655d737c0c401c88f47ba0ec5d164df0157788b00d432 L research/erh notes/crossing.py
+
+[PL4-ARTICLE]
+6a6151dccbb8ea2b094c09350750a006069951ab4c74af2242a7a58ecdfee053 I research/pl4 checks/check_geometry.py
+106ff8fba38d34ef302d07c7e4cf3f16b79f9a2c1c1566d3cd57bd4e8281dd6b I research/pl4 checks/check_page.py
+44026d045ad9d928c079ff29adb961fe5a2746e6f473691486372998a84bec2a I research/pl4 checks/check_tracks.py
+965dbe55e2503040e608d8541608af57e9132d10b2b0c937a77fe0e14ed0f666 I research/pl4 checks/check_jets.py
+243d802e31c22fb628828101728bf2cc9036e4c5bc6c58d303b7b5d33ad43873 I research/pl4 checks/check_transfer.py
+4931fba66c93cee7d4fe752e689b3c13c96a3ec092a8d9827dddeeb9100c5ba3 I research/pl4 checks/check_turns.py
+a8b5ddd67551833bdb22da710cc94642a345c7eb98fcd4a1b5e0be1370173d15 I research/pl4 checks/cloud-bar.py
+957a1838975986fd33fd770d371580fed5be5c693b775efd5a0ec627154b17d7 I research/pl4 checks/cloud-disk.py
+d40d4ec0df3515ce3bc5e70c38138f73999b8ab783b442ee23eff47f6939a444 I research/pl4 checks/cloud-arcs.py
+2ef25b59e0abf601725501ebdcefd02953291cc12289463cf1c67313ce033f57 I research/pl4 checks/cloud-flags.py
+d37da0d9d2bb6b29f08f5d9aae73f831a6c7f3b888f77fb93d2617d096e468de I research/pl4 checks/cloud-forest.py
+66f4659e3d5d350581e4b43a04d51fe50e8ac6d7dd46c119658f306ba104cb06 I research/pl4 checks/cloud-modules.py
+e315a960758c996953171d7648f46c0b91f8546df01d0316466e884bd8c3b477 I research/pl4 assemble/certificate.py
+9a661b32a0934fc7d081af7936a2c31e8e7282b339feed4c75e064f53d5f704c I research/pl4 assemble/stellar.py
+12bc25966f455228009a9e566bfdd72eaeb97bacd91c6016c01e889a0e27e0ca I research/pl4 assemble/annular.py
+582128bee8c205652aef1ea6ed83580eaa13741ca27b73b6a87b832b9e331eab I research/pl4 assemble/tubes.py
+752f4884da9f505fa4067a2278c401780b7b6cc8fb9167eb524aff91eed7eb02 I research/pl4 review/price/check_positive.py
+4659e475716700165c239c7acf123d8c7e57f0111817e58f57317a816ca28e6e I research/pl4 review/price/check_laurent.py
+1bb40f563c1436803b67bd361be0528121e1dd7cd5ab24b94a8f886c41c207b6 I research/pl4 review/price/check_page_order.py
+e2c8ec577a64355588987b7cf3298d0f243dc5aa68fae87cef28a1c4bcd4db02 I research/pl4 review/energy/check_predicates.py assemble/certificate.py
+
+[PL-ARTICLE]
+45993e3a04d4e476153afd2b1a823abbcbf12412526b9436079e64ff3c9d62a6 I research/pl-spheres/core/checks margins.py
+2b1caea22f75d3987255b388a0936db9da5372b911348cbad66bef41cbf5bad0 I research/pl-spheres/core-second defect.py
+455a9160bb308c88b4a7df800f7fc604ba9f6a3fd15d351a96abcb0612199b9f I research/pl-spheres/core-second jets.py
+0791841ed55d7371a6f2455911e6cb7fd7ff43856e54f677c66842921d7ffdb8 I research/pl-spheres/five-skeptical controls.py
+3a409dc0847828e2e8b41f662290a3d07920e8ce4aeaa78b6a72baf5252f3d49 I research/pl-spheres/high audit.py
+9c1f846723476902301f94917e31edc31bd8c2678abbf7b30fdaf148ec987b9e I research/pl-spheres/high audit_blocks.py
+9e512a683dd2f06b51224736e69d4a92bca5858f899b2755f220ad98f3903c66 I research/pl-spheres/high/five-work audit_models.py
+8bb44678c13557b3904578094d0906a00f61ba79ab5bd4889721006414241a18 L research/pl-spheres/high/five-work challenge_models.py
+887c33a676e6e884f9e21f69f659121dd9dff5a8695fc99574ee96e2edea9d5d V research/pl-spheres/high-fixed-review diagnostics.py
+fcfc6f297be4ac6383810ab161a5daaa4a7a04dd7c26f261d1ff131909101e8e I research/pl-spheres/high-uniform ambient.py
+47d9c18a4f025f15b873ec70c0839d0984393366016bb6d9f31af34223b1eaa2 I research/pl-spheres/low/checks check_geometry.py
+7953a909f3cc2d5f66f83ed20404bb4b5d6c1adf3ca21eb9dfb21879af8c90cb I research/pl-spheres/low/checks check_moves.py
+c9d56f5c659144838ac8ad94b7d42f2b4f53eacb3b878e5b998c45c86a5f8809 I research/pl-spheres/low/checks check_saddles.py
+09c1cbec5379fcd4b54acb646f0eadb1867dd68f74c6522d9f2958fbb7814fc2 I research/pl-spheres/low-ricci controls.py
+d9e1f4ee51a160c04eedaf953cca15cb3d6317e9152477829c408cb14cd7130d I research/pl-spheres/low-ricci spacetime.py
+0543d30b90b67bcc989fe74faf9213e9c3e97b24eef2c889e5a101509709b5a2 I research/pl-spheres/low-topology diamond.py
+6013f7f18915d0c05038d8ca993dba3f71ca45c8ff697c04f901f0733e24911a I research/pl-spheres/low-topology surfaces.py
+59c6e3098203f5e84204188d37d502c219245a204a9c6cc1a149fc64683df903 I research/pl-spheres/predicate-audit certificates.py
+f868eadf8c6880a40886f3dc33d1719620617d4cd8b43349ebf02c5905e41916 I research/pl-spheres/predicate-audit faces.py
+fb5d03724aba3bcd40a501f9cecd28c45d4e48185724b6fe1cb40a99f8e3c427 I research/pl-spheres/predicate-audit links.py
+49b0225d9f7927106d0e6280224d1f80b9077720a131a044441b576dd9ed7361 I research/pl-spheres/width-review branches.py
+79c16940e5a8c08ffe76bff201865f49e28fa8cb40393c16e3d342a22fbc9205 I research/pl-spheres/width-review stress_jets.py
+
+[R32-ABC4]
+610b352a9e2dd8cf471c41a229c2f4fe37c82b5e4d150e6086619bd0e134353b I research/abc-three/attempt/arrays-next/notes unit-test.py
+44bdd167649669c2f55b5ac2299c3016a341a9627a1eb2c72575cedbc1a263a1 I research/abc-three/four/checks check_integer_copy.py + check_polar.py
+
+[R32-ODD-VALUES]
+060165891b76e8194a445fa63e6335944c7f2452351c60567986ddb0b40687a0 I research/odd-zeta/protocol-energy/checks control.py
+2d917b1aa36db0f2e864fc834fe6e26bf746daa7b4e025ce6a6354781d594fef I research/odd-zeta/proof/checks check_moments.py
+f73f200e6f876011cb30d7b51f5af478ee4de106db5609274175b29939c654e5 I research/odd-zeta/bounds/checks finite.py
+ec855122ec65f2f5ae407fae042afa3fdd169e8c73208ffe7afa2aac30e866ab I research/odd-zeta/growth-energy controls.py
+9ee0efd08310da0af036bbda94e5ac8aa37a8f695d07f23da6e4fd7ad9757899 V research/odd-zeta/bounds-growth/checks subset.py
+
+[R32-INDUCTION]
+17852863e79627a8fd7ed2019dc238ac9e80bb94bdc225dee80a89e575e0ca49 L research/isigma1 erh_lc.py --coeffs -8 -2 -1 1 --n 2 --details
+e51583a1065814c0c252073e600425b04b76f66798a91f2f4e635dd5886b1506 L research/isigma1 erh_lc.py --coeffs -5 0 1 --n 2
+2b72c862905429e2893d6425881654b6ac8830feec2433293b7804a833244a91 L research/isigma1 erh_lc.py --coeffs 0 1 --n 10
+88b57272e93838c00b79ab9c9ccda2e11a6d3cd43a05283f176bbb6c6fd14000 L research/isigma1 erh_lc.py --coeffs -1 0 1 --n 2
+7a5954741278cd97a6675aacb76541af0270f59b818ed267faf53da55a8d0925 L research/isigma1 erh_lc.py --encode --coeffs 0 1 --n 1
+957ff28647044987d4bae6977fc1eb37a51185cd05dd1d8f9d5d9c7b3e9c098b L research/isigma1 erh_lc.py --bits 10010001011
+1ec6ec27459054316627ae692b5eca725ef46936c402f1f3a35592773de80727 L research/isigma1 checks/msat-orders.py
+c7c0b05cfcbd740e404935ad7356f897804b144836b570e3590d5653313993ba L research/isigma1 checks/msat-irreducible.py
+28a8c67c7159a12a9cc0e178bc552454dd9939c7e2febd617aba2d4f547868e1 T research/isigma1 checks/msat-demo.py
+9406b60411e8aaded6875767d2067ea76d6b3198b2a9a78a5679485fab9841e2 L research/isigma1 checks/msat-extra.py
+ff104e40b337d59f4f171e42968773d0ab9572f00b9cc7d77c783b6ce4f88c22 L research/isigma1 checks/dicross-check.py
+c1eb9a1d890ec39c2f60cca53aacef67c8a38d6ac6cbf877652bf6e878759d73 L research/isigma1 erh_clock.py
+0ea53adcb8c830d1420516c7dd38613a60116d4643f4b592ad1d04c7b6e279c0 L research/isigma1 schanuel_trace.py
+2cdd1f419c320c6106f1d47adb25f307c60c7934b6410d5b14364797d363344c L research/isigma1 checks/qfinal-controls.py schanuel_trace.py
+9ac3c4f3c40e97c464b7b3ecb9842bec9c3a9b8598743881ec8c51202696be03 I research/isigma1-review/diagnostics maxwell.py
+8bef7d105e9795a12ad712a4e8017d284a498928576d408d5d0c08fd8448a611 I research/isigma1-review/schanuel test_numerical.py @research/isigma1/schanuel_trace.py
+e0490c39bc77e6bbe402dae0ed0b2905bb57bbb19c0cdf13fc7f196985c1051c I research/isigma1-review/erh-extras graph_instance.py
+f55a5dac21c675b32637e000201bf7e80ea6888016b77b5d5d0c3c156f6bb2d7 I research/isigma1-review/erh-extras cyclotomic.py
+0c5b385a297c772aaa41ac6e824053bae1a791221aa1ef82399ca1821951ed61 I research/goldbach-isigma1/extras/erh-logical/checks label-test.py
+617c8b41c7293cd12c2003aed6b329d8ae7aff1ded9c79d8db03c0877d322ac1 I research/goldbach-isigma1/extras/erh-logical/checks carry.py
+ab26a68f56e790660755154ba12528f248862ade99eff8315f42aa777f62ca2a I research/goldbach-isigma1/extras/erh-central/checks exact.py
+34d951675c79bbcede827d026c827fb2ba7b866b4cb0a4257c00d2cd7470d0a3 I research/goldbach-isigma1/extras/erh-central/checks phases.py
+4d7a6ecbe5500858e1602fa07b5415c5c4c26b506da947252c88cfca60bc2ed2 I research/goldbach-isigma1/extras/erh-central/checks graph.py
+
+[R32-DIMENSION]
+b67720c977036a38df0fd40ae93bf4b02b6e56c3207e45752b02765ee3017343 I research/hn-dimension/inputs/uyar harmonic_check.py harmonics.json 7/50
+f52e3deb8157db86f00b3f6847e59e2dc6fc050f4617a5a53a9228cb78164cbd I research/hn-dimension/inputs/uyar independent.py harmonics.json 7/50
+f1eb1d60a8db5863692983079bebdf6f30c0d5c72068b1cdaa33849dd0f73eb5 I research/hn-dimension/inputs/uyar harmonic_check.py record.json 1241/10000
+641360239e1bc91e5a65a85e9adf915970f96732f0ff9211683e7efa96e5ecdb I research/hn-dimension/inputs/uyar independent.py record.json 1241/10000
+f368c1c2d8f4673ddce825ee9c1ac423f22c12ee32594a133dec486e491312a3 I research/hn-dimension/editor/six verify_six.py @research/hn-dimension/inputs/uyar/harmonics.json
+96f4e5cd67416380f42603b5282e8f8c8947ff2937f9a6c35762a422b65107c4 I research/hn-dimension/editor/nine check_nine.py @research/hn-dimension/inputs/uyar/record.json
+f368c1c2d8f4673ddce825ee9c1ac423f22c12ee32594a133dec486e491312a3 O research/hn-dimension/editor/six verify_six.py @research/hn-dimension/inputs/uyar/harmonics.json
+96f4e5cd67416380f42603b5282e8f8c8947ff2937f9a6c35762a422b65107c4 O research/hn-dimension/editor/nine check_nine.py @research/hn-dimension/inputs/uyar/record.json
+ac9236d1a244cc3a70a1d9f5e91d4396a8c56506e2b4ea32bd809058500b6049 I research/hn-dimension/editor/six controls.py @research/hn-dimension/inputs/uyar/harmonics.json
+06810a6c7857f864dca46b5796641a44059fd6c2a7b14eb499ae632e34a64bfb I research/hn-dimension/editor/six dimension.py
+d1d8ae25fcbb63a08b6bcfdd2b06f7aca003377afa732a443048530df1ab6024 I research/hn-dimension/six-audit support.py @research/hn-dimension/inputs/uyar
+e472c93042736fe2bd0afe9df6ae94605108a0217cd195d3ea9e8c33e1ccdd22 I research/hn-dimension/editor/nine controls.py @research/hn-dimension/inputs/uyar --compare
+be787c5ebf81b6a759b5f2cd2b095e446ab66e31c6ced2941c46ab5cdc33fd05 I research/hn-dimension/editor/nine check_latitude_alt.py @research/hn-dimension/inputs/uyar/record.json
+020af914aa21f1b7c32030acf84b805e71a6bae8051feaa1bdf204bd0aa15108 I research/hn-dimension/uyar-analysis check_latitude.py @research/hn-dimension/inputs/uyar/record.json
+0a7016297358b52adb2869008be868e768dded0dd71d25a2c1074acd4173076c I research/hn-dimension/uyar-analysis challenge.py @research/hn-dimension/inputs/uyar/record.json
+020af914aa21f1b7c32030acf84b805e71a6bae8051feaa1bdf204bd0aa15108 O research/hn-dimension/uyar-analysis check_latitude.py @research/hn-dimension/inputs/uyar/record.json
+0a7016297358b52adb2869008be868e768dded0dd71d25a2c1074acd4173076c O research/hn-dimension/uyar-analysis challenge.py @research/hn-dimension/inputs/uyar/record.json
+03ecd997473441f404a82df331a8ae2bf482c65d31f83565dab311cae95e475c I research/hn-dimension/uyar-analysis alternatives.py
+4e2e81755a7dfd94d314549633946dc830d7bc62d82669e2d586c160ec4b0e2f I research/hn-dimension/uyar-analysis dyadic.py
+b3900513e82fb05e9f350252621e5ca2ae15da1d092ada354c3b3b1cb119c8da I research/hn-dimension/short check.py
+3640b98a5bf4405880a259340d3981ea389ccebf5431634cb34ef58d0b80a954 I research/hn-dimension/editor check.py
+4fcab9bf0fead1812d07e27d6375de3ddb11a83fc4c24ea3c62041511030ca94 I research/hn-dimension/review/short-check check_short.py
+d118f96fe784b885ba33a894b8d81bbf7532d5072ae8e45f181941961fcb6de4 I research/hn-dimension/rank check_dimension.py
+a048cb2365c5cdb857e3721fcb11b895b2f8bd659024cb40a2f567af7f874e87 I research/hn-dimension/review check_cor18.py
+e7e80185a7bc506090c5a2df87a9954ee471db32a77bc4efd2d94ce70d3477ab I research/hn-dimension/review check_simplex.py
+d8dda4ad1c4d7e014d1fc53866f9a30ef0f415be89fdd171c10a0aa35233953b I research/hn-dimension/review/eight-proof verify_eight.py
+f57af508cf004e5360a67d46a838cbb9de47410c2540df0f4238b3d96f3fbaff I research/hn-dimension/review/eight-proof controls.py
+
+[HJ-DIAGNOSTICS]
+da971bd1f6dcfa0bad7be156e5eb323b0082273bdcbc36423bbc87d1e2935c1b I research/polynomial-density-hales-jewett/root/checks cubes.py
+4e10e14a44a0716f32b1f1809920833ca6415e2b5e7014e54be41c955624dfc0 I research/polynomial-density-hales-jewett/root/checks orbits.py
+fd4db885788b6c6367eab273310d50c46bb9860b2af34120858fd8a1d5f7efb7 I research/polynomial-density-hales-jewett/root/checks packing.py
+aeb68f7fbdce928ea063b979c210ccc8e051c3e29216f8af2aaac99f7ec44281 I research/polynomial-density-hales-jewett/price/checks check_binary.py
+fb0f1ddd07a92fb7e1c8896432731b2b69c89ab1073187007bca4d364410fea0 I research/polynomial-density-hales-jewett/price/checks check_hierarchy.py
+3f8565362d7b03d2e84f7d2bfe21d6253c86780b1d59b8e366f4f44199dff07c I research/polynomial-density-hales-jewett/pilot-audit pilot.py
+e42bb922f6f5c4f7ee92773431e33e068b7c2d4d7917761e34eb1252735380cd I research/polynomial-density-hales-jewett/arithmetic/checks finite.py
+06c0ea90385eb3cd42e4f324bd797b44527799bf3421a9aa9050fb7e190ed5b0 I research/polynomial-density-hales-jewett/arithmetic/checks rectangle.py
+b41b11168c141ca65e48a759faebe37cf4ac5a0a06deed7f16863099a06ee0eb I research/polynomial-density-hales-jewett/arithmetic/checks splice.py
+bd0a8a90383bfff3ac07ccaa4576bb9fcc1b92871efaab13b722638dd06250aa I research/polynomial-density-hales-jewett/bridge-energy obstruction.py
+4c1da8700d39d9956f2b85d14c9be29f621f8cdcb58b7ec8c4011fb43571d929 L research/polynomial-density-hales-jewett/bridge-energy weyl_controls.py
+4c8d72ac97e60491dc061b121825bcc680a82eab1db13c1fa910f69783fd3524 I research/polynomial-density-hales-jewett/bridge-join control.py
+4c087ea316aadfc8a1f8e0f2e610d0f8085e19b4bcc6e75bfc5109b67653fcf9 I research/polynomial-density-hales-jewett/bridge/checks chart.py
+429f93eccef8204bc598c7a3810a377f5c38864b6576fd2b51b4765e108ba146 I research/polynomial-density-hales-jewett/bridge/checks stars.py
+4f193535f377eb13ac469bd88feb2015d2be35117a869cc89d00f85f11e4e845 I research/polynomial-density-hales-jewett/bridge/checks diffuse.py
+a5c2135cd7c7d9d27ca20aef57dd5e42af08c4f46df8e14752196b71469e70bc I research/polynomial-density-hales-jewett/bridge/checks make_short.py
+b5d5ae4a91a6c9cc7af48bc92582792c954f41317aa766018c27c079deef3341 I research/polynomial-density-hales-jewett/moments/checks relations.py
+84c2fce6b14d215f4190a1c2d8475c2be387cd8c2939a82d6973fcc096e9f821 I research/polynomial-density-hales-jewett/rank-recurrence/checks affine.py
+f049d243e62bbe6ba5eeed063198daa1bf6f32ca2e861c58fc48b0c2ec53964e I research/polynomial-density-hales-jewett/rank-recurrence/checks alternating.py
+630db6fab2eea5522c0d3a7f7672bfa70985dbca6251beed3a8a79f43bdd5a1e I research/polynomial-density-hales-jewett/rank-recurrence/checks binary.py
+c381b66aa5d8585008d31a1ceb1864465a4f0ef66143a12361d39f326f6dd002 I research/polynomial-density-hales-jewett/rank-recurrence/joins count-tests.py
+2b977e15cee9341640ecbae033eab0875143749a7adc51bb043748eefa5156d1 I research/polynomial-density-hales-jewett/rank-recurrence/joins mixture-tests.py
+f0b6a303606ecdb6fca4070e4ee0f8c18706e20f3a710dcdb9b3478ae096dddf I research/polynomial-density-hales-jewett/loops/checks partial.py + orbits.py + gaussian.py
+f0b6a303606ecdb6fca4070e4ee0f8c18706e20f3a710dcdb9b3478ae096dddf O research/polynomial-density-hales-jewett/loops/checks partial.py + orbits.py + gaussian.py
+
+[FOUR-TESTS]
+b3a1d55f9fbec0776a505daa0ef3d8162624f5b3f3bfd1715771ba3d55c16acb I research/polynomial-density-hales-jewett/ramsey/checks maps.py + finite.py
+3e8f037b25bbb69f8d9b3a4b9543ec6a486126d6c13e592c5c66449f0bd007c1 I research/polynomial-density-hales-jewett/diagonal/checks finite.py
+575b3e38e839d779007a70b4480aaa0ee13774ba8ef47f156a14891317a8b710 I research/polynomial-density-hales-jewett/matches/checks orbits.py
+29ef4b75cd0ab9265ee9147cc42ba148f66c894b34c97c4cc72494a5fd69d90e I research/polynomial-density-hales-jewett/unit-lines/checks identities.py
+33949924f7a4f5d00f663fbf0643d4012f9d68b6c403863e37e7a6285d1fb04a I research/polynomial-density-hales-jewett/leaves/checks hamming.py
+6d6e6c27b58ede220184af77e8d542a0fd7536a41806492ae362601014e4e1ff I research/polynomial-density-hales-jewett/leaves/checks projection.py
+645b592fbcd3b9c4ed98eb4c4fe520ae89928c961f9b47255328c0d5685a4576 I research/polynomial-density-hales-jewett/leaves/checks trials.py
+8c78024168b567fdfd04602358fcf0f284a63264b49c42d668fdca5a48b753b7 I research/polynomial-density-hales-jewett/common-group/diagnostics check_finite.py
+74cb0af76ea1c008694605e2139ef269835b8147825ffafdc882d144add5f868 I research/polynomial-density-hales-jewett/pair-price/checks check_pair.py
+7a3e035dc8104eeaa840c015aa253655e057d9d86208cfcb907ee9614466a0fe I research/polynomial-density-hales-jewett/pair-price/checks check_waves.py
+bcceee8b8d2669a786d2e3cdc5b11add8c1eb96d8aeee0798d65b9bcc2008cfa I research/polynomial-density-hales-jewett/pair-price/checks check_affine.py
+122270dd9ba6e93a27f3dd7c4224ca9159b43e101576d54c00df98569e9d563e I research/polynomial-density-hales-jewett/pair-price/checks check_diagram.py
+1cf703eba641d9e18aae23999e1d43276b6d31d250aebe5eed1244e939959eec I research/polynomial-density-hales-jewett/diffuse-pair/checks weyl.py
+ca67143e707b31b435df88e90c9284dd3e32b0620de79af91e85ad7f88bb7f40 I research/polynomial-density-hales-jewett/energy-pair/checks test_radical.py
+05312267033d5c0480ddd3f05958e371f67540a2f55085cf3c88ec0f8d96ca81 I research/polynomial-density-hales-jewett/compact-pair/checks coupling.py
+b1fdb87d0cf1056dbd9513bdd35f21a79b7577ad38d315990ab0587ca566fd3c I research/polynomial-density-hales-jewett/compact-pair/checks ghost.py
+3ac8bd22f6100bc5e4ddcbd33f24b5afd8044176482180b94501ace823cfbf58 L research/polynomial-density-hales-jewett/compact-pair/checks idealizer.py
+4dc4a52782771ae48eb164d0aa7438964afd863f0c2e1588e268c487478fd815 I research/polynomial-density-hales-jewett/compact-pair/checks diagonal.py
+d39fa5b682274a73768e1c29dfcf781b7510b9f0ada5b1dc3761a12d422a0665 I research/polynomial-density-hales-jewett/atom-pair/checks atoms.py
+1c8a13edbbea02a06297a0bc06f0fc5d219119f34b8bf927254e6d80d88e2435 I research/polynomial-density-hales-jewett/poisson/checks verify.py
+c70eee92aa53ebc054a65dd213e691b2722e124c734da1cd9cf1fafedfd56c87 I research/polynomial-density-hales-jewett/poisson-energy controls.py
+b035e0a9e3a12a013e9972b82555ffb7e31b30d36a3288660a232c7b228d28a8 I research/polynomial-density-hales-jewett/pair-root/checks orbits.py
+ed6ae4124c3ced226d88ba00c412af4a92d620ca033d35cdeb71dd3c8ce0331f I research/polynomial-density-hales-jewett/finite-field/checks matrices.py + interpolation.py
+48bd172ed61ff5355eb9eece61f69e539385fc18e009afb5016fce68b1e09043 I research/polynomial-density-hales-jewett/finite-tail/checks tail.py
+0f7a8cfdeae5ac36c2d5ed2f5d683f4c368cc105bab41f530d1fa727e43c1a15 I research/polynomial-density-hales-jewett/field-reduction/checks forms.py + affine.py + radicals.py
+c7988706c206262d4a05bfb1ac7f83d40b7c16485b3962979d6fd37fc259fefe I research/polynomial-density-hales-jewett/field-energy fields.py
+3c993e4de568a9cc86e1b8f3a5cd484ffb6c2ac37e79781aa001c3c2cb651970 L research/polynomial-density-hales-jewett/field-energy transition.py
+93188bb07546eee53240aeda361410b16cc2aa71bb071928174ed815bb6dccef I research/polynomial-density-hales-jewett/lagrange/checks algebra.py
+d44c36b307bac96c6d6f38eb77cceb4224fd0bb90a9a942c99c0a7c1bf54327c L research/polynomial-density-hales-jewett/lagrange/checks diagram.py
+369a527d40c56a9ac1b22adb23caa2873d27aa77c4a0e0991b381d8c8f1c796f I research/polynomial-density-hales-jewett/frames/checks densities.py
+7f25b6cd2708a6c44a43218139ead8973fcd217badc63df634499fb9e778d0aa I research/polynomial-density-hales-jewett/frames/checks sampling.py
+ae4b28e756787242619c0042d5d93f5eeb73ed769c882d9169007a02d3a93208 I research/polynomial-density-hales-jewett/frames/checks mix.py
+2b2eb2ac7a9952b3816474c97ae6b8200d50c9955399ec1b80858ef16a451bae I research/polynomial-density-hales-jewett/angular/checks angular.py
+f7895335addbe346b053bdd60a66be833b36cc88ea69278bb52c5340a39dda55 I research/polynomial-density-hales-jewett/angular/checks joins.py
+ab8a8844a581f1d582a0b327a7fb8dc1284b697e368e6a6a34b1e621deaf842b I research/polynomial-density-hales-jewett/lower-pair/checks probes.py
+02bd62ff4f1edc30b236a6718c796a10b3e41192cbb4a031007e9af32c6e34f4 I research/polynomial-density-hales-jewett/blocks-energy transfer.py
+0a2b451cf39b1e1a245d87ad7e7c86fd51e4ac508afbb493bb1ad8f40f1454b2 I research/polynomial-density-hales-jewett/four/checks frequency.py
+6bfe1b5d5aa9d6f1471e3d0bd2d12be6bd6bcb1d048dc698f8983d21ec00157c I research/polynomial-density-hales-jewett/coverings/checks parity.py
+8fdf1127abea2af4ddbbf1b070685509543546ee3df14c4acc4ae37b2ae5a7ca I research/polynomial-density-hales-jewett/coverings/checks verify_witness.py
+
+[PAIRS-TESTS]
+f7589b94a9ef70655bdff2f4372ecac16f3edf939d51090a598684de32787f3b I research/polynomial-density-hales-jewett/phase-audit/checks averaging.py
+7d404d42368187418bb7f4a550e5adac8ab3178539ec2d422a1f84fc5e52b7ee I research/polynomial-density-hales-jewett/phase-audit/checks linear.py
+040155e50b3f9433f95f6164fb3d326b1f954e9d24c0dc147c6b9713c5e82a41 I research/polynomial-density-hales-jewett/phase-audit/checks phases.py
+0a6ef74c098f7237797502a2b05114369883272b9aa2a82e94cf71951ef3dd17 I research/polynomial-density-hales-jewett/phase-bias/checks disk.py
+3605d0ee0abe65c4ec40a98ebc8db3c28e8df81a23acdfce5f40e89f9376c6bf I research/polynomial-density-hales-jewett/phase-bias/checks kernels.py
+e3ee2ccc5accc64a188630d4674677a80803ec5802451ec8f37a5b1ce77111d7 I research/polynomial-density-hales-jewett/phase-bias/checks moments.py
+d4ce141f603f37815aa757d556506112637dbe31051d2e9b585e464df32d5a7c L research/polynomial-density-hales-jewett/phase-bias/checks sharp.py
+86591f31a230b0140cb98082832c9f10bf9da40fa622c98a7a47c95fa5fe5ab8 I research/polynomial-density-hales-jewett/phase-gram/checks columns.py
+0a976d03a69484008691e90657c832f1ede0a7277e3e27e532d4d3da390667a4 L research/polynomial-density-hales-jewett/phase-gram/checks finite.py
+0e2392a5373f2b5e6a4cbc90598b187cfc833aecc4a07e3a8d5398ab8e3f8586 I research/polynomial-density-hales-jewett/phase-gram/checks gram.py
+5c72203fc7a67f1ada7f2b8c9149f7826daa64356cd66bea5ae2dfb0891dbb2c L research/polynomial-density-hales-jewett/phase-gram/checks tail.py
+153dbf2065e29c142cee58555dcb9f245e9dc192fe88c5d4bfb9e44a6ed60629 I research/polynomial-density-hales-jewett/phase-ordered/checks cubic.py
+f60a1edf25ff1a469706508c7dd3fe983a76bf217a4c5067acba42e0561499be I research/polynomial-density-hales-jewett/phase-ordered/checks finite.py
+ac0cc6ea07a864d0034412c0d7b8be03f75db4ff1d8264c8f6275b5bbffb35c0 L research/polynomial-density-hales-jewett/phase-ordered/checks fourth.py
+abc179cea79c97f1a1fb237553bc429245f5af32ef1a72e6e77859286a20caa8 L research/polynomial-density-hales-jewett/phase-ordered/checks interpolation.py
+1ea9c272c0586fb02d631245d6e57a56adc731d6a335599f3cb361a479006734 I research/polynomial-density-hales-jewett/phase-review/checks filter.py
+14692e0fcd94d714cac5175ad6f88283e5e618338222ac0ecea54441404e7fc2 I research/polynomial-density-hales-jewett/phase-review/checks five.py
+2d9578cd1e2ea1c214cee6008f0102a780b915f1cdf00c3544fbd0cede0006a3 I research/polynomial-density-hales-jewett/phase-review/checks pattern.py
+70a751739955703cf886a449a2fdd4bed947bc266d3e4cf68c3408bf236d6745 I research/polynomial-density-hales-jewett/phase-root/checks fifth.py
+39637cca449937e8bf8d1b93045b131742e31173dda0560cdde9efd7e4814430 I research/polynomial-density-hales-jewett/phase-root/checks gain.py
+c01f2530b15697ae8f5c3e409976f9d9be7238a9b083ace5475bd9f9ae34bd6b I research/polynomial-density-hales-jewett/phase-root/checks measurement.py
+78ff1aa690d09046dc8eaaaa6b68e60c089d86f35c2cbdb28e23e0b76210fc57 I research/polynomial-density-hales-jewett/phase-symmetric/checks budgets.py
+c0e8fe8905480b1d791cf447d0afb6621a7ddebc2ad445715166b93b62592010 I research/polynomial-density-hales-jewett/phase-symmetric/checks read_support.py
+bed90d9506af48063aa1bafcf7ea8fe69beaea3a4b3558d775e6fb7957587d4c I research/polynomial-density-hales-jewett/phase-symmetric/checks seed.py
+1413cf5b183238a2a1e5576d229cad6e37901472d986094329c89adbf855f8b8 I research/polynomial-density-hales-jewett/phase-symmetric/checks table.py
+9b1aa11c3f07f2991b618dd2934ce37930a988db53bb17704ad2275223a9cd94 I research/polynomial-density-hales-jewett/phase-walsh/checks cut.py
+545028ee5177e6d0e2a0049e4bd72776e187d9944f0a5cae2db77161160b60c1 I research/polynomial-density-hales-jewett/phase-walsh/checks density.py
+f80e3b3d685e3bce4891a575d508ab884fb4e7749380d1a5adb280814f4db01b I research/polynomial-density-hales-jewett/phase-walsh/checks phase.py
+8fc8a445e460c7c4a69a3a613375e6915be7ef8d6e6faa1080f95292cf6d03b0 I research/polynomial-density-hales-jewett/phase-walsh/checks walsh.py
+db7312e70d84a963557694c0d9f5f6a9a9ef7e739e375d8cac74aefbe0e94b13 I research/polynomial-density-hales-jewett/phase-weighted/checks control.py
+46652082bd5251781dbb45257f0e626d337abef79ead2ac6e5ab4d7c3bd3f238 S research/polynomial-density-hales-jewett/phase-walsh/notes initial-search.py
+
+[SCALES-TESTS]
+5870d56e1ad05f135da468a5088d26eb072a2ab9d027e049db93f61084e15637 L research/polynomial-density-hales-jewett/phase-audit/log/checks chart.py
+37cfbe818d1641cc4e68d6f7aef5011e16af5d4844f1bff7dfe40493dd599220 L research/polynomial-density-hales-jewett/phase-audit/log/checks density.py
+bd801bcf1f6eccecdc3f050f3f4497414069733805d67028206cebfcdfc1e344 L research/polynomial-density-hales-jewett/phase-audit/log/checks dictionary.py
+4f792769ea0984e968fda8e2711f3a9fd5d5027112c631d57ba33dcc776dcbb2 L research/polynomial-density-hales-jewett/phase-audit/log/checks predict.py
+a51bb13cfdad8fde8312b8cacaab208af9114ec25c6d5d35435fa2674cdb7695 L research/polynomial-density-hales-jewett/phase-audit/log/checks rounding.py
+96c517f5bc19adb113914d9ceb9aa8d903a773daedb6bf8b7c1d234d9f6f11f6 L research/polynomial-density-hales-jewett/phase-audit/log/checks scales.py
+06dbd03111abb1e3a65a7137733357a52222f68d551ed20a60f4479abc995564 L research/polynomial-density-hales-jewett/phase-audit/log/checks summable.py
+123e31408606e38d08abf870e38b33c4a1d7859daadf92c892bdd79b10c2af46 I research/polynomial-density-hales-jewett/phase-bias/log/checks constants.py
+0f34e0cd29cb31bcec7333c1b58723ff64d9edddb47757c31cdbd37f3ce504b4 L research/polynomial-density-hales-jewett/phase-bias/log/checks gap.py
+6d2030e7553830e2e9b4548d3ed13003460771251ee09b8046f5de8f0c037964 I research/polynomial-density-hales-jewett/phase-bias/log/checks weights.py
+686500aa085b8edcf4f7300a03490861a6c6d14606173ebe19928a39f713109b I research/polynomial-density-hales-jewett/phase-audit/fifths checks/binary.py
+9b74fe827b3081cab93f3abe647a6d9174a9b3a04e646571d44a28790ddce9cf I research/polynomial-density-hales-jewett/phase-audit/fifths checks/fifth.py
+58b8814cbb02fad41a2b1a273fe99fc23c8f278177d8d33ca1683af85c843a61 I research/polynomial-density-hales-jewett/phase-audit/fifths checks/weights.py
+76b8f98b56a7544c06dbbe6733998e7a3cb10c0499e23f7cb31ca607353f5f5b I research/polynomial-density-hales-jewett/phase-gram/log/checks chain.py
+4e28e3659307bdddbff9487ed1b6a20b25b8c49657669ee4e2ace164cfeab78e I research/polynomial-density-hales-jewett/phase-gram/log/checks templates.py
+ee7c35526896a56aa83ba67898d668f595eb74c14a0f679a7d0c72bff7eff513 I research/polynomial-density-hales-jewett/phase-ordered/log/checks fifth.py
+eb666bdfb5e4755f92267f3d63a0d5ce91396a05ac548386a408af0a9e14216b L research/polynomial-density-hales-jewett/phase-ordered/log/checks sparse.py
+c319dc57faf179461bfbc85997f9dbcc3450b66676c1c4abbab0774575ade5e0 I research/polynomial-density-hales-jewett/phase-review/log/support/optimal/drafts 01-paths.py
+15bfffa296f3fb0f73a95f7c9800a73bb3a6987ef519f2add1baf96bcb5e82c5 I research/polynomial-density-hales-jewett/phase-review/log/checks ellipse.py
+c4c56751e3a3e0bdc83ee3a716dd8080cc2dcdd97050e2687f1366585b66c8fe I research/polynomial-density-hales-jewett/phase-review/log/checks frames.py
+4cef972d68a0d223998b2cbc9820a79c85e7437048b69b19b699daab088e3809 I research/polynomial-density-hales-jewett/phase-review/log/support/checks selector.py
+5c9f1fe3c1e771c91748edecb036c0c0b3abedf47cdff454d5eefd15e8b63831 I research/polynomial-density-hales-jewett/phase-review/log/support/optimal/checks paths.py
+33c0cea961312191c1a7bde3f743d93270ab61488aac9f4ae8a0d101d36d3ee1 I research/polynomial-density-hales-jewett/phase-review/log/support/optimal/checks torsion.py
+f6d4e5df10be704580e238afc78c433dd3d3a06ff61f5144dd8d8b3bded68514 I research/polynomial-density-hales-jewett/phase-root/log/checks sizes.py
+1fc6f01a6cd90f38e23b50b3c176f958ce5a9123655b1adcac3e11df306cecbe I research/polynomial-density-hales-jewett/phase-root/log/checks extreme.py
+aa4e1a173bc8c8a68c0cc3990adea55d2200fa9194be8943bfc57d40d82ae8a5 I research/polynomial-density-hales-jewett/phase-symmetric/log/checks frame.py
+003562911edcdf09215db4df39214b4842fa27627c78d7ca7af5e4f96a5edd7e I research/polynomial-density-hales-jewett/phase-symmetric/log/checks interpolate.py
+edadf095ef50a023f18ef93d0ddc61a7526a543bdc3a0e776f89da3c8269ab4b I research/polynomial-density-hales-jewett/phase-symmetric/log/checks predict.py
+c9d68cb330c9fe04a5d35913b0324af79ead984446db8d0735eacdfe355054da I research/polynomial-density-hales-jewett/phase-symmetric/log/checks rank.py
+576085751760f08c1add38eb38240e84bd3a1792702b81d03ceeb1c7821eab97 I research/polynomial-density-hales-jewett/phase-symmetric/log/support/checks arity.py
+fbc413b64801cdde15a583b8c85f94269af2f5c408c9a26952ad50eb7ffe9ea6 I research/polynomial-density-hales-jewett/phase-walsh/log/checks wave-check.py
+9d6da19ea2639af0f01ff9026a8f9aad01ad2c83b77e6a2752935d837a5cfc72 I research/polynomial-density-hales-jewett/phase-weighted/log/checks finite.py
+c634aa58be1f99c8d5f3c3230e100f3833026a5c7038781a5788b674fbffa0b5 I research/polynomial-density-hales-jewett/phase-weighted/log/support/checks support.py
+
+[DENSITY-TESTS]
+b8d2c3c16e875cf4368c4a7219e6f4bdd3f138c407f738bcbe3f3b3d30159de3 L research/polynomial-density-hales-jewett/finite-uniform checks/cutoffs.py
+952d38f6381a6b42f466193b590a18fad08b50ef3d5f379804e116b674e129af L research/polynomial-density-hales-jewett/finite-uniform checks/trace.py
+
+[R32-GOLDBACH]
+1192d0f32baba6a1e845b6e23b90e9f85f3208b4e75207b59261649fe32ce3a5 I research/goldbach-isigma1/extras/protocol-cloud checks/single.py @releases/v1.28.0/goldbach-isigma1.tex --controls
+0aac564dfa01c94cbbe43da0275a45d9765b6d3e6df0b521f6423dd58ac3dec5 I research/goldbach-isigma1/extras/protocol-cloud/checks record.py
+9a2e07d4b736e3238164ca2d236162bdf2b64351564ce2eda775a25dc7623edd I research/goldbach-isigma1/extras/protocol-cloud/checks verify.py ../results/trace.json --controls
+4bd19731ee97575c5ba55daa88b4d39135ee74ba1e9144aae26a8de2b062a63f I research/goldbach-isigma1/extras/odd-finite/shorter/checks cover.py
+5d1c298a2bf57e0c13a91129141b316194c5c76d2fbd489d9c3e9b2ff7f20886 I research/goldbach-isigma1/extras/odd-finite/shorter/checks confirm.py
+b5f24e630b06b0fd2590c66c570b90b5878a226eef17d9e858175db84940db34 I research/goldbach-isigma1/extras/odd-finite/shorter/checks margins.py
+c51fc7d690803ceb0c60de15ef5401355d991648b5a9d9693d7fddf67760fc4b I research/goldbach-isigma1/extras/odd-finite/shorter/checks high.py
+3fcf3a77225b34d0f90590ff929ee5ac51aa6f67c9a77bb2088c99a12f86defa I research/goldbach-isigma1/extras/odd-finite/compact/checks check.py
+8692b240f0bc9a7be4c0ef7a5a9ac480028c789e032f01a61c491b99d5d4904a I research/goldbach-isigma1/extras/odd-finite/compact/checks conductor.py
+199ae8490c56e437f2b32b925cc45e060d25a479cbd46308427c8195e6f780d3 I research/goldbach-isigma1/extras/odd-finite/compact/checks alternative.py
+4449d38619173e7e6595421f83b76f8e5aad746556cc06c23b730e8b23ef4acc I research/goldbach-isigma1/extras/odd-finite/smaller/checks cover.py
+95549091af1a7688e7e4fd1b0adf425e855555e16030a8850ca448a6758f9f54 I research/goldbach-isigma1/extras/odd-finite/smaller/checks confirm.py
+99d43e606efd2dd05b0ba9eaab0345748da98ab21c358c975033f651fd4a6396 I research/goldbach-isigma1/extras/odd-finite/smaller/checks margins.py
+ab22d29995ad84dad8dfbc664982d179f338b40e491cecdd51c6ecfe19ef368e I research/goldbach-isigma1/extras/odd-finite/smaller/checks twelve.py
+beca11ed5f2cb5e23056f558d918177218e8364fd69ec19c1c01f0e327deebcc I research/goldbach-isigma1/extras/odd-finite/next cover28.py
+c897415db9b8bb6338247f1a514336ed06ec5ff7fe512adc4d0908f5c8f8f982 I research/goldbach-isigma1/extras/odd-finite/next verify28.py
+14f45e02daefb64dd3275a266611e6cfd744a15f0bfa112929c38f702ca53deb I research/goldbach-isigma1/extras/odd-finite/next lower-check.py
+256dd8ad3e5d1a44221a9cc5ad65933e8c52a7370adf4e8c30e08c716fd0ae5e I research/goldbach-isigma1/extras/odd-finite cover.py
+f192c8a24cdc291e4f541630b65a2fecb6c3b2120fa46b470f565538a167d847 I research/goldbach-isigma1/extras/odd-finite verify.py
+93b3bae37ce1b62e5db70bd5737cfe43287f221feb18ed93f3c93771c1e4be81 I research/goldbach-isigma1/extras/odd-finite margins.py
+794d3277bffcb2bdfe8b762b4fc4f629e283c9991641b6c4bad6f42ca3335610 I research/goldbach-isigma1/extras/odd-finite/compact/checks generate.py
+cd5e0d2693cb46499fd00158f54f723bef36250ceb7599993eafc3000146b716 I research/goldbach-isigma1/extras/protocol-grid/checks numerical.py
+b8e17aa3f18623dbc4ab1c5f056f400333aba1adb018e9f047c2aee82c7d0697 I research/goldbach-isigma1/extras/protocol-grid/checks primary.py @releases/v1.28.0/goldbach-isigma1.tex
+e99741b539893da94094e6b701d71ecf45c18ca3b1865b1befabdad0a045b4e0 I research/goldbach-isigma1/extras/logic-review/checks twelve.py
+2ef4aad0842c9297211d8d91a5b0fac4a33bf66d28b6f700cd75276210d02d4d W research/goldbach-isigma1/extras/logic-review/checks negative.py
+b0b070970114dac0e78854860598127829dc9caa15828ab0ceda5dba5131b51d I research/goldbach-isigma1/extras/short-review/checks higher.py
+6b85729986ad7f7a322a520f7d77943e8402751d84e35afaa5c4c9093a7463ae I research/goldbach-isigma1/extras/short-review/checks limits.py
+cb3fcd319cdd551220834e3a4b89a92864e1481839f47edc0ad9ae0bd37424ca I research/goldbach-isigma1/extras/odd/checks bounds.py
+3e7df44e645277edbe2c46a67aa55c79cf9abc398e3be2dfe8f710847efc648f I research/goldbach-isigma1/extras/odd/checks savings.py
+5c25c2eb02472b87cf70f7f25bd08078e8c9df7654ae90afe1ea77aaf30d2808 I research/goldbach-isigma1/extras/odd/checks slots.py
+ec1e2a52a4af0451d1908c6b397b059d974c8fb3119aa30b41901d0a32337d7a I research/goldbach-isigma1/extras/lower/checks lower.py
+2707ede0be1ff2e970869fc9a97710fa2747bb92554840174ec0a97fab7fb824 I research/goldbach-isigma1/extras/twelve twelve.py
+c62fca19f762346515767722f3d55ebcb31affbb7ef80eda09040abe11eb70a3 I research/goldbach-isigma1/extras/twelve test.py
+6026817bf3afb7829ac310b48227edfd2988a61112c3270d61f44cf6ad738b91 I research/goldbach-isigma1/extras/lower/checks conductors.py @research/goldbach-isigma1/extras/odd/checks/slots.py
+""".strip().splitlines()
+
+DIMENSION_INPUTS = {
+    "harmonics.json": "f821934d5bdcbc3ad23c4be0e3212cf0d88da4b216a1fd209a2d1ac06b5ad14e",
+    "record.json": "7eb5fea24aa9d011316a80be6042d9242eff58a803b859dba8fe5a98a7434abb",
+    "independent.py": "1e430eaecf5802c9ab729d3695bad84ad5e2e1db02b56ab66305005cefd5ed39",
+    "harmonic_check.py": "5db8f3f1691fc9c3ce1ff4ca493762661990c680194a9cb79b83fa66a4951434",
+    "LICENSE-CODE": "6a0e2377289c131710aafb8a45f6b487c393bf97a425261bc1c23dd50a5b66de"
+}
+PILOT_SCRIPT = "85eefe4c77648453e3ef7972802cb47f34224af8b99c4675049b78deeca03693"
+PILOT_OUTPUT = "b98eb63446b337d68d840ecf7aef9f04e96f07fdef5fdf79d56e03fa9d85f3a4"
+LF_HELPER = "c684cdd208c5e98d5995b1654ed8294dca0ca0e651ad83bc10ee0d29db6f8431"
+
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def checked(data, expected, name):
+    actual = digest(data)
+    require(actual == expected, f"{name}: expected {expected}, got {actual}")
+    return data
+
+
+def local(path):
+    resolved = path.resolve(strict=True)
+    require(resolved.is_relative_to(ROOT) and resolved == path, f"unexpected path {path}")
+    return path
+
+
+def pinned(path, expected):
+    return checked(local(path).read_bytes(), expected, str(path.relative_to(ROOT)))
+
+
+def normalise(data):
+    text = data.decode("utf8").replace("\r\n", "\n").replace("\\", "/")
+    text = re.sub(r"^Ran (\d+) tests? in [0-9.]+s$", r"Ran \1 tests", text, flags=re.M)
+    text = re.sub(r"^(\w+) \(([\w.]+)\.\1\) \.\.\. ", r"\1 (\2) ... ", text, flags=re.M)
+    return (text.rstrip() + "\n").encode("utf8")
+
+
+def launch(folder, options, args, combine=False):
+    env = dict(os.environ, NO_COLOR="1", TERM="dumb")
+    env.pop("FORCE_COLOR", None)
+    p = subprocess.run([sys.executable, *options, *args], cwd=folder, env=env,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT if combine else subprocess.PIPE)
+    if p.returncode or p.stderr:
+        detail = (p.stdout + (p.stderr or b"")).decode("utf8", "replace")[-1800:]
+        raise ValueError(f"{args[0]} returned {p.returncode} or wrote to stderr\n{detail}")
+    return p.stdout.replace(b"\r\n", b"\n")
+
+
+def suite(data):
+    require(re.search(rb"Ran [1-9]\d* tests\n\nOK\n\Z", data), "missing or skipped test suite")
+
+
+def direct(name, args):
+    if name == "HN-TEST":
+        folder = local(ROOT / "scripts")
+        modules = sorted(local(p).stem for p in folder.glob("test_hn*.py"))
+        require(modules == HN_MODULES, "unexpected set of HN tests")
+        require(not any(folder.rglob("__init__.py")), "nested unittest package")
+    else:
+        local(ROOT / args[int(args[0] == "-I")])
+    data = normalise(launch(ROOT, OPTS, args, combine=True))
+    if name.endswith("-TEST"):
+        suite(data)
+    return data
+
+
+def search_value(data):
+    # The exploratory sum varied in its final places across Python versions.
+    # The exact calculation appears separately in phase-root/checks/fifth.py.
+    m = re.fullmatch(rb"\(-1, -1, -1, -1, 0, 1, 1, 1\) (0\.\d{12,20}) 1\.0\nbest \1\n", data)
+    require(m, "unexpected floating search record")
+    require(abs(Fraction(m[1].decode()) - Fraction(9278640450004207, 10**16)) <=
+            Fraction(1, 10**14), "wrong floating optimum")
+    return b"first (-1,-1,-1,-1,0,1,1,1), minimum 27/5 - 2 sqrt(5) within 1.01e-14, second form 1\n"
+
+
+def rejects(fn, *args):
+    try:
+        fn(*args)
+    except ValueError:
+        return
+    raise ValueError("accepted altered input")
+
+
+def part(mode, path, command):
+    folder = local(ROOT / path)
+    require(mode in {"I", "L", "T", "O", "V", "W", "S"}, "invalid mode")
+    flags = OPTS + ["-s"] if mode in {"L", "T"} else ISOLATED
+    if mode == "O":
+        flags = [*flags, "-O"]
+    result = []
+    for item in command.split(" + "):
+        program, *args = item.split()
+        require(program.endswith(".py"), "expected Python source")
+        local(folder / program)
+        args = [str(local(ROOT / a[1:])) if a.startswith("@") else a for a in args]
+        prefix = []
+        if mode == "W" and os.name == "nt":
+            shim = ROOT / "scripts/legacy_lf.py"
+            pinned(shim, LF_HELPER)
+            prefix = [str(shim)]
+        result.append(launch(folder, flags, [*prefix, program, *args], combine=mode == "T"))
+    data = b"".join(result)
+    if mode == "T":
+        data = normalise(data)
+        suite(data)
+    elif mode == "V":
+        header, data = data.split(b"\n", 1)
+        require(header == ("Python %d.%d.%d" % sys.version_info[:3]).encode(), "runtime line")
+    elif mode == "S":
+        for old, new in [(b"0.9278", b"0.9277"), (b" 0,", b" 1,"), (b"1.0\n", b"1.1\n")]:
+            rejects(search_value, data.replace(old, new))
+        data = search_value(data)
+    return data
+
+
+def capture(fn):
+    buf = StringIO()
+    with redirect_stdout(buf):
+        fn()
+    return buf.getvalue().encode("utf8")
+
+
+def pilot():
+    """R32 ordered arrays. The numerical part does not use the source inventory."""
+    source = ROOT / "verification/r32/window/pilot.py"
+    pinned(source, PILOT_SCRIPT)
+    p = runpy.run_path(str(source))
+    pack = p["greedy"]()
+    p["verify"](pack)
+    p["density"](len(pack), 987666, 136998)
+    fail = p["negative"]
+    fail(p["verify"], "collision", pack[:1] * 2)
+    fail(p["ordered"], "vertex", 32768)
+    x, y = [0] * 25, [0] * 25
+    y[0] = y[1] = y[6] = 1
+    fail(p["edge"], "interior", x, y)
+    y[5] = 1
+    p["edge"](x, y)
+    y[14] = 1
+    fail(p["edge"], "exterior", x, y)
+    fail(p["density"], "second moment", 1972, 987667, 136998)
+    fail(p["density"], "threshold", 1, 987666, 136998)
+    print("Rejected duplicate, range, missing orientation, exterior, moment and threshold errors.")
+
+
+# The two row readers also checked complete TeX bytes including bibliography
+# URLs. Bind exactly the portion before the bibliography. These tuples pin,
+# in order, the old SHA literal, mathematical text, original Python source,
+# one-literal adaptation and resulting full transcript.
+ROW_DIGESTS = (
+    (
+        "e3ef0ac0feb135684e9a767702bbfed74e769232378a65360c3e73760127e524",
+        "b6cf494e8be4740031ea4f772d17cfe6e679d8fdf6f2e02b80a21a72bd34476a",
+        "156c24ce46cd5916174bb31a559956fdf3efcf1f36c3ed1ef58be92c78544775",
+        "7832ef7aadd4d9c66aae4c8af9f17976228a6a2c6d3222d9a6cc36594f238fcd",
+        "e76a036363d056d96a49f3dc9e6c8677f50433729c307f344b28256c24b467ca",
+    ),
+    (
+        "a2cacd01a232436e5d860094fe80ad3950c9ff75647601f3cdb66494a65f6c86",
+        "ae299064486246221c2edd92734701a8e10dd95b3079ce057eff0d186bd659d6",
+        "0240e5f7cdf21b077dfa140432e97b04b7386013cb3a3136957ee12cb7c63fa9",
+        "195f2a330e355b861444371028445e6fbb283cddfaa91d4f69d6e73663f0d918",
+        "538d90a22defbf439e6c37c5449b7de7734e52c97285bb6714b2e2f079f3ba3c",
+    ),
+)
+SUPPLEMENT = {
+    "appendix.py": "8b1d7266a3405ecd6d8b8dd4db5c1d88836bfa814c2ae4ea1c43922cbea1da7d",
+    "harmonic.py": "cbdb40dd6c653b28bf90b366d927bf0bbc7045e9937432bc9015367178c2041c"
+}
+COMPACT = "794d3277bffcb2bdfe8b762b4fc4f629e283c9991641b6c4bad6f42ca3335610"
+TRACE = "0aac564dfa01c94cbbe43da0275a45d9765b6d3e6df0b521f6423dd58ac3dec5"
+
+
+def printed_rows(number):
+    """The old and current Goldbach tables. No input file supplies commands."""
+    previous = number == 1
+    article = G / "v4/drafts/first/goldbach-isigma1.tex" if previous else PAPER
+    checker = "four-review/replay.py" if previous else "protocol-cloud/checks/join.py"
+    full, short, original, adapted, output = ROW_DIGESTS[number]
+    body, marker, _ = local(article).read_bytes().partition(br"\begin{thebibliography}")
+    require(marker, "Goldbach bibliography boundary")
+    checked(body, short, "Goldbach text preceding bibliography")
+    code = pinned(EXTRA / checker, original)
+    require(code.count(full.encode()) == 1, "unexpected source of the table reader")
+    code = code.replace(full.encode(), short.encode())
+    checked(code, adapted, "one-literal table reader")
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        reader = root / checker
+        reader.parent.mkdir(parents=True)
+        reader.write_bytes(code)
+        (root / "body.tex").write_bytes(body)
+        if previous:
+            for name, h in SUPPLEMENT.items():
+                (reader.parent / name).write_bytes(pinned(EXTRA / "four-review" / name, h))
+            # harmonic includes appendix, which includes replay. All three
+            # print their full comparisons in this order of execution.
+            operands = ["four-review/harmonic.py", "body.tex",
+                        str(local(EXTRA / "odd-finite/smaller/appendix.tex")),
+                        str(local(EXTRA / "odd-finite/smaller/twelve.md"))]
+        else:
+            for name in ("protocol-cloud/primary.tex", "protocol-cloud/lower.tex",
+                         "odd-finite/compact/certificate.hex"):
+                dest = root / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(local(EXTRA / name).read_bytes())
+            operands = [checker, "body.tex"]
+        actual = launch(root, ISOLATED, operands)
+    return output, actual
+
+
+def cross_compact():
+    """Independently reconstruct all bits of the Goldbach hit certificate."""
+    doc = json.loads(pinned(EXTRA / "protocol-cloud/results/trace.json", TRACE))
+    bits = [int(a in row) for row in doc["auxiliary"] for a in range(1, row[-1]+1, 2)
+            if a % 3 and a % 5 and a % 7]
+    require((len(bits), sum(bits)) == (1321, 526), "low offsets")
+    bits.extend(int(a == c) for c in doc["rows"] for a in range(1, c+1, 2)
+                if a % 3 and a % 5 and a % 7 and a % 11 and a % 13)
+    word = sum(bit << i for i, bit in enumerate(bits))
+    require((len(bits), sum(bits), word.bit_length()) == (3152, 1084, 3152), "high offsets")
+    s = format(word, "x")
+    data = "".join(s[k:k+64] + "\n" for k in range(0, len(s), 64)).encode("ascii")
+    require(data == pinned(EXTRA / "odd-finite/compact/certificate.hex", COMPACT),
+            "expanded trace and hexadecimal certificate differ")
+    for name in ("odd-finite/compact/single.tex", "protocol-cloud/primary.tex"):
+        block = b"\\begin{verbatim}\n" + data + b"\\end{verbatim}"
+        require(local(EXTRA / name).read_bytes().count(block) == 1, "printed hit word")
+    return data
+
+
+# R43. The inventory lines in the historical counts program include the old
+# links. Its ordered source positions and its numerical conclusion survive.
+ANCHORS = (
+    (193, "lem:convert"),
+    (402, "lem:persistence"),
+    (481, "prop:limit"),
+    (1226, "sw:convert"),
+    (1329, "sw:gram"),
+    (1526, "pa:pointwise"),
+    (1624, "pa:kernel"),
+    (1730, "pa:round"),
+    (1843, "ph:positive"),
+    (1900, "ph:select"),
+    (2141, "ph:projs"),
+    (2196, "ph:stars"),
+    (2436, "ph:extreme"),
+    (2495, "ph:order"),
+    (2639, "bx:lower"),
+    (2796, "bx:separation"),
+    (3019, "ar:bsg"),
+    (3081, "ar:pure"),
+    (3252, "arb:balance"),
+    (3563, "arb:probs"),
+    (3610, "arb:types"),
+    (3723, "arb:mixed"),
+    (3750, "arb:mono"),
+    (3896, "arb:companion"),
+    (3926, "arb:weyl"),
+    (4038, "arb:mixture"),
+    (4371, "ba:atoms"),
+    (5573, "br:marked"),
+    (5602, "br:count"),
+    (5692, "br:coarse"),
+    (5953, "br:overlaps"),
+    (6039, "br:flat"),
+    (6162, "mg:low"),
+)
+COUNTS = b"""sampler entries 18 lifts 0 subtotal 240
+edit entries 30 lifts 4 subtotal 464
+system entries 30 lifts 1 subtotal 368
+rank 512 arity 514 margin after logical reserve 16
+height margins for the recorded local templates passed
+"""
+DENSITY = b"""Three rank totals 240 464 368 and logical reserve 32. Adding another lift exceeds 512.
+30004 ordered weight identities. Checked box embeddings, incorrect orbit count and wrap.
+4734 stationary sums. Checked dilation multiplicities and the density threshold.
+786 binary lifts. Rejected one orientation, reversed fillings and empty change.
+65792 families, 16416 simultaneous completions, 15732 counterexamples to using different exteriors.
+512 prescribed matrices, all triple collisions and exact variance tests.
+"""
+
+
+def bookkeeping():
+    early = local(H / "join/drafts/02/ordered-squares.tex").read_text(encoding="utf8")
+    lines = early.splitlines()
+    require(len(ANCHORS) == 33, "source position count")
+    for n, name in ANCHORS:
+        require("\\label{" + name + "}" in lines[n-1], f"source position {n}")
+    regressive = local(H / "finite-uniform/regressive.tex").read_text(encoding="utf8")
+    labels = re.findall(r"\\label\{(fu:\w+)\}", regressive)
+    refs = re.findall(r"\\ref\{(fu:\w+)\}", regressive)
+    require(len(labels) == len(set(labels)) == 18 and len(refs) == 27 and
+            set(refs) <= set(labels), "label set")
+    require(regressive.count(r"\begin{document}") == regressive.count(r"\end{document}") == 1,
+            "document boundary")
+    require(regressive.count(r"\bibitem{R34}") == 1, "ordered source citation")
+    largest = 0
+    for name, entries, lifts in (
+        ("sampler", [1, 3, 2, 3, 3, 3, 3], 0),
+        ("edit", [2, 6, 6, 2, 4, 4, 2, 4], 4),
+        ("system", [8, 2, 2, 4, 2, 3, 3, 4, 2], 1),
+    ):
+        used = 8 * sum(entries) + 32 * lifts + (8 * 4 + 4 * 16)
+        require(str(used) in regressive, "counted subtotal")
+        largest = max(largest, used)
+        print(name, "entries", sum(entries), "lifts", lifts, "subtotal", used)
+    require(largest == 464 and largest <= 480 and largest + 32 <= 512, "logical reserve")
+    require("R_{514}" in regressive, "arity")
+    print("rank", 512, "arity", 514, "margin after logical reserve", 512-largest-32)
+    require(513 * 2**13 < 2**24 and 2**10 * 2**24 + 2**24 < 2**40, "height")
+    print("height margins for the recorded local templates passed")
+
+
+def integrated():
+    # Execute only the six mathematical functions, never the old article
+    # digest test in prior("counts"). The two other prior programs have
+    # their own output digests in PARTS.
+    folder = str(local(ROOT / "scripts"))
+    sys.path.insert(0, folder)
+    try:
+        functions = runpy.run_path(str(local(ROOT / "scripts/check_density_tests.py")))
+    finally:
+        sys.path.pop(0)
+    for key in ("allowance", "ordered_weights", "lower_mean", "change", "successive", "triples"):
+        functions[key]()
+
+
+def plan():
+    direct_jobs = {}
+    for line in DIRECT:
+        name, h, *args = line.split()
+        require(name not in direct_jobs and re.fullmatch("[0-9a-f]{64}", h), "direct plan")
+        direct_jobs[name] = h, args
+    groups = {}
+    for row in PARTS:
+        if not row:
+            continue
+        if row.startswith("["):
+            name = row[1:-1]
+            require(row.endswith("]") and name not in groups and name not in direct_jobs, "group")
+            groups[name] = []
+        else:
+            h, mode, wd, cmd = row.split(" ", 3)
+            require(re.fullmatch("[0-9a-f]{64}", h), "subtest digest")
+            groups[name].append((h, mode, wd, cmd))
+    groups["R32-INVENTORY"] = []
+    require(len(direct_jobs) == 160 and len(groups) == 15 and
+            sum(map(len, groups.values())) == 266, "incomplete plan")
+    return direct_jobs, groups
+
+
+def before(name):
+    if name == "R32-DIMENSION":
+        for file, wanted in DIMENSION_INPUTS.items():
+            pinned(ROOT / "research/hn-dimension/inputs/uyar" / file, wanted)
+    if name == "HJ-DIAGNOSTICS":
+        a = local(H / "root/checks/packing.out").read_bytes().splitlines()[1]
+        b = local(H / "root/checks/digest.out").read_bytes().splitlines()[1]
+        require(a.startswith(b"Packing digest ") and a == b, "packing comparison")
+
+
+def extras(name):
+    if name == "R32-INVENTORY":
+        yield "ordered packing", PILOT_OUTPUT, capture(pilot)
+    if name == "R32-GOLDBACH":
+        yield "expanded hit trace", COMPACT, cross_compact()
+        for number, label in enumerate(("printed rows", "earlier ranges and endpoints")):
+            h, data = printed_rows(number)
+            yield label, h, data
+    if name == "DENSITY-TESTS":
+        yield "rank arithmetic", digest(COUNTS), capture(bookkeeping)
+        yield "integrated examples", digest(DENSITY), capture(integrated)
+
+
+def verify(label, output, expected, show):
+    require(output.strip(), f"{label} produced empty output")
+    if show:
+        print(f"--- {label} ---", flush=True)
+        print(output.decode("utf8"), end="" if output.endswith(b"\n") else "\n", flush=True)
+    if digest(output) != expected:
+        raise ValueError(f"{label}: expected {expected}, got {digest(output)}\n"
+                         + output[-1400:].decode("utf8", "replace"))
+
+
+def main():
+    if not __debug__ or sys.version_info < (3, 11):
+        raise SystemExit("Use Python 3.11+ with assertions enabled.")
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    selection = cli.add_mutually_exclusive_group()
+    selection.add_argument("--list", action="store_true", help="list IDs without launching any checks")
+    selection.add_argument("--only", nargs="+", metavar="ID", help="run selected IDs")
+    selection.add_argument("--all", action="store_true", help="run all groups (default)")
+    cli.add_argument("--show", action="store_true", help="include full mathematical outputs")
+    args = cli.parse_args()
+    jobs, groups = plan()
+    ids = [*jobs, *groups]
+    if args.list:
+        for key in ids:
+            print(key, "complete" if key in jobs else "mathematical parts")
+        return
+    selected = args.only or ids
+    if len(set(selected)) != len(selected) or not set(selected) <= set(ids):
+        cli.error("use distinct IDs from --list")
+    total = 0
+    for key in selected:
+        print(key, flush=True)
+        try:
+            before(key)
+            hashes = []
+            if key in jobs:
+                wanted, cmd = jobs[key]
+                verify(key, direct(key, cmd), wanted, args.show)
+                hashes.append(wanted)
+            else:
+                for wanted, mode, folder, cmd in groups[key]:
+                    data = part(mode, folder, cmd)
+                    label = f"{key} {folder} {cmd}"
+                    verify(label, data, wanted, args.show)
+                    hashes.append(wanted)
+                if key in {"HJ-DIAGNOSTICS", "FOUR-TESTS", "PAIRS-TESTS", "SCALES-TESTS"}:
+                    for altered in (data + b"0", b"", data[:-1]):
+                        rejects(checked, altered, wanted, key)
+                for label, wanted, data in extras(key):
+                    verify(label, data, wanted, args.show)
+                    hashes.append(wanted)
+            require(hashes, "empty group")
+            total += len(hashes)
+            if len(hashes) == 1:
+                print("  matched", hashes[0], flush=True)
+            else:
+                print(" ", len(hashes), "output digests matched", flush=True)
+        except (ValueError, OSError, AssertionError, IndexError, KeyError, ImportError) as e:
+            raise SystemExit(f"{key} failed: {e}") from e
+    print(f"{len(selected)} groups passed, {total} outputs matched.")
+    print("Finite examples and controls only. No general proof is checked.")
+
+
+if __name__ == "__main__":
+    main()

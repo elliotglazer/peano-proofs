@@ -1,0 +1,17 @@
+# PW5 · Uniform pair counts by fifth-root projections
+
+17 December 2026 UTC. R39 contribution to *Square changes in dense binary arrays and fourth moments of quadratic waves*, under [Protocol A edition 2 with the 16 December handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c4937b332a/Protocol_A.md). The protocol read has SHA-256 5171835b01149870c4e49cb547d0f95fb69ad8f4418fd6ff67e971b426f98b75. This package continues the [R38 work](../PROJECT.md) in a separate directory. See the [mathematical handoff](RESEARCH.md), [application and findings ledger](LEDGER.md), [exact checks](checks/README.md) and [manifest](SHA256SUMS).
+
+## Target
+
+Use the uniform binary cube on all n² ordered pairs of sites, or on the n(n+1)/2 supports of size one or two in the symmetric model. Both include loops. On a nonempty set B of sites, fill the principal square with zeros or with ones using the same exterior, including all mixed entries. Write C_B for the probability over that uniform common exterior that both fillings belong to the family. Fix any integers K,M≥1.
+
+The target in [common.tex](common.tex) is one rational probability law on multiples of M between K and a finite v₀, and a threshold n₀≥v₀. In every dimension n≥n₀ this law, followed by a uniform subset at the sampled size, gives average C_B at least (1/20000)(b/a)² for every family of density b≥a=151/500, simultaneously in both models. The assertion concerns provability in numerical PA. Tables of words, rational laws, injections, subsets, permutations, bounded integer sequences and counts with denominators cleared give the representations. The specified finite search terminates by the proof. No performance or primitive recursion bound is claimed for this search.
+
+The intermediate target in [split.tex](split.tex) is a signed covariance inequality with separate Walsh and fifth-root contributions. It applies to *whole* coherent laws, namely joint distributions of a table of signs at each dimension whose restrictions with every fixed common exterior give the smaller distributions. The new law of [charts.tex](charts.tex) is used to test the spectrum of the original two-point kernels. The [collision argument](collision.tex) needs the higher moments of the table law. [rows.tex](rows.tex) controls wave overlaps, including between different groups and different quadratic refinements.
+
+## Inputs and restrictions
+
+This is a module of the article assembled by [the R39 project](../../phase-root/log/assemble.py) in the earlier edition. The R38 and R37 companion proofs and same-article proofs are identified by version, locations, and hashes in the ledger. All nontrivial inputs are linked mathematical arguments. No external unproved result, numerical experiment, software axiom, or historic preprint claim is assumed. Reading the earlier PA arguments means using their numerical interpretation of compactness, projections and arithmetic tables. This is not a formal derivation.
+
+The designated research path ends in research/polynomial-density-hales-jewett/phase-walsh/log/. The project owner handles release assembly, versions, repository links, publication and final cross-module checks. The scope here is tracked author verification of these inputs. Local test drivers and assembled copies under build/ are scratch. They are omitted from the package since the common project script regenerates the article. No private correspondence or third-party input file is part of this contribution.

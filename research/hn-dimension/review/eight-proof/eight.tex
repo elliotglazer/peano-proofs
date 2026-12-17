@@ -1,0 +1,568 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage{amsmath,amssymb,booktabs,lmodern}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\sn}{\operatorname{sinc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title{A quantitative seven-colour obstruction in three dimensions}
+\begin{document}
+\begin{abstract}
+We give a finite eight-chromatic unit-distance graph in three-space
+with at most $2^{2^{448}}$ vertices. We use the data of Wong's first
+density certificate and prove a lower bound on colour agreement
+that allows violations of the unit-distance constraint.
+The argument works directly with seven labels. It charges the
+contribution of the unit sphere in each spherical harmonic degree
+to the probability of one monochromatic pair.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+A periodic grid colouring of $\R^3$ has a common positive integral period
+in the three coordinate directions and is constant on the half-open
+cubes of the standard grid of side $1/m$ for a positive integer $m$.
+Let $x$ be uniform modulo the periods. For a colouring $c$ put
+\[
+ p(r)=\Pr[c(x)=c(x+r u)],\qquad \delta=p(1),
+\]
+where $u$ is independently uniform on $S^2$. 
+
+\begin{theorem}\label{main}
+Every periodic grid colouring with seven labels satisfies
+$\delta>1/252000$. There exists an induced unit-distance graph
+of chromatic number eight on at most $2^{2^{448}}$ points of
+$\Q(\sqrt2)^3$. The coordinate polynomials can be taken of degree
+at most two with heights at most the same bound.
+\end{theorem}
+
+The second assertion follows from the first by
+\cite[Theorem~1, parts 2 and 3]{HF}. Use the singleton length list
+with numerator and denominator one, $u=252000$ in that theorem
+and $X=2^{32}$ since $1024u<2^{32}$. The periodic infimum is at
+least $1/u$. The bound there is $2^{X^{14}}=2^{2^{448}}$.
+The induced graph conclusion is the one used here.
+
+\begin{corollary}\label{linear}
+For every integer $d\ge2$ there is a finite set of algebraic points
+in $\R^d$ whose induced unit-distance graph $G$ satisfies
+\[
+ \chi(G)=2d+2,\qquad
+ |V(G)|<\max\{2^{2^{2^{92}}},2^{2^d}\}.
+\]
+The degrees and heights of its coordinate polynomials are below
+the same bound.
+\end{corollary}
+\begin{proof}
+Use \cite[Theorem~1]{Simplex} for $d=2$ and $d\ge4$, and
+Theorem~\ref{main} here for $d=3$. In the former higher-dimensional
+cases it suffices that $32+2\log_2 d<\max(2^{92},d)$, immediate below
+$64$ and by monotonicity of $d-2\log_2d$ thereafter.
+\end{proof}
+
+The input for our calculation is the file \texttt{eight.json} from
+King Tat Wong \cite[Appendix A]{Wong}. His paper obtains an
+upper density bound for sets that avoid unit distance. A periodic
+colouring can have a small positive mass of monochromatic unit
+pairs. An upper bound for sets that avoid all such pairs does not
+by itself quantify this mass. We give the argument for arbitrary
+colourings below, including the spherical identities, certificate
+tests and numerical bounds used. The accompanying program
+\texttt{verify\_eight.py} checks the rational data independently.
+
+\section{Pair and triangle probabilities}
+
+We work in radians. Write $\sigma$ for probability measure on $S^2$,
+$\sn t=\sin(t)/t$ with value one at zero, and $f_b$ for the indicator
+of label $b$. With normalized Fourier coefficients on the period torus,
+put
+\[
+ \nu=\sum_\xi\sum_{b=1}^7|\widehat f_b(\xi)|^2\,\delta_{2\pi|\xi|}.
+\]
+Here $\xi$ runs over the dual lattice and $\delta_z$ is unit mass
+at $z$. Parseval gives a probability measure with mass at least
+$1/7$ at zero, the sum of the squared label proportions.
+Averaging the phase of a displacement over direction gives
+\begin{equation}\label{pair}
+ p(r)=\int\sn(rq)\,d\nu(q),
+\end{equation}
+since one coordinate of $u$ is uniform on $[-1,1]$. The Parseval
+identities can also be obtained by first using rectangular
+trigonometric polynomials. The Fej\'er means converge in squared
+mean for these grid indicators, since translations by a small vector
+change them only on strips along cell boundaries, while the normalized
+kernels have vanishing mass outside each neighbourhood of zero.
+The squared mean approximation is unchanged by translation.
+
+\subsection*{Spherical projections}
+For $\ell\ge0$ let $P_\ell$ be the Legendre polynomial, given by
+\[
+ P_\ell(t)=\frac1{2^\ell\ell!}
+             \frac{d^\ell}{dt^\ell}(t^2-1)^\ell .
+\]
+It equals one at $1$ and integration by parts gives orthogonality to
+lower degrees on $[-1,1]$. On $S^2$ let $\Pi_\ell$ project onto the
+orthogonal complement of the polynomials of degree at most $\ell-1$
+inside those of degree at most $\ell$. The latter space has
+dimension $(\ell+1)^2$. Indeed eliminate the square of the third
+coordinate, leaving the monomials with third exponent zero or one.
+Their linear independence follows by taking both signs of the third
+coordinate above the interior of the unit disk.
+
+Thus $\Pi_\ell$ has rank $2\ell+1$. Its kernel is rotation invariant,
+and for one argument fixed is a multiple of $P_\ell$ of the inner
+product. To see this, average the other argument about the fixed
+axis. The result is a polynomial in the axial coordinate, orthogonal
+to lower degrees. The constant on the diagonal equals the trace.
+It follows that the kernel is $(2\ell+1)P_\ell(u\cdot v)$, and
+$|P_\ell|\le1$ by Cauchy--Schwarz on an orthonormal basis.
+
+For a uniform ordered pair $(u,v)$ of vectors with $u\cdot v=t$,
+\begin{equation}\label{circle}
+ \E_t\,g(u)h(v)=\sum_{\ell\ge0}P_\ell(t)
+          \langle\Pi_\ell g,\Pi_\ell h\rangle
+\end{equation}
+for the real functions used below. In fact averaging the kernel
+in $v$ on this circle gives a polynomial of degree $\ell$ orthogonal
+to lower degrees in the remaining argument. It is invariant about
+$u$, and evaluation at $u$ identifies its multiplier as $P_\ell(t)$.
+The identity extends by squared mean approximation and
+Cauchy--Schwarz, which also gives absolute convergence.
+For the functions here, polynomial approximation follows by
+linear ramps across grid boundaries followed by polynomial
+approximation on a cube. The boundary circles have area zero.
+For instance the product Bernstein polynomials of a continuous
+function on the cube converge uniformly by uniform continuity
+and the binomial variance bound.
+
+Put
+\[
+ i^\ell j_\ell(z)=\tfrac12\int_{-1}^1 e^{izt}P_\ell(t)\,dt.
+\]
+For plane waves extend the projections complex linearly and use the
+Hermitian inner product. The projection of $e^{iz u\cdot v}$ in $u$,
+for fixed unit $v$, is
+$(2\ell+1)i^\ell j_\ell(z)P_\ell(u\cdot v)$, by the kernel just
+computed. Consequently, for $a,b>0$,
+\begin{equation}\label{prod}
+ j_\ell(aq)j_\ell(bq)
+ =\tfrac12\int_{-1}^1 P_\ell(t)
+      \sn\!\left(q\sqrt{a^2+b^2-2abt}\right)dt .
+\end{equation}
+Indeed the inner product of the two plane waves after projection is
+$(2\ell+1)j_\ell(aq)j_\ell(bq)$. In the kernel integral average
+the common axis of the waves, giving the right side times $2\ell+1$.
+
+\subsection*{Moments of the colours}
+Let $R_1,\ldots,R_n$ be the eleven radii in the certificate. Adjoin
+$R_*=1$. For fixed $x$, let
+$g_i^b(u)=f_b(x+R_i u)$ and $g_i=g_i^{c(x)}$. Put $h_i=p(R_i)$ and
+\[
+ U^\ell_{ij}=\E_x\langle\Pi_\ell g_i,\Pi_\ell g_j\rangle,\qquad
+ G^\ell_{ij}=\E_x\sum_b\langle\Pi_\ell g_i^b,\Pi_\ell g_j^b\rangle .
+\]
+These definitions include the index $*$. We specify restriction to
+the other indices by a subscript $0$ on a matrix when necessary.
+The following properties are immediate from Gram matrices,
+orthogonality and \eqref{circle}:
+\begin{align}
+ &0\preceq U^\ell\preceq G^\ell,\qquad
+ \sum_\ell U^\ell_{ii}=h_i,\qquad
+ \begin{pmatrix}1&-h^\mathsf T\\-h&U^0_0\end{pmatrix}\succeq0,
+       \label{gram}\\
+ &Z_{ij}(t):=\E_{x,t}g_i(u)g_j(v)
+             =\sum_\ell P_\ell(t)U^\ell_{ij},\qquad
+ L_{ij}(t):=\sum_b\E_{x,t}g_i^b(u)g_j^b(v)
+             =\sum_\ell P_\ell(t)G^\ell_{ij}.\label{ZG}
+\end{align}
+In the block matrix $h$ omits the unit shell. The matrix is the
+second moment of $(1,-\int g_1\,d\sigma,\ldots,-\int g_n\,d\sigma)$.
+Averaging first over $x$ gives
+\[
+   L_{ij}(t)=p\big(\sqrt{R_i^2+R_j^2-2R_iR_jt}\big).
+\]
+Thus by
+\eqref{pair}, \eqref{prod} and the projection kernel,
+\begin{equation}\label{G}
+ G^\ell_{ij}=(2\ell+1)\int j_\ell(R_iq)j_\ell(R_jq)\,d\nu(q).
+\end{equation}
+
+Two estimates control the effect of monochromatic unit pairs.
+If $|R_i u-R_jv|=1$ at inner product $t$, then $Z_{ij}(t)\le\delta$,
+since the event of three equal labels implies equality at the unit
+pair. Also
+\begin{equation}\label{unit}
+ |U^\ell_{i*}|\le (2\ell+1)\delta.
+\end{equation}
+In the double integral for the projection kernel, use $g_i\le1$,
+$|P_\ell|\le1$ and $\E_x\int g_*\,d\sigma=\delta$.
+This last estimate is linear in $\delta$.
+
+\section{The combined inequality}\label{comb}
+
+We specify the finite calculation from the input. In its seventeen
+rows use the listed sites, linear coefficients $A_i$, quadratic
+coefficients $B_{ij}$ in lexicographic order of $i<j$, and positive
+weight $w$. The polynomial $\sum_i A_i X_i+\sum_{i<j}B_{ij}X_iX_j$
+is nonnegative on all Boolean assignments except for the first row
+at $(1,1)$, where the value is $-1$ and the pair is at distance one.
+The program checks all $20740$ assignments. Translate and rotate the
+sites and sum the polynomial over the seven label indicators.
+By \eqref{pair} the resulting finite contributions to
+$\int F\,d\nu\le B+C\delta$ are
+\[
+ F_{\rm fin}(q)=-\sum_{\rm rows}w\sum_{i<j}B_{ij}
+                    \sn(|v_i-v_j|q),\quad
+ B_{\rm fin}=\sum_{\rm rows}w\sum_i A_i,\quad C_{\rm fin}=w_{\rm first}.
+\]
+
+\subsection*{Shell data}
+All multipliers in the shell block except the radii and the outer
+weight are divided by the block scale $10^7$. Its indices are
+zero-based in the file. We use the following notation.
+\[
+\begin{array}{ll}
+\toprule
+\text{Data keys}&\text{Notation}\\
+\midrule
+\mathrm{R},\ \mathrm{w},\ \mathrm{tau},\ \mathrm{T}
+  & R_i,\ w,\ \tau,\ T\\
+\mathrm{triplets},\ \mathrm{trifund}
+  &\text{triangle roles and supplies}\\
+\mathrm{upper},\ \mathrm{lower},\ \mathrm{occ\_single},
+  \ \mathrm{vac\_mixed},\ \mathrm{occ\_empty}
+  &H_a,V_a,F_a,X_a,Y_a\\
+\mathrm{joint0},\ \mathrm{jointW}&(b_0,z),\ W_\ell\\
+\bottomrule
+\end{array}
+\]
+Here $\tau_i<0$, $T$ is symmetric, the five families indexed by
+$a=0,1,2,3$ are entrywise nonnegative, and $W_\ell\succeq0$ includes
+the unit index and is taken as zero at unlisted degrees.
+The unused field \texttt{s} is irrelevant to the calculation.
+
+Write $t_{ij}(b)=(R_i^2+R_j^2-b^2)/(2R_iR_j)$. Every angle used
+has absolute cosine below one. A role $(i,j,k;\alpha)$ contributes
+$\alpha P_\ell(t_{ij}(R_k))$ to entry $(i,j)$ before
+symmetrization. Denote the resulting symmetric matrix by
+$\Gamma_\ell$. The total role coefficient for each unordered triple
+is at most the sum of its nonnegative supplies. Each supply lists
+amounts assigned to the three occurrences of indices in the triple.
+Write $\sigma_i$ for their total at index $i$. Then
+\begin{equation}\label{role}
+ \sum_\ell\langle\Gamma_\ell,U^\ell_0\rangle\le\sum_i\sigma_i h_i .
+\end{equation}
+Indeed every role on one triangle gives the same probability of
+three equal colours, by rotation and translation invariance of
+the sampling. This probability is between zero and each of the
+three pair probabilities. Matrix pairings here are entrywise sums
+of products.
+
+For $a=0,\ldots,3$ give $t=2s-1$ the law induced by density
+$4\binom3a s^a(1-s)^{3-a}$ on $[0,1]$. Put $\mu_{a\ell}=\E P_\ell(t)$
+under this law. It is zero for $\ell>3$. Otherwise expansion of
+Rodrigues' formula and elementary integration give
+\[
+ \mu_{a\ell}=\sum_{j=0}^\ell (-1)^{\ell-j}
+   \binom\ell j\binom{\ell+j}j\frac{(a+j)!\,4!}{a!\,(4+j)!}.
+\]
+Write $\bar Z^a,\bar L^a$ for the corresponding averages.
+The event of three equal labels is the intersection of any two
+of the three pair equalities. Thus
+\begin{equation}\label{bool}
+ 0\le\bar Z^a_{ij}\le\min(h_i,\bar L^a_{ij}),\qquad
+ \bar Z^a_{ij}\ge\max(h_i+h_j-1,\bar L^a_{ij}+h_i-1).
+\end{equation}
+
+\subsection*{Matrix comparison}
+Set $\sym A=(A+A^\mathsf T)/2$ and use ordinary shell indices $i,j$
+throughout the definition
+\[
+ M_\ell=\big(T_{ij}P_\ell(t_{ij}(1))\big)_{ij}
+    +\Gamma_\ell-\diag(\tau)
+    +\sum_a\mu_{a\ell}\sym(H_a-V_a+F_a-X_a-Y_a).
+\]
+The first term is zero when $T_{ij}=0$. The two matrix tests are
+\begin{equation}\label{dual}
+ \begin{pmatrix}b_0&z^\mathsf T\\z&M_0\end{pmatrix}\succeq0,
+ \qquad M_\ell+(W_\ell)_0\succeq0\quad(\ell\ge1).
+\end{equation}
+We verify these in Section~\ref{angular}. Consider
+$D=\sum_\ell\langle M_\ell,U^\ell_0\rangle$, an absolutely convergent
+sum by \eqref{gram}, Cauchy--Schwarz and $|P_\ell|\le1$.
+Pairing the first matrix with the block matrix in \eqref{gram}
+gives a lower bound $2z\cdot h-b_0$ for its zero mode.
+For $\ell\ge1$,
+\[
+ \langle(W_\ell)_0,U^\ell_0\rangle
+ \le\langle W_\ell,G^\ell\rangle+
+     2(2\ell+1)\delta\sum_i|(W_\ell)_{i*}|.
+\]
+Indeed $W_\ell$ pairs nonnegatively with $G^\ell-U^\ell$,
+the removed diagonal contribution $(W_\ell)_{**}U^\ell_{**}$ is
+nonnegative, and \eqref{unit} bounds the removed cross terms.
+Thus
+\begin{equation}\label{lower}
+ D\ge2z\cdot h-b_0-\sum_\ell\langle W_\ell,G^\ell\rangle
+                -2\delta\sum_{\ell,i}(2\ell+1)|(W_\ell)_{i*}|.
+\end{equation}
+For an upper bound, the unit chords contribute at most
+$\delta\sum_{ij}|T_{ij}|$. Use \eqref{role} for the triangles
+and \eqref{bool} entry by entry, obtaining
+\begin{align*}
+ D\le{}&\delta\sum_{ij}|T_{ij}|+(\sigma-\tau)\cdot h
+            +\sum_a\langle H_a-X_a,\bar L^a\rangle\\
+ &+\sum_{a,i,j}\big[(F_a-X_a-Y_a)_{ij}h_i-(Y_a)_{ij}h_j
+                              +(X_a+Y_a)_{ij}\big].
+\end{align*}
+In particular the coefficient of $-X_a$ uses the lower bound
+$\bar L^a_{ij}+h_i-1$, while that of $-Y_a$ uses $h_i+h_j-1$.
+
+Let $D_\ell=W_\ell+\sum_a\mu_{a\ell}(H_a-X_a)$, extending the
+small matrices by zero at the unit index, and set
+\[
+ c_i=2z_i+\tau_i-\sigma_i+
+         \sum_{a,j}\big[(-F_a+X_a+Y_a)_{ij}+(Y_a)_{ji}\big].
+\]
+Comparing with \eqref{lower} and using \eqref{pair} and \eqref{G}
+gives the shell terms
+\begin{align*}
+ F_{\rm sh}(q)&=\sum_i c_i\sn(R_iq)-
+  \sum_{\ell,i,j}(2\ell+1)(D_\ell)_{ij}j_\ell(R_iq)j_\ell(R_jq),\\
+ B_{\rm sh}&=b_0+\sum_{a,i,j}(X_a+Y_a)_{ij},\\
+ C_{\rm sh}&=\sum_{ij}|T_{ij}|+2\sum_{\ell,i}(2\ell+1)|(W_\ell)_{i*}|.
+\end{align*}
+Only the products in the first line include the unit index.
+With $F=F_{\rm fin}+wF_{\rm sh}$ and likewise for $B$ and $C$,
+we have proved
+\begin{equation}\label{profile}
+                \int F\,d\nu\le B+C\delta .
+\end{equation}
+
+\subsection*{Numerical consequences}
+The exact checks give
+\begin{align*}
+ C_{\rm sh}&=\frac{1949536471}{10^7},\qquad
+ C=\frac{891793355403414954389}{10^{19}}<90,\\
+ B&=\frac{344113121165634167}{2500000000000000000},\qquad
+ \Phi=F(0)=\frac{622383122508440149}{625000000000000000},\\
+ \lambda&=\frac{1064525866417671793}{214375000000000000000},\qquad
+ \Phi+\lambda>1,\qquad
+ \frac{B+\lambda}{\Phi+\lambda}=\frac{57}{400}.
+\end{align*}
+Section~\ref{radial} verifies $F(q)\ge-\lambda$ on the whole half-line.
+Since $\nu$ has mass at least $1/7$ at the origin, \eqref{profile} gives
+\[
+ C\delta\ge(\Phi+\lambda)\left(\frac17-\frac{57}{400}\right)
+              =\frac{\Phi+\lambda}{2800}>\frac1{2800}.
+\]
+This proves Theorem~\ref{main} subject to the two finite checks.
+
+\section{Verification of the angular inequalities}\label{angular}
+
+The accompanying verifier uses exact rational arithmetic for
+the weights, triangle balances, Boolean tables and matrix tests.
+It checks symmetry and eliminates the last index of each matrix.
+A positive pivot gives the Schur complement by completing the square.
+A zero pivot requires that row to be zero. Any negative pivot fails.
+This tests the assembled matrices in \eqref{dual} through degree 24,
+including the tangent matrix at zero, and the six matrices $W_\ell$.
+The input has no $W_\ell$ above degree seven.
+
+For higher orders use the recurrence
+\[
+ (\ell+1)P_{\ell+1}=(2\ell+1)tP_\ell-\ell P_{\ell-1}.
+\]
+This follows by expanding $tP_\ell$ in the orthogonal polynomials.
+Only degrees $\ell-1,\ell+1$ can enter by orthogonality and parity.
+The leading coefficient from Rodrigues' formula and the value at
+one fix both coefficients. For $|t|<1$ put
+\[
+ b_\ell=\frac{P_{\ell-1}-tP_\ell}{\sqrt{1-t^2}},\qquad
+ E_\ell=P_\ell^2+b_\ell^2 .
+\]
+The recurrence gives
+\[
+ E_{\ell+1}=P_\ell^2+
+         \left(\frac{\ell}{\ell+1}\right)^2 b_\ell^2\le E_\ell .
+\]
+Indeed $(P_{\ell+1},b_{\ell+1})$ is a rotation of
+$(P_\ell,\ell b_\ell/(\ell+1))$. Hence
+$|P_m(t)|\le\sqrt{E_{128}(t)}$ for all $m\ge128$.
+
+There are 140 distinct rational arguments. For degrees 25 through
+128 round each absolute value up to a multiple of $2^{-40}$, then
+use the next such multiple above $\sqrt{E_{128}}$ for all later
+degrees. In each row $i$ the program sums the absolute values of
+the chord and role coefficients, including any on the diagonal,
+times their respective bounds. The result never exceeds $-\tau_i$.
+The Bernstein terms have vanished, so \eqref{dual} follows by
+diagonal dominance, or by $2|xy|\le x^2+y^2$.
+
+\section{Verification of the radial inequality}\label{radial}
+
+Collect the expressions of Section~\ref{comb} into
+\[
+ F(q)=\sum_d a_d\sn(dq)+\sum_{\ell,r,s}
+                          b_{\ell rs}\,j_\ell(rq)j_\ell(sq).
+\]
+The verifier uses exact squared distances as keys and orders each
+pair of radii in the products. There are $167$ sine quotients and
+$484$ products, all arguments from positive radii at most two,
+all orders at most seven, with sum of absolute coefficients below
+$256$. Integration by parts in Rodrigues' formula gives
+\begin{equation}\label{series}
+ j_\ell(x)=\sum_{j\ge0}
+ \frac{(-1)^j x^{2j+\ell}}{2^j j! (2j+2\ell+1)!!}.
+\end{equation}
+Indeed after $\ell$ integrations the remaining moments are
+\[
+ \int_{-1}^1 t^{2j}(1-t^2)^\ell\,dt
+ =\frac{2^{\ell+1}\ell!\,(2j-1)!!}{(2j+2\ell+1)!!},
+\]
+by integration by parts, with $(-1)!!=1$. Comparing coefficients gives
+\[
+ j_0(x)=\sn x,\qquad j_1(x)=\frac{j_0(x)-\cos x}{x},\qquad
+ j_{\ell+1}(x)=\frac{2\ell+1}{x}j_\ell(x)-j_{\ell-1}(x)
+ \quad(\ell\ge1).
+\]
+The integral formula gives $|j_\ell|\le1$ and $|j_\ell'|\le1/2$.
+
+\subsection*{Tail and interpolation}
+Take $Y=4096$. For either argument $x=rq,sq$ of a product and
+$q\ge Y$ we have $x\ge600$. The recurrence gives
+$|xj_\ell(x)|\le(1+13/600)^\ell<2$ for $0\le\ell\le7$ by induction.
+Using $|\sn x|\le1/x$ for $x>0$, the program checks
+\[
+ |F(q)|\le\sum_d\frac{|a_d|}{dY}
+       +4\sum_{\ell,r,s}\frac{|b_{\ell rs}|}{rsY^2}
+       <\frac{4102682}{10^9}<\lambda\qquad(q\ge Y).
+\]
+
+To enclose $F$ on $[0,Y]$ we use linear interpolation. For
+$\sn(dq)$, the second derivative in $q$ has absolute value at most
+$d^2/3$ by averaging a cosine. For $q>0$, direct differentiation
+also gives the bound $d/q+2/q^2+2/(dq^3)$. For each product apply
+\eqref{prod} and $|P_\ell|\le1$. With $t$ uniform on $[-1,1]$ and
+$d=\sqrt{r^2+s^2-2rst}$, we have
+\[
+ \E d^2=r^2+s^2,\quad \E d\le r+s,\quad
+ \E(1/d)=1/\max(r,s).
+\]
+The last formula follows by direct integration even at $r=s$,
+where the singularity at the endpoint is integrable. Thus summing
+the bounds with absolute coefficient weights gives
+\[
+ |F''(q)|\le\min(D_2,A/q+B'/q^2+C'/q^3),
+\]
+using just $D_2$ at zero. Single distances in denominators are
+rounded down to multiples of $2^{-30}$ and those in the numerator
+of $A$ up by at most $2^{-30}$. The four constants have respective
+integer ceilings $120,368,397,426$.
+
+\subsection*{Node arithmetic}
+The program uses integers representing multiples of $P^{-1}$,
+where $P=2^{160}$. At a node $q=i/2^{20}$, round a radius down in
+these units, then round its product with $q$ down. The resulting
+argument differs from the original by at most $4097/P$.
+We detail the numerical error bound so that every comparison can
+be checked with integer operations.
+
+For a rounded argument $x<1$, use \eqref{series} through $j=24$,
+evaluating the polynomial in $x^2$ by Horner's rule, followed by
+$\ell$ multiplications by $x$. For $x\ge1$, start with
+$y=x/2^{13}\le1$, evaluating $\cos y$ and $\sn y$ by their series
+through $j=24$, and multiply the latter by $y$ to get $\sin y$.
+The omitted alternating tail in each case is at most $1/50!<1/P$.
+Each coefficient and each product is rounded down with error
+below $1/P$. Squared arguments used in Horner's rule are exact
+dyadic rationals and at most one. There are at most 25 coefficient
+errors, 24 Horner product errors and seven final product errors.
+The total error so far is less than $64/P$.
+
+Double the angle 13 times using $2sc,c^2-s^2$ for sine and cosine,
+rounding each new value down once. With current error at most
+$\epsilon$ per coordinate, the next error is at most
+$4\epsilon+2\epsilon^2+1/P$. Starting at $64/P$, upper bounds can
+be multiplied by five at each step, leaving error below $2^{37}/P$.
+Apply the recurrence at $x\ge1$ with one downward rounding per
+division. The errors of $j_0,j_1$ are below $2^{38}/P,2^{39}/P$.
+Thereafter a common bound for the latest two errors may be multiplied
+by $16$ per step through degree seven, since $2\ell+1\le13$.
+Including the initial argument perturbation by the derivative bound,
+each computed value is within $2^{-86}$ of its target.
+
+Each product is therefore within $2^{-84}$. The verifier truncates
+each radial coefficient toward zero with error below $1/P$, sums
+the resulting products exactly and rounds down once. There are
+fewer than $1024$ coefficients with absolute sum below $256$,
+so subtracting $2^{-64}$ gives a rigorous lower bound at every node.
+
+\subsection*{Full covering}
+Start with $[0,Y]$ and bisect whenever an interval fails the
+following test. Use the smaller endpoint lower bound and subtract
+the curvature bound times the squared width divided by eight.
+Require this to be at least $-\lfloor P\lambda\rfloor/P$.
+For the curvature bound use the integer part of the left endpoint
+in the denominators, or only $D_2$ if this integer is zero.
+All four curvature constants and the resulting bound are rounded
+up in units of $2^{-32}$. The interpolation estimate follows by
+subtracting the secant and comparing with the quadratic having
+the same two zeros and second derivative equal to the curvature
+bound. At width $2^{-20}$ a failed test would stop verification.
+All $16460$ final intervals pass. Together with the tail this proves
+$F\ge-\lambda$ everywhere, completing the proof.
+
+\section{Reproduction and scope}
+
+The numerical input is the unmodified file
+\href{https://arxiv.org/src/2612.19123v2}{\texttt{anc/eight.json}}
+from King Tat Wong's source archive \cite{Wong}, distributed with
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+attribution. Its SHA-256 digest, split at the line break, is
+\begin{center}
+\texttt{9973c2746544f640ddfa32d7ad7e22c0}\\
+\texttt{cdd6e5406407a961da947af81b47204b}.
+\end{center}
+The program reads this file from its own directory after verifying
+the digest. The two checks can be run there with
+\begin{center}
+\texttt{python3 -B -E -I verify\_eight.py}\\
+\texttt{python3 -B -E -I controls.py}.
+\end{center}
+The first command recomputes all coefficients and inequalities used
+above. The second tests rejection of altered data and of invalid
+intermediate conditions. It also checks the fixed-point evaluations
+at nine arguments and eight orders against direct rational series.
+These sample tests supplement the uniform rounding estimates.
+
+The computation uses Python integer and rational arithmetic.
+It trusts the interpreter and its standard library. The analytic
+argument uses the shell construction of \cite[\S5]{Wong} and
+derives its quantitative colour version here. The finite graph
+step uses the proved construction in \cite{HF}, which also
+specifies the graph by a terminating search. The bound concerns the
+number of vertices and coordinate data. It gives no comparable
+upper bound for the running time of writing out such a graph.
+
+\begin{thebibliography}{9}
+\bibitem{HF}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/releases/v1.22.0/hopflight.pdf}{\emph{Rotations with squarefree norms and finite distance graphs in three dimensions}}, 2026.
+\bibitem{Simplex}
+\emph{Simplex tests and finite unit-distance graphs}, accompanying note, 2026.
+\bibitem{Wong}
+K.\ T.\ Wong, \href{https://arxiv.org/abs/2612.19123v2}{\emph{The measurable chromatic number of three-dimensional Euclidean space is at least eight}}, arXiv:2612.19123v2, 2026.
+\end{thebibliography}
+\end{document}

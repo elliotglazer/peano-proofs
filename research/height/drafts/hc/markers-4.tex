@@ -1,0 +1,476 @@
+\section{Adding markers}\label{hc:markers}
+
+A window on a length-$\log p$ interval of log frequency at a
+split place can pay for one extra base-$p$ digit. We use this
+to retain the cost of tapping the output even after supplying
+information from the leaves. We follow \cite[\S7.4]{H} with a
+modification for ideal classes. In the short intervals used here
+it suffices to find split primes. We allow intermediate leaf
+alphabets in different ideals and return to the original lattice
+at the end of a run.
+
+\subsection{A comparison with unchanged output tests}
+
+Use $N$ independent packets as in \S\ref{hc:start}, with
+arbitrary finite leaf alphabets, and with shadows. At background
+scale one, use $O(G)$ markers per packet of nominal log lengths
+between a fixed positive bound and a polylogarithmic bound.
+A marker $\mu$ on leaf $l$ of nominal log length $a$ has capacity
+\[
+             B(\mu)=b\omega_l T_M(a+2\epsilon)
+\]
+by \eqref{hp:winprice}. Put $B(\mathcal M)=\sum_{\mu\in\mathcal M}B(\mu)$
+over all markers on all packets. In this section an output test
+$\mathcal T$ is any finite list of literal taps on $\OO$-linear
+forms in the outputs, or taps on their images by $\OO$-linear
+maps to finite $\OO$-modules supported over
+$\mathcal P\cup\{p_0\}$, or both. These maps may mix packets.
+Every tap uses the output sector and depth in $[0,T_P]$.
+Write
+\begin{equation}\label{hc:net}
+ c(\mathcal M,\mathcal T)
+      =\frac{C(\mathcal M,\mathcal T)-B(\mathcal M)}
+                    {Nb\omega_0}
+\end{equation}
+for the net zero-scale cost over the backgrounds. Prefix taps
+are still included in this cost. The full marker capacities
+are subtracted whether or not paid in full.
+
+Add the same nonempty list of markers to every packet, with
+old histories allowed to differ. Let $M'$ bound all new leaf
+frequencies from above, $M$ all old ones from below, including
+the enlargements, with $M/M'\ge\exp G$. With no old markers
+take $M$ freely. Take a prime $p$ splitting completely outside
+$\mathcal P\cup\{p_0\}$, with $\log p$ polylogarithmic, and
+$v\mid p$. At each leaf $l$ let $\Sigma_l$ contain the indices
+$g$ used in the new list on that leaf. For each $g\in\Sigma_l$
+require
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the sum of the new nominal log lengths at $(l,g)$ is
+$\log p$ up to negligible error,
+\item the enlarged log leaf bands there cover a full circle
+modulo $\log p$.
+\end{enumerate}
+
+For the step at leaf $l$, take two integral ideals $\mathfrak b_l$,
+$\mathfrak b'_l$ prime to $p,p_0,\mathcal P$, the same across
+packets. Suppose the old leaf $z$ lies coordinatewise in
+$\mathfrak b_l$, and take a nonzero field element $\pi_l$
+such that
+\[
+ \pi_l\mathfrak b_l=\mathfrak a_l\mathfrak b'_l,\qquad
+                   \mathfrak a_l=\prod_{g\in\Sigma_l}g^{-1}v .
+\]
+Identify primes with their ideals. For an empty $\Sigma_l$
+use identical ideals and $\pi_l=1$. Enlarge the leaf by
+\begin{equation}\label{hc:digitstep}
+             z'=\pi_l z+d,\qquad
+       d\in(\mathfrak b'_l/\mathfrak a_l\mathfrak b'_l)^b
+\end{equation}
+using full fixed representatives in $\mathfrak b'_l$,
+independently for each coordinate. Use $d=0$ for an unchanged
+leaf. Reduction modulo $\mathfrak a_l$ recovers $d$ by
+coprimality and then $z$ is determined uniquely.
+The new values are integral. Rebuild the shadows, reading both
+old and added markers on the new leaves, with list $\mathcal M'$.
+
+\begin{lemma}[One step]\label{hc:step}
+If the old and new leaf $\log^+$ bounds are moderate at all
+embeddings then
+\[
+        c(\mathcal M',\mathcal T)\ge
+        c(\mathcal M,\mathcal T)-\text{negligible}
+\]
+uniformly in $N$ and the number, maps and depths of the test
+taps, subject to their indicated ranges.
+\end{lemma}
+
+\begin{proof}
+At $v$ choose positive scale $\kappa=M'\exp(G/2)$.
+Then $M'/\kappa=\exp(-G/2)$ and $\kappa/M\le\exp(-G/2)$.
+In the new context reindex each $z'$ at the floor by separate
+independent $z,d$ there, by~\eqref{hc:digitstep} and the
+change of variables rule. Include both shadow backgrounds,
+with disjoint fresh variables.
+
+For $g\in\Sigma_l$, each coordinate of $g(z')$ is $a+pu$
+with $a\in\{0,\ldots,p-1\}$ and $u$ integral at $v$, as the
+completion is $\Q_p$. Both $a,u$ are computable at the floor.
+On every new band $rT_M\le M'T_M<\kappa\log p$, so the floor
+already supplies the window on $pu$ by scalar pull
+(Theorem~\ref{hp:window-rules}). Subtracting gives the window on $a$.
+Keep one representative of every log frequency modulo
+$\log p$, using the least one on the finite union.
+This just partitions into finitely many translated intervals,
+by a bound on the number of periods between the extreme logs.
+By (ii) and Theorem~\ref{hp:saturation} we obtain $a$ through $T_M$.
+These residues specify $z'$ modulo all the distinct primes
+$g^{-1}v$ and hence give $d$ through $T_M$ by the Chinese
+remainder theorem.
+
+On each old band subtract $g(d)$ to get the window on
+$g(\pi_l)g(z)$. For all $g$, including those outside
+$\Sigma_l$, we have $0\le\nu_v(g(\pi_l))\le\log p$ by the
+ideal relation. Thus we obtain the old window on $g(z)$ with
+loss of top at most $\kappa(\log p)/M$.
+Restore these tops at negligible normalized cost by the defect
+bound, since there are $O(G)$ markers of polylogarithmic log
+length per packet and the sector mass ratios are bounded.
+
+We next recover the old output tests without a separate cost
+per tap. Write $Y,Y'$ for the two shadows of one packet,
+$\Pi=\prod_l\pi_l$, common to all packets. Take a positive
+rational integer $D'$ clearing the denominators of all
+subproducts and prime to $p,p_0,\mathcal P$, possible by
+the ideal conditions. We show the digit taps supply
+$D'(Y'-\Pi Y)$ through $T_P$. First use a quotient of
+$\mathcal B$ by a rational integer prime to $D'$ so all
+multipliers can act by reduction. Replace the shadows by their
+terms using Lemma~\ref{hc:shadow}. Write $\Gamma$ for the root
+expression including leaf matrices and $t_l^S=d_l^{\,\rm new}$
+for $l\in S$, $t_l^S=z_l$ otherwise, where $d_l^{\,\rm new}$
+denotes the new digit vector in~\eqref{hc:digitstep}. By
+multilinearity of the terms with the original parentheses,
+\begin{equation}\label{hc:change}
+ D'(\Gamma(z')-\Pi\Gamma(z))
+       =\sum_{\varnothing\ne S\subseteq\{1,\ldots,m\}}
+          \left(D'\prod_{l\notin S}\pi_l\right)\Gamma(t^S).
+\end{equation}
+For each term on the right follow one digit to the root.
+Other inputs are available at zero and at least a third of
+the height survives at each gate. This gives $T_M/3^d>T_P$.
+Choose the quotient sufficiently large to separate the whole
+finite range of the integral left-hand difference of shadows,
+for instance using $1+jD'$ with $j$ large. We can therefore
+read the literal difference in integral coordinates.
+
+For a literal test, multiply the new test value by $D'$,
+subtract the test of the recovered difference and undo the
+nonzero scalar $D'\Pi$ on the image of the old test.
+For a permitted finite target, localization at the rational
+integers prime to its support makes $D'\Pi$ a unit, so the
+same computation works there. This proves joint recovery by
+supply, with no loss for the number of maps.
+
+Thus the new list with top restorations supplies the old list
+and the digit taps jointly. In pricing either list, the other
+shadow can be removed at negligible cost by
+Lemma~\ref{hc:shadow}. Indeed each such list was defined without
+that shadow and the error is additive over the $N$ constructions.
+After removal in the recovered list the old variables and fresh
+digits are independent product factors. Per packet, in units
+of $b\omega_0$, the digits cost
+\[
+           T_M\sum_l(\omega_l/\omega_0)|\Sigma_l|\log p
+\]
+since $\mathfrak b'_l/\mathfrak a_l\mathfrak b'_l$
+has size $p^{|\Sigma_l|}$. By (i) this equals the incremental
+marker capacity up to negligible error, including
+$O(GT_M\epsilon)$ from enlargements. This proves the comparison
+of net costs in each positive-scale system.
+
+Take the mean at $v,\kappa$ and the common dilation mean.
+The new integral windows have joint cost at most the zero-scale
+cost. For the old list, Theorem~\ref{hp:PF} with the single place $v$
+of weight $1/e$ and mode M on all its windows gives the reverse
+bound up to negligible error. Indeed these windows have constant
+tops and full type sectors, with integral arguments. No tops
+change and only windows contribute fees. For an old band
+$[a,a']$ the factor $\kappa(1/a-1/a')$ is at most $\kappa/M$.
+The other factor apart from sector mass is moderate by the
+size bounds and the positive lower bound on $\log(a'/a)$.
+Thus after normalization the sum is negligible. Both
+backgrounds are made of taps and cancel separately. The estimates
+are independent of the common dilation, since the products
+$rT$ and the reported fees are invariant. This proves the
+claim.
+\end{proof}
+
+\subsection{Choosing the periods and the filler bands}
+
+Prepare levels $1,\ldots,G$, with $G^2$ choices of candidate
+scale at each. At a given candidate $\kappa_{a,j}$ in level
+$a$, symbol $s>0$, $s\le k$, requests the current pattern of
+$x_s$ at that scale. Symbol zero is blank. A candidate interval
+in log output frequency spans the requested bands for all
+symbols together with the point $\log\kappa_{a,j}$, allowing
+an empty pattern.
+
+\begin{lemma}\label{hc:period}
+For all sufficiently large $G$ one can choose all the scales,
+a common list of $O(1)$ additional markers called fillers at each
+level, and a completely split prime
+$p_*\notin\mathcal P\cup\{p_0\}$ with $\log p_*\sim G^6$,
+as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Filler nominal log lengths are bounded below by a fixed
+positive constant and above by a polylogarithmic bound. All
+candidate intervals and individual filler bands in log output
+frequency are separated by at least $3G$ and inject disjointly
+modulo $\log p_*$. Each level lies above the next and its
+fillers lie above its candidates.
+\item At every level, for every symbol and candidate one can add
+the prescribed pattern and the fillers by a bounded number of
+steps as in Lemma~\ref{hc:step}, going down in frequency between
+steps. At each leaf the product of the multipliers over the level
+is a positive rational integer. The individual multipliers and
+digit representatives have polylogarithmic $\log^+$ bounds at
+all embeddings. The data of the blank symbol are independent
+of the candidate.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Prepare distinct periods
+\[
+     R_s=\log p'_s\sim(s+1)(\log G)^8
+                   \quad(0\le s\le k),\qquad
+     R_*=\log p_*\sim G^6
+\]
+using completely split primes, with extra precision specified
+below. At a fixed pair $(l,g)$ write $B_{slg}$ for the nominal
+log length of the pattern, with $B_{0lg}=0$. Make groups of
+fillers $0,\ldots,k$ so that the cumulative length through
+group $s$ at this pair is $R_s-B_{slg}$. Group zero thus has
+length $R_0$, and each later group has length asymptotic to
+$(\log G)^8$. For symbol $s$ the groups through $s$ and
+the pattern are to form one step, the completion at $p'_s$.
+
+\paragraph{A common subdivision.}
+Translate the logarithms of all the fixed pattern intervals
+and the point zero by a fixed $\theta$ into the interior of
+$[0,C_1]$ for a fixed $C_1$. For each $s$, insert its
+translated pattern at $(l,g)$ into $[0,R_s]$. Fill the first
+$R_0$ units of the complement by group zero from left to right,
+skipping the pattern intervals. Subdivide group zero at the
+union, over $s$, of the amounts used just before each skip.
+These are cuts in a fixed finite subset of $(0,C_1]$,
+so all positive piece lengths are bounded below. Each such
+piece occurs uninterrupted in every tiling. For $s=0$ this
+fills the interval. For $s>0$, $R_0>C_1$ ensures that the
+remaining part is a single interval, which takes groups
+$1,\ldots,s$ in order by the cumulative lengths. Divide every
+group numbered at least one into a run of $e$ equal pieces at
+the pair, each occurring consecutively in the tilings using it.
+
+\paragraph{Phases.}
+For a candidate take $\kappa_{a,j}=\exp(t+\theta)$ and ask
+$t$ to be zero modulo each $R_s$. For each filler specify the
+residue of its starting log frequency by its starting point
+in the tiling for $s$, arbitrarily if unused. On the remaining
+circle of length $R_*$ allocate disjoint positions with margins
+at least one to the candidate intervals and the individual
+filler pieces, spanning all levels. This uses at most
+$O(G^3(\log G)^8)=o(R_*)$. It prescribes the additional
+residue for each translation. We need simultaneous accuracy
+only $\epsilon/10$ in the translations.
+
+Here are arithmetic choices of the periods. Put
+$\xi=\exp(-(\log G)^3)$ and $\tau=\epsilon/100$.
+For a target $u\asymp(\log G)^8$ or $u\asymp G^6$,
+Lemma~\ref{hg:cheb} produces a split prime $p$ with
+$u\le\log p\le u+\xi$, outside $\mathcal P\cup\{p_0\}$.
+Indeed at $x=\exp u$ the main term on $[x,x\exp\xi]$
+is at least $x\xi/e$, whereas the error is
+$O_E(x^{11/12})=o(x\xi)$. One can use the middle half of
+the interval to allow strict endpoint margins.
+Take distinct auxiliary primes
+\[
+ m_s\sim(s+1)(\log G)^8/\tau,\qquad m_*\sim G^6/\tau ,
+\]
+using the same lemma on intervals $[X,X+X/\log X]$.
+The targets have distinct fixed ratios or diverging ratios.
+Use the short intervals above to choose $R_i$ with
+$|R_i-\tau m_i|\le\xi$ for $i=0,\ldots,k,*$.
+
+For each list of prescribed phases in $[0,R_i)$ approximate
+them within $\tau$ by $\tau n_i$, $n_i$ integral. Solve
+$n\equiv n_i\bmod m_i$ simultaneously. Choose the next
+translation $\tau n$ in this progression at least $4G$
+after the preceding translation, starting at zero. It may
+be chosen with surplus at most twice the spacing
+$\tau\prod_i m_i$. With $O(G^3)$ translations the total
+is at most $\exp(O_k((\log G)^2))$. Thus writing
+$n=n_i+h_i m_i$ the additional phase error is at most
+$|h_i|\xi\le\exp(O_k((\log G)^2))\xi=o(\epsilon)$.
+All these estimates hold with the internal $k$ fixed before
+$G$ varies. Use this procedure from level $G$ down to one,
+at each level placing candidates first, then fillers in
+increasing group order with each run consecutive. Before
+translation the endpoints are $O((\log G)^8)$, so the gaps are
+at least $3G$. The margins on the $R_*$ circle suffice.
+In a completion at $s$ each piece in the tiling has moved
+by at most $\epsilon/10$ modulo $R_s$. Leaf frequencies just
+translate each tiling by $\log c_l$. The enlargements therefore
+cover the full circle and nominal lengths add to $R_s$.
+Group zero contains every $(l,g)$, so in this step take
+$\pi_l=p'_s$ and all auxiliary ideals $\mathfrak b_l,\mathfrak b'_l$
+equal to $\OO$.
+
+\paragraph{Unused groups and ideal classes.}
+Build levels from one upwards. For symbol $s$ at a level
+add the groups numbered above $s$ in decreasing frequency
+order, one piece per step, then use the completion. The fixed
+leaf shifts and the enlargements leave gaps of at least $2G$
+between steps in log leaf frequency. In a run at $(l,g)$
+of $e$ pieces each of log length $u\asymp(\log G)^8$,
+choose one split prime $p$ with $\log p\in[u,u+\xi]$.
+Each piece alone meets the two period conditions since
+$\xi=o(\epsilon)$. Let $v$ traverse all places above $p$
+over these steps, so $\mathfrak p_j=g^{-1}v$, $1\le j\le e$,
+are the distinct factors of $(p)$.
+
+Fix integral representatives of all ideal classes prime to
+$\mathcal P$, using $\OO$ for the trivial class.
+For existence use \cite[\S3.2, \S3.5]{PeERH}. Explicitly,
+for an integral representative $\mathfrak a$ of the inverse
+class choose $0\ne x\in\mathfrak a$ with exactly the orders of
+$\mathfrak a$ at primes above $\mathcal P$, by prescribing
+the residues modulo one higher power at those primes and
+divisibility at the other factors of $\mathfrak a$. If the
+result is zero add a nonzero multiple of all the moduli.
+Then $(x)\mathfrak a^{-1}$ works. The list avoids every
+sufficiently large prime and in particular $p_0,p$ here.
+Let $\mathfrak b_j$ represent the inverse class of
+$\mathfrak p_1\cdots\mathfrak p_j$, so
+$\mathfrak b_0=\mathfrak b_e=\OO$. At step $j$ on this leaf
+start in $\mathfrak b_{j-1}$ and end in $\mathfrak b_j$
+using a generator of
+\[
+              \mathfrak p_j\mathfrak b_j\mathfrak b_{j-1}^{-1}.
+\]
+This is precisely the ideal relation in~\eqref{hc:digitstep}.
+The distinguishing residues are modulo $\mathfrak p_j$,
+although the intermediate alphabet may be in a proper ideal.
+
+The mean embedding log of each generator is
+$(\log p)/e+O_E(1)$ by its norm, with constants also allowed
+to depend on the fixed representatives. For the first $e-1$
+generators multiply by units to make all embedding logs differ
+from that mean by $O_E(1)$, using the unit lattice bound in
+\cite[\S3.5]{PeERH}. This applies since the centered logs
+sum to zero and agree on conjugate pairs. Take the final
+generator to be $p$ divided by the product of the preceding
+ones, which works by telescoping of ideals and has the
+same bound. All denominators may be cleared by a fixed
+integer prime to the excluded primes, for instance the product
+of norms of the class representatives, using additional powers
+if necessary. For digit representatives take coefficients
+in $[0,p)$ in fixed bases of the destination ideals because
+$p\mathfrak b_j\subseteq\mathfrak p_j\mathfrak b_j$.
+All log bounds follow. Other leaves stay unchanged during this
+run. Over a whole run the multiplier product on the active
+leaf is exactly $p$. This proves (ii), with all choices fixed
+for each level and symbol, using only the fillers for the
+blank symbol.
+\end{proof}
+
+\subsection{Sizes and the cost at a common depth}
+
+Starting with any raw packet of width $w$ from~\eqref{hc:width},
+carry out any initial segment of the $G$ levels, including
+the empty segment. Keep the same residual width $w$.
+Fix the shadow procedure as a function of leaf data and
+circuit, so deleting a level restores the earlier packet.
+For a blank symbol even the shadow data are independent of
+the candidate at that level. For the full list of markers on
+leaf $l$ write $\ell_l$ for the sum of nominal log lengths,
+including the fillers, and $\Omega_l=c_l w+\ell_l/e$.
+At the end of any whole level, also at level zero, the
+alphabet $\mathcal A_l$ satisfies
+\begin{equation}\label{hc:sizes}
+ \begin{aligned}
+ b^{-1}\log|\mathcal A_l|&=e\Omega_l+\text{negligible},\\
+ \max_{z\in\mathcal A_l,i,\iota}\log^+|\iota(z_i)|
+     &\le \Omega_l+\text{polylogarithmic},\\
+ \log\mathrm{RMS}(\mathcal A_l)
+     &\le \Omega_l+D_E/2-\tfrac12\log(2\pi\exp(1))
+                             +\text{negligible}.
+ \end{aligned}
+\end{equation}
+Indeed by~\eqref{hc:digitstep} each addition to the normalized
+log count is $|\Sigma_l|\log p$ equal to the added nominal
+length up to negligible error. There are $O(G)$ steps.
+At any intermediate point the leaf has the form
+$\Pi_l z_0+D_l$ with $z_0$ the raw vector, $\Pi_l$ the
+product of the multipliers and $D_l$ a sum of digit vectors
+scaled by subsequent multipliers. The log-plus bounds of
+$\Pi_l,D_l$ are $O(G)$ times a polylogarithmic term, hence
+$o(w)$, verifying the moderate bounds for Lemma~\ref{hc:step}.
+At a whole level $\Pi_l$ is a positive rational integer and
+$e\log\Pi_l=\ell_l$ up to negligible error by the exact
+products in every run and completion. This gives the second
+line from Lemma~\ref{hc:alphabets}. The uniform assignment
+law projects to the uniform raw law by the bijections, with
+the extra shadow variables also on full product alphabets.
+Thus
+\[
+ \mathrm{RMS}(\mathcal A_l)\le
+      \Pi_l\mathrm{RMS}(\mathcal A_{l,w})+\exp(o(w)).
+\]
+Dividing the additive term by $\exp(c_l w)$ gives negligible
+error, proving the last line.
+
+\begin{lemma}[Removing one level]\label{hc:level}
+Take independent packets through the same positive number of
+levels, with common symbol and candidate at the last level.
+For the blank symbol allow the candidate to be arbitrary.
+For every output test the net cost~\eqref{hc:net} is at least
+the net cost with this last level deleted, up to negligible
+error uniform in the test and the number of packets.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{hc:step} through the bounded list of common
+steps of Lemma~\ref{hc:period}. The starts and ends of all
+previous levels use $\OO$ at every leaf. Thus neither earlier
+histories nor differences in residual widths obstruct using
+the same fractional multipliers and residue sets at each step.
+\end{proof}
+
+\begin{lemma}[Full output]\label{hc:full}
+For one packet after any number of whole levels let the test
+read its literal output through $u$ and its prefix modulo $P_L$
+through $T_P$. Then uniformly for $0\le u\le T_P$ and
+$0\le L\le 2L_*$ the net cost is
+\begin{equation}\label{hc:common}
+       c(\mathcal M,\mathcal T)=e(w-\log P_L)u+
+                     e(\log P_L)T_P+\text{negligible}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Read first the output through $Q_w$ to $T_P$. It is an allowed
+test, so deletion of all levels by Lemma~\ref{hc:level} and
+Lemma~\ref{hc:raw} bounds the net cost below by $ewT_P$ up to
+negligible error. This equals its full capacity by~\eqref{hc:quotient}.
+Thus the joint list of markers and this tap has negligible
+deficit. Replace the tap by its join at height $u$ with the
+prefix to $T_P$. More precisely take the $Q_w$ tap only to $u$
+and pull the prefix back to it above $u$. This costs in capacity
+\[
+              ewu+e(\log P_L)(T_P-u)
+\]
+by surjectivity and \S\ref{hp:descent}. The deficit stays negligible
+by the defect comparison, since restoring the stronger tap
+costs at most the capacity difference. The literal tap at $u$
+supplies the $Q_w$ tap there, proving the lower bound.
+
+For the upper bound raise all leaves to $u$. In the given
+units this costs at most
+\[
+       \frac{u}{b\omega_0}\sum_l\omega_l\log|\mathcal A_l|
+               =eu\sum_l\Omega_l+\text{negligible}
+\]
+by~\eqref{hc:sizes} and the sector masses. These taps supply
+the literal output to $u$ as in Lemma~\ref{hc:raw}. The extra
+prefix costs at most $e(\log P_L)(T_P-u)$. On the markers the
+new floor $u$ saves from the summed capacities at least
+$u\sum_l\ell_l$ up to negligible error by Theorem~\ref{hp:window-rules}.
+Since $e\sum_l\Omega_l-\sum_l\ell_l=ew$, subtraction proves
+the upper bound.
+\end{proof}
+
+In particular $u=0$ gives the prior assertion of
+Theorem~\ref{hc:calibration} on either family by additivity.
+Raising the entire output above this prior at common depth $u$
+costs $e(w-\log P_L)u$ per packet up to negligible error.
+We next obtain the necessary precision for unequal heights.

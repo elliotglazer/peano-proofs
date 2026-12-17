@@ -1,0 +1,610 @@
+\section{Number fields of arbitrary degree}\label{sec:fields}
+
+We give the algebra used by the numerical test, reciprocity
+and the tensor construction. In particular the proof must
+allow a further extension of the field after the tensor has
+been chosen. For the test itself we separate out operations
+that use only bounded searches and primitive recursions
+on integers.
+
+\subsection{Field codes and integral bases}\label{fi:codes}
+
+An input field is $\Q[t]/(f)$, $f\in\Z[t]$ monic irreducible
+of positive degree $d$. To test this, all complex roots have
+modulus at most $1+\max_i |f_i|$ by the geometric sum bound
+on the lower terms. Monic rational factors have integer
+coefficients. Indeed for primitive integer polynomials the
+product is primitive by reduction modulo each prime and the
+leading term rule over a field. Clear denominators and
+separate contents. A monic integer factor of degree $k$ has
+its coefficient at $t^{k-j}$ bounded in modulus by
+$\binom{k}{j}(1+\max_i|f_i|)^j$ by factorization over $\C$.
+One can therefore test all possible proper factors by a
+primitive recursive loop. Alternatively the same finiteness
+follows by interpolation on $d+1$ nonzero values of $f$
+among $0,\ldots,2d$, using their signed integer divisors.
+Both procedures test the same algebraic predicate by
+polynomial division. In particular the interpolation
+procedure needs no analysis even for its correctness.
+
+Use $\Qbar$ inside $\C$ as a countable field. Take all monic
+irreducibles over $\Q$ and their roots ordered by the real
+part and then the imaginary part. Clear denominators by a
+change $x\mapsto x/b$ and multiplication by $b^d$ when
+testing such polynomials, with $b$ a common denominator.
+The root tables exist simultaneously by \S\ref{fo:complex}
+and Lemma~\ref{fo:uniform}, since a complete factorization
+can be checked by its coefficients. These polynomials are
+separable by the derivative and the Euclidean algorithm.
+The root names are unique by the same algorithm. To see
+closure under field operations, products of powers of a
+finite list of roots, with exponents below the respective
+degrees, span a finite dimensional algebra. One reduces
+powers using the equations. Every nonzero element acts
+injectively and hence surjectively, so the algebra is a
+field. The powers of each element satisfy a rational linear
+dependence, and factoring by degree gives an irreducible
+equation. This proves closure and gives arithmetic operation
+tables by looking up the equalities of complex values.
+The same argument for a root of a polynomial over this
+field, first adjoining its coefficients and then reducing
+its powers, shows that $\Qbar$ is algebraically closed.
+Computations of linear spans here can equivalently use
+the search for dependence by rational number codes and
+the negation of that search to select independent sublists.
+In particular there is no iteration of a construction of
+successive algebraic closures.
+
+Here are details of the finite extension conventions. In
+characteristic zero the images of any basis elements of a
+finite extension have separable minimal polynomials. After
+any fixed embedding of the base into an algebraically closed
+field, the algebra with these generators and each one's
+separate equation becomes a product of fields each equal to
+the target field, by interpolation in the separate variables.
+Impose the multiplication table, the unit and basis
+relations for the given extension. The quotient has dimension
+the degree, since row reduction of the relation spaces
+commutes with extension of scalars. Equivalently, the
+presented algebra maps onto the given extension and all
+monomials reduce by the table to the basis span. An ideal
+of a finite product of fields is supported on a subset of
+the factors by multiplication by the single-coordinate
+idempotents. Thus the surviving coordinates give exactly
+as many extending embeddings as the degree. This also
+identifies trace and norm of multiplication with the sum
+and product over those embeddings, and gives the trace
+and norm composition laws in towers.
+
+There is a linear combination of the given basis elements
+with integer coefficients which separates the embedding
+rows. The product of all pairwise differences of their
+evaluations on a variable combination is a nonzero
+polynomial. For a polynomial of degree at most $b$ in
+each variable it suffices to test the grid
+$\{0,\ldots,b\}$ in each variable. Indeed vanishing there
+forces vanishing of each coefficient by univariate
+division and induction on the list length. The separating
+combination has degree at least the number of embeddings,
+so is primitive. Multiplying by a common denominator
+makes it integral. This proves that every finite extension
+of $\Q$ given by structure constants has an input
+presentation. The same arguments apply over number
+fields. Composita and normal closures are given by the
+span construction on a finite list of generators or their
+conjugates. For a splitting field $L/K$ all $K$-embeddings
+are automorphisms, since the images of the roots belong
+to $L$. For a subgroup $U$ of these automorphisms the
+fixed field is given by linear equations. A primitive
+element of $L/K$ has a polynomial over the fixed field
+whose roots are its $U$-orbit, so
+$[L:L^U]\le |U|$, and the reverse inequality follows by
+embedding count. For an intermediate field the analogous
+splitting field count shows that it is the fixed field of
+its stabilizer fixing it pointwise. Restriction to a
+normal intermediate field is onto by extension of
+embeddings. These proofs include the counting and
+restriction rules of finite Galois theory that we use.
+
+Write $\OO=\OO_K$ for the elements integral over $\Z$.
+Integers in a number field form a ring. The span of the
+bounded monomials in any list of them is a finitely
+generated $\Z$-module containing $1$ and stable under the
+generators. Conversely, if multiplication by $x$ preserves
+a nonzero finitely generated $\Z$-module in $K$, express
+the images of a generating list using an integer matrix.
+The adjugate identity shows that its monic characteristic
+polynomial annihilates $x$. The same argument works for
+integrality over any subring and proves transitivity by
+adjoining the coefficients of the equations. A rational
+number integral over $\Z$ lies in $\Z$ by reducing a fraction
+to lowest terms. Thus $x\in\OO$ exactly when the
+characteristic polynomial of multiplication on $K$ has
+integer coefficients. In the forward direction use the
+elementary symmetric functions of the integral conjugates.
+In particular its trace and norm are integers.
+
+For the input order $A=\Z[\theta]$, $f(\theta)=0$, take
+the trace matrix $G$ on $1,\theta,\ldots,\theta^{d-1}$.
+Its determinant is nonzero, being the square of the
+Vandermonde determinant of the embedding rows. Hence
+\[
+   A\subseteq\OO\subseteq A^\#=G^{-1}\Z^d
+          \subseteq \tfrac1{|\det G|}A .
+\]
+Here $^\#$ denotes the elements giving integer traces
+against the indicated lattice. The second inclusion
+uses the ring calculation. Test all cosets of $A$ in
+the last lattice by the characteristic polynomial test.
+After scaling by $b=|\det G|$ the resulting lattice sits
+between $b\Z^d$ and $\Z^d$. A triangular basis can be
+found within $[0,b]^d$. For the $j$th vector take the
+least positive $j$th coordinate with earlier coordinates
+zero, reducing later coordinates modulo $b$. Division
+shows that every vector with those earlier zeros has
+$j$th coordinate divisible by this pivot. Successive
+subtraction gives generation. The same method works
+for any full rational lattice given generators by
+clearing denominators and using the determinant of an
+independent square submatrix for the lower inclusion.
+For the general integer subgroup calculations below one
+may also diagonalize an integer matrix by invertible row
+and column operations. Bring a nonzero entry to the
+corner, reduce its row and column by division, and when
+a remainder is nonzero take it as a strictly smaller
+positive pivot in absolute value. Once the row and
+column are cleared continue in the smaller square or
+rectangle. If divisibility of successive pivots is
+wanted, add an offending row to the first before
+continuing, again forcing a pivot decrease. This proves
+the integer basis, quotient and determinant index rules
+by number induction.
+
+Divide the triangular basis by $b$ to get an integral
+basis. Calculate
+\[
+       D=\big|\det(\operatorname{Tr}_{K/\Q}(e_i e_j))_{i,j}\big|
+\]
+on this basis $(e_i)$. For $n\ge1$, an integral ideal of
+index $n$ contains $n\OO$ by the group order of the
+quotient. The subgroups of $\OO/n\OO$ of index $n$
+stable under multiplication by each $e_i$ therefore
+count these ideals without duplication. All these
+procedures for $D$ and the ideal counts from an input
+$f$ are primitive recursive. They use rational matrices
+and determinants, bounded coset and subset enumeration
+and the preceding bounded triangular search. No
+approximation to a conjugate is used by the procedures.
+
+
+\subsection{Ideals and orders}
+
+Every nonzero ideal contains a nonzero integer, by taking
+a nonzero element and using the constant term of its
+minimal polynomial. Hence it is a full lattice and has
+finite index. A nonzero prime is maximal, since a finite
+domain is a field by the injectivity of multiplication
+by nonzero elements. All ideals above a nonzero ideal
+can be listed by using its finite quotient. We will use
+fractional ideals, obtained by scaling integral ones by
+inverse positive integers, and write $N I$ for their
+absolute norms, the indices corrected by the $d$th
+power of the scaling. The index of a principal ideal
+$(x)$ is $|N_{K/\Q} x|$ in this convention.
+
+For clarity we prove the factorization rules. For a
+nonzero ideal $I$ put
+\[
+       I^{-1}=\{x\in K:xI\subseteq\OO\}.
+\]
+This is a fractional ideal, computed by intersecting the
+lattices $a^{-1}\OO$ on a basis $a$ of $I$. Any
+nonzero integral ideal contains a product of nonzero
+prime ideals. Indeed if it is proper and not prime,
+two strictly larger ideals $I+(x),I+(y)$ with
+$xy\in I$, $x,y\notin I$, have product in $I$.
+Induct on the index, with empty product for $\OO$.
+For a nonzero prime $P$ take $0\ne a\in P$ and a
+shortest product contained in $(a)$. Some factor is
+$P$ since the product lies in $P$. The product of
+the other factors contains a $b$ outside $(a)$. Thus
+$b/a\in P^{-1}\setminus\OO$. The ideal $PP^{-1}$
+contains $P$ and is integral. If it were $P$, the
+element $b/a$ would preserve $P$, contradicting the
+integer matrix argument of \S\ref{fi:codes}. Hence
+$PP^{-1}=\OO$. For any nonzero $I\subseteq P$ the
+same argument gives $I\subsetneq IP^{-1}\subseteq\OO$,
+so induction on index factors $I$, now with equality.
+Primality and cancellation give uniqueness. This also
+proves $II^{-1}=\OO$ for all nonzero fractional ideals,
+since any inverse under multiplication is the given
+set of multipliers.
+
+There are $x\in I$, $y\in I^{-1}$ with $xy\equiv1\bmod P$,
+since a sum of such products gives $1$ and a nonzero
+residue can be rescaled. Then multiplication by $x$
+and $y$ gives inverse maps
+$\OO/P\rightleftarrows I/PI$. This proves multiplicativity
+of norm by the index formula. We use $\operatorname{ord}_P$
+for the exponent in an ideal factorization, also for
+that of an element by its principal ideal, assigning
+$+\infty$ to zero. Inclusion of ideals is reverse order
+on their exponents by invertibility. Sum and intersection
+give minimum and maximum. Powers of distinct prime
+ideals are comaximal by the minimum rule. The Chinese
+remainder isomorphism for their product follows by writing $1$ as the sum of elements
+of comaximal ideals and adjoining one modulus at a time.
+It holds on fractional ideals as well, by using the same
+multipliers for the residue choices.
+
+The ring of elements of nonnegative order at $P$ is
+the localization at $P$. Indeed take a denominator from
+$(\OO+x\OO)^{-1}$ outside $P$. There is an element of
+order one, by taking any element of $P\setminus P^2$.
+Fix one, called a uniformizer. Every nonzero element
+of the local ring is a power of this uniformizer times
+a unit, and the order of a sum is at least the minimum.
+The quotients modulo successive powers are unchanged
+by localization, since denominators prime to $P$ are
+invertible in them.
+
+\subsection{Places and completions}\label{fi:places}
+
+For a finite place $v$ of $k$ with prime ideal
+$\mathfrak p$ and uniformizer $\pi$, form its complete
+integer ring by compatible residues modulo $\mathfrak p^j$
+for all $j\ge1$. These are tables of numbers. With fixed
+representatives for the residue field, taking zero
+to represent zero, one has unique digits in powers of $\pi$ by successive subtraction and
+division. A nonzero list has a first nonzero digit.
+The list after removing its initial zeros is a unit
+by inversion in the finite quotients. Thus inverting
+$\pi$ gives a field $k_v$, with order extending that
+on $k$, which is dense. A Cauchy sequence converges
+by eventual constancy at every precision, after clearing
+a common denominator supplied by the Cauchy bound.
+The integer ring is compact by the finitely branching
+tree argument. All assertions about a given list of
+such elements can use residue tests for equality,
+order and convergence. In calculations with a
+variable number of given elements, determinants,
+polynomial evaluations and row operations need just
+the residue data and ordinary number tests of
+vanishing. For example, compute elimination
+coefficients as ratios of minors on the specified
+pivot sets. The ranks and pivot sets use the
+nonvanishing table of the original minors.
+
+Let $K/k$ have degree $n$, and let $w$ range over the
+primes $\mathfrak P$ above $v$. Write $e_w$ for the
+exponent in $\mathfrak p\OO_K$ and $f_w$ for the
+residue degree over $\OO_k/\mathfrak p$. Localize
+$\OO_K$ by the denominators of $k$ prime to
+$\mathfrak p$. This is a free lattice of rank $n$
+over $(\OO_k)_{\mathfrak p}$. In fact its finite
+generator matrix in a $k$-basis can be rescaled to
+integral entries there. A nonzero entry of minimum
+order divides every entry, allowing row and column
+clearing. Continue on the smaller matrix. The
+lattice spans by clearing ordinary integer denominators.
+Its quotient modulo $\mathfrak p^j$ is the product
+of the quotients of $\OO_K$ modulo $\mathfrak P^{je_w}$.
+Here no factor is lost in localization, by the
+Chinese remainder calculation. This proves
+\[
+                \sum_{w\mid v}e_w f_w=n
+\]
+by cardinality at $j=1$, in particular there is a
+prime above $v$. Passing to compatible lists and
+then inverting $\pi$ gives
+\begin{equation}\label{fi:completion}
+  K\otimes_k k_v=\prod_{w\mid v} K_w,\qquad
+                        [K_w:k_v]=e_w f_w .
+\end{equation}
+Indeed the complete lattice is free in the original
+basis, with its multiplication constants. Each factor
+of its product decomposition is a direct summand
+generated by projecting this basis. The same pivot
+argument over the complete integer ring, or its
+matrix of projected columns, proves freeness, with
+rank given by reduction modulo $\pi$. The integer
+rings in the factors have exactly the residue lists
+already described, since the powers $je_w$ are
+cofinal. The tensor identity just records scalar
+extension of the multiplication table.
+
+Trace and norm are sum and product of the local
+traces and norms by \eqref{fi:completion}. The local
+norm has order $f_w\operatorname{ord}_w x$ at $v$,
+first for an integral nonzero $x$ by computing the
+index of multiplication both by the determinant
+and the residue filtration, then by division.
+This proves
+\[
+ \operatorname{ord}_v N_{K/k}x
+       =\sum_{w\mid v} f_w\operatorname{ord}_w x .
+\]
+We accordingly use $N_{K/k}\mathfrak P=\mathfrak p^{f_w}$
+multiplicatively on fractional ideals. These norms
+compose, since residue degrees multiply in towers.
+The same is true of ramification indices by extension
+of ideals. Only finitely many rational primes can ramify.
+If one exponent over $p$ exceeds one, $\OO_K/p\OO_K$
+has a nonzero nilpotent, by the product decomposition.
+Its product with any element acts nilpotently, with
+trace zero by a basis respecting the kernels of the
+powers. The reduced trace pairing is therefore
+singular and $p\mid D$. The tower rule gives the
+corresponding finite exceptional list for relative
+extensions.
+
+At infinity take the real embeddings and one from
+each complex conjugate pair. Extension of scalars
+there also decomposes into the indicated fields by
+factoring the primitive equation into distinct
+linear and real quadratic factors. Local degrees
+over $\R$ are $n_v=1$ or $2$. Above a real $v$ the
+$n$ extensions of its embedding form singles and
+conjugate pairs of sizes one and two. Above a complex
+$v$ fix one orientation of the embedding. Each of its
+$n$ extensions then gives a different complex place of
+relative degree one. Thus $\sum_{w\mid v}n_w=n n_v$
+also at infinity. For absolute values at all places use the ordinary archimedean modulus
+and, at $w$ over $p$,
+\[
+ |x|_w=p^{-\operatorname{ord}_w x/e(w/p)},\qquad
+ n_w=e(w/p)f(w/p).
+\]
+The absolute values agree on restriction. With
+$d=[K:\Q]$, the weights $n_w/d$ over any rational
+place add to one, and those above any intermediate
+place add to its weight in that field. For any
+nonzero $x\in K$,
+\begin{equation}\label{fi:product}
+               \sum_w \frac{n_w}{d}\log |x|_w=0
+\end{equation}
+by the two evaluations of the absolute value of its
+rational norm. Only finitely many terms are nonzero,
+with an exceptional list obtained by clearing
+denominators and factoring ideals.
+
+We will need simultaneous approximation at finitely
+many places. At the finite places use density and
+clear a common integer denominator to obtain ordinary
+congruences at prime powers. After solving these for
+$z\in\OO_K$, vary the solution as $(z+a)/b$, with
+$a$ in the product ideal and positive rational
+integer $b$ congruent to $1$ at those prime powers.
+There are arbitrarily large such $b$. At the
+archimedean coordinates the product ideal has a
+bounded fundamental parallelepiped. Indeed a
+$\Z$-basis gives a nonsingular real matrix there by
+the embedding determinant, and rounding the inverse
+coordinates suffices. Division by $b$ now permits
+any desired accuracy, also after returning to the
+original denominator. This proves weak approximation,
+including all strict sign choices.
+
+
+\subsection{Frobenius and restriction}\label{fi:frob}
+
+For a finite Galois extension $K/k$ the group acts
+transitively on the primes over $v$. Otherwise take
+an integral element zero modulo one orbit and one
+modulo another by the Chinese remainder rule. Its
+relative norm would reduce to both zero and one
+at $v$. The indices $e,f$ are constant over $v$.
+The stabilizer $\Delta$ of $w$ therefore has order
+$ef$ and acts on $K_w$ by its action on residues at
+all levels. This action is faithful since its
+restriction to the embedded field $K$ is the
+given action, and $K\to K_w$ is injective. Its fixed field is $k_v$.
+Indeed distinct field maps are linearly independent
+over the target. From a shortest nontrivial relation,
+evaluate at $xy$ and subtract the original relation
+at $x$ times one of the maps at $y$. Choosing $y$
+to distinguish two maps gives a shorter relation.
+Thus $ef$ maps require dimension at least $ef$
+over a field which they fix. More concretely, on
+a $k_v$-basis the matrix of the $ef$ maps has
+independent rows by that argument. For an invariant
+element $z$, write its coordinates in this basis,
+and do the same for $1$. The first coordinate
+column minus $z$ times the second is killed by the
+matrix, so $z\in k_v$. Diagonalizing multiplication
+by the same matrix identifies local norm with the
+product over $\Delta$. For this proof one may take
+basis elements from $K$ by projection in
+\eqref{fi:completion}. The independence argument
+then uses just their finite matrix, with a shorter
+relation tested on the same spanning list.
+
+We recall the finite field facts used to reduce
+the action. A finite subgroup of the multiplicative
+group of a field is cyclic. For every prime power
+in the exponent choose an element of that exact
+prime-power order by taking a power of a suitable
+element. The product has order the exponent.
+The root bound for $X^a-1$ then gives equality of
+the order and the exponent. A field of order $Q^f$
+over one of order $Q$ is the splitting field of
+$X^{Q^f}-X$ by the group order and separability.
+The map $x\mapsto x^Q$ fixes the smaller field and
+has order $f$ by the same root bound. Its powers
+exhaust all embeddings over the smaller field, by
+considering a multiplicative generator. To obtain
+a common field for these calculations one can
+factor $X^{p^l}-X$ and adjoin roots by irreducible
+factors until it splits. Factoring over a given
+finite field tests finite lists. Each adjunction
+increases the number of roots, and the roots are
+a field by the power identities. A field of degree
+dividing $l$ embeds into this field since the
+minimal equation of a generator divides
+$X^{p^l}-X$. Take a common multiple of all degrees
+in a calculation. If a single $\overline{\F}_p$
+is needed for all degrees, take fields of degrees
+$j!$ with successively chosen embeddings. This is
+number recursion on finite tables. The union is
+algebraically closed since a splitting field of
+any one polynomial by finite adjunction is finite
+and embeds at a later stage, with its embedding
+on the given subfield adjustable by a Frobenius
+power.
+
+The reduction of $\Delta$ onto the residue
+automorphisms is surjective. Lift the monic degree
+$f$ polynomial of a residue generator to the
+integer ring of $k_v$. Each of its $f$ distinct
+residue roots in the larger field lifts uniquely to
+a root in the integer ring of $K_w$. Indeed, at
+precision $j$ add a digit times the $j$th power
+of the uniformizer of $w$. The next congruence
+is linear in that digit with the derivative a
+unit. Induction on the precision gives all lists.
+For any lifted root the first $f$ powers starting
+with $1$ are independent over $k_v$ by reducing a
+putative relation after scaling its coefficients
+to minimum order zero. The polynomial of its
+$\Delta$-orbit has coefficients fixed by $\Delta$,
+so has degree at least $f$. The orbit therefore
+has size $f$ and gives all residue conjugates.
+The kernel, inertia, has order $e$. In particular
+off ramification there is a unique element of
+$\Delta$ acting as $x\mapsto x^{N\mathfrak p}$
+on the residue field. This is arithmetic Frobenius.
+It conjugates on changing the prime and restricts
+to the corresponding Frobenius in a Galois
+subextension over the same base. For an intermediate
+base with residue degree $l$ the new Frobenius at
+the same upper prime is its $l$th power, by the
+residue action and uniqueness. At infinity the
+stabilizer of $w$ over $v$ consists of the elements
+taking the chosen embedding to itself or its conjugate.
+Conjugation is possible only when the base embedding
+is real or it leaves the embedding unchanged. By
+the extension count the stabilizer has order
+$[K_w:k_v]=n_w/n_v$.
+
+In particular take $k=\Q$, $G=\operatorname{Gal}(K/\Q)$
+and $p$ unramified. The homomorphisms
+$\OO_K\to\overline{\F}_p$ preserving the unit are
+reductions followed by residue embeddings. They
+are a free transitive right $G$-set under
+composition, by transitivity on primes and the
+inertia calculation. Fix a reduction $\tau$ and
+write $\tau(\sigma z)=\tau(z)^p$. Over the prime
+of $\tau$ there are $[K_w:\Q_p]$ reductions. The
+Frobenius for $\tau x$ is $x^{-1}\sigma x$. For a
+subgroup $U\le G$, restriction to $K^U$ identifies
+the reductions there with $xU\in G/U$. Indeed they
+extend by choosing an upper prime and extending
+the finite residue embedding, and the fibers are
+the $U$-orbits by the relative calculation.
+The $p$-power map acts on these cosets by left
+multiplication by $\sigma$. Its cycles correspond
+to primes of $K^U$ over $p$, their lengths being
+the residue degrees. On a cycle of length $l$
+through $xU$, the relative Frobenius in $U$ at
+the prime of $\tau x$ is $x^{-1}\sigma^l x$.
+This also gives the criterion for complete
+splitting in $K$ by taking $U=\{1\}$.
+
+\subsection{Ideal classes and units}\label{fi:units}
+
+Put $l=r_1+r_2$ for the number of infinite places
+and embed $K$ in $\R^{r_1}\times\C^{r_2}$. With
+ordinary Lebesgue volume the image of a fractional
+ideal $I$ has covolume $2^{-r_2}\sqrt D\,N I$.
+Indeed replacing the two conjugate rows of each
+complex pair by real and imaginary parts gives
+a factor $1/2$ in absolute determinant. The
+absolute square of the embedding determinant
+on an integral basis is $D$. Apply the index formula
+to change lattices. The trace dual of $I$ is
+$\OO^\# I^{-1}$ since $\operatorname{Tr}(xI)\subseteq
+\Z$ is equivalent to $xI\subseteq\OO^\#$. In
+particular $N(\OO^\#)=1/D$ by the inverse trace
+matrix.
+
+An open symmetric rectangular box about zero of
+volume greater than $2^d$ times a lattice covolume
+contains a nonzero lattice point. In fact translate
+the parts of the half-sized box lying in the
+different lattice cells back to one fundamental
+parallelepiped. Their volumes sum to more than
+that of the cell, so two overlap, and the
+difference of the two points of the half-sized
+box works. Only a bounded set of translates can
+occur by applying the inverse basis matrix. All
+volume comparisons can be made using finite grids
+with error tending to zero. The boundaries lie in
+finitely many hyperplanes in a bounded region,
+each accounted for by solving for one coordinate
+with nonzero coefficient, as in \S\ref{fo:calculus}.
+
+Choose $C\ge2$ with $C^d>2^{-r_2}\sqrt D$.
+Taking coordinate bounds $C(N I)^{1/d}$ in the
+real coordinates of this space gives $0\ne x\in I$
+with $|N_{K/\Q}x|\le (\sqrt2 C)^d N I$. Thus
+$(x)I^{-1}$ is integral of bounded norm independent
+of $I$. The class group of fractional ideals
+modulo principal ideals is finite by the bounded
+lists of integral ideals. Equivalence among these
+lists is a number test by quantifying over nonzero
+elements of $K$. One may choose representatives,
+the multiplication table and the witnessing
+principal elements at once by number choice.
+
+For $u\in\OO^\times$ put
+$\lambda(u)=(\log|u|_v)_{v\mid\infty}$. A nonzero
+integer of $K$ is a unit exactly when its absolute
+norm is one, so the image lies in
+\[
+                       U=\{t:\sum_v n_v t_v=0\}.
+\]
+Bounded regions of logarithms give bounded
+embedding coordinates, hence only finitely many
+integers of $K$. In particular the kernel of
+$\lambda$ is finite and consists exactly of
+the roots of unity, and its image is discrete.
+For any $t\in U$ use the preceding box argument
+in $\OO$ with each real coordinate at $v$ bounded
+by $Ce^{t_v}$. Its volume is unchanged. The resulting
+nonzero $x$ has
+\[
+ 0\le\log|N_{K/\Q}x|\le d\log(\sqrt2 C),\qquad
+ \log |x|_v-t_v\le\log(\sqrt2 C).
+\]
+The weighted sum gives a uniform lower bound
+for every difference. There are only finitely
+many possible ideals $(x)$. Fix a generator
+for every principal ideal on this bounded list
+and divide by the appropriate generator. This
+finds a unit $u$ with $\lambda(u)$ within a
+fixed distance of $t$.
+
+A maximal independent list of unit logarithms
+can be chosen by the arithmetic determinant
+tests over finite number lists of units. It
+spans $U$, since otherwise multiples of a
+perpendicular vector in $U$ contradict the
+distance bound. Subtracting integer combinations
+of this list brings every unit logarithm into
+a bounded parallelepiped and hence into a
+finite list of residual values. Thus the
+generated lattice has finite index $a$ in
+the logarithm group. In the coordinates of the
+list the latter is between $\Z^{l-1}$ and
+$a^{-1}\Z^{l-1}$ by the finite quotient order.
+The triangular basis calculation gives an
+actual lattice basis of unit logarithms. Choose
+unit lifts of that basis. Together with the
+kernel these give the complete unit group,
+including when $l=1$. All finite lists here
+are obtained by number tests on field elements
+and on their given real tables. The logarithms,
+parallelepipeds and matrix inverses for any
+supplied sequence of fields consequently have
+simultaneous arithmetic names.
+

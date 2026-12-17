@@ -1,0 +1,346 @@
+\paragraph{The controller.}
+We finish the arithmetic verification of
+\cite[\S F1.7]{PA}, especially the order of quantifiers
+in (F.10)--(F.11). Choose an integer $c$ exceeding all
+the basic overhead exponents below, including fixed sums
+of those exponents. Take $K>100c$ sufficiently large
+for compression, then $A_*>10c$ sufficiently large.
+For the original elementary factors take universal signed
+word computations on $128h$-bit words with $h^2$ program
+bits among the $P$ pins. At step cap
+$L_{\rm fac}=\lfloor V/h^{c_1}\rfloor$ their bitonic
+trace checks fit size $V$ for an absolute sufficiently
+large $c_1<c$, since the work per row, including reads
+of the interpretation data, is polynomial in $h$.
+Provision $V^4$ addressable words, implemented by the
+access trace, and reject illegal addresses and instructions.
+The tasks needed below fit this address bound with separate
+working ranges. We can now apply acceleration before
+choosing any program bits.
+
+Choose a negative power of two $\sigma$ with
+\[
+   \lambda=\sigma e<E/100,\quad 2\lambda<d_*E/4,\quad
+   p_w=16\lambda/T,\quad 2p+p_w<P .
+\]
+Use the respective bounds
+\[
+     D=e h^{-K+c},\qquad B=e h^{-K+10c},\qquad
+                                  m=e h^{-K+20c}
+\]
+for advice, auxiliary bits and controller steps.
+The lengths and their per-factor quotients are eventually
+divisible by $H$ and $Q_0$. For each $h^2$-bit program
+$u$ and each binary selector $d$ of length at most $m$,
+run $u$ deterministically on $(Y,u,d)$ with public
+parameters and the selector length, with $Y$ of length
+$\le D$ independent of $u$. Reject guesses and overruns.
+Require an accepting output giving the following data.
+\begin{itemize}
+\item An exponent $|j_d|\le100E$ and $B/T$ auxiliary
+bits per factor, including the program of that factor.
+\item An assignment of the rail pairs by intervals of
+$Q_0$ pairs, $p/Q_0$ intervals per factor, the two ends
+together preserving the terminal labels.
+\item A multiple $\ell$ of $Q_0$ between zero and $\lambda$
+and an assignment of $Tp_w$ positions in $Q_0$-bit
+intervals, $p_w/Q_0$ per factor.
+\end{itemize}
+At the last positions use two copies of a string $w$ of
+length $\ell$, each padded with zeros to $\lambda$, then
+zeros elsewhere. Fix unused pins to zero. The order
+inside each field is determined by the router below.
+Weight by $2^{j_d}$ and sum over $d,w$, obtaining $Z(u)$
+on the $E$ rail pairs. Use the accelerator instead of
+the elementary tensor for $\widehat Z(u)$.
+
+For fixed $d,w$ the relabellings are separate permutations
+at the two terminals, preserving rank. The weight costs
+at most $100E$ bits of divisibility, absolute precision
+or denominator exponent. There are fewer than
+$2^{m+1+\lambda}$ such terms. Thus
+$Z(u)-\widehat Z(u)$ differs at level $100E$ from a
+dyadic matrix $C$ satisfying
+\[
+     2\log\rank C\le (2-d_*/2)E,\qquad
+                 \text{denominator exponent}\le e h^{O(1)}.
+\]
+Indeed summation costs at most $2(m+1+\lambda)$ in twice
+the log rank, using $m=o(E)$, and at most $m+1+\lambda$
+bits in absolute precision. This is (F.10) for every $u$.
+
+\paragraph{Routing and the last compression.}
+To match arbitrary equally large sets of selected inputs
+and outputs among $n$ positions use a bounded union of
+perfect matchings meeting all opposite subsets of size
+$\lceil n/8\rceil$. With $d$ independent matchings the
+failure probability is at most $4^n(7/8)^{dn/8}<1$
+for fixed large $d$. Match greedily. Fewer than
+$\lceil n/8\rceil$ selections remain per side. Compact
+these into $n/2$ ports on each side as above, recurse
+and reverse the output compaction. For powers of two
+the order-one case ends this construction, with linear
+size and planning time by geometric summation. Use fixed
+scan orders and fix all unused signals.
+
+For $n=pT$ pairs or $p_wT$ singles split by successive
+bits of the destination factor. For each half make a
+copy and rank its selected intervals consecutively in
+bundle order, breaking ties by position. Within each
+bundle route those intervals to their ranks modulo $U_0$.
+The residues are distinct there. Complete by filling holes
+in order and use the binary switches above. At each
+interval position exactly half the bundles are selected
+for that half, since the output size is a whole number
+of bundles. Use the same matching topology across bundles
+at every position, with the appropriate settings. Mask
+unselected copies. The planned order is computable from
+interval labels alone.
+
+Broadcast each setting from one designated bit per
+interval with zeros elsewhere, by doubling using binary
+translations and OR. Within a bundle use translations
+on the interval number. Treat both ends of each rail
+identically. Finally transpose $H$ factor rows of $H$
+bits at each bundle position, exchanging corresponding
+row and lane bits successively. A receiver selects its
+original position when the two bits agree and the
+translated partner otherwise. Thus there is a replicated
+graph of size $n\operatorname{polylog}h$ with
+$(n/Q_0)\operatorname{polylog}h$ controls. The per-split
+factor is $O((1+\log U_0)\log H)$ and there are
+$\log T=(\log h)^4$ splits. Planning and base description
+require $(n/H)h^{O(1)}$ basic work.
+
+Combine the routers and accelerator. Use the four-leg
+table $\delta_{a,x}\delta_{b,y}$ at each rail position to
+keep both ends on a common base without equating them.
+For the first $\lambda$ shared positions use activity
+controls by interval, summing an active bit internally
+and pinning an inactive bit to zero. Copy each to its
+position shifted by $\lambda$ and zero-fill the rest.
+Thus the sum over $w$ is \emph{inside} the graph.
+Expose auxiliary and setting pins and router controls,
+with the nondesignated positions of sparse controls
+locally pinned. Include the transpose masks as lane
+tables. This gives a single graph block $A_0$ with
+bounds
+\[
+      S=H\lceil e h^{2\epsilon}/H\rceil,\qquad s=S/H
+\]
+on size and base size. In particular $s\ge V^{.9}$ and
+$S\le V^{1.2}$. If $\theta$ denotes the accelerator
+descriptor, use the exterior linear maps
+\[
+ (\mathcal L_{u,j_0}A_0)(r)=
+     \sum_{\substack{d,\theta\ {\rm valid}\\
+                      j_d+j(\theta)=j_0}}
+                        A_0(r,b_{u,d,\theta})
+\]
+at rail inputs $r$. Here $b_{u,d,\theta}$ denotes the
+prescribed nonrail pins. With $|j_0|\le V^4$ the sum
+weighted by $2^{j_0}$ is $\widehat Z(u)$. Prescribing the
+same pins by different pairs still counts them separately.
+
+Take $Y$ to contain the base description, router advice,
+control locations and orders, descriptor circuits and
+compression advice including the dictionary. The length
+is $s h^{O(1)}+V^{o(1)}\le D$, independently of $u$.
+Checking a pair, simulating the controller, checking
+outputs and generating the ordered pin data takes
+$m h^{O(1)}$ steps. Report only designated control bits.
+Compress with
+\[
+   N=\lceil\log(256 C_S S/\lambda)\rceil,\qquad
+   X_*=2^{-N}C_SS,\qquad z=20E .
+\]
+Then $1\le N\le a\log h$ since $2\epsilon<a$,
+$\lambda/512<X_*\le\lambda/256$, and $z=O_\sigma(X_*)$.
+Each exterior sum has log count at most
+$m+1+V^{o(1)}=o(X_*)$. Retain $-30E\le j'<20E$
+and denote the result by $F(u)$. The upper tail is
+divisible by $2^{20E}$ and the lower has absolute sum
+at most $2^{-30E+X_*+o(X_*)}\le2^{-21E}$ by the path
+bound. This proves (F.11) for all $u$,
+\[
+       F(u)-\widehat Z(u)\in
+       2^{20E}\Z+[-2^{-19E},2^{-19E}]
+                              \qquad\text{entrywise}.
+\]
+
+\paragraph{Verification of the exterior sum.}
+At a compressed setting $v=(j_0,\xi,\tau_1)$ the main
+tasks give an unweighted network $N'_v$ with exponent
+$j'_v$. To apply $\mathcal L_{u,j_0}$ to it, use a
+separate trace of power-of-two length $m h^{O(1)}$
+with one access per row. Prescribe row ranges for
+initializing $(Y,u,j_0)$ and parameters, guessing $d,\theta$
+canonically, computation and final output reads one bit
+per row. Use the time and sorted checks above with forced
+padding, accepting state and positive sign. This gives one
+trace per valid pair.
+
+Use aligned tiles of $t'=2^{\lfloor .4h\rfloor}$ rows.
+Check time neighbors across adjacent tiles and exchange
+ordered inputs whenever a bitonic layer pairs two tiles.
+Indeed the exchanged bit is above the within-tile bits,
+so each row has a partner at the same relative index.
+Check outgoing copies at their source and each local
+result from both inputs. Exchange sorted boundary records
+for the final check. The $O(h^2)$ layers use $t'h^{O(1)}$
+work and incident bits per tile, with partners computable
+from the tile index. Constants and instructions for the
+initialization rows cost $D h^{O(1)}$ bits in all.
+Deliver trailing output bits once, checking at the sender.
+Splitting at both interval and tile boundaries gives at
+most the sum of their piece counts. Dense outputs can
+therefore be delivered by intervals so split and designated
+control bits separately. Both ends of each rail interval
+still go to one main task.
+
+The public string $v$ fits $D$ bits. Generating and
+checking the complete plan uses $D h^{O(1)}$ bits and
+steps, since there are at most $V^{.7}$ tiles,
+$4S/Q_0$ dense intervals and
+$(e/Q_0)\operatorname{polylog}h$ controls. Main messages
+counted once have total length
+$X_*+S h^{-.01}<\lambda/128$ as an upper bound.
+Tiles and deliveries add $m h^{O(1)}=o(\lambda)$.
+Thus all messages together cost at most $\lambda/64$.
+The work caps, including the handling of headers and
+incident bits, total at most $S h^{O(1)}$ with each
+at most $V^{.5}$ by the individual bounds
+$H h^{O(1)}$ and $t'h^{O(1)}$. Require these bounds
+before allocation even for plans that later reject.
+
+\paragraph{Executing the plan.}
+Give each task four coordinates, its work cap, rail count,
+incident message length counting both ends, and auxiliary
+description length. Include at least one description unit
+per task, the header and $O(h)$ bits per port. The last
+coordinate totals $D h^{O(1)}$ and every individual
+coordinate is $O(V^{.6})$. Partition each coordinate by
+zero or multiplicative intervals of fixed rational ratio
+$1+\rho>1$. The number of joint bins is $h^{O(1)}$.
+Their endpoints have $O_\rho(h)$ bits, storable in a
+fixed number of words. Assign each bin cyclically in a
+fixed order to the $T$ factors. If $\bar z$ is the mean
+load of a coordinate, each factor's deviation is at most
+$\rho\bar z+V^{.7}$. Within a bin, pair the two lists
+at any two factors. A paired difference is at most $\rho$
+times the smaller value and there is at most one unpaired
+task. Average over the second factor and sum over bins.
+
+Transfer whole rail intervals from factors in excess to
+those in deficit, ending with exactly $p$ pairs each.
+This is possible by divisibility by $Q_0$. Keep the tasks
+in place and send both ends of moved intervals back as
+messages checked against the new factor's pins. Additional
+incident bits per factor are at most
+$2(\rho p+V^{.7})\le\lambda/(16T)$ for small $\rho$.
+The old mean was at most $\lambda/(32T)$, so all incident
+loads are now $\le\lambda/T$. Concatenate messages by
+ordered factor pair including self-pairs, padding by checked
+zeros to multiples of $Q_0$. Thus total length $\ell$ and
+incident length per factor obey
+\[
+     \ell\le\lambda/2+T^2Q_0\le\lambda,\qquad
+             \lambda/T+2TQ_0\le 2\lambda/T<p_w .
+\]
+Send the two copies of each slice of $w$ to the incident
+ports. Fill remaining buckets with forced zeros. There
+is exactly one string $w$ per compatible assignment of
+messages.
+
+Write instructions in the router's computed order.
+Splitting at message and interval boundaries adds at
+most their combined counts. The extra rail transfers
+need $O(P/Q_0)$ ports per factor. The auxiliary description
+at any factor, including the common code and dictionary,
+fits by
+\[
+      (D/T)h^{O(1)}+V^{.8}+(P/Q_0)h^{O(1)}=o(B/T).
+\]
+Its work including gathering data, checking transfers,
+padding, task execution and collecting signs fits by
+\[
+      (S/T)h^{O(1)}+V^{.8}+P h^{O(1)}=o(L_{\rm fac}).
+\]
+Planning, allocation, computing the orders and writing
+the instructions take $D h^{O(1)}+B h^{O(1)}=o(m)$
+controller steps. Here $T^2=o(D)$ and $e/Q_0\le D$.
+The powers in these bounds are basic, since the controller
+processes interval and task records, and the tasks have
+already charged the scans over lanes. In particular a
+factor depending on $K$ in $\log H=K\log h$ does not
+multiply the exponent of $h$. The gaps $h^{9c}$ and
+$h^{10c}$ between the three controller bounds suffice.
+Also $S/T=O(P h^{2\epsilon})$ and $P=V/h^{A_*}$.
+
+Use a controller with a single selector in the first
+branch, $j_d=\ell=0$, legal fixed assignments and factor
+programs testing rail equalities. In the second branch
+accept just the canonical encodings of public settings
+$v$, including $j_0$, with the indicated valid plans.
+Use $j'_v$ for the exponent. The length fits the selector
+bound, and the exponent satisfies the required cutoff.
+Factors reject if any check fails and otherwise multiply
+their task signs. To specify the checks of the initial
+rows containing $u$, copy the $h^2$ read-only bits of
+the controller input. Generating these checks requires no
+execution of the trace they test. Thus one can finish the
+bounded program, pad to $h^2$ bits and then choose $u$
+equal to that description. Copying is within the budget
+for every input, independently of any property of the
+program encoded there.
+
+The old selector $d$ in the side trace is a guess,
+independent of the selector requesting the plan.
+The uniqueness of the trace for a valid pair, the
+unique copies of messages and the original signed task
+multiplicities give exactly
+\[
+  2^{j'_v}\!\sum_{\substack{d,\theta\ {\rm valid}\\
+                             j_d+j(\theta)=j_0}}
+      N'_v(r,b_{u,d,\theta})=
+           2^{j'_v}(\mathcal L_{u,j_0}N'_v)(r)
+\]
+for this selector at rail bits $r$. Summing over the two
+branches gives $Z(u)=I+F(u)$ exactly.
+
+\paragraph{Arithmetic bounds.}
+All advice after the metric and wire choices has finite
+tests. For the probabilistic choices take the first
+successful list by bounded enumeration, outside the
+timed programs. Rational powers in lengths, ceilings
+and tests can be compared by integer powers. The
+inequalities $(\log h)^C=o(h^\beta)$ for rational
+$\beta>0$ and $T^C h^B=V^{o(1)}$ have moduli by the
+exponential series. The estimates uniform over heights
+use $g\ge(\log h)^2$ and fixed positive exponents.
+The sums over rounds and layers above are geometric
+bounds or a fixed term bound times a specified count.
+In particular we do not iterate an assertion with a
+fresh unspecified eventual threshold at every layer.
+
+For fixed $h$ and the finite data, all lists can be
+padded to the stated caps, including the guesses of
+rejected computations. The programs are bounded traces,
+and circuit evaluation, the complete finite sums of
+assignments and the ranks of the resulting rational
+matrices admit primitive recursive bounds. To see this
+also for the dictionaries, bound the tree size, field
+widths and digit levels as above, and enumerate all
+assignments at each node from the leaves up. A node
+before digit extraction has absolute value at most the
+number of assignments of its summed bits. An inductive
+assertion at a given step may range over all the bounded
+strings of that step, with the tables already constructed.
+Use induction on positions and layers in these bounded
+tests. Spectral estimates for a term set aside are
+applied directly on the one given line and imply a
+rational matrix rank bound. No new spectral decision is
+made in the calculation. This proves the assertions
+with $h$ free in $\T$.
+
+Finally use $I=(Z(u)-\widehat Z(u))+(\widehat Z(u)-F(u))$.

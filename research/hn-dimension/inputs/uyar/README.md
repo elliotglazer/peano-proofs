@@ -1,0 +1,10 @@
+# Integer certificates and verification programs
+
+Ali Uyar produced these two arrays of integer coefficients and both upstream checkers for [Unit-Distance Avoidance in Three-Space](https://aliuyar.dev/math/chromatic-number-r3-at-least-10/). The [source directory](https://github.com/aliuyar1234/verified-math-bounds/tree/446dcfe64dc98fa6cf2015844a116bbc12b0162e/175-chromatic-number-r3) is fixed at revision `446dcfe64dc98fa6cf2015844a116bbc12b0162e`. The four files and the [copyright and MIT notice](LICENSE-CODE) are unchanged. The [upstream notice](https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/175-chromatic-number-r3/README.md) identifies code as MIT licensed and the manuscript and notes as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No manuscript or narrative notes from the upstream work are reproduced here.
+
+* [Six shells](harmonics.json) supply the finite parameters for the dimension-only corollary. The [case-specific proof](../../editor/six/SIX.md) gives the conversion to estimates. The [project checker](../../editor/six/verify_six.py) checks the required inequalities.
+* [Eighteen shells](record.json) supply different finite parameters for the separate nine-colour argument. The [explanation](../../editor/nine/BASE.md) connects the base comparison to the integer tests, and the [supplementary calculation](../../editor/nine/check_nine.py) checks the extension.
+* [First implementation](harmonic_check.py) and [second implementation](independent.py) are by the same author. They provide two arithmetic checks of the common data. The two implementations do not constitute two mathematical reviews.
+
+R32 adds local inputs to the earlier guides, which described obtaining them from the pinned source. The [release command](../../../../scripts/check_dimension.py) compares both the input hashes and the complete saved outputs. Its negative tests deliberately change certificates and comparison parameters. The checking programs execute as unverified Python code. The ledger specifies which assertions require each calculation.
+

@@ -1,0 +1,344 @@
+\section{Regressive colorings and arithmetic cutoffs}\label{fu:logic}
+
+Write $[N]=\{1,\ldots,N\}$. Put $R_k(s)$ equal to the least $N$
+with the following property, for $k\ge2$. Whenever
+$c:\binom{[N]}k\longrightarrow\N$ satisfies
+$0\le c(X)<\min X$, there is an $s$-element set $H\subset[N]$
+such that
+\[
+       X,Y\in\binom Hk,\quad \min X=\min Y
+                 \quad\Longrightarrow\quad c(X)=c(Y).
+\]
+These are the regressive Ramsey numbers, in the convention of
+positive vertices and colors starting at zero. We use the property
+only at a fixed arity. We give a proof of its availability at
+the end of this section.
+
+\subsection{The arithmetic to be read on a finite list}
+
+Here are precise size conventions for this section. Use numbers
+starting at zero. The basic vocabulary consists of the constants
+$0,1$, addition, multiplication, truncated subtraction, $x\mapsto
+2^x$, equality and strict order. Use ordinary arithmetic with these
+operations, including the defining equations for exponentiation
+and subtraction and number induction. A bounded quantifier has
+the form $\forall u<v$ or $\exists u<v$ with a term bound not
+involving $u$. It is permitted to have arbitrary formulas within
+bounded quantifiers.
+
+A line has \emph{rank} at most $r$ if each branch of its formula
+uses at most $r$ unbounded quantifiers. Term depth, bounded
+quantifiers and Boolean operations do not increase this rank.
+We use $\neg,\to$ as basic connectives, and allow the other
+binary Boolean connectives. Use only $B$ variable names, where
+$B\ge16$. We ask that a line's expression tree, including terms,
+have height at most $B$ with leaves of height zero. We use ordinary
+first-order proof, allowing formulas with free number variables.
+For definiteness take propositional tautologies, universal
+instantiation, the axiom
+\[
+   \forall x(A\to C)\ \longrightarrow\ (A\to\forall xC),
+                       \qquad x\notin{\rm FV}(A),
+\]
+equality and substitution, bounded quantifier definitions, the
+number axioms and induction. Use implication elimination and
+universal generalization. The existential versions follow by
+negation or may be used directly. Capture-free renaming of variables
+is allowed. Free variables in a line are read universally. In basic
+number axioms one may, for example, take the universal axioms for
+discrete nonnegative ordered arithmetic in these operations, or
+the usual successor and recursion axioms together with the defining
+order and predecessor axioms. We verify the latter below. When
+counting height, a bounded quantifier has the bounding term and
+the formula as its two subtrees.
+
+\begin{theorem}\label{fu:reflection}
+Let $1\le r\le B$, and use a proof in the preceding arithmetic in
+which every line has rank at most $r$, with the variable and
+height bounds $B$. Suppose its conclusion is
+$\exists z\,P(\bar x,z)$ with a bounded formula $P$, possibly
+including parameters $\bar x$ as free variables. Put
+\[
+       s(B,n)=2^{64B}+n+20B+100.
+\]
+For every $0\le x_j\le n$ there is a witness
+\[
+                    z\le R_{r+2}(s(B,n)).
+\]
+The implication from the finite coloring property at a proposed
+$N$ to a witness at most $N$ has a proof in PA, including for
+numerical proof codes with the displayed bounds. The number of
+lines is unrestricted.
+\end{theorem}
+
+A bounded terminal formula can, in particular, test every
+assignment to an exterior and all internal bits of a cube of
+dimension supplied by the putative witness. Its bounded
+quantifiers will be read literally, even for bounds much larger
+than $N$.
+
+\subsection{Recording an arithmetic question}
+
+For a list of $r+1$ positive integers $y_1<\cdots<y_{r+1}$,
+read the first unbounded quantifier on each branch as ranging over
+$[0,y_1)$, the second over $[0,y_2)$, and so on. For one extra
+test we allow a simultaneous universal closure over all free
+variables at the head of a formula, consuming just one slot. It
+ranges over all assignments with every entry in $[0,y_1)$. All
+other unbounded quantifiers in this test use the remaining slots.
+Ordinary truth tables, arithmetic operations and bounded
+quantifiers are literal for these tests. The levels assigned to
+two subtrees start at the same slot. Unused terminal slots may be
+ignored.
+
+For each formula under consideration include also this closure.
+The number of formulas and closures is at most
+\[
+                        C=2^{\,2^{2B+4}} .
+\]
+Indeed use a padded binary tree of height $B$ and at most $8B+32$
+node symbols (including variables, quantifier choices with their
+bound-variable index, and padding). Double the count for the
+closure test. The same bound holds if one discards the trees
+that fail the grammatical tests. The truth bits of all these
+tests, on all assignments to the $B$ variables from $[0,m)$,
+thus fit into $Cm^B$ bits for $m\ge1$. No simultaneous bound
+on the lengths of the calculations giving those bits is needed.
+They are finite. For example evaluating all terms on inputs
+below $v\ge2$ costs, in value, at most $B+1$ iterations of
+$u\mapsto 2^{2u}$ starting at $v$. Applying this estimate along
+the at most $B$ nested bounded quantifiers, starting beyond
+the largest input and cutoff, bounds all assignments in the
+evaluation by a finite iteration of the same function.
+Enumeration and evaluation on finite trees with these bounds
+are number calculations in PA.
+
+For $x\ge1$ set $h(x)=\lfloor x^{1/4}\rfloor$. Let $m(x)$ be the
+largest positive $m$ with $2^{Cm^B}\le h(x)$, or zero if there
+is none. On a tuple $(x,y_1,\ldots,y_{r+1})$ of increasing positive
+integers let the last part of its color be the list of these
+truth bits at $m=m(x)$, regarded as a number in $[0,h(x))$. Use
+zero in case $m(x)=0$.
+
+We place two small additional coordinates in the color. For
+a positive integer $u$ put $\ell(u)=\lfloor\log_2 u\rfloor$.
+For nonnegative integers $v,w$, write $D_x(v,w)$ for the
+largest bit position at which $v,w$ differ, truncated above at
+$h(x)$, using $h(x)+1$ in case of equality. Positions start at
+zero. The additional coordinates are
+\[
+          D_x(y_1,y_2),\qquad D_x(\ell(y_1),\ell(y_2)).
+\]
+For $h(x)\ge4$ use mixed radix ordering of the three coordinates,
+beginning at zero. The number of possible values is at most
+$h(x)(h(x)+2)^2\le h(x)^4\le x$. For $h(x)<4$ give the tuple
+color zero. This is a regressive coloring. The small coordinates
+will make the list of bits long enough at a later minimum.
+
+\begin{lemma}\label{fu:spacing}
+Let $H$ be a set with the required constancy for this coloring.
+For three consecutive members $x<y<z$ of $H$ with
+$x\ge2^{64B}$, provided at least $r+3$ elements of $H$ follow
+$z$, one has
+\[
+      z\ge 2^{\,2^{h(x)}},\qquad m(z)\ge x .
+\]
+\end{lemma}
+\begin{proof}
+Use the first four elements following $x$. Every pair among
+these can occupy the first two slots after $x$, padding the
+remaining $r-1$ slots from the tail. Three distinct integers
+cannot all have a common pairwise highest differing bit. Two
+would agree at that bit. Thus the first coordinate on all
+the pairs is $h(x)$. The second coordinate is either $h(x)$
+or $h(x)+1$, since a common value below $h(x)$ would likewise
+require three different lengths with that same highest differing
+bit.
+
+If the second coordinate gave equality, the four integers would
+all have length index $\ell(y)$. Now use $y$ as the minimum and
+the three following integers for pairs. All their bit differences
+are below $h(y)$ since $h(y)>\ell(y)$ for $y\ge2^{64B}$.
+The same three-pair test gives a contradiction. Consequently
+the length indices of $y,z$ differ at a bit of position at
+least $h(x)$. The larger is at least $2^{h(x)}$, as claimed.
+
+For the numerical comparison write $j=\ell(x)\ge64B$. We have
+\[
+ h(x)-2\ \ge\ 2^{\lfloor j/4\rfloor}-2
+       \ \ge\ 2^{2B+4}+B(j+1).
+\]
+The latter bound follows first at $j=64B,\ldots,64B+3$,
+then by doubling the power term every four steps.
+Hence $\log_2 h(z)\ge 2^{h(x)-2}\ge Cx^B$.
+The lower bound for $m(z)$ follows.
+\end{proof}
+
+\subsection{Validity on a whole parameter interval}
+
+\begin{proof}[Proof of Theorem~\ref{fu:reflection}]
+Take $H$ of the indicated size and discard its first
+$2^{64B}+n$ elements. Number the rest from zero, writing
+them $u_0,u_1,\ldots$. Set $T=2B+r+8$ and choose
+\[
+            a_i=u_{4i},\qquad b_i=u_{4i+2}
+                          \qquad(0\le i\le T).
+\]
+The extra $20B+100$ entries suffice, including the tails
+required by Lemma~\ref{fu:spacing}. In particular $m(b_i)\ge a_i$
+and $a_{i+1}>2^{2a_i}$. The bit equality at minimum $b_i$
+has the following exact implication.
+
+For an assignment of all free variables of $A$ below $a_i$,
+the cut truth of $A$ is the same on every increasing list of
+$r+1$ entries chosen among $a_{i+1},\ldots,a_T$. This includes
+the closure test with no free variables. Indeed insert the
+chosen list after $b_i$. All its bits on these assignments were
+recorded at this minimum. Write $[A]_i$ for this truth value
+when $i+r+1\le T$. If an assignment is already below $a_i$
+we can also evaluate it at any later eligible $j$ and obtain
+the same answer, by using a common tail.
+
+Call a formula $A$ valid when $[A]_1$ holds at \emph{every}
+assignment below $a_1$. It then holds at every assignment
+below $a_i$ for $1\le i\le T-r-1$, using $[A]_i$ there.
+In fact apply the stability just proved to the closure
+test at minimum $b_0$. Its first cutoff can be $a_1$ or
+$a_i$, and all remaining cutoffs may follow $a_i$.
+When its first cutoff is $a_1$, each of its instances is
+true by validity and stability at $b_1$. When the first
+cutoff is $a_i$, its instances give precisely the asserted
+larger range. This argument establishes validity at later
+parameters using one extra bit test. Holding a single
+earlier assignment fixed would not suffice for generalization.
+
+We check the proof rules with this interpretation.
+Propositional rules use a common tail, and implication
+elimination may set any unused free variables to zero.
+Generalization from $A$ to $\forall x A$ uses the preceding
+extension of validity to $a_2$. Use $a_2$ for the first
+cutoff of $\forall x A$ at parameters below $a_1$. The
+distributive axiom for $\forall$ uses the stability of the
+formula not containing $x$ between a tail starting at $a_2$
+and one starting at $a_3$. The analogous negated rules and
+renamings follow directly.
+
+Every term of height at most $B$ at assignments below $a_1$
+has value below $a_{B+2}$ by the spacing of the $a_i$.
+For universal instantiation evaluate the universal with first
+cutoff $a_{B+2}$, and the term instance using the following
+cutoffs. Literal substitution with the remaining cutoffs is
+valid by evaluation of the expression tree. The instance's
+truth is independent of these later cutoffs by stability
+at $b_1$. The same argument applies to a bounding term
+in the definition of a bounded quantifier. Equality rules
+are literal. All quantifier-free arithmetic axioms hold,
+and a witness for the predecessor of a nonzero number below
+$a_1$ may already be taken below $a_1$. An order witness
+for a strict inequality between such numbers can likewise
+be taken there.
+
+For induction take parameters below $a_1$ and evaluate
+the two universals in
+\[
+  A(0)\ \wedge\ \forall x\big(A(x)\to A(x+1)\big)
+                  \quad\longrightarrow\quad \forall x\,A(x)
+\]
+with first cutoff $a_2$. Use the same tail after $a_2$ for
+$A(0)$, by stability. Finite induction on $x<a_2$ with this
+one fixed table of truth values proves the implication. In
+particular no separate tail is spent for each successor.
+
+Thus finite induction on the lines establishes validity.
+At inputs $\bar x\le n$ we obtain the indicated witness
+below $a_2\le N$, and the bounded terminal formula is true
+in ordinary arithmetic. All arguments about satisfaction
+used only the finite evaluation procedure and the color
+identity. The induction over a coded proof is on validity
+for that procedure, without a truth predicate for unrestricted
+arithmetic. This proves the implication in PA.
+\end{proof}
+
+\subsection{An example of the witness rule}
+
+Take a code for a finite list starting at $x$ and applying
+$u\mapsto 2^u$ exactly $m$ times. For example code its
+length, a common binary field width and the concatenation
+of the padded entries using elementary pairing. The
+predicate $P(x,m,z)$ saying that $z$ is such a list uses
+only bounded quantifiers. Binary fields are read by
+division with remainder by powers of two. Pairing can use
+$(u+v)^2+u$ for a pair $(u,v)$, whose projections are
+bounded by the code. We can see directly how the universal
+lemma $\forall x\,\forall m\,\exists z\,P(x,m,z)$ works
+in the finite reading.
+
+At a fixed cutoff $a_i$ and $x,m<a_i$, let the desired
+trace be required below $a_{i+1}$. For the initial trace
+the fixed pairing operations fit below a slightly later
+cutoff. With a trace below $a_{i+1}$, computing the last
+exponential, increasing the field width and repacking
+the entire list also fit below a cutoff a fixed number
+of places later. Indeed taking the new field width
+$2^{a_{i+1}}+1$ suffices, and the concatenation has
+at most $(a_i+2)(2^{a_{i+1}}+1)$ bits. Fewer than ten
+further cutoffs suffice for these operations and the
+pairings. Truth of $\exists z\,P(x,m,z)$ for $x,m<a_i$
+does not depend on which later cutoff is used for $z$.
+Thus each longer trace established at the later cutoff
+is available below $a_{i+1}$. Finite induction supplies
+all $m<a_i$ there. The simultaneous closure rule permits
+using the universal lemma again at later parameter levels.
+This example illustrates why a mere bound on the arithmetic
+operations between consecutive cutoffs would be insufficient.
+
+\subsection{Availability of the numerical majorant}
+
+\begin{lemma}\label{fu:total}
+For each fixed $k\ge2$, PA proves that $R_k(s)$ exists for
+all $s$. In particular testing the finite regressive coloring
+property by increasing $N$ defines a recursive function of
+$s$ with that fixed arity.
+\end{lemma}
+\begin{proof}
+If there is no such $N$, the bad colorings on initial
+segments form a finitely branching tree with nodes at
+arbitrarily large levels. On each initial segment select
+the first next node having extensions at arbitrarily large
+levels. A finite partition of an unbounded list of levels
+has an unbounded part, so this can be continued. The
+choices are number recursion with access to the single
+arithmetic test of unbounded extension on finite nodes.
+We obtain an arithmetically defined regressive coloring
+on the positive integers with no required $s$-set.
+
+For any arithmetically given such coloring of arity $j\ge2$
+on an arithmetically given infinite subset, choose an
+increasing list as follows. After appending its next member,
+for each new $(j-1)$-subset $P$ of the prefix choose a
+value below $\min P$ for the color of $P$ with one later
+vertex. Keep infinitely many available later vertices,
+by the finite pigeonhole principle. More explicitly the
+available vertices are the original set above the last
+choice satisfying the finite list of color conditions
+already imposed. Testing infinitude for any such finite
+list is one fixed formula. Taking the first successful
+value for each condition and the first available vertex
+for each next position is therefore number recursion
+with one arithmetic predicate, irrespective of the length
+of the prefix. On the resulting list the color of a
+$j$-set depends just on its first $j-1$ entries. This
+defines a regressive coloring of arity $j-1$ on the same
+list.
+
+Apply this argument $k-1$ times. On the last infinite
+list the original color depends just on the minimum,
+contrary to the choice of the tree. For fixed $k$ this
+is a fixed chain of arithmetic definitions, and all
+recursions and inductions have number predicates. The
+argument makes no assertion of a single PA proof uniform
+in unrestricted $k$. In particular the proof of the
+availability of the majorant need not belong to the
+fragment to which Theorem~\ref{fu:reflection} is applied.
+\end{proof}
+

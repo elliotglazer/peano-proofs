@@ -1,0 +1,54 @@
+# Research guide to the December Goldbach draft
+
+This directory records the first assembled manuscript with the $132\cdot10^{12}$ cutoff. It accompanies the work after the [two induction proposals](../isigma1/README.md). None of the earlier tagged papers is changed. The [scope](PROJECT.md), [current proof](article/goldbach-isigma1.pdf), [ledger](CHECKS.md), [objections](FINDINGS.md), [editions used](SOURCES.md) and [reproduction instructions](COMPUTATIONS.md) apply to this draft.
+
+## Why work with residues and quotients?
+
+A direct binary search through the entire analytic threshold would have repeated a great deal of work. The key observation was that for $n-2=a+hv$ we can look for one prime $a+hs$ and leave the same pair problem at $v-s$ for all residues. This makes it possible to raise $h$ while keeping a separate short proof for the lower edge. All positive shifts must certify primes. Skipping some of them is harmless if the remaining shifts give full coverage.
+
+* [Parameter trials](drafts/parameter-scan.py), [first sieve](drafts/sieve-first.py), [first witness construction](drafts/cover-first.py) and [early proof](drafts/finite-first.tex) record the exploration of a large progression and a compact certificate. [The later sieve](finite/sieve.py) and [producer](finite/cover.py) are the checked versions. [The C++ replay](finite/replay.cpp) recomputes every prime and addition needed by the compact certificate. [Controls](finite/control.py) check errors including losing the overlap.
+* The first parameter set cost a progression with over 126 million entries. Choosing a smaller step and checking primes only at the far edge of each block trades a little more word shifting for a much smaller table. The [pilot](sparse/pilot.py) and [original timing log](sparse/log.txt) compare such choices. Timing values are observations on one machine. The [new proof](finite.tex) and [primary calculation](finite/sparse.py) use $W=2^{21}$ and $h=2^{17}$ at the last step. [Independent segmentation](grid/checks/segments.cpp) checks the same construction by direct summation. The [witness generator](finite/triple.py) is for inspecting individual targets.
+* Read [TG-N1–3](COMPUTATIONS.md) for the two proof paths, what each execution establishes and the invalid-input tests. The earlier and later counts of blocks and offsets refer to different input arrays.
+
+## From the numerical record to the weighted prime sum
+
+The [primitive research guide](grid/README.md) links the [disk method](grid/notes/disk-route.md), five snapshots, angle and tail estimates, input checks, both readings and optional refinements. The original difficulty was to use the record for one cyclotomic field to control all zeros needed on one contour, with the right induction strength. Enumerating a complete zero set or choosing countably many contours simultaneously would introduce unnecessary set choices. The [finished argument](grid/primitive.tex) uses local analytic estimates, compact tuples for one accuracy and weak inequalities between named quantities.
+
+The [first Fourier plan](cloud/notes/01-design.md) considered a larger auxiliary period. The [periodic model](cloud/notes/02-discrete-model.md) gives an exact geometric coefficient in the original period. The [weighted-gap note](cloud/notes/03-weighted-gap.md) lowers the conductor cutoff. The [Fourier stages](cloud/drafts/) record the initial argument, the sign correction, strict margin, localization and final denominator rule. The [author checks](cloud/checks/author.md) preserve the first diagnostic's failure to exercise a nontrivial case. The [additional reading](cloud/checks/primitive-review.md) checks the primitive result used in [§7](cloud/large.tex). There are separate [rational bounds](cloud/checks/fourier.py) and [gap checks](cloud/checks/gaps.py).
+
+## Changes to the assembled proof
+
+The [first](drafts/assembled-01/goldbach-isigma1.tex), [second](drafts/assembled-02/goldbach-isigma1.tex) and [third](drafts/assembled-03/goldbach-isigma1.tex) assemblies are superseded snapshots with component ranges and hashes in the same directories. The [intermediate introduction](drafts/intro-02.tex) and [return](drafts/return-02.tex) preserve an earlier boundary for the conclusion. See [TG-G14–22](grid/checks/assembly.md) for the earlier readings. The [last assembly](article/goldbach-isigma1.tex) joins the sparse calculation, weighted gaps, count and the [first-order transfer](return.tex). Its [final recheck](grid/checks/joined.md) gives the precise scope of the result. All quantitative statements refer to ordered triples allowing repeats.
+
+This guide is a retrospective account. The linked working files, draft sources, checks and printed outputs are retained research artifacts. The component index and [manifest](SHA256SUMS) identify the actual files. The external repositories are cited at pinned revisions. Duplicate build products, temporary wrappers, generated executables and unrelated external sources are omitted. Earlier stages may contain unresolved points repaired later.
+
+## Where to continue
+
+One can try to lower the analytic threshold so the last progression also fits into one initial block, or weaken the required zero exclusions. The [mediant note](grid/notes/mediants.md) treats a sharper denominator range independently of the printed proof. Any such extension needs the wave, energy and arc estimates checked at the new parameters. A separate issue is to finish reviewing the [ERH proposal](../isigma1/REVIEW.md) that would remove the arithmetic premise.
+
+## Second draft and further local bounds
+
+The question about a single quotient block now has an affirmative answer in the [second draft](v2/README.md), using one block at each of three powers of two. Article A above is preserved at [the first manuscript revision](.). Article B is the present [29-page paper](v2/goldbach-isigma1.pdf). See [the updated scope and proof checks](v2/CHECKS.md) and [new computations](v2/COMPUTATIONS.md).
+
+* The [bottleneck calculation](extras/range/bottleneck.md), [paired envelope](extras/range/gamma.md) and [drafts](extras/range/drafts/) explain the change of scale. Replacing the individual gamma majorant by a pair bound, averaging the Euler terms and using a single integral for the two arc costs are all needed in the argument submitted here. [Source and inequality checks](extras/range/author.md) and [an additional reading](extras/local/checks/v2.md) cover the new version. The earlier weighted gap construction is superseded in B by a two-dimensional lattice calculation.
+* See the [history and proof of the local restriction](extras/local/README.md). The [original notes](extras/local/notes/first.md), [stages](extras/local/drafts/), [proof](extras/local/local.pdf) and [review](extras/cross/review.md) are independent of any decision on the ERH manuscript. For a single target it suffices to exclude an explicitly bounded part of the same numerical test. The input size bound requires the prescribed list length. It says nothing about a practical running time.
+* Additional estimates in [the signed-sum note](extras/local/notes/four.md), [the parity note](extras/local/notes/two.md) and [the height and count note](extras/cross/count.md) sharpen the ordered count under the stated hypotheses. The last note gives a height coefficient $7/4$ and the count $R(n)l(n)^3>n^2$ for odd $n\ge 2^{41}$ under its bounded numerical exclusion. The main article uses only its own coefficient 6. See [the new replay](v2/checks/replay.py) for the separate arithmetic diagnostics.
+
+The second draft includes all proof sections. Its source can be compiled without any earlier manuscript. The later local supplement cites results from both A and B. The scope of the unconditional deduction in Corollary 1.2 is unchanged.
+
+## A shorter verification and a frequency shift
+
+[The new guide](v3/README.md) gives the implications and the order of dependencies. The proofs remain conditional on their respective numerical exclusions. Their working labels are W, P, V and Y.
+
+* [W and P](extras/windows/README.md) follow from taking account of the mass of the wave near additional rationals. W uses a short finite check over denominators. [A harmonic replacement](extras/window-review/analytic.tex) gives another argument. P splits the intervals, uses the harmonic estimate directly and works down to $2^{32}$. See the [first reading](extras/window-review/review.md) and the [second check](extras/window-review/threshold-review.md).
+* [V](extras/window-review/narrow.tex) improves the paired gamma bound from the second draft and uses the resulting allowance in the proof of the restricted search. [Y](extras/lattice/lattice.tex) uses cancellation of odd terms at a half-period, together with a choice between two lattice vectors. The [original calculation](extras/lattice/notes/shift.md), [checks](extras/lattice/checks/ledger.md) and [second review](extras/finite-review/review.md) give the comparison and the limitations of this parity argument.
+* The [finite calculation](v3/finite/README.md) uses a prime in a sparse progression to translate an interval of binary sums. The [initial search](v3/finite/notes/search.py) and [alternative parameters](v3/finite/notes/hunt.py) were exploratory. The [independent check](v3/finite/second/README.md) uses a product of primes and direct complements, including tests that remove one shift and deliberately change the sieve. The [shorter interval calculation](extras/finite-review/compact/smooth.tex) replaces the eleven pairs of bands by one piecewise-linear coefficient.
+
+
+The [third complete paper](v3/goldbach-isigma1.pdf) integrates the paired gamma estimate, frequency shift and energy calculation under the full numerical exclusion at the prescribed conductors. [TG-J01–07](v3/CHECKS.md) identify the inputs, two early assemblies, symbol correction, proof of the integer result and arithmetic margins. The proof with the smaller bounded record set still uses the supplements identified above.
+
+
+## Fourth draft. Moving the burden from finite search to the analytic proof
+
+The [fourth paper](v4/README.md) combines [odd frequencies](extras/odd/README.md), the [second lattice vector](extras/lower/README.md), [one short sieve](extras/odd-finite/next/README.md) and the [further reduction in Appendix A](extras/odd-finite/smaller/README.md). It retains the third paper's construction of the numerical record but no longer asks for a bound on its height. See [the assembly and verification log](v4/CHECKS.md) for the change to the primitive bound, the scope of the logic argument and an error in an auxiliary calculation corrected during review. The independent [reading of the assembly](extras/four-review/README.md) also covers the optional [index improvement](extras/twelve/README.md).
+

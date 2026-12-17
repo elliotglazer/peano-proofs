@@ -1,0 +1,2179 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,graphicx,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Polynomial recurrence in Peano arithmetic]{The polynomial Szemer\'edi theorem in Peano arithmetic}
+
+\begin{abstract}
+We prove in Peano arithmetic a finite form of the polynomial
+Szemer\'edi theorem. For a set of density at least $\delta$ in a
+finite abelian group and $k$ polynomial shifts of degree at most $d$
+vanishing at zero, there is a positive recurrence time bounded in
+terms of $d,k,\delta$ alone. The proof is uniform in the rank of
+the acting lattice. We approximate translates along a subgroup by
+finite sums whose coefficients are products of directional dual
+functions. One box seminorm controls these products simultaneously.
+The resulting recurrence argument proceeds by induction on the
+codimension of the subgroup. On a presented shift, two Turing
+jumps relative to the cylinder masses suffice for the projections
+and invariant kernels used in the proof. For one computable binary
+shift, projection of the coordinate function onto the factor of the
+cube with directions $(1,1)$ computes the second jump.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+The polynomial recurrence theorem of Bergelson and Leibman
+\cite[Theorems A and B]{BL} gives configurations in sets of positive
+density for arbitrary finite families of polynomial shifts. We study
+the arithmetic strength of its finite form. The distinction between
+a proof for each lattice rank and a single proof with rank as a
+variable matters here. Even if each extension of a factor can be
+formed by arithmetical comprehension, iterating that construction
+to a depth determined by the input requires a uniform argument.
+
+Write $[N]=\{1,\ldots,N\}$ and let $\mathbb E$ denote a normalized
+finite sum. Let $\Lambda=\mathbb Z^r$ and put
+\[
+ P_0=0,\qquad P_i(n)=\sum_{b=1}^d p_{ib}n^b
+ \quad(1\le i\le k),\qquad p_{ib}\in\Lambda .
+\]
+Throughout, a polynomial with values in a lattice has coefficients
+in that lattice. We discuss integer-valued polynomials with rational
+coefficients in Appendix~A.3.
+
+\begin{theorem}\label{thm:finite}
+Peano arithmetic proves the following sentence, where $r,d,k$ are
+nonnegative integers, $0<\delta\le1$ is rational, $G$ ranges over
+finite abelian groups, $\alpha\colon\Lambda\to G$ over homomorphisms
+and $A$ over subsets of $G$.
+\begin{equation*}\tag{P}\label{fP}
+  \begin{gathered} \forall r,d,k,(p_{ib}),\delta\quad \exists H\ge1\quad \forall G,\alpha,A\\ \Bigl(|A|\ge\delta |G|\ \Longrightarrow\ \exists x\in G\ \exists n\in[H]\\ \forall\,0\le i\le k\qquad x+\alpha(P_i(n))\in A\Bigr). \end{gathered}
+\end{equation*}
+\end{theorem}
+
+Here a homomorphism is specified by the images of the $r$ basis
+vectors. Groups, subsets, coefficient arrays and rational numbers
+all have finite codes. We impose no injectivity condition on $\alpha$
+and allow coincidences among the shifts.
+
+\begin{corollary}\label{cor:group}
+For each $d,k,\delta$ there exists $H=H(d,k,\delta)$ such that,
+whenever $|A|\ge\delta|G|$, every array $(g_{ib})\in G^{kd}$ admits
+$x\in A$ and $n\in[H]$ with
+\[
+ x+\sum_{b=1}^d n^b g_{ib}\in A\qquad (1\le i\le k).
+\]
+The corresponding assertion is provable in Peano arithmetic.
+\end{corollary}
+
+\begin{proof}
+Take $r=kd$ and $p_{ib}=e_{ib}$, the distinct standard basis vectors.
+The choice of $H$ in \hyperref[fP]{(P)} precedes that of $G$ and the
+assignment $\alpha(e_{ib})=g_{ib}$.
+\end{proof}
+
+For instance, in a product of two copies of $(\mathbb Z/m\mathbb Z)^d$
+one obtains corners with displacements $(v(n),0)$ and $(0,v(n))$,
+where $v(n)=(n,n^2,\ldots,n^d)$, uniformly in $m$. Proposition~\ref{prop:boxes} in Appendix~A.3 gives the integer box
+theorem and the converse reductions.
+We obtain no explicit numerical rate for $H$.
+
+\subsection*{The proof}
+
+Suppose \hyperref[fP]{(P)} fails. The finite counterexamples give a
+translation-invariant system on $\{0,1\}^{\Lambda}$ in which the origin
+has positive mass at label $1$ but all the prescribed positive-time
+correlations vanish. We will prove recurrence for this system.
+
+The main issue is how to enlarge a subgroup $D\le\Lambda$ along
+which the translates of a function admit finite approximations over
+a factor. We require the coefficients of those approximations to be
+products of dual functions associated to subwords of a single list of
+directions $V$. Lemma~\ref{lem:products} controls all these products
+by one box seminorm, regardless of their number. This permits a
+polynomial exhaustion argument on a single cube even when the
+coefficients vary with time. Adjoining a complementary direction
+produces approximations of the same kind on a larger subgroup.
+
+The cubes are the directional box measures associated to commuting
+transformations, as in Host \cite[\S2]{Host}. We construct them by
+joint rectangular averages. Their dual functions generate factors
+whose projections commute, so every finite intersection needed in
+the induction can be formed by composition on the original system.
+The relative square used to lift recurrence in Sections~5 and~6
+serves only that step. In particular it never becomes the ambient
+system for a new sequence of cubes. Section~7 gives a uniform computation of the required
+projections. We then use the arithmetical conservativity of
+$\mathsf{ACA}_0$ over Peano arithmetic.
+
+The bound on these computations has a converse. If the cylinder
+masses of the shift are computable in $\xi$, two jumps of $\xi$
+suffice, even for intersections of arbitrarily many directional
+factors. The key to the bound for the relative square is to
+compute the norm of an invariant projection by averaging
+expressions in one translation parameter on the original shift.
+For sharpness on the class of computably presented shifts we use
+one action of $\mathbb Z$ and the word $(1,1)$. The projection of
+the coordinate function in this example determines which
+computations with oracle $0'$ halt. See Propositions~\ref{prop:jumps} and~\ref{prop:sharp}.
+
+\section{Directional cubes and dual functions}
+
+\subsection{The limiting system}
+
+If the rank, degree or number of shifts is zero, we may take
+$H=1$. In the remaining cases fix numerical parameters witnessing the failure of \hyperref[fP]{(P)}.
+For each $H$ there is then a finite counterexample $(G,\alpha,A)$.
+For uniform $x\in G$ consider the labels
+\[
+ v\longmapsto 1_A(x+\alpha(v)),\qquad v\in\Lambda .
+\]
+Translation of the sites induces a permutation of the values of $x$, even when
+$\alpha$ has a nontrivial kernel.
+
+We choose an invariant law by imposing closed conditions on cylinder
+masses. Use one variable in $[0,1]$ for each assignment of labels
+to a finite set of sites. Require mass one for the empty assignment,
+consistency under adjoining one site and summing over its labels,
+and equality of masses under every translation. At the origin require
+mass at least $\delta$ for label $1$. For each $n\ge1$ require mass
+zero for the assignment of label $1$ on the set of sites
+$\{P_i(n):0\le i\le k\}$. These are rational linear conditions.
+Every finite list is satisfied by a finite counterexample with $H$
+at least as large as all the times in that list.
+
+Here is a computable binary tree $\mathcal T$ for the possible laws.
+List the variables and their binary digits in diagonal order, taking
+the digits of each variable in order. A prefix of $b$ digits for one
+variable specifies the closed interval $[a,a+2^{-b}]$, where $a$
+is the indicated binary fraction. In particular the value $1$ is
+allowed. A string of length $m$ belongs to $\mathcal T$ if its
+intervals admit a solution of the first $m$ conditions, including
+the bounds $[0,1]$ on every variable involved. This finite test is
+decidable over the rationals. To eliminate a variable compare each
+of its lower bounds with each of its upper bounds, retaining all
+inequalities independent of it. The resulting test is equivalent,
+since an interval with rational endpoints contains a rational point
+when it is nonempty. The tree is closed under prefixes and has nodes
+of every length. Choose a path $\xi$ as in Section~7. The intervals
+shrink to masses satisfying every condition, since any strict
+violation would persist throughout sufficiently small intervals
+for the finitely many variables concerned.
+
+Write $X$ for this system, $T^v$ for its shifts and $f_0$ for the
+indicator of label $1$ at the origin, with $T^vf_0$ reading
+the label at $v$. Thus
+\[
+ \int_X f_0\ge\delta,\qquad
+ \int_X\prod_{i=0}^k T^{P_i(n)}f_0=0\quad(n\ge1).
+\]
+
+We use real functions. The space $L^2(X)$ is the completion of the
+rational cylinder functions modulo vectors of norm zero. All
+probability spaces below may be interpreted in the same way, by
+integrals on dense algebras. A factor is an invariant unital algebra
+of bounded functions closed in $L^2$ on each fixed sup-norm ball.
+We also use its name for its closed $L^2$ subspace. Write $E_A$ for
+the orthogonal projection onto a factor $A$. The elementary conditional
+expectation rules in this interpretation are proved in Section~7.
+
+\subsection{Joint box averages}
+
+A word $V=(v_1,\ldots,v_l)$ is a finite list of nonzero lattice
+vectors. Repeated vectors have distinct positions. A subword is
+obtained by retaining a subset of positions in order. We write
+$V,U$ for concatenation and $V,w$ for the result of appending $w$.
+
+\begin{lemma}\label{lem:joint}
+For each word $V$ the tensor integrals
+\begin{equation*}\tag{1}\label{f1}
+  \int_{C_V}\prod_{\omega\in\{0,1\}^l} f_\omega(x_\omega) = \lim_B \mathbb E_{h\in B}\int_X \prod_\omega T^{\sum_i\omega_i h_i v_i} f_\omega
+\end{equation*}
+define a cube $C_V=C_V(X)$ with all marginals equal to $X$.
+Here the $f_\omega$ are bounded and $B$ ranges over integer boxes
+as their shortest side tends to infinity. The averages before
+integration converge in $L^2(X)$ uniformly in the starting points
+of the intervals. For the empty word put $C_\varnothing=X$.
+\end{lemma}
+
+\begin{proof}
+The empty word is immediate. For the other words use first rational
+cylinder functions bounded by one, by scaling. We need to approximate
+any finite list of cylinder masses of $X$ simultaneously by a single
+finite system of the kind used in Appendix~A.2.
+
+Suppose the sites in this list lie in $[-R,R]^r$. Choose $L>2R$
+and put $Q=[L]^r$. On the words $\omega\in\{0,1\}^Q$ take a rational
+probability vector within $\kappa$ in $\ell^1$ of the marginal on
+$Q$, for a prescribed rational $\kappa>0$. For example take rational
+lower estimates in $[0,1]$ of total deficit less than $\kappa/2$ and
+assign the deficit to one word. Discard zero weights. Adjoin an
+independent uniform $x\in(\mathbb Z/L\mathbb Z)^r$, and let the
+lattice act by translating $x$. The label at $v$ is
+$\omega(x+v)$, using representatives in $Q$. For each
+$x\in[R+1,L-R]^r$ the cylinder masses for this fixed $x$ differ from
+the desired ones by at most $\kappa$, by translation invariance.
+The remaining proportion is at most $2rR/L$. Hence the total error
+per cylinder is at most $\kappa+2rR/L$. This construction works also
+for $r=0$.
+
+If the uniform Cauchy criterion failed, there would be a
+strict rational tolerance such that for every shortest side $M$ some
+two translated boxes of shortest side at least $M$ violate it.
+Choose a violating pair for each $M$ by search with the cylinder
+masses, and let $F(M)$ bound the magnitudes of their coordinates.
+Apply Lemma~\ref{lem:finite-cauchy} at a smaller tolerance with this
+$F$ and with the commuting actions
+\[
+ h\longmapsto T^{\sum_i\omega_i h_i v_i}
+ \quad(\omega\in\{0,1\}^l),
+\]
+including the identity at the zero vertex. Its finite list of
+thresholds is independent of the finite system. For the chosen pair
+at each threshold, the squared distance is a finite rational linear
+combination of cylinder masses. One finite system as above therefore
+preserves all the strict violations on this list, a contradiction.
+
+Telescoping products at fixed bounds extends the convergence to
+arbitrary bounded entries. On cylinder indicators the limits in
+\hyperref[f1]{(1)} are nonnegative, consistent under refinement and
+have the specified marginals. They give the required tensor integrals
+and their $L^2$ completion.
+\end{proof}
+
+\begin{lemma}\label{lem:cube}
+The cube is invariant under the diagonal action and under $T^{v_i}$
+on either face $\omega_i=0$ or $\omega_i=1$ with the other face fixed.
+Its restriction to a zero face is the cube for the remaining word.
+Permuting the labelled directions permutes the sides. Appending a
+direction $w$ gives the relative square of $C_V$ over the invariants
+of diagonal $T^w$.
+\end{lemma}
+
+\begin{proof}
+Diagonal invariance follows from that of $X$. For the face
+$\omega_i=1$ reindex the $i$th interval. Its two endpoints contribute
+an error tending to zero. Diagonal invariance gives the other face.
+The restriction and permutation assertions follow directly from
+\hyperref[f1]{(1)}.
+
+Keep the last interval fixed while taking the other limits, then
+let its length grow. The joint convergence of Lemma~\ref{lem:joint}
+identifies this iterated limit with the joint one. For two half-cube
+tensors $a,b$ the last average converges to $\langle a,P_w b\rangle$,
+where $P_w$ is the invariant projection on $C_V$. This is the
+defining pairing of the relative square. To see the mean ergodic
+assertion here and below, project onto the closed span of differences
+$g-T^e g$ for the acting generators $e$. The orthogonal complement
+consists of fixed vectors. Box averages of finite sums of differences
+telescope at the boundary, and contractivity gives convergence on
+the closure.
+\end{proof}
+
+In particular, for $l\ge1$ we may define $U_X^V$ by the first line of
+\begin{equation*}\tag{2}\label{f2}
+  \begin{gathered} U^V_X(f)^{2^l} =\int_{C_V}\prod_\omega f(x_\omega)\ \ge0,\\ \lim_H\mathbb E_{1\le h\le H} U^V_X(f T^{hw} f)^{2^l} =U^{V,w}_X(f)^{2^{l+1}}. \end{gathered}
+\end{equation*}
+Positivity follows by taking identical tensors on the two halves.
+The second line is the same pairing after appending $w$. Taking the
+limits in two blocks also gives
+\begin{equation*}\tag{3}\label{f3}
+  U^{U}_{C_V}\left(\bigotimes_{\omega} f\right)^{2^{|U|}} =U^{V,U}_X(f)^{2^{|V|+|U|}}
+\end{equation*}
+for every nonempty word $U$, with diagonal actions on the left.
+Thus every such integral on a cube is already an integral on a cube
+of $X$.
+
+\subsection{Products of dual functions}
+
+The dual function of bounded entries off the root is
+\begin{equation*}\tag{4}\label{f4}
+  D_V(g_\omega:\omega\ne0) = E_{C_V}\left(\prod_{\omega\ne0} g_\omega(x_\omega)\ \middle|\ x_0\right),
+\end{equation*}
+regarded as a function on $X$. Pairing against each root cylinder
+identifies it with the unintegrated limit in \hyperref[f1]{(1)} with
+root entry $1$. The empty dual function is $1$. Denote by $Z_V(X)$
+the factor generated by these functions. Thus $Z_\varnothing(X)$
+consists of constants. The face identity shows that subwords give
+subfactors.
+
+\begin{lemma}\label{lem:products}
+Let $V\ne\varnothing$. For any finite product $c$ of dual functions
+of subwords of $V$, with all entries bounded in modulus by one, and
+every bounded $f$,
+\begin{equation*}\tag{5}\label{f5}
+  \left|\int_X f c\right|\le U^V_X(f).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use independent increments $h_{ai}\in[H]$ in the finite averages
+for the $a$th dual, one for each retained position $i$. Their
+products converge in $L^2$ by \hyperref[f4]{(4)} and bounded telescoping.
+The entry at a nonroot vertex indexed by a nonempty set $J$ in
+that factor has translation $\sum_{i\in J}h_{ai}v_i$.
+
+Fix $B$ and treat $i=1,\ldots,l$ successively. Translate the
+underlying point by $tv_i$, subtract $t$ from every $h_{ai}$ at
+position $i$, and average over $t\in[B]$. The interval boundary
+error is $O(B/H)$, with a constant depending only on the finite
+data. All surviving entries with $i\in J$ are independent of $t$.
+Cauchy--Schwarz in the variables outside $t$ discards their bounded
+product. Squaring the remaining average creates two copies indexed
+by $t_i^0,t_i^1$. These copies share the same increments $h_{ai}$.
+Consequently the next change of variables acts on every surviving
+copy of each dual simultaneously. The translations commute, and
+every nonroot entry disappears at one of the steps.
+
+Let $H$ tend to infinity after these finitely many squarings.
+The $2^l$th power of the left side of \hyperref[f5]{(5)} is at most
+\[
+  \mathbb E_{t_i^0,t_i^1\in[B]}\int_X \prod_{\omega} T^{\sum_i t_i^{\omega_i}v_i}f .
+\]
+Translate out the all-zero vertex. Conditional on the $t_i^0$, the
+differences $t_i^1-t_i^0$ are independent and uniform on translated
+intervals of length $B$. Uniformity in the interval starts in
+\hyperref[f1]{(1)} gives the result as $B\to\infty$.
+\end{proof}
+
+It follows that for bounded $f$
+\begin{equation*}\tag{6}\label{f6}
+  E_{Z_V(X)} f=0 \quad\Longleftrightarrow\quad U^V_X(f)=0 \qquad (V\ne\varnothing).
+\end{equation*}
+Indeed, one implication follows by pairing $f$ with its own dual,
+all entries equal to $f$. For the converse use \hyperref[f5]{(5)} and
+density of the rational linear span of products in the generated
+factor. Polynomial approximation of clipping on bounded intervals
+gives dense lists at any fixed rational bound, as in Section~7.
+
+\begin{proposition}\label{prop:restriction}
+For any invariant factor $A$,
+\begin{equation*}\tag{7}\label{f7}
+  Z_V(A)=A\cap Z_V(X),\qquad E_A E_{Z_V(X)}=E_{Z_V(X)}E_A .
+\end{equation*}
+In particular the projections onto the factors $Z_V(X)$ commute
+pairwise, and the projection onto any finite intersection is their
+product.
+\end{proposition}
+
+\begin{proof}
+For entries in $A$ the intrinsic and ambient duals agree by the
+unintegrated averages in \hyperref[f4]{(4)}. Thus
+$S=Z_V(A)\subseteq A\cap Z_V(X)$. For the empty word both factors
+of dual functions consist of constants. Suppose $l=|V|\ge1$ and
+put $P=E_{Z_V(X)}$.
+
+We show directly that $Pg\in S$ for $g\in A$, $|g|\le B$.
+Given $\epsilon>0$, choose $p\in S$ bounded by $B+1$ with
+squared distance to $g$ within $\epsilon^2$ of the infimum over
+$S$. One can use the generating algebra, since clipping to
+$[-B,B]$ only improves the distance and can be uniformly
+approximated by polynomials on a bounded interval. Put $r=g-p$.
+Variation by rational multiples of $z\in S$ gives
+\[
+ |\langle r,z\rangle|\le\epsilon\|z\|_2 .
+\]
+Indeed the quadratic $\epsilon^2-2t\langle r,z\rangle+t^2\|z\|_2^2$
+is nonnegative for rational $t$. Take $z=D_V(r,\ldots,r)$,
+which belongs to $S$ since $r\in A$. Then
+\[
+ U_X^V(r)^{2^l}\le\epsilon(2B+1)^{2^l-1}.
+\]
+Approximate $Pg$ to any fixed accuracy by a finite linear
+combination of products of normalized ambient duals. By
+\hyperref[f5]{(5)} the pairing of $r$ with this combination is
+bounded in modulus by a fixed multiple of $U_X^V(r)$, while the
+approximation error costs at most $2B+1$ times its $L^2$ norm.
+Consequently $\langle r,Pg\rangle$ tends to zero as $\epsilon$
+decreases. The same holds for $\langle r,p\rangle$ by variation.
+Since $Pp=p$, we have
+\[
+ \|Pg-p\|_2^2=\langle r,Pg\rangle-\langle r,p\rangle .
+\]
+This proves the assertion. Since bounded elements are dense,
+$P$ preserves $A$ and restricts there to projection onto $S$. By self-adjointness it also preserves
+$A^\perp$. This proves \hyperref[f7]{(7)}. Apply it to $A=Z_U(X)$
+and use the fact that a product of commuting orthogonal projections
+is the projection onto the intersection.
+\end{proof}
+
+\section{Compact approximation along a subgroup}
+
+Throughout the recurrence argument $A$ is a finite intersection of
+the factors $Z_U(X)$, with the empty intersection interpreted as $X$.
+Fix a word $V$ and put $Y=Z_V(A)$. We consider finitely generated
+subgroups $D\le\Lambda$. The induction will use direct summands,
+although intermediate sums of subgroups need not be primitive.
+
+\begin{definition}\label{def:compact}
+Write $K(A,D,V)$ if for every bounded $f\in A$ and every rational
+$\eta>0$ there are finitely many bounded $a_i\in A$ and an integer
+$C$ such that for each $s\in D$ there exist $c_{i,s}\in Y$ satisfying
+\begin{equation*}\tag{8}\label{f8}
+  \left\|T^s f-\sum_i a_i c_{i,s}\right\|_2<\eta .
+\end{equation*}
+Each $c_{i,s}$ must be zero or a product of at most $C$ dual functions
+on $X$ of subwords of $V$, with entries bounded in modulus by one.
+The empty product is allowed.
+\end{definition}
+
+In Definition~\ref{def:compact}, the functions $a_i$ and the bound $C$
+are fixed before $s$ is chosen. In particular, we may normalize entries having larger bounds
+independent of $s$ by absorbing fixed scalar factors into the $a_i$.
+The use of dual functions on the original system will allow us to
+apply \hyperref[f5]{(5)} to every coefficient in one estimate.
+
+\begin{lemma}\label{lem:compact-properties}
+The following closure properties hold.
+\begin{enumerate}
+\item For fixed $A,D,V$ the bounded functions satisfying
+\hyperref[f8]{(8)} at every tolerance form a translation-invariant
+algebra closed under bounded $L^2$ limits.
+\item Suppose $K(A,D,V)$ holds and $W$ contains $V$ as a subword.
+If $Y\subseteq Z_W(A)\subseteq A'\subseteq A$, then $K(A',D,W)$.
+\item At fixed $A,V$ the condition for $D_1$ and $D_2$ implies
+the condition for $D_1+D_2$. It also passes to finite-index
+enlargements.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Translation commutes with \hyperref[f4]{(4)}, and linear combinations
+are immediate. For products first clip approximants to the respective
+input bounds. On the known bounded range of each finite sum, approximate
+clipping uniformly by a polynomial. Expansion yields another sum of
+the required form with a uniform bound at most one more than the input
+bound. Telescoping then controls the product errors. For a bounded
+limit approximate the input once and use isometry for every translate.
+This argument needs only one sufficiently accurate approximant to a
+given limit.
+
+For the second assertion, \hyperref[f7]{(7)} gives $Z_W(A')=Z_W(A)$.
+For $f\in A'$ apply $E_{A'}$ to \hyperref[f8]{(8)}. Each coefficient
+already belongs to $A'$, so the module identity merely replaces
+$a_i$ by $E_{A'}a_i$. Each subword of $V$ remains a subword of $W$.
+
+For the third assertion take an approximation for $D_1$ at tolerance
+$\eta/2$ with $J$ fixed functions. Translate by an element of $D_2$
+and approximate each of these functions under $D_2$ at tolerance
+$\eta/(2(1+J))$. The translated old coefficients belong to $Y$ and
+are bounded by one. Products with the new coefficients are admissible.
+For a finite-index enlargement take the union of the lists for a
+finite set of coset representatives, setting unused coefficients
+equal to zero.
+\end{proof}
+
+\begin{proposition}\label{prop:add}
+Assume $K(A,D,V)$. Extend $V$ by any word to obtain $W$, let
+$w\in\Lambda\setminus\{0\}$, and put
+\[
+  A'=Z_{W,w}(A),\qquad Y'=Z_W(A)=Z_W(A').
+\]
+Then $K(A',\mathbb Zw,W)$ holds, as does $K(A',D',W)$ for the
+primitive saturation $D'$ of $D+\mathbb Zw$. If $D$ is a direct
+summand and $w$ belongs to a complement of $D$, then $D'$ is a
+direct summand of rank $\operatorname{rank}D+1$.
+\end{proposition}
+
+\begin{proof}
+The identity for $Y'$ follows from \hyperref[f7]{(7)} and the subword
+inclusion. Work on the intrinsic cube $C_W(A)$ with root $x$ and
+remaining coordinates $z$. By Lemma~\ref{lem:cube}, a dual generator
+of $A'$ has the form
+\begin{equation*}\tag{9}\label{f9}
+  g(x)=E_{C_W(A)}\big(b(z)L(x,z)\mid x\big),
+\end{equation*}
+where $b$ is a bounded tensor on the nonroot coordinates. Indeed
+the tensor on the opposite half of the $(W,w)$-cube is replaced in
+the pairing by its bounded invariant projection $L$ under diagonal
+$T^w$ on $C_W(A)$.
+
+Approximate $L$ in $L^2$ by a finite sum of bounded tensors
+$\sum_i a_i(x)b_i(z)$. Invariance of $L$ moves the translation
+in $T^{nw}g$ onto $b$ alone. Thus, for every integer $n$,
+$T^{nw}g$ is approximated by
+\[
+  \sum_i a_i(x)\, E_{C_W(A)}\big(b_i(z)\,T^{nw} b(z)\mid x\big)
+\]
+with error at most $\|b\|_\infty$ times the tensor approximation
+error. Each coefficient is a $W$-dual with entries in $A$. It belongs
+to $Y'$ and agrees with the ambient dual on $X$ by the proof of
+Proposition~\ref{prop:restriction}. Projecting the $a_i$ onto $A'$
+and normalizing gives \hyperref[f8]{(8)} for the generators. Part~1
+of Lemma~\ref{lem:compact-properties} gives the result for all bounded
+members of $A'$. If $W$ is empty, \hyperref[f9]{(9)} is an invariant
+function and the coefficient can be taken equal to $1$.
+
+Part~2 gives $K(A',D,W)$. Part~3 applies to the sum with $\mathbb Zw$
+and then to its saturation. Integer row and column reduction shows
+that this saturation has finite index over the sum and is a direct
+summand. In the case used below, write $w$ in a basis of a complement
+of $D$ and let $g$ be the positive gcd of its coordinates. Successive
+two-coordinate B\'ezout operations of determinant one take $w$ to
+$(g,0,\ldots,0)$. The saturation is $D\oplus\mathbb Z(w/g)$, the
+enlargement uses $g$ cosets, and the rank increases by one.
+\end{proof}
+
+\section{A characteristic estimate on one cube}
+
+Fix a decomposition $\Lambda=D\oplus\Delta$. Let
+\[
+ Z=\bigvee_U Z_{V,U}(A),
+\]
+where $U$ ranges over all finite words of nonzero directions in
+$\Delta$, including the empty word. Thus $Y\subseteq Z$.
+
+\begin{proposition}\label{prop:characteristic}
+Let $S_j$ be distinct polynomials with coefficients in $\Delta$
+and zero constant term, and let $f_j\in A$ be bounded. Suppose
+$f_m\perp Z$ for one index $m$. If $\Delta\ne0$, take any
+$w_*\in\Delta\setminus\{0\}$ and set $V^+=(V,w_*)$. Then
+\begin{equation*}\tag{10}\label{f10}
+  \lim_{N\to\infty}\mathbb E_{1\le n\le N} U_X^{V^+}\left(\prod_j T^{S_j(n)} f_j\right)^{2^{|V^+|}}=0.
+\end{equation*}
+\end{proposition}
+
+The extra direction ensures that $V^+$ is nonempty even when $V$
+is empty. The left side of \hyperref[f10]{(10)} is a limit of scalar
+averages on $C_{V^+}$ with diagonal action and entries
+$F_j=\bigotimes_\omega f_j$. For every nonempty word $U$ in
+$\Delta$, equations \hyperref[f3]{(3)}, \hyperref[f6]{(6)} and
+\hyperref[f7]{(7)} give
+\[
+ U_{C_{V^+}}^U(F_m)=0,
+\]
+since $Z_{V^+,U}(A)\subseteq Z$. The mean of $F_m$ itself is zero
+by the same argument with $Z_{V^+}(A)$. We use polynomial
+exhaustion to exploit these vanishings.
+
+\subsection{The linear estimate}
+
+\begin{lemma}\label{lem:linear}
+Let $a_i$ be distinct nonzero directions in $\Delta$ and let $F_i$
+be real functions bounded in modulus by one on the cube, with the
+marked entry $F_m$ a tensor of repeated copies of one bounded
+function. For the diagonal action, denoted again by $T$,
+\[
+ \limsup_N\left\|\mathbb E_{n\in[N]}
+       \prod_i T^{a_i n} F_i\right\|_2
+ \le 2U^U_{C_{V^+}}(F_m),
+\]
+where the list of directions is
+\[
+  U=(a_m,\;(a_m-a_j)_{j\ne m}).
+\]
+Constants added to the exponents do not change the bound.
+\end{lemma}
+
+\begin{proof}
+Constants can be absorbed by translating the inputs, and the
+directional integral is invariant under simultaneous translation.
+For one slope the assertion follows from mean ergodicity and the
+one-direction identity in \hyperref[f2]{(2)}.
+
+For more slopes put $u_n=\prod_i T^{a_i n}F_i$. The squared upper
+limit of the norm of the average is bounded, for every $H$, by
+\[
+ H^{-1}+2\mathbb E_{h\in[H]}
+ \limsup_N\left|\mathbb E_{n\in[N]}\langle u_n,u_{n+h}\rangle\right|.
+\]
+Indeed, average the first $H$ translates of the summands at boundary
+cost at most $2H/N$, apply Jensen's inequality and group the
+off-diagonal terms of the square by lag. In the correlation at lag $h$
+each entry becomes $F_i T^{ha_i}F_i$. Subtract an unmarked slope
+$a_j$ from all slopes inside the integral, and use Cauchy--Schwarz
+after the $n$-average to remove its unshifted factor. The shorter
+norm average has marked slope $a_m-a_j$ and the remaining differences
+from the mark are $a_m-a_i$ for $i\ne j,m$. Its direction list is
+therefore $U'=(a_m-a_i)_{i\ne m}$ up to permutation, independently
+of $h$.
+
+Induction bounds the correlation by
+$2U^{U'}_{C_{V^+}}(F_m T^{ha_m}F_m)$. Apply the power mean inequality
+in $h$ with exponent $2^{|U'|}$ and use \hyperref[f2]{(2)} to append
+$a_m$ as $H$ grows. The two factors of $2$ give $2$ after taking
+the square root. Every marked function that occurs is still a tensor
+of repeated entries, so \hyperref[f3]{(3)} expresses all the required
+integrals on cubes of $X$.
+\end{proof}
+
+\subsection{Polynomial exhaustion}
+
+\begin{proof}[Proof of Proposition~\ref{prop:characteristic}]
+Normalize the functions to be bounded in modulus by one. With only
+one polynomial, diagonal invariance and $\int F_m=0$ suffice.
+Otherwise choose an unmarked polynomial of maximal degree of
+difference from the mark. Subtract it from all exponents inside the
+scalar integral. Cauchy--Schwarz after averaging removes the
+unshifted function and leaves the norm of a polynomial average in
+which the marked exponent has maximal degree. All exponents and
+all their pairwise differences are nonconstant.
+
+We describe the reduction first with formal lags. A row consists
+of the exponents in one such norm average, together with the
+corresponding functions and the marked position. Compute degrees
+in $n$ over the polynomial ring in the earlier lags. If the maximal
+degree is greater than one, form a correlation with a fresh lag $h$.
+Duplicate nonlinear exponents at $n$ and $n+h$. For each linear
+exponent $an+c$ retain it once with entry $F_iT^{ah}F_i$.
+Keep the original, unshifted copy of the nonlinear mark. A shifted
+copy of degree $d\ge2$ and leading vector $a$ has an additional
+term $da h$ in the coefficient of $n^{d-1}$. It therefore cannot
+coincide modulo constants with any unshifted exponent. Two shifted
+copies preserve the degree of their original difference.
+
+Subtract one unmarked exponent from all exponents in the scalar
+correlation and remove its function by Cauchy--Schwarz. If a lower
+degree is present, choose a least-degree exponent. If all degrees
+agree, choose outside the marked leading class whenever possible.
+When there is only one leading class, choose an exponent of maximal
+degree of difference from the mark. Such a choice exists even for a
+sole nonlinear input, which has produced its own shifted copy.
+In the last case the chosen degree bounds that of every pairwise
+difference by the triangle inequality for degrees. In all cases the
+mark retains maximal degree and its original function.
+
+The weight of a row is the tuple of counts of distinct leading
+vectors at each degree, from the initial degree down to one.
+Duplication leaves the counts unchanged. Subtraction preserves the
+higher classes, removes the chosen class at its degree and translates
+the other classes at that degree injectively. Hence the weight
+decreases lexicographically. This procedure terminates by numerical
+induction on the width, even when the initial degree is an input.
+Indeed a total program producing a strictly descending sequence
+would attain a minimum in its first coordinate. Its tail from that
+stage, with the first coordinate deleted, would be a total program
+of smaller width. The induction assertion ranges over all program
+indices.
+
+Suppose $L$ nonlinear steps are needed. After specializing the first
+$t$ lags, let $M_t$ be the upper limit of the norm of the average in
+row $t$. The lag inequality in the proof of Lemma~\ref{lem:linear}
+and the subtractions just described give, for every $H$,
+\[
+  M_t^2\le H^{-1}+2\mathbb E_{1\le h\le H}M_{t+1}.
+\]
+All the mergers, subtractions and norm inequalities remain valid
+under specialization, even if a degree drops.
+
+In the final linear row take the product of one formally nonzero
+coordinate from each slope and each slope difference. Outside the
+zero set of this polynomial the slopes are distinct and nonzero,
+so Lemma~\ref{lem:linear} and the vanishing of the marked integrals
+give $M_L=0$. If the polynomial has total degree $e$, the fraction of
+its zeros in $[H]^L$ is at most $e/H$. Indeed, if its degree in the
+last variable is $b$, the leading coefficient there has total degree
+at most $e-b$. Induct on the number of variables for this coefficient
+and use the univariate root bound on the remaining fibres. Since
+$M_L\le1$, its average on the lag box is at most $e/H$.
+
+If $M_0\ge\delta_0>0$, put $\delta_{t+1}=\delta_t^2/4$ and take
+$H\ge\max_t 2/\delta_t^2$. Averaging the row inequality and using
+Jensen's inequality shows successively that the average of $M_t$
+on $[H]^t$ is at least $\delta_t$. Taking also $H>e/\delta_L$
+contradicts the final bound. Only finitely many upper limits are
+compared at any one choice of $H$.
+\end{proof}
+
+\begin{corollary}\label{cor:variable}
+Under the hypotheses of Proposition~\ref{prop:characteristic},
+including the case $\Delta=0$, let $c_n$ be any coefficients of the
+form allowed in \hyperref[f8]{(8)}. Then
+\begin{equation*}\tag{11}\label{f11}
+  \lim_N \mathbb E_{1\le n\le N} \left|\int_X c_n\prod_j T^{S_j(n)} f_j\right|=0.
+\end{equation*}
+The convergence is uniform over the choices of $c_n$.
+\end{corollary}
+
+\begin{proof}
+For $\Delta\ne0$ the subwords of $V$ are subwords of $V^+$.
+Apply \hyperref[f5]{(5)} pointwise in $n$, then the power mean
+inequality and \hyperref[f10]{(10)}. The majorant is independent of
+the coefficient. For $\Delta=0$ the only distinct complementary
+exponent is zero, $Z=Y$, and orthogonality gives zero at each time.
+\end{proof}
+
+\section{Induction on codimension}
+
+\begin{definition}
+Write $\operatorname{Rec}(A)$ if for every $0\le f\le1$ in $A$ with
+positive integral and every finite family of polynomials $p_i$ with
+coefficients in $\Lambda$, vanishing at zero and including $p_0=0$,
+one has
+\[
+  \liminf_N\mathbb E_{1\le n\le N}\int\prod_i T^{p_i(n)} f>0.
+\]
+\end{definition}
+
+We keep the notation $\Lambda=D\oplus\Delta$, $Y=Z_V(A)$ and
+$Z=\bigvee_U Z_{V,U}(A)$.
+
+\begin{proposition}\label{prop:recurrence}
+For every word $V$, direct summand $D$ and finite intersection $A$
+as in Section~2,
+\begin{equation*}\tag{12}\label{f12}
+  K(A,D,V),\quad \operatorname{Rec}\big(Z_V(A)\big) \quad\Longrightarrow\quad \operatorname{Rec}(A).
+\end{equation*}
+\end{proposition}
+
+There are two steps in the proof. We first deduce recurrence of
+$Z$ by induction on $\operatorname{rank}\Delta$. The passage from
+$Z$ to $A$ involves no further use of this induction. It uses the
+characteristic estimate to reduce the problem to a lower bound for
+conditional expectations of products along $D$.
+
+\subsection{Recurrence of the join}
+
+\begin{lemma}\label{lem:increasing}
+An increasing join of recurrent factors is recurrent.
+\end{lemma}
+
+\begin{proof}
+Let $A_j$ increase to $Z$ and take $0\le f\le1$ in $Z$ with positive
+integral. Fix a family of size $q$ as in the definition. Choose a
+rational $a$ with $0<2a<\int f$ and put $u=\min(1,f/a)$.
+Let $\rho$ be zero below $1-1/(2q)$, one above $1-1/(4q)$ and
+linear between these levels. Write $b_j=\rho(E_{A_j}u)$.
+
+As $E_{A_j}u\to u$ in $L^2$, the functions $b_j$ converge to
+$\rho(u)$. This limit has positive integral, since
+$\rho(u)(f-2a)_+=(f-2a)_+$ and $\int(f-2a)_+>0$.
+Fix $j$ with $\int b_j>0$. For each $n$ put
+$B_n=\prod_i T^{p_i(n)}b_j$. The elementary inequality
+$1-\prod_i x_i\le\sum_i(1-x_i)$ for $0\le x_i\le1$ gives
+\[
+ B_n\left(1-E_{A_j}\prod_i T^{p_i(n)}u\right)
+ \le B_n\sum_i (1-T^{p_i(n)}E_{A_j}u)\le B_n/2 .
+\]
+Indeed each individual deficit after multiplication by $B_n$ is
+at most $B_n/(2q)$ by the choice of $\rho$. Since $f\ge au$ and
+$0\le B_n\le1$, integration gives
+\[
+ \int\prod_i T^{p_i(n)}f\ \ge\ (a^q/2)\int B_n .
+\]
+Recurrence of $A_j$ proves the assertion. The choice of $j$ uses
+only positivity of the integral of $b_j$.
+\end{proof}
+
+\begin{lemma}\label{lem:join}
+Assume the premises of \hyperref[f12]{(12)} and the implication
+\hyperref[f12]{(12)} at every smaller codimension.
+Then $\operatorname{Rec}(Z)$ holds.
+\end{lemma}
+
+\begin{proof}
+For $\Delta=0$ we have $Z=Y$. Otherwise list the nonzero vectors of
+$\Delta$ in a sequence $w_1,w_2,\ldots$ in which each occurs infinitely
+often, for example by traversing successive finite boxes in a basis.
+Put
+\[
+ W_j=(V,w_1,\ldots,w_j),\qquad A_j=Z_{W_j}(A).
+\]
+Then $A_0=Y$ and the $A_j$ increase to $Z$, because every finite
+complementary word occurs as a subword of some prefix.
+
+At step $j+1$, Proposition~\ref{prop:add} applied to $A,D,V$,
+$W=W_j$ and $w=w_{j+1}$ gives $K(A_{j+1},D',W_j)$ and
+$Z_{W_j}(A_{j+1})=A_j$, where $D'$ has rank one larger than $D$.
+By \hyperref[f7]{(7)} the factor $A_{j+1}$ is again a finite intersection
+of factors of $X$. The smaller-codimension hypothesis therefore
+gives recurrence of $A_{j+1}$ from recurrence of $A_j$. Induction
+on $j$ and Lemma~\ref{lem:increasing} give the result.
+\end{proof}
+
+\subsection{Reduction to a rectangular family}
+
+Separate each polynomial as $p_i=R_i+S_i$ in $D\oplus\Delta$, and
+list the distinct components as $R_1,\ldots,R_u$ and $S_1,\ldots,S_s$,
+including zero in each list. It suffices to treat the complete grid
+of sums $R_i+S_j$. Indeed, if the original list has length $q$, its
+product dominates the $q$th power of the product with repetitions
+discarded. Jensen's inequality over points and time transfers a
+positive lower mean back to the original list. Completing the
+grid only decreases the product since all factors lie in $[0,1]$.
+
+For $0\le f\le1$ in $A$ write
+\[
+  F_n=\prod_{i=1}^u T^{R_i(n)}f,\qquad H_n=E_Z F_n .
+\]
+\begin{lemma}\label{lem:grid}
+If $K(A,D,V)$ holds, then
+\begin{equation*}\tag{13}\label{f13}
+  \lim_N\mathbb E_{1\le n\le N}\left( \int\prod_j T^{S_j(n)}F_n-\int\prod_j T^{S_j(n)}H_n \right)=0.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Given $\eta>0$, approximate $F_n$ within $\eta$ in $L^2$, uniformly
+in $n$, by a sum $\sum_l a_l c_{l,n}$ of fixed bounded $A$-functions
+times coefficients of the form in \hyperref[f8]{(8)}. To obtain the sum,
+first apply \hyperref[f8]{(8)} to $f$ and approximate clipping to $[0,1]$
+on the range of the approximant by a polynomial to within $\xi$.
+Choose $\xi$ with $(1+\xi)^u\le2$, and make both errors sufficiently
+small before multiplying the $u$ approximations. Telescoping bounds
+the product error by $\eta$ and the resulting sum has modulus at
+most $2$, independently of $\eta$.
+
+Since $c_{l,n}\in Y\subseteq Z$, projection replaces $a_l$ by
+$E_Z a_l$ without changing $c_{l,n}$. The initial errors in the
+two products of \hyperref[f13]{(13)} cost in total at most
+$2s2^{s-1}\eta$. Telescope the difference of the approximated
+products and expand each summand. Each term has one fixed marked
+entry $a_l-E_Za_l$ orthogonal to $Z$, with all other entries fixed
+and bounded. The variable multiplier is a product of translated
+admissible coefficients. Corollary~\ref{cor:variable} makes its
+contribution tend to zero in absolute mean. The majorants there
+are uniform over the coefficient choices, so it suffices to collect
+witnesses on each finite averaging interval. Letting $\eta$ tend
+to zero proves the claim. If $\Delta=0$, the two integrals already
+agree for every $n$.
+\end{proof}
+
+It remains to show that recurrence of $Z$ gives a positive lower
+mean for the second integral in \hyperref[f13]{(13)}. The difficulty is
+that $H_n$ depends on $n$. We first strengthen \hyperref[f8]{(8)} to a
+conditional approximation over $Z$.
+
+\section{Conditional approximation by invariant kernels}
+
+Assume $K(A,D,V)$ and let $Y\subseteq Z\subseteq A$ as above.
+On the relative square $A\times_Z A$ the pairing of bounded tensors
+is determined by
+\[
+ \int_{A\times_Z A} a\otimes b=\int E_Z a\,E_Z b .
+\]
+For a direct construction, first give each pair of ambient cylinder
+atoms $C,C'$ mass $\int E_Z1_C\,E_Z1_{C'}$. These masses are
+nonnegative, consistent under refinement of either partition and
+have the original marginals. In the resulting completion restrict
+to the closed span of tensors with entries in $A$. The two copies
+of a bounded $z\in Z$ agree, since their squared distance is
+$2(\int z^2-\int(E_Z z)^2)=0$. Testing against functions of the
+first coordinate $x$ and of the common base gives the conditional
+projections
+\[
+  E_x(a\otimes b)=aE_Z b,\qquad E_Z^{\mathrm{rel}}(a\otimes b)=E_Z a\,E_Z b .
+\]
+These two maps are contractions. On the restricted tensor space
+the first has values in $A$ by the module rule.
+
+For a bounded kernel $K$ and bounded $\phi\in A$ define
+\[
+  K*\phi(x)=E_{A\times_Z A}\big(K(x,x')\phi(x')\mid x\big).
+\]
+The marginal identities and contractivity of $E_x$ give
+\[
+ \|(K-L)*\phi\|_2\le\|K-L\|_2\|\phi\|_\infty,\qquad
+ \|K*(\phi-\psi)\|_2\le\|K\|_\infty\|\phi-\psi\|_2 .
+\]
+
+\begin{lemma}\label{lem:kernels}
+For bounded $b\in A$ let $L_b$ denote the projection of $b\otimes b$
+onto the invariants of the diagonal $D$-action on $A\times_Z A$.
+The functions $L_b*\phi$ with $b,\phi\in A$ bounded span a dense
+subspace of $L^2(A)$. More precisely, suppose $f\in A$, $|f|\le1$, and
+\hyperref[f8]{(8)} holds at tolerance $\eta$ with a list
+$a_1,\ldots,a_J$ satisfying $|a_i|\le M_i$ for rational bounds
+$M_i$ and $J\ge1$. Set
+\[
+ B=1+\sum_{i=1}^J M_i^2,\qquad K=\sum_{i=1}^J L_{a_i}.
+\]
+For every integer $N\ge1$ there is $\phi\in A$ such that
+\[
+\|\phi\|_\infty\le (2^N-1)/B,\qquad
+ \|f-K*\phi\|_2\le\eta+\sqrt{JB/(N+1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal L u=K*u$. Each $L_{a_i}$ is the limit of averages
+of symmetric tensors bounded by $M_i^2$. Thus $\mathcal L$ is
+self-adjoint, and its operator norms on $L^2$ and on bounded
+functions with the sup norm are at most $B$, by the marginal
+identities and the conditional expectation onto $x$.
+For bounded real $u\in A$ we have
+\[
+ q(u):=\langle u,\mathcal L u\rangle
+ =\lim_{m\to\infty}\mathbb E_{s\in[-m,m]^{\operatorname{rank}D}}
+   \sum_{i=1}^J\|E_Z(a_iT^su)\|_2^2\ge0 ,
+\]
+where we use a basis of $D$. Indeed, pair each $a_i\otimes a_i$
+with the diagonal translates of $u\otimes u$, average, and move
+the invariant projection across the pairing. In rank zero the box
+is a singleton. Pair \hyperref[f8]{(8)} with $T^su$. Since the
+coefficients belong to $Z$ and are bounded by one, we obtain
+\[
+ |\langle f,u\rangle|
+ \le\eta\|u\|_2+\sum_i\|E_Z(a_iT^su)\|_2 .
+\]
+The right side is independent of the chosen coefficients.
+Averaging and applying Cauchy--Schwarz in $s,i$ gives
+\[
+ |\langle f,u\rangle|\le\eta\|u\|_2+\sqrt{Jq(u)} .
+\]
+
+Put $R=I-\mathcal L/B$. The nonnegative quadratic form $q$
+satisfies Cauchy--Schwarz by considering $q(u+tv)$ for rational $t$.
+With $v=\mathcal L u$ we get
+$\|\mathcal L u\|_2^4\le q(u)q(v)\le Bq(u)\|\mathcal L u\|_2^2$.
+Consequently
+\[
+ \|Ru\|_2^2\le\|u\|_2^2-q(u)/B .
+\]
+Put $u_h=R^h f$. The sequence $q(u_h)$ decreases, since
+\[
+ q(Ru)=q(u)-2\|\mathcal L u\|_2^2/B+q(\mathcal L u)/B^2
+ \le q(u)-\|\mathcal L u\|_2^2/B .
+\]
+Summing the preceding norm estimate from $N$ through $2N$ gives
+\[
+ (N+1)q(u_{2N})\le\sum_{h=N}^{2N}q(u_h)\le B\|u_N\|_2^2 .
+\]
+By self-adjointness and contractivity of $R$,
+\[
+ \|u_N\|_2^2=\langle f,u_{2N}\rangle
+ \le\eta\|u_{2N}\|_2+\sqrt{Jq(u_{2N})}
+ \le\left(\eta+\sqrt{JB/(N+1)}\right)\|u_N\|_2 .
+\]
+Thus $\|u_N\|_2\le\eta+\sqrt{JB/(N+1)}$, including when $u_N=0$.
+Take $\phi=B^{-1}\sum_{h<N}u_h$. Then $f-K*\phi=u_N$ by
+telescoping, and the sup bound follows from $\|u_h\|_\infty\le2^h$.
+
+We may take $\eta$ arbitrarily small, adding a zero entry to an
+empty list, and then take $N$ sufficiently large for the resulting
+$B,J$. Rescaling bounded functions and truncating general inputs
+gives density. The two kernel estimates above and
+\[
+ \|L_b-L_c\|_2
+ \le(\|b\|_\infty+\|c\|_\infty)\|b-c\|_2
+\]
+show that countable lists dense at each fixed rational bound suffice.
+The last inequality follows by telescoping the two tensors before
+projection.
+\end{proof}
+
+\begin{proposition}\label{prop:conditional}
+For $0\le f\le1$ in $A$ and $\tau>0$ there are bounded functions
+$a_r\in A$, nonnegative $e_1,e_2\in Z$ with
+$\int(e_1+e_2)<\tau$, and functions $G_s$ for $s\in D$ such that
+\begin{equation*}\tag{14}\label{f14}
+  E_Z|T^sf-G_s|^2\le T^se_1+e_2.
+\end{equation*}
+Each $G_s$ is a linear combination of the $a_r$ with
+coefficients in $Z$ taking values in one fixed bounded box.
+\end{proposition}
+
+\begin{proof}
+Choose a positive rational $\eta$ with $16\eta^2<\tau$, then a
+nonempty list in
+\hyperref[f8]{(8)} at this tolerance. With $J,B$ fixed by the list,
+take $N>JB/\eta^2$ in Lemma~\ref{lem:kernels}. We obtain a single
+bounded diagonal invariant $K$ and a bounded $\phi\in A$ with
+$\|f-K*\phi\|_2<2\eta$. Take a rational bound $M\ge1$ for
+$|\phi|$ and a finite sum of bounded tensors
+$L=\sum_r a_r\otimes b_r$ with
+$4M^2\|K-L\|_2^2<\tau$. Put
+\[
+ G_s=\sum_r a_r\,E_Z(b_rT^s\phi),\qquad
+ e_1=2E_Z|f-K*\phi|^2,\qquad
+ e_2=2M^2E_Z^{\mathrm{rel}}|K-L|^2 .
+\]
+The integrals of $e_1,e_2$ are each less than $\tau/2$.
+The coefficients of $G_s$ are bounded by $M\|b_r\|_\infty$.
+The first coordinate projection commutes with simultaneous
+translation, as is seen on tensors. Invariance of $K$ therefore gives
+\[
+ T^sf-G_s=T^s(f-K*\phi)+(K-L)*(T^s\phi).
+\]
+For every bounded $U$ on the relative square we have
+$E_Z E_xU=E_Z^{\mathrm{rel}}U$. This follows on tensors by the
+module rule, and on their closure by contractivity. Consequently
+\[
+ \begin{aligned}
+ E_Z\big|(K-L)*(T^s\phi)\big|^2
+ &\le E_Z E_x\bigl(|K-L|^2\, |(T^s\phi)(x')|^2\bigr)\\
+ &\le M^2 E_Z^{\mathrm{rel}}|K-L|^2
+ \end{aligned}
+\]
+by conditional Jensen and positivity. The elementary two-term
+square bound now gives \hyperref[f14]{(14)}. In particular the
+tensor approximation is made at the original coordinate for every
+$s$, with no invariance assumption on $L$.
+\end{proof}
+
+\section{Simultaneous returns over the larger factor}
+
+We now obtain the lower bound needed after Lemma~\ref{lem:grid}.
+The coloring argument follows Bergelson and Leibman
+\cite[\S\S3.5--3.7]{BL}. We use two families of cutoffs to account
+for the different translations of the errors in \hyperref[f14]{(14)}.
+
+\begin{proposition}\label{prop:lift}
+Suppose $K(A,D,V)$ and $\operatorname{Rec}(Z)$ hold. In the notation
+of Section~4, if $\int f>0$, then
+\[
+ \liminf_N\mathbb E_{n\in[N]}
+        \int\prod_{j=1}^s T^{S_j(n)}H_n>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Choose positive rationals $a<\int f/4$ and $\epsilon$ with
+$3u\epsilon<a^u/2$. Apply Proposition~\ref{prop:conditional} with
+$\tau$ sufficiently small as specified below. Let $\rho$ rise
+linearly from $0$ to $1$ on $[a,2a]$ and let $\sigma$ decrease
+linearly from $1$ to $0$ on $[\epsilon^2/4,\epsilon^2/2]$, both
+constant beyond these intervals. The $Z$-function
+\[
+ b=\rho(E_Z f)\sigma(e_1)\sigma(e_2)
+\]
+has integral at least $\int f-2a-4\tau/\epsilon^2$, by bounding the
+two losses $1-\sigma(e_i)$ by $4e_i/\epsilon^2$. Take $\tau$ small
+enough to make this positive.
+
+Choose a finite rational mesh on the box of coefficient vectors
+in Proposition~\ref{prop:conditional}. Take it fine enough that
+two vectors within one mesh step of the same mesh point in each
+coordinate yield combinations of the $a_r$ differing by at
+most $\epsilon$ in sup norm. The same estimate holds if all the
+$a_r$ are translated by a common vector.
+
+Let $d\ge1$ bound the degrees. On the lattice
+$D^d\oplus\Delta^d$, for $z=(z_b^D,z_b^\Delta)_{1\le b\le d}$ put
+\[
+  r_p(z)=\sum_b z_b^D p^b,\qquad s_p(z)=\sum_b z_b^\Delta p^b.
+\]
+Let $v_{ij}(m)$ have $b$th entries the coefficients of degree $b$
+in $R_i,S_j$ multiplied by $m^b$. Thus
+\[
+ r_p(v_{ij}(m))=R_i(mp),\qquad s_p(v_{ij}(m))=S_j(mp).
+\]
+Lemma~\ref{lem:color} in Appendix~A.1 gives a finite set $Q$ and an
+integer $M\ge1$ such that every coloring of $Q$ by the mesh points
+has a monochromatic grid $z+v_{ij}(m)$ contained in $Q$, for some
+$1\le m\le M$. Since both lists include zero, $z$ is itself in
+the grid.
+
+For a fixed $p\ge1$, associate to $z'\in Q$ the coefficient vector
+of $G_{r_p(z')}$ translated by $T^{s_p(z')}$. Give the mesh points
+weights by linear interpolation in each coordinate and multiplication
+across coordinates. These weights are nonnegative $Z$-functions
+summing to one. A nonzero weight requires each coordinate to lie
+within one step of the corresponding mesh value. To an ordinary
+coloring $\chi$ assign the weight $w_\chi$ given by the product
+over $z'\in Q$ of the selected weights. Then $\sum_\chi w_\chi=1$.
+For each coloring fix its first successful pair $(z,m)$ in a numerical
+ordering and let $\lambda_{z,m}$ be the sum of the weights assigned
+to that pair.
+
+Put
+\[
+  B_p=\prod_{z'\in Q} T^{r_p(z')+s_p(z')} b \prod_{z'\in Q} T^{s_p(z')} b.
+\]
+All exponents here are polynomials in $p$ vanishing at zero. By
+recurrence of $Z$, the integrals $\int B_p$ have positive lower
+mean. One may insert a zero exponent if necessary, since $0\le b\le1$.
+
+Fix a coloring with chosen pair $(z,m)$. In the following comparisons
+multiply each inequality by the nonnegative weight $B_p w_\chi$.
+For $z'=z+v_{ij}(m)$ write $r=r_p(z')$ and $h=s_p(z')$. The
+translate by $h$ of \hyperref[f14]{(14)} gives
+\[
+ E_Z|T^{r+h}f-T^hG_r|^2
+       \le T^{r+h}e_1+T^h e_2\le\epsilon^2 .
+\]
+The two products in $B_p$ bound the two summands separately by
+$\epsilon^2/2$. The conditional first absolute moment is therefore
+at most $\epsilon$, as follows also from
+$2\epsilon|v|\le v^2+\epsilon^2$. This last argument keeps the
+same weight on both sides.
+
+Compare the grid point with the one for which $R_i=0$ at the
+same $j$. Both have $h=s_p(z)+S_j(mp)$, so the basis elements
+$T^h a_k$ used for the two approximations agree. Within this
+coloring the mesh point also agrees. The two approximations therefore
+differ by at most $\epsilon$. Including the two conditional errors
+shows that each actual translate differs from the reference translate
+by at most $3\epsilon$ in conditional first absolute moment.
+The reference translate has conditional mean at least $a$ by the
+first product in $B_p$. Conditional Jensen applied to its $u$th
+power and telescoping against the other translates in the same
+column give, still after multiplication by $B_pw_\chi$,
+\[
+  T^{r_p(z)+s_p(z)+S_j(mp)}H_{mp}\ \ge\ a^u-3u\epsilon\ge a^u/2 .
+\]
+All the comparisons are thus inequalities of bounded functions
+after multiplication by a weight. No pointwise choice on the fibres
+of $Z$ is needed. Multiply the column lower bounds successively,
+keeping a single weight, and sum over the colorings assigned to
+$(z,m)$. The resulting weight is $B_p\lambda_{z,m}$. Integrate,
+use $B_p\lambda_{z,m}\le1$ on the side containing the translated
+product, remove its common translation, and sum over $z,m$.
+The product step here uses
+\[
+ W(UV-ab)=V\,W(U-a)+a\,W(V-b)
+\]
+for nonnegative $W,U,V,a,b$. Thus the two inequalities
+$W(U-a)\ge0$ and $W(V-b)\ge0$ imply $W(UV-ab)\ge0$ with exactly
+the same weight, even when it vanishes.
+Since $\sum_{z,m}\lambda_{z,m}=1$, this yields
+\[
+  (a^u/2)^s\int B_p\le |Q|\sum_{m=1}^M \int\prod_j T^{S_j(mp)}H_{mp}.
+\]
+For $p\le N$ each $n=mp\le MN$ occurs at most $M$ times. Hence
+the mean of the desired integrals through $MN$ is bounded below
+by $(a^u/2)^s/(|Q|M^2)$ times the mean of $\int B_p$ through $N$.
+Nonnegativity extends the positive lower mean to all lengths.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:recurrence}]
+Induct on $\operatorname{rank}\Delta=r-\operatorname{rank}D$.
+Lemma~\ref{lem:join} gives recurrence on $Z$, including in
+codimension zero. Proposition~\ref{prop:lift} and \hyperref[f13]{(13)}
+now give recurrence for the complete grid. The reduction in Section~4
+proves $\operatorname{Rec}(A)$.
+\end{proof}
+
+For $A=X$, $D=0$ and $V=\varnothing$, condition $K(A,D,V)$ holds
+with the single coefficient $1$, and $Z_V(A)$ consists of constants.
+Proposition~\ref{prop:recurrence} therefore gives recurrence for
+$f_0$, contrary to Section~1. This proves the finite assertion.
+It remains to justify the arithmetic strength of the argument.
+
+\section{Uniform coding in arithmetic}
+
+The existence of a projection at each fixed stage is insufficient
+for the two inductions in Section~4. We need one arithmetic formula
+for \hyperref[f12]{(12)} with all the parameters varying. We give a
+construction in $\mathsf{ACA}_0$ in which the number of Turing jumps
+used for the analytic data is bounded independently of the rank.
+
+\subsection{Dense lists and projections}
+
+A fast name for an $L^2$ vector is a program producing rational
+cylinder approximants at precision $n$ with error at most $2^{-n}$.
+Equivalently one can require the pairwise distances at indices $m,n$
+to be at most $2^{-m}+2^{-n}$. Identify names at distance zero.
+There is no need first to decide which atoms have mass zero. If a
+rational bound $B$ for the vector is supplied, one can clip each
+approximant to $[-B,B]$. For entries bounded in modulus by $B_i$
+in both lists, telescoping gives
+\[
+ \left\|\prod_i f_i-\prod_i g_i\right\|_2
+ \le\sum_i\|f_i-g_i\|_2\prod_{j\ne i}B_j .
+\]
+This also holds for entries on different copies of a coordinate
+space by the marginal identities.
+
+\begin{lemma}\label{lem:projection}
+Suppose a listed family of vectors, its inner products and the
+ambient dense list are computable relative to an oracle $D$, with
+norms of finite rational combinations computable there. Projection
+onto its closed span on all dense inputs is computable relative
+to the jump $D'$, uniformly in numerical indices for the lists.
+\end{lemma}
+
+\begin{proof}
+For a dense input $q$ enumerate the rational span $(y_i)$ and put
+$d^2=\inf_i\|q-y_i\|_2^2$. A strict upper bound $d^2<a$ has a
+finite positive witness relative to $D$. Thus $D'$ suffices to
+bracket $d^2$ and choose vectors with excess squared distance less
+than $2^{-2n-4}$. The midpoint of $y_i,y_j$ belongs to the span, so
+the parallelogram identity gives
+\[
+  \|y_i-y_j\|_2^2\le 2(\|q-y_i\|_2^2-d^2)+2(\|q-y_j\|_2^2-d^2).
+\]
+These bounds give a fast limit with room for rounding the vector
+names. Taking rational variations in each generating direction
+gives orthogonality of the residual. The limit is therefore the
+orthogonal projection. For later inputs approximate first on the
+ambient dense list and use contractivity, without a new infimum
+search.
+\end{proof}
+
+\begin{lemma}\label{lem:conditional-rules}
+The projection $P$ onto the closed span of a unital rational algebra
+of bounded functions preserves order and constant bounds. For bounded
+members $a$ of the span and bounded $f$ one has $P(af)=aPf$.
+In particular $P(f^2)\ge(Pf)^2$ and $P(f^u)\ge(Pf)^u$ for
+$f\ge0$ and integers $u\ge1$.
+\end{lemma}
+
+\begin{proof}
+The closed span contains the positive parts and clippings of its
+elements. Indeed a Lipschitz function of constant $L$ on $[-B,B]$
+has Bernstein polynomial approximations with error at most
+$BL/\sqrt n$. After rescaling to $[0,1]$, sum the variances of
+$n$ independent Bernoulli variables and apply Cauchy--Schwarz to
+the deviation of their average. For the piecewise linear functions
+with rational breakpoints used here the coefficients are rational.
+Apply the estimate first to bounded algebra elements and then use
+Lipschitz continuity in $L^2$. Products of bounded elements of the
+span follow by clipping approximants and applying the product estimate.
+
+If $f\le B$, put $h=(Pf-B)_+$. Orthogonality gives
+$\|h\|_2^2=\langle f-B,h\rangle\le0$. The lower bound follows
+likewise, including positivity. Testing against products in the
+dense algebra and passing to bounded limits gives $P(af)=aPf$.
+Thus
+\[
+ P(f^2)-(Pf)^2=P((f-Pf)^2)\ge0.
+\]
+For the power inequality use
+$x^u\ge y^u+u y^{u-1}(x-y)$ for $x,y\ge0$. This follows by factoring
+$x^u-y^u$ and comparing each term of the quotient with $y^{u-1}$
+on the two sides of $y$. The inequality passes from cylinders to
+bounded names by the product estimate. With $x=f$ and $y=Pf$,
+projection kills the linear term by the module rule.
+\end{proof}
+
+\subsection{Two jumps suffice}
+
+Write $D_i=0^{(i)}$ for the $i$th Turing jump of the computable
+sets. The number of jumps here concerns the analytic operations
+on a presented system.
+
+\begin{proposition}\label{prop:jumps}
+Given a translation-invariant binary shift with cylinder masses
+computable in $\xi$, the dense lists, cube integrals, conditional
+projections and invariant kernels used in Sections~1--6 are
+computable uniformly in $\xi''$. For the kernels on $A\times_Z A$
+we assume $K(A,D,V)$ as in Section~5 and compute the kernels
+$L_b$ on the indicated bounded inputs. The input names and
+supremum bounds are supplied to the procedures.
+
+For a computable list of closed rational linear conditions on
+cylinder masses, suppose every finite sublist is consistent with
+the shift and probability axioms of Section~1. One can choose a
+law satisfying all the conditions for which a single $D_2$
+suffices for the preceding computations, uniformly in an index for
+the list. This applies in particular under the counterexample
+hypothesis of Section~1.
+\end{proposition}
+
+\begin{proof}
+A strict failure of a proposed Cauchy stage has an enumerable witness
+relative to the data defining the approximants, namely two later
+approximants at distance strictly above the rational tolerance. A
+jump of these data decides this test for all numerical indices.
+The complementary weak estimate suffices by working at extra
+precision.
+
+\emph{Choice of the law.}
+We use the low basis argument of Jockusch and Soare \cite{JS}
+in the following explicit form. Interleave the conditions of the
+given list with the shift and probability axioms. The argument of
+Section~1 gives an infinite computable tree even for this general
+list. From the resulting tree $\mathcal T$ we obtain a path $\xi$ and its jump $\xi'$
+uniformly in $D_1$. Given a prefix $\sigma$ and a finite set $I$ of
+program indices, call an extension $\tau\in\mathcal T$ admissible
+if, for every $i\in I$, no halting computation of
+$\Phi_i^\tau(i)$ is seen within $|\tau|$ steps using only queries
+below $|\tau|$. The property that admissible extensions exist at
+every length at least $|\sigma|$ is decidable in $D_1$, since failure
+is witnessed by one length and a finite test there.
+
+Start with empty $\sigma,I$. At stage $e$ try to adjoin $e$ to $I$.
+If the property persists, make the addition and record divergence.
+Otherwise leave $I$ unchanged and record convergence. Then pass to
+the first child of $\sigma$ retaining the property with the current
+$I$. Such a child exists by finite branching and closure under
+prefixes of the finite avoidance tests. This construction is a
+numerical recursion in $D_1$. On the resulting path a recorded
+divergence excludes every finite witness of halting. For a recorded
+convergence there was a length at which every admissible extension
+for the old $I$ witnessed halting. The path has such an extension
+as prefix. Thus the records compute $\xi'$ and the cylinder masses
+have fast names relative to $\xi$ itself.
+
+The second jump $\xi''$ is then computable in $D_2$, by replacing
+each call to $\xi'$ by the uniform procedure using $D_1$. In the
+rest of the proof write $J_1=\xi'$ and $J_2=\xi''$, also allowing
+an arbitrary presentation of the stated kind.
+
+\emph{Absolute cubes, $J_1$.}
+For all words $V$ simultaneously take Cauchy stages for the
+translated rectangular averages of bounded rational cylinder
+tensors. Lemma~\ref{lem:joint} proves existence. The test uses
+only $\xi$ for the finite averages and their distances, so $\xi'$
+suffices for the stages. The control function of the contradiction
+in Lemma~\ref{lem:joint} is not needed in this computation. We
+obtain the integrals on $C_V$ and the $L^2(X)$ names in
+\hyperref[f4]{(4)}. The tensor lists are dense by construction.
+The diagonal limits in \hyperref[f2]{(2)} and \hyperref[f3]{(3)}
+are identities between entries of this one table.
+
+\emph{Ambient factors and joins, $J_2$.}
+For each $V$ project onto the closed span of the rational algebra
+of cylinder duals \hyperref[f4]{(4)}. Also, for each $V,\Delta$,
+form the ambient join
+\[
+ \mathcal B=\bigvee_U Z_{V,U}(X),
+\]
+where $U$ ranges over the words in $\Delta$, including the empty
+word. For this projection use directly the rational algebra of all
+the corresponding cylinder duals. Both algebras are listed in $J_1$.
+Bounded telescoping extends the duals from cylinders, so their
+closed spans are the required spaces. Lemma~\ref{lem:projection}
+therefore gives both projections in $J_2$. By
+Lemma~\ref{lem:conditional-rules} the projections of clipped
+cylinders are dense at fixed bounds. Arbitrary finite compositions
+of the contractions are computable at the same level. For error
+$\eta$ in a product of $t$ projections, allow error less than
+$\eta/(t+1)$ on the initial input and in returning a cylinder
+after each projection.
+
+\emph{Restrictions and commutation.}
+First take $A=Z_U(X)$ with its bounded projected lists in $J_2$.
+In Proposition~\ref{prop:restriction} the near minimizer $p$
+can be taken from the rational algebra of intrinsic duals on these
+lists. There is no need to compute the infimum. For a fixed
+tolerance subdivide the interval of squared errors from zero through
+$\|g\|_\infty^2+1$, using the supplied bound, into finitely many
+intervals of width less than $\epsilon^2/2$. Take a witness in the
+first occupied interval and allow the remaining slack for polynomial
+clipping. Existence in an interval is an arithmetic predicate on
+indices. The variation inequality extends to the all-$r$ dual by
+bounded approximation from the lists. This proves commutation
+before using it to identify any products with projections onto
+intersections. The same argument then applies to every finite
+intersection $A$, since the products furnish bounded dense lists
+in $J_2$. In particular the intrinsic projections are restrictions
+of the ambient ones.
+
+For $W_j$ as in Lemma~\ref{lem:join}, put
+$\mathcal B_j=Z_{W_j}(X)$, taking $W_j=V$ for $\Delta=0$.
+These factors increase to $\mathcal B$. By \hyperref[f7]{(7)}
+the map $E_A$ preserves each $\mathcal B_j$. Hence it preserves
+$\mathcal B$ and by self-adjointness commutes with $E_{\mathcal B}$.
+In fact
+\[
+ Z=\bigvee_j (A\cap\mathcal B_j)=A\cap\mathcal B,
+ \qquad E_Z=E_A E_{\mathcal B}.
+\]
+For the reverse inclusion approximate a vector of $A\cap\mathcal B$
+from the union of the $\mathcal B_j$ and apply $E_A$ to the
+approximants. The projected vectors lie in the corresponding
+intersections and still approximate the vector. This computes
+$E_Z$ in $J_2$ without a further search for a convergence stage.
+On $A$ we can therefore use $E_{\mathcal B}$ itself for $E_Z$.
+For general cylinders in the construction of the pair masses
+we use the full product $E_A E_{\mathcal B}$. The relative law
+and the two conditional maps of Section~5 are computable in $J_2$
+by the displayed formulas there.
+
+\emph{Diagonal action on absolute cubes.}
+On $C_W(X)$ the span of the generator differences in the proof of
+Lemma~\ref{lem:cube} has a dense list from cylinder tensors in $J_1$.
+Lemma~\ref{lem:projection} gives the complementary projection
+in $J_2$. On $C_W(A)$ the diagonal averages are restrictions of
+the same averages, so their limit agrees with this projection
+on the closed subspace. In particular the invariant function in
+\hyperref[f9]{(9)} is computable by contraction on supplied bounded
+tensor inputs. For intrinsic tensor approximants one can search
+in parallel for finite averages strictly within the prescribed
+error of this limit, testing in the ambient norm. These averages retain the input bound.
+
+\emph{Means of expressions involving a translate.}
+The remaining issue is the projection on the relative square.
+A Cauchy test applied directly to its $J_2$ presentation would use
+another jump. Instead we compute the limiting squared norm by
+projection in a space with a $J_1$ presentation.
+
+If $D=0$ then $L_b=b\otimes b$. If $V=\varnothing$ and $\Delta=0$
+then $Z$ consists of constants. Compute the invariant projection
+on $X\times X$ with the ordinary product law and restrict it to
+$A\times A$ as for absolute cubes. Its cylinder pairings are
+computable in $\xi$, so $J_1$ suffices on dense inputs.
+In what follows suppose $D\ne0$ and some word $(V,U)$ with $U$
+in $\Delta$ is nonempty.
+
+Write $\mathbb M_s$ for the limit of means
+over integer boxes in a basis of $D$ as the shortest side tends to
+infinity, uniformly in the starting points, whenever this limit
+exists. Consider the rational algebra $\mathcal R$ of finite
+expressions $u_s$ obtained from
+\[
+ T^{\ell(s)}a,\qquad a\ \text{a rational cylinder function},
+ \qquad \ell\colon D\longrightarrow\Lambda\ \text{linear},
+\]
+by sums, products, rational multiples and the operations
+$D_W(u_{\omega,s}:\omega\ne0)$ for arbitrary words $W$.
+Each expression has a rational sup bound independent of $s$.
+The pairings
+\[
+ [u,v]=\mathbb M_s\int_X u_s v_s
+\]
+exist and are uniformly computable in $J_1$.
+
+Indeed replace each occurrence of a dual by its finite average
+in \hyperref[f1]{(1)}, using a fresh block of variables at each
+occurrence. After expansion every term is an integral of a product
+of cylinders translated by linear maps of all the variables
+together, including $s$. The proof of Lemma~\ref{lem:joint}
+applies verbatim to this list of maps, with an identity action and
+input $1$ added if necessary. They give commuting actions on
+the finite models of that proof. Thus the simultaneous rectangular
+limit exists. Its Cauchy test uses only $\xi$ to enumerate
+strict violations. Thus $J_1$ computes the limit directly. To identify it, first keep the outer boxes
+fixed and let the innermost boxes grow. At fixed outer indices the
+limits exist in $L^2$ by the dual formula and bounded telescoping.
+Continue outwards. Whenever all remaining boxes are sufficiently
+long, the joint estimate persists on taking each inner limit.
+Hence the final mean in $s$ has that same limit, uniformly in its
+initial point.
+
+More explicitly, order the dual occurrences from the inside out.
+After restoring $j$ exact duals, keep all the other averages
+finite. The resulting scalar is computable in $J_1$ for each
+finite tuple of boxes, by bounded evaluation using the absolute
+dual table. The induction assertion is that this scalar differs
+from the joint limit by at most a given tolerance whenever all
+remaining boxes exceed the original threshold. To pass from $j$
+to $j+1$ take one box limit with every other box fixed. This is
+one numerical induction on the number of restored occurrences,
+with no increasing string of limit quantifiers.
+
+Complete $\mathcal R$ modulo zero seminorm for this pairing.
+Let $\mathcal S$ be the closed span of the unital rational algebra
+generated by
+\[
+ D_W(u_{\omega,s}:\omega\ne0),\qquad
+ W=(V,U),\quad U\ \text{a word in }\Delta,\quad u_\omega\in\mathcal R .
+\]
+Each generating expression has values in $\mathcal B$ at every
+$s$, as does every polynomial in these expressions. We use this
+pointwise statement only for the chosen expressions, never for
+abstract vectors in the completion. By Lemma~\ref{lem:projection} the projection $\Pi$
+onto $\mathcal S$ is computable in $J_2$ on this completion.
+In particular, for every bounded $b\in A$ set
+\[
+ h_s=b\,T^s b,\qquad M_b=[\Pi h,\Pi h].
+\]
+A bounded cylinder approximation to $b$ approximates $h$ in
+$L^2(X)$ uniformly in $s$, so $M_b$ is computable on later names
+by contractivity. The same bounded approximation permits $h$ in
+pairings and as an argument of a dual in the generating list,
+by passage to the closure.
+
+\emph{The norm identity.}
+Suppose $K(A,D,V)$ holds. We claim that
+\[
+ \mathbb M_s\|E_Z h_s\|_2^2=M_b .
+\]
+In particular the left side exists with the stated uniformity.
+Choose elements $p_j$ of the generating algebra of $\mathcal S$
+converging to $\Pi h$ in the mean norm and bounded by a fixed
+constant for all $j,s$. Indeed, approximate $\Pi h$ from that
+algebra with mean norm error below $2^{-j}$ by strict search.
+Clip to the bound for $h_s$, allowing a uniform error below
+$2^{-j}$ for polynomial approximation on the known bounded
+interval for each approximant. Clipping decreases distance to
+$h_s$. For elements of $\mathcal S$ the excess squared distance
+to $h$ over its minimum equals the squared distance to $\Pi h$.
+
+Write $r_{j,s}=h_s-p_{j,s}$. For every fixed nonempty $W=(V,U)$
+and $l=|W|$,
+\[
+ \mathbb M_s U_X^W(r_{j,s})^{2^l}
+ = [r_j,D_W(r_j,\ldots,r_j)]\longrightarrow0 \qquad (j\to\infty).
+\]
+The dual lies in $\mathcal S$ by the bounded approximation just
+described and has a bound independent of $j$. The identity
+follows from \hyperref[f4]{(4)}. Since $h-\Pi h$ is orthogonal to
+$\mathcal S$, one may replace $r_j$ in the first slot of the
+pairing by $\Pi h-p_j$, whose mean norm tends to zero.
+
+For any $\delta>0$, apply \hyperref[f8]{(8)} to $b$ at a sufficiently
+small tolerance. Multiplying by $b$ and projecting gives an
+approximation to $E_Zh_s$ by
+$\sum_i E_{\mathcal B}(b a_i)c_{i,s}$, since $h_s\in A$ and
+$c_{i,s}\in Y\subseteq\mathcal B$. Approximate the finitely many
+fixed factors $E_{\mathcal B}(b a_i)$ by linear combinations of
+products of normalized cylinder duals defining $\mathcal B$.
+The total $L^2$ error can be made less than $\delta$ for every
+$s$, as $|c_{i,s}|\le1$. Choose one nonempty prefix $W=W_k$
+containing all the words used and $V$ as subwords. This is
+possible by Lemma~\ref{lem:join}, including $W=V$ when $\Delta=0$.
+Thus by \hyperref[f5]{(5)} there are constants $C$ independent
+of $\delta$ and $C_\delta$ independent of $j,s$ such that
+\[
+ |\langle r_{j,s},E_Zh_s\rangle|
+ \le C\delta+C_\delta U_X^W(r_{j,s}).
+\]
+Here $C$ bounds $r_{j,s}$, and $C_\delta$ may be the sum of the
+absolute scalar coefficients in the finite approximations. The
+inequality is independent of any choice of the $c_{i,s}$.
+
+Since $p_{j,s}\in\mathcal B$ and $E_Z h_s=E_{\mathcal B}h_s$,
+\[
+ \|E_Zh_s\|_2^2-\langle p_{j,s},h_s\rangle
+     =\langle r_{j,s},E_Zh_s\rangle .
+\]
+For fixed $\delta$ and its word $W$, take box means and apply the
+power mean inequality to the preceding bound. The upper limit of
+the absolute error of the means is at most
+\[
+ C\delta+C_\delta
+       \big(\mathbb M_s U_X^W(r_{j,s})^{2^{|W|}}\big)^{1/2^{|W|}} .
+\]
+All limits used here are uniform in the box starts. Let $j$ grow
+and then let $\delta$ decrease. Since $[p_j,h]\to M_b$, this
+proves the claim. In particular, no convergence rate for the
+approximations in \hyperref[f8]{(8)} enters the computation.
+
+\emph{Kernels on the relative square.}
+Write $v=b\otimes b$, let $U^s$ denote simultaneous translation
+on $A\times_Z A$, and put $v_F=\mathbb E_{s\in F}U^s v$.
+We have just computed the uniform mean of
+\[
+ \langle v,U^s v\rangle=\|E_Z(b\,T^s b)\|_2^2 .
+\]
+For boxes $F,G$ we therefore have
+\[
+ \langle v_F,v_G\rangle
+ =\mathbb E_{t\in F}\mathbb E_{s\in G}
+       \langle v,U^{s-t}v\rangle\longrightarrow M_b
+\]
+as the shortest side of $G$ grows, uniformly in $F$. Indeed the
+inner mean has that limit uniformly in $t$. This includes $F=G$.
+Hence the $v_F$ are Cauchy. Their limit is invariant by the box
+boundary estimate and has the same pairing as $v$ against every
+invariant, so it is $L_b$. For a prescribed accuracy $\epsilon$
+search in parallel over centered boxes for
+\[
+ \|v_F\|_2^2<M_b+\epsilon^2 .
+\]
+This strict test has a finite witness in $J_2$. The selected
+average has error less than $\epsilon$, since the squared error
+is $\|v_F\|_2^2-M_b$. Equivalently, before forming any limit one
+can use $\|(v_F+v_G)/2\|_2^2\ge M_b$, by comparison with $v_H$
+as the shortest side of $H$ grows. By the parallelogram identity
+two successful averages then have distance at most $2\epsilon$.
+All averages retain the tensor bound. Leaving slack to approximate
+their entries by bounded projected cylinders gives a fast name
+without a prior projection on the relative square. In particular,
+the pairing identity for $q$ in Lemma~\ref{lem:kernels} follows
+already by moving each centered average across the pairing, since
+it is self-adjoint. No algorithm for projection of other vectors
+on that square is needed.
+
+\emph{Approximating by kernel images.}
+Once a list in \hyperref[f8]{(8)} is given, the argument of
+Lemma~\ref{lem:kernels} uses finite sums and compositions of these
+operators. For squared error less than $\theta$, take
+$0<2\eta<\min(1,\theta)$ and then $N>JB/\eta^2$. The successive
+sup bounds $2^h$ and the kernel estimates of Section~5 determine
+the needed precision at every operation. One can also search the
+rational span of images on the projected cylinder lists by
+enumerating candidates and witnesses to strict error bounds.
+The estimate on $L_b-L_c$ in that lemma ensures density for this
+search. Each relative square serves only its own tuple.
+\end{proof}
+
+\subsection{The induction formulas}
+
+Use $D_2$ as the single oracle, simulating the lower tables by the
+programs above. The search for a relative kernel name is a uniform
+procedure whose totality is proved under $K(A,D,V)$. This is the
+hypothesis at every such call. In fact the proof for $L_b$ uses
+\hyperref[f8]{(8)} only for $b$, and \hyperref[f8]{(8)} itself
+involves only the ambient tables. We require no decision of
+$K(A,D,V)$ and make no assertion about that search on other
+tuples. A program for
+a conditional projection on a fast name first calls the input at the
+precision dictated by contractivity. The product estimate and the
+kernel estimates in Section~5 give analogous programs for
+bounded tensors, dual functions, conditional moments, clippings,
+ramps and mesh weights. When taking a bounded limit in
+Lemma~\ref{lem:compact-properties}, the limiting vector already
+has a name or a modulus is supplied. The proof makes no unrestricted
+selection of a limit from a convergent program.
+
+Validity of a name is a numerical assertion about finite computation
+traces relative to the oracle. One requires totality and the weak
+pairwise Cauchy bounds, which together have a universal-existential
+number formulation. Once validity holds, a strict error bound admits
+a finite witness. Positivity and supplied sup bounds can be imposed
+by vanishing $L^2$ norms of positive parts of violations, and factor
+membership by vanishing projection residuals. The quantifiers in
+\hyperref[f8]{(8)} run successively over the input name and tolerance,
+a fixed list and bound, the translate, and a coefficient list with
+its error witness. All these are numbers. Only finitely many choices
+are collected at each tolerance on a finite averaging interval.
+
+The assertion $\limsup_n a_n\ge b$ for a bounded sequence of named
+reals says that for every precision $l$ and stage $N$ there is an
+$n\ge N$ with $a_n>b-2^{-l}$. For a finite mean of upper limits
+use a finite list of rational lower bounds within the required total
+tolerance. This interprets the argument of Section~3 by number
+quantifiers. Likewise, positivity of the lower mean in
+$\operatorname{Rec}(A)$ means that some positive rational lower
+bound holds beyond a numerical stage.
+
+Thus \hyperref[f12]{(12)} is one arithmetic formula ranging over
+numerical codes of words, direct summands, finite intersections,
+bounded names and polynomial families. The prefix induction on $j$
+and the codimension induction both use the same oracle, available
+before either induction. In particular the programs constructed
+at a step are asserted to be total at each requested precision
+by induction. The oracle need not decide totality of programs
+relative to itself.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Proposition~\ref{prop:jumps} and the preceding interpretation
+place the contradiction at the end of Section~6 in $\mathsf{ACA}_0$.
+The sentence \hyperref[fP]{(P)} is first order. Arithmetical
+conservativity therefore gives its derivability in Peano arithmetic,
+as proved in \hyperref[unit3]{Appendix~B}. Alternatively, since the
+number of auxiliary tables is fixed, the substitution argument
+of Appendix~B.2 eliminates their definitions in reverse order.
+\end{proof}
+
+\subsection{A lower bound for the projection problem}
+
+\begin{proposition}\label{prop:sharp}
+There is a translation-invariant binary shift on $\mathbb Z$ with
+computable cylinder masses for which every fast name of
+$E_{Z_{(1,1)}(X)}f_0$ computes $0''$. Here $f_0$ is the indicator
+of label $1$ at the origin.
+\end{proposition}
+
+\begin{proof}
+For each $e\ge0$, we first construct uniformly computable
+stationary laws $\mu_e$ on signs with mean zero. Write $y$ for
+the sign at the origin. If $\Phi_e^{0'}(e)$ halts, $\mu_e$ is
+supported on sequences of a common finite period. Otherwise
+$U^{(1,1)}_{\mu_e}(y)=0$.
+
+Use a coding of finite traces that can be checked by a finite
+computation once the oracle answers to the queries in the trace
+are specified. At each stage $t\ge0$ choose the least code at most $t$ of a putative
+halting trace of $\Phi_e^{0'}(e)$ with ordinary halting witnesses
+for the positive oracle answers and no refutation within $t$
+steps of any negative answer. Use $t+1$ if there is no such code.
+This is a computable sequence. If the computation halts, the code
+eventually stabilizes at the least correct trace with witnesses,
+because every smaller spurious one is eventually excluded. If it
+does not halt, each fixed code is eventually excluded and there
+are infinitely many changes.
+
+Start with the equiprobable constant signs. For $t\ge1$ set
+\[
+ L_t=2^{(t+4)^2},\quad B_t=2^{t+3},\quad
+ P_t=B_t L_t,\quad H_t=P_t/4.
+\]
+Whenever the code changes at stage $t$, take $B_t$ independent
+words of length $L_t$ from the current law, concatenate them,
+repeat the result periodically, and translate
+by an independent uniform residue modulo $P_t$. Use its law as
+the new law. At other stages retain the old law. Every finite stage
+is rational, stationary and centered. The distribution in a window
+of diameter $R$ changes in total variation by at most $R/L_t$.
+Indeed, unless the window crosses a block boundary the old
+distribution is exact by stationarity. The summable bound has a
+computable tail, so the limiting cylinder law is computable.
+Finitely many changes give the asserted periodicity.
+
+At a change of code, take independent $a,b$ in $[H_t]$.
+Except for a proportion at most $4L_t/H_t$, the four positions
+$0,a,b,a+b$ are in distinct blocks for every offset. Indeed one
+need only exclude $a<L_t$, $b<L_t$ and $|a-b|<L_t$, since the
+four positions lie in half a period. Their sign product then has
+mean zero by independence and centering. In the limiting law the
+absolute value of the averaged fourfold correlation is thus at most
+\[
+ 4L_t/H_t+4H_t\sum_{n>t}1/L_n ,
+\]
+which tends to zero since $\sum_{n>t}1/L_n\le2/L_{t+1}$ and
+$P_t/L_{t+1}=2^{-t-6}$. In the case of infinitely many changes,
+Lemma~\ref{lem:joint} identifies the limit along these squares
+with $U^{(1,1)}_{\mu_e}(y)^4$. This proves the dichotomy.
+
+Combine these laws in one binary shift. Choose $e$ with probability
+$2^{-e-1}$ and encode each sign of a sample from $\mu_e$ by a block
+of length $q_e=e+6$. Put ones at positions $0,1$, the bit
+$(1+y)/2$ for the corresponding sign at position $3$, and zeros
+elsewhere in that block, numbering from zero. Translate by a
+uniform offset modulo $q_e$. This gives a stationary binary law
+by stationarity of the input signs. Its cylinder masses are
+computable by truncating the geometric tail. The only consecutive
+ones start at block origins. Write $C_e$ for the cylinder requiring
+such a start at zero and at $q_e$ with none between. This selects
+exactly component $e$ at offset zero. Put
+\[
+ g_e=1_{C_e}(2T^3 f_0-1),\qquad
+ \|g_e\|_2^2=2^{-e-1}/q_e,\qquad P=E_{Z_{(1,1)}(X)} .
+\]
+
+If the computation halts, $g_e$ is periodic under $T$. Thus
+$u=g_e-Pg_e$ is periodic, say with period $p$, since $P$ commutes
+with $T$. By \hyperref[f6]{(6)} and \hyperref[f2]{(2)},
+\[
+ 0=U_X^{(1,1)}(u)^4\ge p^{-1} U_X^{(1)}(u^2)^2
+      \ge p^{-1}\|u\|_2^4 .
+\]
+The first inequality retains the multiples of $p$, and the last
+uses the constants in the invariant subspace. Hence $Pg_e=g_e$.
+If the computation does not halt, a fourfold correlation of $g_e$
+vanishes unless both increments are multiples of $q_e$. Taking
+boxes of side $q_e H$ and dividing both increments by $q_e$ gives
+\[
+ U_X^{(1,1)}(g_e)^4
+   = \frac{2^{-e-1}}{q_e^3} U_{\mu_e}^{(1,1)}(y)^4=0 .
+\]
+Thus $Pg_e=0$ by \hyperref[f6]{(6)}. By self-adjointness,
+$\langle 2T^3 P f_0-1,g_e\rangle$ is $2^{-e-1}/q_e$ in the
+halting case and zero otherwise. Write $c_e=2^{-e-1}/q_e$. Given access to a fast name of $P f_0$,
+read a cylinder approximant at error at most $c_e/16$. Substitution
+in the pairing costs at most $c_e/8$ since $\|g_e\|_2\le1$.
+Compute the new pairing to within $c_e/8$ from the cylinder law
+and compare with $c_e/2$. The total error is at most $c_e/4$,
+giving the reduction from $0''$.
+In particular $0'$ cannot compute such a name. Otherwise a program
+with oracle $0'$ could halt on $e$ exactly when $e\notin0''$,
+a contradiction on its own index.
+\end{proof}
+
+The lower bound concerns projection on general computably presented
+systems. It makes no assertion of optimality for the proof of
+finite recurrence or for the selection of a law under the
+counterexample hypothesis.
+
+\section*{Appendix A. Finite lemmas and equivalent formulations}
+
+\subsection*{A.1. Polynomial coloring of an integer box}
+
+The following finite form of polynomial van der Waerden recurrence
+uses the color-focusing argument of Walters \cite[\S\S2--3]{Walters}.
+We include the vector version and its induction on coded families.
+
+\begin{lemma}\label{lem:color}
+Let $\mathcal P$ be a finite family of polynomials with coefficients
+in $\mathbb Z^m$ and zero constant term, and let $q\ge1$. There exists
+$B\ge1$ such that every $q$-coloring of $[-B,B]^m\cap\mathbb Z^m$
+has $x$ and $1\le t\le B$ for which $x$ and all $x+P(t)$,
+$P\in\mathcal P$, lie in the box and have the same color.
+\end{lemma}
+
+\begin{proof}
+Discard zero polynomials. The empty family is immediate. Fix a
+degree bound $d$ and give the family weight equal to the tuple
+of numbers of distinct leading vectors at each degree, from $d$
+down to one. Assume the assertion for smaller weights and arbitrary
+color counts. Choose $p\in\mathcal P$ of least degree.
+
+By induction on $0\le j\le q$ we find a radius $B$ guaranteeing
+centres $x_0,\ldots,x_j$ and positive times $t_1,\ldots,t_j$ of
+sum at most $B$ with the following property. For every $l<k\le j$
+and every $P\in\mathcal P$ all the indicated points are in the
+box and
+\[
+  \chi\big(x_k+P(t_{l+1}+\cdots+t_k)\big)=\chi(x_l).
+\]
+Start with $x_0=0$. Given a radius $B$ at stage $j-1$, form the
+family
+\[
+  R_{P,N}(t)=P(t+N)-P(N)-p(t), \qquad 0\le N\le B,\quad P\in\mathcal P .
+\]
+The leading classes at higher degrees are unchanged. At the least
+degree the class of $p$ disappears and the other classes translate
+injectively. Thus the weight drops.
+
+Let $B'$ be the smaller-weight bound for $q^{(2B+1)^m}$ colors.
+On the $B'$ box use the refined coloring
+$z\mapsto(\chi(z+y))_{y\in[-B,B]^m\cap\mathbb Z^m}$.
+It gives $z,t$ with $1\le t\le B'$ and the same refined color at
+$z$ and every $z+R_{P,N}(t)$. For the refined coloring and the
+new chain it suffices to begin with a box of radius
+\[
+  B+B'+\max_{1\le t\le B'}\|p(t)\|_\infty.
+\]
+Take the previous chain for $y\mapsto\chi(z+y)$ in the $B$ box.
+Translate all its points by $z$ and append $z+x_{j-1}-p(t)$
+with time $t$. For each $l\le j-1$ set $N=t_{l+1}+\cdots+t_{j-1}$,
+including $N=0$ for the empty sum. The new point shifted by $P(N+t)$
+equals
+\[
+  z+R_{P,N}(t)+x_{j-1}+P(N).
+\]
+Since $x_{j-1}+P(N)$ lies in the old box, the refined equality
+and the old chain give the required color. The radius covers the
+new centre and all shifted points, and the new time sum is at most
+$B+B'$. At $j=q$ two of the $q+1$ centres have the same color.
+Take the later centre and the sum of the intervening times.
+
+For the arithmetic justification, if any families of degree at most
+$d$ in dimension $m$ fail for any color count, choose a least failing
+weight by minimizing successive coordinates. The assertion that a
+given prefix admits a failing completion is one arithmetic formula
+on finite codes. Induction on the prefix length therefore suffices
+also for variable $d$. The preceding construction contradicts
+minimality.
+\end{proof}
+
+\subsection*{A.2. A finite Cauchy criterion for joint averages}
+
+We give a rational version of the reduction by structured functions
+in Walsh \cite{Walsh} and Zorin-Kranich \cite[\S6]{ZK}. The point
+for Lemma~\ref{lem:joint} is that a finite list of possible scales
+can be chosen before the finite system is specified.
+
+Take $m\ge1$ and let $T_0=1,T_1,\ldots,T_j$ be commuting permutation actions of
+$\mathbb Z^m$ on a finite probability space with positive rational
+atom weights preserved by each action. For rational inputs
+$|f_i|\le1$ and an integer box $B$ put
+\[
+  A_B(u)=\mathbb E_{g\in B}\left(\prod_{i<j} T_i(g)f_i\right)T_j(g)u .
+\]
+Write $\ell(B)$ for the shortest side length, counting lattice points.
+
+\begin{lemma}\label{lem:finite-cauchy}
+Given $m,j$, a rational $0<\varepsilon\le1$, a start $M\ge1$ and a
+total function $F\colon\mathbb N\to\mathbb N$, one can construct a
+finite nonempty list of thresholds $L\ge M$ independent of the
+finite system and inputs. For each such system and inputs there is a
+threshold on the list such that
+\[
+ \|A_B(f_j)-A_{B'}(f_j)\|_2\le\varepsilon
+\]
+whenever both boxes lie in $[-F(L),F(L)]^m$ and both have shortest
+side at least $L$. The construction is by numerical induction
+relative to the same $F$.
+\end{lemma}
+
+For $j>0$ fix a rational $0<\gamma\le1$. For each integer $s\ge1$
+let $\Sigma_s$ be the polytope of $|\sigma|\le1$ such that the array
+$(T_j(g)\sigma)_{\|g\|_\infty\le s}$ lies within sup distance
+$\gamma$ of a single convex combination of arrays
+\[
+  \left(\prod_{i<j}T_i(g)b_i\right)_{\|g\|_\infty\le s}.
+\]
+Here the $b_i$ take values in a fixed symmetric rational mesh of
+$[-1,1]$ with rounding error at most $\gamma/(4j)$. The polytopes
+are symmetric and decrease with $s$. They contain the sup ball of
+radius $\gamma$ since zero belongs to the convex hull.
+
+\begin{lemma}\label{lem:inversion}
+If $u\ne0$ and $\ell(B)\ge\lceil4ms/\gamma\rceil$, there is
+$\sigma\in\Sigma_s$ with
+$\langle u,\sigma\rangle=\|A_B(u)\|_2^2/\|u\|_\infty$.
+\end{lemma}
+
+\begin{proof}
+Set $b_0=A_B(u)f_0/\|u\|_\infty$, $b_i=f_i$ for $0<i<j$,
+and $D_i(h)=T_j(-h)T_i(h)$. Then
+\[
+  \sigma=\mathbb E_{h\in B}\prod_{i<j}D_i(h)b_i,\qquad \langle u,\sigma\rangle=\|A_B(u)\|_2^2/\|u\|_\infty .
+\]
+Indeed, translate the pairing at $h$ by $T_j(h)$. The factor $b_0$
+includes the identity input $f_0$, so averaging in $h$ gives the
+stated square.
+
+For $T_j(g)\sigma$ change variables from $h$ to $h-g$. The actions
+$T_i(g)$ remain outside the corresponding factors and the averaging
+box becomes $B-g$. Restoring $B$ costs at most $2ms/\ell(B)$
+uniformly for $\|g\|_\infty\le s$, by counting the two boundary
+strips in each coordinate. Round each $D_i(h)b_i$ to the mesh at
+additional cost at most $\gamma/4$ by telescoping. The resulting
+mixture over $h\in B$ works simultaneously for every $g$ in the
+tested region, so $\sigma\in\Sigma_s$.
+\end{proof}
+
+For the decomposition put
+\[
+  \begin{gathered} \delta=\varepsilon^2/1000,\quad \eta(C)=\varepsilon^2/(300C),\quad J=\lceil8/\delta^2\rceil,\\ C_J=1,\quad C_{i-1}=\max(C_i,4/\eta(C_i))\quad (i>1). \end{gathered}
+\]
+Here $\delta$ is local to the finite Cauchy argument. For a vector
+$u$ let $p_s(u)=\sup_{\sigma\in\Sigma_s}|\langle u,\sigma\rangle|$.
+
+\begin{lemma}\label{lem:decompose}
+For any scales $1\le s_1\le S_1\le s_2\le\cdots\le s_J\le S_J$
+there are $1\le i\le J$ and a rational decomposition
+$f_j=w+u+v$ with
+\[
+  w\in C_i\Sigma_{S_i},\qquad p_{s_i}(u)\le\eta(C_i)/2,\qquad \|v\|_2\le\delta/2.
+\]
+\end{lemma}
+
+\begin{proof}
+The possible sums $w+u$ in the first two constraints form a bounded
+symmetric rational polytope $P_i$. Indeed the constraint on $u$
+amounts to finitely many vertex tests. It defines a bounded set
+because all atom weights are positive and $\Sigma_{s_i}$ contains
+the sup ball of radius $\gamma$.
+
+For clarity, the polytope operations can be carried out over the
+rationals. Eliminate a coordinate in a finite linear system by
+comparing its upper and lower bounds. Obtain vertices of a bounded
+polytope by solving full-rank systems of active constraints. A
+point whose active constraints leave a nonzero direction can be
+split along that direction into two points with additional independent
+active constraints. Induction gives a convex representation by the
+listed vertices. To find the closest point to $f_j$, project onto
+the affine spans of all nonempty subsets of vertices by rational
+linear equations in the weighted inner product. Retain the projections
+belonging to the corresponding convex hulls. One achieves the minimum,
+since motion in a face toward its affine projection either reaches
+that projection or meets a proper face without increasing distance.
+Induct on dimension. The same linear elimination gives rational
+witnesses for the mixtures and decompositions.
+
+Take a closest point $y_i$ to $f_j$ in $P_i$. If every distance
+exceeds $\delta/2$, define
+\[
+  \phi_i=\frac{f_j-y_i}{\langle f_j-y_i,f_j\rangle}.
+\]
+The segment from $y_i$ to any other point in $P_i$ gives nonnegative
+first variation of the squared distance. Hence the residual pairing
+is maximized at $y_i$, where its value is nonnegative since $0\in P_i$.
+The denominator is at least $\|f_j-y_i\|_2^2$. It follows that
+$\langle\phi_i,f_j\rangle=1$, $\|\phi_i\|_2\le2/\delta$, and
+$|\langle\phi_i,y\rangle|\le1$ for all $y\in P_i$.
+
+For $i<k$, nesting gives
+$p_{s_k}(\phi_i)\le1/C_i\le\eta(C_k)/4$.
+Thus $2\phi_i$ belongs to $P_k$ with structured part zero, giving
+$|\langle\phi_i,\phi_k\rangle|\le1/2$. Since $\|f_j\|_2\le1$, we
+obtain the contradiction
+\[
+  J^2\le\left\|\sum_i\phi_i\right\|_2^2 \le4J/\delta^2+J(J-1)/2\le J^2-J/2.
+\]
+This proves the decomposition.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:finite-cauchy}]
+For $j=0$ the averages equal $f_0$, so use the single threshold
+$M$. Otherwise put
+\[
+ \gamma=\tau=\varepsilon/(12C_1),\qquad s_1=1 .
+\]
+At each $1\le i\le J$, invoke the induction hypothesis for $j-1$
+at tolerance $\tau$, with the same $F$ and start
+$\max(M,1,\lceil4ms_i/\gamma\rceil)$. Call the returned list
+$\mathcal L_i$ and set
+\[
+ S_i=\max\bigl(\{s_i\}\cup\{F(L):L\in\mathcal L_i\}\bigr),
+ \qquad s_{i+1}=S_i .
+\]
+Return the concatenation of these lists. The construction uses
+no monotonicity of $F$.
+
+Fix a system and inputs and take a successful index $i$ in
+Lemma~\ref{lem:decompose}. Write $E=\{|v|>C_i\}$. On $E$ replace
+$u$ by zero and $v$ by $f_j-w$. The measure of $E$ is at most
+$\delta^2/C_i^2$. The new functions satisfy
+$\|u\|_\infty\le3C_i$ and $\|v\|_2\le4\delta$, since
+$|f_j-w|\le1+C_i$. By Cauchy--Schwarz on the old $v$ restricted
+to $E$, the change in $p_{s_i}(u)$ is bounded by
+\[
+ (1+C_i)\delta^2/C_i^2+\delta^2/C_i\le3\delta^2/C_i .
+\]
+Thus $p_{s_i}(u)<2\eta(C_i)$. Whenever
+$\ell(B)\ge\lceil4ms_i/\gamma\rceil$, Lemma~\ref{lem:inversion}
+gives $\|A_B(u)\|_2\le\varepsilon/6$. Otherwise the pairing in
+that lemma would exceed $\varepsilon^2/(108C_i)>2\eta(C_i)$.
+
+It remains to control the structured part. The vector $w/C_i$ has
+one mixture working simultaneously through $S_i$. Form a disjoint
+union of copies of the original probability space, one for each
+positive weight of this mixture, multiplying each copy's measure by
+its weight. On that copy replace $f_l$ by $f_l b_l$ for $0\le l<j$,
+where the $b_l$ belong to the selected array. Use the lower actions on each copy. The
+induction hypothesis gives one threshold $L\in\mathcal L_i$ for
+this union. Taking the weighted mean over copies is an $L^2$
+contraction. Since $F(L)\le S_i$, the difference of the two
+structured averages at this threshold costs at most
+$C_i(\tau+2\gamma)\le\varepsilon/4$.
+
+The two uniform terms cost at most $\varepsilon/3$, and each
+residual term costs at most $\|v\|_2$ by contractivity of $A_B$.
+Thus the total error is at most
+$\varepsilon/4+\varepsilon/3+8\varepsilon^2/1000<\varepsilon$.
+The successful index, decomposition and threshold may all depend
+on the finite system. The list itself was determined solely by the
+numerical parameters and $F$. This completes the induction.
+\end{proof}
+
+\subsection*{A.3. Boxes, cycles and several parameters}
+
+\begin{proposition}\label{prop:boxes}
+The following assertions are equivalent over Peano arithmetic.
+\begin{enumerate}
+\item The finite recurrence assertion \hyperref[fP]{(P)}.
+\item For all $r,d,k,(p_{ib}),\delta$ as in Theorem~\ref{thm:finite},
+there exists $N_0$ such that for every $N\ge N_0$ each subset of
+$[N]^r$ of density at least $\delta$ contains $x+P_i(n)$ for
+$0\le i\le k$, for some $x\in\mathbb Z^r$ and $n\ge1$.
+\item The conclusion of Corollary~\ref{cor:group} restricted to
+cyclic groups, with $H$ independent of both modulus and coefficients.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $k=0$, $r=0$ or all shifts vanish, take $n=1$ in the corresponding
+configuration. In the other cases embed $[N]^r$ in
+$(\mathbb Z/2N\mathbb Z)^r$. Its subset of relative density at least
+$\delta$ has group density at least $\delta/2^r$. Apply
+\hyperref[fP]{(P)} at this smaller threshold, choosing $N_0$ larger
+than every absolute coordinate displacement through the resulting
+time $H$. Two points of the box have coordinate differences of
+absolute value at most $N-1$. Congruence modulo $2N$ to a
+displacement of absolute value below $N$ is therefore equality.
+
+Conversely apply the box assertion once in dimension $kd$ to the
+universal shifts $\sum_b n^b e_{ib}$. Let $L$ be a sufficient side
+length. Given group coefficients, send $e_{ib}$ to $g_{ib}$ by a
+homomorphism $\beta$. Averaging over $x\in G$ the densities of
+\[
+ \{y\in[L]^{kd}:x+\beta(y)\in A\}
+\]
+gives $|A|/|G|$. A pullback of at least this density has the required
+configuration. Its first-degree coordinate bounds the positive time
+by $L$. Pushing forward proves Corollary~\ref{cor:group}, hence
+\hyperref[fP]{(P)} by setting $g_{ib}=\alpha(p_{ib})$, and in particular
+the cyclic assertion.
+
+For the remaining implication take $r\ge1$ and $N$ large enough
+that $r$ consecutive terms of the progression $1+r!k'$ lie in
+$[2N,3N]$. Write them as $m_j=1+r!(B+j)$ for $1\le j\le r$.
+A common prime divisor of $m_i,m_j$ for $i\ne j$ would be prime
+to $r!$ and divide $|i-j|$, hence also divide $r!$. Thus these
+moduli are pairwise coprime. The finite residue construction in
+Appendix~B.2 identifies their product of cycles with one cyclic
+group and combines each vector coefficient into one residue.
+The embedded subset of the box has density at least $\delta/3^r$.
+The cyclic bound at that threshold is independent of the moduli
+and the new coefficients. Take $N$ also larger than the maximum
+coordinate displacement up to this bound. Since each $m_j\ge2N$,
+the preceding argument excludes wrapping in every coordinate.
+\end{proof}
+
+For integer-valued polynomials with rational coefficients and zero
+constant term, replace the parameter by $bn$, with $b$ a common
+positive denominator. The new coefficients are integral. The same
+substitution works for the lower mean in Section~4, with loss of
+a factor $1/b$ by retaining the nonnegative contributions from the
+multiples of $b$.
+
+For several parameters and individual degrees at most $d\ge1$,
+substitute $n,n^{d+1},n^{(d+1)^2},\ldots$. Distinct monomials
+remain distinct by uniqueness of base-$(d+1)$ expansion. In the
+integer box assertion, distinct polynomials can be required to give
+distinct points. For each nonzero pairwise difference take a nonzero
+component and dilate the parameter beyond all its nonzero integral
+roots. A bound follows by comparing the leading term with the sum
+of the absolute values of the lower coefficients. Distinctness need
+not survive a homomorphism into a finite group.
+
+\section*{Appendix B. Arithmetic conservation}\hypertarget{partB}{}\label{partB}\hypertarget{unit3}{}\label{unit3}
+\subsection*{B.1. Conservativity over Peano arithmetic}
+We use the classical two-sorted theory $\mathsf{ACA}_0$. The number language is the language of Peano arithmetic, with primitive recursive notation expanded by definitions as necessary. Set variables denote sets of numbers. The only new atomic formula required is membership. Set equality abbreviates agreement on all numbers. Comprehension permits number quantifiers and free number and set parameters, with the new set absent from the defining formula. We take induction for sets, or equivalently induction for arithmetic formulas with free set parameters. Induction with bound set quantifiers is outside this convention.
+
+\begin{proposition*}
+Every sentence in the number language provable in $\mathsf{ACA}_0$ is provable in Peano arithmetic. In particular, this applies to sentences universally quantified over codes of arbitrary finite length.
+\end{proposition*}
+\begin{proof}
+Expand the language of PA by a countable supply of fresh number constants without axioms about them. Write $\vdash_c$ for ordinary derivability from PA in this language. In any finite derivation its finitely many new constants may be replaced by distinct fresh variables after renaming bound variables. Thus a derivation of an original sentence in this language gives a PA derivation. In particular, a constant absent from the other assumptions can serve as a generalization parameter.
+
+A condition $p$ is a closed number formula in this expanded language. Put $q\le p$ if $\vdash_c q\to p$. There is no consistency restriction. Number names are closed terms, including the fresh constants. Set names are number formulas $B(v)$ with at most the displayed variable free, allowing any of these constants. A membership atom with these names translates to $B(t)$. Use capture-free substitution throughout.
+
+Take $\bot,\land,\to,\forall$ as logical primitives, with negation defined by implication into $\bot$, and $\exists z\,F$ by $\neg\forall z\,\neg F$. These suffice in classical natural deduction. Assign names to every free variable. Define $p\Vdash F$ by ordinary external recursion on the formula.
+
+\begin{itemize}
+\item For an atom or $\bot$, require $\vdash_c p\to F^*$, where $F^*$ is the translated number formula. Use $0=1$ for $\bot$.
+\item A conjunction requires both conjuncts at $p$.
+\item For $A\to B$, require that every $q\le p$ forcing $A$ forces $B$.
+\item A universal quantifier requires the instance at $p$ for \emph{every} name of the indicated sort. Names may use constants absent from $p$.
+\end{itemize}
+Strengthening a condition preserves forcing, by induction on formulas and transitivity of $\le$. The same induction shows that $p\Vdash\bot$ implies $p\Vdash F$ for every $F$. Instantiating a variable in the syntax agrees with assigning the corresponding name, first for terms and membership by substitution, then for the logical clauses by renaming bound variables.
+
+Classical reductio holds at each condition. To see this, prove by induction on $F$ that $p\Vdash\neg\neg F$ implies $p\Vdash F$. For an atom take $q=p\land\neg F^*$. Every extension of $q$ forcing the atom forces $\bot$. Thus $q\Vdash\neg F$, whence $q\Vdash\bot$ and $\vdash_c p\to F^*$. This includes $\bot$. For a conjunction, a condition forcing the negation of either conjunct forces the negation of the conjunction. Hence each conjunct is forced doubly negated, and the induction hypothesis applies. The same argument works for each instance of a universal quantifier. For $F=A\to B$ let $q\le p$ force $A$. Any $r\le q$ forcing $\neg B$ forces $\neg(A\to B)$, since $A$ persists. Thus $r$ forces $\bot$. So $q$ forces $\neg\neg B$ and therefore $B$, as required.
+
+Every derivation from forced premises now preserves forcing. Conjunction and universal elimination use the defining clauses, as does implication elimination at $q=p$. For implication introduction carry the undischarged premises to any stronger condition forcing the temporarily assumed antecedent. For universal introduction vary the name of the eigenvariable, which is absent from the undischarged premises. The contradiction and classical rules were just checked. Equality axioms for numbers, functions and number predicates translate to the ordinary ones. Congruence for membership in a named set follows by substituting equals in its defining number formula. Congruence for compound formulas follows by the usual induction through the logical connectives and quantifiers. If set equality is written explicitly, agreement on all membership atoms gives the same induction.
+
+For every formula $F$ with no bound set variables, substituting the assigned names gives a number formula $F^*$, and
+\[
+  p\Vdash F\quad\Longleftrightarrow\quad \vdash_c p\to F^* .
+\]
+The atomic and conjunction steps follow from the definitions. In the forward implication step test $A\to B$ at $q=p\land A^*$. In the reverse step compose implications at each $q\le p$. For a number universal, use a fresh constant absent from $p$ and the other names to generalize in the forward direction. The reverse direction is instantiation.
+
+It follows that the arithmetic axioms and each induction instance are forced with all assignments, since after substitution the induction instance is an instance in PA with number parameters. For comprehension, fix names for the parameters of $\theta(v)$ and use $\theta^*(v)$ itself as the set name. The universal equivalence in the comprehension axiom is forced at every condition, by the displayed equivalence. This witness forces the existential in the defined classical sense, since any extension forcing the negation of every instance forces $\bot$.
+
+Apply preservation of forcing at $p=(0=0)$ to the given proof. The displayed equivalence gives $\vdash_c \sigma$, hence a PA derivation by the fresh-variable argument. The reasoning concerns the particular finite proof in the metatheory. It asserts neither a truth predicate inside PA nor a proof in PA of its own soundness.
+
+\end{proof}
+
+\subsection*{B.2. Finite sequences and arithmetical definitions}
+Suppose the auxiliary objects are tables $D_1,\ldots,D_h$ for a \emph{fixed} natural number $h$, each defined by a number formula using ordinary parameters and membership in earlier tables. Suppose all inductions and all other quantifiers after these definitions are numerical. Substitute the definitions in reverse order. The resulting single formula for each induction is still a number formula with number parameters, so PA induction applies. In particular, a machine run relative to a previously defined table is described by a number coding a finite trace with the indicated membership or nonmembership test for each oracle answer. Totality is an assertion about existence of halting traces on every input. No table of all total machines is required.
+
+For completeness, we recall the coding of finite sequences in PA. Pair numbers by $(a+b)^2+a$, whose successive blocks are disjoint. For entries $a_0,\ldots,a_{t-1}$ choose $b$ larger than every entry and divisible by $1,\ldots,t$. The moduli $1+(i+1)b$ for $i<t$ are pairwise coprime. A common divisor of two is prime to $b$, divides their index difference and hence divides $b$. Store the length, $b$ and a simultaneous residue with these entries. For two coprime moduli the Euclidean algorithm gives an integer linear combination equal to 1 by back substitution. Multiplying its two terms by the desired residues in the opposite order and adding gives the combined residue. Iterate on the number of moduli, keeping the product as new modulus. Existing sequences can be extended by reading their residues and recomputing with a larger common multiple. The latter exists by multiplying a candidate by the next positive index at each step of induction, keeping it larger than the known bound. This proves the finite sequence extension used for primitive recursion. Induction on input length appends a uniquely determined next value to a trace of earlier values, and comparison by induction gives uniqueness. Finite choices with an arithmetic existence proof at every index of a bounded interval can likewise be collected by induction on its length.
+
+The indices of any one table may be unbounded. For example, a single arithmetical predicate suffices for all finite products of operators once the algorithm for products is uniform in their length. This observation requires a fixed finite sequence of definitions. It does not justify iterating the Turing jump a variable number of times.
+
+\begin{thebibliography}{10}
+\bibitem{BL}
+V. Bergelson and A. Leibman,
+\emph{Polynomial extensions of van der Waerden's and Szemer\'edi's theorems},
+J. Amer. Math. Soc. \textbf{9} (1996), 725--753.
+
+\bibitem{Host}
+B. Host,
+\emph{Ergodic seminorms for commuting transformations and applications},
+Studia Math. \textbf{195} (2009), 31--49.
+
+\bibitem{JS}
+C. G. Jockusch, Jr. and R. I. Soare,
+\emph{$\Pi^0_1$ classes and degrees of theories},
+Trans. Amer. Math. Soc. \textbf{173} (1972), 33--56.
+
+\bibitem{Walsh}
+M. N. Walsh,
+\emph{Norm convergence of nilpotent ergodic averages},
+Ann. of Math. (2) \textbf{175} (2012), 1667--1688.
+
+\bibitem{Walters}
+M. Walters,
+\emph{Combinatorial proofs of the polynomial van der Waerden theorem
+and the polynomial Hales--Jewett theorem},
+J. London Math. Soc. (2) \textbf{61} (2000), 1--12.
+
+\bibitem{ZK}
+P. Zorin-Kranich,
+\emph{Norm convergence of multiple ergodic averages on amenable groups},
+J. Anal. Math. \textbf{130} (2016), 219--241.
+Preprint, arXiv:1111.7292v8.
+\end{thebibliography}
+
+\end{document}

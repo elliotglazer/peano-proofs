@@ -1,0 +1,1936 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.20in,textheight=8.91in,headheight=23pt,headsep=15pt,footskip=30pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deep}{HTML}{1D344F}
+\definecolor{accent}{HTML}{076463}
+\definecolor{soft}{HTML}{52667C}
+\usepackage[unicode,colorlinks,linkcolor=deep,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{bookmarksdepth=2,pdftitle={Odd zeta values in Peano arithmetic},pdfsubject={A primitive recursive lower bound for integer polynomial values},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{soft}Odd zeta values}
+\fancyhead[R]{\small\color{soft}Peano arithmetic}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\parindent}{1.4em}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\linespread{1.045}
+\setlength{\parskip}{0.11em plus 0.07em minus 0.03em}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PR}{\mathsf{PR}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OpenAIPaper}[2]{\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1}{\emph{#2}}}
+
+\begin{document}
+
+
+\title[Odd zeta values in Peano arithmetic]{Algebraic independence of the odd zeta values\\ and $\pi$ in Peano arithmetic}
+\date{17 December 2026}
+\begin{abstract}
+We give a proposed proof in first-order Peano arithmetic of a
+uniform arithmetical form of algebraic independence of $\pi$
+and the zeta values at odd integers greater than one.
+It gives a primitive recursive upper bound, in the coefficient
+list, for the reciprocal absolute value of any nonzero
+integer polynomial evaluated at a finite initial tuple.
+The proof uses the arithmetic comparison for word spaces
+from the Peano project proof of Primitive Recursive Schanuel.
+We exhibit the periods on ordinary loops, compute their
+finite arithmetic action by adjoining radicals and obtain
+a quantitative orbit test by interpolation.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\subsection*{Introduction}
+The qualitative assertion is the subject of the OpenAI
+work \cite{OZ,O}. We seek one proof in Peano arithmetic
+for a variable number of arguments and an explicit bound,
+including a rational test. We draw on the comparison method
+of \cite{A,M}, its quantitative development in \cite{V} and
+its arithmetic implementation in \cite{PS}. The mathematical
+input from these works is the linked project argument in
+\cite{PS}. We use its intermediate results and constructions
+at the cited locations. Appendix~\ref{oz:clarify} details
+the scope of certain estimates in that input.
+
+The argument at a point has a useful feature. A polynomial
+of degree at most a prescribed bound determines a single
+rational line, which can be assigned an arbitrarily large
+filtration index. This use of a high index occurs already
+in the fixed-line argument of \cite{M}. We use it on a
+quotient of ordinary loops at $-1$ on the line missing
+$0,1$. On this quotient a period matrix contains all
+the desired values. The action on its coordinates modulo
+powers of two is controlled by centered moments of
+roots of $1-\xi$ for $\xi$ ranging over roots of $-1$.
+Modulo four, the product of these factors detects all
+the odd indices at once. Distinct cyclotomic weights
+then separate them. This supplies the many independent
+arithmetic evaluations needed for the single line, with
+a loss that fits the comparison uniformly. We do not use
+a motivic density theorem or assume a software verification.
+
+\section{The bound and its arithmetic meaning}\label{ozb:target}
+
+For a nonnegative integer $k$ put
+\[
+ \begin{gathered}
+ J=\{2j+1:1\le j\le k\},\qquad h=k+1,\qquad \tau=2\pi i,\\
+ a_n=(2^n-2)n!,\qquad G_n=a_n\zeta(n)\quad(n\in J).
+ \end{gathered}
+\]
+An empty product is 1. The input is $k$ and the coefficient
+list of a nonzero polynomial $P_0(t,(x_n)_{n\in J})$ over $\Z$.
+One can use the full list in degree and lexicographic order
+through any specified total degree. Equivalently one can use
+pairs of exponent tuples and signed coefficients, adding
+repetitions before testing for a nonzero polynomial. Put
+\[
+ \begin{split}
+ D&=\max(1,\deg P_0),\qquad L=\sum_\alpha |[x^\alpha]P_0|,
+                 \qquad a=4\prod_{n\in J}a_n^2,\\
+ H&=\max\{100(2k+3)^2,\ 2D,\ 1+\lceil\log_2((4a)^D L^2)\rceil\}.
+ \end{split}
+\]
+The sum includes the exponent of $t$. All binary ceiling
+logarithms of positive integers are least exponents majorizing
+their arguments by powers of 2.
+
+As in \cite{PS}, let $F_1(x)=2^x$,
+$F_{j+1}(x)=F_j^{[x]}(1)$, with brackets denoting iteration.
+We only need fixed levels. Use
+\begin{equation}\label{ozb:K}
+ X=\max(10 F_2(6),H),\qquad K=2^{F_9(X)},\qquad
+ B=2^{3K^2+1},\qquad M=2^{10K^2}.
+\end{equation}
+Define rational numbers
+\[
+ p_M=4\sum_{j=0}^{M-1}\frac{(-1)^j}{2j+1},
+ \qquad z_{n,M}=\sum_{j=1}^M j^{-n}.
+\]
+
+\begin{theorem}\label{ozb:pa}
+There is one proof in $\PA$ of the universal arithmetic sentence
+\begin{equation}\label{ozb:predicate}
+              2^{3K^2}|P_0(p_M,(z_{n,M})_{n\in J})|\ge1
+\end{equation}
+on the stated inputs. In particular
+\begin{equation}\label{ozb:lower}
+       |P_0(\pi,(\zeta(n))_{n\in J})|>1/B .
+\end{equation}
+The bound $B$ is primitive recursive in the input.
+\end{theorem}
+
+The rational test in \eqref{ozb:predicate} uses positive
+denominators and integer cross multiplication. Coded input
+validation, collecting coefficients and computing the degree
+use bounded lists. Iterated multiplication, iteration at each
+one of the nine fixed levels, the indicated finite sums by
+rational addition, and polynomial evaluation all use primitive
+recursion. This gives a primitive recursive matrix for the
+sentence, with an implication from input validity. One may set
+$B=1$ and return success on invalid inputs. The analytic
+interpretation in \eqref{ozb:lower} uses only estimates on
+specified real names, given at the end of the proof.
+
+\paragraph{Normalization.}
+Write $P_0(t,x)P_0(-t,x)=R(t^2,x)$ by invariance under
+$t\mapsto-t$. Set
+\begin{equation}\label{ozb:norm}
+ P(T,Z)=a^D R(-T^2/4,(Z_n/a_n)_{n\in J}).
+\end{equation}
+This is a nonzero integer polynomial. Indeed the pair of
+factors has no zero divisor, the substitution is injective
+over $\Q$, and each monomial of the product acquires a
+denominator dividing $a^D$. For the last assertion the exponent
+of $t^2$ is at most $D$, but an individual exponent of $x_n$
+can be as large as $2D$. This explains the square in $a$.
+We have $\deg P\le 2D\le H$ and
+$\sum_\alpha |[x^\alpha]P|\le a^D L^2\le 2^H$,
+using coefficient convolution. The comparison will apply to
+any nonzero $P$ of degree at most $H$ and coefficient maximum
+at most $2^H$, where $H\ge100(2k+3)^2$.
+
+\paragraph{Scale parameters.}
+Give $T$ weight 1 and $Z_n$ weight $n$. For this comparison put
+\begin{equation}\label{ozb:parameters}
+\begin{aligned}
+ d&=(2k+1)H,\qquad
+ q_*=\#\{(\alpha_0,(\alpha_n)_{n\in J})\in\N^{h}:
+                       \alpha_0+\textstyle\sum_n n\alpha_n\le d\},\\
+ C_0&=16,\qquad m=10^6d q_*,\qquad \lambda=1/200,\qquad
+ \tau_0=\lambda/(10q_*^2),\\
+ r_0&=\log K,\qquad w=\lfloor\tau_0\log_2 K\rfloor .
+\end{aligned}
+\end{equation}
+Here $\N$ includes zero, $\log$ without a subscript is natural,
+and $\log_2 K=F_9(X)$ is exact. In particular $q_*\ge h+1$ and
+$q_*\le(d+1)^h$. The large jump $m$ will be assigned to a
+single line.
+
+\section{Two moments of an ordinary loop}\label{oz:word}
+
+Here and below PS refers to the version of \cite{PS} specified in the
+bibliography. We work at an ordinary point of a punctured line.
+All coefficients of the comparison we will need can be computed
+in upper triangular matrices of size two.
+
+\subsection{Word spaces and periods}
+Use $z$ on the line with $0,1$ removed, based at $-1$. In PS
+\S\S10--13 the coordinate is $-z$, the auxiliary puncture is
+$-1$ and both ends are $1$. Thus the two forms are $dz/z$ and
+$dz/(z-1)$ in the present coordinate. Multiplication
+$\gamma\delta$ traverses $\delta$ first. Use the positive
+meridians $x,y$ about $0,1$ respectively. Approach 0 on the
+negative real axis. Approach 1 along the upper unit semicircle
+so that the argument of $z$ decreases from $\pi$ to 0. Use a
+small positive circle and retrace each stem.
+
+In this section $L$ denotes a word length. For $L\ge1$ let $\Lambda_L$ be the integral group ring
+of the based loops modulo the $(L+1)$st power of its augmentation
+ideal. The loops here and below are homotopy classes. As in
+PS \S10.1, $\Lambda_L$ is the integral word module through length
+$L$ in $x-1,y-1$. The de Rham space $D_L$ is the rational word
+module through that length in $X_0,X_1$. Give a word of length
+$j$ reference index $-j$. We use the comparison $C_L$ specified
+by continuation from the identity in
+\[
+             dP=\left(X_0\frac{dz}{z}+X_1\frac{dz}{z-1}\right)P .
+\]
+It goes from the Betti module $\Lambda_L$ to $D_L$ after extension
+to $\C$. Its matrix is triangular in length with length-$j$
+diagonal $\tau^j$, by the two residues.
+
+We keep diagonal entries through degree $L$ and the upper right
+entry through degree $L-1$ in an indeterminate $s$. This is an
+algebra of upper triangular matrices, with multiplication
+truncated as indicated. Define maps $B,D$ from the Betti and
+de Rham word rings into this algebra by
+\[
+ \begin{aligned}
+ B(x)&=\begin{pmatrix}1&0\\0&e^s\end{pmatrix},
+ & B(y)&=\begin{pmatrix}1&1\\0&1\end{pmatrix},\\
+ D(X_0)&=\begin{pmatrix}0&0\\0&s\end{pmatrix},
+ & D(X_1)&=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+ \end{aligned}
+\]
+Positive words of length $L+1$ in the two differences, respectively
+letters, are killed. The upper right coefficient $[s^n]D$
+reads the word $X_1X_0^n$. Put $\omega_j=j![s^j]B_{22}$, including
+the augmentation $\omega_0$. For a loop $\gamma$, write $m_\gamma$
+for its winding about 0, so $\omega_j(\gamma)=m_\gamma^j$, with
+$\omega_0(\gamma)=1$. Also put
+\begin{equation}\label{oz:centered}
+        b_n=2^n n![s^n]\big(e^{-s/2}B_{12}\big)
+             \qquad (0\le n<L).
+\end{equation}
+These are integral linear functions. Indeed $B_{12}(\gamma)$
+is a signed sum of exponentials $e^{as}$ with $a\in\Z$, by
+multiplying the matrices, including their inverses. Each
+summand in \eqref{oz:centered} gives the signed integer
+$(2a-1)^n$. The loops span the word module by expanding the
+products of generator differences.
+
+\begin{lemma}\label{oz:loops}
+In the Betti space impose
+\[
+      U_L=\{\omega_0=\omega_2=\cdots=\omega_L=0\},
+\]
+where for $L=1$ only $\omega_0=0$ is imposed. Its de Rham space is
+given by the same omissions among the pure $X_0$ powers, including
+the empty word. For $n\in J$ with $n<L$ take the pair $(\omega_1,b_n)$
+on $U_L$ and the pair
+$([s]D_{22},2^n n![s^n]D_{12})$ on the de Rham side.
+They are rational surjections in their respective rational frames,
+and comparison on the two-dimensional quotient is
+\begin{equation}\label{oz:period}
+              \begin{pmatrix}
+               \tau&0\\ \tau G_n&\tau^{n+1}
+              \end{pmatrix}.
+\end{equation}
+The two de Rham outputs have lengths $1,n+1$. The first
+output alone, for any $L$, is the Tate line of period $\tau$.
+\end{lemma}
+
+\begin{proof}
+With $M(s)=\int_0^1 t^s\,dt/(1+t)$ interpreted coefficient by
+coefficient, direct continuation gives
+\[
+ \begin{aligned}
+ D C_L(x)&=\begin{pmatrix}1&(e^{\tau s}-1)M(s)\\0&e^{\tau s}
+           \end{pmatrix},\\
+ D C_L(y)&=\begin{pmatrix}1&\tau e^{-\tau s/2}\\0&1
+           \end{pmatrix}.
+ \end{aligned}
+\]
+The bottom entry records the exponential of $s$ times the
+continued integral of $dz/z$. The upper entry integrates that
+bottom entry against $dz/(z-1)$. On $x$, putting $z=-t$,
+the two segments have respective contributions tending to
+$-M(s)$ and $e^{\tau s}M(s)$. The contribution from a circle of
+radius $\epsilon<1/2$ at order $j$ is bounded by
+$4\pi\epsilon(|\log\epsilon|+2\pi)^j/j!$.
+On $y$ the two stem contributions cancel, since the logarithm
+has zero increment around 1. The continued integral on reaching
+1 tends to $-\tau/2$, giving the indicated residue. One can
+equally take the residue using the local analytic branch through
+that value.
+
+For $v\in\Lambda_L\otimes\Q$ the diagonal is
+$(\omega_0(v),B_{22}(v)(\tau s))$, and
+\begin{equation}\label{oz:triangular}
+     (D C_L(v))_{12}
+       = M(s)\big(B_{22}(v)(\tau s)-\omega_0(v)\big)
+           +\tau e^{-\tau s/2} B_{12}(v)(\tau s).
+\end{equation}
+Indeed this rule on triangular matrices respects multiplication,
+as is seen by splitting the diagonal difference of a product
+into two terms. It respects addition as well. The diagonal formula
+proves the assertion on $U_L$ by invertibility of comparison.
+On $U_L$ the difference in \eqref{oz:triangular} is just
+$\tau s \omega_1(v)$. For odd $n\ge3$,
+\[
+ [s^{n-1}]M(s)
+     =\sum_{\ell\ge1}\frac{(-1)^{\ell-1}}{\ell^n}
+     =(1-2^{1-n})\zeta(n).
+\]
+To see this first truncate the geometric expansion of $(1+t)^{-1}$
+after $b$ terms. The integrated error in degree $j$ is at most
+$(b+1)^{-j-1}$, using
+$\int_0^1 t^{b}(-\log t)^j\,dt=j!/(b+1)^{j+1}$ by parts.
+Separate the even terms of the absolutely convergent sum.
+This proves \eqref{oz:period}, since $2^n n!(1-2^{1-n})$
+is exactly the multiplier in $G_n$.
+
+Surjectivity in the de Rham frame is immediate on the two words.
+For Betti preimages use $\log x$ and
+$(\log y)(\log x)^n/(2^n n!)$. These logarithms are the finite
+series in the generator differences, so both preimages are
+rational. The entire calculation applies for variable $L,n$.
+For example one may truncate integrals away from zero and use
+the finite integration-by-parts formula for the tail. In the
+circle error, putting $\epsilon=e^{-A}$ reduces convergence
+to that of $e^{-A}$ times a polynomial of prescribed degree.
+The exponential series gives a bound at each rational precision,
+simultaneously for $j\le L$. Thus all integrations here use
+arithmetic tables, as in PS \S2, with number induction on finite
+lists.
+\end{proof}
+
+\subsection{Arithmetic of the centered moments}
+
+For a commutative ring $S$ write
+\[
+ \mathcal G(S)=S^\times\times S^J,\qquad
+ (u,v)(u',v')=(uu',(v_n+u^n v'_n)_{n\in J}).
+\]
+Each pair in Lemma~\ref{oz:loops} uses the matrix
+$\left(\begin{smallmatrix}u&0\\u v_n&u^{n+1}\end{smallmatrix}\right)$.
+For a positive integer $q$ put $N=2^q$ and
+\[
+ \zeta_N=e^{\tau/N},\qquad
+ \xi_j=e^{\tau(j+1/2)/N},\qquad
+ R_j=(1-\xi_j)^{1/N}\quad(j\in\Z/N).
+\]
+Use the principal root, well defined since $\Re(1-\xi_j)>0$.
+These are algebraic numbers. The branch convention can be
+chosen by the sector about the positive real axis of half-angle
+$\pi/(2N)$, using roots of unity at the edges of the sector.
+For a field automorphism $\sigma$ on a finite normal extension
+containing these data, write $u$ for its cyclotomic exponent
+modulo $2N$. Define
+\[
+ 2j'+1\equiv u(2j+1)\pmod {2N},\qquad
+       \sigma R_j=\zeta_N^{c_\sigma(j')}R_{j'} .
+\]
+Here $j\mapsto j'$ is a permutation. The exponent $c_\sigma$
+is indexed by the \emph{arrival} point.
+
+\begin{lemma}\label{oz:action}
+For $n\in J$ put
+\begin{equation}\label{oz:translation}
+            v_n(\sigma)=2n\sum_{j\bmod N}
+                          (-2j-1)^{n-1}c_\sigma(j)\pmod N .
+\end{equation}
+The map $\sigma\mapsto g_\sigma=(u\bmod N,v(\sigma))$ is a
+homomorphism into $\mathcal G(\Z/N)$. After adjoining the
+finite markings of PS \S11, its two-dimensional matrices give
+the arithmetic transport on the quotients in Lemma~\ref{oz:loops}
+modulo $N$, in the sense of the saturation convention below.
+The exponent $u$ alone acts on the Tate line.
+\end{lemma}
+
+\begin{proof}
+To check composition, consider the two changes of roots in $\sigma\sigma'$. The term $c_{\sigma'}(j)$ occurs at the
+permuted index with multiplier $u_\sigma$. Its weight contributes
+the further factor $u_\sigma^{n-1}$.
+
+Take the finite cover
+\[
+             r^N=z,\qquad t^N=1-r .
+\]
+Both right sides are units on this cover over the punctured
+line. Thus this is a finite free unramified cover by the
+monic equations and the invertible derivatives. For a based loop
+$\gamma$, transport of $(\xi_j,R_j)$ ends at
+$(\xi_{j+m_\gamma},\zeta_N^{B_\gamma(j)}R_{j+m_\gamma})$ for
+a uniquely defined $B_\gamma(j)\in\Z/N$. One has
+\[
+ B_{\gamma\delta}(j)=B_\delta(j)+B_\gamma(j+m_\delta),\qquad
+ B_x(j)=0,\qquad B_y(j)={\bf1}_{j=0}.
+\]
+For $x$ the lift stays in $|r|<1$ except at the two ends,
+so $1-r$ stays in the right half-plane. Approaching 1 on the
+upper semicircle the argument of $r$ approaches $2\pi j/N$.
+Only the lift approaching $r=1$ winds about that point on the
+small circle, and then once positively. These lift calculations
+are invariant under shortening the small circles. Consequently
+\begin{equation}\label{oz:finite}
+           b_n(\gamma)\equiv
+            \sum_{j\bmod N}(-2j-1)^n B_\gamma(j)
+                                                 \pmod N .
+\end{equation}
+Indeed multiplication of the Betti matrices gives
+$B_{12}(\gamma\delta)=B_{12}(\delta)+e^{m_\delta s}B_{12}(\gamma)$.
+The induced recursion in degree $n$ on the second term in
+\eqref{oz:centered} uses the binomial coefficients with powers
+$(2m_\delta)^{n-l}$ on degree $l$. This is exactly the change
+$j\mapsto j-m_\delta$ in the sum in \eqref{oz:finite}. The
+values on the two generators agree, and the inverse recursions
+follow by setting the product equal to the identity. All
+recursions here are integral before reduction.
+
+We specify why conjugating a loop transport in this argument
+can be done simultaneously with the word transport. Use the
+characteristic word cover of PS \S11.2 at length $L$ and the
+required finite precision. Together with the displayed radical
+cover, take the finite cover of ordered frames of their fibers,
+keeping the two orders separate. It is obtained by taking
+finite fiber products and requiring distinct entries within
+each frame. The diagonal of a finite unramified cover is both
+open and closed in its fiber square. Algebraically its
+idempotent is the separability idempotent, the sum of basis
+elements tensored with trace-dual basis elements, as is checked
+in the split fibers. Thus the frame cover is finite unramified
+and is free over the localized one-variable polynomial ring
+by the elementary divisor calculation.
+Concretely, if the two fiber sizes are $a,b$,
+in the product with $a$ copies of the first cover and
+$b$ of the second, multiply the complements of the
+diagonal idempotents within each list. Take that direct
+summand. The trace restriction is perfect by the direct
+product decomposition. The ordered-frame condition then
+holds on every fiber. These finite lists have no size
+restriction in the algebraization argument. By PS
+\S11.1 the analytic components have algebraic idempotents.
+They are also the primitive idempotents over algebraic
+coefficients, since a further decomposition gives a partition
+of the analytic component. Conjugation therefore permutes the
+components. The pointed identification of the conjugated word
+cover with the original one is algebraic by PS \S11.2. Include
+all the finitely many component coefficients and identifications
+in a normal extension. Hence a frame and the frame reached by
+$\gamma$, lying in one component, still lie in one component
+after these operations. A path between the latter frames projects
+to a based loop $\gamma'$ inducing both conjugated transports.
+Indeed endpoints over the ordinary base point in a single
+component form one orbit of the two permutations of frames
+from the two meridians. One can find $\gamma'$ by a finite
+search on that orbit, with a shortest word of length
+strictly less than the number of frames. This applies to
+the actions on \emph{all} sheet labels at once. In
+particular we have not required the radical cover to factor
+through a word cover of small length.
+
+On the root cover the resulting rule is
+\[
+ \begin{aligned}
+   m_{\gamma'}&=u m_\gamma\pmod N,\\
+   B_{\gamma'}(j')&=
+      u B_\gamma(j)+c_\sigma(j'+u m_\gamma)-c_\sigma(j')
+                                              \pmod N .
+ \end{aligned}
+\]
+Substitute in \eqref{oz:finite} and reindex the shifted term.
+On linear extension to the word module this gives
+\[
+ b_n(\sigma v)=u^{n+1} b_n(v)
+    +\sum_{l=1}^n\binom nl(2u)^l \omega_l(v)
+                          \sum_j(-2j-1)^{n-l}c_\sigma(j)
+                                               \pmod N .
+\]
+The winding moments go by $\omega_l\mapsto u^l \omega_l$, including the
+augmentation. These equalities apply on the actual reduced word
+module because the pointed word transports give exactly that
+module by PS \S11.2. On $U_L$ only the term $l=1$ is left.
+This proves the claimed matrix formula.
+
+Here are details on integral lattices. Intersect $U_L$ with
+$\Lambda_L$ and use its image lattice in $\Z^2$. Whenever a
+rational subspace is cut out by integral rows, one can identify
+its saturated reduction modulo $2^q$ by solving the same rows
+modulo $2^{q+s_0}$ and reducing, where $s_0$ bounds the
+2-valuations of their nonzero Smith factors. On a diagonal
+matrix this follows by cancelling one entry at a time. For a
+full-rank image one recovers its saturation by intersecting the
+image modulo $2^{q+s_0}$ with multiples of $2^{s_0}$ and dividing
+by that power, with the same allowance for the image matrix.
+All these operations commute with isomorphisms of the reduced
+data. The moment equalities hold at the enlarged modulus, and
+their matrices are compatible at the reduced one. The functions
+$\omega_1,b_n$ can be tested directly at the desired modulus by
+\eqref{oz:finite}. Equivalently one may keep the same
+$g_\sigma$ at a lower modulus by the following check. In
+doubling the root level the two indices $j,j+N$ at level $2N$
+lie over $j$ at level $N$. Their $1-r$ factors multiply to
+$1-\xi_j$ of the lower level. The two principal logarithms add
+to its principal logarithm, since their imaginary parts are
+each in $(-\pi/2,\pi/2)$ and the product is in the right
+half-plane. The product of the two new marked roots, squared,
+is therefore the old marked root. The two new $c$'s add to
+the old one modulo $N$, with the same weights there. This
+proves compatibility by number induction. For a chain of
+lattice changes take the sum of the allowances, and for parallel
+changes the maximum. Thus no putative division by a nonunit in
+$\Z/N$ has been used.
+\end{proof}
+
+\section{A single polynomial representation}
+
+For any commutative ring $S$, let $V_d(S)$ have the $q_*$
+monomials of \eqref{ozb:parameters} as basis, with indeterminates
+$T,(Z_n)_{n\in J}$. Use
+\[
+       \rho(g)R(T,Z)=R(Tu,(Z_n+T^n v_n)_{n\in J}),
+                         \qquad g=(u,v)\in\mathcal G(S).
+\]
+This is right translation on functions, so
+$\rho(g)\rho(g')=\rho(gg')$. The weights $1,n$ make the
+space invariant. There is also a different grading which
+will be needed for the reference flag. Write
+$T^\alpha Z^b=T^\alpha\prod_n Z_n^{b_n}$, now using $b$
+as a multi-index. Its \emph{length} is $\alpha$. Denote
+evaluation at $(1,0)$ by $e_*$. In particular $e_*\rho(g)$
+evaluates at $g$.
+
+\begin{lemma}\label{oz:rho}
+Put $c=(\tau,(G_n)_{n\in J})$. There is a rational subquotient
+of $q_*$ copies of $\Lambda_m^{\otimes 2d}$ with
+the following properties.
+\begin{enumerate}
+\item The Betti lattice in the output is a sublattice
+$\Lambda'\subset V_d(\Z)$ of index $I_0\le(m!)^{2d q_*}$.
+The de Rham space is $V_d(\Q)$, with lengths increased by $d$.
+The maps on the de Rham side are rational and homogeneous for
+length. The comparison is $\tau^d\rho(c)$.
+\item At every finite dyadic width the lattice subspace and
+the kernel used for this subquotient are arithmetic, with the
+extra precision of Lemma~\ref{oz:action}. On the output read
+in $V_d$ coordinates, the change under $\sigma$ is
+$u^d\rho(g_\sigma)$ modulo the requested power of two.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a monomial $T^\alpha Z^b$ put $b_+=\sum_n b_n$. In the
+corresponding summand make the following assignments at the
+central point.
+\begin{enumerate}
+\item Take $b_n$ factors of type $n$, restricting to $U_m$ and
+using the two outputs of Lemma~\ref{oz:loops}. Send their
+coordinate vectors to $Z_n,T^n$ respectively.
+\item Take $\alpha+d-b_+$ Tate factors. These use $U_m$ and
+its first output alone.
+\item Fill the remaining $d-\alpha$ factors by the augmentation
+to the unit.
+\end{enumerate}
+The counts are nonnegative and sum to $2d$. Multiply all
+the polynomial outputs and the scalars, with a fixed factor
+$T^\alpha$ in front. Add over summands. We take the indicated
+subspace in the full sum, then project using this entire map.
+The first type of factor has comparison $\tau\rho(c)$ on the
+span of $Z_n,T^n$. The Tate scalars multiply by
+$\tau^{\alpha+d-b_+}$, so altogether this is $\tau^d\rho(c)$
+on the outputs. The arithmetic calculation is identical with
+$\tau,c$ replaced by $u,g_\sigma$. Choosing a second coordinate
+in a pair increases the length by $n$ in both descriptions.
+Before any such choice the length is $\alpha+d$. This proves
+homogeneity, including the constant monomial, for which there
+are $d$ Tate factors.
+
+The Betti map $f$ is integral on the input lattice of the
+subspace, since each $\omega_1,b_n$ of \eqref{oz:centered} is
+integral. In this sentence $b_n$ denotes the moment. A tensor
+of saturated sublattices has the induced lattice, by extending
+integer bases to bases of the factors. For each monomial put
+$\log x$ in every pair or Tate factor and the constant loop
+in each unit factor. This gives that monomial, and $(m!)^{2d}$
+clears the denominators simultaneously. The image lattice
+$\Lambda'$ therefore contains $(m!)^{2d} V_d(\Z)$, giving
+the asserted index. In the de Rham frame the same choice
+uses $X_0$ and the empty word, and has no denominators.
+
+For the arithmetic statement, first identify the restrictions
+using the moment rows as in Lemma~\ref{oz:action}.
+The transported $f$-coordinates modulo $2^q$ are
+$u^d\rho(g_\sigma)f$ there, by the computation just made.
+The target matrix is invertible over $\Z/2^q\Z$. It carries
+the kernel of these rows to the corresponding kernel. To
+take the saturated kernel at width $q$ use this observation at
+width $q+s_0$, with $s_0$ the Smith allowance for $f$, and
+then reduce. The resulting quotient is the reduction of the
+actual image lattice. Reading its coordinates in $V_d$ gives
+the stated formula even if that reading modulo $2^q$ has
+a kernel. In particular we have not asserted that
+$\Lambda'/2^q\Lambda'$ injects into $V_d(\Z/2^q\Z)$.
+\end{proof}
+
+We will assign a large active index to a single line. For a
+polynomial $P$ as in the normalization paragraph put
+\begin{equation}\label{oz:Q}
+ Q(T,Z)=T^d P\big(T^{-1},(-Z_n/T^n)_{n\in J}\big).
+\end{equation}
+The choice of $d$ gives nonnegative exponents. Each term has
+weight $d$ minus the original exponent of $T$. The change of
+exponent tuple is injective. Thus $0\ne Q\in V_d(\Z)$ and
+\begin{equation}\label{oz:identity}
+             e_*\rho(c)^{-1}Q=\tau^{-d}P(\tau,(G_n)_n).
+\end{equation}
+The power $\tau^d$ in the comparison of Lemma~\ref{oz:rho}
+has no effect on the line. For its de Rham lift one may
+take $Q$'s coefficients times the displayed tensor
+preimages in their separate summands. This gives an integral
+vector $\widetilde Q$ in the indicated de Rham subspace.
+All scalar coefficients in this construction are rational.
+In particular no replacement of a complex period by a
+parameter of a rational map is involved.
+
+\section{Separating rows at finite width}\label{ozb:rows}
+
+Here we use a single finite arithmetic level in place of a
+density assertion. The test only prescribes the class of the
+action on the coordinates of Lemmas~\ref{oz:action}
+and~\ref{oz:rho}. Write $S_w=\Z/2^w\Z$ and $e_*$ for
+evaluation on $V_d$ at the identity $(1,0)$.
+
+\begin{lemma}\label{ozb:interp}
+Let $E$ be a number field of degree $e$ in the specified
+complex embedding. Work in a finite normal extension of $\Q$
+containing $E$ and the marked data giving the arithmetic action
+through $w$ digits. Put
+\[
+ \begin{split}
+ u_0&=2k+3k^3+\lfloor\log_2 e\rfloor,\qquad
+ \ell=\lceil\log_2(4e(d+1))\rceil,\\
+ A_*&=d\big(k(u_0+\lceil\log_2(d+1)\rceil)+\ell\big),
+ \qquad v_*=q_* A_* .
+ \end{split}
+\]
+If $w>v_*$, there are $q_*$ elements $g_i$ of the image in
+$\mathcal G(S_w)$ over $E$ such that the rows $e_i=e_*\rho(g_i)$
+have joint kernel of order at most $2^{v_*}$ modulo $2^j$,
+$1\le j\le w$. On the uniform embedding law, the packet fixing
+$E$ pointwise and prescribing one such action, or the identity
+action, has mass at least $(e\,2^{wh})^{-1}$. These assertions
+persist on taking all lifts to any further finite extension.
+\end{lemma}
+
+\begin{proof}
+In the root calculation of Lemma~\ref{oz:action} take $N=2^q$
+with $q\ge \max(w,3)$ and with the required extra digits. We
+may enlarge the normal field throughout. Write $\Gamma$ for
+the full image over $\Q$ and $\Gamma_E$ for the image over $E$.
+The cyclotomic projection of $\Gamma$ onto $S_w^\times$ is
+surjective. Indeed $x^N+1$ is irreducible by the Eisenstein
+test at 2 after translation by 1. Its conjugate roots are the
+odd powers of $\theta=\exp(\tau/(2N))$, the marked root at
+$j=0$.
+
+Assume first $k>0$. The cyclotomic field $\Q(\theta)$ contains
+$i$ and $\sqrt2$, and does not contain the positive fourth root
+of 2. Otherwise the real field generated by that fourth root
+would be normal over $\Q$, since every subgroup of an abelian
+Galois group is normal. This contradicts the irreducibility
+of $x^4-2$ and its nonreal roots. There is therefore a
+$\sigma$ over $\Q(\theta)$ that negates the fourth root. Its
+action on all four fourth roots is negation. Now
+\[
+ \prod_{j=0}^{N-1}(1-\xi_j)=2,\qquad
+ \left(\prod_{j=0}^{N-1}R_j\right)^{N/4}
+                    \ \text{is a fourth root of }2 .
+\]
+Taking the ratio of its images under $\sigma$ and the identity
+gives $\sum_j c_\sigma(j)\equiv2\bmod 4$. For every $n\in J$
+the exponent $n-1$ is even, so
+\[
+ \sum_j(-2j-1)^{n-1}c_\sigma(j)\equiv2\bmod4 .
+\]
+The translation $v=(v_n)$ of $\sigma$ in
+Lemma~\ref{oz:action} thus has $v_2(v_n)=2$ for every $n$,
+by the factor $2n$. This is why the computation is made over
+$\Q$ before requiring the automorphisms to fix $E$.
+
+Conjugating $(1,v)$ by powers $0,\ldots,k-1$ of any element
+with cyclotomic coordinate 5 gives translations with coordinates
+$5^{jn}v_n$, $0\le j<k$. Lift $v_n$ arbitrarily to integers.
+The determinant of this array is a signed product of
+$\prod_n v_n$ and the differences $5^{n'}-5^n$, $n'>n$.
+For $b>0$ one has $v_2(5^b-1)=2+v_2(b)$, first by the odd
+geometric sum for odd $b$, then by repeated squaring, since
+$5^a+1\equiv2\bmod4$. Thus each difference costs at most
+$2+\lfloor\log_2(2k)\rfloor\le 3k$ digits. The determinant
+valuation is at most $2k+3k^3$. Its adjugate shows that the
+translations in $\Gamma$ contain $2^{2k+3k^3} S_w^k$.
+
+We have $[\Gamma:\Gamma_E]\le e$. Both the index on translation
+subgroups and the index of the projected cyclotomic image are
+at most $e$, by injection of cosets in the first case and
+surjection in the second. The additive quotient of translation
+subgroups has order a power of two at most $e$, so is killed
+by $2^{\lfloor\log_2 e\rfloor}$. Thus the translations over $E$
+contain $2^{u_0}S_w^k$. For $k=0$ this assertion is vacuous and
+the cyclotomic argument is unchanged.
+
+The projected group modulo $2^\ell$ has at least
+$2^{\ell-1}/e\ge d+1$ elements. Select $d+1$ elements of
+$\Gamma_E$ whose projected coordinates are distinct modulo
+$2^\ell$. At each of these coordinates multiply on the left by
+the translations with entries $2^{u_0}a_j$, $0\le a_j\le d$.
+This gives a product grid in the translation coordinates, with
+a possibly different origin at each cyclotomic value. Lift
+those origins and the cyclotomic values to integers once and
+use the indicated integer steps in each grid. By
+Lemma~\ref{oz:rho} the resulting evaluation rows reduce to
+$e_*\rho(g)$.
+
+On the integer lifts first interpolate in the $k$ translation
+variables with degree at most $d$ in each, then in the
+cyclotomic variable with degree at most $d$. Each Lagrange
+basis polynomial has integral numerator. Each of its $d$
+denominator factors in a translation coordinate has valuation
+at most $u_0+\lceil\log_2(d+1)\rceil$, and each in the
+cyclotomic coordinate has valuation below $\ell$. This
+recovers the coefficients of any polynomial in the larger
+box of degrees. Keep only the desired weighted monomials,
+all of which lie in the box. The resulting left inverse of
+the evaluation matrix has entries integral at 2 after
+multiplication by $2^{A_*}$. Expanding the determinant of
+this product by minors, some $q_*$-row minor of the integer
+evaluation matrix has valuation at most $q_* A_*=v_*$. It
+retains that valuation on any change of lifts modulo $2^w$.
+The Smith factors of this square submatrix have valuations
+summing to at most $v_*$. Modulo $2^j$ their contribution to
+the log base 2 kernel order is the sum of those valuations
+truncated at $j$. This proves the simultaneous claim on all
+shorter grades.
+
+Finally the proportion fixing $E$ is $1/e$ and each action in
+$\Gamma_E$ occurs equally often there. Since
+$|\mathcal G(S_w)|\le2^{wh}$, this gives the claimed mass.
+It does not charge the degree of the radical or covering
+field. Every embedding of the current field has the same
+number of extensions to a larger finite field by separability.
+This proves the assertion about lifts.
+
+All field statements here are finite. For example, an embedding
+extends through one generator by choosing a root of its
+transported minimal polynomial, and a normal field contains
+all its images. The fixed field assertion used for the fourth
+root follows by extending embeddings of the intermediate
+field and commuting them with its fixing subgroup. The
+minimal-polynomial tests, field operations and choices on
+these finite lists use the arithmetic of \cite[\S2]{PS}.
+No compatible family of automorphisms as $w$ varies is needed.
+\end{proof}
+
+\section{Comparison at one rational point}\label{oz:comparison}
+
+\begin{proposition}\label{oz:separate}
+With the parameters in \eqref{ozb:K} and \eqref{ozb:parameters},
+every nonzero integer polynomial $P$ of degree at most $H$ and
+coefficient maximum at most $2^H$ satisfies
+\[
+                    |P(\tau,(G_n)_n)|\ge e^{-K^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+We use the measurement argument of PS \S\S9--16, with its
+finite estimates in \S\S14,16--20. This proof uses specified
+intermediate results of that argument. Its final theorem on
+the exponential graph alone would not suffice. We explain
+the required instance, in particular how to use full word
+spaces in place of the multiplicative quotients in the
+statement of PS \S15. The finite costs will be checked in
+\S\ref{ozb:scale}. We work throughout with the arithmetic
+interpretation of PS \S2.
+
+The mechanism is as follows. At a point the word
+construction generates a rational decreasing flag on a
+de Rham space. A measurement represents that active
+flag together with the length flag, which serves as a
+reference. Its size reads a weighted sum of their indices.
+The arithmetic comparison makes sizes of prescribed
+arithmetic images nearly invariant across selected
+embeddings. A small polynomial value lets us bound one
+image from above at each of many embeddings. In a
+single common source those same arithmetic images
+together see almost the whole size.
+
+\paragraph{The active line.}
+Suppose the asserted inequality fails. Put $A$ equal to the
+ambient direct sum in Lemma~\ref{oz:rho}. Use the decreasing
+active flag on its de Rham space
+\[
+    F^j =
+    \begin{cases}
+       A_{\rm dR} & j\le-d,\\
+       \C\widetilde Q & 1-d\le j\le m-d,\\
+       0& j>m-d .
+    \end{cases}
+\]
+The vector and subspaces have rational coordinates.
+The shift by $-d$ in this active flag matches the physical
+Tate power $d$ in Lemma~\ref{oz:rho}.
+The reference flag throughout is given by lengths, pulled back
+to the Betti side by comparison. At a point the transversality
+condition for a prescribed flag in chart directions is empty.
+
+Here is the precise generation argument. In PS \S10.2 use
+$2d$ factors per summand with lengths $m$, loss $m-1$, and
+constant field $\Q$. Move the two ends of each factor
+independently, using ordinary affine arcs with separate slopes.
+Thus the strict length condition in its rigidity lemma holds.
+In PS \S10.3 use the identity as the central quotient of each
+word tensor. Use the output request for $\widetilde Q$ at
+$j=m-d$, still with loss $m-1$. There is a separate
+augmentation on each summand
+to the same unit. The osculation inclusion there gives
+\[
+       \widetilde Q\in F_{\rm req}^{m-d},\qquad
+                  F_{\rm req}^{1-d}\subseteq\C\widetilde Q .
+\]
+We give details of the specialization of the operator
+argument to this claim. Use the entire tensor word space
+for the object denoted by $E$ in PS \S10.2, separately
+on each summand. Include the constant lifts of all
+components of $\widetilde Q$ among the input slots,
+with addition into the sum. For a straight arc let
+$f(s)$ denote the generating vector of its top line.
+Test the slots $s^a f(s)$ for $0\le a\le m-1$ and the
+same monomial multiples of the standard basis vectors
+for the augmentation relations. Use all slopes of the
+lemma there. All the lines are transported back to
+the constant fiber before the tests.
+
+To see precisely what this requires of the ordered slots,
+let $J_0$ be the bound of that lemma and set
+$D_0=m(J_0+1)+1$. The first two request calculations
+of PS \S10.3 give the output at the lower step on each
+of the indicated series $u$ modulo $s^{D_0}$ in the form
+\[
+                \sum_{a=0}^{m-1} C_a(s)\,\partial_s^a u.
+\]
+Here each summand has its own matrices for the various
+orders $a$, common across its tested series. In this
+one-variable instance one only needs divisibility on
+$s^{D_0+m}$ times integral series and the Taylor identity
+for rational polynomials with a remainder divisible by
+$(s_R-s_L)^m$. The coefficients in a linear expansion
+of series coordinates through degree $D_0+m-1$ are
+rational. Thus these requests do not require any
+maps labeled by coefficients of periods. At highest
+remaining order $a$, take $a$ commutators with $s$.
+This reads $a!C_a$ on the line tests with loss $m-1$
+and on the augmentation tests, using just the indicated
+monomial multiples. The rigidity lemma makes this a
+scalar up to losing $J_0$ digits of Taylor precision,
+common to all summands by the augmentations. Subtract
+that common multiple of $\partial_s^a$ with the factorial
+removed. This respects the line tests by horizontality
+and commutes with the constant augmentations. Each
+subsequent test uses the original series and their
+derivatives, with no differentiation of a discarded
+error. Even after order zero one has at least one digit.
+Every positive derivative of the constant lift is zero,
+so the projected output at zero lies in the asserted line.
+
+No assertion that the given vector is an arithmetic Betti
+vector is used. It is a witness for the
+requests in the de Rham model. The maps imposing them are
+rational relations between copies, augmentations and the
+split constant paths. The single-jump flags of the rigidity
+lemma, with the auxiliary shifts of PS \S10.3, allow intersection
+with the flag full through $m-d$ and zero above, then addition
+of the flag full through $-d$ and zero above. These give
+exactly $F$. Those final operations are on the projected
+steps at the center, by the diagonal and the summation map.
+As in PS \S10.3 the requests before that projection are
+specialized on the whole graph, so no exchange of a Laurent
+intersection with specialization is needed.
+
+The regular algebraic data in this application are rational
+numbers, the two endpoint coordinates of the arcs and the
+auxiliary polynomial coordinates used for the graph lines
+in PS \S10.3. The split unit and loop use constant paths at
+equal ends and the first-letter quotient. The generating maps
+before specialization are therefore exactly the central maps
+in that proof, with identity word quotients. Any inverse
+Tate factors used in generation are cleared everywhere by one
+common additional power $M_0$ as in PS \S10.4. In particular
+this constructs the line on the \emph{full} word tensor sum.
+The new maps of Lemma~\ref{oz:rho} will be used only at the
+center.
+
+\paragraph{What is compared.}
+In the notation of PS the large scale is our $K$, its
+logarithm is $r_0$, the multiplicity parameter is one and
+the cap width is $1/2$. A band $[a,b]$ uses the digits from
+$\lfloor a\log_2 K\rfloor$ up to but excluding
+$\lfloor b\log_2 K\rfloor$. On a grade of $j$ consecutive digits
+the group is the lattice modulo $2^j$ in each of two real
+copies, by multiplying by the upper power of 2. The two copies
+implement the flag and its conjugate with the same real
+lattice maps. In the order calculation of PS \S9.10 the size of
+a measurement on a label group $X$ is its length
+above cold, divided by $T r_0$ with $T=1/2$. In
+that notation it is $(\ell-l\log|X|)/(T r_0)$ with
+$l=1/4$, between $0$ and $\log|X|/r_0$. Length
+is additive on products and conserved under simultaneous
+grading by a subgroup and its quotient. In particular a
+successive grading into subbands adds back to the large
+band. For a gauged lattice $\Lambda$ of rank $s$, with
+active flag $F$ and reference flag $G$, the measured
+size on a sufficiently wide $[-B_0,B_0]$ is
+\begin{equation}\label{oz:size}
+  2\left(B_0s-\frac{\log\operatorname{covol}\Lambda}{r_0}
+                    +\eta h(F)+(1-\eta)h(G)\right),
+       \qquad h(F)=\sum_j j\dim\Gr_F^j ,
+\end{equation}
+up to the specified errors. This is PS \S9, \emph{Resolution and
+reflection}, and \S15. The active increment $\eta$ is
+common to the indices
+on a grid and will be at least $\lambda$, including its
+tolerance. It can depend on the selected packet. A common Tate
+factor of power $a$ shifts both indices by $-a$ and multiplies
+the gauge by $K^{-a}$. Thus its contributions in
+\eqref{oz:size} cancel. We suppress such common factors in
+the size calculations.
+
+We recall three rules with the same conventions. The
+integral operation and stability arguments of PS \S9.17
+give the flag restrictions and projections in simultaneous
+frames, invariance under the specified small perturbations,
+and the arrow of an integral flag-preserving map of norm
+at most one in the gauges. A size after taking the image
+under such a map is bounded above by the target size.
+Write $f_!$ for image in the sense of PS, the quotient
+of the source and a cold target by the kernel of $[f,1]$.
+For a family of maps $f_i$ on one grade, and for a single
+filtered map $f$ on the whole band respectively, the finite
+order estimates of PS \S9.10 give
+\begin{align}
+ \operatorname{size}Y
+   &\le \sum_i\operatorname{size}(f_i)_!Y+
+                   \log|\bigcap_i\ker f_i|/r_0 ,
+                   \label{oz:joint}\\
+ \sum_L\operatorname{size}(\Gr_L f)_!\Gr_L Y
+   &\le\operatorname{size}f_!Y . \label{oz:filtered}
+\end{align}
+Here $L$ ranges over consecutive grades covering the band.
+The first inequality takes the joint image and uses its
+projections, losing at most the log order of the kernel in
+the stated units. The second grades the arrow to the full
+image, whose grade receives the image of the graded arrow,
+and adds by length conservation. We include the finite errors
+of these rules in the final sum.
+
+\paragraph{The two residues and conditioning.}
+Use PS \S14, the lemma on packets and specializing disks, by
+the proof in PS \S15. Its input consists of products of
+actual word seeds with auxiliary anchors, a subquotient on
+the sampling circle, a specializing disk and a subquotient
+at the center. In this proof the first subquotient is the
+graph construction just described. On the circle the active
+columns are the transported word flags on the chosen arcs.
+Use the central reference flags for the dormant columns as
+in PS \S15. For the word seeds of PS \S13
+the allowed puncture is $-1$, the central coordinates are
+$1$ and all listed coefficients and nonzero leading
+pivots have fixed rational format. On the circle of radius
+$e^{-S}$, $S=K^\beta$, choose
+\[
+ \beta\in[1-7\lambda/4,1-5\lambda/4],\qquad
+ \gamma=1-4\lambda,\qquad \alpha'=1-6\lambda .
+\]
+Then $\alpha'<\gamma<\beta<1$, and
+$2\beta-1-\alpha'\ge5\lambda/2$. The depth tests are
+bounded by $K^\gamma$. Indeed the finitely many rational
+coefficients and the leading coefficients of the pivot
+expressions are bounded above and away from zero by the
+fixed-format calculations of PS \S18. A variable factor
+$s^a$ of an analytic pivot on the circle is paid for
+separately in the active frame bounds of PS \S15. The
+hypotheses of the word gates use the same ordinary disks
+about the central endpoints. No gate is needed on the
+radical cover of Lemma~\ref{oz:action}.
+
+Before the final projection the graph has the regular frames
+of PS \S10.3, obtained from the minors of least order.
+Horizontality follows on the constant rank locus by
+differentiating the sections of each step of a sum, intersection
+or flat subquotient, and extends across the center in these
+frames. The specializing disk argument of PS \S15 therefore
+applies unchanged. In particular one fills the columns
+separately on a common resolving band and compares their
+central lengths. This uses the signed-pair energy estimate,
+the boundary arrows and reflection on that band. One does
+not need arbitrary intersections or restrictions of disk
+fillings to be disk fillings.
+
+After this specialization project to the first slot, apply
+the indicated last two flag operations, and take the
+subquotient of Lemma~\ref{oz:rho}. Its de Rham subspace
+contains $\widetilde Q$, and the image of that vector is
+$Q\ne0$. Thus the active flag on the actual output is full through
+$-d-M_0$ with its top step at $m-d-M_0$. Removing
+the common twist $d+M_0$, it is full through zero with line
+\begin{equation}\label{oz:line}
+                    \C v,\qquad v=\rho(c)^{-1}Q ,
+\end{equation}
+through $m$ and zero thereafter. The reference flag is
+induced and is given by the lengths $\alpha$ after removing
+the same twist. We verify the conditioning for this new
+subquotient. In de Rham coordinates take rational bases by
+minors, separately along the kernel, in the upper subspace
+and on its quotient. For the reference frames do this degree
+by degree using homogeneity. For the active frames take
+$\widetilde Q$ first among the lifts of quotient vectors.
+All ranks are fixed by rational matrices. For a central
+loop the comparison and its inverse have fixed bounds in
+ordinary frames, by PS \S13.1 with bounded paths. They have
+fixed bounds also on putting norm $K^{-j}$ on the words of
+length $j$, since their matrices are triangular towards
+larger lengths. These bounds apply to all tensor factors
+and direct sums here. Thus the active simultaneous frames
+and their inverses have at most a fixed power of $K$ as
+bound even after gauge changes. This is within the active
+allowance in the common-frame rule of PS \S9. The dormant
+frames have the required polynomial bounds as well.
+
+For clarity consider the gauges before adjoining the
+extra power $M_0$, retaining the physical power $d$.
+The induced gauge on $\Lambda'$ agrees up to fixed factors
+with the Euclidean coordinate gauge assigning norm
+$K^{-\alpha-d}$ to a basis vector $T^\alpha Z^b$. On
+the de Rham side the
+projection and a rational splitting are homogeneous,
+so both have fixed bounds between the scaled norms.
+On the Betti side the output comparison $\tau^d\rho(c)$
+and its inverse preserve the filtration by \emph{minimum}
+length. All their entries in unscaled frames have fixed
+bounds by \eqref{oz:period} and $\zeta(n)\le 3/2$.
+Scaling thus gives fixed bounds on these maps as well.
+Apply these inequalities to vectors and to their lifts
+and take the infimum of lift norms. For a real Betti
+output the real part of a complex Betti lift is a real
+lift of no greater norm. This proves the gauge claim.
+We may use the indicated coordinate gauge by the
+tempered-frame rule in PS \S9. Fixed bounds here
+allow dependence on the input format. The required bounds
+relative to $K$ are verified in \S\ref{ozb:scale}.
+
+All lattice restrictions and projections are on saturated
+subgroups or their actual quotients, with the allowances in
+Lemma~\ref{oz:action}. Together with the eventual grade and
+image test they give \emph{one} subquotient after specialization.
+Indeed a subquotient $D'/C'$ in $B'/A'$ lifts to the preimages
+of $D',C'$ in $B'$. Take independent copies for reused inputs.
+For an image add a cold factor for the target in the initial
+product and carry it unchanged to the center. This is the
+flattening argument at the end of PS \S15, with the two
+successive grading comparisons of PS \S9. The arithmetic
+subgroups in the two residues are fixed before choosing
+evaluations. The altered active line below will be used
+only in estimating a measured size after these operations.
+The arithmetic labels and instructions remain unchanged.
+
+\paragraph{A common choice of packets.}
+Take the initial constant field $E$ of the word comparison
+before making the large finite extensions. Use the prescribed
+embedding. The original center and the rational flag are
+defined over $\Q$. Finite constants for the charts and the
+fixed gates may be included in $E$. Choose the large band
+radius $B_0$ allowing all shifts, gauges, targets and
+intermediate operations. Make the division into consecutive
+grades of width $w$ digits except possibly for the last,
+with at most $10(B_0+1)/\tau_0$ grades. The bounds for these
+choices and the initial field are taken before making
+the decisions below. The subsequent row tests will use
+only cuts and images on that fixed band. They do not
+change the flag range or the required gauges.
+
+Adjoin the fields for all the finite markings needed at these
+widths, including the additional digits for restrictions and
+the marked roots in Lemma~\ref{oz:action}. Use a common finite
+normal field over $\Q$. Apply Lemma~\ref{ozb:interp} over $E$.
+In a source packet require $g_\sigma=1$ at width $w$. In
+packet $i$ require $g_\sigma=g_i$ there. Each packet fixes $E$.
+On the ordinary uniform embedding law each has mass at least
+\[
+          \delta=([E:\Q]\,2^{wh})^{-1},
+                   \qquad 2^{wh}\le K^\lambda .
+\]
+They are finite sets of evaluations and every further
+extension uses all lifts. In particular no packet needs to
+specify an ordered frame of the high-level cover. There is
+one rational central call. Its height and the total fixed
+costs of the presentation, allowing the factors $1+r_0$
+of PS \S15, fit the budget $\delta K^{1-8\lambda}$.
+The word comparison over this number field uses the
+ordinary embedding distribution. More explicitly the
+large normal field contains $i$ and is totally imaginary.
+Take the number field input of PS \S4, with both
+orientations of each infinite place. Its (P.1) is the
+joint price inequality of PS \S6 after expanding the
+movement loss. Indeed $H(X)-2m_{\rm loss}$ is
+$2H(X')-H(X)-4\sum_j g_j\log d_j$ for its paired
+movements. The finite fees are the same maximum norms.
+For simultaneous algebraic data take the field exhaustion
+in PS \S6.1, with the uniform marginals there. Thus we
+use no positive-dimensional base measure or obstruction
+to a small section from PS \S5.1. The packet and price
+conclusions of PS \S14 apply with that
+budget by \S\ref{ozb:scale}.
+
+Prescribe, for every $i$ and grade $L$, the image size under
+the row $e_i=e_*\rho(g_i)$, reduced on the two real copies
+of that grade in the original marked coordinates. On
+$\Lambda'$ read the ambient monomial coordinates. The
+scalar target for the arithmetic row has the common Tate
+twist $d+M_0$. In the source packet the prescribed row reads
+$e_i$ in the analytic marking. In packet $i$ it reads
+$e_*$ since the output coordinates there are changed by
+$u^{d+M_0}\rho(g_i)$, and the target by $u^{d+M_0}$.
+In detail let $p_j$ read ambient coordinates on
+$\Lambda'/2^j\Lambda'$ for a grade of length $j\le w$,
+and let $A_\sigma$ be the isomorphism from the initial
+marking to the evaluated one, including the extra twist.
+Then
+\[
+  p_j A_\sigma=u^{d+M_0}\rho(g_\sigma)p_j,\qquad
+  e_*p_j A_\sigma=u^{d+M_0}e_i p_j\quad
+                         \text{in packet }i .
+\]
+In the source the same computation uses $e_i$ on the
+left. Thus $p_j$ need not be injective. We fix one marked
+realization of the entire fiber before selecting evaluations.
+Only the packet test can stop at width $w$. The subgroup
+instructions through the working widths, with their extra
+digits, match at every lift by PS \S11 and
+Lemma~\ref{oz:action}.
+
+This entire list has fixed sizes and arities. Its generator
+counts are bounded by the lattice ranks and its log orders
+by fixed multiples of $r_0$, also after taking subquotients.
+The cap, exponent, frame and disk hypotheses just checked
+place it in the comparison of PS \S14. Consequently one
+choice of the common exponent and one evaluation with
+thermal data per packet compare all the listed image sizes,
+to the errors of \S\ref{ozb:scale}. No new rows will be
+selected on the basis of those evaluations.
+
+\paragraph{The contradiction.}
+Let $Y_0,Y_i$ be the resulting measurements on the output
+in the source and destination packets. In the coordinate
+gauge after suppressing the common twist, put
+$D_*=\sum_{\alpha,b}\alpha$ over the monomial basis.
+The reference flag is a pullback by an isomorphism, so
+$\dim\Gr_G^{-a}$ counts the monomials with $\alpha=a$,
+regardless of whether the monomial Betti basis splits it.
+In particular $h(G)=-D_*$. If $L$ is a lattice basis
+matrix for $\Lambda'$ in ambient monomial coordinates,
+the matrix in gauge-orthonormal coordinates is
+$\operatorname{diag}(K^{-\alpha})L$ and
+$|\det L|=I_0$. The covolume on one real copy is
+therefore $K^{-D_*}I_0$. As $h(F)=m$, \eqref{oz:size} gives the source size
+\begin{equation}\label{oz:lower-size}
+ 2B_0q_*+2\eta(m+D_*)-2\log(I_0)/r_0
+\end{equation}
+up to its error. This uses the actual covolume.
+
+At each destination the identity \eqref{oz:identity}
+gives $|e_*v|< e^{-K^2}$, since $|\tau|>1$.
+Also $\|v\|\ge1/\|\rho(c)\|$ in ordinary monomial coordinates.
+Replace $v$ by $v-(e_*v)\cdot1$. In lattice coordinates
+the relative norm of the change is at most
+$\|L\|\|L^{-1}\|\|\rho(c)\|e^{-K^2}$. The two basis
+bounds are fixed format, for example by the Smith bases
+of \S\ref{ozb:scale}. Thus the new vector is nonzero
+and the distance of the line projections is at most
+four times this bound by normalizing the vectors.
+This is at most $e^{-K^2/2}$. The full active stability
+rule of PS \S9.17 applies. It applies on the output, after all
+central subspace operations. Use a scalar target of gauge
+$K^{-C_0d}$, active index zero and reference index $C_0d$,
+before the same common twist. As in PS \S16, this
+scalar measurement is only a local upper comparison
+by the two-flag rules of PS \S9.17. The reference index
+and gauge here can be set independently. The positive
+reference index gives a conservative upper bound on size.
+Index zero would also receive the reference flag, since
+all the source indices are nonpositive. The small gauge
+is used for the norm bound. In the arithmetic test the
+target is the cold summand specified above.
+The map $e_*$ is integral on
+$\Lambda'$, has norm at most $\sqrt{d+1}\,K^{-(C_0-1)d}\le1$
+and respects both flags with this replacement. Indeed it
+annihilates the first positive active step. The target
+size is $2B_0+2C_0d(2-\eta)$ up to error, with $2C_0d$
+from the gauge and $2C_0d(1-\eta)$ from the reference index. This gives the upper
+bound $2B_0+4C_0d$ for the full image size up to the
+specified errors, including that of returning to the original
+line by stability and contraction.
+
+On a source grade the joint kernel in the two copies has
+order at most $2^{2(v_*+v_2(I_0))}$. In fact the integer row
+matrix in ambient coordinates from Lemma~\ref{ozb:interp}
+is multiplied on the right by $L$ upon passage to a
+basis of $\Lambda'$. Apply the same Smith bound
+to the product. Now apply \eqref{oz:joint} on the source
+grades, compare the prescribed sizes across packets, then
+use \eqref{oz:filtered} at each destination. This bounds
+the source size by the sum of the $q_*$ full image sizes,
+with the log kernel costs and comparison errors. By
+\S\ref{ozb:scale} all errors, including those costs and
+$2\log(I_0)/r_0$, total at most 2. Cancelling the equal
+band terms of \eqref{oz:lower-size} gives
+\[
+                   2\lambda m\le4C_0d q_*+2 ,
+\]
+contrary to \eqref{ozb:parameters}. This proves the proposition
+subject to the numerical estimates below.
+\end{proof}
+
+\section{Checking the finite precision}\label{ozb:scale}
+
+We verify the numerical specialization of the comparison in
+Proposition~\ref{oz:separate}. This matters even on a zero-dimensional
+chart. Passing to a scale above every fixed iterate would by
+itself leave the small inputs untreated. We use the finite
+inequalities of PS at the scale \eqref{ozb:K} for all inputs.
+
+\paragraph{Budget.}
+Write
+\[
+ b=2^{2^{32}},\qquad b_1=b^8,\qquad b_2=b^{16},\qquad
+ b_3=b^{32},\qquad U=F_8^{[b_3]}(X).
+\]
+In a size bound include a positive margin by bounding its
+reciprocal. As in PS \S17, a cost of $a$ means that forward
+sizes can be bounded by $F_8^{[a]}(x)$ at input size $x$.
+On the reverse pass include the requested reciprocal precision
+in $x$. At the resulting $u=F_8^{[a]}(x)$ the basic requirements
+are $r_0\ge u$ and errors $\le1/u$. For the small-size and
+active-perturbation requirements the corresponding bounds are
+$K^{1/u}$ and $\exp(-uK)$. Energy estimates in which the error
+is charged after multiplication by $K$ use that same convention
+on the multiplied quantity.
+
+The sufficient bounds in these passes will be $\le U$.
+Indeed $F_2(6)=2^{2^{65536}}$, $b_3=2^{2^{37}}$ and
+\begin{equation}\label{ozb:slack}
+                r_0=(\log 2)F_9(X)> 2^{2^U}.
+\end{equation}
+The first $\lfloor X/2\rfloor$ iterations of $F_8$ from 1
+pass $X$, with at least $b_3+4$ iterations left. We use
+in particular $U^2(1+r_0)^U<K^{1/U}$, by
+$\log(1+r_0)\le 2\sqrt{r_0}$. Thus constants included in the
+bound, even multiplied by the indicated powers of $1+r_0$,
+fit small-size requirements. The estimates \eqref{ozb:slack}
+and $U\ge b_3$ also give $U^2 K^{-1/U}<1/U$.
+
+\paragraph{Initial arrays and arithmetic data.}
+Take $x=F_8(X)$. This exceeds $m,2d,q_*,$ the exponent gap
+reciprocals and $1/\tau_0$, by $d\le X^2$,
+$q_*\le(d+1)^{k+1}$ and \eqref{ozb:parameters}.
+The raw format of Lemma~\ref{oz:rho}, including both sets of
+subspace equations and the lift of \eqref{oz:Q}, fits
+$2^{2^{x^{100}}}$ as required in PS \S18. For example the
+total word rank before restrictions is at most
+$q_* 2^{2d(m+1)}$. Each word in differences expands into at
+most $2^m$ signed loops of at most $m$ letters, so
+$2^m(m+1)(2m+1)^m$ bounds the absolute entries of each
+moment row. On the de Rham side the entries before tensoring
+are at most $2^m m!$. Products of at most $2d$ such entries,
+summation over the tensor basis and $2^H$ for a lift coefficient
+are within the raw bound, even counting all entries. For
+the matrices $\rho(c)^{\pm1}$ in the monomial bases the
+bounds $1<|\tau|<8$ and $|G_n|\le 2^{n+1} n!$ suffice.
+The inverses use $c^{-1}=(\tau^{-1},(-G_n/\tau^n)_n)$.
+For instance $q_* (10+2^{2k+3}(2k+1)!)^{2d}$ bounds both
+operator norms by expansion of each column. Include these
+and the index bound $(m!)^{2d q_*}$ in a preliminary
+enlargement of $x$.
+
+Apply the array and word count of PS \S\S18.1--18.3.
+The chart has coefficient field $\Q$ and no coordinate
+variables. For the line request use index $m-d$ and
+loss $m-1$, on the $m$-letter spaces themselves, with
+$2d$ tensor factors. The two bounding full flags through
+$m-d$ and $-d$ use indices of modulus at most $m$. This
+choice absorbs the $d$ in the reference lengths before
+clearing any additional inverse twists. In the request
+count with current format $t\ge m,2d$ their length is
+at most $2t+1$. The degree and arc count in PS
+\S18.2 thus apply without change, including the Taylor
+tests through $(m'+1)(J'+1)+1+m'+1$ for loss $m'=m-1$
+and arc bound $J'=8(t+1)2^{8t+6}$. The other operations
+are the constant full flags, intersection, sum, and the
+two fixed subspace operations at the center. Include the
+scalar target of reference index $C_0d$ in the grid
+range, and the reset flags, if used, before the common
+shift. Include the Smith bases, the lifts of the restrictions and projection,
+and the sum of digit losses on every chain. These are
+the array operations of the first two rows of the count
+in PS \S18.2. Diagram traversal and the adapted bases on
+the single chart use its next two rows. There is no
+positive-dimensional exceptional locus. In particular
+the bound $F_8^{[b]}$ there covers these preparations.
+For the associated gauge calculation the new de Rham
+subspace operations preserve length by Lemma~\ref{oz:rho}.
+Thus the graded minor bounds of PS \S18.3 apply also to
+these maps in each degree.
+
+For the excursions of PS \S13 use the coordinate $-z$.
+Take the stems from 1 to $1/8$ on the real axis and from
+1 through $1-i,-1-i$ to $-1-i/8$, respectively. Use positive
+squares of half side $1/8$ about $0,-1$ and retrace the stems.
+These give the prescribed meridians, since the second stem
+in the $z$ coordinate approaches 1 through the upper half-plane.
+The clearance is at least $1/8$. Subdivision into steps of
+length $1/256$ gives Gaussian rational vertices, at most
+$2^{14}$ steps per loop, and distances from the two deleted
+points to the step endpoints between 32 and $2^{12}$ in
+step units. This verifies the short-step estimates used in
+the word count. The initial coefficient field may include
+$i$ and a fourth root of 2. Its degree is bounded before
+the interpolation and the field extensions for the high
+covers.
+
+\paragraph{Widths, packets and height.}
+Use the forward size calculation of PS \S19, first the
+resolving bands of \S9 there, enlarged for every gauge
+change and for the twists, then the collar exponents, then
+the width and slope estimate of PS \S18.4. In particular
+at size $t$ including the working bands, length and total
+Smith losses, a digit width at most $16t r_0$ suffices
+for an individual word cover, with binary log degree at
+most $16t\,2^{t+1}r_0$. The comparison uses the regular
+frames of these covers. The radical covers and ordered
+frames in Lemma~\ref{oz:action} are only used to identify
+the arithmetic instructions. No moving analytic estimate
+is applied to either of them. The high-level coefficient
+fields are allowed in the fixed-data offsets of PS
+\S\S11.4,13,18.4. Their degrees and heights enter neither
+the slope nor the initial field degree $e$ of
+Lemma~\ref{ozb:interp}.
+
+Let $B_0$ be the chosen common band radius after the
+enlargements. To make the order explicit, one may start at
+$2+12P'$ for an index radius $P'$ including the scalar target
+and twists, then add $c+2$ at each end per gauge change
+of exponent $c$, including resets, through the prescribed
+presentations as in PS \S\S9.17,18.3,19. The later row
+tests add only cuts, copies and images with cold factors.
+They require no new resolving radius. Include their counts
+in the subsequent size and precision requests at this fixed
+$B_0$. It suffices to count $10(B_0+1)/\tau_0$ grades, since $w\ge\tau_0\log_2 K/2$. Include this count,
+the constants of Lemma~\ref{ozb:interp} and
+$\log_2 I_0\le 2d q_*m^2$ in the size. By \eqref{ozb:slack}
+we have $w>v_*$ and the required grades fit. The right
+side of the packet bound satisfies
+\[
+      (e\,2^{wh})^{-1}\ge K^{-\lambda/5},
+\]
+since $h\tau_0\le\lambda/10$ and $e\le U$.
+Only $q_*+1$ packets are used. The matrices of the final
+rows modulo the grade widths are instructions on finite
+groups. They involve no new analytic calls. In particular
+one does not enter integer lifts of their entries as
+coefficients of arc flags.
+
+The call budget in PS \S15, including $1+r_0$ once and
+$1+r_0+\operatorname{ht}(\text{call})$ for each distinct
+call, is at most $U^2(1+r_0)^2$ after including the number
+of calls and the heights at our fixed chart. The listed
+nonzero rational coefficients, leading pivots and central
+differences in PS \S18.3 have absolute log moduli bounded
+by the format enlargement there. The Gaussian vertices
+are fixed in $E$. Consequently at packet mass $\delta$
+the budget is $\le\delta K^{1-8\lambda}$, and depths are
+$\le K^{1-4\lambda}$. Fixed multipliers from the slope
+calculation still allow the array exponent
+$\alpha'=1-6\lambda$. For
+$\beta\in[1-7\lambda/4,1-5\lambda/4]$ the respective
+gaps to $1-4\lambda$ and the gap $2\beta-1-\alpha'$
+are at least $2\lambda$. The depth and coefficient
+multipliers just used are all forward data.
+
+
+\paragraph{Accuracy and the order of choices.}
+Include in $v\ge b_3$ the preceding size bounds, reciprocal
+gaps, the ranks, number of rows, number of grades, absolute
+values of all flag indices, and all normalized counts for
+the products and arithmetic diagrams. The multiplicity
+of PS is one. Use
+\[
+       y=2^{20}(v+1)^{10},\qquad Y=100y\,2^{1000(v+1)^6}.
+\]
+The requested error is $1/y$ for each size, grading, image,
+map, packet and active length estimate. For local estimates
+use reciprocal accuracy at least $Y$, as in PS \S16.11.
+This allows for the intermediate arrows of an image, successive
+switches of grades, and their errors with multiplicities.
+Specifically $100(v+1)^4$ additions with that many summands
+each give amplification less than $Y/y$. The active stability
+estimate in PS \S9 applies to the final perturbation
+$\exp(-K^2/2)$, since $U<K/2$ leaves room for any required
+$\exp(-uK)$ with $u\le U$. Include the orbit exponent plus
+four among the requirements. Grading the perturbed
+assignment and taking the image by the same instruction
+uses contraction of the grade operation, with a cold
+summand for the image, as in PS \S15.
+
+Here are the specific calls on the finite estimates of PS.
+In \S14.8 there use the enlarged starting size and reciprocal
+accuracy at least their maximum with $Y$. The cap is $1/2$.
+Take the two division trees and the travel multiplier first,
+then enlarge the size, say to $v'$, for the new amplitudes
+and lists. This determines
+\[
+                  W=2^{2^{(v')^{32}}}.
+\]
+The geometric request of PS \S19 is at reciprocal accuracy
+$W^{16}$. It includes the grid and joint flag budgets of
+PS \S9. Its output covers the error $W^{-8}$ of PS \S14.8,
+including conversion to squared distances. Use the estimates
+of that subsection for the recovery and clipping, window
+and mesh bounds, counting the instructions for all packets
+and both quotients at \emph{one} midpoint. Take the number
+$m'$ of midpoints to be the larger of the resulting bound
+$V$ for that calculation and the geometric lower requirement.
+All are determined before imposing
+\[
+           r_0\ge 2^{2^{m'}},\qquad m'\le r_0^{1/4}.
+\]
+Both follow from \eqref{ozb:slack}. The failure estimate
+$2^{40}m' V^{16}K^{-1/x'}$ in PS \S14.8, with $x'\le V$
+the input size there, is below $1/2$. Thus the simultaneous
+history construction uses the prescribed finite list.
+Only after this choice and the grid calculation are the
+nets at the limiting embeddings taken, with arbitrarily
+late successful indices for the respective disks. These
+fixed-data choices impose no further growth condition on
+$K$.
+
+For clarity we bound the number of enlargements compared
+with $b_3$. The initial arrays through the moment equations
+and lifts use elementary products, powers, factorials and
+sums on the displayed sizes. Even $10^6$ successive batches
+of the array bound $F_1^{[100]}$ of PS \S18.1 after the
+initial $F_8$ suffice. The same estimate suffices for each
+of the additional lists of indices, interpolation exponents,
+grade counts and final precision requests. Each such
+stretch costs at most $b_1$ at level eight. Pivots in a
+matrix, coefficient recursions and expansion of the word
+diagrams are already included in PS \S18.2, with the
+loop estimate of PS \S17. There are no new traversals
+to find the equations of a moving sheet. Each word or
+slope budget costs $b$ at level eight. The forward preparation
+of the resolving bands and collars and the geometric
+request each use at most $b^{10}$ by PS \S19. The array
+comparison including the finer geometric request costs
+at most $b_2$ by PS \S\S14.8,20. That count uses a bound
+on the number of windows per unit of $K/K^\beta$,
+leaving the actual factor $K/K^\beta$ in the analytic
+estimates. Circular dependence on $K$ would result from
+including the actual coefficient count in the next size.
+
+We can thus use the count of PS \S20 for seven groups
+of estimates, namely the initial, word, width, packet,
+geometric, array and final estimates. Allow each group
+$b$ blocks and each block its own calculation and $b$
+calls to earlier estimates, each at cost at most $b_2$.
+This is at most $14 b^2 b_2$ applications, since
+$1+b\le2b$. Doubling for the reverse pass still gives
+$28 b^2 b_2+4<b_3$, allowing the four additional
+applications for the initial enlargement and a final
+square or fixed power. This proves
+the asserted bound $U$ on the requirements. These counts
+concern the sizes and tolerances of the comparison. Large
+finite group tables, their vertex lifts and algebraizations
+are constructed at fixed data. Their cardinalities are
+never charged as normalized ranks.
+
+Finally the active length estimate $1-\beta-1/y\le\eta\le
+1+1/y$ permits clipping to $[0,1]$ with $\eta\ge\lambda$,
+since $1-\beta\ge5\lambda/4$. The resulting change in a
+source or total target size is at most $4vq_*/y$.
+As in PS \S16.11, allowing $100(v+1)^3/y$ for each of
+the at most $(v+1)^2$ row and grade comparisons and the
+source and total targets leaves total error less than one,
+including rounding. In addition, for $g$ grades,
+\[
+ \frac{2g(v_*+\log_2 I_0)\log2+2\log I_0}{r_0}<1
+\]
+by \eqref{ozb:slack}, since the individual counts and
+$\log_2 I_0$ were included in $v\le U$. Thus the entire
+allowance, including the actual lattice index and the
+joint kernels, is below two. In particular a lower bound
+$2B_0 q_*+2\eta(m+\sum\alpha)$ before corrections and
+the scalar upper bound $2B_0+4C_0 d$, summed $q_*$ times,
+would force
+\[
+                        2\lambda m\le 4C_0 d q_*+2 .
+\]
+This is impossible by \eqref{ozb:parameters}. Here
+$\sum\alpha$ counts the exponents of $T$ in the monomial
+basis, all nonnegative.
+
+\section{The rational certificate}\label{ozb:finish}
+
+\begin{proof}[Proof of Theorem~\ref{ozb:pa}]
+Start in any model of $\PA$ and use the sets arithmetically
+definable with number parameters, as in \cite[\S2]{PS}.
+Induction for an arithmetic formula with these sets as
+parameters follows by substituting their definitions. The
+same substitution applies to a fixed number of successive
+tables defined by number quantification. Finite lists may
+have arbitrary internal length. In particular for all the
+odd indices at once, names for $\zeta(n)$ are supplied by
+the partial sums with the error estimate below. Products,
+factorials, binomial coefficients and rational expressions
+on varying lists are ordinary numerical computations. To
+evaluate polynomials on those names one can use the coefficient
+sum and a bound on the arguments in the elementary estimate
+below to prescribe the accuracy of every argument. No new
+set is selected by induction on $k$.
+
+The analytic comparison in Proposition~\ref{oz:separate} with
+the precision verification of \S\ref{ozb:scale} applies in
+this interpretation. Here we use the constructions in the
+linked proof of \cite{PS}, including their uniform tables and
+numerical versions. Applying only its first-order conclusion
+about exponentials would not give this assertion about loop
+integrals. The finite algebraic choices of
+Lemma~\ref{ozb:interp} are on lists of codes for isolated roots,
+extensions and embeddings, using \cite[\S\S2,16]{PS}.
+In particular the exceptional size of an auxiliary field
+causes no extra table iteration. The formulas for the new
+coordinates involve just the matrices of finite words, their
+truncations and finite sums. The common comparison and the
+choices on all grades are made on one finite diagram. The
+finite estimates use internal inequalities, with no induction
+on an external cut.
+
+At the normalization \eqref{ozb:norm} this gives
+\[
+ e^{-K^2}\le |P(\tau,(G_n))|
+   =a^D \left|P_0(\pi,(\zeta(n)))P_0(-\pi,(\zeta(n)))\right|.
+\]
+All arguments of either factor have modulus at most 4.
+The second factor times $a^D$ is bounded above by
+$(4a)^D L\le 2^H$. Since $\exp(1)<4$ and $K^2\ge H+2$,
+\begin{equation}\label{ozb:witness}
+          |P_0(\pi,(\zeta(n)))|>2^{-2K^2-H}
+                                    \ge 4\cdot 2^{-3K^2}.
+\end{equation}
+
+For the arctangent integrate the finite geometric expansion
+of $1/(1+x^2)$ from 0 to 1. The remainder has absolute
+integral at most $1/(2M+1)$. Since $\arctan(1)=\pi/4$,
+\[
+   |p_M-\pi|\le4/(2M+1),\qquad
+   |\zeta(n)-z_{n,M}|\le \int_M^\infty x^{-n}\,dx
+             =\frac{M^{1-n}}{n-1}\quad(n\ge3).
+\]
+The latter bound follows already on each finite tail by
+decrease of $x^{-n}$. It gives $\zeta(n)\le3/2$ on starting
+at 1. The alternating pairs bound $p_M$ between 0 and 4.
+In a monomial of degree $j\le D$, changing one factor at a
+time costs at most $j4^{j-1}$ times the maximum argument
+error, with zero cost for $j=0$. The total polynomial error
+is thus at most
+\[
+      \frac{LD4^D}{M}\le \frac{2^{2H}}M<2^{-3K^2-1}.
+\]
+These bounds prove \eqref{ozb:predicate} by
+\eqref{ozb:witness}, and conversely give \eqref{ozb:lower}
+from the rational test alone.
+
+The input and the number model were arbitrary. The
+first-order sentence \eqref{ozb:predicate} therefore has a
+$\PA$ proof by completeness, used externally as in
+\cite[\S2]{PS}. Equivalently, absence of a proof gives a
+consistent theory with the negation, and the term model of
+a complete Henkin extension supplies the excluded number
+model. This argument uses no reflection principle in
+arithmetic.
+\end{proof}
+
+For the ordinary algebraic independence assertion, every
+finite polynomial relation over $\Q$ becomes one of these
+tests after clearing denominators and including unused
+variables if necessary. Even a relation over a number field
+would give one over $\Q$ by multiplying the polynomial
+over the embeddings of that field and clearing denominators.
+The product is a nonzero polynomial and includes the
+vanishing factor.
+
+\appendix
+\section{Defect estimates used in the measurement}\label{oz:clarify}
+
+We detail several conventions and give a supplemental
+approximation argument for PS \S\S8--9. The symbols in this
+appendix are local to those sections. In particular $k$ is
+their scale parameter, $m$ a real dimension, $[l,u]$ the
+cap interval and $T=u-l$. Use birth-one units and label
+coordinates until specified otherwise. A pad is the completion
+in PS \S9.3 with restrictions $\rho_n$ to $[-n,n)$, extending
+by cold digits below and hot digits above. A point is
+\emph{localized} if its distance to the capped band decays
+exponentially. Every point is a limit of its genuine capped
+restrictions, by contraction and density, even without a
+specified rate. Use the directed defect $D$ of (X.5),
+defined in general by the supremum of finite tests.
+We use the global \emph{upper} estimate for Maxwell states.
+The exact length calculation is needed only with localization.
+
+\paragraph{Lengths and rotation on copies.}
+For a Maxwell state $a$ on $m$ real coordinates write
+$g_t$ for dilation by $e^t$ in label units. In the unitary
+case $m$ is twice the complex dimension. For \emph{localized}
+$a$ we have, with $\sigma=(e^{2t}+e^{2v})^{1/2}$,
+\[
+ D(g_ta,g_va)=mT\log(\sigma/e^t).
+\]
+Indeed the difference quotient of the two dilates has
+row $(e^t,-e^v)$ on $a\otimes a$. Rotate this row to
+$(\sigma,0)$. Invariance of the input and equivariance
+of the grade give $g_{\log\sigma}a$ on the quotient.
+The comparator subtracts its length from $\ell(g_ta)$.
+Here one can pass the finite length identity to the
+limit by the exponential errors of the localized
+inputs and the comparator, with the same exterior
+reference in both lengths. Now use (X.4) of PS.
+On identical inputs the two outputs are $g_{\log\sqrt2}a$
+and $g_{-\log\sqrt2}a$, since the unit diagonal has
+both entries $1/\sqrt2$. Rescale the lower by $1/\sqrt2$
+and the higher by $\sqrt2$ for the normalized comparator,
+equivalently grading after an orthogonal change.
+
+On the \emph{whole} Maxwell locus we use only the
+upper bound in this formula and its orbital consequences.
+We give the approximation argument since the separate
+lengths need not be available there.
+
+First, on a capped state on a finite abelian label group
+$V$ of dyadic order, a permutation $\pi$ has displacement
+at most
+\[
+                4T\sqrt{H(\Delta)},\qquad
+                  \Delta(v)=\pi(v)-v ,
+\]
+in birth-one units, with uniform labels and entropy in
+nats. Adjoin a fresh copy $Z$ of $V$. At the hot end
+$L(v,z)=(v+z,z)$ fixes the product. Put
+\[
+  J(v,z)=(v,z+\Delta(v)),\qquad
+  C(w,z')=(w,z'-\Delta(w-z')) .
+\]
+At fixed $w$ the latter changes $z'$ to $w-\pi(w-z')$,
+a permutation. Both $J$ and $C$ fix the product when
+$Z$ is cold by lower control. Heating $Z$ from $l$ to
+$u$ gives each displacement at most $2T\sqrt{H(\Delta)}$
+by (X.1) of PS for flows from a common
+point. Indeed the new and old $Z$ labels determine one
+another given the change, which has entropy $H(\Delta)$
+in each case. In (X.1) the two conditional entropies
+are therefore at most $H(\Delta)$ each. Use $CLJ=L(\pi\times1)$ and the triangle
+inequality. This estimate is independent of the full
+label size at given change entropy.
+
+Let $x,y$ be arbitrary pad states of this format and
+$h=3i\log2$ for a positive integer $i$. As $i$ increases,
+the comparator on $(g_h y,x)$ returns its two inputs
+in that order up to a metric error tending to zero.
+To prove it, use the genuine capped restrictions on
+$[-n,n)$ with $n>4i$. In each coordinate write their
+labels as integers $Y,X$ modulo $2^{2n}$. Put
+\[
+ A=2^{n+i},\qquad B=2^{n+2i},\qquad
+ X=AP+R,\quad 0\le R<A .
+\]
+To implement $Y\mapsto Y-X$ first subtract $R$ modulo
+$B$ in the bottom part of $Y$, leaving the top unchanged.
+Then subtract $AP$ in the whole cyclic group. Call this
+composite $U$ and the desired shear $S$. In $S^{-1}U$
+the change to $Y$ is $+B$ in each coordinate where
+$(Y\bmod B)<R$, zero elsewhere. The probability per
+coordinate under uniform labels is at most $2^{-i}$.
+Thus on the original capped product $S$ and $U$ differ
+by at most $4T\sqrt{m H_2(2^{-i})}$ by the preceding
+bound and subadditivity, where $H_2$ denotes binary
+entropy.
+
+Bound the displacement of each gate also on the original
+product. For the first, approximate $g_h y$ by the shift
+of the core $\rho_i y$ with product tails. Its
+digits below $2i$ are cold, so the gate fixes this
+approximant with the \emph{original} capped $x$ by
+lower control. For the second, approximate $x$ by its
+core with product tails. Its digits from $i$ up are hot,
+so translation by $-AP$ fixes this approximant with
+the \emph{original} capped restriction of $g_h y$ by
+upper control. Each displacement is bounded by twice
+the respective approximation error. These comparisons
+are separate and require no cap on an enlarged core.
+The errors are uniform in $n>4i$ by contraction
+to the band, since the literal shift moves the core
+from $[-i,i)$ to $[2i,4i)$. This refers to the ambient
+isometry reindexing the digits with their tails. It
+agrees on the pad with dyadic dilation by PS \S9.3.
+There is no need to define a general linear action on
+the extended core by itself. The two approximation errors are bounded by $d(y,\rho_i y)$
+and $d(x,\rho_i x)$ respectively, which tend to zero.
+
+The triangle inequality now bounds the displacement
+of the whole shear. In its coordinates $(Y-X,X)$
+the quotient and kernel are the two separate factors.
+Grading is a contraction and fixes the split product.
+Pass to the pad at fixed $i$, then let $i$ increase.
+This proves the comparator assertion. Exchanging $x,y$
+and dilating both outputs back by $g_{-h}$ shows also
+that the lower output on $(x,g_{-h}y)$ tends to $x$.
+
+Take $x=a$ Maxwell and $y$ a fixed localized Maxwell
+state, using the marker of PS \S9.3 and products.
+Keep the higher output against $g_h y$, then the lower
+against $g_{-h}y$. By contraction and the last two
+comparisons this tends to $a$. Each result is localized
+by the two one-sided estimates for the stops. It is
+Maxwell since mixing copies simultaneously on both
+inputs induces the same mixing on each grade, and
+grading tensorizes. Thus the localized formula bounds
+each fixed finite defect test on the two dilates of
+$a$ by continuity, giving the asserted upper bound.
+For this use choose the accuracy for the finite test
+first. No uniform localization rate for the clamped
+outputs and no estimate on a length of $a$ is needed.
+For a joint list the same calculation uses its common
+core approximants, the largest coordinate count and
+the prescribed finite tests in the arithmetic table.
+
+On two identical copies the shear adding $z$ times
+one to the other has squared displacement at most
+$mT^2\log(1+|z|^2)$. Indeed for $z\ne0$ scale the
+source by $|z|$, apply the ordinary shear bound on
+canonical restrictions and scale back. A sign or
+unitary phase fixes the input. At zero this is the
+identity. For $z=2\sinh t$ the singular values are
+$e^t,e^{-t}$. The two rotations fix the tensor square,
+so the shear displacement bounds $d(a,g_ta)$. Use
+$\log(1+4\sinh^2t)\le4\sinh^2t$ near zero and its
+linear growth for $|t|\ge1$. Singular value decomposition
+and addition of squares give the local orbital Lipschitz
+bounds of PS \S9.3 for mixing any fixed number
+of identical copies, independently of the Maxwell point.
+
+\paragraph{Use on the sweep and the intervals.}
+In PS \S9.8 the minimization is on the entire closed
+Maxwell locus. Its speed estimate, and the speed and
+convexity arguments for the sweep from its minimizer,
+use the global orbital estimate just proved. Lengths
+in the resulting comparison are taken on the two
+localized inputs or on their localized modifications.
+For an entirely continuous choice of the auxiliary
+temperature profile one may average the step $P(s+\xi)$
+over $0\le\xi\le\log2$. This changes at most one digit
+per coordinate, by at most $T$, absorbed in the bound
+$2^{10}(V+1)^2$ there by the step estimates of PS
+\S9.10. Use the same average in the convolution with
+the two endpoint masses and the uniform interval,
+and in the profile obtained after summing the geometric
+kernel. The recursion is linear on the flat, and the
+limiting distribution function has derivative
+$1/(2A_0+2)$ on $(-A_0,A_0)$. For $s=0,k$ all arguments
+$(j\log2-s-\xi)/k$ are in this interval when
+$|j|\le\lceil C_0k\rceil$ and $k\ge\Lambda(V)$, since
+$A_0=4C_0$. Hence the profile difference on that band
+is still $-T/(2A_0+2)$.
+
+After the two stops of PS \S9.9 the nodes are localized.
+For the scalar defect formulas of PS \S9.10 and \S9.16
+take equality on localized Maxwell inputs and the upper
+bound on the whole Maxwell locus. This qualification
+applies even where a displayed equality there has no
+explicit localization hypothesis. Use complex linear
+changes, products,
+equivariant comparison and grades for complex linear flags
+on the pad. For each fixed list these preserve the Maxwell
+property by intertwining copy mixing and preserve
+localization by PS \S9.3. In particular take the pad
+interval calculations in this class, starting with the
+clamped nodes and the products, joins and meets in that
+argument. For an actual wire scalar $z\ne0$ on a complex
+block of rank $d$, apply the formula with
+$m=2d,t=-\log|z|,v=0$ and divide by $TNr$. This gives
+$d\log(1+|z|^2)/(Nr)$ toward the original state.
+Diagonal changes on products use the sum over factors.
+For the self-defect bounds only an upper estimate is
+needed. A shear of size $|z|$ on two repeated scalar nodes
+has reciprocal singular values $b,b^{-1}$ with
+$(1+b^2)(1+b^{-2})=4+|z|^2$. Hence each directed defect
+in base units is at most $T\log(4+|z|^2)$ on the full pair.
+On restriction to finite digit bands use only the upper
+inequality by contraction of the tests. No Maxwell
+assertion about an isolated digit interval is needed.
+
+In the unit clips of PS \S9.10 take $0\le s\le1$.
+For $x\ge y$ and $x$ pure, use the lower clip there.
+For the dual identity assume $y$ pure. In $D(x,y+s)$
+clip $y+s$ at one, since $x\le c_1$. Use
+$(y+s)\wedge c_1=y\vee c_s$ in order and the join
+formula with $x\ge y$. Thus
+$D_s(x,y)=\ell(x\vee c_s)-\ell(y\vee c_s)$ within the
+same error allowance. For general width $T$ the
+positive remaining width test concerns $0<s<T$.
+For $s\ge T$ the defect vanishes.
+
+\paragraph{Projection and heat.}
+For the estimate through the upper projection in PS \S9.5,
+fix the exposed replica count before the band limit.
+For the orbit entering that projection take first a
+translation by an arbitrary function of the hot pool,
+then the affine implementation of the rotation $G$.
+The generating readings include the pool and old coarse
+labels. Conditional on the pool both old and new labels
+are uniform. The translation adds only the cube cuts
+for a fixed shift, uniformly in its value. Subtract
+the integral coordinates in the affine formula. The
+pool, piece and both sets of coarse labels then determine
+$z(Y)-Gz(X)$ up to vanishing error, with full words
+sent on exceptional pieces. Thus the stated estimate
+holds on each orbit including the hot translations.
+Convexity of displacement preserves it under the
+finite means and segments. Pass to the spectator limit
+and closed convex hull by the bound of twice the
+distance on the change of displacement.
+
+For the heat comparison of PS \S8.6 we use convexity
+and the disk submean property on finite-monodromy bands,
+passing to the pad as in PS \S9.3. On cusp strips the
+exponential area bound absorbs the polynomial growth
+both for the fields and their cutoff to a common
+invariant constant. The deterministic disk comparison
+uses the full local bound $P(q)=C(1+d_S(q,q_*))^a$
+on Lipschitz constants, for any fixed $C\ge1$ and
+$a\ge0$. In its induction at step $j$ the supersolution
+is proportional to
+\[
+  P(q)^2 e^{Lt}H_q(x)
+       \sqrt{\rho^2+(t-j\rho^2/4+r^2/4)^2}
+\]
+on the disk of radius $\rho$, with radial distance $r$.
+At $r=\rho$ the argument gives precisely the preceding
+time shift, and at time zero one uses
+$j\rho^2\le 4|j\rho^2/4-r^2/4|+\rho^2$.
+Consequently with constant Lipschitz bound $L_k\ge1$
+at fixed $k$ the squared error for time $t$ in PS \S9.7
+is at most
+\[
+             C_{0,4t+1}L_k^2(\rho+|t-j\rho^2/4|),
+                 \qquad j\rho^2\le 4t+1 .
+\]
+First take the upper limit over bands with the walk
+fixed, then $\rho\downarrow0$ and $j\rho^2/4\to t$.
+The clamped orbit bound $\exp((2C+5)k)$ of PS \S9.9,
+with its parameter $C=8v$, likewise enters at fixed
+scale. No constant in the walk convergence is required
+to be uniform in $k$, and the comparison field in the
+integrated evolution inequality needs no common
+Lipschitz bound over the bands.
+
+\begin{thebibliography}{PS}
+\raggedright
+\bibitem[PS]{PS}
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.23.0/schanuel.tex}{\emph{Primitive Recursive Schanuel in Peano arithmetic}},
+Peano proofs, release 1.23.0, revision
+\texttt{61c65a27139ab76a55582056ee75f876c21ca669}.
+Section numbers and the labels of the calculations in the
+present paper refer to this text.
+
+\bibitem[V]{V}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/f85acaa66a368c350b9083ea1793fdc5fc294115/exponential-graph/manuscript/exponential-graph.tex}{\emph{Primitive Recursive Schanuel}},
+Astra 6.3 mathematics archive, version 1.0.0, revision
+\texttt{f85acaa66a368c350b9083ea1793fdc5fc294115}.
+
+\bibitem[O]{O}
+OpenAI, \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MixedTate}{\emph{Mathematics}, MixedTate development},
+revision \texttt{d8a83e95f2784780115951f4e26343f0de305676}.
+The next three preprints are from the same revision.
+
+\bibitem[OZ]{OZ}
+OpenAI, \OpenAIPaper{Algebraic-independence-of-odd-zeta-values-December-11-2026}{Algebraic independence of odd zeta values},
+December 11 directory.
+
+\bibitem[A]{A}
+OpenAI, \OpenAIPaper{Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{Adelic comparison for tensors and Hodge filtrations},
+December 11 directory.
+
+\bibitem[M]{M}
+OpenAI, \OpenAIPaper{Monodromy-and-algebraic-relations-among-periods-December-11-2026}{Monodromy and algebraic relations among periods},
+December 11 directory.
+\end{thebibliography}
+\end{document}

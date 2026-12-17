@@ -1,0 +1,338 @@
+"""Replay the finite evidence for a named revision. Standard library, Python 3.11+.
+
+Only the fixed program list in this source runs. A saved JSON file is never
+used to select an executable or supply arguments. A new record must have a
+fresh name. Retain existing records in the commits where they were produced.
+"""
+import argparse
+import hashlib
+import json
+import platform
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "verification" / "evidence"
+DEFAULT = "v1.30.0"
+OPTIONS = ["-E", "-B", "-X", "utf8"]
+
+
+def commands():
+    yield "SZ-PARITY", ["scripts/verify_quadratic_parity.py"]
+    yield "ST-ZERO", ["scripts/check_height_zero.py"]
+    yield "CS-BAR", ["scripts/check_314.py"]
+    yield "CU-BAR", ["scripts/check_curtis_detector.py"]
+    yield "QA-TEST", ["scripts/test_tracked_examples.py"]
+    for key in ("sz", "164", "308", "314", "316"):
+        yield "PA-" + key.upper(), ["scripts/check_uniformity_" + key + ".py"]
+    for key in ("sz", "164", "topology"):
+        yield "PC-" + key.upper(), ["scripts/check_precision_" + key + ".py"]
+    yield "HN-TEST", ["-m", "unittest", "discover", "-s", "scripts", "-p", "test_hn*.py", "-v"]
+    for key in (
+        "angular annulus antipodes five fixed growth lacunary lifts nine opposite packing pencils "
+        "plane plane_angular plane_sampler protected radicals reflection scales shell simultaneous spatial strip three"
+    ).split():
+        yield "HN-" + key.upper().replace("_", "-"), ["scripts/check_hn_" + key + ".py"]
+    for base in ("plane2", "spatial4", "sphere3", "sphere4"):
+        folder = "research/hn-radial/"
+        option = ["--example"] if base in {"plane2", "spatial4"} else []
+        yield "RG-" + base.upper(), [
+            "scripts/hn_radicals.py", folder + base + ".json", *option,
+            "--replay", folder + base + "-radicals.json",
+        ]
+    for base in ("plane2", "spatial4", "sphere3-sharp", "sphere4"):
+        folder = "research/hn-radial/"
+        yield "SG-" + base.upper(), [
+            "scripts/hn_sparse.py", folder + base + ".json",
+            "--replay", folder + base + "-sparse.json",
+        ]
+    yield "FT-OPT", ["scripts/hn_programs.py"]
+    yield "OP-SCALES", ["scripts/hn_opposite_scales.py"]
+    yield "BR-EXAMPLES", ["scripts/hn_branches.py"]
+    yield "SH-SCALES", ["scripts/hn_shift.py"]
+    yield "PR-SPECTRUM", ["scripts/hn_profiles.py"]
+    yield "LB-SCORES", ["scripts/hn_scores.py"]
+    yield "LB-TETRA", ["scripts/hn_tetra.py"]
+    for base in ("six", "twins", "skew", "majority", "joint"):
+        folder = "research/hn-labelled/"
+        yield "LB-" + base.upper(), [
+            "scripts/hn_labelled.py", folder + base + ".json",
+            "--replay", folder + base + "-output.json",
+        ]
+    yield "LB-SPINDLE", ["scripts/hn_spindle.py"]
+    yield "CT-FINITE", ["scripts/hn_compact.py"]
+    yield "MG-SHELLS", ["scripts/hn_merge.py"]
+    yield "RK-SPAN", ["scripts/hn_rank.py"]
+    yield "RK-PRIMES", ["scripts/hn_rank_obstruction.py"]
+    yield "MQ-PHASES", ["scripts/hn_phases.py"]
+    yield "EN-SCALES", ["scripts/hn_entropy.py"]
+    yield "OB-FORMS", ["scripts/check_hn_rotation_forms.py"]
+    yield "OB-ARITHMETIC", ["scripts/check_hn_rotation_arithmetic.py"]
+    yield "OB-BOUNDS", ["scripts/check_hn_rotation_bounds.py"]
+    yield "MO-MOMENTS", ["scripts/check_hn_moments.py"]
+    yield "HX-ROTATIONS", ["scripts/check_hn_hopf.py"]
+    folder = "research/hn-unit/"
+    cases = (
+        "d2-k2 d2-k3 d3-k4 d4-k5 d5-k5 d6-k6 d6-k7 d7-k9 d7-k10 d8-k10 d8-k11 d8-k12"
+    ).split()
+    yield "UN-GRAPHS", ["scripts/hn_unit.py"] + [folder + name + ".json" for name in cases]
+    graphs = []
+    for name, source, options in (
+        ("spindle", "radial/plane2", "--walk 12 2 3 11"),
+        ("sphere", "unit/angular", "--walk 4 1"),
+        ("space4", "unit/diagonal4", "--ball 2 6"),
+        ("space5", "unit/diagonal5", "--ball 4 8"),
+        ("space6", "unit/diagonal6", "--ball 2 4"),
+        ("space7", "unit/diagonal7", "--walk 2 1"),
+        ("space8", "unit/diagonal8", "--walk 2 1 --hamming 3"),
+        ("weighted", "unit/d6-k6", ""),
+        ("five", "labelled/six", ""),
+    ):
+        path = folder + name + "-output.json"
+        yield "UN-" + name.upper(), [
+            "scripts/hn_extract.py", "research/hn-" + source + ".json", *options.split(),
+            "--replay", path,
+        ]
+        if name != "five":
+            graphs.append(path)
+    yield "UN-READ", ["scripts/hn_read.py", *graphs]
+    yield "UN-PREFIX", ["scripts/hn_domain.py", "--plane-five", "--count", "108"]
+    yield "UN-SPACE", ["scripts/hn_domain.py", "--input", folder + "angular.json", "--count", "22"]
+    yield "DE-ESTIMATES", ["scripts/check_hn_double.py"]
+    yield "DE-PREFIX", ["scripts/hn_double.py", "--gap-bits", "259025", "--count", "961"]
+    yield "SQ-AXES", ["scripts/check_hn_squares.py"]
+    yield "IS-SHELL", ["scripts/check_hn_lattice.py"]
+    yield "QU-SHELL", ["scripts/check_hn_quaternion.py"]
+    yield "BA-SCALARS", ["scripts/check_hn_bands.py"]
+    yield "BA-RAYS", [
+        "scripts/hn_transport.py", "--sample", "--expand", "--power", "259025",
+        "--replay", "research/hn-transport/bands.json",
+    ]
+    yield "BA-FULL", [
+        "scripts/hn_transport.py", "--column", "1", "2", "0", "1", "0",
+        "--power", "259025", "--exact",
+    ]
+    yield "AR-ESTIMATES", ["scripts/check_hn_arcs.py"]
+    yield "AR-STRIPS", ["scripts/check_hn_strips.py"]
+    yield "DR-RESIDUES", ["scripts/check_hn_residues.py"]
+    yield "AT-SCALARS", ["scripts/check_hn_transport.py"]
+    yield "AT-RAYS", [
+        "scripts/hn_transport.py", "--sample", "--expand",
+        "--replay", "research/hn-transport/sample.json",
+    ]
+    yield "AT-FULL", [
+        "scripts/hn_transport.py", "--column", "1", "2", "0", "1", "0", "--exact",
+    ]
+    yield "DP-PLANAR", [
+        "scripts/hn_packing.py", "--planar",
+        "--replay", "research/hn-packing/planar-output.json",
+    ]
+    for case in ("plane3", "spatial4"):
+        yield "DP-" + case.upper(), [
+            "scripts/hn_packing.py", "--verify", f"research/hn-packing/{case}.json",
+            "--example", "--replay", f"research/hn-packing/{case}-output.json",
+        ]
+    for area, case, extra in (
+        ("radial", "plane2", ["--example"]),
+        ("radial", "spatial4-u12", ["--example"]),
+        ("labelled", "six", []),
+        ("radial", "sphere3-u1123", []),
+    ):
+        yield "LR-" + case.upper(), [
+            "scripts/hn_reflection.py", f"research/hn-{area}/{case}.json", *extra,
+            "--replay", f"research/hn-reflection/{case}.json",
+        ]
+    for base in ("spatial4-u13", "spatial4-u12", "sphere3-u1123"):
+        folder = "research/hn-radial/"
+        for form in ("transfer", "radicals", "sparse"):
+            option = ["--example"] if form == "radicals" and base.startswith("spatial4") else []
+            yield f"FT-{base.upper()}-{form.upper()}", [
+                f"scripts/hn_{form}.py", folder + base + ".json", *option,
+                "--replay", folder + base + "-" + form + ".json",
+            ]
+    yield "LD-G29", ["scripts/hn_g29.py"]
+    yield "LD-BOUNDS", ["scripts/hn_distances.py"]
+    for k in (7, 8):
+        yield f"V-SPACE{k}", [
+            "scripts/hn_space.py", str(k), "--replay", f"research/hn-radial/space{k}.json",
+        ]
+    yield "HN-COMPASS", ["scripts/hn_compass.py", "research/hn-radial/sphere3.json",
+                         "--chords", "--replay", "research/hn-compass/sphere3-chords.json"]
+    yield "HN-NEAR", ["scripts/hn_near.py", "research/hn-near/bipyramid.json",
+                      "--recover-height", "128", "--replay", "research/hn-near/bipyramid-output.json"]
+
+    # R26. Fixed commands only, including the historical and source audits.
+    yield "AR-HISTORY", ["scripts/check_history.py"]
+    yield "DF-CARRIER", ["scripts/check_carrierfour.py"]
+    yield "CA-CARRIERS", ["scripts/check_carriers.py"]
+    yield "CL-K1", ["scripts/check_collars.py"]
+    yield "EU-K1", ["scripts/check_euler.py"]
+    yield "FL-K1", ["scripts/check_flags.py"]
+    yield "HF-ESTIMATES", ["-I", "scripts/check_hn_hopflight.py"]
+    yield "PU-M1", ["scripts/check_hn_purity.py"]
+    yield "SX-M1", ["scripts/check_hn_spatialplus.py"]
+    yield "GT-M1", ["scripts/check_hn_tree.py"]
+    yield "LV-K1", ["scripts/check_lens.py"]
+    yield "MK-EXAMPLES", ["scripts/check_marking.py"]
+    yield "MY-MAY", ["scripts/check_may.py"]
+    yield "SC-PARITY", ["scripts/check_parity_supplement.py"]
+    yield "SW-EXAMPLES", ["scripts/check_swaps.py"]
+    yield "ZI-EXAMPLES", ["scripts/check_zeros.py"]
+    yield "PX-FRONTIER", ["scripts/hn_frontier.py"]
+    yield "PX-CHECK", ["scripts/hn_prefix.py", "--search"]
+    yield "SC-TEST", ["scripts/test_parity_supplement.py"]
+    yield "RT-CHECK", ["scripts/check_rectification.py"]
+    yield "PSX-M1", ["-I", "scripts/check_hn_planesample.py"]
+    yield "AD-PAIRS", ["-I", "scripts/check_hn_directions.py"]
+    yield "AD-CHAR", ["-I", "scripts/check_hn_additive.py"]
+    yield "AD-PLACE", ["-I", "scripts/check_hn_placements.py"]
+    yield "QA-COVERAGE", ["scripts/check_coverage.py"]
+    # R28. Replay both R27 end checks with exactly their old inputs.
+    yield "PS-ARTICLE", ["scripts/check_previous_schanuel.py"]
+    yield "ER-WORKING", ["research/erh/check.py"]
+    for key in ("zero", "statement", "trace", "height", "clock", "activation", "continuation"):
+        yield "ER-" + key.upper(), ["research/erh/continuation/checks/check_" + key + ".py"]
+    yield "ER-FROBENIUS", ["scripts/check_erh_frobenius.py"]
+    # R29. Restore R28 before its article and coverage checks.
+    yield "ER-ARTICLE", ["scripts/check_previous_erh.py"]
+    yield "ABC-TRANSPORT", ["research/abc/checks/test_transport.py"]
+    yield "ABC-ASSEMBLY", ["research/abc/combine.py", "--verify", "releases/v1.25.0/abc.tex"]
+    # R30. Replay R29 with its recorded files and execute the new diagnostics.
+    yield "ABC-ARTICLE", ["scripts/check_previous_abc.py"]
+    for key in ("height", "artin", "flt"):
+        yield key.upper() + "-ASSEMBLY", [
+            f"research/{key}/combine.py", "--verify", f"releases/v1.26.0/{key}.tex",
+        ]
+    yield "HEIGHT-JOINT", ["research/height/checks/joint_examples.py"]
+    yield "ARTIN-CLASSICAL", ["research/artin/checks/classical_examples.py"]
+    yield "ARTIN-SIGN", ["research/artin/checks/line_examples.py"]
+    yield "FLT-ARITHMETIC", ["research/flt/checks/diagnostics.py"]
+    yield "FLT-INTERVAL", ["research/flt/extra/packet_check.py", "1024"]
+    yield "FLT-CONSTANTS", ["research/flt/compare-grid/check_constants.py"]
+    yield "FLT-EXAMPLES", ["research/flt/compare-grid/test_small_triples.py"]
+    # R31. Check the R30 inventory with the original inputs and replay the new tests.
+    yield "HEIGHT-ARTICLES", ["scripts/check_previous_height.py"]
+    yield "PL4-ASSEMBLY", ["research/pl4/combine.py", "--verify", "releases/v1.27.0/pl4.tex"]
+    # R32. Restore the exact PL4 assembly and its edition before rechecking it.
+    yield "PL4-ARTICLE", ["scripts/check_previous_pl4.py"]
+    # R32. The historical reports and print records are inputs to the closing check.
+    yield "R32-CHANGES", ["scripts/release_text.py"]
+    yield "R32-ABC4", ["scripts/check_four_level.py"]
+    yield "R32-INDUCTION", ["scripts/check_induction.py"]
+    yield "R32-ODD-VALUES", ["scripts/check_odd_values.py"]
+    yield "R32-GOLDBACH", ["scripts/check_goldbach.py"]
+    yield "R32-DIMENSION", ["scripts/check_dimension.py"]
+    # R33. Restore the R32 files for the coverage and integrated inventory.
+    yield "R32-INVENTORY", ["scripts/check_previous_integration.py"]
+    yield "PL-ASSEMBLY", ["research/pl-spheres/join/assemble.py", "--verify", "releases/v1.29.0/pl-spheres.tex"]
+    # R34. Restore the R33 copies for its coverage, print and navigation checks.
+    yield "PL-ARTICLE", ["scripts/check_previous_spheres.py"]
+    yield "HJ-ARTICLE", ["scripts/check_squares.py", "--article"]
+    yield "HJ-DIAGNOSTICS", ["scripts/check_squares.py", "--diagnostics"]
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def snapshot(version):
+    # Bind earlier records as ordinary inputs, omitting only the current record.
+    self_record = EVIDENCE / (version + '.json')
+    paths = []
+    for directory in sorted(ROOT.iterdir()):
+        if directory.name in {".git", ".DS_Store", "__pycache__"}:
+            continue
+        if directory.is_symlink():
+            raise ValueError("symbolic link: " + directory.name)
+        for p in (sorted(directory.rglob("*")) if directory.is_dir() else (directory,)):
+            if p.is_symlink():
+                raise ValueError("symbolic link: " + str(p.relative_to(ROOT)))
+            if p.name == ".DS_Store" or "__pycache__" in p.parts:
+                continue
+            if p.is_file() and p != self_record:
+                paths.append(p)
+    return {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in paths}
+
+
+def compare_hashes(old, current):
+    changed = sorted(k for k in set(old) | set(current) if old.get(k) != current.get(k))
+    if changed:
+        raise SystemExit("Evidence differs. Review affected consumers before recording a new version.\n"
+                         + "\n".join(changed))
+
+
+def normalise(output):
+    text = output.decode("utf8").replace("\r\n", "\n").replace("\\", "/")
+    # unittest includes host-dependent wall time, and Python versions differ
+    # on whether an otherwise successful test name is printed twice.
+    text = re.sub(r"^Ran (\d+) tests? in [0-9.]+s$", r"Ran \1 tests", text, flags=re.M)
+    text = re.sub(r"^(\w+) \(([\w.]+)\.\1\) \.\.\. ", r"\1 (\2) ... ", text, flags=re.M)
+    return text.rstrip() + "\n"
+
+
+def run():
+    for name, args in commands():
+        print(name, "python", *OPTIONS, *args, flush=True)
+        proc = subprocess.run([sys.executable, *OPTIONS, *args], cwd=ROOT,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        output = normalise(proc.stdout)
+        if proc.returncode != 0 or not output.strip():
+            raise SystemExit(f"{name} failed with status {proc.returncode}\n{output}")
+        if name.endswith("-TEST") and not re.search(r"Ran [1-9]\d* tests\n\nOK\s*$", output):
+            raise SystemExit(f"Missing or skipped suite in {name}\n{output}")
+        yield {"id": name, "argv": ["python", *OPTIONS, *args], "exit": 0,
+               "output": output, "output_sha256": sha(output.encode("utf8"))}
+
+
+def main():
+    if sys.version_info < (3, 11) or not __debug__:
+        raise SystemExit("Use Python 3.11 or later with assertions enabled.")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--version", default=DEFAULT, help="name of the record in this checkout")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--record", action="store_true", help="create a new, never overwritten record")
+    mode.add_argument("--hashes", action="store_true", help="only compare file hashes")
+    mode.add_argument("--trial", action="store_true", help="run without reading or writing a record")
+    args = cli.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", args.version):
+        raise SystemExit("Invalid version")
+    path = EVIDENCE / (args.version + ".json")
+    if args.trial:
+        rows = list(run())
+        print(len(rows), "commands passed in an unrecorded trial.")
+        return
+    before = snapshot(args.version)
+    if args.record:
+        if path.exists():
+            raise SystemExit("Existing evidence is immutable. Choose another version.")
+        rows = list(run())
+        compare_hashes(before, snapshot(args.version))
+        info = {"version": args.version, "runtime": platform.python_implementation(),
+                "python": platform.python_version(), "system": platform.system(),
+                "architecture": platform.machine(), "hash": "SHA-256 of raw file bytes",
+                "files": before, "computations": rows}
+        EVIDENCE.mkdir(exist_ok=True, parents=True)
+        with path.open("x", encoding="utf8", newline="\n") as f:
+            json.dump(info, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(path.name, sha(path.read_bytes()))
+        return
+    saved = json.loads(path.read_text(encoding="utf8"))
+    if saved["version"] != args.version:
+        raise SystemExit("Wrong evidence version")
+    compare_hashes(saved["files"], before)
+    print(f"{args.version} matches {len(before)} file hashes.")
+    if args.hashes:
+        return
+    for old, new in zip(saved["computations"], run(), strict=True):
+        if old != new:
+            raise SystemExit("Different result for " + new["id"] + "\n" + new["output"])
+    compare_hashes(before, snapshot(args.version))
+    print(len(saved["computations"]), "recorded outputs reproduced.")
+    print("For mathematical scope and outstanding findings see verification/README.md.")
+
+
+if __name__ == "__main__":
+    main()

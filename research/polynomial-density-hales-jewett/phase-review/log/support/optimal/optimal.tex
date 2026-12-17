@@ -1,0 +1,231 @@
+\section{Polynomial phases for sums of waves of mixed order}
+\label{pc:orders}
+
+We sharpen Theorem~\ref{sp:physical} by controlling the exponent
+of a phase modulo one. This gives a better degree bound even when
+the possible orders have several prime factors. We start with the
+integer relations among evaluations of a polynomial on an interval.
+
+\begin{lemma}\label{pc:torsion}
+Let $Q\ge2$, $N,\nu\ge1$ be integers. Set
+\[
+ r=\#\{p\text{ prime}:p\mid Q\},\quad
+ a=\lceil\log_2(N+1)\rceil,\quad l=a+\nu,\quad
+ b=16Ql(4Qa)^{r-1}.
+\]
+If integers $c_0,\ldots,c_N$ satisfy
+\[
+ \sum_{s=0}^N |c_s|\le 2^{9l},\qquad
+ \sum_{s=0}^N c_s s^j=0\quad(0\le j\le b),
+\]
+then $\sum_{s=0}^N c_s\ee(s/Q)=0$. We take $s^0=1$ also at zero.
+\end{lemma}
+
+\begin{proof}
+Write $\Phi_m$ for the monic polynomial with the primitive
+$m$-th roots as its simple roots. These are integer polynomials,
+by successively dividing $X^m-1$ by the factors at proper divisors.
+We recall the elementary irreducibility argument. Monic rational
+factors of a monic integer polynomial are integral. Indeed, after
+clearing and removing contents the product of primitive factors
+is primitive by reduction modulo each prime, so their leading
+coefficients have modulus one. If $P$ is an irreducible factor
+of $\Phi_m$ containing a root $\xi$, and $p\nmid m$ is prime,
+then $\xi^p$ is also a root of $P$. Otherwise another factor $R$
+at $\xi^p$ would give $P\mid R(X^p)$, hence modulo $p$ a common
+factor of $P$ and $R$ since $R(X^p)=R(X)^p$ there. This
+contradicts the lack of repeated factors of $X^m-1$ modulo $p$
+by its derivative. Iterating over primes gives all primitive
+roots in $P$.
+
+For any $V\in\Z[X]$, the product of $V(\xi)$ over primitive
+$m$-th roots is an integer. It is the determinant of multiplication
+by $V$ on $\Z[X]/(\Phi_m)$ in the monomial basis, by evaluation
+at the distinct roots over $\C$. For $p\nmid m$ and $e\ge1$,
+the product of $\Phi_m$ over the primitive $mp^e$-th roots is
+nonzero and divisible by $p$. Indeed,
+\[
+    \Phi_m(X^{p^e})=\Phi_m(X^{p^{e-1}})\Phi_{mp^e}(X)
+\]
+by comparison of root orders. Thus $\Phi_{mp^e}\equiv
+\Phi_m^{\,p^e-p^{e-1}}\pmod p$, and the multiplication determinant
+for $\Phi_m$ vanishes modulo $p$.
+
+Order the prime powers of $Q$ arbitrarily and let $Q_i$ be the
+product of the first $i$, with $Q_0=1$. Set
+\[
+ t_r=1,\quad t_{r-1}=16Ql,\qquad
+ t_{i-1}=4Qa\,t_i\quad(1\le i<r).
+\]
+For $V=\sum_s c_sX^s$, the moments give
+$(X-1)^{t_0}\mid V$ by expansion at one, since $\binom{s}{j}$
+has degree $j$. Suppose $\Phi_{Q_{i-1}}^{t_{i-1}}\mid V$.
+For $0\le j<t_i$ the integral polynomial
+$V_j(X)=[Y^j]V(X+Y)$ is divisible by
+$\Phi_{Q_{i-1}}^{t_{i-1}-j}$ by expansion of the product.
+If $V_j$ is nonzero at one primitive $Q_i$-th root,
+irreducibility gives a nonzero product over all of them.
+Its modulus is at least $2^{t_{i-1}-j}$ by the determinant
+calculation, while the upper bound is
+\[
+     \left(\sum_s |c_s|\binom{s}{j}\right)^{\deg\Phi_{Q_i}}
+      \le 2^{Q(9l+ja)}.
+\]
+But $t_{i-1}-j>Q(9l+ja)$, immediately for $i=r$ where $j=0$,
+and for $i<r$ using $t_i\ge16Ql$. This contradiction gives
+$\Phi_{Q_i}^{t_i}\mid V$. All divisions by monic factors here
+are over the integers. The last step proves the claim.
+\end{proof}
+
+\begin{lemma}\label{pc:torus}
+Under the numerical conventions of Lemma~\ref{pc:torsion},
+for any $z\in\C$ there is a rational polynomial $P$ of degree
+at most $b$ such that
+\[
+ \big\|P(s)-\Rea(z\ee(s/Q))\big\|_{\R/\Z}<2^{-\nu}
+             \qquad(0\le s\le N,\ s\in\Z).
+\]
+Here the norm denotes distance to the nearest integer.
+\end{lemma}
+
+\begin{proof}
+Write $y_s=\Rea(z\ee(s/Q))$, $M=2^{8l}$ and take the kernel
+$K(x)=((1+\cos(2\pi x))/2)^M$. Its Fourier coefficients are
+$4^{-M}\binom{2M}{M+j}$ for $|j|\le M$, and zero otherwise.
+The coefficient at zero is at least $1/(2M+1)$ since it is
+the largest and their sum is one. Take the coefficients of
+$P(s)=\sum_{j=0}^b\theta_j s^j$ independently uniform on the
+grid $0,1/D,\ldots,(D-1)/D$ with
+$D=1+(N+1)MN^b$. Expand the mean
+\[
+        \E_{\theta}\prod_{s=0}^N K(P(s)-y_s).
+\]
+Each surviving frequency vector $c$ has all the moments in the
+preceding lemma zero modulo $D$, hence exactly zero by the
+choice of grid. Its absolute sum is at most $(N+1)M\le2^{9l}$.
+Consequently $\sum c_s y_s=0$ for every such vector, regardless
+of the size of $z$. All surviving terms are nonnegative and the
+zero vector gives a lower bound $(2M+1)^{-(N+1)}$.
+
+If one error is at least $2^{-\nu}$, the product is at most
+$\exp(-4M2^{-2\nu})$ by $\sin(\pi x)\ge2x$ on $[0,1/2]$.
+This is strictly below the mean bound since
+\[
+ (N+1)\log(2M+1)\le 2^l(8l+2)<2^{6l+2}\le4M2^{-2\nu}.
+\]
+Some grid point therefore gives all the required inequalities.
+\end{proof}
+\begin{corollary}\label{pc:sumphase}
+On $u\ge1$ bits let
+\[
+       G(x)=\Rea\sum_{j=1}^P z_j\prod_{i=1}^u a_{ji}^{x_i},
+                 \qquad z_j\in\C,\quad a_{ji}^Q=1 .
+\]
+Suppose $Q\ge2$ and $B$ is a real univariate polynomial of degree
+at most $w\ge1$. For $0<\delta<1$ put
+\[
+    T=(1+2P)^w,\qquad N=Qu,\qquad
+    \nu=\lceil\log_2(8T/\delta)\rceil .
+\]
+There is a rational polynomial $S$ of degree at most $b$ from
+Lemma~\ref{pc:torsion} with
+$|\ee(S(x))-\ee(B(G(x)))|\le\delta$ throughout the cube.
+\end{corollary}
+
+\begin{proof}
+Replacing the real part by half the sum with the conjugate
+and expanding gives $B(G)$ as the real part of a sum of at
+most $\sum_{j=0}^w (2P)^j\le T$ waves of the same kind.
+Products, conjugates and the constant wave all use orders
+dividing $Q$. In each wave write the exponent as
+$s/Q$ for $s=\sum_i e_ix_i$, $0\le e_i<Q$ integral, so
+$0\le s\le N$. Apply Lemma~\ref{pc:torus} to its full complex
+coefficient, substitute the linear form and add all the resulting
+polynomials. The error modulo one is at most $T2^{-\nu}$,
+giving the result since $2\pi<8$. Reduction to multilinear
+form preserves this estimate and the degree.
+\end{proof}
+
+\begin{theorem}\label{pc:mixed}
+All conclusions of Theorem~\ref{sp:physical} hold with the same
+law and with
+\[
+        m=C_{**} k^{d-1}(1+\lceil\log_2 k\rceil)^r ,
+ \qquad r=\#\{p\text{ prime}:p\mid Q\},\quad Q=\mathrm{lcm}(2,q)
+\]
+for an integer $C_{**}$ depending only on $d,L,\eta$.
+Here $q$ is the root order chosen there from
+Theorem~\ref{sp:group}.
+\end{theorem}
+
+\begin{proof}
+Keep the predictions, effects and $\delta$ in that proof.
+It suffices to prove Lemma~\ref{sp:range} at the new degree.
+Put $u=\binom{k}{d}$, taking $k\ge d$. The number of successful
+paths is at most
+\[
+      P=2^{Ck^{d-1}}
+          \sum_{j=0}^{\min(u,Hk^{d-1})} 2^j\binom uj .
+\]
+Indeed record the witnessing dictionary member, the set of
+disagreements, and the signs there. The other signs are determined
+in order, since predictions depend only on the preceding signs.
+
+For a real $|f|\le1$ let
+$p=\langle f,A_* f\rangle$ and $G=\Rea(A_* f)$. Then
+$\E fG=p$ and $\E G^2\le p\le1$ by $0\le A_*\le\mathrm{Id}$.
+With the lower support bits fixed, each successful path acts
+on the $u$ top bits by the orthogonal projection onto its
+wave $\prod_I(\sigma_Iu_I)^{x_I}$. Indeed each of its one-bit
+matrices is $\tfrac12 B(\sigma_I\overline{u_I})$ in
+\eqref{pc:frame}. Thus $G$ on this slice has the form of
+Corollary~\ref{pc:sumphase}, with at most $P$ waves, padding
+with zeros if necessary. The coefficients are inner products
+for the uniform measure on the slice, and every base has
+order dividing $Q$.
+
+Take $D_0=\lceil8/\delta\rceil$ and $w=D_0^6$. The ramp
+calculation in Lemma~\ref{pt:dyadic} uses only the two moment
+bounds just established. Indeed the truncation of $2G$ to
+$[-1,1]$ multiplied by $f$ is at least $2fG-G^2$ pointwise,
+of mean at least $p$. The $D_0$ equal ramp intervals,
+degree $w$ Bernstein approximation on $[-D_0,D_0]$ and tail
+estimate give a single real univariate polynomial $B_0$ of
+degree at most $w$ with
+\[
+                 \Rea\E f\ee(B_0(G))\ge p-8/D_0 .
+\]
+Apply Corollary~\ref{pc:sumphase} to $B_0$ on each slice and
+combine the resulting tests by multiplying each polynomial by
+the indicator of its lower assignment and summing. Exactly one
+indicator is one at any word. The phase error stays at most
+$\delta$, and the degree is at most
+\[
+                b+\sum_{i=1}^{d-1}\binom ki .
+\]
+In the corollary $a=O_Q(1+d\log k)$ and
+$\nu=O_{d,C,H,\delta}(k^{d-1}(1+\log k))$, since the sum in
+$P$ is at most $(1+2u)^{Hk^{d-1}}$. Thus the degree is at
+most $m$ on taking $C_{**}$ large enough. This yields
+$p\le\rho_m(f)+2\delta$, as required. The proof of
+\eqref{sp:chartbound} and \eqref{sp:chartcount} now applies
+unchanged.
+\end{proof}
+
+All choices in the degree bound can be made by numerical
+majorants. For instance with $v=1+\lceil\log_2 k\rceil$ we have
+$a\le (Q+d+1)v$, $\log_2 P\le(C+(d+2)H)k^{d-1}v$ and
+$\nu\le\lceil\log_2(8/\delta)\rceil+w(2+\log_2 P)$.
+The polynomial divisions and determinants are finite integer
+operations. Monic factors of $X^j-1$ have coefficients bounded
+by $2^j$ by the elementary symmetric functions, so testing for
+such factors takes a bounded search. The kernel comparison
+has a strict gap on an explicit finite rational grid.
+For instance the ratio of the bad product bound to the mean
+bound is below $1/2$ by the displayed exponents. One can
+choose a grid point by finite rational approximation of the
+products with error less than one eighth of the mean bound.
+Equivalently in the application one first proves the claims
+on rational inputs with the fixed finite tests, and extends
+by continuity. The simultaneous choices, including through
+all lower assignments, require only finite lists.

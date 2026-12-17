@@ -1,0 +1,288 @@
+\section{A law that controls each legal pair}\label{pt:section}
+
+Fix $d\ge2$ and write $a$ for the number of independent orbit
+bits. Thus $n^d/d!\le a\le n^d$. The probability in an edge
+estimate below is over the sign table, with both endpoints fixed.
+The probability in a phase test is uniform on the whole cube for
+each realized sign table.
+
+\begin{theorem}\label{pt:weighted}
+For every rational $0<\epsilon<1$ and all sufficiently large $n$
+depending only on $d,\epsilon$, there is a finite rational law of
+signs $S$ on $\Omega_n$, invariant under $S\mapsto-S$, such that
+each realization is exactly balanced and
+\begin{equation}\label{pt:tests}
+ \left|\E_x S(x)\ee(P(x))\right|\le\epsilon
+ \qquad(\deg P\le m).
+\end{equation}
+Simultaneously at every legal pair $x^0,x^1$,
+\begin{equation}\label{pt:edge}
+ \left|\E_S S(x^0)S(x^1)-\lambda_{n,d}\right|\le\epsilon .
+\end{equation}
+This holds for any position subgroup. With
+$\ell=\lceil\log_2(n+1)\rceil$, one can take $m$ at least
+\[
+ c_{d,\epsilon}\frac{a}{\ell^{d/(d-1)}\log_2(2\ell)}
+\]
+for a positive constant. In particular any prescribed fixed
+test degree is allowed for sufficiently large $n$.
+\end{theorem}
+
+Put $\delta=\epsilon/128$. A label consists of a uniform ordered
+independent list of $d$ linear forms as in
+Theorem~\ref{pw:sharp}, and an independent fair sign.
+Use the resulting Walsh character multiplied by that sign.
+The output has mean zero at any fixed vertex. At a legal pair
+two evaluations with the same label have expected product
+$\lambda_{n,d}$, and with two independent labels, zero.
+
+We describe a finite test used also below. For a preliminary
+table with monomial count $R=\sum_{i=0}^{m}\binom ai$, apply
+Lemma~\ref{pr:net} with tolerance $\delta$. Take the grid in
+that proof, $q=\lceil32R/\delta\rceil$. At each grid correlation
+compute rational approximations with error at most $\delta/8$
+in each real component, accepting if all computed components
+have absolute value at most $2\delta$. Failure implies a
+correlation above $\delta$. Acceptance implies all correlations
+at most $4\delta$, since
+$\sqrt2(2+1/8)+1/4<4$ including the grid error.
+These are tests on finite tables, using ordinary rational
+exponential approximations with the indicated margins.
+If the seed length is $b$, the failure estimate is
+\begin{equation}\label{pt:tail}
+ 4(q^R+4\cdot 2^n)\exp(-\delta^2 2^b/32).
+\end{equation}
+When $b/\log_2(n+1)$ tends to infinity and $R\le 2^{u b}$
+for some fixed $0<u<1$, this is eventually smaller than
+$2^{-nd-2}$. Indeed $\log_2 q\le ub+\log_2(33/\delta)$, so
+$R\log_2 q + n(d+1)+10$ is eventually less than
+$\delta^2 2^b/32$.
+
+\begin{proof}[Proof of Theorem~\ref{pt:weighted}]
+Choose integers
+\[
+ K=4d\lceil\ell^{1/(d-1)}\rceil,\qquad
+ J=\lceil1/\delta\rceil,\qquad H=2^{J-1}K,\qquad
+ b=\left\lfloor\delta a/H^d\right\rfloor .
+\]
+Take $n$ sufficiently large that $H\le n$ and $b>0$.
+Set
+\[
+  L=\lceil\log_2(2a/b)\rceil,\qquad m=\lfloor b/(64L)\rfloor .
+\]
+Then $b$ is of order $a/\ell^{d/(d-1)}$ and
+$L=O_{d,\epsilon}(\log_2(2\ell))$, giving the claimed size.
+Eventually $m\ge b/(128L)$. The binomial expansion gives
+\[
+ R\cdot(m/a)^m\le(1+m/a)^a\le 3^m,\qquad
+ 3a/m\le 192 L\,2^L\le 2^{10L},
+\]
+and hence $R\le 2^{b/4}$.
+
+Choose a uniform $b$-subset of the $a$ orbit indices. Use its
+bits in a fixed order as the seed, and sample independent labels
+for the $2^b$ seeds. Write $F$ for the resulting sign table.
+Conditionally on the index set each seed has exact cube mass
+$2^{-b}$. Hence \eqref{pt:tail} bounds the probability of
+rejection. At a fixed legal pair on $h\le H$ sites the probability
+over the index set that the seeds differ is at most
+\begin{equation}\label{pt:damage}
+                 h^d b/a\le\delta ,
+\end{equation}
+since at most $h^d$ indices change. This estimate requires
+no randomness in the exterior.
+
+For a vertex $x$ let $u(x)$ be the largest size of a nonempty
+set $A$ with all bits on $A^d$ equal.
+Uniform cube measure gives
+\[
+ \Prob_x(u(x)\ge K)
+ \le 2\binom nK 2^{-\binom Kd}
+ \le 2^{1-K\ell}\le\delta
+\]
+eventually. There is an independent bit for each $d$-set
+at least, and $\binom Kd\ge (K/d)^d\ge2K\ell$.
+Choose a threshold $T$ uniformly from $2^jK$ for $0\le j<J$,
+independently of the choices above. On $u(x)\ge T$ replace
+$F(x)$ by the evaluation of one further independent label
+common to that entire region. Call the new sign $G$.
+
+At a legal pair of size $h$ the two values of $u$ are at least
+$h$ and differ by at most $h$. Indeed, remove the changed sites
+from a witnessing set at either endpoint. Thus the larger value
+is at most twice the smaller. At most one listed threshold is
+strictly above the smaller and at most the larger. The two
+endpoints use the same label unless the threshold separates them
+or both stay with $F$ and their seeds differ. In the latter
+case $h<H$, so \eqref{pt:damage} applies. Before testing $F$
+the decision about which labels to use is independent of their
+values. The product expectation for $G$ therefore differs from
+$\lambda_{n,d}$ by at most $1/J+\delta\le 2\delta$.
+
+Now condition on acceptance of $F$. The preceding product
+expectation changes by at most twice the rejection probability,
+hence at most $2\delta$, by decomposing the original mean into
+the two conditional means. On acceptance $|\E_x F(x)|\le4\delta$
+by the constant test. The excess of the more frequent sign of
+$G$ above half the cube, measured in number of points, is
+$r\le 3\delta\,2^a$ since replacements affected at most
+$\delta\,2^a$ points. When $r>0$ choose a uniform $r$-subset of
+the vertices of that sign outside the replacement region, and
+flip it. There are at least $(1/2-\delta)2^a+r$ eligible points.
+Conditionally on the table and threshold each vertex is flipped
+with probability at most $12\delta$. Thus this exact balancing
+changes each product expectation by at most $48\delta$, using
+the union bound on the two endpoints and a cost of two per
+product. The sign now differs from $F$ on at most $4\delta$
+of the cube, so every phase correlation is at most $12\delta$.
+
+Finally multiply the whole table by a fresh fair sign.
+All requirements follow since $52\delta<\epsilon$.
+All choices, including conditioning, use finite rational
+probabilities. Uniform subsets can be listed in lexicographic
+order, and conditioning simply retains the accepted outcomes
+and divides by their positive total mass.
+\end{proof}
+
+For $A=\{x:S(x)=1\}$ we have $\Prob_S(x\in A)=1/2$ for every
+$x$. The expected simultaneous inclusion at each legal pair is
+$(1+\E_S S(x^0)S(x^1))/4$, within $\epsilon/4$ of
+$\alpha_{n,d}/2$. These estimates integrate against
+\emph{any} distribution of legal pairs chosen independently
+of the table. For each such distribution averaging gives a
+realization with count at most the upper bound, and one with
+count at least the lower bound. The two realizations may differ,
+as is necessary already for a point mass.
+The centered indicator satisfies half the bound in
+\eqref{pt:tests}.
+
+\subsection{When some supports have several bits}
+
+For $1\le j\le d$ write $c_j$ for the number of orbit bits
+with support \emph{equal} to one given $j$-set. Thus
+\[
+ c_1=1,\qquad c_d=d!/|\Gamma|,\qquad
+ a=\sum_{j=1}^d c_j\binom nj .
+\]
+For a $d$-set to be available for a move containing it, all bits
+with any one support inside that set have to agree. Put
+\[
+ \theta=2^{-\sum_{j=2}^d(c_j-1)\binom dj},\qquad
+ \tau=1-\theta/c_d,\qquad
+ h(u)=-u\log_2 u-(1-u)\log_2(1-u).
+\]
+
+\begin{theorem}\label{pt:locked}
+Except for the fully symmetric square, $\tau>0$.
+For any rational $0<\gamma<1/2$ with $h(\gamma)<\tau$,
+Theorem~\ref{pt:weighted} holds with $m=\lfloor\gamma a\rfloor$
+and with \emph{equality to $\lambda_{n,d}$} in the product
+expectation on every edge. The threshold can depend on
+$d,\Gamma,\gamma,\epsilon$.
+\end{theorem}
+
+\begin{proof}
+For $d\ge3$, on two fixed sites the distinct positive
+multiplicity patterns give $c_2\ge d-1$. For a proper subgroup
+$c_d\ge2$. Thus the only vanishing $\tau$ is as stated.
+
+Order the bits of each support and record the differences
+modulo two from its first bit, omitting the trivial difference.
+All records are invariant on every legal edge. For a uniform
+word they form independent fair bits and the first bits are
+independent fair bits even given the records. Call a $d$-set
+locked if at least one difference recorded on any of its
+subsets is nonzero. No legal move can change an orbit bit
+supported on a locked $d$-set, since the changed principal
+subcube has all bits equal at either endpoint.
+
+Let $U$ be the number of unlocked $d$-sets.
+Then $\E U=\theta\binom nd$. The two indicators for sets
+meeting in at most one site use disjoint records, so
+\[
+ \Var U\le \binom nd\binom d2\binom{n-2}{d-2}.
+\]
+Here the right side counts ordered pairs with an indicated
+common pair and bounds the sum of absolute covariances.
+
+Choose rational $r$ with $h(\gamma)<r<\tau$ and set
+$b=\lfloor ra\rfloor$. The number of recorded differences plus
+the number of first bits on locked $d$-sets is
+\[
+     a-\sum_{j<d}\binom nj-U .
+\]
+It falls below $b$ on a region of cube mass at most $\delta$
+for all sufficiently large $n$. Indeed its expectation divided
+by $a$ tends to $\tau$ and its variance divided by $a^2$
+is $O_d(n^{-2})$. The exceptional region depends only on the
+records and is itself invariant.
+
+Form a seed of length $b$ by taking the records in order,
+then, as needed, first bits on locked $d$-sets in order.
+On the exceptional region complete to length $b$ with unused
+first bits of other $d$-sets. These suffice since
+$a-\sum_{j<d}\binom nj\ge b$ eventually. The seed has uniform
+law. If the records alone suffice this follows directly.
+Otherwise the selection of distinct first bits is fixed given
+the records, so the extra bits are conditionally uniform.
+No loop bit is used. Off the exceptional region the seed is
+invariant at both ends of every legal edge.
+
+Assign independent labels to all seeds for the preliminary
+table $F$. The binomial theorem gives $R\le2^{h(\gamma)a}$
+since each weight $\gamma^i(1-\gamma)^{a-i}$ for $i\le m$
+is at least $2^{-h(\gamma)a}$. Hence \eqref{pt:tail}
+applies with a fixed $u<1$ since $h(\gamma)<r$.
+Enumerate the label space cyclically. Its size is at most
+$2^{nd+1}$, and a simultaneous cyclic shift of all labels
+preserves their independent uniform law. By the union bound
+there is an assignment accepted for \emph{every} such shift.
+Find one by finite search, then apply a uniform common shift.
+Every individual label is again uniform.
+
+On the exceptional region use one further common independent
+label, of the same uniform law. The region has mass at most
+$\delta$, so \eqref{pt:tests} holds with room to spare. Each
+pair uses a common uniform label, giving the exact expectation.
+Every realized table is balanced. Indeed, on fixing all
+nonloop bits the label is fixed. Some coordinate vector has
+nonzero image under the list of forms, so by
+\eqref{pw:full} the mask has coefficient one on that singleton.
+Flipping its loop cancels the sign sum on this fiber.
+Apply a common independent fair sign for symmetry.
+\end{proof}
+
+Both constructions admit integer thresholds in PA. For example,
+logs in integer rounding may be taken by comparisons of powers.
+The strict entropy inequality for rational $\gamma,r$ is
+equivalent, after clearing denominators in powers, to a rational
+test. Comparing polynomials with geometric growth suffices
+for the tail estimates, using $2^{\ell-1}\le n<2^\ell$ and
+$r-h(\gamma)$ bounded below by a positive rational in the
+second construction. For the first construction $b$ is
+bounded below by a positive rational multiple of $n^d/\ell^2$
+eventually, since $d\ge2$. For fixed integer $v$, the estimate
+$2^j\ge\binom j{v+1}$ makes $j^v/2^j$ arbitrarily small with
+a numerical threshold, also with $v$ a number parameter.
+The formulas for the mean and variance give finite rational
+comparisons after clearing denominators. Thus the searches and
+inductions involve numerical tables only.
+
+\begin{lemma}\label{pt:interpolation}
+For any sign on $a$ independent fair bits and any $m\ge0$,
+some phase of degree at most $m$ has absolute correlation at
+least $1-2\Prob(V>m)$, where $V$ is binomial with $a$ trials
+and success probability $1/2$. For $m\ge(1/2+\nu)a$ with
+$\nu>0$ and $a\ge1$ this gives at least $1-1/(2\nu^2a)$.
+\end{lemma}
+\begin{proof}
+Assign the coefficients in increasing support size so that
+the polynomial takes the required value zero or $1/2$ at the
+indicator of each support of size at most $m$.
+The coefficient being assigned occurs there with factor one.
+The phase therefore agrees with the prescribed sign on
+$V\le m$. Use the variance $a/4$ for the last bound.
+\end{proof}
+
+Thus a linear order for the test degree cannot be exceeded.
+This does not identify an optimal linear coefficient.

@@ -1,0 +1,66 @@
+We now specify the syntax of the construction hypotheses.
+Write a field of $\sigma$ by successive binary operations
+$x\mapsto 2x+b$, $b=0,1$. This uses term height at most
+$2H+2$. Pair the $32$ fields in a balanced binary tree
+by $(x+y)^2+x$, using zero for unused fields. Pad the row
+list to a power of two, use balanced pairing again and attach
+the length by one pairing. For the empty list take a single
+padding row. Each pairing increases height by at most three.
+The length may equal $2^H$, for which we can use the power
+term. The resulting closed term for $\sigma$ has height at
+most
+\[
+                 2H+2+3(5+H+1)=5H+20<2^{23}.
+\]
+A row read uses at most $H$ branch choices after reading
+the length. The required projection identities at a fixed
+address can be proved along its path using the actual
+subterms. Indeed the two projections of $(x+y)^2+x$ are
+$x,y$, since this value lies between $(x+y)^2$ and
+$(x+y+1)^2-1$ and its remainder above the first square
+is $x$. No expansion of this value into a numeral is used.
+
+For each prefix length $i$ let $D_i(s)$ check a record
+of the constructions through the first $i$ rows. At each
+$j<i$ check the path from the fixed term for $\sigma$
+using the bits of $j$ at the padded depth. Check the tag
+and operands, read the referenced codes from earlier fields
+of $s$, and check the construction of the indicated output
+code from those inputs. Store all intermediate work, including
+the paths, the original literal operands and all relocations.
+Require the earlier fields to be preserved at every extension.
+These are bounded verifications on the stored data, with one
+common tree term. In particular a path is a list of successive
+parent and child codes, checked by bounded scans with the
+pairing identities. Checking the compilation of a query
+instruction only checks the tag and the arguments. Its
+truth during execution is a separate matter.
+
+The empty record exists. For each fixed next row the preceding
+instruction constructions and the read at that address give
+\[
+     D_i(s)\ \longrightarrow\
+     \exists s'\,\big(D_{i+1}(s')\wedge s'\text{ extends }s\big).
+\]
+To see this, append the read path, the work for this operation
+on the already specified inputs, and its output. The previous
+checks concern unchanged fields. Conversely a record for a longer
+prefix yields the same construction data at every earlier row
+by truncation and the verified reads. This lets each trace
+implication be used with the indicated codes as parameters.
+A statement about their behavior uses the trace rule for the
+specified operation under its own hypotheses. Syntactic validity
+of a record by itself implies no totality assertion about the
+programs it contains.
+
+For example, to eliminate the last construction use
+$D_i(s)\to\exists e\,P_i(s,e)$ together with
+$D_i(s)\wedge P_i(s,e)\to A(s)$, where $P_i$ specifies the
+extension and $e$ is absent from $A$. The existential at the
+next cutoff supplies a witness to which the second implication
+applies by extension of validity to the whole parameter
+interval. We conclude $D_i(s)\to A(s)$. The fixed term
+for $\sigma$ is present throughout. Iterating this argument
+backwards uses separate lines, without accumulating existential
+quantifiers for the discarded codes. Neither that term nor any
+resulting program code was presumed to lie below $a_1$.

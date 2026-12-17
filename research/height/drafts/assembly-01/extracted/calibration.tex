@@ -1,0 +1,739 @@
+\section{Calibration and the unmarked construction}\label{hc:start}
+
+We now establish the part of \cite[\S7]{H} needed here.
+The goal is to use a common background of readings for many
+different tests. On top of this background one can measure the
+cost of several successive taps to additive precision $o(1)$,
+even though the main terms grow. We give the construction for
+equal shares in a full binary tree. Throughout, finite lists,
+tensor powers and choices of integer cutoffs are internal.
+Data held fixed can have arbitrary internal size.
+
+\subsection{Data and estimates}
+
+Fix a totally imaginary Galois $E/\Q$ of degree $e$ with group
+$\mathcal G$, ring of integers $\OO$, log root discriminant
+$D_E$, and a finite set $\mathcal P$ of rational primes.
+As in \S\ref{hj:slots}, slots have labels $g\in\mathcal G$ and a
+positive frequency $u$. Use counting measure in $g$ and
+$dB=du/u$. Fix $k,r\ge1$, put $n=k+r$ and take rows
+$L_i\in\OO^r$, $1\le i\le k$. The family need not span $E^r$.
+Write
+\[
+ X=(x_1,\ldots,x_k,y_1,\ldots,y_r)^{\mathsf t},
+ \qquad \mathcal C_i=x_i-L_i y .
+\]
+For $m=2^d\ge2$ use shares $c_l=1/m$, $1\le l\le m$.
+Prescribe indicators $d_{il}(g,u)$ of finite lists of bounded
+intervals of positive frequencies, bounded away from zero.
+Use disjoint maximal intervals modulo endpoints. At each $g$
+subdivide at all their endpoints to form elementary slots
+$(g,I)$ on the union. Write
+\[
+       q_i=\sum_l d_{il},\qquad B_{il}=\int d_{il}\,dB,
+       \qquad B_i=\sum_l B_{il}.
+\]
+The rows with $q_i>0$ must be independent at each slot. Put
+$V_a=\operatorname{span}\{L_i:q_i\ge a\}$ and let $F_j$
+consist of rows supported on the first $j$ coordinates of $y$,
+including $F_0=0$. The pivot widths are
+\begin{equation}\label{hc:pivots}
+ \beta_j=\int\sum_{a=1}^m
+       \big(\dim(V_a\cap F_j)-\dim(V_a\cap F_{j-1})\big)\,dB .
+\end{equation}
+The difference counts one precisely when row $j$ can be isolated
+on layer $a$ given earlier coordinates. Such layers form an
+initial segment, and $\sum_j\beta_j=\sum_i B_i$.
+Only independence of the active rows enters this dimension
+sum. In particular $r=2$ with a single nonzero integral row
+is allowed. The basis of differences and coordinate rows is
+unimodular regardless of the rank of the matrix of $L_i$.
+
+\paragraph{Parameters.}\label{hc:parameters}
+Fix an increment bound $h_*>0$. Let $G$ be an integer tending
+to infinity after the above choices. Use
+\begin{equation}\label{hc:scales}
+ \begin{gathered}
+ D=G^6,\quad T_P=G^{250},\quad T_M=G^{300},\quad
+ L_*=G^{40},\qquad P_L=\left(\prod_{p\in\mathcal P}p\right)^L,\\
+ \epsilon=\exp(-(\log G)^2),\qquad b=\lceil 1/\epsilon\rceil,
+ \qquad \eta=\exp(-(\log G)^4).
+ \end{gathered}
+\end{equation}
+Here $b$ is the batch size, fixed throughout all limits defining
+the prices. Call bounds polynomial in $G$ moderate, bounds
+polynomial in $\log G$ polylogarithmic, and errors bounded by
+$O_A(G^{-A})$ for every fixed $A>0$ negligible.
+In particular every fixed negative power of $b$ is negligible,
+and so is $\eta$ times any fixed power of $b$. Constants and
+thresholds may depend on the fixed data. These comparisons are
+number estimates as in \cite[\S2.3]{PeERH}. Reserve the term
+$L$-average for the average over $1\le L\le L_*$, keeping all
+other parameters fixed. We use the reported units and common
+dilations of Lemma~\ref{hjc:dilate}, averaging as there. All comparisons
+before that averaging are uniform in the dilation in reported
+units. Include the slopes constructed below for all $G$ in
+the allowed list of directions from the outset.
+
+A background is a context with just taps. We measure increments
+over this background. Scaling the background by $s$ multiplies
+its sites by $s$, preserving all assignments and their functions.
+Its cone value is the same in paired systems at scale zero and
+positive scale by \ref{hp:PF}, and is linear in $s\ge0$ by
+homogeneity. At $s=0$ the joint taps at the origin distinguish
+the assignments. Thus background subtraction preserves convexity
+in $s$ and the tops, homogeneity at zero scale and the recession
+comparison, and cancels in the product formula.
+
+\begin{definition}[System of packets]\label{hc:system}
+One packet has a background, $m$ leaves and one output. Leaves
+and output are values in $\OO^b$ on their respective sectors
+tapped at zero for all background scales. Their coordinate
+$\log^+$ bounds at every embedding are $O(G^{100})$. Write
+$\omega_l,\omega_0$ for the respective leaf and output masses,
+with all ratios $\omega_l/\omega_0=1$ up to negligible error.
+Use an index $1\le\alpha\le A$. At each index take $n$ packets
+labelled by $X$, and $n$ more, the reserve, labelled by
+$Z=(z_1,\ldots,z_n)^{\mathsf t}$. Use independent product
+contexts and the same sectors for all packets. Each label
+also denotes its output. Operations on these outputs are applied
+at every batch coordinate.
+
+\emph{Markers.} A marker on leaf $l$ of index $g$ with
+nominal output band $J$ reads the window of floor zero and
+top $T_M$ on $g$ of each leaf coordinate throughout its sector.
+Use actual leaf band $c_lJ$ enlarged at both ends by $\epsilon$
+in log frequency. At some common $\kappa_0>0$, packet $x_i$
+has a current marker with $J=\kappa_0 I$ for each interval
+$I$ of $d_{il}$ at $g$. The $y,Z$ packets have no current
+markers. At each $\alpha$ all packets also have common old
+markers. Their nominal leaf frequencies exceed
+$\kappa_0\exp(G)$, and their nominal log lengths lie between
+a fixed positive constant and a polylogarithmic bound.
+In the entire system there are $O(G)$ distinct old triples of
+leaf, label $g$ and band, without repetitions within a packet.
+Write $\ell_{\alpha l}$ for the total nominal old log length
+on leaf $l$ at $\alpha$.
+
+\emph{Sizes.} Each $X$ packet at $\alpha$ has the same residual
+width $W_\alpha\sim G^{100}$. Write
+$\bar W=A^{-1}\sum_\alpha W_\alpha$. For leaf $l$ of $x_i$ at
+$\alpha$ require
+\begin{equation}\label{hc:rms}
+ \log\mathrm{RMS}
+ \le c_l W_\alpha+(\ell_{\alpha l}+B_{il})/e
+         +D_E/2-\tfrac12\log(2\pi\exp(1))+\text{negligible}.
+\end{equation}
+Here the mean square averages squared moduli under the uniform
+law on full assignments and over batch coordinates and all $e$
+embeddings. In the construction reserve widths will be smaller.
+
+\emph{Prior and base.} Apply a single matrix in $\GL_A(\OO)$
+on the index $\alpha$, separately for each output label and
+batch coordinate, obtaining $X',Z'$. For either family, the
+prior consists of its markers and the prefix taps on outputs
+modulo $P_L$ through $T_P$. One can use primed or unprimed
+outputs in the prefixes by invertibility. The base adds literal
+taps on primed outputs through basal depths $d_\alpha=D+O(G)$.
+A literal tap distinguishes the entire finite range.
+\end{definition}
+
+For $M_0\in\GL_n(\OO)$ and increments
+$h_*\ge h_1\ge\cdots\ge h_n\ge0$, the pure test taps $M_0X'$
+over its base, and the mixed test taps $M_0(X'+Z')$ over both
+bases. Use literal taps to $d_\alpha+h_j$ on row $j$ for each
+index. With $\GS_j$ the distance of a row from the span of
+its predecessors, set
+\begin{equation}\label{hc:predictor}
+ \begin{aligned}
+ S_x&=\diag\big((\exp(B_i/e))_{i\le k},1,\ldots,1\big),
+   & b_L&=e(\bar W-\log P_L),\\
+ \gamma_j(M,S)&=\sum_\iota\log\GS_j(\iota(M)S),
+   & \Phi_L&=\sum_j h_j(b_L+\gamma_j(M_0,S_x)).
+ \end{aligned}
+\end{equation}
+The embeddings $\iota$ are counted separately, including both
+members of each conjugate pair.
+
+\begin{theorem}[Calibration]\label{hc:calibration}
+For all sufficiently large $G$ there is a single system of
+Definition~\ref{hc:system} giving the following conclusions
+simultaneously. Normalize by $Ab\omega_0$ and use background
+scale one unless specified. Errors are uniform on the stated
+test ranges.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item In each positive-scale system at $\kappa>0$, with
+background scaled by $s>0$, use the current markers at common
+top $0\le T\le sT_M$. They supply on each coordinate of
+$x_i,x'_i$ at every elementary slot $(g,I)$ of order $q_i>0$
+the jet of index $g$, order $q_i$, floor zero and top $T/C_0$
+on actual band $\kappa_0 I$, with $C_0=3^d$.
+For $x_i$ its own markers suffice.
+\item For every $L$ the prior of either family costs its
+summed capacity up to negligible error at scale zero.
+Before normalization a marker per coordinate contributes
+$\omega_l T_M$ times its enlarged log length, and a prefix
+contributes $\omega_0 e\log(P_L)T_P$.
+\item For the pure test on $(\mathcal C,y)$ with common
+increment $H$ on the differences and successive increments
+$t_j$ on $y$, where $h_*\ge H\ge t_1\ge\cdots\ge t_r\ge0$,
+the zero-scale increment over the base in $L$-average is
+$\Phi_L-\sum_j t_j\beta_j+o(1)$ in the sense of averaging
+both sides.
+\item For every mixed test with entries of $M_0$ of absolute
+value at most $G$ at all embeddings the zero-scale increment
+over both bases is $\Phi_L+o(1)$ in $L$-average.
+\item At every finite place above $\mathcal P$ take the
+positive-scale mean at $\kappa=\kappa_0$. For each $L$
+the reserve base has its zero-scale cost up to negligible error.
+For any fixed positive integer $a_0$ the mean increment over it
+of tapping $Z'$ modulo $P_{L+a_0}$ to $T_P$ is
+\[
+ ne\log(P_{L+a_0}/P_L)
+                  \havg_\alpha(T_P-d_\alpha)+o(1)
+\]
+in $L$-average.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{A consequence for intermediate probes.}
+In (5) group the $n$ primed coordinates at each $\alpha$ and
+batch position into a tuple. Above the basal floor $d_\alpha$,
+pull both prefix probes back to a common multiple of their moduli.
+The surjective pull rule of \S\ref{hp:descent} gives the displayed
+main term as the sum of the length increases after normalization.
+For a list $\mathcal Q$ of probes between the two prefixes
+tuple by tuple, let $\ell(\mathcal Q)$ be the corresponding
+normalized length increase and $c(\mathcal Q)$ the cost over
+the base. Denote the full extension by $\mathcal F$. In every
+individual system
+\begin{equation}\label{hc:shortfall}
+  0\le\ell(\mathcal Q)-c(\mathcal Q)
+    \le\ell(\mathcal F)-c(\mathcal F).
+\end{equation}
+Indeed the defect rule bounds the first cost by its length
+increase and the cost still needed for $\mathcal F$ by the
+remaining length. This controls the mean shortfall in
+$L$-average even with different intermediate choices in the
+individual systems. It needs averaging only on the right.
+
+We prove the theorem in stages. First we give the tree and the
+full-width estimate before marking. We then add markers, select
+a level by considering tensor products of rows and finally
+compare pairs of flags to certify the lower estimates.
+All changes of rows and product constructions act on finite
+number tables. In particular the calibration choices will
+precede the tests in (3) and (4).
+
+\subsection{Directions and digits}
+
+Use a full binary tree of depth $d$ with one leaf per share.
+In the common slope coordinate the root has interval of width
+$\eta^2$ centered at zero. Every node with center $t$ has
+children with centers $t-\eta,t+\eta$ and the same width.
+This choice avoids changing verticals at internal nodes.
+Indeed the mass element is $dt/(2(1+t^2)^{3/2})$ and all
+slopes are $O_d(\eta)$. Thus $\omega_0\asymp\eta^2$ and
+all sector masses are $\omega_0(1+O_d(\eta^2))$.
+At every gate both shares of an equilibrium lie between
+$(1-\eta)/2$ and $(1+\eta)/2$, in particular above $1/3$.
+Every product of successive shares to leaf $l$ is
+$c_l(1+O_d(\eta))$.
+
+Choose a rational prime $p_0$ splitting completely in $E$
+outside $\mathcal P$ with $\log p_0\sim(\log G)^3$. Indeed,
+for $x=\exp((\log G)^3)$, Lemma~\ref{hg:cheb} gives a
+positive log sum over split primes in $(x,2x]$.
+For the digit construction let $v$ run over the places above
+$\mathcal P\cup\{p_0\}$. Use $\ord_v$ for uniformizer order.
+Take $\delta\in\OO$ of order one at every such $v$, prescribing
+uniformizers modulo the squared prime ideals and using an
+integral basis to reduce modulo the product of the squared
+rational primes. Then $\log^+|\iota(\delta)|=O(\log p_0)$.
+Form
+\[
+ \mathcal B=\OO[T]/(T^b-\delta),\qquad
+ \mathcal B_v=\OO_v[T]/(T^b-\delta).
+\]
+Identify $\OO^b$ with the coefficients of $\mathcal B$ in
+increasing order. Locally every nonzero vector has order
+$\min_{i<b}(b\ord_v(x_i)+i)$. In a product the unique terms
+of least order multiply to a unique least-order contribution
+even after reduction by $T^b=\delta$, proving additivity.
+An element is divisible by $T$ exactly when its constant term
+is divisible by $\delta$. In particular fixing lifts
+$\widetilde x$ of elements of the residue field $k_v$, with
+zero lifting to zero, gives unique digits by successive
+reduction and division,
+\[
+            \sum_{i=0}^{K-1}\widetilde x_iT^i
+                    \pmod{T^K}.
+\]
+These calculations can use just the finite rings modulo
+sufficient powers of the rational primes, by the local
+arithmetic of \cite[\S3]{PeERH}. For instance reduction modulo
+$p^a$ retains at least $ba$ digits at each $v\mid p$.
+
+Choose positive multiples $d',a_1,a_2$ of $m$ with
+$d'\sim b/(4e)$, $a_1\sim G^{100}/\log p_0$, $a_2\sim G^{99}$.
+For $0\le j_0\le G$ define
+\begin{equation}\label{hc:width}
+ \begin{aligned}
+  H_0&=p_0^{a_1-j_0m}\prod_{p\in\mathcal P}p^{a_2},
+      & D_0&=m\log p_0,\\
+  w&=(d'/b)\log p_0+\log H_0=W_0-j_0D_0,
+      & K_v&=b\ord_v(H_0)+d'\mathbf 1_{v\mid p_0}.
+ \end{aligned}
+\end{equation}
+Thus $W_0\sim G^{100}$ and each of $H_l=H_0^{c_l}$,
+$d_l=c_l d'$, $c_lK_v$ is a positive integer.
+The integer approximations can always be chosen within two
+steps of the requested spacing using rational estimates.
+
+\begin{lemma}[Short alphabets]\label{hc:alphabets}
+For each leaf there is a matrix $M_l\in\operatorname{Mat}_b(\OO)$
+with polylogarithmic $\log^+$ bounds at every embedding, the
+same for all widths. For each $w$ there is a finite alphabet
+$\mathcal A_{l,w}\subset\OO^b$ carried bijectively onto
+$\prod_v\mathcal B_v/(T^{c_lK_v})$ by
+\begin{equation}\label{hc:digits}
+               A_l\longmapsto
+                      (M_l A_l\bmod T^{c_lK_v})_v .
+\end{equation}
+Its log size is $be c_l w$, its coordinates have $\log^+$
+at most $c_l w$ plus a polylogarithmic term, and under
+the uniform law
+\[
+  \log\mathrm{RMS}\le c_l w+D_E/2
+               -\tfrac12\log(2\pi\exp(1))+\text{negligible}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $w_*=(d_l/b)\log p_0$. In dimension $N=eb$ use the real
+norm summing squared moduli over all embeddings and coordinates.
+The lattice $\OO^b$ has covolume $\exp(ND_E/2)$. Indeed, the
+integral-basis embedding determinant has squared modulus equal
+to the absolute discriminant by the trace matrix. Replacing each
+conjugate pair by $\sqrt2$ times its real and imaginary parts
+is a unitary change. This gives the asserted real covolume,
+as in \cite[\S3.5]{PeERH} with both embeddings counted.
+Take all candidate lattice points of norm at most
+\[
+     R=\sqrt{N}\exp\big(w_*+D_E/2-
+                    \tfrac12\log(2\pi\exp(1))+b^{-1/3}\big).
+\]
+This list is bounded by the inverse basis matrix. Its size $U$
+satisfies
+\begin{align*}
+ \log U
+   &\ge N\big(\log(R/\sqrt N)
+            +\tfrac12\log(2\pi\exp(1))-D_E/2\big)-O_E(\log b)\\
+   &\ge e d_l\log p_0+\tfrac12 b^{2/3}.
+\end{align*}
+Here products of fundamental cells have diameter $O_E(\sqrt b)$.
+Cells based at candidates cover the ball with that much smaller
+radius, a log volume loss $O_E(N\exp(-w_*))=o(1)$ because
+$w_*\asymp(\log G)^3$. To detail the dimension dependence,
+in dimension $2j$ the ball volume of radius $a$ is
+$\pi^j a^{2j}/j!$. Slice by the last two coordinates, using
+$2\pi r\,dr$ on $0\le r\le a$ and radius $\sqrt{a^2-r^2}$
+in the previous coordinates. The area of a disk of radius $u$
+is $4\int_0^u\sqrt{u^2-x^2}\,dx=\pi u^2$ by $x=u\sin t$,
+so differences of disk areas give this radial measure by
+one-dimensional sums. Integration proves the formula
+by number induction on $j$, since $N$ is even.
+The grid limits here use \cite[\S2.3]{PeERH}. For example,
+on a grid of mesh $\delta$ in a bounding cube, cells meeting
+the sphere satisfy
+$|\sum x_i^2-a^2|\le C_{a,N}\delta$. With all but one
+coordinate fixed this last condition cuts out total length
+$O_{a,N}(\sqrt\delta)$, enough for the boundary estimate.
+For cells of a parallelepiped use instead the hyperplane estimate.
+Thus inner and outer grids, and the corresponding slices,
+give the same volumes uniformly for all radii in a bounded
+range at fixed dimension. Finally
+$\log(j!)=j\log j-j+O(1+\log j)$ by comparing the increasing
+sum with its integral. These proofs use a joint grid table
+with dimension an integer argument.
+
+A nonzero difference coordinate has field norm of absolute
+value at most $(2R)^e=p_0^{c_l/4+o(1)}<p_0$. Thus distinct
+candidates have distinct reductions at each place over $p_0$.
+Choose uniformly an invertible matrix modulo $p_0\OO$ and
+keep its first $d_l$ output coordinates. A fixed nonzero
+difference gives independent uniform nonzero vectors at all
+$e$ places, by the Chinese remainder theorem and transitivity
+of invertible matrices, extending a nonzero vector to a basis.
+The probability of collision after projection is
+\[
+   \left(\frac{p_0^{b-d_l}-1}{p_0^b-1}\right)^e
+            \le 1/D',\qquad D'=p_0^{e d_l}.
+\]
+If $N_t$ is the count at target $t$, summing over ordered pairs
+gives
+\[
+   \E\sum_t(N_t-U/D')^2
+      \le U+U(U-1)/D'-U^2/D'\le U.
+\]
+Hence one matrix misses a fraction at most
+$D'/U\le\exp(-b^{2/3}/2)$. Lift it to $M_l$ with entry sizes
+$O_{\mathcal P,E}(p_0)$, imposing the identity modulo every
+$p\in\mathcal P$. It is invertible modulo $H_l$ by the
+determinant test.
+
+Choose one candidate $A_*$ for each reached target and for
+each missed target a representative by inversion modulo $p_0$
+with coordinates of size $O_E(p_0)$. Over this list
+\[
+ \mathrm{RMS}(A_*)^2\le R^2/N+
+                  O_E(p_0^2\exp(-b^{2/3}/2)).
+\]
+Take $A_l=H_l A_*+s$ with all such choices and representatives
+$s$ modulo $H_l\OO^b$ of size $O_E(H_l)$ in each coordinate.
+This is injective by reduction then division. Thus the log
+count is $e d_l\log p_0+eb\log H_l=be c_l w$.
+The coordinate bound follows directly. The triangle inequality
+gives $\mathrm{RMS}(A_l)\le H_l(\mathrm{RMS}(A_*)+O_E(1))$,
+which suffices since $\log H_l+w_*=c_l w$ and $\exp(-w_*)$,
+$b^{-1/3}$ are negligible.
+
+Locally $(H_l)=(T^{b\ord_v H_l})$. These initial digits at
+all places recover $M_l s$ modulo $H_l$, hence $s$.
+Subtracting $M_l s$ and dividing by $H_l$ at the split places
+leaves $M_l A_*$ modulo $T^{d_l}$, exactly the first $d_l$
+coordinates reduced at those places since $d_l<b$. Each
+target occurs once, proving~\eqref{hc:digits}.
+\end{proof}
+
+For the root use
+\begin{equation}\label{hc:quotient}
+ Q_w=\prod_v\mathcal B_v/(T^{K_v}),\qquad
+ \log|Q_w|=\sum_v K_v\log|k_v|=be w .
+\end{equation}
+The log count follows by summing the leaf counts. Reduction
+from $\mathcal B$ is onto by coordinatewise approximation and
+the Chinese remainder theorem, and the factors over $p\in
+\mathcal P$ are reductions modulo $p^{a_2}$. Thus every prefix
+modulo $P_L$ with $L\le 2L_*$ factors surjectively through $Q_w$.
+
+\subsection{One integral output and its jets}
+
+Start with any finite alphabets in $\OO^b$ for the independent
+fresh leaves, tapped at zero. Apply $M_l$ at leaf $l$ and
+multiply in $\mathcal B$ at each node, taking the fragment
+on its sector. In a finite quotient this is a term as in
+\ref{hp:terms}. All multilinear expansions below preserve the
+tree and its intermediate sectors. The product formula needs
+one finite assignment function at the root for all reductions.
+
+\begin{lemma}[Finite shadow]\label{hc:shadow}
+One can adjoin finitely many fresh variables and fixed taps to
+produce a value in $\mathcal B$ of the output type, tapped at
+zero for every nonnegative background scale. At scale $s>0$ of
+the background, in every finite ring quotient the value is
+congruent to the root term through $sT_M$, meaning that the
+difference is tapped through that height.
+For leaf coordinate $\log^+$ bounds $Y_l$, the output coordinate
+bound is $\sum_l Y_l$ plus a polylogarithmic term.
+At background scale one the cost of this construction, after
+seed subtractions, is negligible in units of $b\omega_0$ over
+any extension with the original zero taps. Any list of readings
+defined before this construction changes cost by at most the
+same bound.
+\end{lemma}
+
+\begin{proof}
+Use integral coordinates in a fixed basis of $\OO$ for each
+coefficient in $T$. Comparing maximum coordinate sizes with
+maximum embedding sizes changes log bounds by $O_E(1)$,
+independently of $b$. Put $H=3^d T_M$, $S=(\log G)^5$ and
+$k'=eb$. We use the angular cut of \cite[\S6.7]{S}
+with fixed finite sites as in \cite[\S7.2]{H}.
+
+Suppose an integral vector $x$ is tapped at zero, has absolute
+coordinates bounded by $\exp Y$, $Y\ge0$, and has a type sector
+to be split into $J$ to keep and $K'$ to discard. Choose an
+odd integer $\exp(Y+S)<M<2\exp(Y+S)$. Write bars for reduction
+modulo $M$. Use a tap site $P$ of affine temperature $H+t u$,
+where $u$ is signed slope distance from the cut, positive
+inside $J$, and $t>0$ will be chosen large. At a constant
+temperature dominating this function and zero, splice the two
+zero taps on $\bar x$ by Theorem~\ref{hp:splice}. This gives fresh
+$\bar y,\bar z$ on $J,K'$ in $(\Z/M\Z)^{k'}$, tapped at zero,
+and the dominating tap on $\bar x-\bar y-\bar z$.
+Net cost is zero after the splice subtraction, since this is
+a presentation of the supplied zero tap.
+
+Adjoin the tap on $\bar z$ at $P$ explicitly. Its cost is
+bounded by the defect
+\[
+   k'\log M\int_{K'}(H+t u)_+\,d\omega
+       \le k'(\log M) H^2/(4t)
+\]
+since $d\omega\le |du|/2$. Choose $t$ large enough that this
+is at most $k'HS\exp(-S)$, and fix the dominating site accordingly.
+We can now recover $\bar x-\bar y$ at the single site $P$.
+Take centered lifts $y$ of $\bar y$ and $v$ of $\bar x-\bar y$.
+The latter is tapped both at zero and $P$, as a function computed
+at one site in each case. The former has type $J$, zero tap
+and coordinate bound $\exp(Y+S)$. Write
+\[
+                   x-y=v+c,\qquad c_j\in\{-M,0,M\}.
+\]
+For each fixed prior assignment the coordinate $y_j$ is uniform
+on centered representatives under the assignment law, since
+the fresh variables are unrestricted. Exactly $|x_j|$ of the
+$M$ choices make $c_j\ne0$. Its unconditional probability
+is at most $\exp(-S)$ also when starting with an extension.
+Thus $\Ent(c)\le k'(1+S+\log2)\exp(-S)$ by encoding the event
+and its sign, using $-(1-p)\log(1-p)\le p$. This carry is
+already tapped at zero. Add its tap at $H$, of cost at most
+$O(k'HS\exp(-S))$ by Proposition~\ref{hp:entropy}.
+
+Under any finite group reduction the taps on $v$ at zero and
+$P$ supply height $H$ across $J$ with floor zero elsewhere.
+Adding the image of $c$ yields this mask on the image of $x-y$.
+The centered lift took place before this reduction, which need
+not factor through the modulus $M$. Thus the same construction
+works for all reductions. Scaling the sites by $s>0$ scales
+the temperature comparisons by $s$.
+
+Form literal products at zero in a common bounded ambient sector
+and apply at most two cuts at each gate. The equations on the
+first retained sector persist on the second. Congruence of the
+retained value to the product through $sH$ across the final sector
+gives congruence through $sH$ to its fragment there. Indeed,
+the fragment agrees with the product across that sector and
+the two values being compared have this same type, so the
+mask gives a tap by restriction. Differences propagated
+from lower gates through height $a\ge0$ retain at least $a/3$
+at the next gate with the other input tapped at zero. Change
+the two inputs separately and add the differences. This gives
+at least $sH/3^d=sT_M$ at the root. Include all zero taps
+explicitly so they persist also at $s=0$. Products in
+$\mathcal B$ and applications of $M_l$ add polylogarithmic
+terms to sums of log bounds by the bounds on $\delta,M_l$
+and $\log b$. The tree has fixed size, so the bound survives
+the cuts.
+
+The total cost after subtractions is between zero and
+$O_d(beHS\exp(-S))$, also in reported units since the tap and
+defect estimates scale linearly. Division by $b\omega_0$ gives
+a negligible error, since $\log(1/\omega_0)=O((\log G)^4)$.
+By computing the cost of a prior list together with the
+construction in either order we obtain the last assertion
+(\S\ref{hp:transport}).
+\end{proof}
+
+We use the last assertion by first replacing each requested
+reduction of the shadow by the congruent term. Literal taps
+within the height range can first use one quotient separating
+the whole finite range of shadow values.
+
+\begin{lemma}[Supply]\label{hc:supply}
+Suppose $a>0$ leaves of a packet carry markers of index $g$
+whose nominal output bands contain a common $J$. At a positive
+scale $\kappa$ and background scale $s>0$, from these markers
+at top $0\le T'\le sT_M$ we obtain on each coordinate of the
+shadow the jet of index $g$ and order $a$ on $J$ at floor zero
+and top $T'/3^d$.
+\end{lemma}
+
+\begin{proof}
+Pass relative bands downwards, starting at $J/\kappa$ and
+multiplying the interval at each node by the full interval
+of possible shares to a child. The resulting leaf intervals
+are contained in $c_l J/\kappa$ enlarged in log frequency by
+$O_d(\eta)<\epsilon$. For the finite list at $v\mid p$ choose
+$n'$ with all relative energies at most $n'\log p$ and a
+common precision $L'\ge m+n'-1$, $m'>L'$ with
+$p^{m'-L'}\ge n'$, as in \eqref{hj:bound}. These parameters
+are independent of the prefix index $L$.
+
+Use the order equal to the number of designated leaves below
+each node. Parts (i) and (iii) of \ref{hj:jets} handle the floor
+and the marked leaves. Addition and part (ii) preserve a common
+jet on integral linear combinations, so we may apply $M_l$.
+At a gate part (iv) adds orders and retains at least a third
+of the common top by the share bound. Compute coordinatewise
+over $\OO/p^{L'}$. The only extra factors in the product are
+$1,\delta$ according to whether or not the exponents cross $b$.
+Use the scalar rule at index $g$ for $\delta$, with no need for
+a $g$-action on $\mathcal B$. The term rules of \ref{hp:terms}
+allow this computation at each gate. At the root the jet is
+bounded by the tap at its top, so Lemma~\ref{hc:shadow}
+transfers it to the literal value.
+\end{proof}
+
+At each elementary slot the current markings on a given $x_i$
+are the same for all $\alpha$. Thus priming preserves these
+jet supplies by integral linearity. This proves (1) of
+Theorem~\ref{hc:calibration} for systems constructed this way.
+
+For clarity about the two tree inductions, number the nodes
+by binary strings of length at most $d$. At a given quotient
+make the list of all gate data, cuts and assignment functions
+by bottom-up substitution. For the jets specify every node's
+band by the downward recursion, the order by counting leaves
+and the required height at distance $i$ from the leaves by
+$T'/3^i$. All jet tests may use the displayed common frame.
+Apply the numerical supply test of \S\ref{hp:ordered} to these
+lists in the standard evaluation of \S\ref{hp:terms}. Each
+induction now concerns entries of a given table. In particular
+the choice of representatives for fragments or jets need not
+be iterated on successively defined tables.
+
+\subsection{Saturation before marking}
+
+A raw packet of residual width $w$ uses the fresh alphabets
+of Lemma~\ref{hc:alphabets}, with matrices, tree and shadow
+as above, before adding any markers.
+
+\begin{lemma}\label{hc:raw}
+The zero-scale cost at background scale one of tapping the
+shadow modulo $Q_w$ through $h$, divided by $b\omega_0$, is
+$hew$ up to negligible error uniformly for $0\le h\le T_M$
+and the widths in~\eqref{hc:width}. The same holds for a
+literal tap.
+\end{lemma}
+
+\begin{proof}
+First, over any field of size $P$, use fresh leaf vectors of
+length $c_lK$ for a positive multiple $K$ of $m$. At a
+gate multiply the two polynomials over the field and pad by
+one zero to the sum of lengths, taking the fragment on the
+parent sector. At a node $V$ of length $K_V$, mass
+$\omega_V$, let the deficit $\Delta_V(u)$ be the capacity
+$u\omega_V K_V\log P$ minus the cost of tapping the term there
+at $u\ge0$ in the product of the underlying leaf contexts.
+It is nonnegative and vanishes at leaves.
+The child lengths are equal to $K_V/2$ at each gate.
+With fresh children, Lemma~\ref{hc:convolution} gives deficit
+at most
+\[
+        O_d\big(u\omega_0 K\log P\,(K^{-1/2}+\eta)\big)
+\]
+using the mass ratios, $\log P\ge\log2$ and
+$\log((1+\eta)/(1-\eta))=O(\eta)$. Padding by zero costs
+nothing. Each input at $3u$ with the other tapped at zero
+supplies the gate at $u$. Lemma~\ref{hp:decouple},
+applied to one child and then the other,
+therefore charges against this fresh bound at most
+$\Delta_{V_1}(3u)+\Delta_{V_2}(3u)$ for the actual children.
+They lie in separate product factors. Iteration gives the
+same order bound at the root, with a constant depending on
+the fixed tree. This uses no independence within either
+child's output.
+
+For the raw packet the upper bound for a literal tap follows
+by raising all leaves to $h$. They supply the term at $h$ in
+any fixed finite quotient. Use one separating the literal
+output range, and apply the shadow congruence. Thus the cost
+in the stated units is at most
+\[
+    \frac{h}{b\omega_0}\sum_l\omega_l\log|\mathcal A_{l,w}|
+        =hew(1+O_d(\eta^2)).
+\]
+A literal tap supplies reduction modulo $Q_w$. For a matching
+lower bound there, take $h>0$, replace the reduction by the
+term and remove the shadow at negligible error. Reindex the
+leaves by~\eqref{hc:digits}, using the $c_lK_v$ independent
+digits of $M_l A_l$ for every $v$ and leaf $l$. This is a
+bijection in each sector, and the zero taps on each side
+supply those on the other.
+
+\paragraph{Moving the digit taps.}
+For a real parameter $z$, move the tap on input digit $i$ of
+leaf $l$ at $v$ to $t_{lvi}(z)$, leaving no other input taps
+at zero. Use output requests on position $j$ at $s_{vj}(z)$,
+where
+\[
+     t_{lvi}(z)=-\frac{i z}{c_lK_v},\qquad
+     s_{vj}(z)=h-\frac{jz}{K_v}.
+\]
+Let $F(z)$ be the increment of requesting the root term
+modulo $T^{j+1}$ at each $v$ for every $0\le j<K_v$.
+Here the full transformed input of a leaf is recovered from
+its independent digits. Let $D_{\rm cv}(z)$ be the increment
+for the same list of positions and tops, requesting instead
+the respective coefficient $j$ of the padded field tree over
+$k_v$ on the independent digits at that $v$. Use the units
+$b\omega_0$ for both. At $z=0$ the largest modulus at each
+place supplies all smaller ones, so $F(0)$ is the desired
+term cost. Both functions are finite convex functions on the
+line by \S\ref{hp:transport}. In any convexity comparison take
+one sufficiently low floor for all inputs at all configurations.
+The terms stay fixed and the subtracted value of the independent
+digit taps is affine by freshness. Raising the inputs to a large
+common height bounds both increments.
+
+Put $K_*=\max_v K_v\le b G^{O(1)}$. We have, for a sufficiently
+large constant $C_d$,
+\begin{equation}\label{hc:tail}
+       F(z)=D_{\rm cv}(z)\qquad(z\ge Z_0=C_d h K_*).
+\end{equation}
+Indeed expand the root term modulo $T^{j+1}$ by multilinearity,
+choosing one transformed digit $i_l$ per leaf, possibly past
+its independent range. For $s_0=\sum_l i_l>j$ the term
+vanishes by the $T$ powers. If $s_0\le j$, at nominal input
+temperatures $t_{lvi_l}(z)$ the interpolation to the root is
+\[
+          -s_0 z/K_v+O_d(\eta |z|)
+\]
+for every sequence of equilibrium shares, by the path
+products and $i_l\le K_v$. Their minimum is a valid propagated
+height. For positive $z$ and $s_0<j$ the nominal main term
+gains at least $z/K_*$ over $-jz/K_v$. Also, when
+$i_l\ge c_lK_v$ its extrapolated temperature is at most $-z$.
+All independent digits of that leaf, including the other
+places, are tapped through $-z+z/K_*$. The extra digit and
+its lift can be computed there, gaining at least
+$c_l z/(2K_*)$ in propagation. Either gain pays for $h$
+and the angular error at $z\ge Z_0$, since $\eta K_*$
+is negligible. Thus these terms can be subtracted at the
+requested height, including every lower term that could
+carry into position $j$.
+
+The remaining terms have $s_0=j$ and independent indices.
+After removing the factor $T^j$ we can reduce every gate
+modulo $T$, since the ambiguity of a lift vanishes after
+multiplication by $T^j$ in the indicated quotient.
+The resulting sum is exactly coefficient $j$ of the padded
+field tree, mapped by the additive injection
+\[
+ k_v\longrightarrow\mathcal B_v/(T^{j+1}),\qquad
+                           x\longmapsto T^j\widetilde x .
+\]
+At each gate the coefficient formula sums the pairs whose
+positions add to the specified one, a padded zero being an
+empty sum. The sectors and parentheses are unchanged.
+The gates are additive in each input, so factoring and
+reducing in this description use the term identities of
+\ref{hp:terms}. The injection and its inverse on the image
+give equivalent taps on a joint evaluation. Subtracting or
+adding the already supplied terms proves~\eqref{hc:tail}
+for the whole list.
+
+\paragraph{Returning to equal heights.}
+For the field list the same interpolation for either sign
+of $z$ shows that raising all input taps by
+$h+O_d(\eta|z|)$ suffices. Hence
+$0\le D_{\rm cv}(z)\le O_d(ew)(h+\eta |z|)$.
+By convexity all secant slopes have absolute value at most
+$O_d(\eta ew)$, comparing with secants extending arbitrarily
+far in both directions. At zero the field trees over the
+places are independent. The root deficit estimate above
+and~\eqref{hc:quotient}, with every $K_v\gg b$, give
+\[
+      D_{\rm cv}(0)=hew+O_d\big(hew(b^{-1/2}+\eta)\big).
+\]
+Therefore
+\begin{align*}
+ F(0)&\ge 2F(Z_0)-F(2Z_0)
+       =2D_{\rm cv}(Z_0)-D_{\rm cv}(2Z_0)\\
+     &\ge hew-O_d\big(hew(b^{-1/2}+\eta K_*)\big).
+\end{align*}
+The loss remains negligible at $h=T_M$, uniformly in all the
+widths. This completes the proof.
+\end{proof}

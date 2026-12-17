@@ -1,0 +1,106 @@
+\begin{lemma}\label{pal:round}
+Let $F$ be a quadratic phase on $l$ sites with uniform
+independent bits $x_i$. Suppose
+\[
+   e=\E|F^2-1|^2\le 2^{-12},\qquad |\E F|\ge 1/3 .
+\]
+Draw signs of means $\Rea z_{ij}$ on the unordered pairs.
+With probability at least $1-17e$ the symmetric binary
+matrix having zero diagonal and entries one at the negative
+signs has rank at most two.
+\end{lemma}
+
+\begin{proof}
+Write $d_{ij}=1-(\Rea z_{ij})^2$. We first prove
+\[
+                         \sum_{i<j}d_{ij}\le33e .
+\]
+For any partition $I,J$ of the sites use four copies of
+$F^2$ at $(X,Y),(X',Y),(X,Y'),(X',Y')$, where the two
+vectors on each side are independent uniform and the sides
+are independent. Conjugate the middle two copies. By
+telescoping, the squared $L^2$ distance of their product to
+one is at most $16e$. Given $Y,Y'$ its mean is
+$\prod_{i\in I}(1-S_i)$, where
+\[
+  Z_i=\prod_{j\in J}(z_{ij}^2)^{Y_j-Y'_j},\qquad
+  S_i=(1-\Rea Z_i)/2 .
+\]
+Indeed each $X_i-X'_i$ contributes $|1+Z_i|^2/4$.
+Writing $A_i=\E Z_i$, $B_i=\E Z_i^2$ gives
+\[
+ A_i=\prod_{j\in J}(1-d_{ij}),\quad
+ B_i=\prod_{j\in J}(1-2d_{ij})^2,\quad
+ \E S_i^2=(3-4A_i+B_i)/8\le4(\E S_i)^2 .
+\]
+For $A_i\le1/2$ use $0\le S_i\le1$ and $\E S_i\ge1/4$.
+Otherwise all $d_{ij}<1/2$, so $B_i\le A_i^4$ and use
+$3-4A_i+A_i^4\le6(1-A_i)^2$.
+
+Put $U=\sum_i S_i$, $u=\E U$. Since
+$\prod_i(1-S_i)\le1/(1+U)$ by multiplication, the
+four-copy bound gives $\E[U/(1+U)]\le8e$.
+Cauchy--Schwarz gives $\E U^2\le4u^2$ and then
+$u^2\le8e(u+4u^2)$, whence $u\le8e/(1-32e)$.
+Applying the same product bound to $A_i$ gives
+$\sum_{j\in J}d_{ij}\le (1-A_i)/A_i$.
+Thus the crossing sum is at most
+$2u/(1-2u)\le16e/(1-48e)$.
+Averaging over independent fair sides proves the claim.
+
+For each pair let $\sigma_{ij}$ be the sign of $\Rea z_{ij}$
+with ties positive. Put $w_{ij}=\sigma_{ij}z_{ij}$,
+$\rho_{ij}=(3+w_{ij})/(3+\overline{w_{ij}})$, and set
+\[
+ G=\prod_{i<j}w_{ij}^{x_ix_j}\rho_{ij}^{-x_i-x_j},
+ \qquad V=F/G .
+\]
+All these phases have modulus one. For the difference $\Delta_i$
+between setting bit $i$ to one and to zero,
+$\Var G\le\frac14\sum_i\E|\Delta_i G|^2$ by Walsh expansion,
+as each nonconstant squared coefficient on the left is counted
+once per bit of its support on the right. In fact
+\[
+ \E|\Delta_i G|^2=2\big(1-\Rea\prod_{j\ne i}a_{ij}\big),
+ \quad a_{ij}=\overline{\rho_{ij}}(1+w_{ij})/2,
+ \qquad 1-a_{ij}=\frac{1-\Rea w_{ij}}{3+w_{ij}} .
+\]
+This follows by averaging the ratio on switching bit $i$.
+Here $d_{ij}\le33e$ implies $\Rea w_{ij}\ge7/8$,
+so $|1-a_{ij}|\le d_{ij}/7$. As $|a_{ij}|\le1$,
+telescoping gives $\Var G\le\sum_{i<j}d_{ij}/7\le5e$.
+
+Write $\gamma=\E G$. Since $V^2=F^2\overline G^2$,
+\[
+ \Var(V^2)\le\|V^2-\overline\gamma^2\|_2^2
+      \le(\sqrt e+2\sqrt{5e})^2\le30e .
+\]
+The phase $V$ has pair factors $\sigma_{ij}$ and singleton
+factors $v_i=z_i\prod_{j\ne i}\rho_{ij}$. Let
+$R=\prod_i(v_i\operatorname{sgn}(\Rea v_i))^{x_i}$,
+again taking the positive sign at zero. Then
+\[
+ |\E R|^8
+  =\prod_i\left(\frac{1+|\Rea v_i|}{2}\right)^4
+  \ge\prod_i(\Rea v_i)^2=|\E V^2|^2\ge1-30e .
+\]
+Since $(1-8e)^4\le1-30e$, this gives $\Var R\le8e$.
+Replacing $G$ by its mean in $\E F$, and then $R$ by its
+mean in $\E V$, costs at most
+$\sqrt{5e}+\sqrt{8e}\le\sqrt{26e}<1/12$ in total.
+Thus $V/R=(-1)^Q$ for a binary quadratic $Q$ with
+$|\E(-1)^Q|>1/4$.
+
+For the alternating matrix $A$ of its pair coefficients,
+$|\E(-1)^Q|^2\le2^{-\operatorname{rank} A}$, since the
+average of $(-1)^{Q(x+h)+Q(x)}$ over $x$ is zero if
+$Ah\ne0$. The rank is even, by splitting off nonsingular
+two-dimensional planes and passing to the orthogonal
+complement. Hence it is at most two. A sampled sign
+disagrees with $\sigma_{ij}$ with probability
+$(1-|\Rea z_{ij}|)/2\le d_{ij}/2$.
+The union bound proves the result.
+All factors and all sign tests can be taken rational on
+Gaussian rational inputs. The argument does not require
+independence of the sampled signs.
+\end{proof}

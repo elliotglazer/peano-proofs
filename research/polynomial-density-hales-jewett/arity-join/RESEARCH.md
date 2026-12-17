@@ -1,0 +1,14 @@
+# AJ. Guide to the conditional assembly
+
+See [PROJECT.md](PROJECT.md) for the target and [LEDGER.md](LEDGER.md) for active versions, source and build records. This directory preserves a particular stage of the extension with independent letters and supplements the separate original notes of its contributors. Its sole remaining mathematical hypothesis is Proposition 7.3, am:pair.
+
+The first assembly [AJ1](drafts/01/arity-pa.tex) retains the initial leaf separation wording. The [current source](drafts/02/arity-pa.tex) makes the single first-order scope explicit and incorporates the clarified trials and separation proofs. The current [PDF](drafts/02/arity-pa.pdf) has 77 pages. Both drafts concatenate proof text and are self-contained apart from the specified pair hypothesis. The [change record](FINDINGS.md) and [integration audit](checks/chain.md) identify the rechecked steps. The [manifest](SHA256SUMS) identifies the preserved files. Scripts are for assembly and inspection only.
+
+## How to resume
+
+1. The [earlier-prefix notes](../arity/RESEARCH.md) explain the choice of finite arithmetic lists of extreme laws, the ordinary density input, why a pair correlation insufficiently controls a whole chart, and the estimates used when changing all singleton projections at once. The [probability tables](../arithmetic/probability.tex) and [Ramsey arguments](../ramsey/RESEARCH.md) precede this in the assembly.
+2. The conditional estimates use the original [diagonal operator](../diagonal/RESEARCH.md), [matched tuples](../matches/RESEARCH.md), [unit lines](../unit-lines/ledger.md) and [leaf splitting](../leaves/PROJECT.md) developments. They are applied to the incident laws, first in their original form and then with a conditional probe bundle.
+3. The [common group construction](../common-group/development.md) and [verification](../common-group/checks.md) supply the return to the earlier extreme law by means of a finite group. The resulting contradiction proves Theorem 7.4 without am:pair. The application to density uses am:pair and earlier numerical induction.
+4. To remove the condition, a later edition must supply Proposition 7.3 on the forbidden-map families with the **same** singleton alphabet, allowed offsets, arbitrary earlier prefix dimension and simultaneous strict bounds for every separated pair in a specified template. A single pair chosen after fixing the marginal is insufficient. The pair proof will also require rechecking all applications of the arithmetic and prefix inputs to that proof.
+
+No Hexagon PDF, extraction or third-party text file is part of this handoff. Read the cited preprint only as the source of the methods reconstructed here. This directory contains the original integration and inspection files. The separate component notes and changes linked above supply their own mathematical developments.

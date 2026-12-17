@@ -1,0 +1,622 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.2in,textheight=9.08in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,colorlinks,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\begin{document}
+\title[Dependence on coefficient length]{Dependence on coefficient length in the odd zeta comparison}
+\date{17 December 2026}
+\begin{abstract}
+This research supplement to the proposed arithmetic proof
+for odd zeta values gives a polynomial bound on the number of
+bits of precision sufficient at fixed degree and fixed arity.
+Here precision refers to absolute error in a value, without
+a running-time assertion about computing the rational test.
+The argument uses a fixed graph of monomial lifts, one-variable jets and
+the exterior algebra calculation of the Peano project.
+All comparison parameters are specified also for variable
+degree and arity.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+We use the linked arguments \cite{PS,OZ}, denoted by PS and OZ.
+In particular the intermediate comparison results of PS and
+their scope as explained in the appendix to OZ are used below.
+Let $P_0$ be a nonzero integer polynomial in $k+1$ variables,
+$k\ge0$. Use
+\[
+ \begin{gathered}
+ J=\{3,5,\ldots,2k+1\},\quad a_n=(2^n-2)n!,\quad
+ a=4\prod_{n\in J}a_n^2,\quad L=\|P_0\|_1,\\
+ D=\max(1,\deg P_0),\qquad H_*= \max(100(2k+3)^2,2D),\\
+ H=\max\big(H_*,1+\lceil\log_2((4a)^D L^2)\rceil\big).
+ \end{gathered}
+\]
+One may also use any integer $D\ge\max(1,\deg P_0)$ throughout.
+Write $F_1(x)=2^x,\ F_{j+1}(x)=F_j^{[x]}(1)$ with brackets for
+iteration. Choose the scale by
+\begin{equation}\label{eq:scale}
+ \begin{split}
+ X&=\max(10F_2(6),H_*),\qquad C=F_9(X),\\
+ K&=2^{C\lceil\log_2(2H)\rceil},\qquad
+ B=2^{3K^2+1},\qquad M=2^{10K^2}.
+ \end{split}
+\end{equation}
+The polynomial list conventions and binary ceiling convention
+are those of OZ \S1.
+\begin{theorem}\label{thm:coeff}
+There is one proof in $\PA$ of the rational test
+\[
+  2^{3K^2}\left|P_0\left(
+    4\sum_{j=0}^{M-1}\frac{(-1)^j}{2j+1},
+       \left(\sum_{j=1}^M j^{-n}\right)_{n\in J}\right)\right|\ge1
+\]
+for all the stated inputs. In particular
+\[
+    |P_0(\pi,(\zeta(n))_{n\in J})|^{-1}< B
+                          \le 2^{4(4H)^{2C}} .
+\]
+\end{theorem}
+Thus at fixed $k,D$ the logarithm of the reciprocal
+is bounded by a polynomial in $1+\log_2 L$. For example,
+$H\le R(1+\log_2 L)$ with
+$R=4+H_*+D\lceil\log_2(4a)\rceil$.
+The exponent is uniform over all coefficient lists of that
+degree. The constants are very large. For small heights one
+can retain the original bound of OZ.
+
+\section{The fixed part of the construction}
+Take $\tau=2\pi i$ and $G_n=a_n\zeta(n)$.
+Use the integral normalization $P$ of OZ \S1, of degree at
+most $2D$ and coefficient sum at most $2^H$. Put
+\[
+ \begin{gathered}
+ d=(2k+1)H_*,\quad q_*=\dim V_d,\quad m=10^6d q_*,
+       \quad C_0=16,\quad\lambda=1/200,\\
+ \tau_0=\lambda/(10q_*^2),\quad r_0=\log K,\quad
+ w=\lfloor\tau_0\log_2 K\rfloor .
+ \end{gathered}
+\]
+Here $V_d$ is the monomial space in $T,Z_n$ of weights
+$1,n$ through weight $d$. Enumerate its monomials $M_i$
+with $1\le i\le q_*$. The transformation of OZ \S3 gives
+\begin{equation}\label{eq:Q}
+    Q=T^d P(T^{-1},(-Z_n/T^n)_n)=\sum_i b_i M_i,\qquad
+    e_*\rho(c)^{-1} Q=\tau^{-d}P(\tau,G)
+\end{equation}
+where $c=(\tau,G)$ and $e_*$ evaluates at $(1,0)$.
+Indeed $2D(2k+1)\le d$, so the powers are nonnegative,
+and all $b_i$ are signed integers of modulus at most $2^H$.
+At least one is nonzero. We seek
+\begin{equation}\label{eq:aim}
+                        |P(\tau,G)|\ge e^{-K^2}.
+\end{equation}
+
+Use the word tensor sum $\W$ of OZ \S3. In the de Rham frame
+let $w_i$ be the integral preimage of $M_i$ constructed there
+using $X_0$ and the empty word. These preimages are in distinct
+summands. Let $U_0=\mathbf1^{q_*}$ be a separate block of
+units with basis $\mathbf e_i$. Generate on $\W\oplus U_0$
+the active flag full through $-d$, equal to
+\begin{equation}\label{eq:graph}
+      \{(J_0 u,u):u\in\C^{q_*}\},\qquad J_0\mathbf e_i=w_i
+\end{equation}
+from $1-d$ through $m-d$, and zero above. Its reference
+flag is length on the words and the zero-index flag on the
+units. To obtain it, apply the line construction of OZ \S5
+to each $(w_i,\mathbf e_i)$ and take stepwise sums. The extra
+units are augmentations of equal-ended words of length $m$.
+Thus the rigid words still have length strictly greater than
+the loss $m-1$. Use the same augmentation test with the common
+unit, ensuring the same scalar on both components of each
+line. The lower and upper truncations of the flag are the
+ones in OZ. All this uses matrices independent of the $b_i$.
+
+We will restrict $u_i$ to $b_i f$ with $f$ one free unit
+coordinate. This must hold on the active upper steps only.
+The use of separate units permits the reference calculation
+to leave $\W$ untouched. Imposing these equations on an
+integral lattice by entries $b_i$ would generally exceed
+the allowed norms. We instead realize the restrictions
+by the two constructions below. All active indices are
+written before clearing a common inverse Tate power.
+
+
+\section{One exponent and the binary graph}
+
+\begin{lemma}\label{lem:power}
+For an integer $p$ realize the flag on two units full
+through $-d$ and equal to
+\[
+                  u'=2^p u
+\]
+from $1-d$ through $m-d$, zero above. Its reference is
+full through zero and zero above. The moving template
+is independent of $p$. Its single varying endpoint has
+height $|p|\log2$. On the central lattices the varying
+map has entries bounded by $1+|p|$, and in active
+coordinates the additional logarithmic frame bounds are
+at most
+\[
+                [100(m+2)]^{100(m+2)}(1+|p|).
+\]
+For dormant coordinates the additional norms and inverse
+norms are bounded by a fixed power of $10(m+2)(1+|p|)$
+before the prescribed length scaling.
+\end{lemma}
+
+\begin{proof}
+Specialize the second row of PS \S16.7 to no $S$ variables.
+Use the paths to $2$ and to $y$ on the multiplicative group
+with a common loop, kept as separate path symbols even for
+coincident ends. For $0\le j<m$ use an independent copy
+$w'_j$ of that system. In the de Rham frame let $\Lambda$
+be its bottom coordinate. Use the jet kernels of
+\[
+              u'-yu+\sum_{j=0}^{m-1} y^j\Lambda(w'_j)
+\]
+for jets of order $<l$ at steps $1\le l\le m$. The row
+is algebraic, has full jet rank from the loop columns,
+and gives a transverse flag by differentiating the equations
+through order $l-2$ as in PS. Here $y$ varies on the
+one-dimensional torus. PS \S10 generates this flag from
+moving words, with full step at zero. Shift the active
+indices by $-d$ using the split paths of PS \S10.3.
+This does not shift the reference on the unit object
+used for an active shift. We clear all inverse Tate
+powers together at the end.
+
+Evaluate at $y_0=2^p$. Use the positive real paths. In each
+copy restrict to the line with path coefficients $1,-p$
+on $y,2$ and loop coefficient zero. This line is primitive,
+and it is an arithmetic instruction at every width.
+The integral of the two absolute forms along a positive
+path is at most $2|p|\log 2$ for $y_0=2^p$ and auxiliary
+puncture $-1$, by $1/(1+x)\le1/x$ on $x>0$.
+For compatible positive lifts $y_0^{1/2^j}$ and $2^{1/2^j}$
+the quotient of the first by the $p$th power of the second
+is one. The equality persists under every embedding.
+Thus the loop corrections of the two lifted paths cancel
+in that combination. This is exactly the relation of
+PS \S16.7. It works also for negative $p$ and $p=0$.
+At the center the log row vanishes on it. Locally the
+row on its flat continuation is $z=\log(y/y_0)$.
+The jet rings through order $<l$ can be written
+$\C[z]/(z^l)$. The $y^jz$ span $(z)$ there, since
+$y-y_0$ and $z$ are local parameters and $l\le m$.
+Hence projection to $u,u'$ gives just the stated upper
+step. At the full step the projection is full.
+The relation lines have reference index zero, and the
+unit projection has the original reference and gauge.
+
+We recall the conditioning explicitly. The changes between
+the $y^j$ basis, powers of $y-y_0$ and powers of $z$ use
+binomial expansions, $\log(1+(y-y_0)/y_0)$ and $y_0e^z$,
+truncated below $m$. In each direction the log norm is
+bounded by $100(m+2)^4(1+|p|)$, since the translation
+uses at most $m$ factors of size $2^{|p|}$ and the
+truncated exponential and logarithm have coefficient sum
+at most $m+2$ before rescaling. In these variables the
+restricted row reads
+\[
+       u'-2^p u+z\left(h'-2^p u
+                      \sum_{j=0}^{m-1}z^j/(j+1)!\right),
+\]
+where $h'$ is the polynomial on the relation coefficients.
+Solve the constant part by $u'$ and the rest by a shift
+of coefficients in $h'$. With both unit coordinates zero
+the image is $(z)$ and the same shift is a right inverse
+there. This gives the claimed log bound for simultaneous
+frames by the kernel and projection criterion of PS
+\S16.8. In detail, to lift a vector of the projected kernel
+first lift it orthogonally, then cancel its row by the right
+inverse on the discarded subspace. Do so on orthogonal
+layers. The norm and inverse norm of this shear are bounded
+by one plus the sum of the layer bounds. Use the same
+argument for restriction with the subspace and ambient
+row. For the reference calculation subtract the logarithm
+divided by $\tau$ times the loop from each path. The
+relation keeps coefficients $1,-p$ in this basis. These
+basis changes and the unimodular relation shear and their
+inverses cost, for example, $(10(m+2)(1+|p|))^{10}$
+before scaling. In the scaled path basis the loop has
+smaller norm. All arithmetic widths therefore use the
+original unit lattices.
+\end{proof}
+
+\paragraph{Subset representation.}
+Write $b_i=\sum_{j\in B_i}\epsilon_j 2^{e_j}$
+with disjoint signed binary lists, $\epsilon_j=\pm1$,
+$0\le e_j\le H$. Let $b_*=\sum_i|B_i|\le q_*(H+1)$
+and take $N=2^{b_*}$ simultaneous copies. This $N$
+is the multiplicity of PS \S15. The finite root level in
+OZ \S2 is a different parameter.
+On the subset basis of these $N$ copies use
+\[
+     \mathcal D_{SS}=2^{p_S},\qquad p_S=\sum_{j\in S}e_j,
+       \qquad 0\le p_S\le b_*H
+\]
+for a diagonal operator, denoted here by $\mathcal D$
+to distinguish it from the degree.
+Write $L_i$ for the sum of exterior creations in $B_i$
+and $C_i$ for the sum of the corresponding contractions
+weighted by $\epsilon_j$. Each insertion or deletion of $j$
+uses the sign $(-1)^{\#\{a\in S:a<j\}}$ and gives zero
+on an inapplicable input. Every such partial permutation
+has norm at most one. The two orders of an insertion
+and deletion at different positions cancel, and at
+the same position give complementary projections.
+An insertion of $j$ is multiplied by $2^{e_j}$ on
+conjugation by $\mathcal D$. Consequently
+\begin{equation}\label{eq:subset}
+     C_i\mathcal D L_i\mathcal D^{-1}
+        +\mathcal D L_i\mathcal D^{-1}C_i=b_i\,\id_N .
+\end{equation}
+
+Use a free unit array $f$ on the $N$ copies, full through
+active index $m-d$. For each $i$ form the four outputs
+\[
+    A_i=\mathcal D^{-1}f,\quad B'_i=\mathcal D L_i A_i,
+    \quad C'_i=\mathcal D^{-1} C_i f,\quad
+               D'_i=\mathcal D L_i C'_i .
+\]
+Use separate unit inputs and outputs of Lemma~\ref{lem:power}
+for these four operations. The displayed equalities are
+active equations. On lattices impose only that the four
+input arrays are $f,L_i A_i,C_i f,L_i C'_i$, respectively,
+and that the units in \eqref{eq:graph} equal
+$u_i=C_i B'_i+D'_i$. Keep all four independent output
+arrays when taking this graph. It is an integral split
+graph with input coefficients of norms bounded by
+$10(q_*+1)(b_*+1)$, by adding the block norms.
+In particular the graph and its inverse change to
+coordinate position are integral shears. We use
+$\mathcal D$ and $\mathcal D^{-1}$ solely in the active
+equations. The first diagonal is integral, but its norm
+could be too large for a lattice operation.
+
+On every high step the equations thus reduce to $u_i=b_i f$.
+After projection to $\W^N$ the result is the $N$-fold copy
+of the line $\C\widetilde Q$, with
+$\widetilde Q=\sum_i b_i w_i$. At the full step all flags
+except possibly the free slots are full, and the free slots
+are full there too. The projection is onto all of $\W^N$.
+All steps above $m-d$ vanish. As the graph on the units is
+independent of the word coordinates, the reference calculation
+and the projected lattice and gauge on $\W^N$ are precisely
+their originals. In particular this projection causes no
+varying index loss. Applying the homogeneous subquotient
+of OZ \S3 leaves $N$ copies of the actual lattice $\Lambda'$
+and the active line of OZ \S5, full through zero with line
+through $m$ after the common twists are suppressed.
+
+
+\paragraph{Conditioning on all copies.}
+No determinant on $N$ copies is needed. In the graph
+coordinates the four upper equations have residuals
+\[
+ \begin{split}
+ A_i-\mathcal D^{-1} f,\quad
+ B'_i-\mathcal D L_i A_i,\quad
+ C'_i-\mathcal D^{-1} C_i f,\quad
+ D'_i-\mathcal D L_i C'_i .
+ \end{split}
+\]
+Given residuals and $f$, solve in that order. The resulting
+$u_i$ are $b_i f$ plus known linear functions of the residuals,
+by \eqref{eq:subset}. Thus the remaining residual $w-J_0 u$
+in \eqref{eq:graph}, after adding those known functions
+multiplied by $J_0$, is $w-\widetilde Q f$. Here $w$ denotes
+the word tuple locally. This last equation has a right inverse
+using $w$. With $w$ set to zero it has a right inverse on
+its image of norm at most one in the de Rham frame, since
+the $w_i$ are distinct basis vectors and $b$ is nonzero
+integral. The calculation includes the case of empty $B_i$.
+At other steps the equations are vacuous or a full zero
+constraint. By the criterion in Lemma~\ref{lem:power}
+these are the required simultaneous frames at the restriction
+and projection. A conjugate frame has identical bounds.
+For the final homogeneous subquotient use one-copy bases
+in the active flag as in OZ \S5. The line lift lies in the
+subspace, has nonzero image, and has integral coordinates
+of modulus at most $2^H$. The inverse minor estimate there
+uses at most the one-copy rank times $H$ as extra log cost.
+
+More explicitly, let $s$ bound all fixed sizes including
+$m,q_*$ and one-copy ranks, with $s\ge2^{32}$. Before
+passing back through the fixed word comparisons, all the
+additional log bounds for active frames and their inverses
+fit
+\begin{equation}\label{eq:frames}
+                  (100s)^{1000s^2}(1+H)^4 .
+\end{equation}
+Indeed the two eliminations in each four-variable system
+use operators of norm at most $(1+b_*)2^{b_*H}$ and
+at most two successive multipliers of this size. The
+correction for $J_0u$ takes one more sum of $2q_*$
+terms. The simultaneous-frame construction adds products
+of the row and inverse bounds, summed over at most $2m+2$
+layers. The graph coordinate shears are bounded by
+$1+10(q_*+1)(b_*+1)$ in both directions. Even $100$
+such products including the estimate in the lemma and
+the one-copy cofactor bound fit \eqref{eq:frames}.
+For dormant frames the varying factors in the norms
+themselves can be bounded by
+$(100s(1+H))^{1000s^2}$, by the unit graph shears,
+the relation shears in the lemma, and orthogonal sums.
+The $b_i$ never occur in this dormant bound as entries.
+
+\section{Precision and application of the comparison}
+We give the parameters needed to repeat OZ \S\S5--6.
+In particular this explains which lists may grow with
+$H$ in the application of PS. Set
+\[
+  b=2^{2^{32}},\qquad b_3=b^{32},\qquad
+            \U=F_8^{[b_3]}(X).
+\]
+The only properties of $C$ used in the following calculation
+are that the fixed sizes and precision requirements can be
+enclosed in $\U$ and
+\begin{equation}\label{eq:slack}
+            C>4\cdot 2^{2^\U}.
+\end{equation}
+For \eqref{eq:scale} the latter follows as in OZ \S6 by
+using the first $\lfloor X/2\rfloor$ iterations of $F_8$
+to reach $X$ and retaining $b_3+4$ more. In particular
+\begin{equation}\label{eq:sub}
+ r_0>2^{2^\U},\qquad
+ (100\U(1+H)(1+r_0))^{\U^{10}}
+                           < K^{1/\U^{10}} .
+\end{equation}
+To see the second inequality, use
+$\log(1+H)\le r_0/C$ and
+$\log(1+r_0)\le 2\sqrt{r_0}$.
+The spare powers here allow summing subpower log losses
+and charging index losses on all the required grades.
+
+\paragraph{Fixed sizes.}
+Use OZ \S6 with $H_*$ for the degree parameter, omitting
+the coefficients of $Q$ from its raw data. The changes
+are $q_*$ fixed line requests with unit augmentations,
+the free scalar flag, and the one-variable jet template.
+Use the whole tower calculation of PS \S18 for this last
+template, including the possible exceptional loci.
+The raw array of the second row of PS \S16.7 now uses
+only monomials $1,\ldots,y^{m-1}$ and the coefficients
+$1,-y$, with logarithmic connection $dy/y$ and
+a shared loop. The rank on the multiplicative system with two path
+symbols and their common loop is $3m+2$ including
+the two units, before expanding into full word templates.
+The variable central endpoints are positive rational,
+and the deleted point can be $-1$. The case $y=1$
+is the split path at the center. The nonzero
+coefficient of $z(s)-1$ in the depth list is then used
+only if the endpoint moves. Even at a point exceptional
+for the generic presentation, form the jet flag in the
+torus variable first, then generate its specialized
+steps on the point chart. In particular coincidence
+with a fixed endpoint never deletes the derivatives
+from the row. These choices, the shifts
+by $-d$ and the full unit flags fit the raw allowance
+$2^{2^{x^{100}}}$ of PS \S18 at $x=F_8(X)$, after
+the preliminary enlargement in OZ \S6. This is also
+sufficient for the fixed indices and moment matrices of
+that section, which are unchanged.
+
+For one point in the torus template, use the actual
+presentation from its chart. There are only the fixed
+chart types counted by PS \S18. A choice among them
+on rational points involves no extension of the initial
+number field. All fixed constants and graph indices
+are chosen before the common inverse Tate power is cleared.
+Apply the word, band, slope, scalar and flag calculations
+of OZ \S6 to the resulting list of types. For the height
+of a call use the varying argument separately, as required
+in PS \S\S15,18.3--18.4. In particular in \S18.3 it is the
+multiplier of $1+h(\mathrm{call})$ which enters the
+fixed size. The constant lattice maps of the templates
+are those in PS \S15, homogeneous on de Rham lengths.
+The instructions involving $p_S$ and $L_i,C_i$ occur
+only in the final central residue. There are four blocks
+of diagonal operations per coefficient, the unit and
+word graph, and the projection and homogeneous quotient.
+To allow for this extra list one may double the seven
+groups in the last count of OZ \S6 and give each group
+twice as many blocks and twice as many calls to prior
+estimates. Even $1000 b^2 b^{16}+100<b_3$ applications
+of $F_8$ suffice, by the same count, including both passes.
+Here the new template has the full word allowance of
+PS, and the $q_*$ simultaneous requests, each obtained
+by the same construction, are already counted in the
+chart lists and sum diagrams. One may add $q_*$ to the
+rank bounds before expanding those diagrams.
+
+In counting the comparison of PS \S\S14--15 we use
+normalized rank and log order divided by $N$ and $Nr_0$,
+respectively. There are at most $4q_*N$ diagonal calls
+counted with repetition. A single block is a direct
+sum over the $N$ subsets. It uses one uniform condition
+bound on the power jets and one simultaneous integer
+shear for each graph layer. Decomposing it by fixed
+chart type changes the number of blocks only by the
+chart count. This is exactly the unrestricted-copy
+convention used in PS \S16.8. It is essential that
+no matrix in \eqref{eq:subset} is being evaluated by
+an arithmetic circuit of separate shears for each of
+its $b_*$ letters. The integral graph is imposed as one
+subgroup, and has an adapted basis by the indicated
+single shear. Thus the norm bound involves $b_*$,
+while the number of operations in the comparison and
+the normalized rank do not. The individual simultaneous
+inverse bounds were proved without any loss depending
+on the ambient rank $Nq_*$. The same holds for the
+index calculation on the final lattice, by block sums.
+
+
+\paragraph{Variable costs.}
+At most $2b_*H+1$ distinct endpoints $2^p$ are used.
+Include the fixed calls also. The sum
+\[
+     1+r_0+\sum_{\text{distinct calls }a'}
+                             (1+r_0+h(a'))
+\]
+is bounded by $\U^3(1+H)^5(1+r_0)$, since
+$|p|\le b_*H$ and $h(2^p)=|p|\log 2$.
+By \eqref{eq:sub} this and the slope multipliers fit
+the packet allowance $\delta K^{1-8\lambda}$ with
+$\delta\ge K^{-\lambda/5}$ from OZ \S6.
+The high covering fields include the chosen roots and
+all their conjugates, with every lift of the loop packets.
+The instructions of Lemma~\ref{lem:power} introduce no
+restriction on the packets. The initial constants still
+fit the degree bound of OZ \S4.
+
+The depth sums of PS \S18.3 at the ordinary endpoints
+are bounded by the same expression times a fixed multiplier,
+so depths below $K^{1-4\lambda}$ suffice. The loop and
+positive path markings have bounded-angle logarithms.
+The common-frame estimate of PS \S15 on the sampling
+circle uses the central depth and the orders of the
+analytic pivots, which are fixed by the template.
+The new active cost \eqref{eq:frames} is charged only
+after specialization. Even adding the polynomial gauge
+change to that log cost leaves it below $K^{1-3\lambda}$
+by \eqref{eq:sub}, within the allowance for all
+$\beta\in[1-7\lambda/4,1-5\lambda/4]$. The extra norms
+in the dormant calculation and in the unimodular
+lattice shears are subpower by \eqref{eq:sub}.
+In particular they meet the $K^{1/u}$ requirements
+for every $u\le\U$, including after the bounded sums
+used in the flag estimates. One can take an extra
+gauge exponent one on each of these blocks in choosing
+the bands. On the actual output the gauge is unchanged.
+There is no sum of Smith losses over the subsets.
+The varying relation and unit graph have integral
+adapted bases as proved above. For the fixed blocks the
+Smith loss is the maximum over copies and the sum
+along a chain, as in PS \S18.4.
+
+In the slope estimate the distinct-call sum has already
+been allowed, and convolution over repeated products uses
+the common maximum slope and a unit addition at infinity
+as in PS \S18.4. The expression bounds count the prescribed
+types and normalized multiplicities. The number of sets
+$S$ is never a multiplier of the normalized errors.
+Thus the fixed-data offsets, the nets and the success
+indices of PS \S14.8 are chosen in their original order,
+without putting an upper bound on those indices into
+\eqref{eq:slack}. The local precision requests $y,Y$,
+the common finer comparison at $W^{16}$ in the notation
+of OZ \S6, and the lower bound on the number of midpoints
+are among the fixed requirements counted above. Both
+$r_0\ge 2^{2^{m'}}$ and $m'\le r_0^{1/4}$ for the
+chosen number $m'$ follow from \eqref{eq:sub}.
+
+\paragraph{Contradiction.}
+Apply the comparison of OZ \S5 with these changes.
+This is allowed by its proof and the multiplicity form
+of PS \S\S14--15. In particular the inputs before the
+specializing disk are the old word graphs with the
+additional fixed requests above. The later arithmetic
+instructions form one subquotient by preimages on the
+successive quotients. They are fixed before selecting
+the embeddings. The scalar tests use the same rows as
+in OZ \S4 on every copy with cold targets, on the same
+grades. The marked-coordinate identity of OZ \S5 on
+the actual image lattice holds on every summand. The
+scalar size is still bounded above by
+$2B_0+4C_0d$ after division by $N$.
+
+For detail on this last inequality, suppose \eqref{eq:aim}
+fails. The active line on each copy has generator
+$v=\rho(c)^{-1}Q$, with $|e_*v|\le e^{-K^2}$
+by \eqref{eq:Q}. The lower bound on $\|v\|$ in OZ
+uses only $\|Q\|\ge1$ and the fixed bound on $\rho(c)$.
+Replace $v$ by $v-(e_*v)1$ in estimating the target,
+leaving all arithmetic instructions unchanged. The
+distance between step projections on the orthogonal sum
+is the maximum of the one-copy distances. It is below
+$e^{-K^2/2}$, within the required stability allowance.
+Thus $e_*$ carries the perturbed line to zero. The
+reference indices, scalar gauge $K^{-C_0d}$ and active
+target index zero are precisely those of OZ. The joint
+kernel and index losses before division by $N$ are
+$N$ times those in OZ, including the kernel of reading
+ambient coordinates modulo the grade width on the
+actual output lattice.
+
+It follows from the same grade and size inequalities
+as in OZ \S\S5--6, with $\eta\ge\lambda$, that
+\[
+                   2\lambda m\le4C_0d q_*+2.
+\]
+The common volume $2B_0 q_*$ cancels. In the source the
+additional nonnegative term is twice $\eta$ times the
+sum of the exponents of $T$ in the monomial basis,
+and the total error and index allowance is less than
+two. This contradicts the specified $m$ and proves
+\eqref{eq:aim}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:coeff}]
+Use the arithmetic expansion of an arbitrary model
+of $\PA$ by sets definable with number parameters.
+The argument has the table interpretation of PS \S2
+and OZ \S7. In particular the $b_*$ positions, the
+$2^{b_*}$ copies, the diagonal exponents and the
+arithmetic subgroups are a finite coded list. All
+subset identities are ordinary finite matrix identities
+uniform in the two input lengths. No dependence on
+the copies is added to the number of stages of
+definable comprehension. The jet and rank assertions
+at the new calls use the very same construction and
+charts of PS \S\S10,16.7--16.8,18. All size calculations
+are uniform inequalities in the arithmetic.
+
+By the normalization and \eqref{eq:aim},
+\[
+  |P_0(\pi,(\zeta(n))_n)|>2^{-2K^2-H}\ge4\cdot2^{-3K^2},
+\]
+since $a^D|P_0(-\pi,(\zeta(n))_n)|\le (4a)^D L\le 2^H$
+and $K^2\ge H+2$. As in OZ \S7 the alternating integral
+and decreasing series give coordinate errors at most
+$4/(2M+1)$ and $M^{1-n}/(n-1)$. All coordinates have
+modulus at most four. Telescoping gives polynomial
+error at most $LD4^D/M\le 2^{2H}/M<2^{-3K^2-1}$.
+This proves the rational test and its stated consequence,
+using $K\le(4H)^C$. The entries of the test are primitive
+recursive, including the products and rational denominators,
+by iteration at fixed levels. Since the numerical test
+holds in every number model, first-order completeness
+externally gives the single $\PA$ proof.
+\end{proof}
+
+\begin{thebibliography}{OZ}
+\raggedright
+\bibitem[PS]{PS}
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.23.0/schanuel.tex}{\emph{Primitive Recursive Schanuel in Peano arithmetic}},
+Peano proofs, release 1.23.0,
+\texttt{61c65a27139ab76a55582056ee75f876c21ca669}.
+\bibitem[OZ]{OZ}
+\emph{Algebraic independence of the odd zeta values and
+{\normalsize$\pi$} in Peano arithmetic}, linked research manuscript,
+draft OZ5, 17 December 2026, SHA-256
+\texttt{53ffa67103b5341fdd4283236723551f2eb6884b77a80d92a371863e3ae672a7}.
+\end{thebibliography}
+\end{document}
+

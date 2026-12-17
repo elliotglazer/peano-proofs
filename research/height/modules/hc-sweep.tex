@@ -1,0 +1,628 @@
+\section{The row estimate and the choice of a level}\label{hc:sweepsec}
+
+Our goal here is a uniform upper estimate for many different
+orders of the taps, and a two-sided estimate for changing all
+their depths together. The proof follows \cite[\S7.5]{H}.
+We first allow a polylogarithmic error per row per unit of
+depth. Products then give a choice of level with vanishing
+error for the desired increments. At the next step we shall
+also need to keep track of savings on different orders of
+jets, including when their heights do not agree.
+
+\subsection{Tests on words}
+
+Let $\mathcal A$ be the alphabet of the $2n$ packets
+labelled $X,Z$ in Definition~\ref{hc:system}. Permit a fixed
+number of additional unmarked main or reserve letters and
+distinct copies of letters. Copies have identical instructions.
+Use $\mathcal Z$ for the subset of reserve letters.
+Write $s(\lambda)=i$ for $x_i$ and its copies and
+$s(\lambda)=0$ for every other letter. For $p=1,\ldots,G$
+take nonempty subsets $\mathcal L_p\subseteq\mathcal A$.
+Use independent packets indexed by words
+$\nu\in\prod_p\mathcal L_p$ with residual widths
+\[
+        w_\nu=W_0-D_0\#\{p:\nu_p\in\mathcal Z\}.
+\]
+At stage $g_0$, $0\le g_0\le G$, build the markers at levels
+$1,\ldots,g_0$ of Lemma~\ref{hc:period}. At level $p$ use
+one common candidate and take the symbol $s(\nu_p)$ in packet
+$\nu$. Even positions not yet built have already entered the
+definition of $w_\nu$. Use common construction data on packets
+with identical instructions and width.
+
+Take the prior of all markers and prefix taps through $T_P$,
+$1\le L\le 2L_*$. At each batch coordinate apply to the
+outputs the same matrix
+\[
+     M_\otimes=\bigotimes_{p=1}^G M_p,\qquad
+     M_p\in\GL_{\#\mathcal L_p}(\OO).
+\]
+Columns at $p$ are labelled by $\mathcal L_p$. Allow ordered
+rows with entries bounded in absolute value by $\exp(G^4)$
+at every embedding. The literal tap on row $j=(j_p)_p$
+has depth
+\begin{equation}\label{hc:depth}
+  d_j=D'+\sum_p h_{p,j_p},\qquad D/2\le D'\le 2D,\qquad
+  h_*\ge h_{p,1}\ge\cdots\ge h_{p,\#\mathcal L_p}\ge0 .
+\end{equation}
+Use $M_p=1$ (the identity) and zero increments when $p>g_0$.
+The data except for the prefix modulus are independent of $L$.
+
+Write $N_{\rm w}=\prod_p\#\mathcal L_p$. With $\mathcal T_d$
+consisting of prefixes and row taps, and $\mathcal M$ denoting
+the markers, put
+\[
+     f(d)=c(\mathcal M,\mathcal T_d)-eT_P\log P_L .
+\]
+This is the zero-scale cost above backgrounds minus prior
+capacities in packet normalization, division by
+$N_{\rm w}b\omega_0$. We shall also use $f$ at arbitrary
+depths in $[0,T_P]$. It is nondecreasing in each depth by
+supply, and convex by the convexity for finite taps in a
+fixed context (\S\ref{hp:transport}).
+At a common depth the rows and original outputs supply one
+another by invertibility. Lemma~\ref{hc:full} and independence
+then give
+\begin{equation}\label{hc:uniform}
+       f(t\mathbf 1)=te(\havg_\nu w_\nu-\log P_L)
+                            +\text{negligible}.
+\end{equation}
+
+At position $p$ define a diagonal matrix $S_p$ with entries
+\[
+ (S_p)_{\lambda\lambda}=
+ \begin{cases}
+ \exp(-D_0)&\lambda\in\mathcal Z,\\
+ \exp(B_i/e)&p\le g_0,\ s(\lambda)=i>0,\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+Let $F_{p,l}$ be the span over $E$ of the first $l$ rows
+of $M_p$, starting at $F_{p,0}=0$. At a built position use
+the subspaces of letter selectors
+\[
+    U_{p,a}=\big\langle e_\lambda:\ s(\lambda)>0,\
+                         q_{s(\lambda)}(g,u)\ge a\big\rangle_E
+                      \quad (1\le a\le m).
+\]
+Use the zero space at all unbuilt positions. Put
+\begin{equation}\label{hc:J}
+ J_{p,l}=\int\sum_{a=1}^m
+ \big(\dim(F_{p,l}\cap U_{p,a})-\dim(F_{p,l-1}\cap U_{p,a})\big)\,dB.
+\end{equation}
+At a slot the increment in dimension equals one precisely
+when some row of $U_{p,a}$ ends at $l$ in the ordered row
+basis. Call this a pivot at $l$. The layers yielding a pivot
+for $l$ form an initial segment by nesting.
+
+Use $\gamma$ from~\eqref{hc:predictor}. Our prediction is
+\begin{equation}\label{hc:rowpredict}
+ a_j=e(W_0-\log P_L)+
+        \sum_p\big(\gamma_{j_p}(M_p,S_p)-J_{p,j_p}\big),
+ \qquad F(d)=\havg_j d_j a_j .
+\end{equation}
+By the Gram--Schmidt determinant formula and the unit determinant
+norm, the sum over $l$ of $\gamma_l(M_p,S_p)$ is $e\log\det S_p$.
+On each layer the dimension differences sum to $\dim U_{p,a}$.
+Thus a built occurrence of $x_i$ or one of its copies
+contributes $B_i$ to each sum, and
+\begin{equation}\label{hc:rowsum}
+       \sum_l\big(\gamma_l(M_p,S_p)-J_{p,l}\big)
+               =-eD_0\,\#(\mathcal L_p\cap\mathcal Z).
+\end{equation}
+Thus $F(t\mathbf 1)$ is exactly the main term
+in~\eqref{hc:uniform}. The log of each orthogonal residual
+length at one embedding is at most $O(G^4)$ by the entry
+bound. Summing over all rows and embeddings in that factor
+gives $O(1+D_0)$ in absolute value, so each log is also
+bounded below by $-O(G^4)$ as the factor dimension and $e$
+are fixed. Hence
+$a_j=e(W_0-\log P_L)+O(G^5)$.
+
+\subsection{Raising the taps successively}
+
+Fix $v_*$ over the split prime $p_*$ of Lemma~\ref{hc:period}.
+Work in any positive-scale system there, with $\kappa>0$.
+For each fixed test $T$ consisting of markers and taps we have
+in reported costs
+\begin{equation}\label{hc:limit}
+       0\le C(T)-\overline W_{v_*}(T)\le O_G(\kappa),
+\end{equation}
+where the bar includes the prescribed means. In fact use
+Theorem~\ref{hp:PF} with this single place of weight $1/e$ and
+mode M of~\eqref{hp:M} on each window. Each window has constant top on its
+full sector and integral arguments, and its archimedean charge
+at fixed actual frequencies is $O_G(\kappa)$ by the reciprocal
+frequency factor. The estimate is unchanged in reported
+units by common dilation. Background taps have equal values
+and can be subtracted. The constant can depend on the test.
+We shall remove any system-dependent readings before taking
+these means and sending $\kappa$ to zero at fixed $G$.
+
+For the above matrices allow arbitrary start and target depths
+$0\le d_j\le d'_j\le T_P$. Raise the taps successively in
+order of decreasing target depth, requiring an order that
+extends the product order on the indices. We use such an
+order only when it exists. Call this operation a sweep.
+When raising row $j$ by $\Delta_j=d'_j-d_j$, every earlier
+row is available to $d'_j$.
+
+\paragraph{Supply from the prior and earlier rows.}
+For jets divide all nominal output frequencies by $\kappa$.
+This translates log frequencies equally, preserving $dB$.
+Use the common precision of Lemma~\ref{hc:supply}, enlarging it
+to satisfy~\eqref{hj:bound} for all the energies in the
+comparison. These choices may depend on $\kappa$.
+Write $\Lambda$ for the sum of the nominal log lengths of
+the fillers at built levels, counted once per packet.
+All fillers supply order-one jets on every coordinate of
+every row through $T_M/3^d\ge T_P$ by Lemma~\ref{hc:supply}
+and linearity.
+
+At a pivot $j_p$ on layer $a$ of a pattern slot, row
+$R_{j_p}$ of $M_p$ belongs to
+$U_{p,a}+\langle R_l:l<j_p\rangle_E$. Choose a basis from
+the selectors and earlier rows and solve on a nonsingular
+minor. Its determinant has absolute norm at most
+$\exp(O(G^4))<p_*$, so is invertible modulo every power of
+$p_*$, including after automorphisms. Clear this denominator
+and tensor the relation with the chosen rows in all other
+factors. Each term from a selector uses words with that
+letter, hence has the order-$a$ jet by Lemma~\ref{hc:supply}
+at the candidate used there. Terms from earlier rows are
+already tapped through $d'_j$. By parts (i) and (ii) of
+Theorem~\ref{hj:jets}, including the inverse of the cleared
+denominator, this supplies the jet on row $j$ through
+$d'_j$. At a slot use the largest pivot layer, so the
+integrated order at position $p$ equals $J_{p,j_p}$.
+
+\paragraph{Savings from further readings.}
+We may include in the starting context additional bounded
+readings on the original variables, chosen in the individual
+system. For row $j$ use a finite sum $E_j$ of contributions
+of the following kinds. Require supply on every batch coordinate
+just before raising this row and allow an individual
+$0\le\delta\le\Delta_j$ in each contribution.
+\begin{itemize}
+\item A jet of index $g$, order $a\in\{1,\ldots,m\}$ and top
+$d_j+\delta$ on a band within a nominal candidate pattern
+saves $\delta$ times the log length. Use only slots disjoint
+from the filler and pivot slots counted on this row.
+Count the contribution on layer $a$ alone, at most once
+per slot and layer, subdividing if necessary. The candidate
+need not have been built.
+\item A tap to $d_j+\delta$ on reduction at one place above a
+completely split prime $Q\notin\mathcal P\cup\{p_*\}$ saves
+$\delta\log Q$. Count each place at most once. For one row
+require the product of the distinct such primes to have
+logarithm at most $G^6$.
+\end{itemize}
+Use floor $d_j$ for jets. Joining with the starting tap
+raises any lower floor to $d_j$ by Theorem~\ref{hj:jets}(i).
+
+\begin{lemma}[Sweep]\label{hc:sweep}
+In packet normalization the positive-scale cost of this sweep
+over the indicated starting context is at most
+\begin{equation}\label{hc:sweepbound}
+                \havg_j\big(\Delta_j(a_j+R_G)-E_j\big)
+\end{equation}
+where $0\le R_G=O((\log G)^c)$ for a fixed $c$, uniformly
+over the above choices, systems and scales. Without additional
+readings and with $E_j=0$, the same expression bounds the
+zero-scale difference $f(d')-f(d)$.
+\end{lemma}
+
+\begin{proof}
+Fix a coordinate $U\in\OO$ of the current row $j$ and divide
+costs by $\omega_0$ for that coordinate. Let $C_U$ be the
+cost of raising it over the context, which can already contain
+raised taps on some other coordinates of this same row.
+
+\paragraph{A fresh factor.}
+Take $z$ on an independent factor, of output type with just
+a tap at $d_j$, uniform on representatives for
+\[
+      \OO/\big(p_*^m\prod_Q Q\big)\OO
+\]
+using the distinct auxiliary primes of this row. Reduce
+basis coefficients into the interval from zero to the
+rational modulus, so all log-plus bounds are $O(G^6)$.
+Let $C_+$ be the additional cost of tapping $U+P_Lz$
+through $d'_j$. This sum tap supplies all the counted readings
+on $z$, including those for fillers and pivots. Indeed
+subtract the reading on $U$ to obtain that on $P_L z$,
+then use the local inverse of $P_L$ at every place in question.
+For jets this uses the scalar rule at the chosen common
+precision, with the tap at $d_j$ on $z$ already present.
+
+First attach this list to $z$ and then take the sum tap.
+The total cost is unchanged by supply, and after attaching
+just the list the two contexts are still independent.
+The remaining cost of the sum tap is at least $C_U$ by
+decoupling (proof of Proposition~\ref{hp:defect}). Use a
+finite quotient distinguishing all values of $U$ and the sum.
+The tap of $P_L z$ needed at the starting floor is available.
+By Chinese remaindering, $z$ is a product of independent
+residues, all with tap at $d_j$. At $p_*$ there is one tile
+of $m$ digits for each $g^{-1}v_*$ by complete splitting.
+For each such tile the union of the counted bands is simple
+modulo $\log p_*$ by Lemma~\ref{hc:period}. Here and for
+repeated readings on a band we use the common lift obtained
+from $z$ itself at the chosen precision. This lift can depend
+on all the residues and can be to precision much greater
+than $m$. Theorem~\ref{hj:jets}(vi) applies without an
+energy restriction beyond~\eqref{hj:bound} for this use
+of~\eqref{hj:tile}. On layer $a$ the maximum of the heights
+of jets of orders at least $a$ includes the height we counted
+there. The auxiliary residues have the separate tap costs
+$\delta\log Q$. We conclude
+\begin{equation}\label{hc:forced}
+       C_+\ge C_U+\Delta_j\Big(\Lambda+\sum_p J_{p,j_p}\Big)+E_j .
+\end{equation}
+
+\paragraph{Projection.}
+In estimating $C_+$ from above work before attaching that
+list on $z$. At embedding $\iota$ scale the columns of
+$\iota(M_\otimes)$ by
+\[
+                 S=\exp(W_0+\Lambda/e)\bigotimes_p S_p .
+\]
+For word $\nu$, $\log S_{\nu\nu}$ equals the sum of the
+widths $\Omega_l$ at its leaves in~\eqref{hc:sizes}.
+Indeed the fillers contribute $\Lambda/e$ and a built marked
+letter contributes $B_i/e$, in addition to $w_\nu$.
+For the corresponding output coordinate $Y_\nu$,
+Lemma~\ref{hc:shadow} and~\eqref{hc:sizes} give
+\[
+                  |\iota(Y_\nu)|\le S_{\nu\nu}\exp(R)
+\]
+with $R$ polylogarithmic. Enlarge $R$ by uniform
+polylogarithmic terms as needed below.
+
+The log distance of scaled row $j$ from the earlier scaled
+rows is
+\[
+    D_\iota=W_0+\Lambda/e+
+       \sum_p\log\GS_{j_p}(\iota(M_p) S_p)\sim W_0 .
+\]
+In each factor the transition to orthogonal residuals is
+lower triangular with diagonal one. Its tensor product is
+still of this form in any extension of product order and
+gives mutually orthogonal residuals, proving the formula.
+Use the $O(G^5)$ bound above and
+$\Lambda=O(G(\log G)^c)$ for the asymptotic.
+
+Use these projection coefficients on the earlier literal
+rows to estimate $U$ by $\widehat U\in E\otimes_\Q\R$,
+using conjugate coefficients at conjugate embeddings as
+given by the projection. This is a function of taps
+available through $d'_j$. For the coefficients $v_\nu$
+of the residual linear form after undoing column scaling
+at $\iota$ we have
+$\sum_\nu |v_\nu|^2 S_{\nu\nu}^2=\exp(2D_\iota)$.
+Use variance $\E|X-\E X|^2$ on full assignments.
+All old variables retain their uniform product law
+under attachment of readings (Proposition~\ref{hp:entropy}).
+In particular different packets remain independent
+for this variance computation. Thus
+\[
+  \operatorname{Var}(\iota(U-\widehat U))
+     =\sum_\nu |v_\nu|^2\operatorname{Var}(\iota(Y_\nu))
+     \le\exp(2D_\iota+2R).
+\]
+Using absolute values termwise before squaring could
+lose a factor as large as the number of words.
+
+The prefix determines $U\bmod P_L\OO$ through $T_P$.
+Choose $U_0$ in this coset by rounding $\widehat U$ in a
+basis of $P_L\OO$, with error $O_E(P_L)$ at every embedding.
+Rational coordinate approximations with error below one in
+that basis suffice for the rounding. The resulting function
+of earlier rows and the prefix takes only finitely many values,
+so it is tapped at $d'_j$. Now raise the tap of
+\[
+                 V=(U-U_0)/P_L+z\in\OO
+\]
+from $d_j$ to $d'_j$. This suffices since the sum equals
+$U_0+P_L V$. Write $V$ as the sum of
+$(U-\widehat U)/P_L$, $(\widehat U-U_0)/P_L$ and $z$.
+Their standard deviations at $\iota$ are bounded by
+$\exp(D_\iota-\log P_L+R)$, $O_E(1)$ and $\exp(O(G^6))$.
+Since $\log P_L=O(G^{40})$ and $D_\iota\sim G^{100}$, the
+first bound also holds for $V$ by the triangle inequality,
+enlarging $R$.
+
+\paragraph{An entropy estimate using finite sums.}
+Use real and imaginary parts at one embedding in each
+conjugate pair. The image of $\OO$ in these $e$ coordinates
+has pairwise distances at least one, since a nonzero integral
+difference has some embedding of modulus at least one.
+Let the real coordinates of $V$ have means $\mu_i$ and
+upper bounds $\sigma_i\ge1$ for their standard deviations,
+taking $\exp(D_\iota-\log P_L+R)$ for both members of a
+pair. For values $x$ in the finite support give weight
+\[
+          w(x)=\exp\Big(-\sum_i |x_i-\mu_i|/\sigma_i\Big).
+\]
+Its sum is at most $\prod_i(C_e\sigma_i)$ for a fixed
+$C_e$. Indeed the integers $n_i=\lfloor 2e(x_i-\mu_i)\rfloor$
+determine at most one $x$, by the distance bound. Each
+coordinate weight is at most
+$\exp((1-|n_i|)/(2e\sigma_i))$ and the sum over the finite
+range of integers is at most $C_e\sigma_i$ by the geometric
+sum and $\exp(t)-1\ge t$. Normalize $w$ to a probability $q$
+on the support. For the actual probabilities $p(x)$,
+$\sum p\log(q/p)\le0$ by $\log t\le t-1$.
+Cauchy--Schwarz gives $\E|V_i-\mu_i|\le\sigma_i$. Hence
+\begin{align*}
+       \Ent(V)&\le-\sum_x p(x)\log q(x)
+             \le\sum_i\log\sigma_i+O_e(1)\\
+         &\le\sum_\iota (D_\iota-\log P_L)+O((\log G)^c)\\
+         &= a_j+\Lambda+\sum_p J_{p,j_p}+O((\log G)^c).
+\end{align*}
+Both conjugates contribute because their $D_\iota$ agree.
+This estimate requires no integration in the number of
+batch coordinates or words.
+
+By Proposition~\ref{hp:entropy},
+$C_+\le\Delta_j\Ent(V)$. Combining with~\eqref{hc:forced}
+cancels the fillers, subtracts the pivots and saves $E_j$.
+Sum over batch coordinates and rows and return to packet
+normalization to obtain~\eqref{hc:sweepbound}. At fixed system
+and parameters all row values, tap functions, finite-group maps
+and reading lists in this sum are given on one table. Each
+partial sweep takes a prefix of these lists. The local comparisons
+hold for every step on that table and the differences telescope
+by number induction even for nonstandard finite lists. With the
+additional readings omitted, take the means and
+apply~\eqref{hc:limit} to the two fixed tests separately,
+then let $\kappa\downarrow0$.
+\end{proof}
+
+\subsection{A bound on both sides}
+
+\begin{proposition}\label{hc:discrep}
+For tests at depths~\eqref{hc:depth} and $1\le L\le 2L_*$,
+\[
+      |f(d)-F(d)|=O\big(\sqrt G(\log G)^{c+1}\big).
+\]
+For $D'=D+O(1)$ a bounded common shift of the depths changes
+this discrepancy $f-F$ by $o(1)$. Both estimates are uniform.
+\end{proposition}
+\begin{proof}
+Take $j$ uniformly on the product of row sets and put
+$\mu=\havg_j d_j$, $b_0=\sqrt G\log G$.
+The centered summands in $d_j-\mu$ are independent, each
+with absolute value at most $h_*$. For any one $X$ of them
+and $|t|h_*\le1$,
+$\E\exp(tX)\le\exp(2t^2h_*^2)$ by
+$\exp(x)\le1+x+2x^2$ on $[-1,1]$.
+Use the product of these estimates and
+$t=\pm b_0/(4Gh_*^2)$ to bound the fraction with
+$|d_j-\mu|>b_0$ by
+$2\exp(-b_0^2/(8Gh_*^2))$, negligible.
+These are sums on finite sets.
+
+Both $t_\pm=\mu\pm b_0$ lie in $[0,T_P]$ for large $G$.
+Use the sweeps
+\[
+       t_-\mathbf 1\ \longrightarrow\ (\max(d_j,t_-))_j,
+       \qquad
+       (\min(d_j,t_+))_j\ \longrightarrow\ t_+\mathbf 1 .
+\]
+Both targets are nonincreasing in each index. We may order
+by decreasing target with ties broken in lexicographic order.
+Clipping changes $F$ negligibly because widths and depths are
+moderate. For $f$ it gives an upper comparison in the first
+sweep and a lower one in the second. The average added depth
+in both cases is $b_0$ up to negligible error. Subtracting
+the predicted increase from Lemma~\ref{hc:sweep} gives at
+most $b_0R_G$ up to negligible error. At the common endpoints
+use~\eqref{hc:uniform}. These yield the two sides.
+
+The discrepancy as a function of $D'$ is convex by convexity
+of $f$ and affinity of $F$. If its absolute value is bounded
+by $A_G$ on $[D/2,2D]$, comparison with these endpoints bounds
+the absolute slopes of secants in $[3D/4,3D/2]$ by $8A_G/D$.
+This tends to zero for the bound just proved.
+\end{proof}
+
+\subsection{Selection before testing}
+
+Take $\mathcal L_p=\mathcal A$ throughout and $D'=D$. For a
+test $\mathcal T$ at stage $g_0$ let $\mathscr D(\mathcal T)$
+denote the $L$-average of $f(d)-F(d)$. For $g_0<G$ we can
+extend the test by choosing one of the $G^2$ candidates at
+the next level and building that level with any permitted
+matrix and increments, keeping all other data fixed.
+For the same candidate the \emph{basal extension} uses
+the identity and zero increments, still including all
+the new markers.
+
+\begin{lemma}\label{hc:choose}
+There is a stage $g_0<G$ with a fixed test such that
+for every candidate at $g_0+1$ and every extension
+$\mathcal T'$ with that candidate,
+\[
+       \mathscr D(\mathcal T')
+         \le \mathscr D(\mathcal T_{\rm bas})+o(1)
+\]
+uniformly, using the corresponding basal extension.
+\end{lemma}
+\begin{proof}
+Start from stage zero. Whenever an extension increases
+$\mathscr D$ by more than $G^{-1/4}$, use one such extension.
+The number induction in this step is justified as follows.
+With $G$ as a number parameter, all the choices except the
+increments admit finite number lists. Integral entries with
+the given embedding bounds have bounded integral-basis
+coefficients. A determinant being a unit is tested by its norm.
+Permitted entry bounds, including equality, are arithmetical
+on the common tables. Increments in decreasing order may be
+tested on the dense list of sorted rational multiples of
+$h_*$ from $[0,1]$. Indeed each fixed matrix has fixed pivots,
+and tap costs are continuous in the depths by the defect
+bound on the literal finite alphabets. The other terms are
+affine in depths. Thus a strict improvement can always be
+witnessed on this list.
+
+The table of zero-scale values for all coded tests is taken
+before this search, using Lemma~\ref{hp:ultra} for the inner
+limits and the means on the number family as in
+Lemma~\ref{hjc:dilate}. All arguments of the readings, contexts
+and sites are on a common table independent of which test
+will be selected. The choice of the least improving code
+when one exists, or a stop otherwise, is therefore arithmetic
+on that table. This uses no induction on a predicate with a
+quantifier over tables. At stage $G$ a total increase greater
+than $G^{3/4}$ would contradict Proposition~\ref{hc:discrep}.
+Consequently at the stopping test $\mathcal T$,
+$\mathscr D(\mathcal T')\le\mathscr D(\mathcal T)+G^{-1/4}$
+for every extension, including the real parameters by density.
+
+The basal extension leaves the prediction unchanged row by
+row. In the new identity factor a marked letter contributes
+$B_i$ to both the log length and its pivot deduction, and
+reserve costs were already counted. In both tests the identity
+at $g_0+1$ separates the array into independent groups according
+to that letter. In each group the new growth instructions
+are common. The earlier combinations are integral and prefix
+taps use only primes in $\mathcal P$. Lemma~\ref{hc:level}
+therefore bounds the decrease of the net cost by a negligible
+amount. Prefix capacities do not change. Averaging the group
+bounds and then averaging in $L$ proves the assertion.
+\end{proof}
+
+Fix the test in this lemma and put $p_{\rm sel}=g_0+1$.
+For every candidate at that position, write a word as
+$(\lambda,\alpha)$ with $\lambda$ the selected letter and
+$\alpha$ the word in the other positions. In particular
+$A=(\#\mathcal A)^{G-1}$. The tensor product on the other
+positions is the priming matrix, unimodular over $\OO$.
+Index its rows also by $\alpha$ using the order on each
+letter set. We obtain
+\begin{equation}\label{hc:selected}
+ \begin{aligned}
+     W_\alpha&=W_0-D_0\#\{p\ne p_{\rm sel}:
+                            \alpha_p\in\mathcal Z\}\sim G^{100},\\
+     d_\alpha&=D+\sum_{p\ne p_{\rm sel}}h_{p,\alpha_p}=D+O(G).
+ \end{aligned}
+\end{equation}
+The reserve width is $W_\alpha-D_0$. The basal extension
+gives the base. The current markers are those of the candidate
+pattern. Earlier markers and all fillers through $p_{\rm sel}$
+are old, common to all letters at each $\alpha$, with the
+separation and count in Definition~\ref{hc:system} by
+Lemma~\ref{hc:period}. The leaf bound~\eqref{hc:rms} follows
+from~\eqref{hc:sizes} and the output bound from
+Lemma~\ref{hc:shadow}. Parts (1) and (2) of
+Theorem~\ref{hc:calibration} hold by Lemmas~\ref{hc:supply}
+and~\ref{hc:full}.
+
+Note that priming, basal depths and all packet and marker
+data for symbol zero agree across candidates. We may retain
+any nonempty subset $\mathcal A'$ of letters at $p_{\rm sel}$,
+keeping all $\alpha$. Tests on disjoint subsets have additive
+costs when they act separately. On $\mathcal A'$ the change
+from packet to system normalization multiplies costs by
+$\#\mathcal A'$.
+
+Write $S_{\mathcal A'}$ for $S_{p_{\rm sel}}$ restricted to
+these letters. For ordered $M\in\GL_{\#\mathcal A'}(\OO)$ let
+$J_j(M)$ denote~\eqref{hc:J} in this restricted factor.
+Use $I_L(M,h;\mathcal A')$ for the zero-scale increment over
+the base in system normalization of tapping row $j$ of $M$
+on the primed outputs to $d_\alpha+h_j$ for all $\alpha$
+and batch positions.
+
+\begin{proposition}\label{hc:upper}
+For each candidate and $\mathcal A'$ as above, entries of
+$M$ bounded by $\exp(G^4)$ at all embeddings and decreasing
+increments $h_j\in[0,h_*]$, uniformly for choices fixed
+across $L$,
+\begin{equation}\label{hc:upperestimate}
+ \havg_L I_L(M,h;\mathcal A')
+   \le \havg_L\sum_j h_j
+           \big(b_L+\gamma_j(M,S_{\mathcal A'})-J_j(M)\big)
+             +o(1).
+\end{equation}
+For $m_Z=\#(\mathcal A'\cap\mathcal Z)$ and
+$1\le L\le 2L_*$ the zero-scale cost in system normalization
+of raising all primed taps on these letters from
+$d_\alpha+t$ to $d_\alpha+t+\theta$, over the prior and
+starting taps, is
+\begin{equation}\label{hc:shift}
+             \theta(\#\mathcal A'\,b_L-m_Z eD_0)+o(1)
+\end{equation}
+uniformly for $t\in\R$ and $\theta\ge0$ in fixed bounded ranges.
+\end{proposition}
+\begin{proof}
+Append the identity on omitted letters with zero increments.
+The transformed taps recover all basal taps by invertibility,
+and the omitted letters are an unchanged independent factor.
+Thus the difference of $f$ between this extension and the
+basal one, multiplied by $\#\mathcal A$, is exactly $I_L$.
+By Lemma~\ref{hc:choose} we may bound its $L$-average by
+the change in $\#\mathcal A\,F$ up to $o(1)$.
+
+At zero increments $F$ is unchanged by the matrix, by
+\eqref{hc:rowsum} at the selected position and the common
+depth across letters at each $\alpha$. The change is therefore
+the sum of the increments times their widths averaged over
+$\alpha$. The constant term and the other factors average
+by~\eqref{hc:rowsum} to
+\[
+     e(W_0-\log P_L)-eD_0(G-1)
+                   \frac{\#\mathcal Z}{\#\mathcal A}=b_L .
+\]
+The separate omitted block does not affect the residual
+lengths or pivots of retained rows. This proves the first
+bound. For the second use the restricted array and the
+identity at the selected position. Shift $D'$ from $D+t$ to
+$D+t+\theta$. Proposition~\ref{hc:discrep} leaves only the
+predicted change up to $o(1)$. Its slope in packet units is
+$e(\havg_\nu w_\nu-\log P_L)$ by~\eqref{hc:rowsum}, giving
+the stated slope in system units.
+\end{proof}
+
+\subsection{Additional prefix on the reserve}
+
+Take any $m_Z\ge1$ reserve letters, in particular $m_Z=n$
+for Theorem~\ref{hc:calibration}. On this restricted array
+at the basal depths write $\delta_L=m_Z(f-F)$. The zero-scale
+cost of the base above backgrounds in system units is the
+sum of prior capacities plus $m_Z F+\delta_L$.
+For $1\le L,a_0\le L_*$, raising the prefix on the primed
+outputs to modulus $P_{L+a_0}$ through $T_P$ gives precisely
+the base at $L+a_0$ by unimodularity of the priming.
+The marker capacities stay fixed. The prefix capacities gain
+$m_Z eT_P\log(P_{L+a_0}/P_L)$, and each predicted width loses
+$e\log(P_{L+a_0}/P_L)$. Thus the exact increment is
+\[
+    m_Z e\log(P_{L+a_0}/P_L)\havg_\alpha(T_P-d_\alpha)
+                      +\delta_{L+a_0}-\delta_L.
+\]
+For $a_0$ fixed across $L$ the last difference averages to
+\[
+    \frac1{L_*}\sum_{i=1}^{a_0}(\delta_{L_*+i}-\delta_i)
+          = O\left(\frac{a_0\sqrt G(\log G)^{c+1}}{L_*}\right)
+\]
+by Proposition~\ref{hc:discrep}. This is $o(1)$ for each
+fixed positive integer $a_0$.
+
+At each place over $\mathcal P$, take $\kappa=\kappa_0$,
+the selected candidate scale. Every marker on the reserve
+is old, with band lower endpoint $l$ satisfying
+$\kappa_0/l=O(\exp(-G))$ even with the leaf scaling and
+enlargement. By~\eqref{hp:M} in Theorem~\ref{hp:PF},
+the remaining factors apart from sector mass are moderate,
+since coordinate log sizes are moderate and log lengths
+are bounded below. The mass ratios are bounded and each
+packet has $O(G)$ markers. As in~\eqref{hc:limit}, applied
+with just this place, the positive-scale means and zero-scale
+costs agree up to negligible error for both bases, individually
+for each $L$. The place weight is fixed and positive.
+Subtracting and averaging proves part (5) of
+Theorem~\ref{hc:calibration}, with~\eqref{hc:shortfall}
+available for intermediate probes.

@@ -1,0 +1,110 @@
+# PG156 · Reproduction and numerical evidence
+
+[Paper](prime-gaps-156-pa.pdf) · [Inventory](CHECKS.md) · [Sources](SOURCES.md) · [Findings](REVIEW.md) · [Arithmetic output](arithmetic-output.txt) · [Replay report](data/receipt.json) · [Manifest](SHA256SUMS)
+
+The evidence has two parts. The calculation in this repository uses standard Python integers and exact fractions. It reads enclosures as data. A second run regenerated the enclosures using the author's software. The proof obligations on their analytic errors are listed under N1–N3. This file records the 17 December 2026 runs.
+
+## Reproduce from a checkout
+
+Run from the repository root. Use normal CPython with assertions, without `-O` or `PYTHONOPTIMIZE`. The arithmetic scripts were tested with 64-bit CPython 3.12.14. Store a copy of the [verification archive](https://jihaoliu.org/papers/prime-gaps-156-verification.zip) locally. Check the pinned digest before executing any third-party code. For the following examples the archive is outside the checkout.
+
+```sh
+unset PYTHONOPTIMIZE PYTHONPATH
+Z=/absolute/path/prime-gaps-156-verification.zip
+P=research/prime-gaps-156
+S=scripts/prime-gaps-156
+sha256sum -c "$P/SHA256SUMS"
+python3 -B "$S/torsors156.py"
+python3 -B "$S/local156.py"
+python3 -B "$S/powers156.py"
+python3 -B "$S/history156.py"
+python3 -B "$S/lower156.py"
+python3 -B "$S/replay156.py" "$Z"
+python3 -B "$S/check156.py" "$Z"
+python3 -B "$S/check156.py" "$Z" --fresh "$P/data/paired256.txt"
+python3 -B "$S/edges156.py"
+python3 -B "$S/diagonal156.py"
+python3 -B "$S/negative156.py" "$Z"
+python3 -B "$S/cells156.py" "$Z"
+```
+
+The digest file is relative to the repository root and omits itself. Use `shasum -a 256 -c` where appropriate. The article is standalone LaTeX. In a separate build directory use `tectonic --reruns 2 prime-gaps-156-pa.tex` with standard AMS, Latin Modern, geometry, microtype, xurl and hyperref packages. The recorded build used Tectonic 0.17.0+20260731 with locally cached fonts. PDF metadata can change on a rebuild.
+
+## What each calculation checks
+
+| ID | Procedure and actual result | Scope |
+| --- | --- | --- |
+| C1 | [replay156.py](../../scripts/prime-gaps-156/replay156.py) checks the ZIP digest, checks the set of all 613 members excluding directories and verifies all 612 rows of the internal manifest. | A.1 of Liu v6 matches the six JSONs, the internal manifest, and the normalized generated input and balls. The earlier README title inside the archive is not used to select a version. |
+| C2 | [check156.py](../../scripts/prime-gaps-156/check156.py) checks the 34 distinct offsets and admissibility, 87 level boxes, both ternary alternatives, and the small terminal exponent margin on the S rows. | The finite inequalities in §§11–12 use rational corners and the monotonicity proved there. The smallest margin in the ternary lower-divisor test is four millionths. The last two-period test reaches one millionth before division by eight. |
+| C3 | The same script checks the grid, knots, 13 rational profiles, 6656 integral upper sums, a transform truncation bound and 196 positive trailing minors. The final integer determinant digests are in [the output](arithmetic-output.txt). | §§12, 16. Each trailing pivot is an exact integer from a bordered-minor identity. Check skew symmetry, the last two couplings, all scaling exponents, and the rank-two correction before testing positive definiteness. |
+| C4 | [cells156.py](../../scripts/prime-gaps-156/cells156.py) uses a bit set for subset tests and a recurrence for cube slices. It sums **205273** admissible cells over five rows. The row bounds are below. | §14.5. The last two rows use `smaller.json`. The cells are multisets. The coefficients for complementary groups count unordered partitions with the required multiplicities. |
+| C5 | [edges156.py](../../scripts/prime-gaps-156/edges156.py) checks the four vertex bounds and integrates an upper interpolant over 209084 squares of side 1/100. | §14.6. The bounds 1225.532342 and 1198.311455 are below 1230 and 1200.96. This calculation uses the entire polygon and the positive parts before restriction. |
+| C6 | `check156.py` normalizes the 82 shares for each of 287 prefixes, bounds the annular costs by directed integer division on a mesh of $10^{-80}$, and proves 3189 price inequalities. All 3477 shells enter the unmarked sums. | §§14.7–14.8 and 16.2. Shell endpoints have denominator $10^{25}$. The two corrections increase upper bounds. Both tests on the radicals use comparisons of squares with sign checks. |
+| C7 | [diagonal156.py](../../scripts/prime-gaps-156/diagonal156.py) sums 44 fractions over all spatial and mark orderings. Clearing the degree-16 denominator and multiplying by four gives identical coefficient arrays with 330 nonzero entries of degree eleven. | §15. Includes both line measures, even at a coincidence of reflected lines. Checks the polynomial identity, with continuity at ties proved in the paper. |
+| C8 | `check156.py` recombines the archived and fresh Fourier rows as rational numbers after decimal-to-binary64 conversion by nearest integer with ties to even. It checks index, interpolation choice, error signs, library hash consistency, frequency multiplicities and reported endpoints. | §§16–17. At 192 frequencies the separate ceilings at $10^{19}$ give the same upper integer as simultaneous rounding at $10^{18}$. The conclusion uses only this truncation. |
+| C9 | [negative156.py](../../scripts/prime-gaps-156/negative156.py) rejects 13 in-memory mutations. These include an indefinite block, invalid pivot, misplaced knot, underpriced shell, incorrect interpolation order, negative radius and excess displacement. It tests equality and sign in the two-root rule. | Tests failure behavior of the arithmetic checker. No input files are changed. The source archive's own programs have no blanket negative-test verdict. |
+| C10 | [lower156.py](../../scripts/prime-gaps-156/lower156.py) implements the algorithm of Theorem 15.2 on one elementary summand. Tests cover a wall after parameter substitution, a signed triangular integral, a rational function times an exponential and a denominator cut. Zero cutoff is rejected. | Checks examples only. No full expansion of the lower sum or claim to have evaluated an index $m$ for the full integral. |
+| C11 | [history156.py](../../scripts/prime-gaps-156/history156.py) reconstructs historical TeX files in memory and checks each digest. | Text provenance only. |
+| C16 | [powers156.py](../../scripts/prime-gaps-156/powers156.py) checks the bilinear allocation and every row in (B.12), including the separate C4 and C5 argument and the endpoints of the L and O estimates in Appendix C. | Actual column minima in (B.12) are 93024, 114227, 59, 29083, 73280, 1, 5966, 17185. Both one-unit relaxations of the threshold on S18 and S79 were rejected. The two L entry minima are 5248 and 127636 in millionths. The displayed second bound 102636 uses coarser simultaneous bounds. The O norm minima are 101458 and 360. |
+| C17 | [local156.py](../../scripts/prime-gaps-156/local156.py) checks the complete double Fourier expansion of §8 by integer vectors modulo the all-ones vector, including the scalar correction at zero and the sign of the fourth-rank eigenvalue. It also checks (F.6) for primitive positive pairs of both coordinates at most 10 and moduli up to 40. | All coefficients, indices and frequencies at primes 2, 3, 5, 7, 11 agree. Omitting the correction is rejected at every one of those primes. Of 158760 determinant tests, 1354 retained cases where the remaining modulus shared a factor with the two extracted gcds. These are finite regression tests. The general estimates are separate proof obligations. |
+| C19 | [torsors156.py](../../scripts/prime-gaps-156/torsors156.py) calculates the integral class coefficients and Frobenius multipliers on $t=(y^p-y)^m$ for every $m\mid p-1$ at six odd primes. See the [calculation](notes/curves.md). | At 28 covers and 270 conjugacy classes, all 5688 rational fibres over the ground fields and their quadratic extensions agree with the twisted count. On 2596 fibres the two multiplier conventions differ. Omitting infinity fails all 540 class tests. These are finite examples for §4. |
+
+### Five residual costs
+
+All upper integers have denominator $10^{18}$. The last column is the cap actually paid in the current argument. The prime case is included in each row.
+
+| Row | $200a$ | $200\zeta$ | Cells | Rounded upper integer | Cap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 86 | 44 | 2990 | 429146525630551591 | .4292 |
+| 2 | 87 | 42 | 4607 | 585952401576009935 | .5860 |
+| 3 | 88 | 40 | 7480 | 735325867040511424 | .7354 |
+| 4 | 90 | 37 | 21963 | 1039061422299779527 | 1.0400 |
+| 5 | 93 | 32 | 168233 | 1338579640035673761 | 1.3395 |
+
+### Exact outcomes
+
+All entries have denominator $10^{18}$. The base lower endpoint is 955507995706169844. Subtract 19679649802718 for the prime deletion, 302887000899400 for the ordinary deletion and 135521313791279 for the last two rows. The table distinguishes the auxiliary surplus printed in the original combined report from the surplus after paying for these rows.
+
+| Frequencies | $D_0$ upper | Archive auxiliary surplus | Auxiliary after separate rounding | Surplus after surcharge |
+| ---: | ---: | ---: | ---: | ---: |
+| 192 | 954978513403983774 | 206915651483953 | 206915651483952 | **71394337692673** |
+| 256 | 954975308723322911 | 210120332144817 | 210120332144815 | 74599018353536 |
+
+The archive computes its auxiliary surplus before separately rounding the costs to the displayed scale. Using each displayed upper bound costs a further one unit at 192 and two at 256. The last column subtracts the surcharge from the more conservative value.
+
+Read the large JSON integers with an arbitrary-precision parser, for example `json.loads` in Python. A binary64 conversion of an 18-digit integer can display an incorrect final group of digits.
+
+## Rebuilding the external inputs
+
+The original [ZIP](https://jihaoliu.org/papers/prime-gaps-156-verification.zip) has SHA-256 `356e3b1e6a5bc5b8177694fff1e8a786735658d92a7b67b98186470122a3fbcc`. Its internal `SHA256SUMS` has SHA-256 `5f6d0b754024e06c8a465586a905923ebbbd906fccf19c6f6118b13871820192`. Use a clean, expendable directory on a machine with sufficient space. The author's reference environment is arm64 macOS with Apple Clang 21, Python 3.12.10, NumPy 2.4.6, python-flint 0.9.0, FLINT 3.6.0, GMP 6.3.0 and MPFR 4.2.2. Allow at least 15 GiB for scratch. The original shell scripts constrain thread counts and floating-point flags. On a suitable Unix build host use the author's command from the fresh extraction. The quick mode only adds previously recorded rows.
+
+```sh
+python3 -B "$S/replay156.py" "$Z"
+R=$(mktemp -d)
+unzip -q "$Z" -d "$R"
+(cd "$R/verify156" && sh run.sh extended)
+python3 -B "$S/replay156.py" "$Z" --root "$R/verify156" --json "$R/new-receipt.json"
+```
+
+A different compiler or system library can produce a different binary digest or last-bit changes in the errors. The last command checks the regenerated values and records these differences. It demands equality of the reported numerical endpoints. Only compare an existing receipt byte for byte when expecting the same build. Preserve the separate extracted tree to investigate any discrepancy.
+
+### Run used here
+
+The x86-64 Windows replay used CPython 3.12.14, NumPy 2.4.6, python-flint 0.9.0 and its FLINT 3.6.0 runtime, with UCRT64 FLINT 3.6.0, GMP 6.3.0 and MPFR 4.2.2 headers. The toolchain was LLVM-MinGW UCRT 20261215. The programs ran through noninteractive subprocesses with DLL dependency checks. The one source change was the following exact byte transformation of `edge/cert34/ball34.cpp` for the 32-bit width of `long` on Windows. The checkout of the original archive is preserved separately.
+
+```python
+u = re.sub(rb'\blong\b', b'long long', original)
+windows = re.sub(rb'(?<=\d)L\b', b'LL', u)
+```
+
+The replay checker enforces precisely that change if the source differs. The launcher used the four shell recipes `unmarked.sh`, `radical/mask34/tight/run.sh`, `build-ordinary.sh` and `tail.sh` with the same program arguments and split the contraction ranges into disjoint batches covering all indices. Compilation used `-O3 -fno-fast-math -ffp-contract=off -fno-strict-aliasing`, C++17, C++20 with `-ftrapv` for the masks, and `-Wl,--stack,67108864`. File line endings of `ext48.in` and `ext48.balls` were normalized to LF before hashing. The [receipt](data/receipt.json) includes original and changed source hashes, generated files, input hashes, the two frequency reports and exact largest deviations. The extraction's unchanged files were compared to the ZIP again after the run.
+
+* Regeneration of all 3477 shells gave `ext48.balls` SHA-256 `986ec143b8887d6aa98cb586344542846e76c72a74a198dc057de84455ea730b`. The zero and transformed-basis checks and the quadrature panel audit ran. [shells.tsv](data/shells.tsv) uses tabs for the eight integer fields per row. No conversion to floating point is involved.
+* The five mask outputs in units of $10^{-11}$ were 273207, 97232, 228444, 110175 and 8331, in the order $(m_B,m_C,m_{BC},S_F,S_U)$. Both the direct and virtual stages were run, followed by their cross-check.
+* The packed site comparison checked 295026688 stored scalar values. The selected evaluations in the separate radial test (1296 values) and the site and spectral spot checks are supplementary. The archived rows are compared separately from generation.
+* [paired256.txt](data/paired256.txt) starts with the library digest, followed by alternating low and high lines at indices $2\nu$, $0\le\nu<256$. Their 512 centers were identical to the archived ones. Of the error entries, 571 low and 1474 high entries changed by at most $1/2^{73}$ and $5/2^{73}$ respectively. The rounded aggregate endpoints were identical. Both fresh reports passed the original `checktotals.py fresh 192 256` and the separate integer checks.
+* The saved [arithmetic output](arithmetic-output.txt) consists of the mathematical lines emitted by the checkout-layout test, in the command order above with the full-replay comparison just before the cell count. Local path and process messages are omitted. All eleven programs were run on the filed inputs. No native binary is distributed.
+
+### Remaining trust in the numerical argument
+
+Ordinary integer and rational evaluation, library calls, the compiler, binary64 rounding to nearest with subnormal arithmetic and specified fused operations have not been formally verified. The main remaining mathematical checks concern quadrature remainders, majorants for the discarded configurations, signed tail estimates and propagation of rounding through the contractions. Repeated numerical agreement cannot decide those issues. Theorem 15.2 explains why a rigorous proof of a single strict inequality by any method would suffice here.

@@ -1,0 +1,29 @@
+# Binary square changes, a pilot bound and a conditional reduction
+
+17 December 2026. Private research supplement to the [polynomial density Hales–Jewett handoff](..). No release tag is being asserted here.
+
+[Project and sources](PROJECT.md) · [Verification ledger](checks/ledger.md) · [Findings](checks/findings.md) · [Reproduction](checks/replay.md) · [File hashes](SHA256SUMS)
+
+## What is proved here
+
+The [binary article](binary.tex) and its [PDF](checks/binary.pdf) give a uniform paper proof in PA for density at least **333/1000**, with a prescribed divisor and lower cutoff on the moving set. Each comparison retains one common exterior and both orientations and the loops. A direct spectral argument first reaches every fixed density strictly above one third. Its constant for arbitrary signs is sharp in the sense of §7. The stronger Boolean estimate uses all 64 simultaneous logical assignments on three blocks in [the cube calculation](cubes.tex) and [the switching comparison](switches.tex).
+
+The [integrated research article](integrated.tex) and [PDF](checks/integrated.pdf) add two modules for the all-density investigation. They assume an unbounded sequence of counterexamples and produce the following consequences.
+
+* [Repeated blocks and finite stars](hierarchy.tex) constructs a binary system with a genuine nonnegative conditional variable preserving pair avoidance. The compact spectral pieces have exact finite Gram matrices on all charts. An explicit multiaffine detector gives a wave with exact star and binary edit identities. It is important that the detector preserves linear identities and makes no assertion about recovering latent labels from a physical sample.
+* [Extremal restriction](extreme.tex) chooses symmetric maximizers having the same comparison limits, with a lower-order projection energy asymptotically maximal. An exterior cap handles possibly unbounded squared projection errors. A separate ordinary chart argument bounds the projection of a uniform high-order field onto all smaller orders. A selected chart still needs its own balance argument.
+
+These reductions leave a contradiction to be proved for general positive density. The findings and proof checks cover the modules recorded here. If a later assembly supplies the contradiction, the assembly and the added mathematical inputs need a separate review. The full multiple-letter and higher-degree polynomial statement is outside this supplement.
+
+## How the argument developed
+
+1. [First pilot](drafts/binary-01.tex) and [second pilot](drafts/binary-02.tex), with [the second build](drafts/binary-02.pdf). Their mathematical scope is the same. The second draft updates presentation and local TeX commands. The ordered edge-pair measurement, projective packing, two-stage extraction of the group and scalar phases, and a finite sampler were already present. Single long progressions and any unconditional nonnegative sign test fail. See [PH-F01–03](checks/findings.md) and [loop diagnostics](notes/loops.md).
+2. [First switch proof](drafts/switches-01.tex) and [joint assembly 03](drafts/03/binary.tex), including the [joint PDF](drafts/03/binary.pdf). The corrected measurement treats a common bit as a separate assignment, keeping a single PSD error term. This assembly adds the shared project module [on 64 points](drafts/03/cubes.tex), byte-identical to its author’s original at PH-V00, and [its transfer](drafts/03/switches.tex). The joint assembly is the current binary article.
+3. [First integrated hierarchy](drafts/04-initial/integrated.tex) with its [first hierarchy module](drafts/04-initial/hierarchy.tex), and [extended assembly 04](drafts/04/integrated.tex) with [its PDF](drafts/04/integrated.pdf). The former wrapper was reconstructed exactly from the binary driver by the recorded addition of the hierarchy input and changed title. It reproduces the earlier SHA-256 75bbf092236a8e02d26d4d4ea6055343e40067210813746533f2e06a476a74b7. The first wrapper’s temporary PDF was superseded; the exact TeX and module are retained. The subsequent assembly adds [the finite maximum](drafts/04/extreme.tex). Both early hierarchy copies carry the normalization and forcing-language issues at PH-F04–05.
+4. [Repaired hierarchy](hierarchy.tex) and [current integrated driver](integrated.tex). The physical comparison masses are now multiplied by the physical density before any weak limits. Forcing is distinguished from flipping bits. The current joint PDF and integrated PDF were reproduced byte-for-byte with the recorded build inputs.
+
+The original local proof drafts, mathematical notes and diagnostic programs are preserved. [Obstructions and alternatives](notes/obstructions.md) gives the failed moment-based extension, the swap projection and the exterior-only cap. [Loop notes](notes/loops.md) explains why the unlooped support restriction cannot simply be reused, the difference between the two equations in Appendix C.5, and a finite Weyl calculation exhibiting a nonvanishing fourth-power statistic. The preprints are cited at their checked revisions in [the project register](PROJECT.md), without redistributing their text.
+
+## Continuation
+
+A direct binary route can use the maximizing sequence from (E3), project the root onto the lower spans on growing sets, and test a balanced selection of marked blocks. The fixed-size consistency and cap checks for one such downstream argument are recorded in PH-V15. A proof still needs to force a lower-order correlation on an admissible selection, or give a different contradiction. The present work gives neither moment determinacy for an arbitrary family of unbounded waves nor an automatic extension from binary to additive edits. The operative claims and the exact exclusion of those shortcuts are in [the ledger](checks/ledger.md) and [the findings](checks/findings.md).

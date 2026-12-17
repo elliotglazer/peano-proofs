@@ -1,0 +1,283 @@
+\section{Exact seeds on all proper supports}\label{po:section}
+
+The construction in this section covers ordered tensors, and
+also every position symmetry in degree at least three. We use
+a single sign for simultaneous estimates over uniform exteriors.
+For individual pairs we give a probability law on such signs.
+The law can preserve many joint label distributions exactly.
+
+\subsection{Retaining prescribed probabilities}
+
+\begin{lemma}\label{po:prescribe}
+Let $L$ independent labels have finite laws, each positive atom
+of mass at least $b>0$. Let $1\le h\le L$. If an event $E$
+has failure probability less than
+\[
+                   \frac12\left(\frac b{L+1}\right)^h ,
+\]
+there is a law supported on $E$ with the original joint
+distributions on every set of at most $h$ labels. For rational
+input laws it can be taken rational.
+\end{lemma}
+\begin{proof}
+Use only the positive atoms. Let $Y$ be a sum of functions each
+depending on at most $h$ labels, centered for the original law.
+Expand each term using, in each of its coordinates, averaging
+plus identity minus averaging. Collect components $Y_J$ with
+the second operator on precisely $J$. Each depends only on $J$
+and has mean zero in every one of its coordinates. Thus these
+components are orthogonal by averaging a coordinate of the
+symmetric difference. The empty component vanishes. At any
+assignment,
+\[
+ |Y|\le\sum_{1\le |J|\le h}b^{-|J|/2}\|Y_J\|_2
+   \le\left(\frac{L+1}b\right)^{h/2}\|Y\|_2.
+\]
+The number of sets is at most $(L+1)^h$ by sorted lists with
+padding. If $Y\ne0$ then
+\[
+ \|Y\|_2^2\le\|Y\|_\infty\E|Y|
+               \le2\|Y\|_\infty^2\Prob(Y>0).
+\]
+So every such nonzero $Y$ is positive at some point of $E$.
+
+Use the vector of all point indicators on at most $h$ labels.
+If its mean lies outside the convex hull of its values on $E$,
+a strict separating linear functional, centered and signed
+towards the mean, contradicts the preceding conclusion.
+For example take the direction from the nearest hull point
+to the mean and compare along every segment from that point.
+All vectors and convex combinations here have finite dimension.
+For rational data the desired weights solve a finite weak
+rational linear system. One can eliminate one variable at a time
+by comparing its upper and lower bounds, then choose rational
+values in the resulting intervals on back substitution.
+\end{proof}
+
+\subsection{The incidence map}
+
+Write $k_s$ for the number of orbit coordinates with any one
+specified support of size $s$. This does not depend on the
+support by relabeling. Write
+\[
+   l=\sum_{s=1}^d k_s\binom ns,\qquad
+   T=\sum_{s=1}^d (k_s-1)\binom{n-1}{s-1}.
+\]
+Thus $l$ is the number of independent bits. Let $\Delta_B$
+be the binary vector toggling all orbit coordinates with
+support contained in $B$.
+
+\begin{lemma}\label{po:seed}
+There is a linear map $g:\Omega_n\to\mathbb F_2^T$ with
+$g(\Delta_B)=0$ for every $B$. Fixing arbitrary bits inside
+$B^d$ for any proper $B\subsetneq[n]$ leaves $g$ exactly
+uniform under independent fair exterior bits. Among linear
+seeds invariant on legal pairs, $T$ is the largest possible
+number of uniform bits with this property.
+\end{lemma}
+\begin{proof}
+For each support $S$ of size $s$, number its bits from $1$ to
+$k_s$ and use
+\[
+                 x_{S,j}+x_{S,1},\qquad 2\le j\le k_s .
+\]
+These differences are invariant under every toggle $\Delta_B$.
+Fix a distinguished site $o$. For each $s,j$ use a separate
+output block with coordinates indexed by the $(s-1)$-sets
+avoiding $o$. In that block multiply the difference at $S$
+by the binary column of its $(s-1)$-subsets avoiding $o$,
+and sum over $S$.
+
+The columns of all $S$ containing any fixed site $i$ form a
+basis of this block. For $i=o$ they are exactly the coordinate
+vectors. For $i\ne o$, those with $o\in S$ give all coordinate
+vectors whose indexing sets contain $i$. Modulo their span
+the remaining columns give the other coordinate vectors, one
+per $S\setminus\{i\}$. Now choose $i\notin B$. The corresponding
+bits are all exterior, and the differences are independent
+fair bits even conditional on the first bit of each such
+support and on every bit at supports avoiding $i$. This proves
+the uniformity.
+
+Conversely invariance of a linear map makes the sum of its
+columns inside every nonempty $B^d$ zero. Induction on $|B|$
+shows that the sum at each individual support is zero.
+The map therefore factors through the displayed differences.
+With $B=[n]\setminus\{i\}$ only $T$ such differences can vary.
+\end{proof}
+
+For ordered squares $k_2=2$ and $T=n-1$. For $d\ge3$ even
+full symmetry leaves at least $d-1$ coordinates on each pair
+of sites, distinguished by the multiplicity of the first site.
+Thus $T\ge n-1$ except for symmetric squares. In that case
+$T=0$ and a different argument is necessary.
+
+\subsection{A finite budget}
+
+Put $u=T+1$ and assume
+\begin{equation}\label{po:range}
+ n\ge128,\quad 2\le d\le n,\quad T\ge n-1,\quad
+ 2^{-n/8}\le\epsilon<1,\quad
+ m\ge1,\quad R=\sum_{j=0}^{\min(m,l)}\binom lj\le 2^{u/2}.
+\end{equation}
+
+\begin{lemma}\label{po:budget}
+With $2^T$ independent labels each of minimum positive mass at
+least $2^{-nd-1}$, we may impose simultaneously at most
+$2^{3+n+2l}$ applications of Lemma~\ref{pr:net} with these
+$T,m,R$ and error $\eta=\epsilon/16$. The failure probability
+is less than the bound in Lemma~\ref{po:prescribe} for
+$h=\lfloor 2^{u/2}\rfloor$.
+\end{lemma}
+\begin{proof}
+The mesh parameter is at most $2^{10}R/\epsilon\le2^u$.
+Since $l+1\le R$ and $l\ge n$, summing \eqref{pr:tail}
+gives failure at most
+\[
+      2^{6+n+2l+uR-2^{3u/4-14}}
+          < 2^{-1-h(nd+u+1)} .
+\]
+Indeed $2^{u/4-14}\ge4u^2$ for $u\ge128$, first by direct
+comparison and then by comparing successive ratios. Use
+$h,R,l\le2^{u/2}$ and $nd\le u^2$. The last bound on
+failure suffices since $2^T+1\le2^u$.
+\end{proof}
+
+\subsection{The simultaneous law}
+
+A subcube $Z$ is obtained by fixing some of the orbit bits.
+Call it admissible here if $g$ is uniform on $Z$, a rank
+test on the unfixed columns. The whole cube and each prescription
+of the interior of a proper support are admissible.
+
+\begin{theorem}\label{po:ordered}
+Assume \eqref{po:range}. There is a rational probability
+law on signs $S$ with the following simultaneous properties.
+The law is unchanged by $S\mapsto-S$. Each sign is balanced
+even on every fiber of $g$, and every polynomial phase test
+of degree at most $m$ has correlation at most $\epsilon$
+with it.
+
+For each sign, each admissible subcube $Z$, nonempty $B$,
+$s,t\in\{-1,1\}$ and every such real polynomial $P$,
+\begin{equation}\label{po:joint}
+ \left|\E_{x\in Z}
+ \left(\ind_{\{S(x)=s,\ S(x+\Delta_B)=t\}}
+              -\frac{1+st\lambda_{n,d}}4\right)\ee(P(x))\right|
+                        \le\epsilon/4.
+\end{equation}
+In particular for $A=\{S=1\}$ and every nonempty proper $B$,
+\[
+ \left|C_B(A)-\alpha_{n,d}/2\right|\le\epsilon/4,\qquad
+ \left|\E_z S(x^0(B,z))S(x^1(B,z))-\lambda_{n,d}\right|
+              \le\epsilon .
+\]
+The law gives, at every individual legal pair, exact joint
+probabilities $(1+st\lambda_{n,d})/4$.
+
+Alternatively one can require $S(\mathbf0)=-S(\mathbf1)$
+for every sign, so $C_{[n]}(A)=0$. All the above statements
+hold with just the following change to the individual-pair
+probabilities. At seed zero replace $\lambda_{n,d}$ by $-1$
+on the full support and by
+\begin{equation}\label{po:exception}
+                \lambda^*_{n,d}
+                =2\frac{2^{n-d}-1}{2^n-2}-1
+\end{equation}
+on proper supports.
+\end{theorem}
+
+\begin{proof}
+At each seed $v\in\mathbb F_2^T$ draw independently an ordered
+list of $d$ independent binary linear forms on $\mathbb F_2^n$,
+uniform among such lists, and an independent fair sign $\rho_v$.
+Use Lemma~\ref{pw:rank} to realize \eqref{pw:full} by a mask
+$M_v$ with one prescribed representative per support. Put
+\[
+                   S(x)=\rho_{g(x)}\chi_{M_{g(x)}}(x).
+\]
+For the second law only, at seed zero condition the list on
+its common kernel missing the all-ones vector. This is possible
+by taking the first $d$ coordinate forms. The minimum positive
+probability of a list together with its sign is at least
+$2^{-nd-1}$ in either version.
+
+Every mask has some support with odd sum of its coefficients,
+for instance a degree-$d$ support by Lemma~\ref{pw:rank}. On
+its seed fiber, toggling every bit of just that support is a
+bijection of the fiber and negates the sign. This proves the
+exact balance for every choice of labels.
+
+For fixed $x$ and $B$ the two signs read the same label.
+By \eqref{pw:product} their product is $1$ exactly when
+$\ind_B$ lies in the chosen kernel. Without the extra condition
+its probability is $\alpha_{n,d}$ by Theorem~\ref{pw:sharp}.
+With the extra condition at seed zero it is zero for $B=[n]$.
+Every other nonzero vector has the same inclusion probability
+there since independent pairs of vectors can be extended to
+bases. Counting gives $(2^{n-d}-1)/(2^n-2)$. The common
+fair sign gives the stated probabilities for each pair event.
+Write $p_{B,v}(s,t)$ for these probabilities.
+
+Apply Lemma~\ref{po:budget} once to $S$. For each $Z,B,s,t$
+apply it to the centered variable
+\[
+       \ind_{\{S(x)=s,\ S(x+\Delta_B)=t\}}-p_{B,g(x)}(s,t)
+\]
+on uniform $Z$. To apply Lemma~\ref{pr:net} literally,
+obtain $x$ by overwriting the fixed bits of a uniform word.
+This partitions the ambient cube by its resulting seed into
+$2^T$ equal parts. The variable is bounded by one in absolute
+value, centered at every fixed word, and uses one label.
+The overwritten phase is still a polynomial of degree at
+most $m$. The number of applications is at most
+$1+4\cdot2^n3^l\le2^{3+n+2l}$.
+
+One can select the successful assignments by a finite rational
+test with slack. On the coefficient grid of Lemma~\ref{pr:net}
+with tolerance $\eta$, approximate each correlation magnitude
+within $\eta/8$ and test it against $9\eta/8$. Every failure
+of this test witnesses a correlation exceeding $\eta$.
+Every success gives a bound $2\eta$ for all real coefficients,
+since rounding changes the exponential by at most $\eta/4$.
+Replacing $p_{B,g(x)}(s,t)$ by $(1+st\lambda_{n,d})/4$
+costs at most $2^{-T}$ on uniform $Z$, since any change is
+confined to seed zero. The total is less than $\epsilon/4$.
+
+By Lemma~\ref{po:prescribe} put a rational law on these
+successful assignments retaining all original joint laws
+of at most $\lfloor2^{u/2}\rfloor$ seed labels. In particular
+this retains the exact individual-pair probabilities. Averaging
+also with simultaneous reversal of the fair signs preserves
+those joint label laws and the estimates, since it just exchanges
+$(s,t)$ with $(-s,-t)$ in the pair tests. Finally use
+$Z$ given by fixing $B^d$ to zero for a proper $B$ and take
+the constant phase in \eqref{po:joint}. Summing with weights
+$st$ gives the asserted product estimate.
+\end{proof}
+
+Thus in the first law every distribution on legal pairs has
+exact expected product $\lambda_{n,d}$ and exact expected
+indicator count $\alpha_{n,d}/2$, including weights depending
+on the whole exterior. In the second law the expected product
+is at most $\lambda^*_{n,d}\le\lambda_{n,d}+\epsilon$.
+The expectations here are over signs from the indicated law.
+Every member already meets the simultaneous phase and
+proper-support tests. The exceptional value \eqref{po:exception}
+is optimal for the worst individual proper pair among these
+seed-dependent Walsh constructions with the full prescription.
+Indeed at seed zero the kernel of zero values of the support
+polynomial must omit the all-ones vector. By the weight bound
+in the proof of Theorem~\ref{pw:sharp} it has at least
+$2^{n-d}-1$ nonzero points, all proper. Average the products
+starting at the all-zero word over those $2^n-2$ possible
+proper supports, then average over the assignments.
+
+For instance $m\le u/(2\log_2(1+n^d))$ suffices for the
+degree bound. For fixed $d$ and a proper position subgroup,
+$k_d=d!/|\Gamma|\ge2$, so $T\ge\binom{n-1}{d-1}$.
+For full symmetry at $d\ge3$, the $d-1$ choices of the
+doubled site give $T\ge(d-2)\binom{n-1}{d-2}$.
+The conditions in \eqref{po:range} involve only integers and
+rational comparisons after taking bounded powers. The proof
+uses the same finite tests for all coefficient denominators.

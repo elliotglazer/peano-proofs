@@ -1,0 +1,230 @@
+\section{Balanced constructions on the support cube}\label{pc:lower}
+
+Here the bits are indexed by $\mathcal I_n$, one for each
+nonempty subset of size at most $d$. Fix $d\ge2$ and a rational
+$0<\epsilon<1$. Write $a=s(n)$, $\ell=\lceil\log_2(n+1)\rceil$,
+\[
+ \alpha_{n,d}=\frac{2^{n-d}-1}{2^n-1},\qquad
+ \lambda_{n,d}=2\alpha_{n,d}-1,\qquad n\ge d .
+\]
+The pair $x^0(B,z),x^1(B,z)$ has common exterior $z$ and
+constant interior on $\mathcal I(B)$, for $\varnothing\ne B
+\subseteq[n]$. Put $C_B(A)=\E_z\ind_A(x^0)\ind_A(x^1)$ with
+uniform exterior. Write $\rho_m(S)$ for the supremum of
+$|\E_x S(x)\ee(P(x))|$ over all real multilinear polynomials
+of degree at most $m$ in the $a$ bits, with uniform $x$.
+
+\begin{theorem}\label{pc:uniform}
+For all sufficiently large $n$ there is an exactly balanced
+sign $S$ with $\rho_m(S)\le\epsilon$ for some
+$m\ge c_{d,\epsilon}a/\ell^{1/(d-1)}$, $c_{d,\epsilon}>0$.
+For $A=\{S=1\}$,
+\[
+  C_{[n]}(A)=0,\qquad
+   |C_B(A)-\alpha_{n,d}/2|\le\epsilon
+                \quad(\varnothing\ne B\subsetneq[n]).
+\]
+\end{theorem}
+
+\begin{theorem}\label{pc:weighted}
+At the same degree there is a finite rational law on exactly
+balanced signs, invariant under negation, each satisfying
+$\rho_m(S)\le\epsilon$, such that at every individual pair
+\[
+   \left|\E_S S(x^0(B,z))S(x^1(B,z))-\lambda_{n,d}\right|
+                                                    \le\epsilon .
+\]
+\end{theorem}
+
+We adapt the two constructions of
+\cite[Theorems ps:uniform and pt:weighted]{R38} using one
+selector. Only the two-sided count assertion needs to handle
+every support on a single table. For the individual-pair law
+a uniform translation of the selector input suffices.
+
+\subsection{A common initial table}
+
+A label consists of a uniform surjective linear map
+$R:\mathbb F_2^n\to\mathbb F_2^d$ and a fair sign.
+The Boolean polynomial
+\[
+              1+\prod_{i=1}^d(1+(Ry)_i)
+\]
+on binary $y$, reduced to multilinear form, has no constant
+term. Use its coefficients as a Walsh mask on the support bits
+and multiply the character by the label sign. At each input
+this is a fair sign. At a pair its product is one exactly
+when $R\ind_B=0$, since toggling the interior evaluates the
+mask polynomial at $\ind_B$. This event has probability
+$\alpha_{n,d}$ by counting the nonzero elements of the kernel
+and using invertible changes of basis on the domain.
+
+Choose positive integers as follows, with $\delta=\epsilon/128$:
+\[
+ \begin{split}
+ K&=8d\lceil\ell^{1/(d-1)}\rceil,\qquad
+ J=\lceil1/\delta\rceil,\qquad H=2^{J-1}K,\\
+ k&=\lceil\log_2(2H/\delta)\rceil,\qquad
+ L=\text{least odd integer at least }16H^2/\delta^2,\\
+ T&=\lfloor a/2^{k+1}\rfloor,\qquad m=\lfloor T/4\rfloor .
+ \end{split}
+\]
+Take $n$ large, so $H<n$ and there are $kL$ distinct
+singleton bits. Use them in $k$ batches of $L$ bits. Assign
+each other bit to a site in its support, then assign sites
+successively to one of $2^k$ classes currently having fewest
+bits. The largest and smallest class totals differ by at most
+$d n^{d-1}$, since the number assigned to a site cannot
+exceed the number of ordered addresses containing it.
+Each class consequently has at least
+$(a-kL)/2^k-d n^{d-1}\ge T$ bits for large $n$,
+using $a\ge\binom nd\ge(n/d)^d$. Take $T$ of its bits as
+a data block. These formulas give the asserted lower bound on
+$m$, since $2^k\le4H/\delta$.
+
+Use the batch majorities as a binary selector of one of the
+data blocks. The $T$ selected bits form a seed $g(x)$.
+If $|B|\le H$, changing the interior affects at most $H$
+batch bits and touches at most $H$ data blocks. Over the
+uniform exterior, except on mass at most
+\[
+              H\sqrt{2/(L-H+1)}+H2^{-k}\le\delta ,
+\]
+the selector is fixed for all interior fillings and selects
+an untouched data block. Indeed, with $h$ affected bits in
+one batch, at most $h$ counts of the other ones allow a change
+of vote. The largest binomial atom on $l$ fair bits is at
+most $\sqrt{2/(l+1)}$, by induction at even $l=2j$ with
+ratio $(2j+1)/(2j+2)$ and monotonicity of the maximum.
+On the stable exteriors the mass of any one selector is at
+most $2^{-k}$ by completing all the changed bits uniformly.
+This proves the claim as in \cite[Lemma ps:seed]{R38}.
+
+Assign independent labels to all seeds. Let $F(x)$ use the
+label at $g(x+r)$, evaluated on $x$ itself, with addition
+modulo two and $r$ a fixed translation. Partition the ambient
+cube into subcubes by fixing the batch bits and all data
+except the selected block, fixing unused bits as well.
+Each subcube has $T$ free bits, in bijection with the seeds.
+Thus on each one the responses at different points are
+independent and centered. For $r=0$ also test the good exteriors
+just obtained at each $0<|B|<K$. They partition in exactly
+the same way, with $T$ free bits. On each subcube the indicator
+of two positive signs has mean $\alpha_{n,d}/2$ at each point,
+and these indicators at different points are independent.
+
+For clarity we give the joint probability estimate. Apply the
+finite test of \cite[Lemma pr:net and the proof of Theorem
+pt:weighted]{R38} on the $T$ free bits at tolerance $\delta$.
+For the phase tests put
+\[
+      R_0=\sum_{j=0}^m\binom Tj,\qquad q_0=\lceil32R_0/\delta\rceil .
+\]
+On the coefficient grid modulo one of mesh $1/q_0$, compute
+each real and imaginary component to error at most $\delta/8$
+and require each absolute value to be at most $2\delta$.
+Acceptance gives correlation at most $4\delta$ on the subcube
+since the grid rounding costs at most $2\pi R_0/q_0$.
+For the indicator tests require deviation at most $\delta$.
+The probability of any rejection is at most
+\[
+    4(1+2^n)2^a(q_0^{R_0}+4\cdot2^n)
+                           \exp(-\delta^2 2^T/32)\le\delta
+\]
+for large $n$. In fact there are at most $(1+2^n)2^a$ subcubes,
+and $R_0\le 2^{h(1/4)T}$ with binary entropy $h(1/4)<1$,
+by summing the binomial weights of parameter $1/4$.
+Thus $R_0\log_2 q_0=o(2^T)$ and $a+n=o(2^T)$. Restricting a
+polynomial to a subcube preserves the degree bound. Averaging
+therefore gives $\rho_m(F)\le4\delta$ on acceptance, including
+$|\E F|\le4\delta$. At $r=0$, for each $0<|B|<K$ the two-positive
+count differs from $\alpha_{n,d}/2$ by at most $2\delta$,
+including the bad exteriors.
+
+\subsection{Large monochromatic interiors}
+
+Let $u(x)$ be the maximum size of a nonempty set $A$ with
+constant interior in $x$, and put $D=\{u\ge K\}$. We have
+$\Prob(D)\le\delta$ on the ambient cube for large $n$. At
+either endpoint on $B$ of size $b<K$ the same bound holds.
+Indeed a candidate $K$-set with $t$ sites outside $B$
+uses at least
+\[
+     \binom Kd-\binom{K-t}d\ge(t/K)\binom Kd\ge4t\ell
+\]
+free bits of size $d$, where the last inequality follows from
+$\binom Kd\ge(K/d)^d$. Thus its probability is at most
+$2^{1-4t\ell}$. There are at most $n^{2t}$ choices since
+$\binom b{K-t}\le\binom Kt$. Sum over $t\ge1$, allowing
+$b=0$ for the ambient case. The same argument with $b$ in
+place of $K$ when $b\ge K$ gives probability at most $\delta$
+of a second monochromatic $b$-set at either endpoint. A
+larger monochromatic set would also give such a second set.
+
+\begin{proof}[Proof of Theorem~\ref{pc:uniform}]
+Take an accepted table with $r=0$. For $K\le |B|<n$
+choose an exterior subset of relative size within $\delta$
+of $\alpha_{n,d}/2$ by rounding its cardinality. The number
+of exterior bits is at least $\binom{n-1}{d-1}$.
+On $D$, at a word having unique largest monochromatic set $B$
+of size less than $n$, set both the zero-fill and one-fill
+rules to use a positive sign precisely on the chosen exterior
+subset for $B$. At ties and at the constant words use a
+negative sign. On a proper large support the intended rule
+fails at one of the two endpoints on at most $2\delta$
+of exteriors. Hence the count error there is at most
+$3\delta$. At a small support the change costs at most
+$2\delta$ by the endpoint estimate for $D$.
+
+The excess of the more frequent sign above half is now at
+most $3\delta\,2^a$ in cardinality. Correct it exactly by
+flipping a uniform subset of that sign outside $D$.
+Every eligible point has flip probability at most $12\delta$
+since there are at least $(1/2-\delta)2^a$ eligible points.
+On the uniform exteriors of any small support, at either
+endpoint the fraction flipped has variance at most
+$2^{s(K)-a}$. Indeed the list consists of distinct points,
+and two distinct inclusion indicators have nonpositive
+covariance by sampling without replacement. A correction
+exists with fractions at most $13\delta$ simultaneously, by
+the union bound $2^{n+1}\delta^{-2}2^{s(K)-a}<1$ for large $n$.
+It leaves every large endpoint untouched. Thus small-support
+errors are at most $30\delta$. The changes from $F$ affected
+at most $4\delta$ of the cube, giving phase correlations
+at most $12\delta$. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pc:weighted}]
+Take a uniform translation $r$ independent of all labels.
+At each fixed pair of size at most $H$, its translated
+exterior is uniform. Except with probability $\delta$ the
+two seeds therefore agree, whether or not the translated
+interiors are constant.
+
+Independently draw $T_*$ uniformly from $2^jK$, $0\le j<J$.
+On $\{u\ge T_*\}$ replace $F$ by a single new independent
+label evaluated on each input. At a fixed pair of size $b$,
+both values of $u$ are at least $b$ and differ by at most
+$b$, by removing the changed sites from any witnessing set.
+Thus their ratio is at most two, so at most one threshold
+separates them. If both retain the old evaluation then
+$b<H$. Consequently, before conditioning on acceptance, the
+probability of two different label indices is at most
+$1/J+\delta\le2\delta$. The index selection is independent of
+the labels. Equal indices give expected product $\lambda_{n,d}$
+and distinct ones give zero. Conditioning on acceptance of
+the initial table costs at most another $2\delta$ since the
+failure probability is at most $\delta$ uniformly in $r$.
+
+As before, balance by flipping a uniform subset of the
+excess sign outside $D$. Each point has conditional flip
+probability at most $12\delta$. The resulting product error
+is at most $4\delta+48\delta$ by the union bound, and
+$\rho_m\le12\delta$ on every realization. Multiply by an
+independent fair global sign to ensure sign symmetry.
+All choices and conditioning events are finite and rational,
+using fixed precision with strict slack in the phase grid.
+Power comparisons and the binomial bound as in
+\cite[Theorem pt:weighted]{R38} give integer thresholds for
+large $n$ with $d,\epsilon$ as parameters.
+\end{proof}

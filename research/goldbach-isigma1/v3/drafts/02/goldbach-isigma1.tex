@@ -1,0 +1,2815 @@
+% ---- preamble ----
+% Working paper on ternary Goldbach, 17 December 2026.
+% The Fourier estimates are adapted in part from the Palomar Lean
+% development under Apache-2.0. This version supplies a paper argument
+% in weak arithmetic and an independent finite calculation.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.91in,centering,headheight=22pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools,amsthm,array,booktabs}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deepblue}{HTML}{193C53}
+\definecolor{ocean}{HTML}{006358}
+\definecolor{subtle}{HTML}{50616E}
+\usepackage[unicode,colorlinks,linkcolor=deepblue,citecolor=ocean,urlcolor=ocean,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{subtle}Ternary Goldbach}
+\fancyhead[R]{\small\color{subtle}The cyclotomic reduction}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{subtle}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parskip}{0.09em plus 0.06em minus 0.025em}
+\linespread{1.03}
+\renewcommand{\contentsname}{Contents}
+\hypersetup{pdftitle={Ternary Goldbach from the extended Riemann hypothesis with Sigma-1 induction},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\newcommand{\IS}{\mathsf I\Sigma_1}
+\newcommand{\RCA}{\mathsf{RCA}_0}
+\newcommand{\WKL}{\mathsf{WKL}_0}
+\newcommand{\BS}{\mathsf{B}\Sigma^0_2}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\setcounter{tocdepth}{1}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\newcommand{\fx}{\varphi}
+\newcommand{\ee}{\mathrm e}
+
+% ---- introduction ----
+\title[Ternary Goldbach with $\Sigma_1$ induction]{Ternary Goldbach from the extended\\ Riemann hypothesis with $\Sigma_1$ induction}
+\date{17 December 2026 \quad Third draft}
+\begin{document}
+\begin{abstract}
+We reduce ternary Goldbach in $I\Sigma_1$ to the numerical
+extended Riemann hypothesis for cyclotomic fields.  A forbidden
+zero of a primitive Dirichlet function gives one finite record.
+We use cancellation
+between the waves at frequencies a half-period apart, a bound
+on the gamma factors of a conjugate pair, and the energy near
+rational points to start the analytic proof at $2^{32}$. Below
+this threshold two tables with $643023$ entries in all and
+$98$ shifts verify every odd target. A counterexample $n$ would
+require an accepted record for a cyclotomic polynomial of index
+$d$ with $4d^2\le13n$. We give a lower bound for the number
+of ordered representations
+throughout the analytic range. The proposed
+$I\Sigma_1$ proof of the extended Riemann hypothesis would
+discharge the sole arithmetic hypothesis.
+\end{abstract}
+\maketitle
+
+\section{The arithmetic implication}\label{tg:intro}
+
+Let $\mathrm{TG}$ be the following sentence.  Write
+$\mathrm{Pr}(p)$ for $p\ge2$ and the absence of a divisor strictly
+between $1$ and $p$.  All the variables are natural numbers.
+\[
+\forall n\,\bigl(n>5\ \land\ n\text{ odd}\ \longrightarrow\
+ \exists p,q,r\le n\;
+   (\mathrm{Pr}(p)\land\mathrm{Pr}(q)\land\mathrm{Pr}(r)
+               \land p+q+r=n)\bigr).
+\]
+The primes may repeat.  Write $\mathcal E$ for the particular
+sentence $\forall w\,\neg\operatorname{Bad}(w)$ in
+\cite[(1.1)]{ERH}.  The test involves the Taylor polynomial of
+$(s-1)\zeta_K(s)$. It uses rational arithmetic on a proposed
+certificate of a zero off the critical line. Let $\mathcal E_\Phi$
+restrict the input polynomials to cyclotomic polynomials
+$\Phi_d$, including $\Phi_1=X-1$.  The quantifier over $d$ is
+inside the sentence. Section~\ref{gr:record} gives the test in full.
+Write $\operatorname{Bad}_\Phi(d,w)$ for acceptance with first
+component $\Phi_d$. This means that we run the very same test,
+including its initial checks, at that polynomial. Write
+$\mathrm{Good}(n)$ for the bounded implication inside $\mathrm{TG}$.
+For $n\ge1$ let $l(n)$ be the least $j$ with $2^j\ge n$. Let $R(n)$
+be the number of ordered triples of primes summing to $n$. This
+is a bounded count over $p,q\le n$ with $p+q\le n$, testing all
+three entries $p,q,n-p-q$ for primality.
+
+\begin{theorem}\label{tg:main}
+There is a single first-order proof
+\begin{equation}\label{tg:local}
+ \IS\ \vdash\ \forall n\bigl(\neg\mathrm{Good}(n)\ \longrightarrow\
+ \exists d\ge1\ \exists w\,
+       (4d^2\le13n\ \land\operatorname{Bad}_\Phi(d,w))\bigr).
+\end{equation}
+Moreover $\IS$ proves that for every odd $n\ge2^{32}$,
+\begin{equation}\label{tg:count}
+ (\forall d\ge1\ \forall w\,\bigl(4d^2\le13n\to
+        \neg\operatorname{Bad}_\Phi(d,w)\bigr))
+       \ \longrightarrow\quad 4R(n)\,l(n)^3>n^2.
+\end{equation}
+Consequently
+\[
+ \IS\vdash\mathcal E_\Phi\longrightarrow\mathrm{TG},
+ \qquad \IS\vdash\mathcal E\longrightarrow\mathrm{TG}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{tg:proposed}
+Accepting the proposed proof of Theorem~1.1 of \cite{ERH},
+one obtains $\IS\vdash\mathrm{TG}$ and the indicated representation
+bound for all odd integers in the analytic range.
+\end{corollary}
+\begin{proof}
+That theorem proposes an $\IS$ proof of $\mathcal E$.
+It rules out each cyclotomic witness. Apply
+Theorem~\ref{tg:main} and modus ponens.
+The appeal to the proposed proof is external. Both implications
+are independent of the argument for $\mathcal E$ in \cite{ERH}.
+\end{proof}
+
+\paragraph{Method.}
+The Palomar proof \cite{Palomar} uses an exponentially
+weighted circle method above $132\cdot10^{12}$. Here the twists
+for a conjugate pair can be bounded together. The average over
+a full character group also gives a useful sign at the ramified
+primes. This sharpens the estimate for additive exponential sums.
+Both sets of arcs can then share one bound for the integral of
+the squared modulus. We account for the induction used throughout. We first derive the necessary facts
+about primitive Dirichlet functions from $\mathcal E_\Phi$.
+In particular the implication from a zero to an accepted
+record uses only local analytic continuation in $\Re s>0$.
+The record must be accepted even for a zero of multiple order.
+We then bound finite collections of zeros, apply the estimate
+at two scales and extract a positive contribution from triples
+of primes. Only the cyclotomic instances of the numerical assertion in
+\cite{ERH} are used. No proof assistant's soundness enters this
+deduction.
+
+For smaller integers it suffices to add primes in a single
+progression to the same interval of sums of two primes, starting
+with an extra prime at the left endpoint. Section~\ref{tg:cover}
+gives the complete calculation.
+The concluding section explains the return from real analysis in
+weak second-order arithmetic to the displayed first-order theorem.
+
+\tableofcontents
+
+% ---- two_tables ----
+\section{Two prime tables}\label{tg:cover}
+
+\begin{lemma}\label{tg:finite}
+Every odd integer from $7$ to $2^{32}-1$ is a sum of three primes.
+This finite assertion has a proof in $\IS$.
+\end{lemma}
+\begin{proof}
+Write $X=2^{32}-1$, $B=10^6$. The first table supplies all even
+sums from $4$ through $B$. Each prime in a much sparser second
+list then supplies an interval of odd sums. The point is that
+successive intervals meet or are adjacent among the odd integers.
+
+For even $h>0$ and $Y\ge 1$ form one bit for every $i$ from zero
+through $\lfloor(Y-1)/h\rfloor$. Initially set all bits except
+bit zero. For each odd integer $3\le d\le\lfloor\sqrt Y\rfloor$
+with $(d,h)=1$, put
+\[
+ b=\lceil(d^2-1)/h\rceil,\qquad
+ i_0=b+\bigl((-h^{-1}-b)\bmod d\bigr)
+\]
+using the inverse modulo $d$. Clear bits $i_0,i_0+d,\ldots$
+through the end. A bit is cleared in this loop precisely when
+$1+hi$ has a divisor $d$ in the indicated list with $d^2\le1+hi$.
+Every odd composite has such a divisor, since its least prime
+factor is coprime to $h$. Thus the final bits are the primality
+indicators for $1+hi$.
+
+Here is the closed calculation. Bit zero is the least significant
+bit and a shift by $j$ moves bit $i$ to $i+j$.
+\begin{enumerate}
+\item With $(h,Y)=(2,B)$ let $A$ be the integer given by the
+resulting bits. Set $D=2^{500000}-4$. For each set bit $j$ of $A$
+in increasing order clear in $D$ the bits set in $2^j A$.
+Stop at zero. There are $500000$ bits in the table, $78497$ set.
+The loop reaches zero at shift number $98$, for $2j+1=523$.
+\item With $(h,Y)=(30030,X-4)$ take the list consisting of $3$
+and then $1+hi$ at the set bits in increasing order. There are
+$143023$ bits, $35252$ set. The first and last primes after $3$
+are $120121$ and $4294950661$. The maximum gap in the list is
+$990990$ and $X$ exceeds the last entry by $16634$.
+\end{enumerate}
+
+A position $k$ initially set in $D$ represents $2k+2$. Clearing
+it exhibits $2k+2=(2j+1)+(2(k-j)+1)$ with both terms prime.
+This handles $6$ through $B$ among the even numbers. Add $4=2+2$.
+Each prime $q$ in the second list therefore covers the odd numbers
+in $[q+4,q+B]$. The first such interval starts at $7$. Since
+$990990+2\le B$, no odd number is skipped between intervals,
+and the last interval reaches at least $X$.
+
+These instructions involve only bounded loops on integers. For
+example the first loop over the set bits can instead run through
+all positions with $D$ unchanged at an unset bit or after reaching
+zero. A bit may be read by division by a power of two and taking
+the remainder modulo two. The sieve invariant, the meaning of
+the remaining bits of $D$ and the covered initial interval all
+use bounded induction with these operations. Each displayed
+numerical output can be proved by evaluating the indicated
+primitive recursive calculation on numerals.
+\end{proof}
+
+% ---- analytic_foundations ----
+\section{Analytic calculations with number induction}\label{gr:foundations}
+
+We work in $\WKL$. The arithmetic hypothesis on number fields
+first enters at Lemma~\ref{gr:GRH}. We include the details about finite
+tests and selection because the modulus, the degree of a cyclotomic
+polynomial, the number of zeros in a disk and every precision below
+are variables. The finite-test and zero-list arguments adapt
+\cite[\S\S2, 4]{ERH}. We will use only the analytic implication from
+the exclusion of a record. In particular we will give a proof of that
+implication on the open right half-plane.
+
+\subsection{Names, boxes and finite choices}\label{gr:names}
+
+A table is a set of numbers. A name of a real or complex number gives
+rational approximations with error at most $2^{-j}$ on request $j$.
+A list of names means one table with a numerical index. A continuous
+evaluation on a compact box will have such a rule and a uniform
+modulus. On an open region use these data on closed interior boxes.
+A strict sign of a named real has an enumerable witness, namely an
+approximation with error smaller than the certified margin. Equality
+and weak inequalities are $\Pi^0_1$ on a given table of names.
+Throughout, existential assertions about finite successful
+computations include their traces. Such assertions are $\Sigma^0_1$
+relative to the input tables. We can induct on them. We can equally
+induct on $\Pi^0_1$ assertions, by reversing the order up to an
+alleged counterexample.
+
+Three rules suffice for the selections in our calculation.
+\begin{enumerate}
+\item On any prescribed finite list of enumerable questions there is
+a number coding all the answers, including witnesses for every yes.
+Indeed take the greatest $j$ for which $j$ different questions have
+simultaneous witnesses. This bounded maximization of a $\Sigma^0_1$
+predicate follows by induction (in the absence of a greatest $j$
+one can increase $j$ up to the bound). In particular we can fix all
+the comparisons in a given finite array of reals and rational lower
+bounds on every positive gap. There is no corresponding infinite
+sign table among our assumptions.
+\item Finite expressions have names uniformly when the elementary
+operations on boxes have evaluation rules, bounds and moduli, and
+every restricted domain can be certified by strict tests. For
+example one first finds an enclosure excluding zero at an inversion.
+To verify the rule for a variable number of operations, store an
+input box with strict margins and an output bound for each instruction.
+For a stored prefix and a requested final accuracy, propagate the
+requests backwards, reserving half the error at each instruction for
+its own evaluation, using the modulus for the remaining half. One
+may duplicate shared arguments or keep the strongest request. Evaluate
+forwards, projecting approximants to the stored boxes. This is a
+number calculation. By $\Pi^0_1$ induction on a certified prefix
+the outputs satisfy the Cauchy inequalities at every pair of
+precisions and represent the intended operations. A next box and
+its strict certificates are found by search using the preceding
+prefix. Existence of a certified prefix of length $i$ is itself
+$\Sigma^0_1$, so there is a whole trace. Using first successes in a
+fixed enumeration gives uniform names by recursive comprehension.
+This also works for prescribed finite families and for all numerical
+indices of a single total evaluation rule. Where bounds hold on a
+whole box, the backwards requests give a modulus on the box.
+\item Closed problems on finite boxes, given by enumerable open
+exclusions, have a $\Pi^0_1$ feasibility test. Use binary subdivisions
+of the box, discarding a closed subbox when a strict containment in
+a forbidden open box has been seen. The tree of compatible prefixes,
+using at most stage $j$ tests through level $j$, is bounded and can
+be coded by a binary tree, with the dimensions as number inputs.
+A point gives arbitrary depth, and arbitrary depth gives a point by
+weak K\"onig's lemma. The latter assertion uses the common modulus
+for the shrinking diameters. This proves also the finite subcover
+rule for enumerable open covers and applies on closed subdiagrams.
+To solve a finite family of individually feasible problems given
+in one table, induct on the $\Pi^0_1$ feasibility test for the
+product of the first $i$ boxes, appending one solution in the
+induction step. This gives a simultaneous solution without
+induction on existence of a sequence of sets.
+\end{enumerate}
+For example, maxima of continuous real functions on a box have
+names by finite meshes and their moduli, and are attained by the
+third rule. Disks can be parametrized by a box or obtained by radial
+projection from a square. A pointwise positive continuous function
+on a compact box has a positive rational lower bound, found by
+search with mesh errors. Where a calculation uses a finite open
+cover by local rules agreeing on overlaps, one can search for a
+finite mesh with every enlarged cell inside a certified open box.
+Existence follows by the tree argument, since otherwise arbitrarily
+small bad cells yield a point in no open box.
+
+\subsection{Integration and elementary functions}\label{gr:calculus}
+
+Write $\mathrm e(x)=\exp(2\pi\ii x)$. We recall the estimates and
+the elementary calculus used also in the Fourier argument below.
+On $|w|\le B$, with $B\ge1$ rational, the exponential series after
+index $j\ge 2B$ has tail at most $2B^{j+1}/(j+1)!$ by the ratios.
+This gives a modulus of convergence and applies also to the series
+of derivatives after shifting the indices. The binomial theorem
+on finite sums and these tails give the addition law. Conjugation
+commutes with evaluation, hence the imaginary exponential has
+modulus one. The real exponential is positive by the addition law
+and is strictly increasing by the positive series. For $x>0$ use
+\[
+        \log x=2\sum_{k\ge0}\frac{v^{2k+1}}{2k+1},
+                 \qquad v=\frac{x-1}{x+1}.
+\]
+On $0<a\le x\le b$ the maximum of the two endpoint values of
+$|v|$ is strictly less than one, giving geometric tails. The
+derivative is $1/x$ by the geometric series. Differentiating
+$\exp(\log x)/x$ proves inversion and hence the product law.
+Nonnegative square roots can be computed by rational grids, with
+$|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$.
+
+For clarity, continuous integrals on finite intervals, including
+intervals with named endpoints, are defined by grids after affine
+parametrization. The error is bounded by length times maximum
+oscillation on a cell. Subdivision, the integral inequality for the
+complex modulus and product integration follow from common
+refinements and finite sums. The mean value theorem for reals uses
+attainment on a closed interval after subtracting the secant line.
+For a named derivative continuous with a modulus, summing the
+increment estimates gives the fundamental theorem of calculus.
+Conversely the derivative of the integral with variable endpoint is
+the integrand by the oscillation estimate. These proofs give
+integration by parts, the one-variable substitution rule by the
+chain rule, and Taylor's formula with integral remainder by repeated
+integration by parts. For a variable order use the one table of
+integrals and induction on the identities. Uniformly convergent
+series with given tails can be integrated termwise. The same
+argument on the derivatives justifies the preceding differentiations
+by integrating back on a segment. For improper integrals we give
+tail bounds and first do the calculation on finite intervals.
+For example $u^j e^{-a u}$ on $u\ge0$, $a>0$, is bounded by
+$j!(2/a)^j e^{-a u/2}$, uniformly also for variable integers $j$.
+Integration by parts gives its integral $j!/a^{j+1}$.
+
+Define $\arctan x=\int_0^x(1+t^2)^{-1}\dd t$ and
+$\pi=4\arctan 1$. Differentiation gives
+$\exp(\ii\arctan x)=(1+\ii x)/\sqrt{1+x^2}$.
+The substitution $t=1/u$ gives
+$\arctan x+\arctan(1/x)=\pi/2$ for $x>0$.
+These formulas give the circle parametrization, with the endpoints
+on the axes by continuity. The exponential of $\ii\pi/2$ is $\ii$.
+Strict increase of the angle above gives the first quadrant and
+its rotations, so $\exp(2\pi\ii x)=1$ exactly for integral $x$.
+One can take the integer part of a named real by a finite list of
+comparisons inside a given integer bound. For $\Re z>0$ put
+$\arg z=\arctan(\Im z/\Re z)$ and
+$\log z=\log|z|+\ii\arg z$. This branch has derivative $1/z$ by
+the two real derivatives. Powers with positive real base and the
+powers of $z$ below use these logarithms.
+
+The numerical bounds we use include
+\begin{equation}\label{gr:numbers}
+  3.14159<\pi<3.14160,\qquad
+  2.71828<\exp(1)<2.71829,\qquad
+  2/3<\log 2<7/10 .
+\end{equation}
+For the first use $4\arctan(1/5)-\arctan(1/239)=\pi/4$.
+Indeed, two doublings of $\arctan(1/5)$ give tangent
+$120/119$ and subtraction gives tangent one. The angle is in
+the first quadrant by $4/5<\pi/2$ and monotonicity.
+In each arctangent take terms
+$(-1)^j x^{2j+1}/(2j+1)$ for $0\le j<5$ with error at most
+$x^{11}/11$, by integrating the geometric remainder. Thus, writing
+$P$ for that polynomial,
+\[
+ \left|\pi-16P(1/5)+4P(1/239)\right|
+ \le (16/5^{11}+4/239^{11})/11<4\cdot10^{-8},
+\]
+and the central rational is between $3.141592$ and $3.141594$.
+For the second bound take the exponential terms through $9$ and
+the tail $2/10!$. For the third take $v=1/3$ and bound the terms
+after the first by $2v^3/(3(1-v^2))$.
+
+\paragraph{Analytic names and contours.}
+Our holomorphic functions are given by elementary analytic operations
+or by locally uniform approximations by such functions with specified
+errors. On a rectangle the integral of a continuously differentiable
+analytic function around its boundary is zero by applying the
+fundamental theorem to the two coordinate derivatives and using
+$\partial_y f=\ii\partial_x f$. The same rule holds on a disk or
+rectangle with disjoint interior disks removed. In the horizontal
+slicing, for example, integrate $\partial_x f$ on each remaining
+interval. Its two endpoint values give the boundary contributions
+with opposite signs, including the reversed orientation on the
+holes. The vertical slicing gives the other coordinate. To justify
+the common area integral by grids, the boundary consists of finitely
+many monotone arcs after splitting at the four extrema of each
+circle. An arc monotone in each coordinate meets at most a constant
+times one plus the sum of its two coordinate ranges divided by the
+mesh in grid cells, by counting crossings of grid lines (including
+neighbor cells at a grid vertex). Their area thus tends to zero with
+an explicit bound for a finite list. The boundary parametrizations
+agree with the slicing by one-variable substitution, splitting at
+tangencies and using limits there. For each requested accuracy,
+compare both sliced integrals with the same finite sum over the
+interior cells of one fine mesh. Only this mesh and the given
+tangencies require exact comparisons. The sliced integrals
+themselves have names by parametrization of the boundary pieces,
+so one needs no table of cell classifications over all meshes.
+The same absolute-area estimate
+justifies slicing the truncated elementary double integrals used
+below.
+
+Delete a small circle about $w$ for the integrand $f(s)/(s-w)$.
+Its integral on that circle divided by $2\pi\ii$ differs from $f(w)$
+by at most the oscillation there. This proves Cauchy's formula.
+The formula passes to locally uniform approximations on disks, since
+the evaluation contour is separated from the argument. Expanding
+the kernel geometrically gives the Taylor coefficients and derivative
+names. On a concentric disk of radius $vR$, $0<v<1$, the tail
+after degree $j$ is bounded by $Mv^{j+1}/(1-v)$ for a bound $M$
+on the circle of radius $R$. In particular the limits are analytic.
+Local uniformity for parameter integrals follows the same way,
+first using truncated Riemann sums. For the maximum modulus
+principle, rotate an attained interior maximum to a nonnegative
+real value and take the circle mean. A strict deficit in the real
+part at one point of a small circle would give a deficit on an
+arc. Equality forces constancy on all such circles.
+An identity on a disk extends along a segment in our half-planes
+or in the whole plane by a finite chain of overlapping disks of
+common sufficiently small radius. Induct on vanishing at all
+rational points of each disk, a $\Pi^0_1$ test. At the next center
+in the old disk all coefficients vanish and the expansion applies.
+This proves the identity principle needed here, including that an
+analytic function with a specified nonzero value has finite order
+at any zero. To find the order, first search for a nonzero Taylor
+coefficient, then settle the preceding finite list of signs. The
+initial searches on a given finite tuple finish together by
+$\Sigma^0_1$ induction on a trace of successes.
+
+Fix a finite tuple of distinct named zeros and positive orders no
+larger than the actual orders. Division by all their linear powers
+is an analytic operation on these data. Choose $\eta>0$ rational
+with mutual distances greater than $8\eta$ and the disks of radii
+$4\eta$ in the region. Near a zero of order at least $k$, on the
+disk of radius $2\eta$ use its Taylor series with the first $k$
+terms dropped and indices shifted. The remaining tail after
+degree $j$ is at most $M(4\eta)^{-k}2^{-j}$, using a bound on
+the disk of radius $4\eta$. The other factors there are separated
+from zero. Direct division outside the disks of radii $\eta$
+completes the open cover, with agreement on overlaps. This
+also supplies the divisions needed for removable poles. For the
+residue rule delete disks around a finite list of poles inside a
+rectangle. Integration of the local Laurent series on each small
+circle gives zero for every term except the one of power $-1$,
+which contributes $2\pi\ii$ times its coefficient.
+
+\begin{lemma}[Zeros on one disk]\label{gr:list}
+For an entire function $F$ as above with $F(2)\ne0$, and a given
+integer $D\ge2$, all its distinct zeros in $|s-2|\le D$ and
+their multiplicities can be given in one finite tuple of names
+and integers. If $n_D$ is their number counted with multiplicity,
+\[
+         3^{n_D}|F(2)|\le \max_{|s-2|=4D}|F(s)|.
+\]
+\end{lemma}
+\begin{proof}
+First the inequality holds for every exhibited tuple, by dividing
+out its factors. At the center the denominator has modulus at most
+$D^{n_D}$, and on the outer circle at least $(3D)^{n_D}$.
+Apply maximum modulus to the quotient. This gives a numerical
+bound on possible lengths, also at radius $D+1$.
+
+On a rational closed disk $B$ strictly inside $|s-2|<D+1$ use
+the enumerable test requiring positive boundary modulus and
+\[
+        \left|(2\pi\ii)^{-1}\int_{\partial B} F'/F\right|>1/2 .
+\]
+A successful disk contains a zero, by the contour rule if there
+were none. Conversely every zero admits arbitrarily small successful
+disks containing it in the interior, by dividing by its exact
+order locally and integrating the logarithmic derivative. The
+integral of $1/(s-\rho)$ about such a disk is $2\pi\ii$ by
+Cauchy's formula. Maximize the number of pairwise disjoint
+successful disks, using the preceding length bound and the
+enumerable test. Indeed any such family has a simultaneous tuple
+of zeros by the closed product rule in \S\ref{gr:names}.
+If another distinct zero in the open region had been missed,
+separate the enlarged finite tuple by a common positive distance
+and find smaller successful disks about them all. These strict
+searches can again be collected by induction on a finite trace.
+This contradicts maximality. Select the required sublist and
+multiplicities by the finite comparison and derivative rules.
+\end{proof}
+
+This is the finite-list method of \cite[\S4, Listing zeros]{ERH}.
+Directly maximizing the length of a tuple at \emph{some} positive
+separation would place an existential quantifier in front of a
+closed feasibility test. We never require one table of the zero
+lists for all disk sizes.
+
+\section{Primitive series and cyclotomic records}\label{gr:series}
+
+\subsection{The gamma factor}
+
+For $\Re s>0$ put
+$\Gamma(s)=\int_0^\infty e^{-u}u^{s-1}\dd u$.
+On compact subsets the lower tail to $\eta<1$ is at most
+$\eta^a/a$ for a lower bound $a>0$ on $\Re s$, and the upper
+tail uses the polynomial-exponential estimate of
+\S\ref{gr:calculus}. Integration by parts gives
+$\Gamma(s+1)=s\Gamma(s)$ and $\Gamma(1)=1$.
+For positive integers $m$ the beta integral with the factor
+$(1-u/m)^m$ on $[0,m]$ replacing $e^{-u}$ gives
+\[
+       \int_0^m(1-u/m)^m u^{s-1}\dd u
+              =\frac{m^s m!}{s(s+1)\cdots(s+m)}
+\]
+by successive integrations by parts. For $0\le u\le A$ and
+$m\ge2A$ the logarithmic series bounds
+$|m\log(1-u/m)+u|\le 2A^2/m$, and $(1-u/m)^m\le e^{-u}$
+on $[0,m]$ controls the upper tail. Thus the right side converges to
+$\Gamma(s)$ locally uniformly. Its reciprocal is
+\[
+       s\exp((H_m-\log m)s)\prod_{j=1}^m(1+s/j)e^{-s/j},
+                 \qquad H_m=\sum_{j=1}^m1/j .
+\]
+Here $H_m-\log m$ tends to a number $\gamma\in[0,1]$
+with error at most $1/m$, by integral comparison on each
+interval. On $|s|\le A$ the log tail of the product after
+$m>2A$ is bounded by $2A^2/m$, using the power series at
+one on each tail factor. These estimates give an entire
+reciprocal, nonzero off the nonpositive integers and with a
+simple zero at each of them. Hence $\Gamma$ has the meromorphic
+continuation given by its recurrence, with residues
+$(-1)^j/j!$ at $-j$ for $j\ge0$. At zero
+$\Gamma(s)=1/s-\gamma+O(s)$ by the product.
+
+Put $\psi=\Gamma'/\Gamma$. In $\Re s>0$ the local derivative
+calculation gives
+\[
+   \psi(s)=\lim_{m\to\infty}\left(\log m-\sum_{j=0}^m
+                \frac1{s+j}\right).
+\]
+For $x>0$ compare the decreasing summand with its integral to
+get $\log x-1/x\le\psi(x)\le\log x$. In particular
+\begin{equation}\label{gr:psi}
+   |\psi(x+\ii y)|\le 6+18|y|\qquad (1/4\le x\le5/4).
+\end{equation}
+Here the real argument contributes at most $6$, and for the
+difference use $|y|\sum_{j\ge0}(x+j)^{-2}\le18|y|$,
+since $\sum_{j\ge1}j^{-2}\le2$. At $x=-1/4$ one
+recurrence adds at most $4$ to this bound.
+
+We need the precise identity
+\begin{equation}\label{gr:critical}
+           |\Gamma(1/2+\ii t)|^2=\pi/\cosh(\pi t).
+\end{equation}
+For $s=1/2+\ii t$ the product of the two integrals at $s,1-s$
+equals
+\[
+      \int_0^\infty \frac{u^{s-1}}{1+u}\dd u
+        =\int_{\R}\frac{e^{s v}}{1+e^v}\dd v .
+\]
+Indeed, in the first variable $x$ put $x=uy$ with $y$ the
+second variable and integrate $e^{-(1+u)y}$ in $y$.
+On compact subintervals in $u$ the change and interchange
+follow by truncating $y$ away from zero and infinity. The
+discarded $u$-ranges $u<A^{-1}$ or $u>A$ require either
+$x$ or $y$ outside $[A^{-1/2},A^{1/2}]$, so the absolute
+error goes to zero by the original tails. Integrate the
+last integrand on the rectangle with real endpoints $\pm B$
+and height $2\pi$. The vertical errors tend to zero with
+bound $O(e^{2\pi|t|-B/2})$ for $B\ge1$. The residue at
+$\pi\ii$ is $-e^{\pi\ii s}$ and the top integral is the
+bottom one times $-e^{2\pi\ii s}$. Division gives
+$\pi/\sin(\pi s)$, proving \eqref{gr:critical}.
+
+We record also a horizontal estimate. For fixed $0<\theta<\pi/2$,
+$-1/2\le\sigma\le3/2$ and $|t|\ge1$,
+\begin{equation}\label{gr:rotate}
+        |\Gamma(\sigma+\ii t)|\le C_\theta e^{-\theta|t|}.
+\end{equation}
+Evaluate the integral for $\Gamma(1+\sigma+\ii t)$ on
+the ray of angle $\theta\operatorname{sgn}(t)$ and divide
+by $\sigma+\ii t$. For the ray change use $u=e^v$ and
+translate the real $v$-line by $\ii\theta\operatorname{sgn}(t)$.
+The two vertical ends at $v=\pm B$ have bounds tending to
+zero from $e^{-B/2}$ and
+$\exp(5B/2-e^B\cos\theta)$, respectively.
+The remaining integral apart from $e^{-\theta|t|}$ is bounded
+by $\int_0^\infty (u^{-1/2}+u^2)e^{-u\cos\theta}\dd u$.
+A rational upper bound follows by separating at one.
+Thus no uniform argument estimate up to the imaginary axis
+is assumed.
+
+\subsection{Characters and their series}
+
+Let $d\ge1$, let $\varphi(d)$ be the number of units
+modulo $d$, and put
+$\Lambda(n)=\log p$ if $n=p^j$ with $p$ prime and $j\ge1$,
+and zero otherwise. We use characters of the unit group
+extended by zero to the nonunits. For $d=1$ there is one
+character, identically one, including at zero.
+
+\begin{lemma}\label{gr:characters}
+The characters form an orthonormal basis on the unit group
+with normalized counting measure. Every character modulo
+$q\ge1$ agrees on the units with a primitive character modulo
+some $d\mid q$. For primitive $\chi$ modulo $d$,
+\begin{equation}\label{gr:gauss}
+      \sum_{b\bmod d}\chi(b)\mathrm e(mb/d)
+             =\overline{\chi(m)}\,\tau_\chi,\qquad
+      \tau_\chi=\sum_{b\bmod d}\chi(b)\mathrm e(b/d),
+                   \qquad |\tau_\chi|=\sqrt d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a finite abelian group of order $h$, encode character
+values by exponents of $\mathrm e(1/h)$, since the order
+of each element divides $h$ by coset counting. Adjoin to
+a subgroup an element whose order modulo it is $k$.
+Every character of the subgroup extends in exactly $k$ ways
+by assigning to the new element a $k$th root of the old value
+on its $k$th power. These assignments are consistent by division
+of exponents with remainder. The roots are on the chosen grid,
+since the order of that $k$th power divides $h/k$.
+Induction on the increasing subgroups gives $h$ characters.
+Their pairwise orthogonality follows by translating the sum
+of a nontrivial quotient, hence also the dual orthogonality
+by the square matrix identity. Equivalently, the exponents
+on an element of order $f$ run through each $f$th root
+$h/f$ times by starting with its cyclic subgroup.
+
+To see surjectivity of reduction of units to any divisor, retain the prescribed
+congruence and choose residue one at the remaining primes by
+the Chinese remainder construction (two coprime moduli use
+the Euclidean identity, then iterate). Minimize the positive
+divisor through which the character factors, testing constancy
+on the fibers. The descended character is primitive, meaning
+it does not factor through a proper divisor. For a unit $m$
+in \eqref{gr:gauss} change variables by $m$. Otherwise choose
+$p\mid(m,d)$ prime and a unit $v\equiv1\bmod d/p$ with
+$\chi(v)\ne1$, using primitivity. Translation by $v$ leaves
+the exponential unchanged and kills the sum. The sum of the
+squared moduli over $m\bmod d$ is $d\varphi(d)$ by the
+finite geometric sum. This proves \eqref{gr:gauss}, also at $d=1$.
+All group tables and searches here use finite numbers and
+integer congruences.
+\end{proof}
+
+For $\Re s>1$ set
+\[
+  L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}
+        =\prod_p(1-\chi(p)p^{-s})^{-1},\qquad
+  -\frac{L'}{L}(s,\chi)=\sum_{n\ge1}\Lambda(n)\chi(n)n^{-s}.
+\]
+Indeed unique factorization follows from the Euclidean algorithm
+and finite division. Expand finite products, with all terms
+through $Y$ present at the primes through $Y$. For $\Re s\ge
+1+\eta$, $\eta>0$, the remaining absolute series is at most
+$Y^{-\eta}/\eta$ for integral $Y\ge1$. The Euler logarithms
+$\sum_{p,j\ge1}\chi(p)^j p^{-js}/j$ have the same tail bound
+in $p^j$, proving nonvanishing. Derivatives of fixed or variable
+order use $(\log n)^j/j!\le n^{\eta/2}(2/\eta)^j$ with the
+smaller exponent in the tail. This proves the formulas as
+analytic identities. We write $\zeta$ for the case $d=1$.
+
+\subsection{Completion and growth}\label{gr:theta}
+
+For a primitive character $\chi$ let $a=0,1$ be determined by
+$\chi(-1)=(-1)^a$. Write $b=1$ for $d=1$ and $b=0$ otherwise.
+Put, initially in the Euler half-plane,
+\[
+ Z_\chi(s)=(d/\pi)^{(s+a)/2}\Gamma((s+a)/2)L(s,\chi),
+ \qquad F_\chi(s)=(s(s-1))^b Z_\chi(s).
+\]
+We shall show that $F_\chi$ is entire with
+\begin{equation}\label{gr:FE}
+      F_\chi(s)=w_\chi F_{\bar\chi}(1-s)
+               =w_\chi\overline{F_\chi(1-\bar s)},\qquad
+      w_\chi=(-\ii)^a\tau_\chi/\sqrt d.
+\end{equation}
+For every integer $D\ge2$ there is the bound
+\begin{equation}\label{gr:growth}
+       \log|F_\chi(s)|\le C_d D\log(2D)
+            \quad (|s-2|\le4D,\ F_\chi(s)\ne0)
+\end{equation}
+with a single computable $C_d$ independent of $D$.
+
+Here are the integral details. The real Gaussian integral is
+$\int_\R e^{-\pi x^2}\dd x=1$. Square the integral over the
+positive axis and put $y=xv$ in the second variable. Integrating
+$x e^{-\pi x^2(1+v^2)}$ first gives
+$(2\pi)^{-1}\int_0^\infty(1+v^2)^{-1}\dd v=1/4$.
+The change and the tails are justified as for
+\eqref{gr:critical}, now using the Gaussian tail.
+The Fourier transform, with kernel $\mathrm e(-\xi x)$,
+of $e^{-\pi A x^2}$ for $A>0$ is
+$A^{-1/2}e^{-\pi\xi^2/A}$. Indeed its derivative in $\xi$
+is $-2\pi \xi/A$ times the transform by integration by parts,
+and its initial value follows by scaling. This also gives the
+transform for $x e^{-\pi A x^2}$ by multiplying that answer
+by $-\ii \xi/A$. The tails of the integrals and the
+differentiations are dominated, on $|x|\ge1$, by polynomial
+multiples of $e^{-\pi A|x|}$.
+
+Periodize either Gaussian input $f$ with period $d$. The
+sum at $y$ is $\sum_{j\in\Z} f(y+jd)$, whose $m$th Fourier
+coefficient for that period is $\widehat f(m/d)/d$ by
+integration on a period. Both this periodization and the
+series of the indicated coefficients converge uniformly,
+by Gaussian tails (on $[0,d]$ use $|y+jd|\ge (|j|-1)d$
+for $|j|\ge2$). To verify equality, rescale the period to
+one. The difference has all coefficients zero, so its
+convolutions with $k^{-1}|\sum_{0\le j<k}\mathrm e(j x)|^2$
+are zero. The kernel is nonnegative of mass one and on
+$\eta\le x\le1-\eta$, $0<\eta<1/2$, it is bounded by
+$1/(k\sin^2(\pi\eta))$ by the geometric sum. First use the
+modulus of continuity near the endpoints, then increase $k$.
+This proves equality without a general Fourier convergence
+assumption.
+
+Put
+\[
+     \Theta_\chi(t)=\sum_{n\in\Z} n^a\chi(n)e^{-\pi n^2t/d}
+                   \qquad(t>0),
+\]
+with $0^0=1$. Take $A=t/d$, evaluate the periodization at
+the residues and use \eqref{gr:gauss}. One obtains
+\[
+     \Theta_\chi(t)=w_\chi t^{-1/2-a}\Theta_{\bar\chi}(1/t).
+\]
+Conjugating the Gauss sum and replacing the residue by its
+negative gives $w_\chi w_{\bar\chi}=1$. In particular
+$w_\chi=1$ when $d=1$.
+For $t\ge1$, $n\ge1$, $\pi n^2 t\ge n+t$, so
+\[
+   |\Theta_\chi(t)-b|\le B_d e^{-t/d},\qquad
+                     B_d=2\sum_{n\ge1}n e^{-n/d}.
+\]
+Consequently
+$J_\chi(s)=\int_1^\infty(\Theta_\chi(t)-b)t^{(s+a)/2}\dd t/t$
+is entire. Mellin integration in $\Re s>1$ gives
+\[
+       2Z_\chi(s)=J_\chi(s)+w_\chi J_{\bar\chi}(1-s)
+                           +2b\left(\frac1{s-1}-\frac1s\right).
+\]
+Indeed over $(0,\infty)$ subtract the constant $b$, integrate
+each term and pair $n,-n$. The discarded terms beyond $Y$
+have absolute integral at most
+$2(d/\pi)^{(\Re s+a)/2}\Gamma((\Re s+a)/2)
+Y^{1-\Re s}/(\Re s-1)$. Split at one and use the preceding
+transformation on $(0,1)$. This proves \eqref{gr:FE}, including
+$F_1(0)=F_1(1)=1$ for the conductor-one character. For
+\eqref{gr:growth} both $J$-integrals on the indicated disk
+are bounded by $B_d d^{m+1}m!$ with $m=2D+3$.
+Use $m!\le m^m$ and $|s(s-1)|\le(4D+3)^2$ after clearing
+the poles. These bounds give \eqref{gr:growth} by taking
+integer upper bounds on the fixed logarithms depending on $d$.
+
+It follows from the reciprocal gamma product that $L(s,\chi)$
+is entire for primitive $d>1$. For $d=1$ the possible pole
+at zero is canceled by the reciprocal gamma factor and the
+only pole is simple at one. For an arbitrary character modulo
+$q$ induced by a primitive $\chi$ modulo $d$ the continuation
+is $L(s,\chi)\prod_{p\mid q,\ p\nmid d}(1-\chi(p)p^{-s})$.
+The identity holds first by Euler products. The finite character
+data determine all the factors and the previous tail estimates work
+on each prescribed enlarged box. This gives one uniform system of
+analytic names after clearing the poles.
+
+\begin{lemma}\label{gr:edge}
+Every $L(s,\chi)$ is nonvanishing on $\Re s=1$ away from
+a possible pole at $1$. For primitive characters the zeros
+of $F_\chi$ all lie in $0<\Re s<1$.
+\end{lemma}
+\begin{proof}
+For $\chi$ modulo $q$ let $\chi_0$ be the principal character.
+At $s=1$ only $\chi_0$ has a pole, of order one. If some
+other factor vanished there, the product $\mathcal L(s)$ over
+all characters modulo $q$ would be entire. At a prime $p\nmid q$
+of order $f$ modulo $q$ its Euler factor is
+$(1-p^{-fs})^{-\varphi(q)/f}$ by Lemma~\ref{gr:characters}.
+At $p\mid q$ the factor is one. Thus the Dirichlet coefficients
+$c_n$ are nonnegative integers. The sums at $3/2$ are bounded
+by $3^{\varphi(q)}$ by comparison with
+$\zeta(3/2)^{\varphi(q)}$, using $\zeta(3/2)\le3$.
+The degree $j$ Taylor coefficient at $2$ can be computed from
+the Dirichlet series with tail after $Y$ of modulus at most
+$4^jY^{-1/4}3^{\varphi(q)}$, by
+$(\log n)^j/j!\le4^j n^{1/4}$.
+At the argument zero all terms of this Taylor sum are
+nonnegative. Keeping the terms through degree $m$ and
+indices through $Y$ yields
+\[
+       \mathcal L(0)\ge
+           \sum_{n\le Y} c_n n^{-2}
+                      \sum_{j=0}^m(2\log n)^j/j!.
+\]
+The infinite Taylor statement follows from the circle of
+radius three at $2$. At fixed $Y$ let $m$ increase using
+the common exponential tail at $2\log Y$. Thus
+$\mathcal L(0)\ge\sum_{n\le Y}c_n$ for every $Y$,
+impossible since $c_{p^{fj}}\ge1$ for every $j\ge0$
+for any prime $p$ dividing $q+1$.
+
+For $t\ne0$ the Euler logarithms give at real $\sigma>1$
+\[
+  |L(\sigma,\chi_0)|^3 |L(\sigma+\ii t,\chi)|^4
+                         |L(\sigma+2\ii t,\chi^2)|\ge1,
+\]
+by $3+4\cos x+\cos(2x)=2(1+\cos x)^2$. A zero in the
+middle factor at $\sigma=1$ makes the left side tend to
+zero, since the last factor is regular there. This proves
+the boundary assertion. For the completed function use the
+Euler half-plane, the values at $0,1$ in the pole case and
+the reflection \eqref{gr:FE}.
+\end{proof}
+
+\subsection{The numerical input}\label{gr:record}
+
+We specify precisely the part used of the predicate
+$\operatorname{Bad}$ in \cite[\S4, The input record]{ERH}.
+For $d\ge1$ use the cyclotomic polynomial $f=\Phi_d$,
+degree $h=\varphi(d)$, field $K=\Q[X]/(f)$,
+$D=|\operatorname{disc} K|$ and $a_n$ the number of ideals of
+index $n$ in its ring of integers. In this subsection only, $a,r$
+are record parameters. A record consists of
+\[
+   (f,T,a,r,J,k,L,U,V),\qquad T,a,r\in\Q,\quad
+  0<a<1,\quad 0<r<\min(a,1-a,|a-1/2|),
+\]
+where $J\ge k\ge1$, $L,U,V\ge1$ are integers. Let
+$c=2+\ii T$, $y=a+\ii T$, $B=D3^h(7+|T|)^{h+1}$.
+For $1\le n\le L^4$ let $x_n=(n-1)/(n+1)$, and form
+\[
+\begin{aligned}
+  u_n&=2\sum_{j=0}^{U-1}\frac{x_n^{2j+1}}{2j+1},&
+  b_n&=\frac{2x_n^{2U+1}}{(2U+1)(1-x_n^2)},\\
+  e_n&=\sum_{j=0}^{V-1}\frac{(-\ii T u_n)^j}{j!},&
+  \eta_n&=|T|b_n+(|T|u_n)^V/V!.
+\end{aligned}
+\]
+Use $0^0=1$, $w_{-1}=d_{-1}=0$ and for $0\le j\le J$
+\[
+\begin{aligned}
+ w_j&=\sum_{n=1}^{L^4}\frac{a_n}{n^2}\frac{(-u_n)^je_n}{j!},\\
+ d_j&=\frac{4^j3^h}{L}
+   +\sum_{n=1}^{L^4}\frac{a_n}{n^2}
+           \frac{(u_n+b_n)^j-u_n^j+u_n^j\eta_n}{j!},\\
+ P(s)&=\sum_{j=0}^J((c-1)w_j+w_{j-1})(s-c)^j
+                       =\sum_{j=0}^J p_j(s-y)^j,\\
+ E&=9B(8/9)^{J+1}+\sum_{j=0}^J2^j((1+|T|)d_j+d_{j-1}).
+\end{aligned}
+\]
+Acceptance is the strict rational inequality
+\begin{equation}\label{gr:accept}
+ |p_k|_\infty r^k>E+
+       \sum_{0\le j\le J,\ j\ne k}|p_j|_1 r^j ,
+\end{equation}
+where the two coordinate norms are maximum and sum, respectively.
+Exclusion at $d$ means that no such record with $f=\Phi_d$
+is accepted. In each primitive estimate below $d$ is an arbitrary
+number input and only exclusion at that $d$ is needed. The
+coefficients of $f$ are in increasing degree, integers
+$z$ coded by $2z$ for $z\ge0$ and $-2z-1$ otherwise, rationals by
+pairs with positive denominator, and lists by length and iterated
+pairs terminated by zero. The pairing is
+$(x+y)(x+y+1)/2+y$. All these operations are primitive recursive,
+as is recentering by the binomial theorem. We next verify the field
+and ideal data used by this test and their analytic interpretation.
+
+\subsection{Ideal counts on the cyclotomic inputs}\label{gr:fields}
+
+We give the finite details to permit the field degree to vary.
+Factor $X^d-1$ by the orders of its complex roots
+$\mathrm e(j/d)$. This gives monic integral polynomials
+$\Phi_m$ by successively dividing $X^m-1$ by the product for
+proper divisors. Indeed the product for the primitive roots is
+the monic quotient by those already computed, and monic division
+has integral outputs. The identities on the named coefficient
+lists follow by $\Pi^0_1$ induction. For irreducibility use
+monic irreducible factors over $\Q$. Clearing denominators gives
+integral coefficients for the monic factors since the product of
+primitive integer polynomials is primitive by reduction modulo
+each prime. Existence
+of a finite factorization is elementary here. A monic factor has
+a subset of the listed distinct roots by polynomial division and
+the root bound, so its coefficients have modulus at most $2^d$.
+One can enumerate all such integral factors and split by decreasing
+degree. In particular the usual bounded monic factor test accepts
+an irreducible input. If $\xi$ is a root of one irreducible
+factor $g$ and $p\nmid d$ is prime, then $\xi^p$ is a root of
+the same factor. Otherwise for another factor $g_1$ we have
+$g\mid g_1(X^p)$ by the polynomial Euclidean algorithm. Modulo
+$p$ this gives a common factor of $g$ and $g_1$, contradicting
+square-freeness of $X^d-1$ there. Iterating for the prime factors
+of each positive exponent coprime to $d$ proves irreducibility.
+The finite root memberships in this argument can all be fixed
+by the first rule of \S\ref{gr:names}.
+
+Write $A=\Z[\xi]$, $\xi=X\bmod f$, and let $b_0$ be the
+absolute discriminant in the power basis. The trace matrix is
+the product of the Vandermonde matrix of the distinct roots and
+its transpose, by evaluation of the power basis. Thus $b_0\ne0$.
+An element $x$ is integral precisely when the characteristic
+polynomial of multiplication by it is integral. In fact a monic
+relation of degree $j$ produces the full lattice
+$\sum_{i<j}A x^i$ stable under $x$, and the converse follows
+by the characteristic polynomial identity (multiply the
+adjugate identity for $XI-M$ and compare coefficients).
+Products of the two finite lists of powers show closure of
+integral elements under addition and multiplication. In particular
+their traces against $A$ are integers. Inverting the trace matrix
+gives
+\[
+                  A\subseteq\mathcal O_K\subseteq b_0^{-1}A.
+\]
+This proves the membership test by characteristic polynomials
+on the $b_0^h$ cosets. In scaled coordinates choose a lattice
+basis for the inverse image of these cosets in $\Z^h$.
+In triangular form each pivot divides $b_0$ since the lattice
+contains $b_0\Z^h$, and reduction by subsequent columns puts
+all entries within the bound $b_0$. Thus the bounded matrix
+search in \cite[\S4]{ERH}
+for independent such columns spanning all the retained residues
+and $b_0$ times the basis vectors succeeds. Dividing by $b_0$
+gives the integral basis and hence $D$ by the trace determinant.
+An ideal of index $n$ contains $n\mathcal O_K$ by the order
+of the finite additive quotient. Thus the exact count $a_n$
+is obtained by enumerating the subsets of
+$\mathcal O_K/n\mathcal O_K$ giving subgroups of that index
+stable under multiplication by the integral basis.
+
+For use in the Euler series we recall the lattice proof of ideal
+factorization, as in \cite[\S3]{ERH}. A nonzero ideal has finite
+index by the determinant of multiplication by any nonzero
+element in it. Let $\mathcal P$ be a nonzero prime ideal, which
+is maximal since a finite integral domain is a field. For
+$0\ne x\in\mathcal P$ there is a product of maximal ideals
+contained in $(x)$. Indeed take a maximal chain of submodules
+of the finite module $\mathcal O_K/(x)$ by enumerating all
+submodules. Each successive quotient is simple and is generated
+by any nonzero member, with maximal annihilator. Multiplying
+these annihilators kills the module. Take a shortest product
+contained in $(x)$ among maximal ideals over $(x)$.
+It must have a factor $\mathcal P$ by primality.
+Removing it gives an element $y$ of the remaining product
+outside $(x)$ with $y\mathcal P\subseteq(x)$.
+Consequently
+\[
+  \mathcal P^{-1}=\{z\in K:z\mathcal P\subseteq\mathcal O_K\}
+                       \supsetneq\mathcal O_K ,
+\]
+as witnessed by $y/x$. This is a lattice between $\mathcal O_K$
+and $x^{-1}\mathcal O_K$ in the sense of additive subgroups.
+The ideal $\mathcal P\mathcal P^{-1}$ contains $\mathcal P$,
+and equality would make $y/x$ preserve its lattice and hence be
+integral. Thus $\mathcal P\mathcal P^{-1}=\mathcal O_K$.
+For a proper nonzero ideal $I\subseteq\mathcal P$ the same
+argument gives $I\subsetneq I\mathcal P^{-1}\subseteq\mathcal O_K$.
+Each step decreases the index and recovers a factor by
+multiplication by $\mathcal P$. This proves existence, and
+primality and cancellation prove uniqueness. For invertible
+$I$, some term in a representation of one in $II^{-1}$ has
+nonzero residue. Rescale to get $u\in I,v\in I^{-1}$ with
+$uv\equiv1\bmod\mathcal P$. Multiplications by $u,v$ are inverse on
+$\mathcal O_K/\mathcal P$ and $I/\mathcal P I$.
+This proves multiplicativity of indices.
+
+All lattice reductions here can use integer column operations.
+A Euclidean round decreasing the positive pivot takes a finite
+trace, and one inducts on the trace of completed pivots.
+Exact rational coordinates use adjugates. Products and containments
+of the given lattices use just these operations. Searches over
+submodules of a finite quotient and the shortest product search
+up to the chain length are bounded. For successive index
+decreases one inducts on finite traces, with a stationary final
+state. These are number inductions as in \S\ref{gr:names}.
+
+Write $f_{\mathcal P}$ for the dimension over $\F_p$ of the
+residue field at $\mathcal P\mid(p)$. By the preceding
+factorization and indices $\sum_{\mathcal P\mid(p)}
+ f_{\mathcal P}\le h$. At $p\nmid d$, the reduction of
+$\Phi_d$ is separable since $X^d-1$ is, so its discriminant
+is nonzero modulo $p$ by the same Vandermonde identity.
+One can split a polynomial over a finite field by adjoining
+roots of irreducible factors found by finite enumeration, using
+a trace of at most its degree many adjunctions. Since
+$p\nmid b_0$, the inclusion of $A$ induces
+\[
+         \mathcal O_K/p\mathcal O_K\simeq\F_p[X]/(\Phi_d)
+\]
+by the lattice inclusion above. Every root of the reduced
+$\Phi_d$ has order exactly $d$ by the distinct-root factorization
+of $X^d-1$. Its orbit under the $p$th power has length $f$,
+the order of $p\bmod d$, with $f=1$ for $d=1$. The orbit
+polynomial has coefficients in $\F_p$ because the fixed points
+solve $X^p=X$, and every polynomial over $\F_p$ with this
+root vanishes on the orbit. Thus all irreducible factors have
+degree $f$. The Chinese remainder identity for polynomials
+gives $h/f$ residue fields of that degree.
+
+For $\Re s>1$ it follows that
+\begin{equation}\label{gr:EulerK}
+\begin{aligned}
+ \sum_{n\ge1}a_n n^{-s}
+  &=\prod_p\prod_{\mathcal P\mid(p)}(1-p^{-f_{\mathcal P}s})^{-1}\\
+  &=\prod_{\chi\bmod d} L(s,\chi)
+       \prod_{p\mid d}\prod_{\mathcal P\mid(p)}
+                              (1-p^{-f_{\mathcal P}s})^{-1}.
+\end{aligned}
+\end{equation}
+Indeed the local identity outside $d$ is the character count
+in Lemma~\ref{gr:characters}. At $p\mid d$ all the character
+Euler factors are one. For real $\sigma>1$ the finite products
+and partial sums on the first line are bounded by
+$\zeta(\sigma)^h$ by the degree bound. This gives the absolute
+tail at $\sigma$ by first using $(1+\sigma)/2$ and a factor
+$Y^{-(\sigma-1)/2}$ beyond $Y$. For logarithms reserve
+another part of the exponent. This proves the
+analytic identity with one evaluation rule.
+
+\begin{lemma}\label{gr:GRH}
+Fix $d\ge1$ and assume exclusion at $d$ in \S\ref{gr:record}.
+For every primitive $\chi$ of conductor $d$, each zero of
+$F_\chi$ has real part $1/2$.
+\end{lemma}
+\begin{proof}
+The last expression of \eqref{gr:EulerK} times $s-1$ defines
+an analytic function $H$ on $\Re s>0$. The last finite factors
+have nonzero denominators there and the principal pole cancels.
+This function is nonzero at $2$ and has the prescribed ideal
+Dirichlet germ times $s-1$. A zero of the indicated $F_\chi$
+off the line would, by Lemma~\ref{gr:edge}, be a zero $\rho$
+of $H$ in one of the two open half-strips. Let its order be
+$k\ge1$. If $H_j(y)$ denotes the Taylor coefficient in
+degree $j$ at $y$, choose rational $r>0$ sufficiently small
+and a rational complex $y=a+\ii T$ sufficiently close to
+$\rho$ that the disk of radius $2r$ is in the same open
+half-strip, $2r<a$, and, for some rational $\mu>0$,
+\[
+       |H_k(y)|_\infty r^k
+             >\mu+\sum_{j\ne k}|H_j(y)|_1 r^j .
+\]
+Indeed at $\rho$ the higher terms are $O(r^{k+1})$ by the
+geometric Cauchy bound. For fixed such $r$ the inequality
+persists at nearby centers by continuity of the coefficients
+and a common geometric tail on a slightly larger disk.
+
+For these parameters one can make both $E$ and
+$\max_{|s-y|\le2r}|H(s)-P(s)|$ smaller than $\mu/5$.
+There are two different tail estimates here. Expand at $c=2+\ii T$.
+The disk just used lies in $|s-c|\le2-a+2r<2$. Take a
+Cauchy bound on a concentric disk at $c$ of intermediate radius
+strictly less than $2$. First choose $J\ge k$ to make the
+actual Taylor tail on the smaller disk and the record term
+$9B(8/9)^{J+1}$ each less than $\mu/10$. This direction of
+the implication needs no assertion that the record term
+bounds the actual tail.
+
+For $j\le J$ the error between $w_j$ and the coefficient of
+$H(s)/(s-1)$ at $c$ is at most $d_j$. Beyond $n=L^4$
+use $(\log n)^j/j!\le4^j n^{1/4}$ and $n^{-1/4}<1/L$
+together with \eqref{gr:EulerK} at $3/2$. Up to $L^4$,
+$0\le\log n-u_n\le b_n$ and
+$|n^{-\ii T}-e_n|\le\eta_n$ by the real-interval
+Taylor remainder of the imaginary exponential. First change
+the log powers with the exact phase, then change the phase.
+Multiplication by $s-1$ gives for the first $J+1$
+coefficients the error used in $E$. Choose $L$ large for
+the $1/L$ part of their weighted sum, then $U,V$ for the
+finite remaining part. Explicitly $b_n\le B_U$ with
+$B_U=2/((2U+1)(1-x_{L^4}^2))$,
+$u_n\le L^4$, and $\eta_n\le |T|B_U+(|T|L^4)^V/V!$.
+When $B_U\le1$ the difference of powers is bounded by
+$jB_U(1+L^4)^j$. The factorial tail decreases geometrically
+from $V\ge2|T|L^4$. This makes the coefficient error sum
+less than $\mu/10$ on $|s-c|\le2$.
+
+Finally apply Cauchy's estimate to $H-P$ on $|s-y|\le2r$,
+setting $p_j=0$ for $j>J$. Then
+\[
+ \sum_{j\ge0}|H_j(y)-p_j|_1 r^j
+       \le \sqrt2\,(\mu/5)\sum_{j\ge0}2^{-j}<4\mu/5 .
+\]
+Together with $E<\mu/5$ this gives \eqref{gr:accept}, a
+contradiction. The constructed record has polynomial
+$\Phi_d$ itself. The other factors in \eqref{gr:EulerK},
+even when induced from smaller moduli, require only the
+unconditional continuations above.
+\end{proof}
+
+\section{A disk estimate for the logarithmic derivative}\label{gr:disk}
+
+We use a positive Poisson kernel as in \cite{Palomar}.
+We will average the slopes of the completed functions over
+characters. This requires the comparison itself at radii below
+one, where a separate estimate of each slope would be expensive.
+A finite-disk proof will also control the residue at zero.
+
+\begin{lemma}\label{gr:logder}
+Let $F=F_\chi$ and $D\ge2$ be an integer. List the zeros
+$\rho$ in $|s-2|<D$ with multiplicity. Set $n$ equal to
+the length and take $M>0$ such that
+\[
+     \log|F(s)|-\log|F(2)|\le M
+           \quad (|s-2|\le4D,\ F(s)\ne0).
+\]
+Then $n\log3\le M$. Off the zeros, on $|s-2|\le D/2$,
+\begin{equation}\label{gr:partial}
+ \frac{F'}F(s)=\sum_\rho\frac1{s-\rho}+E_D(s),
+ \qquad |E_D(s)|\le(8M+2n)/D.
+\end{equation}
+For $s,w$ in that half-radius disk,
+\[
+       |E_D(s)-E_D(w)|\le(32M+4n)|s-w|/D^2 .
+\]
+One may use $M=25dD\log(2D)$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{gr:list} and \eqref{gr:growth}. We spell out
+one uniform bound. At $2$ the reciprocal Euler product is
+bounded by $\zeta(2)\le2$, using $1+x\le(1-x)^{-1}$ on
+$0\le x<1$. The factor $(d/\pi)^{1+a/2}$ is at least $1/8$,
+and $\Gamma(1+a/2)$ is one or $\sqrt\pi/2$ by
+\eqref{gr:critical} and the recurrence. Thus $|F(2)|\ge1/32$.
+In \S\ref{gr:theta} use
+$B_d\le 2(1+d)^2\le8d^2$ by the geometric sum and
+$e^{1/d}\ge1+1/d$. For $m=2D+3$ this gives
+\[
+     |F(s)|/|F(2)|\le
+        32\big(1+(4D+3)^2 B_d d^{m+1}m!\big)
+              \le 18432\,D^2 d^{m+3}m^m
+\]
+on the enlarged disk. The asserted $M$ follows by
+$\log 18432<10$, $m+3\le5D$, $m\le7D/2\le(2D)^2$,
+$\log d\le d$ and $\log(2D)\ge\log 4>4/3$.
+
+With $x=s-2$,
+$\alpha=\rho-2$, divide $F(2+x)$ by the product of the factors
+\[
+                      \frac{D(x-\alpha)}{D^2-\bar\alpha x}.
+\]
+The quotient $G(x)$ is analytic on the closed disk by the
+specified divisions, is nonvanishing in the open disk and
+has modulus $|F(2+x)|$ on the boundary. At zero it has
+modulus at least $|F(2)|$. The analytic logarithm $H$ of
+$G/G(0)$ with $H(0)=0$ thus has $\Re H\le M$ by maximum
+modulus on $G$. To obtain $H$, integrate the Taylor expansion
+of $G'/G$ at zero on smaller disks and differentiate
+$G e^{-H}$. On each smaller closed disk the denominator is
+separated from zero. No logarithm on the boundary is used.
+
+For the Taylor coefficients $H_j$ with $j\ge1$,
+$|H_j|D^j\le2M$. In fact on $|x|=b<D$ take the $j$th
+Fourier coefficient of $\Re H$, equal to $H_j b^j/2$.
+The nonnegative function $M-\Re H$ has mean $M$, so this
+coefficient has modulus at most $M$. Take $b$ arbitrarily
+close to $D$. Consequently $|H'|\le8M/D$ and
+$|H''|\le32M/D^2$ on the half-radius disk by differentiating
+the geometric series. The remaining terms of $E_D$ are
+$\bar\alpha/(D^2-\bar\alpha x)$, bounded by $2/D$ with
+derivative bounded by $4/D^2$. Integration on the segment
+gives the difference bound.
+\end{proof}
+
+For $R>1/2$ put $u=1/2+R$ and
+$P_R(t)=2R/(R^2+t^2)$. In the next proposition and
+the contour estimates fix a primitive $\chi$ and assume
+exclusion at its conductor $d$ alone, as in
+Lemma~\ref{gr:GRH}. In sums over zeros we use
+multiplicities, so that a finite sublist may use each zero
+at most its multiplicity.
+
+\begin{proposition}\label{gr:poisson}
+Under exclusion at $d$, for every finite sublist of zeros
+$1/2+\ii t$ of $F_\chi$ and every $R>1/2$,
+\begin{equation}\label{gr:count}
+         \sum_t P_R(t)\le 2\Re\frac{F_\chi'}{F_\chi}(u).
+\end{equation}
+In particular this real slope is nonnegative.
+For $R\ge1$ it is at most $\log(dR)+4$. Also
+\begin{equation}\label{gr:at0}
+            \left|\frac{F_\chi'}{F_\chi}(0)\right|
+                 \le 2\log d+15 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Subtract \eqref{gr:partial} at $u$ and $1-u$.
+The left side of the difference is $2\Re(F_\chi'/F_\chi)(u)$
+by \eqref{gr:FE}. At a zero, on the line by
+Lemma~\ref{gr:GRH}, the two fractions differ by precisely
+$P_R(t)$. Choose $D$ sufficiently large to include the
+desired finite list strictly inside the disk and both arguments
+inside the half-radius disk. All extra zero weights are
+nonnegative. With the stated choice of $M$ the error in
+the difference is bounded by
+$(32M+4n)2R/D^2\le5400dR/\sqrt D$, using $n\le M$ and
+$\log(2D)\le2\sqrt{2D}$ by integration.
+It is arbitrarily small by taking $D$ large.
+For each prescribed accuracy only one zero tuple has been used.
+
+For the upper bound on the slope assume $R\ge1$.
+For every $\Re s\ge3/2$ the Euler series gives
+\begin{equation}\label{gr:Eulerbound}
+ \left|\frac{L'}L(s,\chi)\right|
+       \le -\frac{\zeta'}{\zeta}(3/2)
+       =\frac{\sum_{n\ge2}(\log n)n^{-3/2}}
+              {\sum_{n\ge1}n^{-3/2}}<2.1 .
+\end{equation}
+This use of $\zeta$ involves only the absolutely convergent
+series, independently of exclusion at $1$. The denominator
+is at least $2$ by the integral test. For the
+decreasing numerator summand from $2$ onwards use the first
+term and the integral from $2$, giving at most
+$(\log 2)/2^{3/2}+2(\log 2+2)/\sqrt 2<4.2$ by
+\eqref{gr:numbers}. For $d>1$, the real slope is therefore
+at most
+\[
+    \log(d/\pi)+\psi((u+a)/2)+4.2
+              \le\log(dR)+\log(5/(4\pi))+4.2<\log(dR)+4 .
+\]
+Here $(u+a)/2\le5R/4$, $\psi(x)\le\log x$, and
+$\log(5/(4\pi))\le5/(4\pi)-1$. For $d=1$ the zeta
+logarithmic derivative is nonpositive on this ray. Including
+the two pole-clearing factors, the upper bound is
+\[
+     2/u+2/(u-1)+\log(u/2)-\log\pi
+       \le16/3+\log R-\log 4 < \log R+4.
+\]
+This proves the additional bound for $R\ge1$.
+
+Next subtract \eqref{gr:partial} at $0,3/2$. The absolute
+contribution of each zero is
+\[
+   \frac{3/2}{\sqrt{(1/4+t^2)(1+t^2)}}
+             \le\frac3{1+t^2}.
+\]
+Apply \eqref{gr:count} at $R=1$ to the full list on this
+disk. The difference estimate again has arbitrarily small
+error. At $3/2$ the absolute value of $F_\chi'/F_\chi$
+is at most
+\[
+ \tfrac12(\log d+2)+3+2.1+2/3+2
+                           \le\tfrac12\log d+9
+\]
+by \eqref{gr:psi}, \eqref{gr:Eulerbound} and the pole factors.
+Adding $\tfrac32(\log d+4)$ gives \eqref{gr:at0}.
+\end{proof}
+
+\subsection{A contour for a given accuracy}\label{gr:height}
+
+We will move a line across $-1/2\le\Re s\le3/2$. For an
+integer $T\ge2$ use the disk of Lemma~\ref{gr:logder}
+with $D=8(T+2)$. Among
+\[
+              T+j/(2n+1),\qquad 0\le j\le 2n,
+\]
+choose an $H$ at distance at least $1/(2(2n+1))$ from
+both signs of every ordinate in the disk list. Each forbidden
+open interval excludes at most one candidate. This is a
+finite comparison, also if the list is empty. The segments
+$\Im s=\pm H$ of the strip are inside the half-radius disk.
+On them
+\[
+   |F_\chi'/F_\chi|\le 2n(2n+1)+(8M+2n)/D .
+\]
+Logarithmically differentiating the factors of $F_\chi$
+gives there
+\[
+ \frac{L'}L(s,\chi)=\frac{F_\chi'}{F_\chi}(s)
+   - b\left(\frac1s+\frac1{s-1}\right)
+   -\tfrac12\log(d/\pi)-\tfrac12\psi((s+a)/2).
+\]
+For the last term use \eqref{gr:psi}, shifting by one when
+the real part of the argument is below $1/4$. The shift costs
+at most $2/H$. Thus on these segments
+\[
+             |L'/L|\le C'_d (T+2)^4,\qquad C'_d=2\cdot10^8d^2 .
+\]
+Indeed $n\le M\le25dD^2=1600d(T+2)^2$ gives
+$|F_\chi'/F_\chi|\le11M^2$, and the other terms together
+are bounded by $10(d+T+2)$ by \eqref{gr:psi}. In particular
+one first takes $T$ large for the horizontal error and the
+two vertical tails at the given accuracy, then obtains one
+finite list and an admissible $H$. No choice indexed by
+all $T$ or all desired accuracies will be used.
+
+On the left edge $s=-1/2+\ii t$, \eqref{gr:FE} for $Z_\chi$
+gives
+\[
+ \frac{L'}L(s,\chi)=-\frac{L'}L(1-s,\bar\chi)-\log(d/\pi)
+         -\tfrac12\psi((s+a)/2)-\tfrac12\psi((1-s+a)/2).
+\]
+This is away from all zeros and poles. Equations
+\eqref{gr:psi} and \eqref{gr:Eulerbound} give
+\begin{equation}\label{gr:left}
+            |L'/L(s,\chi)|\le\log d+13+9|t|.
+\end{equation}
+Indeed the two real parts of the gamma arguments are
+$-1/4,3/4$ or $1/4,5/4$ respectively, so the two digamma
+terms together cost at most $8+9|t|$.
+
+\section{Primitive waves in conjugate pairs}\label{gr:wave-sec}
+
+For real $\tau>0,\beta$ write
+\[
+ L=\log\tau,\qquad z=1-2\pi\ii\tau\beta,\qquad
+ r=|z|,\qquad R=.65r .
+\]
+In particular $r\ge1$, $R>1/2$ and
+$\pi/2-|\arg z|\ge 1/r$, since the sine of that gap is
+$1/r$ and $\sin u\le u$ for $u\ge0$ by integration.
+We will use the same $z$ for $\chi$ and its conjugate, pairing
+their opposite zero ordinates.
+
+% ---- paired_gamma ----
+\begin{lemma}[Gamma factors in pairs]\label{cf:paired}
+For $z=1-2\pi\ii\tau\beta$, $r=|z|$, $R=.65r$ and any real $t$,
+\[
+ \frac12\sum_{\epsilon=\pm1}
+ \left|\Gamma(1/2+\ii\epsilon t)z^{-1/2-\ii\epsilon t}\right|
+ \le .595\sqrt r\, P_R(t),\qquad P_R(t)=\frac{2R}{R^2+t^2}.
+\]
+\end{lemma}
+\begin{proof}
+Put $\lambda=.65$ and $\theta=|\arg z|$, so
+$0\le\theta<\pi/2$ and $\cos\theta=1/r$.
+Write $x=|t|/r$, $v=\theta r x$, $a=r(\pi/2-\theta)$,
+$b=r(\pi/2+\theta)$. In particular $a\ge1$. By
+\eqref{gr:critical} the ratio of the left side to
+$\sqrt r\,P_R(t)$ equals
+\[
+       H=\frac{\sqrt\pi}{2\lambda}(\lambda^2+x^2)
+                  \frac{\cosh v}{\sqrt{\cosh(\pi r x)}}.
+\]
+Suppose first that $0\le x\le.56$. Put
+$p=.93\min(\theta,.8)$ and $h=a+p$. Since
+$y=x\min(\theta,.8)\le.448$ and $v\ge y$, one has
+$\tanh v\ge y-y^3/3\ge px$, by integrating
+$1-\tanh^2 y$ and using $0\le\tanh y\le y$. Thus
+\begin{align*}
+ \frac{\cosh(\pi r x)}{\cosh^2 v}
+  &=(1+\tanh^2v)\cosh(2ax)+2\tanh v\sinh(2ax)\\
+  &\ge 1+(2h^2-p^2)x^2+\tfrac23a^2h(a+3p)x^4\\
+  &\ge 1+4.75x^2+3.7x^4.
+\end{align*}
+For the last step, if $\theta\ge.8$ substitute $a\ge1$, $p=.744$
+in the positive expressions in $a,p$. Otherwise
+$\cos\theta\le1-.47\theta^2$ by the alternating series, so
+$a=\pi/2-\theta+a(1-\cos\theta)\ge1.57-\theta+.47\theta^2$.
+In particular
+\[
+ h^2-1.5p^2\ge
+ 1.57^2-2(1.57)(.07)\theta+
+        (2(1.57)(.47)-1.5(.93)^2)\theta^2>2.39
+\]
+by completing the square. Now
+$a^2h(a+3p)=(h^2-1.5p^2)^2+p^3(2h-2.25p)$ and $h\ge1+p$.
+This proves both coefficient bounds.
+Consequently
+\[
+  H\le\frac{\sqrt\pi}{2\lambda}
+           \frac{\lambda^2+x^2}{\sqrt{1+4.75x^2+3.7x^4}}<.595 .
+\]
+Indeed as a function of $x^2$ the last fraction has derivative
+with the sign of $2-4.75\lambda^2+(4.75-7.4\lambda^2)x^2$,
+an increasing affine function. Check the endpoints $0,.56$
+by squaring, using $\pi<3.1416$.
+
+
+For the other ordinates we first prove
+\begin{equation}\label{cf:envelope}
+                 e^{-(5/4)(a-1)}+e^{-(5/4)(b-1)}\le1 .
+\end{equation}
+Put $y=\pi/2-\theta$. If $y\ge1$, then $\theta<.571$ and
+\[
+ \frac54\theta^2\le\pi\cos\theta(1-\cos\theta),
+\]
+since $3.14(1-.571^2/2)(1/2-.571^2/24)>5/4$, by the
+alternating cosine bounds. As $\log\cosh u\le u^2/2$ by
+integration, we get
+\[
+ e^{-5a/4}+e^{-5b/4}
+ =2\exp\left(-\frac{5\pi}{8\cos\theta}\right)
+        \cosh\left(\frac{5\theta}{4\cos\theta}\right)
+ \le 2e^{-5\pi/8}\le e^{-5/4},
+\]
+where $5(\pi-2)/8>.7>\log2$.
+
+If $0<y\le1$, then $a=y/\sin y\ge1+y^2/6$ by
+$(1+y^2/6)(1-y^2/6+y^4/120)\le1$. Since $b-a=(\pi/y-2)a$,
+\[
+ \left(e^{(5/4)(a-1)}-1\right)e^{(5/4)(b-a)}
+ \ \ge\ \frac5{24}y^2\exp\left[\frac54(\pi/y-2)(1+y^2/6)\right]>1.
+\]
+Indeed the logarithmic derivative of the right side multiplied
+by $y^2$ is $2y+(5/4)(-\pi+\pi y^2/6-2y^3/3)<0$. At $y=1$
+the right side exceeds $(5/24)e^{1.66}>1$ by the exponential
+series through degree four. This proves \eqref{cf:envelope}
+also in this case.
+
+The logarithm of $e^{-ax}+e^{-bx}$ is convex, since its second
+derivative is $(a-b)^2e^{-(a+b)x}/(e^{-ax}+e^{-bx})^2$.
+On $0\le x\le5/4$ its secant bound from \eqref{cf:envelope}
+therefore gives $e^{-ax}+e^{-bx}\le 2e^{-1.5544x}$, using
+$1+(4/5)\log2>1.5544$ from $\log2\ge2/3+2/81+2/1215$.
+For $x\ge5/4$ we have $e^{-ax}+e^{-bx}\le e^{-x}$ by
+\eqref{cf:envelope} and $a,b\ge1$.
+
+Finally for $x\ge.56$, use $\cosh u\ge e^u/2$ to obtain
+\[
+ H\le\frac{\sqrt{\pi/2}}{2\lambda}
+       (\lambda^2+x^2)(e^{-ax}+e^{-bx}).
+\]
+With the first envelope the right side is bounded by
+$\sqrt{\pi/2}(\lambda^2+.56^2)e^{-1.5544(.56)}/\lambda <.595$,
+since $1.5544\lambda>1$ makes the product decreasing. With
+the second envelope it suffices to evaluate $(\lambda^2+x^2)e^{-x}$
+at zero and at $w=1+\sqrt{1-\lambda^2}$. The latter value
+is $2we^{-w}\le 3.52e^{-1.75}$ since $1.75<w<1.76$.
+Both values times $\sqrt{\pi/2}/(2\lambda)$ are below $.595$.
+Here the rational comparisons use \eqref{gr:numbers} and the
+positive exponential series through degree six.
+\end{proof}
+
+% ---- paired_wave ----
+
+
+\begin{theorem}[Paired primitive estimate]\label{gr:primitive}
+Let $\chi$ be primitive of conductor $d\ge1$ and assume
+exclusion at that $d$ alone in \S\ref{gr:record}.
+For $L\ge20$ and $dr\le2.7\sqrt\tau$ put $u=1/2+.65r$ and
+\[
+ Z_\chi^{\rm err}=
+       \sum_{n\ge1}\Lambda(n)\chi(n)e^{-n/\tau}\mathrm e(n\beta)
+                   -{\bf1}_{d=1}\frac{\tau}{z}.
+\]
+Then
+\begin{equation}\label{gr:end}
+ \frac{|Z_\chi^{\rm err}|+|Z_{\bar\chi}^{\rm err}|}{2}
+  \le .607\sqrt{\tau r}\cdot2\Re\frac{F_\chi'}{F_\chi}(u)
+     +(2\log d+35)r\sqrt{r/\tau}+3.5L+23 .
+\end{equation}
+In particular for an integer $N\ge2^{32}$ both scales
+$\tau=N/2,N/4$ satisfy the logarithmic requirement since
+$30\log2>20$. The estimate applies at every rational $\beta$
+in the stated range, including zero.
+\end{theorem}
+\begin{proof}
+We first justify the inversion used in the estimate. For
+$\Re v>0$ one has
+\begin{equation}\label{gr:inverse}
+     e^{-v}=\frac1{2\pi\ii}
+                \int_{\Re s=3/2}\Gamma(s)v^{-s}\dd s ,
+\end{equation}
+the vertical line being directed upwards. The right integral
+has an exponential tail by \eqref{gr:rotate} with
+$|\arg v|<\theta_0<\pi/2$. Move to $\Re s=-m-1/2$ for
+an integer $m\ge0$. On the horizontal sides at height of
+absolute value at least one, shift the gamma factor to the
+range in \eqref{gr:rotate} by successive recurrences, each
+denominator of modulus at least one. With $m,v$ fixed the
+horizontal integrals thus tend to zero with the given positive
+exponential rate. The residues are $(-v)^j/j!$,
+$0\le j\le m$. On the new vertical line, \eqref{gr:critical}
+and the recurrence give
+\[
+    |\Gamma(-m-1/2+\ii t)|
+         \le 2\sqrt{2\pi}\,e^{-\pi|t|/2}/m!,
+\]
+since $\prod_{j=0}^m(j+1/2)\ge m!/2$.
+The remaining integral is bounded by a fixed multiple of
+$|v|^{m+1/2}/(m!(\pi/2-|\arg v|))$. This tends to zero
+by the ratios and proves \eqref{gr:inverse}.
+
+Use \eqref{gr:inverse} at $v=nz/\tau$ and sum. For the
+character $\chi$ the wave before subtraction of the pole term equals
+\[
+           \frac1{2\pi\ii}\int_{\Re s=3/2} W(s)\dd s ,
+  \qquad W(s)=-\frac{L'}L(s,\chi)\Gamma(s)(\tau/z)^s .
+\]
+Indeed on this line the absolute character series tail is
+bounded by that of $\sum_{n>Y}(\log n)n^{-3/2}$, and the
+remaining factor has integrable majorant
+$C_{\theta_0}(\tau/r)^{3/2}\exp(-|t|/(2r))$ at $|t|\ge1$
+by taking $\theta_0=\pi/2-1/(2r)$. The original wave itself
+has a uniform name from $\Lambda(n)\le n$ and the geometric
+tail of $\sum n e^{-n/\tau}$.
+For an explicit upper bound in \eqref{gr:rotate} take
+$C_{\theta_0}=135 r^3$. Indeed
+$\cos\theta_0=\sin(1/(2r))\ge1/(3r)$ by
+$\sin x\ge x-x^3/6$ for $0\le x\le1/2$, from the alternating
+series, and the integral there is at most $3+4/(\cos\theta_0)^3$
+by splitting at one.
+
+Move this line to $\Re s=-1/2$ on the rectangles of
+\S\ref{gr:height}. The absolute horizontal integral on either
+side is bounded by
+\[
+  2 C'_d(T+2)^4 C_{\theta_0}
+        \max((\tau/r)^{3/2},(r/\tau)^{1/2})\,e^{-T/(2r)} .
+\]
+Here $(T+2)^4 e^{-T/(2r)}\le16\cdot5!(2r)^5/T$ by the
+fifth exponential term, so a numerical height may be chosen
+before any zero list. On the new line
+\eqref{gr:critical}, the recurrence and \eqref{gr:left} give
+\[
+ |W(-1/2+\ii t)|\le
+   \sqrt{2\pi}\sqrt{r/\tau}\,
+     \frac{\log d+13+9|t|}{\sqrt{1/4+t^2}}\,
+                            e^{-|t|/r}.
+\]
+The fraction is at most $2\log d+35$ and
+$\sqrt{2\pi}/\pi<1$. Thus the left integral including its
+$1/(2\pi)$ factor costs at most $(2\log d+35)\sqrt{r/\tau}\,r$.
+All these assertions hold for $\bar\chi$ as well. Indeed the
+disk centered at $2$ used in \S\ref{gr:height} is invariant
+under conjugation, and $F_{\bar\chi}(\bar s)=\overline{F_\chi(s)}$
+by the series and continuation. The same height works for both
+characters because the selection avoids both ordinate signs.
+Thus the two integrals may be moved on the same rectangles.
+
+The only poles to account for in this strip are the following.
+\begin{enumerate}
+\item For $d=1$ the residue at one is $\tau/z$.
+\item At a nontrivial zero $\rho=1/2+\ii t$ the residue for
+$\chi$ is $-\Gamma(\rho)(\tau/z)^\rho$ times its multiplicity.
+The corresponding zero for $\bar\chi$ is $\bar\rho$ with the
+same multiplicity. Take the list of zeros of $F_\chi$ inside
+the rectangle with multiplicity. The mean of the two sums of
+absolute residues is
+\[
+ \frac{\sqrt\tau}2\sum_t
+      \sum_{\epsilon=\pm1}
+      |\Gamma(1/2+\ii\epsilon t)z^{-1/2-\ii\epsilon t}|
+  \le .595\sqrt{\tau r}\sum_t P_R(t)
+  \le .595\sqrt{\tau r}\cdot2\Re\frac{F_\chi'}{F_\chi}(u)
+\]
+by Lemma~\ref{cf:paired} and \eqref{gr:count}. The argument
+counts real characters and zeros of ordinate zero with exactly
+their original weights, since it takes a mean. In particular
+it never assumes that the list of ordinates of $F_\chi$ alone
+is symmetric.
+\item At zero put $m_0={\bf1}_{a=0}-b$, either zero or one.
+Using $F_\chi(0)\ne0$ and the gamma expansion,
+\[
+  \frac{L'}L(s,\chi)=\frac{m_0}s+B_0+O(s),
+\quad
+ B_0=\frac{F_\chi'}{F_\chi}(0)+b
+           -\tfrac12\log(d/\pi)-\tfrac12\psi_* ,
+\]
+where $\psi_*=-\gamma$ if $a=0$ and
+$\psi_*=\psi(1/2)$ if $a=1$. By \eqref{gr:at0} and
+\eqref{gr:psi}, $|B_0|\le2.5\log d+20$.
+The residue of $W$ is
+$-B_0-m_0(\log\tau-\log z-\gamma)$.
+Its modulus is at most $3.5L+23$ since
+$1\le d,r\le\tau$ and $|\arg z|<\pi/2$.
+\end{enumerate}
+This list follows from \eqref{gr:FE},
+Lemmas~\ref{gr:edge} and \ref{gr:GRH}, and the gamma product.
+In fact apart from zero the gamma arguments introduce no poles or
+trivial zeros in the closed strip of integration. In particular
+the computation at zero includes a possible double pole of $W$.
+
+At any given accuracy take the outgoing tails and the horizontal
+integrals smaller in total than that accuracy. Apply the finite
+residue rule, bound each error by the triangle inequality, then
+take the mean. We may enlarge $.595$ to $.607$ by the nonnegativity
+in Proposition~\ref{gr:poisson}.
+A strict violation of \eqref{gr:end} would leave a positive
+rational margin and is therefore impossible.
+
+The resulting inequality compares only uniform names. For the
+real slope at $u\ge1.15$, logarithmically differentiate the
+factors as in \S\ref{gr:height}, using the Euler series with
+a common tail from $\sum_{n>Y}(\log n)n^{-1.15}$, which tends
+to zero by $\log n\le20 n^{.05}$ and the integral test.
+The real gamma derivative is given in \S\ref{gr:series} and
+the poles are separated from $u$. Thus when the estimate is used
+for a variable finite list of characters one may sum the
+inequalities by induction on weak inequalities of partial sums
+in the given names. No simultaneous choices of auxiliary disks
+or contours are needed for that list.
+\end{proof}
+
+% ---- series ----
+\section{Three primes at and above the transition}\label{cf:section}
+
+\begin{theorem}\label{cf:large}
+Fix an odd integer $N\ge2^{32}$ and set $T=N/2$.
+Assume the paired estimate \eqref{gr:end} at scales $t=T,T/2$
+for primitive characters of conductors $d$ with $4d^2\le13N$,
+at rational $\beta$ satisfying $d|1-2\pi\ii t\beta|\le2.7\sqrt t$.
+For $L=\log T$ choose the constants in the following table.
+\begin{equation}\label{cf:rows}
+\begin{array}{c|rrrr}
+\toprule
+\text{range}&U&C&D&(a,v)\\
+\midrule
+2^{32}\le N\le2^{38},\ L\le21.7&21.7&.493&.94&(.037,.646)\\
+2^{32}\le N\le2^{38},\ 21.7\le L\le22.5&22.5&.493&.91&(.0399,.6612)\\
+2^{32}\le N\le2^{38},\ L\ge22.5&26&.494&.82&(.047,.665)\\
+N\ge2^{38}&\text{---}&.501&.56&(.06,.694)\\
+\bottomrule
+\end{array}
+\end{equation}
+Then the ordered triples of primes satisfy
+\begin{equation}\label{cf:survival}
+       e^{-2}\sum_{p_1+p_2+p_3=N}
+                 (\log p_1)(\log p_2)(\log p_3)>aT^2 .
+\end{equation}
+In particular $N$ is a sum of three primes, allowing repetitions.
+\end{theorem}
+
+In the first three rows $U$ bounds $L$. In every row $C$ bounds
+the normalized square integral, $D$ the normalized minor-arc
+maximum and $v$ the ratio of $\log(N/3)$ to $\lceil\log_2N\rceil$.
+
+
+We adapt the exponentially weighted circle method of \cite{Palomar}.
+We average the logarithmic derivatives over the primitive characters
+inducing all the characters at a given modulus. This controls the sum
+of paired errors. On the minor arcs a shortest lattice vector keeps
+both the denominator and the twist in range. The two kinds of arcs
+will share a single estimate for the integral of the squared modulus.
+All terminating decimals denote exact rationals.
+
+\subsection{Coefficients and finite intervals}\label{cf:series}
+
+Use the conventions of \S\ref{gr:calculus} and
+Lemma~\ref{gr:characters}. For a positive rational $t\ge1$ put
+\[
+ \rho_t=\exp(-1/t),\qquad
+ a_t(n)=\Lambda(n)\rho_t^n,\qquad
+ S_t(\alpha)=\sum_{n\ge1}a_t(n)\mathrm e(n\alpha).
+\]
+Here $\mathrm e(x)=\exp(2\pi\ii x)$. All series and inequalities
+at sample points below can use rational $\alpha$ exclusively.
+We detail the uniformity as $t$ and the lengths of the lists vary.
+
+From $1+x\le\exp(x)$ on the real line and
+$\log y\le y-1$ for $y>0$ (by the derivative, or the integral of
+$1/y$), we have $(1-\rho_t)^{-1}\le1+t$ and
+$0\le\Lambda(n)\le\log n\le n$. For $j=0,1,2$,
+\begin{equation}\label{cf:tails}
+   \sum_{n=0}^{H} n^j\rho_t^n\le j!(1+t)^{j+1},
+   \qquad
+   \sum_{n>H} n\rho_t^n\le 2(1+t)^3/H\quad(H\ge1).
+\end{equation}
+In the first sum take $n^0=1$. Indeed $n^j\le j!\binom{n+j}{j}$,
+and the binomial counts the tuples of $j+1$ nonnegative integers
+summing to $n$ by inserting $j$ dividers. Bound by the product of
+$j+1$ finite geometric sums. The second assertion follows first
+for any finite tail by $n\le n^2/H$ there. The analogous bound for
+$\sum_{n>H}\rho_t^n$ is $(1+t)^2/H$.
+
+Consequently $S_t$ and its partial sums have modulus at most $(1+t)^2$
+and Lipschitz constant at most $13(1+t)^3$, since
+$|\mathrm e(x)-\mathrm e(y)|\le 2\pi|x-y|$. These bounds apply
+also with coefficients multiplied by characters or indicators.
+Thus all series used here have names with uniform tails. Products
+use the telescope of the individual errors. For example, cubing
+on the disk of radius $A$ multiplies a uniform error by at most
+$3A^2$. For finite lists of variable length $m\ge1$, with individual
+bounds $A\ge1$ and individual approximation errors $\le\eta\le1$,
+one can use $m(A+1)^m\eta$ for the product error.
+All arithmetic lists use number codes or the uniformly indexed names
+of \S\ref{gr:names}. For example, factor positive integers by
+successive least divisors greater than one, stopping at one. The
+Euclidean identity implies that a prime
+dividing a product divides a factor, which proves uniqueness by
+cancellation. The procedure takes at most the input number of steps,
+and trial division, divisor and subset lists and Chinese remainder
+calculations are finite number operations.
+
+To integrate on any of our rational intervals use rational samples
+on rational meshes. The error using exact sample values is at most
+the length times the Lipschitz constant times the mesh, by common
+refinement. The exponential bounds just given and the positive
+lower bounds on denominators below supply these constants by the
+product and reciprocal rules. Thus inequalities on rational samples
+suffice for the integral inequalities. A finite sum of weak
+inequalities of named reals uses $\Pi^0_1$ induction on prefix
+sums, as in \S\ref{gr:names}. The same applies to finite identities,
+including the geometric sums, and to finite interval decompositions.
+In particular the proof of an individual sample bound need not
+supply a table of auxiliary witnesses across samples.
+
+For every integer $k$, integrating $\mathrm e(k\alpha)$ over a
+unit interval gives $[k=0]$ by its antiderivative for $k\ne0$.
+At $T=N/2$ apply this to partial sums and use \eqref{cf:tails}
+to obtain
+\begin{align}
+ \int_0^1 |S_T(\alpha)|^2\,\dd\alpha
+     &=\lim_{H\to\infty}\sum_{n=1}^H a_T(n)^2, \label{cf:energyid}\\
+ \int_0^1 S_T(\alpha)^3\mathrm e(-N\alpha)\,\dd\alpha
+     &=\sum_{\substack{i,j,k\ge1\\i+j+k=N}}
+                     a_T(i)a_T(j)a_T(k). \label{cf:cubeid}
+\end{align}
+The first limit has the integral error bound from squaring the
+modulus. In the second identity the finite coefficient is already
+constant for $H\ge N$. The right side counts ordered triples with
+nonnegative weights.
+
+\subsection{From primitive characters to additive frequencies}
+
+Write $\mu(q)=0$ if a square of a prime divides $q$, and otherwise
+$\mu(q)=(-1)^j$ for its $j$ distinct prime factors, with $\mu(1)=1$.
+For a rational $\beta$ put
+\[
+ z=1-2\pi\ii t\beta,\qquad r=|z|,\qquad X=qr,\qquad \ell=\log t.
+\]
+
+We will use repeatedly the bound
+\begin{equation}\label{cf:totient}
+                           q^3\le16\varphi(q)^4 .
+\end{equation}
+For a prime power $p^j$, $j\ge1$,
+$\varphi(p^j)=p^{j-1}(p-1)$ by counting nonmultiples of $p$.
+By Chinese remainders, the ratio $q^3/\varphi(q)^4$ therefore
+factors into $p^{1-j}p^3/(p-1)^4$. For $p\ge5$,
+$(p-1)^4\ge (4p/5)^4\ge p^3$. The factors at two and three are
+bounded by $8$ and $27/16$ respectively. This proves
+\eqref{cf:totient}, with the empty product at one.
+
+% ---- additive_wave ----
+Put $g=1$, allowing $g=2.12$ if $q\ge3$ or $r\ge100$.
+Define
+\begin{equation}\label{cf:error}
+ \mathcal E_t(X)=.607\sqrt{tX}(\log X-g)+19.424\sqrt t\,X^{-1/4}
+        +4\ell X^{3/2}/\sqrt t+2.2\ell^2\sqrt X .
+\end{equation}
+
+\begin{lemma}\label{cf:wave}
+Let $\ell\ge20$, $q\ge1$, $(b,q)=1$ and $X\le2.7\sqrt t$.
+Assume \eqref{gr:end} at this $t,\beta$ for primitive characters of
+conductor $d\mid q$. Then
+\[
+  \left|S_t(b/q+\beta)-
+       \frac{\mu(q)}{\varphi(q)}\,\frac{t}{z}\right|
+       \le\mathcal E_t(X).
+\]
+Here $b$ is integral and $\varphi(q)$ is the number of units
+modulo $q$, including $\varphi(1)=1$.
+\end{lemma}
+\begin{proof}
+First bound the mass at the nonunits. For every integer $k\ge1$,
+\[
+ B(k):=\sum_{\substack{1\le n\le k\\ (n,q)>1}}\Lambda(n)
+      \le C\log k\le C(\ell+k/t),\qquad C=\log q/\log2.
+\]
+Indeed the powers of each prime dividing $q$ cost at most $\log k$,
+and the product of these distinct primes is at most $q$. Set $B(0)=0$.
+With $\rho=\rho_t$, the sum with the extra weight $\rho^n$ through
+$m$ is
+\[
+ (1-\rho)\sum_{k=0}^{m-1}B(k)\rho^k+B(m)\rho^m
+ \ \le\ C\left(\ell+t^{-1}\sum_{k=1}^m\rho^k\right)
+ \ \le\ C(\ell+1)=:D.
+\]
+For the last step $\rho/(1-\rho)\le t$. This also bounds the full
+weighted mass by \eqref{cf:tails}.
+Moreover $D<.867\ell^2$, since $\log q\le\ell/2+1$,
+$\log2>2/3$ and $\ell\ge20$.
+
+On the units modulo $q$ expand
+\[
+    \mathrm e(bu/q)=\sum_\psi c_\psi\psi(u).
+\]
+By Lemma~\ref{gr:characters}, $\varphi(q)c_\psi$ is the sum of
+$\mathrm e(bu/q)\overline{\psi(u)}$ over units. As the frequency
+$b$ varies over units these sums have equal modulus by substitution.
+The sum of squared moduli over \emph{all} frequencies modulo $q$
+is $q\varphi(q)$ by the finite exponential sum. Consequently
+\[
+                          |c_\psi|\le\sqrt q/\varphi(q).
+\]
+The coefficient of the principal character is $\mu(q)/\varphi(q)$.
+In fact $\sum_{h\mid v}\mu(h)=[v=1]$ by multiplying $1-1$ over the
+distinct prime factors, so the unnormalized sum over units is
+\[
+ \sum_{h\mid q}\mu(h)\sum_{a\bmod q/h}
+                          \mathrm e(ba/(q/h))=\mu(q).
+\]
+The inner sum vanishes for $q/h>1$ by the geometric sum and
+coprimality. At $q=1$ the sole residue zero is a unit.
+
+Let $\chi$ denote the primitive character inducing $\psi$,
+and $d$ its conductor. Determine the smallest positive divisor
+of $q$ through which $\psi$ factors as in Lemma~\ref{gr:characters}.
+Conjugation preserves this choice and sends $\chi$ to $\bar\chi$.
+Only the principal character descends to $d=1$.
+Put $u=1/2+.65r$ and
+\[
+   H_\chi(u)=2\Re\frac{F_\chi'}{F_\chi}(u).
+\]
+We first prove
+\begin{equation}\label{cf:average}
+   \frac1{\varphi(q)}\sum_{\psi\bmod q} H_\chi(u)
+        \le \log X-g+\frac{16}{r\varphi(q)} .
+\end{equation}
+The sum always uses the primitive character attached to each slot.
+
+For every prime power $p^j$, $j\ge1$, the sum
+$\sum_{\psi\bmod q}\chi(p^j)$ is real and nonnegative.
+In fact, write $q=p^a m$ with $p\nmid m$, allowing $a=0$.
+Exactly the characters descending to $m$ have conductor prime to
+$p$. To see this, the unit group is the product of its prime-power
+components by Chinese remainders, and a character is the product
+of its restrictions to them. A character factors through a divisor if and only if
+each component factors through the corresponding smaller prime power.
+Thus the smallest divisor is obtained by minimizing the exponents
+separately, and descent to $m$ is equivalent to triviality on the
+$p$-component. This also applies when that component is absent.
+For the other slots $\chi(p^j)=0$. For the descending slots the
+values at $p^j$ are those of the full character list modulo $m$,
+since reduction of units to $m$ is surjective. By orthogonality
+the sum equals $\varphi(m)$ or zero according as $p^j\equiv1\bmod m$
+or not. Hence
+\[
+     \sum_{\psi\bmod q}\Re\frac{L'}{L}(u,\chi)\le0
+\]
+by the negative sign of the prime-power series. The series are
+absolutely convergent since $u\ge1.15$. One may use a common
+cutoff, with the tail of $\sum_{n\ge2}(\log n)n^{-1.15}$,
+bounded for example by using $\log n\le20n^{.05}$ and the integral
+test.
+
+In $H_\chi$ the conductor and gamma terms contribute at most
+\[
+ \log(d/\pi)+\log((u+1)/2)
+          \le\log X+\log(1.075/\pi)<\log X-1
+\]
+by $\Gamma'(x)/\Gamma(x)\le\log x$ for $x>0$,
+$(u+1)/2\le1.075r$ and $1.075\exp(1)<\pi$.
+
+For the stronger choice of $g$ we average the gamma terms.
+Write $\psi_0=\Gamma'/\Gamma$.
+If $q\ge3$, character orthogonality at $-1$ gives equally many
+even and odd slots. The inducing primitive character agrees at
+$-1$. Consequently the average gamma term is
+\[
+ \tfrac12\psi_0(u/2)+\tfrac12\psi_0((u+1)/2)
+         =\psi_0(u)-\log 2\le\log(u/2)-1/(2u).
+\]
+In fact the reciprocal sums through $m$ in \S\ref{gr:series} interlace
+to the one through $2m+1$, giving the identity by the same limits.
+The trapezoidal sum for $1/(u+x)$ from 0 to $m$ dominates the
+integral by convexity on each unit interval. The full reciprocal
+sum includes an additional half of each endpoint value, giving the
+inequality on taking the limit.
+
+Including the conductors, the average of these terms is
+at most
+\[
+    \log X+\log\frac u{2\pi r}-\frac1{2u}
+       \le\log X+\log\frac{1.15}{2\pi}-\frac{10}{23}
+       <\log X-2.12 .
+\]
+Indeed the derivative of $\log(u/r)-1/(2u)$ is $-1/(4ru^2)$.
+For the last inequality $2.12-10/23<1.69$ and
+\[
+        e^{1.69}\le\frac{2.71829^2}{1+.31+.31^2/2+.31^3/6}
+               <\frac{2(3.14159)}{1.15}.
+\]
+If $q=1,2$, then $r\ge100$. Already
+$(u+1)/r\le.665$ and $.665e^{2.12}<2\pi$ by $e^{.12}\le1/.88$,
+so the individual gamma comparison above suffices.
+
+The two pole-clearing terms occur just once, for $d=1$, and satisfy
+\[
+  r(2/u+2/(u-1))=\frac{2.6r^2}{.65^2r^2-.25}
+                    \le\frac{2.6}{.65^2-.25}<16 .
+\]
+This proves \eqref{cf:average}.
+
+Use the primitive error of \eqref{gr:end} at $\tau=t$,
+\[
+      Z_\chi^{\mathrm{err}}=\sum_{n\ge1}a_t(n)\chi(n)\mathrm e(n\beta)
+                 -[d=1]t/z .
+\]
+Removing the nonunits in the original series costs at most $D$.
+Restoring them in the series for each $\chi$ costs at most $D$ per
+character before multiplication by $c_\psi$. Thus the left side
+of the claimed inequality is at most
+\[
+     D+\sqrt qD+\frac{\sqrt q}{\varphi(q)}
+             \sum_{\psi\bmod q}\frac{|Z_\chi^{\mathrm{err}}|+|Z_{\bar\chi}^{\mathrm{err}}|}{2}.
+\]
+Here we used the common upper bound for $|c_\psi|$ before pairing.
+This also handles real characters with no doubling.
+As $dr\le X$, apply \eqref{gr:end} in each slot and then
+\eqref{cf:average}. The last term is at most
+\[
+ .607\sqrt{tX}\left(\log X-g+\frac{16}{r\varphi(q)}\right)
+ +\sqrt q\left((2\log q+35)\sqrt{r/t}\,r+3.5\ell+23\right),
+\]
+since $d\le q$. By \eqref{cf:totient},
+$r\varphi(q)\ge X^{3/4}/2$, so the part from $16/(r\varphi(q))$
+is at most $19.424\sqrt t\,X^{-1/4}$. Finally
+$2\log q+35\le 4\ell$, $\sqrt q\,r^{3/2}\le X^{3/2}$
+and $2D+3.5\ell+23\le2.2\ell^2$. These are precisely the
+allowances in \eqref{cf:error}.
+
+For this variable list, both the character tables and the conductor
+choices are given by number calculations. The waves have the common
+tail of \eqref{cf:tails}, and $H_\chi(u)$ has a uniform name by
+the real gamma derivative, the Euler series above and the known
+positive gaps at $u,u-1$. Thus the inequalities being summed are
+closed comparisons of uniform names. No simultaneous choice of
+analytic witnesses from Theorem~\ref{gr:primitive} is needed.
+\end{proof}
+
+% ---- energy ----
+\subsection{Two scales and the energy}
+
+Fix the hypotheses of Theorem~\ref{cf:large}. Henceforth $S=S_T$.
+At the two scales $t=T,T/2$ one has $\ell=\log t>20$ since
+$.693<\log2<.6932$, by the terms of
+$2\sum_{j\ge0}3^{-2j-1}/(2j+1)$ through $j=3$ with remaining
+sum at most $2\cdot3^{-9}/(9(1-1/9))$. At $t=T$ we use
+\begin{equation}\label{cf:log}
+\begin{gathered}
+ L>21.48,\qquad \sqrt T>46340,\qquad A=L^4/\sqrt T<4.61,\\
+ L^2/\sqrt T<.01,\qquad L/\sqrt T<.000465,\qquad
+ 2L^3/\sqrt T<.429 .
+\end{gathered}
+\end{equation}
+Use monotonicity of $v^je^{-v/2}$ for $v>2j$ and
+$L<31(.6932)$ at $T=2^{31}$. For $N\ge2^{38}$ we also have
+\begin{equation}\label{cf:long}
+ L>25,\qquad A\le1.18,\qquad L^2/\sqrt T<.00189
+\end{equation}
+by $(37\cdot.694)^8<1.18^2\,2^{37}$ and $1.18/25^2<.00189$.
+For the elementary numerical comparisons below one may use
+\[
+ E(y)=\sum_{j=0}^{40}y^j/j!\le e^y
+                 \le E(y)+y^{41}/(41!(1-y/42))\qquad(0\le y\le12).
+\]
+
+When $X^2\le6.5T$ and $t=T$, every $d\mid q$ has
+$4d^2\le13N$, $dr\le X<2.7\sqrt T$. Thus
+Lemma~\ref{cf:wave} gives, setting $P=L^2\sqrt{X/T}$,
+\begin{equation}\label{pointT}
+ \frac LT\left|S(b/q+\beta)-\frac{\mu(q)T}{\fx(q)z}\right|
+ \le \left(\frac{.607}L(\log X-g)+.0013\right)P+.0091X^{-1/4}.
+\end{equation}
+Indeed $4X/T+2.2L/\sqrt T<.0013$ and
+$19.424L/\sqrt T<.0091$ by \eqref{cf:log}. The coefficient
+of $P$ is at most $.3048$ since $\log(2.7)<1$.
+
+\begin{lemma}\label{cf:energy}
+With the coefficient $C$ in \eqref{cf:rows},
+\[
+  \sum_{m=1}^H a_T(m)^2\le CTL\quad(H\ge1),\qquad
+  \int_0^1|S|^2\,\dd\alpha\le CTL .
+\]
+\end{lemma}
+\begin{proof}
+At $q=1,\ b=\beta=0$ the only primitive conductor is one and
+$r=1$, so both scales are covered by Lemma~\ref{cf:wave}.
+It gives
+\[
+ S_t(0)\le t+19.424\sqrt t+7(\log t)^2\le1.001t
+\]
+since $t\ge2^{30}$ and $(\log t)^2/t$ is decreasing.
+For $\lambda=\log 2$ and $v=m/T$ the tangent inequalities
+$\log v\le\log\lambda+(v-\lambda)/\lambda$ and
+$v-\lambda\le e^v/2-1$ give
+\[
+ a_T(m)^2\le(L+\log\lambda-1/\lambda)a_{T/2}(m)
+                +a_T(m)/(2\lambda)
+\]
+by $\Lambda(m)\le\log m$. Both coefficients are positive.
+Sum and use \eqref{cf:energyid}. The resulting bound is
+$1.001T(L+\log\lambda)/2$ for both quantities. Since
+$\log\lambda<-.35$, substitution of $U$ from the first three
+rows, or dropping the negative term in the last row, suffices.
+\end{proof}
+
+% ---- lattice ----
+\subsection{Rational arcs}\label{cf:arcs}
+
+Compute a rational $L_0$ with $|L_0-L|\le1/32$. Set
+\[
+    K=L_0+1/32,\quad Q=\lceil K^2\rceil,\quad
+    \delta_q=\frac{2K}{\varphi(q)T}.
+\]
+Thus $L\le K\le1.005L$ and $L^2\le Q\le1.02L^2<\sqrt T$
+by \eqref{cf:log}. The major arcs are
+\[
+       \alpha=b/q+\beta\pmod1,\qquad
+       1\le q\le Q,\quad 0\le b<q,\quad (b,q)=1,\quad
+       |\beta|\le\delta_q .
+\]
+For $q=1$ this includes both ends of the unit period. Distinct
+centers have circular distance at least $1/Q^2$ by taking cross
+products. Since $L^5/T\le4.61\cdot .000465$ by \eqref{cf:log},
+we have $4KQ^2<T$, so the arcs are pairwise disjoint. Their total
+length is
+\begin{equation}\label{cf:length}
+       \sum_{q\le Q}2\varphi(q)\delta_q=4KQ/T\le4.2L^3/T .
+\end{equation}
+The intervening intervals are the minor arcs. Integrals on both
+parts are sums on a rational partition, so shared endpoints cause
+no extra term. Use interiors of the minor intervals for sampling.
+
+The elementary observation permitting a shift is
+\begin{equation}\label{half}
+ \left|S(\alpha)+S(\alpha+1/2)\right|
+       \le 2\sum_{j\ge1}a_T(2^j)\le 2(L+1).
+\end{equation}
+In the finite sums the odd terms cancel, and the only even terms
+are supported on powers of two. Pass to the limit by \eqref{cf:tails}.
+The partial unweighted mass through $m$ for this one prime is at
+most $\log m$, giving the second inequality by the summation
+by parts of Lemma~\ref{cf:wave}.
+
+\begin{lemma}\label{lattice}
+For every rational $0\le\alpha\le1$ there are $\epsilon\in\{0,1\}$
+and a reduced fraction $b/q$ with $q\ge1$ such that
+\[
+     \beta=\alpha+\epsilon/2-b/q,\qquad
+     X=q|1-2\pi\ii T\beta|,\qquad
+     X^2<6.5T .
+\]
+If $\epsilon=1$ then $q$ is odd. The fraction
+$b/q-\epsilon/2$ has reduced denominator $q_0$ satisfying
+$\fx(q_0)=\fx(q)$. The choice uses rational arithmetic.
+\end{lemma}
+\begin{proof}
+Put $B=3.142T$ and work with vectors
+\[
+            (k,B(2k\alpha-a)),\qquad (k,a)\in\mathbb Z^2 .
+\]
+Choose a shortest nonzero vector $v$, of squared length $s$.
+The comparison vector $(0,B)$ permits the search
+$|k|\le B$, $|a|\le 2B+1$. A common divisor larger than one
+would shorten the vector. Complete the primitive integer pair
+to determinant one by the Euclidean identity and take the
+corresponding companion vector $w$. Subtract a nearest integer
+multiple of $v$ from $w$ to make
+$|\langle v,w\rangle|\le s/2$. This preserves absolute determinant
+$B$ in the plane and one on integer pairs. As $w$ is nonzero,
+\[
+           s\le |w|^2\le B^2/s+s/4,\qquad s\le 2B/\sqrt3 .
+\]
+
+If the first coordinate $k$ of $v$ is odd, use $v$.
+If $k$ is even, $a$ must be odd and the companion has odd
+first coordinate. Use the shorter of $2v$ and $w$. In this case
+\[
+       \min(4s,|w|^2)\le\min(4s,B^2/s+s/4)\le 8B/\sqrt{15}.
+\]
+Indeed through $s=2B/\sqrt{15}$ use $4s$ and thereafter use
+$B^2/s+s/4$, decreasing up to $2B$. The same final bound
+holds for $v$ in the first case. It is below $6.5T$ since
+$8(3.142)<6.5\sqrt{15}$. Thus no selected vector is vertical.
+Orient its first coordinate positively.
+
+For a selected primitive pair $(q,a)$ with $q$ odd,
+choose $\epsilon$ making $a+\epsilon q$ even and let
+$b=(a+\epsilon q)/2$. Then $(b,q)=1$ and
+$2q\beta=2q\alpha-a$. For a selected $2v$ from $(k,a)$
+with $k$ even, use $q=2k$, $b=a$, $\epsilon=0$. Again the
+fraction is reduced, now because $a$ is odd and $(k,a)=1$.
+In either case $X^2$ is at most the selected squared length
+since $\pi T<B$. Finally $q_0=q$ without a shift and $q_0=2q$
+with a shift, in which case $\fx(2q)=\fx(q)$.
+\end{proof}
+
+For the principal term we use the sharper bound
+\[
+                  \fx(q)\ge q^{9/10}/3.
+\]
+The ratio $q^{9/10}/\fx(q)$ factors over prime powers and
+decreases with the positive exponent of each prime. For $p\ge7$
+we have $(p-1)^{10}\ge p^9$ since $6^{10}>7^9$ and
+$p(1-1/p)^{10}$ increases. The three smaller primes maximize
+the ratio at their product, where $30^9<24^{10}$.
+
+For a minor sample $\alpha$ the normalized principal term after
+this choice is bounded by $L/(\fx(q)r)$, where
+$r=|1-2\pi\ii T\beta|$. If $q_0\le Q$ then $|\beta|$ is at
+least the excluded radius at $b/q-\epsilon/2$ modulo one.
+If $q_0>Q$ then $q_0>L^2$. Thus the two cases give
+\begin{equation}\label{principal}
+   \frac{L}{\fx(q)r}\le
+   \begin{cases}
+       1/(4\pi),&q_0\le Q,\\
+       3/L^{.8},&q_0>Q .
+   \end{cases}
+  \qquad
+   \frac{L}{\fx(q)r}\le\frac{3L}{X^{.9}} .
+\end{equation}
+The last bound uses $r\ge1$ at the selected denominator $q$.
+Only the original frequency must be minor.
+
+\begin{lemma}\label{minor}
+At each rational minor sample one has $|S(\alpha)|\le D T/L$
+with $D$ from \eqref{cf:rows}.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lattice} and let $x=X/\sqrt T<2.55$.
+By \eqref{pointT} and \eqref{half} this gives
+\begin{align}
+ \frac LT |S(\alpha)|
+ &\le\frac{L}{\fx(q)r}+
+      \left(\frac{.607}{L}(\log X-g)+.0013\right)P
+     +.0091X^{-1/4}+.000001 ,
+ \label{new}
+\end{align}
+where $g=1$ in general and $g=2.12$ if $q\ge3$ or $r\ge100$.
+Here $2L(L+1)/T<.000001$ by \eqref{cf:log}.
+
+First suppose $N\ge2^{38}$. Then $P^2=Ax\le1.18x$.
+For $x\le.2$ the right side of \eqref{new} is at most
+$.26+.3048\sqrt{.2(1.18)}+.0093<.42$ by \eqref{principal}.
+Otherwise $X>100L^2$ by \eqref{cf:long}, so
+$L/(\fx(q)r)\le2L/X^{3/4}<.013$ by \eqref{cf:totient}.
+Then \eqref{new} is at most
+$.013+.3048\sqrt{2.55(1.18)}+.0093<.56$.
+
+Now take the first three rows of \eqref{cf:rows}. Use
+$(A_0,P_0)=(4.61,3.43),(4.31,3.317),(3.34,2.92)$ respectively.
+Then $L\le U$, $L^4/\sqrt T\le A_0$ and
+$P=L^2\sqrt{X/T}\le\sqrt{A_0 x}\le P_0$.
+Indeed $A$ decreases, and the extra comparisons at
+$21.7$ and $22.5$ follow by the exponential series.
+For $x\le.2$, \eqref{principal} gives a bound $.26$ for the
+first term. Thus \eqref{new} is at most
+$.26+.3048\sqrt{.2A_0}+.0093<D$.
+For $.2\le x\le2.55$ we have $X>9268>9^4$ and may use $g=2.12$,
+as $r>4634$ if $q=1,2$. Also $\log(2.55)<.94$ by the exponential
+series. Thus for $y=\sqrt x$ a bound for \eqref{new} is
+\[
+ f(y)=\frac{78}{(46340 y^2)^{.9}}
+           +(.3048-.607\cdot1.18/U)\sqrt{A_0}\,y+.0011 .
+\]
+This function is convex by the second derivative. At $x=.2$
+and $2.55$ its first term is at most $.022$ and $.003$,
+respectively, by taking tenth powers. With
+$h=.3048-.607\cdot1.18/U$ the endpoint bounds are therefore
+\[
+       .022+h\sqrt{.2A_0}+.0011,\qquad .003+hP_0+.0011 .
+\]
+Substitution gives both less than $D$ in every row.
+\end{proof}
+
+% ---- model ----
+\subsection{A finite sum over denominators}
+
+\begin{lemma}\label{cf:singular}
+If $N$ is odd and $Q\ge460$ integral, the following sum is real
+and satisfies
+\[
+   \sum_{q=1}^{Q}\frac{\mu(q)^3}{\varphi(q)^3}
+       \sum_{\substack{b\bmod q\\(b,q)=1}}\mathrm e(-Nb/q)>1.30 .
+\]
+\end{lemma}
+\begin{proof}
+For squarefree $q$, write each residue as
+$\sum_{p\mid q}(q/p)b_p\bmod q$ with $b_p\bmod p$. This is
+bijective by reduction modulo each $p$, and a unit has all
+$b_p\ne0$. Thus the inner sum factors into sums at the primes.
+Each is $p-1$ when $p\mid N$ and $-1$ otherwise by the finite
+geometric sum. Including the prefactors, a squarefree $q$
+contributes $\prod_{p\mid q}x_p$, with
+\[
+     x_p=\begin{cases}
+           -1/(p-1)^2,&p\mid N,\\
+            1/(p-1)^3,&p\nmid N .
+         \end{cases}
+\]
+Nonsquarefree $q$ contribute zero. For odd $N$ one has $x_2=1$.
+The desired sum therefore splits into two sums over odd squarefree
+integers through $Q$ and through $\lfloor Q/2\rfloor$ respectively.
+Both cutoffs are at least $230$.
+
+For a finite set $P$ of odd primes write, for integers $Y\ge0$,
+\[
+  F(P,Y;x)=
+       \sum_{\substack{B\subseteq P\\\prod_{p\in B}p\le Y}}
+                         \ \prod_{p\in B}x_p,\qquad
+       \eta_p=1/(p-1)^2 .
+\]
+In particular $F(P,0;x)=0$, and the empty subset contributes one for
+$Y\ge1$. For $p\notin P$ odd prime we have
+\begin{equation}\label{cf:recur}
+ F(P\cup\{p\},Y;x)
+     =F(P,Y;x)+x_p F(P,\lfloor Y/p\rfloor;x).
+\end{equation}
+The elementary bound $\sum_{p\in P}\eta_p\le1/2$ follows by writing
+$p=2j+1$ and using $1/j^2\le1/(j-1)-1/j$ for $j\ge2$.
+At the all-negative choice $x=-\eta$, induction using
+\eqref{cf:recur} gives
+\[
+          1-\sum_{p\in P}\eta_p\le F(P,Y;-\eta)\le 1
+                \qquad(Y\ge1).
+\]
+Indeed the subtraction at the next prime is between zero and
+$\eta_p$, including when the smaller cutoff is zero.
+
+We claim $F(P,Y;x)\ge F(P,Y;-\eta)$ for all choices of the two
+entries per prime. Induct on the size of $P$. At any single prime
+the coefficient of its variable is a sum of the same kind over the
+smaller set by \eqref{cf:recur}, hence nonnegative by induction and
+the preceding bound. One may thus lower the entries one at a time.
+This argument uses bounded lists throughout. For a prescribed set
+and cutoff, both inductions range over its subsets, the two-entry
+assignments and cutoffs from zero to the given one. Each sum is
+computed by finite integer products and rational addition, so the
+induction is available for variable $Q$.
+
+Take $P$ to be all odd primes up to $Y$, where $Y\ge230$. At the
+all-negative choice use first $3,5,7$. All their subproducts occur,
+giving
+\[
+            (3/4)(15/16)(35/36)=.68359375.
+\]
+When a prime $11\le p\le43$
+is added, the coefficient of the subtracted $(p-1)^{-2}$ is the
+previous sum at cutoff $\lfloor Y/p\rfloor\ge5$ by \eqref{cf:recur}.
+As all lower sums are nonnegative, adding primes decreases the
+sum at any fixed cutoff. Thus this coefficient is at most
+$(3/4)(15/16)<.705$, by just 3 and 5, even if their positive
+pair is absent. The reciprocals $(p-1)^{-2}$ over
+$11,13,17,19,23,29,31,37,41,43$ sum to less than $.031$,
+and all further odd primes cost at most $1/88$ by the telescoping
+bound on $1/(4j^2)$ from $j=23$. Each sum therefore exceeds
+$.68359375-.705(.031)-1/88>.65$.
+\end{proof}
+
+\subsection{The periodic principal term}\label{cf:geometric}
+
+Use on the arc at $b/q$ the function
+\[
+ M_q(\beta)=\frac{\mu(q)}{\varphi(q)}G_T(\beta),
+       \qquad G_T(\beta)=\frac{1}{1-\rho_T\mathrm e(\beta)}.
+\]
+It is periodic, with the denominator bounded below in modulus by
+$1/(1+T)$. Moreover $\sum_{j=0}^H \rho_T^j\mathrm e(j\beta)$
+approximates $G_T$ uniformly by \eqref{cf:tails}, or by the finite
+geometric sum with error $\rho_T^{H+1}/(1-\rho_T)$.
+
+\begin{lemma}\label{cf:model}
+For odd $N\ge2^{32}$ the real part of the major-arc contribution with
+$M_q$ in place of $S_T$ exceeds $.3506T^2$.
+\end{lemma}
+\begin{proof}
+On the arc at $b/q$ put $\alpha=b/q+\beta$ modulo one. The
+contribution is
+\[
+  \mathrm e(-Nb/q)\frac{\mu(q)^3}{\varphi(q)^3}
+          \int_{-\delta_q}^{\delta_q}
+                       G_T(\beta)^3\mathrm e(-N\beta)\,\dd\beta.
+\]
+This formula uses the two pieces at zero together, by periodicity.
+Extending the integral to $[-1/2,1/2]$ gives exactly
+\[
+                 J=\frac{(N+1)(N+2)}{2\exp(2)}.
+\]
+Indeed cube the finite geometric sum through any $H\ge N$ before
+integrating. The surviving ordered triples are the weak compositions
+of $N$ into three parts, of weight $\rho_T^N=\exp(-2)$ each.
+Their number is $\binom{N+2}{2}$. The uniform geometric error,
+with the factor $3(1+T)^2$ for cubing, proves the identity for
+$G_T$.
+
+To estimate the cost of this extension use
+\[
+ |1-\rho_T\mathrm e(\beta)|^2
+    =(1-\rho_T)^2+4\rho_T\sin^2(\pi\beta).
+\]
+We have $\sqrt{\rho_T}\ge1-1/(2T)>.99$.
+On $0\le x\le\pi/2$, $\sin x\ge x-x^3/6$, by pairing the positive
+terms starting at $x^5/5!$ with the next negative terms in the
+series and using its tail bound. For $|\beta|\le1/10$ this gives
+a denominator in $G_T$ of modulus at least $6|\beta|$, since
+$2(.99)\pi(1-\pi^2/600)>6$. For
+$1/10\le|\beta|\le1/2$ its modulus exceeds $1/4$ by
+$1-\pi^2/24>1/2$. Each $\delta_q$ is below $1/10$ by
+\eqref{cf:log}. The discarded part therefore has modulus at most
+\[
+        2\int_{\delta_q}^{1/10}(6u)^{-3}\,\dd u+64
+                       \le \frac{1}{216\delta_q^2}+64 .
+\]
+For each $q$ there are $\varphi(q)$ centers and the coefficient
+has modulus at most $1/\varphi(q)^3$. The total cost is at most
+\[
+        \frac{QT^2}{864 K^2}+64Q<.0012T^2 ,
+\]
+since $Q/K^2\le1.02$ and $Q/T^2\le1.02(L/T)^2$.
+By Lemma~\ref{cf:singular} the extended sum is real and greater
+than $1.30J$, because $Q\ge L^2>460$. The claim follows from
+$J>2T^2/\exp(2)$ and $2.60/2.71829^2-.0012>.3506$.
+\end{proof}
+
+% ---- cubic ----
+\subsection{Cost of the cubic replacement}
+
+Write $M=M_q(\beta)$ on the indicated major intervals, zero
+off them. At every rational sample in their interiors we claim
+\begin{equation}\label{v3:major}
+             |S(\alpha)-M(\alpha)|\le .078 T/L .
+\end{equation}
+At $N\ge2^{38}$ we have, by \eqref{cf:totient},
+\[
+  X\le q+4\pi Kq/\fx(q)
+      \le1.02L^2+4\pi(1.005L)\,2.02\sqrt L<7L^2.
+\]
+Here $2(1.02)^{1/4}<2.02$ and $\sqrt L>5$. Then
+$X<2.5\sqrt T$, $P\le\sqrt7 L^3/\sqrt T<.125$
+by \eqref{cf:long}, so \eqref{pointT} gives an error at most
+$.3048(.125)+.0091<.048$ in units of $T/L$.
+
+For the first three rows of \eqref{cf:rows} we have
+$Q\le1.02L^2\le690$. In fact $\fx(q)\ge q/5$ for every
+$q\le16384$, since $30030>16384$ and $480/2310>1/5$ is
+the product of $1-1/p$ for the first five primes. Thus
+\[
+        X\le q+4\pi Kq/\fx(q)
+           \le1.02L^2+20\pi(1.005)L<4L^2<2.5\sqrt T .
+\]
+When $q\ge3$ or $r\ge100$, the coefficient of $P$ in
+\eqref{pointT} is at most
+\[
+   .607\frac{\log(4L^2)-2.12}{L}+.0013<.158 ,
+\]
+by monotonicity and $5<\log(4\cdot21.48^2)<7.53$.
+Now $P\le2L^3/\sqrt T<.429$. In the other case $X<200$,
+so use $.3048P+.0091$ with $P<.01\sqrt{200}$.
+
+In either range put $v=z/T$. Then $0<|v|\le7L^2/T<1/2$,
+and $|1-\exp(-v)-v|\le |v|^2$ by the exponential series.
+Thus $|1-\exp(-v)|\ge |v|/2$ and $|G_T(\beta)-T/z|\le2$.
+The normalized cost $2L/T<.0001$ proves \eqref{v3:major}.
+This estimate for the change of model also applies on every
+subinterval of a major interval.
+
+Factoring the difference when $|b-a|\le E$ gives
+\[
+ |a^3-b^3|\le E(3|a|^2+3E|a|+E^2)
+                 \le4.5E |a|^2+2.5 E^3.
+\]
+On the minor part use Lemma~\ref{minor} directly. We obtain
+\begin{equation}\label{cubic}
+ |S^3-M^3|\le d_0(T/L)|S|^2
+                +{\bf1}_{\rm major}\,2.5(.078T/L)^3
+\end{equation}
+with $d_0=D$, since $4.5(.078)=.351<D$. The integral of the
+second term is below $.005T^2$ by \eqref{cf:length}. The
+integral of the first term is at most $DCT^2$ by
+Lemma~\ref{cf:energy}. This suffices for the last row of
+\eqref{cf:rows}. For the others we improve $d_0$ on some
+short intervals where the energy is large.
+
+% ---- windows ----
+\subsection{Energy of the rational intervals}
+
+Assume $2^{32}\le N\le2^{38}$ throughout this subsection
+and the next. Write $z$ for $1-2\pi\ii T\beta$ when used
+in a wave estimate.
+For every squarefree $q\le16384$ take the intervals
+\[
+              \alpha=b/q+\beta\pmod1,\qquad|\beta|\le 1/T
+\]
+at all reduced fractions of denominator $q$. Write $I_{q,i}$ for
+the union of the inner parts $|\beta|\le 1/(4T)$ and $I_{q,o}$
+for the remaining, outer parts. The center zero is included at
+$q=1$, with its two pieces joined by periodicity.
+The intervals are disjoint since $2\cdot16384^2<2^{31}$.
+They can intersect a major arc only at the same center because
+$1+2K<54$ and $54\cdot690\cdot16384<2^{31}$.
+On the inner parts $r<2$, and on the outer parts $1.86<r<6.4$.
+Thus $X\le6.4\cdot16384<2.5\sqrt T$ throughout.
+
+\begin{lemma}\label{saved}
+For each such $q$,
+\[
+ \int_{I_{q,i}} |S|^2\dd\alpha\ge .3177T/\fx(q),\qquad
+ \int_{I_{q,o}} |S|^2\dd\alpha\ge .1277T/\fx(q).
+\]
+\end{lemma}
+\begin{proof}
+Sum over the unit numerators at a common offset. In fact the sum of $\mu(q)\ee(bm/q)$ over unit numerators
+is one if $m$ is a unit and $1-p$ at $m=p^j$ with $p\mid q$
+by the prime factorization. Only prime powers contribute.
+Hence
+\[
+ \left|\mu(q)\sum_{b\bmod q,\ (b,q)=1} S(b/q+\beta)-S(\beta)\right|
+             \le \sum_{p\mid q}p(L+1)\le q(L+1)
+\]
+by the one-prime partial sums in the proof of Lemma~\ref{cf:wave}.
+For $S(\beta)$ itself use \eqref{pointT} with $q=1$,
+$X=r<6.4$, so $\log X-1<1$ and $P<.01\sqrt{6.4}$.
+
+The normalized error is at most $.011$. With
+\[
+       B_0=.011/21.48+16384\cdot27/2^{31}
+\]
+the signed sum has modulus at least $(1-rB_0)T/r$.
+Indeed $L+1\le27$, and $\sum_{p\mid q}p\le q$ follows by
+multiplying the distinct prime factors. We have $2B_0<.002$
+and $6.4B_0<.005$. Thus by Cauchy's inequality the sum of
+squared moduli at the common offset is at least
+$(cT/r)^2/\fx(q)$, with $c=.998$ on the inner interval
+and $.995$ on the outer one.
+
+Integrate in $\beta$. The integral of $T^2/r^2$ on the inner
+interval divided by $T$ is $\arctan(\pi/2)/\pi$, between $.319$
+and $.32$. For example write $\arctan(\pi/2)=\pi/4+\arctan x$,
+$x=(\pi-2)/(\pi+2)$, and use the bounds $x-x^3/3$ and
+$x-x^3/3+x^5/5$ by integrating the finite geometric bounds for
+$1/(1+x^2)$. On the full interval this ratio is
+$\arctan(2\pi)/\pi\ge1/2-1/(2\pi^2)>.449$. Multiplication of
+$.319$ by $.998^2$ and $.449-.32$ by $.995^2$ proves the two inequalities.
+\end{proof}
+
+For integers $x\ge3$ our cumulative estimate is
+\begin{equation}\label{harmonic}
+ H(x)=\sum_{q\le x}\frac{\mu(q)^2}{\fx(q)}
+              \ge\log x+1.02-8/x .
+\end{equation}
+Here are details of the harmonic argument for squarefree
+denominators. For rational $y>0$ let
+\[
+ H_J(y)=
+  \sum_{\substack{1\le m\le y\\p^2\nmid m\ (p\in J)}}
+          \frac1m\prod_{p\mid m,\ p\in J}\frac p{p-1},
+ \qquad \Delta_p f(y)=f(y/p)-f(y/p^2)
+\]
+for a finite set of primes $J$. Adjoining a new $p$ adds
+$\Delta_p H_J(y)/(p(p-1))$, by separating multiples of $p$
+and $p^2$, of masses $H_J(y/p)/p$ and $H_J(y/p^2)/p^2$.
+This difference is nonnegative. Adjoin 2 and 3 first, then
+all remaining primes through $x$. Thus for $F=H_\varnothing$,
+\[
+ H(x)\ge F(x)+\tfrac12\Delta_2 F(x)+
+          \tfrac16\Delta_3 F(x)+\tfrac1{12}\Delta_2\Delta_3 F(x).
+\]
+By trapezoids $F(x)\ge\log x+1/2$ at integers.
+For $0<a\le b$ rational, $F(b)-F(a)$ differs from $\log(b/a)$
+by at most $1/a$. For the upper bound allow $1/a$ for the first
+summand and integrate $1/t$ for the others. For the lower bound
+integrate from $\lfloor a\rfloor+1$ to $\lfloor b\rfloor+1$
+and use $\log(1+1/a)\le1/a$.
+Consequently $\Delta_p F(y)$ differs from $\log p$ by at most
+$p^2/y$. The mixed term costs at most $(18+36)/(12x)$.
+Adding the errors gives $8/x$, and
+$.5+(\log 2)/2+(\log3)/6>1.02$. This proves \eqref{harmonic}.
+
+% ---- energy_saving ----
+\subsection{Saving energy near reduced fractions}
+
+Take the inner and outer intervals as above and use $z$ here for an upper limit. Give them indices
+$u=1,2$ respectively, put $s=u\sqrt q$ and retain just $s\le z$,
+where $z=128,200$ respectively. Thus the largest retained
+denominators are $16384$ and $10000$. We use the same function
+in both cases,
+\[
+ d(s)=\begin{cases}
+ .043+.308s/27,&s\le27,\\
+ .351,&27\le s\le90,\\
+ .0039s,&90\le s\le z .
+ \end{cases}
+\]
+It is nondecreasing and never exceeds $.78<D$. On each retained
+interval one may replace the global coefficient $D$ of
+$(T/L)|S|^2$ in the cubic inequality by $d(s)$, keeping the
+same cubic remainder on the major part.
+
+In fact the error in the additive approximation, multiplied by
+$L/T$, is at most
+\[
+ E=.0093+.0021s\quad(s\le27),\qquad
+ E=.0093+.0034s\quad\text{throughout}.
+\]
+To check this, $X\le2s^2$ on the inner part and $X\le1.6s^2$
+on the outer part, and $P\le.01\sqrt X$. For $q\ge3$ use
+$\log X<7.29$ through $s=27$, and $10.4,11.1$ through the two
+final limits. The coefficients follow from
+\[
+ .01\sqrt m\left(\frac{.607}{21.48}(a-2.12)+.0013\right)
+\]
+at $(m,a)=(2,7.29),(2,10.4),(1.6,11.1)$ respectively.
+For $q=1,2$ use $X\le12.8$ and replace $a-2.12$ by $2.6-1$
+with $m=2$. On a major interval use $4.5(E+.0001)\le d(s)$
+through $s=27$ and $4.5(.078)=.351$ thereafter.
+
+On a minor interval with $q\le Q$ the principal term adds at
+most $.08$. Here $13<s<53$, since the excluded radius forces
+$q\ge8K$ on an inner part or $q\ge2K$ on an outer part, and
+$Q\le690$. Thus $E+.08\le d(s)$.
+With $q>Q$ we have $s>uL$ and the principal term is at most
+$\min(.233,130/q)/r$ by $\varphi(q)\ge q/5$.
+Through $s=27$ use
+\[
+  .043-.0093+(.308/27-.0021)(21.48)>.233 .
+\]
+On $[27,42]$ we must have $u=1$ and on $[42,z]$ we can use
+$r\ge1.86$ in the outer case. The resulting additions are at
+most $130/s^2$ and $280/s^2$ respectively. For $s\le90$ add
+$.0093+.0034s$ and test the endpoints of $[27,42]$ and
+$[42,90]$ by convexity. Each value is below $.351$.
+For $s\ge90$ the same bound divided by $s$ decreases, giving
+the assertion.
+
+For real $y\ge2u$ use
+\[
+ H_u(y)=\sum_{q\le(y/u)^2}\frac{\mu(q)^2}{\varphi(q)}
+       \ge 2\log(y/u)+1.02-\frac{8.5u^2}{y^2}
+       = F_u'(y),
+\]
+where
+\[
+ F_u(y)=2y\log(y/u)-.98y+\frac{8.5u^2}{y}.
+\]
+Indeed the harmonic difference proof with the primes 2 and 3
+works at a nonintegral cutoff $x=(y/u)^2$ as well.
+Use the trapezoid estimate through $\lfloor x\rfloor+1$ to give
+$\sum_{j\le x}1/j\ge\log x+1/2-1/(2x)$.
+The remaining error is still $8/x$. It suffices here to prove
+the comparison at rational $y$.
+
+Sum the nonincreasing weights $D-d(s)$ over squarefree denominators,
+with mass $1/\varphi(q)$ at $s=u\sqrt q$. The result is at least
+\begin{equation*}
+ (D-.0039z)F_u'(z)+\frac{.308}{27}\big(F_u(27)-F_u(2u)\big)
+                       +.0039\big(F_u(z)-F_u(90)\big).
+\end{equation*}
+Indeed write $D-d(s)=D-d(z)+\int_s^z d'(y)\,dy$ and sum.
+On the rising pieces the integral has density $H_u(y)d'(y)$,
+and we may drop the part below $2u$. This uses only a finite
+subdivision at $u\sqrt q$ and the breakpoints. On each resulting
+open interval the cumulative mass is a fixed rational, so the
+comparison with $F_u'$ follows on interior rational samples and
+hence by integration. There is no need for a name for a
+discontinuous function.
+
+For the three upper endpoints $U$ of the shorter ranges the last
+display gives the following lower bounds $G_1,G_2$.
+\[
+\begin{array}{c|rr|r}
+ U&G_1&G_2&a\\\hline
+ 21.7&7.94&6.92&.037\\
+ 22.5&7.61&6.62&.0399\\
+ 26&6.65&5.70&.047
+\end{array}
+\]
+The substitutions may use the series for $\log$ through degree
+$23$ after taking out powers of two. The savings in units of
+$T^2$ are therefore at least
+$(.3177G_1+.1277G_2)/U$. Substitution gives
+\[
+ .3506-DC-.005-.002+\frac{.3177G_1+.1277G_2}{U}>a
+\]
+in the respective rows.
+
+% ---- powers ----
+\subsection{Removal of higher powers and the ordered count}
+
+We now include the last row of \eqref{cf:rows} again.
+\begin{lemma}\label{powers}
+The normalized contribution to \eqref{cf:cubeid} of triples containing
+a proper prime power is below $.002$, in units of $T^2$.
+\end{lemma}
+\begin{proof}
+The product of the primes through an integer $m$ is at most
+$4^m$ by strong number induction, starting at zero and one.
+For $m=2k$ all primes $k<p\le2k$ divide $\binom{2k}k\le2^{2k}$.
+For $m=2k+1\ge3$ all primes $k+1<p\le2k+1$ divide
+$\binom{2k+1}k\le2^{2k}$, since the symmetric coefficient is
+equal and their sum is at most $2^{2k+1}$. These product
+divisibilities follow by the factorial formula and coprimality.
+Multiplication by $4^k$ and $4^{k+1}$, respectively, proves
+the induction.
+
+Consequently the total weight of squares of primes through $N$
+is at most $(\log4)\sqrt N$. For higher powers allow $\log N$
+per base through $N^{1/3}$. The combined weight is below
+$2\sqrt N$, since $\log4<1.4$ and
+$(\log N)N^{-1/6}<.6$. For the latter use the decreasing
+function $v e^{-v/6}$ at $v\ge32\log 2$ and $2^{32/6}>40$.
+By Lemma~\ref{cf:energy} the remaining convolution is bounded by
+$C T L$ for each fixed term, by $2ab\le a^2+b^2$.
+Allowing the three positions, the normalized cost is at most
+\[
+          3(.501)\cdot 2\sqrt2\, L/\sqrt T
+              < 3(.501)\cdot2(1.415)(.000465)<.002 .
+\]
+\end{proof}
+
+% ---- deduction ----
+\begin{proof}[Proof of Theorem~\ref{cf:large}]
+By \eqref{cf:cubeid}, take the real part of the coefficient
+of the model at $N$ from Lemma~\ref{cf:model}. Subtract the
+integrated cost \eqref{cubic} and the bound of Lemma~\ref{powers}.
+In units of $T^2$ the result for the last row exceeds
+$.3506-.56(.501)-.005-.002>.06$. In the first three rows
+we have the additional saving just proved. These are the
+four lower bounds of \eqref{cf:survival}.
+
+All rational sample inequalities here concern the uniform
+names of \S\ref{cf:series}. The half-period shift is chosen
+by a bounded rational search and affects only the estimate
+at a single sample. The energy comparisons at common offsets
+and the model coefficient use the original partition. The
+cases for real parameters give common weak bounds before
+variable sums are taken, as in \S\ref{gr:names}. The new
+breakpoints $u\sqrt q$ have decidable order by squaring.
+On an interval with these endpoints take interior rational
+samples and pass to the endpoint limit using the displayed
+bounds and the uniform names of the endpoints. The list of
+necessary primes and the products in the last two estimates
+are bounded number calculations. In particular the argument
+uses no induction over arbitrary sets of analytic witnesses.
+\end{proof}
+
+% ---- return ----
+\section{Return to first-order arithmetic}\label{tg:return}
+
+The auxiliary tables in the analytic argument have set parameters.
+The implication needed at the end has none. We give the model
+argument to specify precisely where conservation is used. It is
+the first-order part of Harrington's conservation theorem
+\cite[Theorem~2.2]{Avigad}.
+
+\begin{lemma}\label{tg:conservation}
+Every first-order theorem of $\WKL$ is a theorem of $\IS$.
+\end{lemma}
+\begin{proof}
+Suppose a first-order sentence fails in a countable model $M$ of
+$\IS$. We construct a model of $\WKL$ on the same numbers. All
+enumerations of requirements in this proof are external. Lengths,
+bounds and levels within the construction range over $M$.
+
+Start with all $\Delta_1$ definable sets with number parameters,
+meaning that membership and nonmembership have complementary
+$\Sigma_1$ definitions in the model. This gives $\RCA$.
+Indeed bounded arrays of these decisions have joint traces by
+$\Sigma_1$ induction on the length of an answered prefix.
+Consequently a bounded formula with these parameters has both
+a positive and a negative existential test. Putting a number
+existential in front yields a $\Sigma_1$ definition. This verifies
+induction and closure under recursive comprehension. The same
+argument works relative to any given family of predicates for
+which $\Sigma^0_1$ induction holds.
+
+Now take a countable model $(M,\mathcal A)$ of $\RCA$ and an
+infinite binary tree in it. We show how to add a path preserving
+$\Sigma^0_1$ induction. Conditions are infinite subtrees belonging
+to $\mathcal A$, ordered by inclusion. At a prescribed length
+one may restrict the current tree to the nodes comparable with
+one node at that length while retaining an infinite tree. Otherwise
+above each node at the level there is a bound on extension lengths.
+An empty level above a node is an existential test, as each level
+is coded by a bounded list. Collecting these witnesses by induction
+gives a common bound, contrary to infinitude.
+
+There is a second kind of requirement. Given a $\Sigma^0_1$
+formula $\psi(i,P)$ with old parameters and a number $m$, we
+want its true instances for $i\le m$ along the new path $P$
+to be empty or have a greatest member. Write a positive test
+as a computation with finite oracle queries. For $0\le j\le m+1$
+let $U_j$ be the part of the current tree on which no test for
+$\psi(i,P)$, $j\le i\le m$, has yet succeeded. At a node of
+length $s$ try only traces of code at most $s$ whose queries to
+$P$ use positions below $s$. These are trees in $\mathcal A$,
+uniform in $j$. Every successful test on a path is detected at
+some length, and detection persists on extensions.
+
+If $U_0$ is infinite, restrict to it. Otherwise take the largest
+$j$ for which $U_j$ has an empty level. Bounded maximization
+applies to this $\Sigma^0_1$ question. In detail, in the absence
+of a greatest successful index the existence of a success at
+or beyond each successive position would follow by $\Sigma^0_1$
+induction through $m+1$. But $U_{m+1}$ is the current infinite
+tree. Thus $j\le m$. Restrict to $U_{j+1}$. On every resulting
+path the empty level of $U_j$ witnesses a success at $j$,
+and no larger index up to $m$ can succeed.
+
+Meet both kinds of requirement in a descending sequence, including
+all lengths in $M$ and all formulas with parameters. The compatible
+nodes determine a path through every earlier tree. Each bounded
+part of the path is coded in $M$, so bounded computations relative
+to it have their intended finite traces. If induction failed for
+a $\Sigma^0_1$ formula with the path, take a counterexample $m$.
+Under the base and step hypotheses the greatest true index at
+most $m$ would exist, be smaller than $m$, and have a true
+successor. This is impossible. Close under relative $\Delta^0_1$
+definitions as in the first paragraph.
+
+Iterate this construction countably often, arranging that each
+tree appearing at any stage is eventually treated if infinite.
+The union satisfies recursive comprehension and induction since
+each instance uses finitely many set parameters already present
+at one stage. It also satisfies weak K\"onig's lemma and still
+falsifies the original sentence. Applying first-order completeness
+to a putative non-theorem of $\IS$ proves the lemma. Here one can
+obtain the initial countable model by adjoining fresh witness
+constants, deciding successive sentences consistently, and taking
+the structure of closed terms modulo provable equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tg:main}]
+In $\WKL$ suppose $\mathrm{Good}(n)$ fails. Then $n$ is odd
+and greater than five. Lemma~\ref{tg:finite} implies
+$n\ge2^{32}$. Suppose no record at any index
+$d\ge1$ with $4d^2\le13n$ is accepted. For each such $d$,
+Lemma~\ref{gr:GRH} places the zeros of the completed primitive
+functions of conductor $d$ on the critical line. This applies
+also to the regularized zeta case $d=1$. Theorem~\ref{gr:primitive}
+therefore supplies the paired estimates at $n/2$ and $n/4$ in
+the required ranges, since $\log(n/4)\ge30\log2>20$. Theorem~\ref{cf:large} gives a triple,
+a contradiction. This proves the implication for that $n$.
+The quantification over indices is internal. The argument has
+used no set of answers to an unbounded family of record searches.
+
+The sentence on the right of $\vdash$ in \eqref{tg:local} is
+first order. In detail, an accepting witness can include a trace
+of the primitive recursive calculations, checked by bounded
+tests on the supplied code. The sentence is thus of the form
+$\forall n\,\exists v\,(\mathrm{Good}(n)\lor D(n,v))$ where
+$v$ codes $d$, the record and its accepting trace, and $D$ includes
+the bound $4d^2\le13n$. Apply Lemma~\ref{tg:conservation}.
+
+To check \eqref{tg:count}, let $n\ge2^{32}$ be odd,
+again assuming the indicated exclusions for this $n$.
+Apply Theorem~\ref{cf:large} directly, with no appeal to the
+finite lemma. By \eqref{cf:survival}, the ordered prime triples
+contribute more than $a(n/2)^2$ for the appropriate row
+of \eqref{cf:rows}. Applying the arithmetic and geometric
+mean inequality first to the three logarithms and then
+to the primes shows that each weight is at most
+$e^{-2}(\log(n/3))^3$. We have
+$\log(n/3)<v l(n)$ in that row. In the first, $n$ is odd,
+so $l(n)\ge33$, and $(21.7+.6932-1.09)/33<.646$.
+In the second $\log n\le22.5+.6932<34(.693)$ gives $l(n)\le34$,
+so the ratio is below $.6932-1.09/34<.6612$. In the third
+use $l(n)\le38$ and $.6932-1.09/38<.665$. In the last,
+$\log n\le l(n)\log 2$ suffices. In every row
+$a(2.71828)^2>v^3$, proving $4R(n)l(n)^3>n^2$.
+Its universal closure is first order, so apply
+Lemma~\ref{tg:conservation} again.
+
+Excluding every cyclotomic record gives $\mathrm{TG}$ by
+\eqref{tg:local}. Finally $\IS$ proves
+$\mathcal E\to\mathcal E_\Phi$ by instantiating the polynomial
+component with $\Phi_d$ in exactly the same finite test.
+\end{proof}
+
+% ---- references ----
+\begin{thebibliography}{Palomar}
+\normalfont\normalsize\raggedright
+
+\bibitem[Av]{Avigad}
+J.~Avigad,
+\href{https://www.andrew.cmu.edu/user/avigad/Papers/omegasubmodels.pdf}{\emph{Notes on $\Pi^1_1$-conservativity, $\omega$-submodels, and the collection schema}},
+CMU-PHIL-125 (2002), \S2.
+
+\bibitem[ERH]{ERH}
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/isigma1/erh-isigma1.pdf}{\emph{The extended Riemann hypothesis and $\Sigma_1$ induction}}.
+Peano proofs, revision \texttt{9646e970c8}, 17 December 2026.
+See the proposed Theorem~1.1, the predicate in \S4.3 and the
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/isigma1/REVIEW.md}{outstanding review questions}.
+
+\bibitem[Palomar]{Palomar}
+E.~Glazer and contributors,
+\href{https://github.com/elliotglazer/ternary-goldbach/tree/bfc85f92f9b4bb369dd488316342444b3da4a666}{\emph{Ternary Goldbach in Lean}},
+Palomar revision \texttt{bfc85f92f9}, 16 December 2026.
+See especially
+\href{https://github.com/elliotglazer/ternary-goldbach/blob/bfc85f92f9b4bb369dd488316342444b3da4a666/research/analytic.md}{the analytic argument},
+\texttt{SharpCharacter}, \texttt{SharpWave}, \texttt{SharpFourier}
+and \texttt{FromGRH}. The repository credits C.~Reams's
+formalization of H.~A.~Helfgott's work and the OpenAI proofs
+of the Riemann hypotheses used in that development.
+
+\end{thebibliography}
+\end{document}

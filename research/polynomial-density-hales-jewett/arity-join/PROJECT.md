@@ -1,0 +1,5 @@
+# AJ2. Arity assembly for a square and one unary letter
+
+17 December 2026. Provisional mathematical manuscript, conditional on the separated-pair assertion am:pair. The [TeX manuscript](drafts/02/arity-pa.tex) and its [PDF](drafts/02/arity-pa.pdf) prove the implication to the simultaneous four fillings problem for arbitrary positive rational density and positive integer lower bound and divisor of the common block size. The matrix entries include loops. The ordered model permits independent orientations outside the block. The symmetric model uses one bit in each off-diagonal unordered pair. Both also have one independent unary bit per site. All four choices of the two constant bits are required with one common exterior.
+
+The number assertion is specified in the opening and prefix sections. No effective growth bound is claimed. This is a PA paper argument with author verification. No preprint assertion or software computation is a theorem input. The outstanding pair theorem requires a separate proof and a new integration before any unconditional conclusion. No remote changes, release or public distribution accompany this provisional assembly.

@@ -1,0 +1,683 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+
+\title[Sparse unit-distance graphs]{Sparse unit-distance graphs and the probabilistic Hadwiger--Nelson problem}
+
+\begin{abstract}
+For $n\ge2$ and $k\ge1$ let $\mu_{n,k}$ be the infimum, over periodic measurable $k$-colourings of $\R^n$, of the probability that the endpoints of a random unit segment have the same colour. We prove that $\mu_{n,k}$ equals the supremum, over finite unit-distance graphs, of the smallest fraction of monochromatic edges in a $k$-colouring. This answers a question of Bourgeat, Heinrich, Melotti and Robert. For each integer $u\ge1$ a single graph of maximum degree at most $2^{18}u^2$ approximates these probabilities to within $1/(32u)$ for all $k$. If $k\ge2$ and $\mu_{n,k}\ge1/u$, a graph of maximum degree at most $24\lceil u\log_2 k\rceil$ retains at least half the optimal fraction. The graphs have doubly exponential size bounds and algebraic coordinates. For $k\ge2$ we also identify the common value with the supremum of the normalized gaps of finite colour-labelled Fourier certificates, with zero included. A rational approximation to the distribution of a rounded unit vector gives a finite calculation of this value to any prescribed accuracy.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose that a unit segment is thrown at random on a periodically coloured plane. How often must the two endpoints have the same colour? A lower bound can be obtained from any finite unit-distance graph. Throw the whole graph at random and then choose one of its edges uniformly. Each edge has the distribution of the original segment. Every placement of the graph gives a colouring of its vertices, so the minimum fraction of monochromatic edges gives a lower bound for the required probability.
+
+Thomas Bourgeat, Marc Heinrich, Paul Melotti and Jean-Marc Robert \cite[Theorems 1 and 2]{BHMR} asked whether this argument gives the optimal lower bound. They proved equality for two colours. We prove equality for every number of colours and in every dimension $n\ge2$. Our graphs have distinct vertices and no repeated edges. Controlling the number of edges through a vertex will be important as well.
+
+The starting point for the construction is Benjamin Przybocki's finite six-chromatic graph in the plane \cite[Theorem~1]{Prz}. To pass from correlations near the unit circle to edges of length exactly one, Przybocki introduced finite translation and rotation averages \cite[\S1 and Appendix~A]{Prz}. The companion paper \cite{Transfer} develops this method into a transfer theorem for colour-labelled inequalities in all dimensions. Its Theorem~6 produces a graph with edge weights. Even rational weights cannot in general be discarded by repeating an edge if the graph is required to be simple. We use many translated and rotated copies of one weighted graph on a common set of vertices, and select edges independently after combining coincident pairs. The translation set has to be small, the copies must have few coincident edges, and the total weight through each vertex must be controlled.
+
+\subsection{Statements}
+A unit-distance graph in $\R^n$ is a graph whose vertices are distinct points of $\R^n$ and whose edges have length one. Some pairs at distance one may be omitted. All finite graphs below are simple and have at least one edge. Write
+\begin{equation}\label{eq:mk}
+ m_k(G)=\min_{c:V(G)\to[k]}
+ \frac{1}{|E(G)|}\sum_{\{x,x'\}\in E(G)}\ind_{\{c(x)=c(x')\}},
+ \qquad [k]=\{1,\ldots,k\}.
+\end{equation}
+For a periodic measurable colouring $f:\R^n\to[k]$, take a fundamental parallelepiped $P$ for a full lattice of periods and put
+\begin{equation}\label{eq:mu}
+ \mu(f)=\frac1{\vol P}\int_P\int_{S^{n-1}}
+ \ind_{\{f(x)=f(x+y)\}}\,d\sigma(y)\,dx,\qquad
+ \mu_{n,k}=\inf_f\mu(f).
+\end{equation}
+Here $\sigma$ is the rotation invariant probability measure. Section~\ref{sec:interpret} gives the equivalent definition using large cubes. Until then we take the infimum only over periodic tables on regular grids and denote that infimum by $\nu_{n,k}$.
+
+\begin{theorem}\label{thm:main}
+For $n\ge2$ and $k\ge1$,
+\[
+ \sup_{G\subset\R^n}m_k(G)=\nu_{n,k}=\mu_{n,k},
+\]
+where the supremum runs over finite unit-distance graphs. The following graphs can be constructed for all integers $u\ge1$.
+\begin{enumerate}
+ \item For each $n,u$ there is one graph $G$ such that
+ \begin{equation}\label{eq:absolute}
+    \Delta(G)\le 2^{18}u^2,\qquad
+    \nu_{n,k}-\frac1{32u}\le m_k(G)\le\nu_{n,k}
+    \quad(k\ge1).
+ \end{equation}
+ \item For each $n,u$ and $2\le K\le u$ there is one graph $G$ such that
+ \begin{equation}\label{eq:relative}
+ \begin{gathered}
+   \Delta(G)\le24\lceil u\log_2 K\rceil,\\
+   m_k(G)\ge\tfrac12\nu_{n,k}
+       \quad(1\le k\le K,\ \nu_{n,k}\ge 1/u).
+ \end{gathered}
+ \end{equation}
+\end{enumerate}
+In both assertions, put
+\begin{equation}\label{eq:height}
+ X=65536+16n+u,\qquad h=X^{2^{23}},\qquad Z=16h.
+\end{equation}
+There are at most $2^{2^Z}$ vertices. Each coordinate is specified by an integer polynomial of degree at most $2^Z$ and height at most $2^{2^Z}$ and a dyadic isolating interval with endpoint numerators and denominators of absolute value at most $2^{2^Z}$. Only two coordinates require radicals. Two successive adjunctions of finite families of square roots suffice, and one suffices when $n=2$.
+\end{theorem}
+
+A Fourier certificate is defined in Section~\ref{sec:cert}. It involves inequalities on complete colour assignments to finite configurations. Write $\rho$ for the normalized gap in \eqref{eq:rho}.
+
+\begin{theorem}\label{thm:dual}
+For $n,k\ge2$ the supremum of $\{0\}$ and the normalized gaps of finite colour-labelled Fourier certificates equals $\nu_{n,k}$. Given $n,k,u$, one can compute a rational interval of length at most $97/(4096u)$ containing this number. A positive lower endpoint is realized by a certificate on one rational grid. The grid and its pair weights $h_e$ in \eqref{eq:cost} can be chosen using only $n,u$.
+\end{theorem}
+
+\begin{corollary}\label{cor:certificate}
+Given such a certificate with $\rho>0$, put $u=\lceil1/\rho\rceil$. There is a finite graph in $\R^n$ with the descriptions of Theorem~\ref{thm:main} such that
+\[
+ \Delta(G)\le24\lceil u\log_2 k\rceil,\qquad m_k(G)\ge\rho/2 .
+\]
+In particular it has no proper $k$-colouring.
+\end{corollary}
+
+Indeed $\rho\le\nu_{n,k}\le1/k$, as we will see in Section~\ref{sec:cert}, so that $K=k$ is allowed. For $k=1$ a single edge suffices. One may add all the omitted unit pairs to obtain an induced graph with no proper $k$-colouring. The bounds on degree and fraction refer to the chosen edges.
+
+Section~\ref{sec:cert} also treats certificates with real sites and real coefficients when a positive rational lower bound for the normalized gap is given. Both constructions give finite algorithms. The upper bound for the number of vertices depends only on $n$ and $u$. The number and the algebraic complexity of the configurations in a certificate do not occur in \eqref{eq:height}. The assertions concerning periodic tables, finite graphs and certificates are uniform in $\mathsf{ACA}_0$. We separate the ordinary measure-theoretic interpretations at the end of the paper.
+
+\section{Rational weights on one grid}\label{sec:cert}
+\subsection{Tables and certificates}
+For integers $p,T\ge1$ put $N=pT$ and $[N]_0=\{0,\ldots,N-1\}$. A table $f:[N]_0^n\to[k]$ assigns to $x$ the value $f(\lfloor px\rfloor\bmod N)$. Thus
+\begin{equation}\label{eq:grid}
+ \mu(f)=\Pr\{ f(q)=f(q+\lfloor py+r\rfloor\bmod N)\},
+\end{equation}
+where $q$ is uniform on the table, $y$ is uniform on $S^{n-1}$ and $r$ is uniform on $[0,1)^n$, independently. If $p>\sqrt n$ and $T\ge2$, the two positions always differ, since $\|\lfloor py+r\rfloor-py\|_2\le\sqrt n$ and all integral coordinates of the displacement lie in $[-p,p]$. Independent uniform labels give $\nu_{n,k}\le1/k$.
+
+Let $\Omega_n(t)=\int_{S^{n-1}}\cos(2\pi t y_1)\,d\sigma(y)$, and put
+\[
+ \lambda=(k-1)/k,\qquad L(i,j)=\frac{k\ind_{\{i=j\}}-1}{k-1}
+ \qquad(k\ge2).
+\]
+We use the following form of the inequalities in \cite[\S1]{Transfer}.
+
+\begin{definition}
+A colour-labelled Fourier certificate consists of finitely many nonempty finite sets $U_j$ of algebraic points in $\R^n$, rational constants $A_j$, symmetric rational matrices $S_j$ on $U_j$, and rational numbers $z,a,g$ with $g>0$. We require
+\begin{align}
+ A_j+\sum_{x,x'\in U_j}S_j(x,x')L(c(x),c(x'))&\ge0
+       &&(c:U_j\to[k]), \label{eq:local}\\
+ z-a/(k-1)+\sum_j A_j&\le-g, \label{eq:obj}\\
+ z+a\Omega_n(t)-\sum_{j,x,x'}S_j(x,x')\Omega_n(|x-x'|t)&\ge0
+       &&(t\ge0).\label{eq:rad}
+\end{align}
+The sums are over ordered pairs. The normalized gap is
+\begin{equation}\label{eq:rho}
+ \rho=\lambda g/a .
+\end{equation}
+\end{definition}
+
+This convention permits the original local tests to refer to individual colours. For example, for a uniform permutation $\pi$ of $[k]$,
+\[
+ \E_\pi\ind_{\{\pi(c(x))=i\}}\ind_{\{\pi(c(x'))=j\}}
+ =\frac{1+(k-1)L(i,j)L(c(x),c(x'))}{k^2}.
+\]
+Indeed an ordered pair of equal labels is uniform on the diagonal, and an ordered pair of unequal labels is uniform off the diagonal. For a valid inequality linear in the constant, the single-site indicators and the two-site indicators, averaging over $\pi$ and symmetrizing the two orders gives \eqref{eq:local}. Each single-site indicator averages to $1/k$. The remaining conditions are checked on the resulting coefficients. For the relation to the Fourier inequalities of James Davies \cite[Theorems 2.1 and 2.2]{Davies} see \cite[\S1]{Transfer}.
+
+The constant assignments in \eqref{eq:local} and $t=0$ in \eqref{eq:rad} give $a\ge\lambda g>0$. By \cite[Proposition~5]{Transfer},
+\begin{equation}\label{eq:lower}
+ \mu(f)\ge\rho\quad\text{for every table } f .
+\end{equation}
+The normalization is important. The average of $L$ on a unit step is $(\mu(f)-1/k)/\lambda$. On averaging the local tests by translations and rotations, all other distances have the same spectral weights as the unit step. Consequently \eqref{eq:rad} bounds the averaged sum in \eqref{eq:local} by $z+a(\mu(f)-1/k)/\lambda$. Substitution of \eqref{eq:obj} gives \eqref{eq:lower}. The finite approximation establishing this common spectral representation is in \cite[(23)--(28)]{Transfer}.
+
+\subsection{A rational approximation to the rounded displacement}
+Fix $n,u$, and for the remainder of the construction set
+\begin{equation}\label{eq:parameters}
+ \begin{gathered}
+ \delta=1/u,\qquad \eps=\delta/4096,\qquad
+ p=2^{\lceil\log_2(2^{16}nu^2)\rceil},\\
+ T=\lceil64\sqrt n\,u\rceil,\qquad N=pT,\qquad
+ D=\{j/p:j\in[N]_0\},\qquad J=(4096npu)^2.
+ \end{gathered}
+\end{equation}
+For $x\in[-1,1]^n$ put $R_d(x)=\Pr_r\{\lfloor px+r\rfloor=d\}$. The weights $\int R_d(y)\,d\sigma(y)$ need not be rational. We approximate the whole distribution before choosing a colouring.
+
+\begin{lemma}\label{lem:rounded}
+There is a rational probability vector $(v_d)_{d\in[-p,p]^n\cap\Z^n}$ such that for every function $\psi$ on this box with values in $[0,1]$,
+\begin{equation}\label{eq:couple}
+ \left|\sum_d v_d\psi(d)-\E_{y,r}\psi(\lfloor py+r\rfloor)\right|\le\eps .
+\end{equation}
+The common denominator may be taken to be
+\begin{equation}\label{eq:den}
+ C=J^n2^{nJ}\prod_{j=0}^{\lfloor nJ/2\rfloor-1}(n+2j).
+\end{equation}
+One entry $Cv_d$ can be computed in a number of bit operations polynomial in $n,u$.
+\end{lemma}
+
+\begin{proof}
+Conditionally on $y$, let $X_i$ be independent binomial variables with $J$ trials and success probabilities $(1+y_i)/2$. Set $z_i=2X_i/J-1$ and $v_d=\E R_d(z)$. With the same $r$ on both sides of the comparison, the probability of a change in the $i$th rounded coordinate is at most $p|z_i-y_i|$. Since $\E(z_i-y_i)^2\le1/J$, the probability of any change is at most $np/\sqrt J=\eps$.
+
+For an integer $j$ write $w_+=\max(w,0)$ and
+\[
+ B_j(x)=\sum_{\ell=0}^J\binom J\ell
+  (1+x)^\ell(1-x)^{J-\ell}
+  \big(J-|p(2\ell-J)-jJ|\big)_+ .
+\]
+The conditional probability of the $i$th coordinate taking value $j$ is $B_j(y_i)/(J2^J)$ by linear interpolation. To integrate the product, use the spherical moment identity
+\begin{equation}\label{eq:moments}
+ \int\prod_i y_i^{2a_i}\,d\sigma(y)
+   =\frac{\prod_i(2a_i-1)!!}{\prod_{j=0}^{\sum a_i-1}(n+2j)},
+ \qquad (-1)!!=1 .
+\end{equation}
+An odd exponent gives zero by reflection. To see \eqref{eq:moments}, write
+$\int\langle t,y\rangle^{2a}\,d\sigma(y)=c_a|t|^{2a}$ by invariance. Applying the Laplacian in $t$ gives $(n+2a-2)c_a=(2a-1)c_{a-1}$ for $a\ge1$, with $c_0=1$. Comparison of coefficients gives the formula.
+
+Thus form the univariate product
+\[
+  \prod_{i=1}^n\left(\sum_{a=0}^{\lfloor J/2\rfloor}
+               ([x^{2a}]B_{d_i}(x))\,(2a-1)!!\,t^a\right).
+\]
+For each $b$ multiply the coefficient of $t^b$ by $\prod_{j=b}^{\lfloor nJ/2\rfloor-1}(n+2j)$ and sum to obtain $Cv_d$. The sum of the absolute coefficients of $B_j$ is at most $J4^J$. The factorials, partial products and denominator therefore have $O(nJ\log(2nJ))$ bits. Binomial expansion and ordinary polynomial multiplication suffice since $p<2^{17}nu^2$ and $J\le 2^{58}n^4u^6$. This is a bound for one displacement. The total number of displacements can be exponential in $n$.
+\end{proof}
+
+\subsection{One local inequality}
+Keep only displacements in
+\[
+ \cA=\{d\in[-p,p]^n\cap\Z^n: d\ne0,\ 
+                      \big||d|/p-1\big|\le\sqrt n/p\}.
+\]
+Every true displacement $d=\lfloor py+r\rfloor$ belongs to $\cA$. Give the ordered pair $q/p,(q+d)/p$ weight $v_d/N^n$ when $q,q+d\in[N]_0^n$ and $d\in\cA$. Combine the two orders into an unordered weight $h_e$ on $D^n$. Write
+\begin{equation}\label{eq:cost}
+ W=\sum_e h_e,\quad A(c)=\sum_{e=\{x,x'\}}h_e\ind_{\{c(x)=c(x')\}},
+ \quad m=\min_{c:D^n\to[k]} A(c).
+\end{equation}
+For a colouring of $D^n$ write $\mu(c)$ for the spherical mean of the corresponding table.
+
+\begin{lemma}\label{lem:boundary}
+For all $c$ we have
+\begin{equation}\label{eq:boundary}
+ A(c)-\eps\le\mu(c)\le A(c)+65\eps,\qquad 1-65\eps\le W\le1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With the true displacement the probability of a wrap in any coordinate is at most
+\[
+ \frac{\E_r\|d\|_1}{N}=\frac{\|y\|_1}T\le\frac{\sqrt n}T\le64\eps .
+\]
+In each coordinate the two possible values have the same weak sign. Apply Lemma~\ref{lem:rounded} to the agreement averaged over $q$ with value zero outside $\cA$ or on a wrap. The upper estimate for $\mu(c)$ with $c$ constant gives the lower estimate for $W$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual}]
+By \cite[(30)]{Transfer}, for $n\ge2$,
+\begin{equation}\label{eq:mult}
+ \sup_{t\ge0}|\Omega_n(rt)-\Omega_n(t)|
+ \le2\sqrt{|r-1|}\qquad(1/2\le r\le2).
+\end{equation}
+Every retained radius is in this range and its error is at most $2\sqrt{\sqrt n/p}\le\delta/128$. For any rational $b\le m$, set
+\begin{equation}\label{eq:one}
+ \begin{gathered}
+ U_1=D^n,\quad A_1=W/k-b,\quad S_1(x,x)=0,\quad
+ S_1(x,x')=\lambda h_{\{x,x'\}}/2\quad(x\ne x'),\\
+ a=\lambda W,\qquad z\ge\lambda W\delta/128,\qquad g=b-z,
+ \end{gathered}
+\end{equation}
+taking rational $z$. The left side of \eqref{eq:local} is $A(c)-b$, since $\ind_{\{i=j\}}=1/k+\lambda L(i,j)$. Equation~\eqref{eq:obj} holds with equality. The radial expression is at least $z-\lambda W\delta/128$ by \eqref{eq:mult}. Whenever $g>0$ this gives a certificate with $\rho=g/W$.
+
+Take $b=m$ and $z=\lambda W\delta/128$. By \eqref{eq:lower} and Lemma~\ref{lem:boundary} applied to an assignment minimizing \eqref{eq:cost},
+\begin{equation}\label{eq:interval}
+ \max(0,m/W-\lambda\delta/128)\ \le\ \nu_{n,k}\ \le\ m+65\eps .
+\end{equation}
+The length is at most $97\eps$ because $W\le1$. All quantities at the endpoints can be computed by finite rational operations, including enumeration of the $k^{N^n}$ assignments. Letting $u$ tend to infinity proves the assertion about the supremum.
+\end{proof}
+
+\begin{corollary}\label{cor:convert}
+For $n,k\ge2$ suppose a rational $\gamma\ge\delta$ bounds $\mu(c)$ from below for all $k$-colourings of the single grid in \eqref{eq:parameters}. There is a certificate on that grid with normalized gap at least $61\gamma/64$. Both the local and the radial inequalities have slack at least $\delta/128$.
+\end{corollary}
+
+\begin{proof}
+Now $m\ge\gamma-65\eps$. Use $b=\gamma-\delta/32$, $z=\delta/64$ in \eqref{eq:one}. The two slacks are at least $63\eps$ and $32\eps$, and $g=\gamma-3\delta/64$.
+\end{proof}
+
+This applies with $\gamma=\rho$ from any other certificate, irrespective of the coordinates of its sites. In particular it supplies a single rational local test with positive margins even if the original radial inequality has zeros.
+
+\subsection{Certificates with real data}
+The same conclusion about graphs holds if the sites and coefficients in \eqref{eq:local}--\eqref{eq:rad} are real. More precisely, suppose that these inequalities hold with $g>0$ and that a positive rational lower bound $\gamma\le\lambda g/a$ is given. Then Corollary~\ref{cor:certificate} applies with $\gamma$ in place of $\rho$, using only $n,k,\gamma$ to choose the graph. In particular, there is no need to find algebraic points preserving all the distances of a real configuration.
+
+To prove this, take a rational $0<\tau<g/6$. Approximate all the coefficients $A_j,S_j,z,a$ by rationals with total absolute error at most $\tau$, keeping symmetry and counting both orders. Increase each approximated $A_j$ by a rational allowance for the errors in that local test, using at most $\tau$ in total. This preserves \eqref{eq:local} since $|L|\le1$. Approximate the sites by rational sites sufficiently closely that every nonzero pair distance $d$ is replaced by a distance $d'$ satisfying
+\[
+ \tfrac12\le d'/d\le2,\qquad
+ 2\sqrt{|d'/d-1|}\le\frac{\tau}{1+\sum_{j,x,x'}|S_j(x,x')|}.
+\]
+Keep each repeated site identical, in particular on the diagonal. Such approximations exist by finiteness. For a list of distinct sites given by Cauchy names, a positive lower bound on the finitely many nonzero separations can be found by refinement. For a presentation allowing coincident sites one may first identify them by arithmetical comprehension, summing their coefficients.
+
+By \eqref{eq:mult}, with frequency $dt$, the site change costs at most $\tau$ uniformly on the whole half-line. The coefficient change costs at most another $\tau$. Increase the approximated $z$ by $2\tau$. The total increase on the left of \eqref{eq:obj} is then at most $4\tau$. Choose a rational $g'$ between $g-6\tau$ and $g-4\tau$. We have obtained rational certificates with normalized gaps tending to $\lambda g/a$ as $\tau$ tends to zero. Thus $\nu_{n,k}\ge\lambda g/a$ by \eqref{eq:lower}. Apply Theorem~\ref{thm:main} with $u=\lceil1/\gamma\rceil$ and $K=k$. This last step works even if the supplied lower bound is the exact normalized gap.
+
+\section{A weighted graph with small incident masses}\label{sec:weight}
+Write a point of $\R^n$ as $(x_h,x_v)\in\R^2\times\R^{n-2}$. The fibre with vertical coordinate $v$ consists of the points whose last $n-2$ coordinates equal $v$. There are $V=N^{n-2}$ possible fibres with $v\in D^{n-2}$, including one fibre when $n=2$.
+
+We give the coordinate description that will also be used for the unweighted graph. A list of $l$ triples of integers defines real numbers
+\begin{equation}\label{eq:monomial}
+ s_j=\sqrt{m_j},\qquad r_j=\sqrt{a_j+b_j s_j},
+ \qquad m_j>0,\quad a_j+b_j s_j\ge0 .
+\end{equation}
+Let $\mathcal M$ be the indexed list of the $4^l$ products obtained by choosing one factor from $1,s_j,r_j,s_jr_j$ at each index. We allow all relations among these numbers. In dimension two $b_j=0$ throughout.
+
+\begin{lemma}\label{lem:weighted}
+On a finite subset of $\R^2\times D^{n-2}$ there is a graph $H$ with positive real algebraic weights $w_e$ of sum one on unit edges of nonzero horizontal projection. For every $k$ and every $k$-colouring $c$,
+\begin{equation}\label{eq:weighted}
+ \sum_{e=\{x,x'\}}w_e\ind_{\{c(x)=c(x')\}}\ge\nu_{n,k}-104\eps ,
+ \qquad
+ \sum_{x:x_v=v}\ \sum_{e\ni x} w_e\le\frac{64}{31V}\quad (v\in D^{n-2}).
+\end{equation}
+There is a common list \eqref{eq:monomial} and a common positive integer $d_0$ such that both horizontal coordinates of each point have the form
+\[
+  \frac1{d_0}\sum_{\omega\in\mathcal M}c_\omega\omega,\qquad c_\omega\in\Z.
+\]
+For an integer $X\le R\le X^{8192}$ we may take
+\begin{equation}\label{eq:lit}
+ l\le R^{446},\quad m_j,|a_j|,|b_j|\le 2^{R^{405}},\quad
+ d_0\le 2^{R^{855}},\qquad |c_\omega|\le 2^{R^{860}} .
+\end{equation}
+\end{lemma}
+
+We give the proof in three steps. The estimate on the mass of a fibre will compensate for using $V$ times as many rotations when removing the weights.
+
+\subsection{The common list of rotations}
+We specify the inputs to \cite[\S\S3.4 and 6.1]{Transfer}. Identify the horizontal plane with $\mathbb C$. For every pair
+\begin{equation}\label{eq:pairs}
+ z_1=(a+\mathrm i b)/p,\qquad z_2=\sqrt m/p,\qquad
+ 0<a^2+b^2,\quad |a|,|b|\le p,\quad 1\le m\le p^2
+\end{equation}
+with integer $a,b,m$, we require a simultaneous estimate at $z_1,z_2$. For $n=2$ use only $m=p^2$. There is a single finite list of rotations $U_1,\ldots,U_{M_0}$ with repetitions. For every additive character $\chi_h$ on the group of the horizontal tests and each pair there are numbers $\alpha_j\ge0$, $\sum_j\alpha_j\le1$, $t_j\ge0$, such that
+\begin{equation}\label{eq:pair}
+ \left|\E_i\chi_h(U_i z)-\sum_j\alpha_j\Omega_2(t_j|z|)\right|
+ \le\eps\qquad (z=z_1,z_2).
+\end{equation}
+The mixture may depend on the pair. It is the same for both entries. The expectation in $i$ is uniform.
+
+For clarity, apply the planar lemma \cite[(14)]{Transfer} with lower radius $1/p$ and tolerance $1/(256U)$ where $U=32u$. Use the preliminary rational quadrature of \cite[(91)]{Transfer} at this same $U$ for each pair, with the cap from (14). The planar lemma is applied simultaneously to the two images under every preliminary rotation. After averaging over the quadrature its error increases by at most $3/(1024U)$, giving a total below $1/(128U)=\eps$. Compose the independent lists for all pairs. Conditioning on the other factors merely precomposes the character with a rotation, since plane rotations commute. The extensions to the finitely generated groups needed for this argument are justified in \cite[\S2.2]{Transfer}. Averaging the resulting mixtures proves \eqref{eq:pair}.
+
+Only the tolerance changes in this application of \cite[(32)--(33)]{Transfer}. The integers $p,T,N$ and the pairs are as in \eqref{eq:parameters} and \eqref{eq:pairs}. We spell out the effect on the sizes. In the notation of \cite[(83), (84), (90)]{Transfer},
+\[
+ \alpha^{-1}=2^{21}U^2=2^{31}u^2\le X^4,\quad
+ n_0\le2^{63}\alpha^{-520},\quad M\le 2^{67}\alpha^{-1545},
+ \quad 1/\delta'=2^{23}U n_0 .
+\]
+Indeed $X\ge2^{16}$ and $X\ge u$. As $4\cdot1545+6<8192$ and $U\le X^2$, the same bounds $R=\max(B,p)\le X^{8192}$ and $\log_2(H_c+1)\le R^{19}$ hold. Also $R\ge p\ge X$ and $R^{1024}\le h$. Each $m$ in \eqref{eq:pairs} still satisfies $1\le m\le p^2$, and there are at most $10p^4$ pairs. Thus the counts in \cite[\S6.1.2--6.1.3]{Transfer} give \eqref{eq:lit} for the two coordinates of every sum $\sum_i U_i q_i/p$, $q_i\in[N]_0^2$, before padding the list. In detail there are at most $R^{440}$ generators per pair, one index of \eqref{eq:monomial} per generator, and $\log_2 M_0\le R^{450}$. The common denominator has at most $R^{450}$ factors of at most $2^{R^{405}}$ each. Reduction of products by $s_j^2=m_j$ and $r_j^2=a_j+b_j s_j$ costs a factor at most $2^{R^{407}}$ per multiplication in the sum of absolute coefficients. The bound $1+R^{857}+R^{855}+R^{450}\le R^{860}$ then suffices for its logarithm. In two dimensions every $m=p^2$, so that the inner root may be substituted before forming the generators.
+
+\subsection{A comparison for arbitrary characters}
+Round a uniform unit vector by $w=(w_h,w_v)=\lfloor py+r\rfloor/p$. For $w_h\ne0$ and $|w_v|<1$ let
+\[
+ z_v=(\sqrt{1-|w_v|^2},0),\qquad
+ d_i=(U_iw_h,w_v),\qquad d_i^*=(U_i z_v,w_v).
+\]
+Define $d_i$ by the same formula in the other cases and omit $d_i^*$, counting its contribution as zero. We have $|d_i^*|=1$ whenever defined. The horizontal pair occurs in \eqref{eq:pairs} with $m=p^2(1-|w_v|^2)$.
+
+Let $K$ be a convex combination of real parts of characters of the group generated by the steps and the vertices, with $0\le K\le1$ on the steps. We claim that
+\begin{equation}\label{eq:compare}
+ \left|\E_{y,r,i}\big(K(d_i)-K(d_i^*)\big)\right|\le39\eps .
+\end{equation}
+A character of this group extends to the group generated by its horizontal and vertical projections \cite[\S2.2]{Transfer}. Its vertical factor is the same in the two evaluations and independent of $i$. This is why a planar average suffices even when the character is discontinuous on its Euclidean domain.
+
+Fix $y$, write $s=|y_h|$, $s_0=p^{-1/2}$ and $D_w=\big||w|^2-1\big|$. Conditional on $y$, the rounding errors are independent, centred and of variance at most $1/(4p^2)$. Expanding $|w|^2$ and using Cauchy--Schwarz for the linear term gives
+\[
+ \E_r D_w\le 1/p+n/(4p^2)\le(1+2^{-18})/p.
+\]
+If $s\ge s_0$, then $|w_h|\ge s-\sqrt2/p\ge255s/256$ since $p\ge2^{17}$. Suppose first $D_w\le |w_h|^2/2$. Then $|w_v|<1$ and $\tau=|z_v|/|w_h|$ satisfies $1/\sqrt2\le\tau\le\sqrt{3/2}$. Hence
+\[
+ |\tau-1|=\frac{D_w}{|w_h|^2(1+\tau)}
+        \le\frac{3D_w}{5|w_h|^2}.
+\]
+For each character apply \eqref{eq:pair} to both entries with the same mixture, factor out the vertical phase, and use \eqref{eq:mult} in dimension two. By convexity,
+\[
+ |\E_i(K(d_i)-K(d_i^*))|
+ \le 2\eps+2\sqrt{3/5}\,\sqrt{D_w}/|w_h|.
+\]
+In the complementary case the trivial estimate $1\le\sqrt{2D_w}/|w_h|$ suffices, including when $d_i^*$ is omitted. Average in $r$ and use
+$2\sqrt{3/5}(256/255)\sqrt{1+2^{-18}}\le8/5$. For $s<s_0$ the trivial bound one suffices. Thus
+\[
+ |\E_{r,i}(K(d_i)-K(d_i^*))|
+ \le 2\eps+\frac{8}{5\sqrt p\,\max(s,s_0)} .
+\]
+
+For $n=2$ we have $s=1$. For $n\ge3$ and $0\le t\le1$,
+\[
+ \Pr\{s\le t\}=1-(1-t^2)^{(n-2)/2}\le nt^2/2.
+\]
+Indeed in coordinates $(s\theta,\sqrt{1-s^2}\,\omega)$ with $\theta\in S^1$, $\omega\in S^{n-3}$, the surface factor is proportional to $s(1-s^2)^{(n-4)/2}$, by multiplying the tangential lengths and the radial length $(1-s^2)^{-1/2}$. Integrate, then use Bernoulli's inequality for $n\ge4$ and rationalize for $n=3$. Integrating the tail bound $\min(1,n/(2x^2))$ for $1/s$ gives $\E(1/s)\le\sqrt{2n}$. Equivalently one can stop the integral at $1/s_0$ throughout.
+
+The clipped estimate also has a proof using only moments and one-variable integration. For $n>2$ put $Y=1-s^2$. Expand the $j$th power of the sum of the last $n-2$ squared coordinates using \eqref{eq:moments}. Compared with the same expansion on the unit sphere in $\R^{n-2}$, whose sum is one, the ratio is
+\[
+ \E Y^j=\prod_{i=0}^{j-1}\frac{n-2+2i}{n+2i}=\frac{n-2}{n-2+2j}.
+\]
+These are the moments of $t^2$ for the probability density $(n-2)t^{n-3}$ on $[0,1]$. The function $Y\mapsto1/\max(\sqrt{1-Y},s_0)$ has Lipschitz constant at most $p^{3/2}/2$ on $[0,1]$. Replacing $Y$ by the proportion of successes in $m$ trials of parameter $Y$ gives a polynomial approximation with error at most $p^{3/2}/(4\sqrt m)$ by the variance bound. Thus the integral for the clipped factor follows from the moments alone, uniformly in $n$. Since $(8/5)\sqrt{2n/p}\le37\eps$, this proves \eqref{eq:compare}.
+
+\subsection{Construction of the weights}
+Take independent uniform blocks $q_i\in[N]_0^2$ for $1\le i\le M_0$ and $q_v\in[N]_0^{n-2}$. Denote by $\ell$ the law of
+\begin{equation}\label{eq:vertices}
+ X(q)=\left(\sum_i U_i q_i/p,\ q_v/p\right).
+\end{equation}
+Coincident values give one vertex. Each fibre has mass $1/V$. Given an arbitrary colouring $c$ of this support put
+\[
+ K(d)=\sum_x\sqrt{\ell(x)\ell(x+d)}\,\ind_{\{c(x)=c(x+d)\}},
+\]
+omitting any term with a zero factor. By Cauchy--Schwarz $0\le K\le1$. It has the character representation required for \eqref{eq:compare}. Indeed take the additive group generated by the support and all the tested steps, including completed steps. In a free basis reduce modulo an integer so large that the relations $x+d=x'$ between the finitely many tested elements are preserved in both directions. Finite Fourier inversion applied to the vector function $\sqrt{\ell(x)}\,e_{c(x)}$, extended by zero, gives weights equal to squared norms of the Fourier coefficients. Their sum is one by Parseval. Pulling the characters back gives the assertion, as in \cite[\S2.2]{Transfer}.
+
+Fix $i$ and the other horizontal blocks. The free variables $q_i,q_v$ define a table coloured by $c(X(q))$. Compare its agreement under the cyclic shift $pw$ with $K(d_i)$ after averaging over the other blocks. The mass of nonwrapping choices starting at $x$ is at most $\ell(x)$ and at most $\ell(x+d_i)$, since the shift is injective. It is therefore at most the corresponding geometric mean. If the total wrap probability is $\beta$, both comparisons contain this common mass $1-\beta$ and at most $\beta$ additional mass. Their agreement probabilities differ by at most $\beta$. By the proof of Lemma~\ref{lem:boundary} the average cost in $r$ is at most $64\eps$. It follows that
+\[
+ \E_{y,r,i} K(d_i^*)\ge\nu_{n,k}-(64+39)\eps .
+\]
+Here one may replace $\nu_{n,k}$ by the minimum spherical mean over tables on the fixed grid \eqref{eq:parameters}.
+
+For each $d$ use $w=d/p$ in the definition of $d_i^*$, assigning zero to omitted steps. The function
+$\psi(d)=\ind_{\{d\in\cA\}}\E_i K(d_i^*)$ takes values in $[0,1]$. Thus
+\begin{equation}\label{eq:b}
+ B(c)=\sum_d v_d\psi(d)\ \ge\ \nu_{n,k}-104\eps .
+\end{equation}
+Each summand puts algebraic mass on actual unit edges with nonzero horizontal projection. Combine repetitions. With a constant colour in the preceding argument, every table has agreement one, so the total mass $b_0$ satisfies
+\[
+ 1\ge b_0\ge1-104\eps\ge31/32 .
+\]
+Divide by $b_0$ to obtain $w_e$. For a fixed step the sum of geometric means over starting points in one fibre is at most $1/V$ by Cauchy--Schwarz, since the endpoints lie in one other specified fibre, possibly the same one. The same holds for terminal points. The sum of incident weights in the fibre is therefore at most $2/(Vb_0)\le64/(31V)$. This proves Lemma~\ref{lem:weighted}.
+
+\section{Placing many copies on a common set of vertices}\label{sec:packing}
+The next lemma converts the edge weights into inclusion probabilities. The crucial upper bound is one on the \emph{sum} of the contributions to each unordered edge.
+
+\begin{lemma}\label{lem:copy}
+For each integer $1\le q\le 2^{16}u^2$ there is a finite set of points of the description in Theorem~\ref{thm:main}, and probabilities $p_e\in[0,1]$ on its unordered unit pairs, with the following properties. Writing $m_0$ for the number of points, there is an integer $W_0\ge2^{16}$ for which
+\begin{equation}\label{eq:copy}
+ m_0\le\frac{16}{15}W_0,\qquad
+ L_0=\sum_e p_e=qW_0,\qquad
+ \sum_{e\ni x}p_e\le\frac{64q}{31}.
+\end{equation}
+For every $k$ and every colouring $c$ of the set in $k$ colours,
+\begin{equation}\label{eq:q}
+ Q(c)=L_0^{-1}\sum_{e=\{x,x'\}}p_e\ind_{\{c(x)=c(x')\}}
+      \ge\nu_{n,k}-104\eps .
+\end{equation}
+All the probabilities are real algebraic.
+\end{lemma}
+
+\begin{proof}
+Take $r=qV$ rotations of the horizontal plane, distinct even up to sign. An explicit choice is given by the first $r$ subset products, in binary order, of the $s=\lceil\log_2 r\rceil$ rotations
+\[
+ \zeta_j=\frac{16^j-1+2\mathrm i\,4^j}{16^j+1}
+        \qquad(1\le j\le s).
+\]
+They have modulus one. For two different subsets cancel the common factors. At the first differing index $j$ the displacement
+$|1-\zeta_j|=2\cdot4^{-j}/\sqrt{1+16^{-j}}>4^{-j}$ exceeds the sum of the later displacements, at most $(2/3)4^{-j}$. Telescoping proves distinctness. The distance between any two products is less than $2/3$, so they are never negatives. Their common denominator $P=\prod_{j=1}^s(16^j+1)$ has $\log_2 P\le2s^2+3s$. When $r=1$ use the empty product.
+
+Let $d_c=2\cdot4^l$. Define $\phi:\Z^{d_c}\to\R^2$ by the two linear combinations of the indexed monomials of Lemma~\ref{lem:weighted} with denominator $d_0P$. The horizontal parts of all rotated vertices of $H$ have preimages with coordinates of absolute value at most
+\begin{equation}\label{eq:A}
+ A=2^{R^{860}+1+2s^2+3s}.
+\end{equation}
+Indeed multiplication by a Gaussian integer of modulus $P$ multiplies the maximum coefficient size in the two real coordinates by at most $2P$.
+
+Set $K_0=32d_c A$, and use the sets of distinct points
+\[
+ B_0=\phi([A,A+K_0)_{\Z}^{d_c}),\qquad
+ B_+=\phi([0,K_0+2A)_{\Z}^{d_c}),
+\]
+where the subscript means integer entries. Every translate by an element of $B_0$ of every rotated horizontal vertex lies in $B_+$. We claim
+\begin{equation}\label{eq:boxes}
+ K_0\le |B_0|\le |B_+|\le(16/15)|B_0| .
+\end{equation}
+Varying the coefficient of the constant monomial gives the first inequality. For the last one let $F$ be a nonempty finite set in an additive group, and put $f(j)=|F+[0,j)_{\Z}v|$ for $j\ge0$. The differences
+\[
+ f(j+1)-f(j)=\left|F\setminus\bigcup_{i=1}^j(F-iv)\right|
+\]
+are nonincreasing. Hence $f(K_0+2A)\le(1+2A/K_0)f(K_0)$. Translate the starting box to zero and enlarge each side in succession. Take $F$ to be the image of the remaining sides. The product of the ratios is at most
+$(1+1/(16d_c))^{d_c}\le16/15$ by binomial expansion. This argument counts distinct points even when $\phi$ has a large kernel.
+
+Use $B_+\times D^{n-2}$ as vertex set, and put $W_0=|B_0|V$. For every chosen rotation $S$ and every $t\in B_0$ take the copy
+\[
+ (x_h,x_v)\longmapsto (Sx_h+t,x_v)
+\]
+of $H$. Give each edge $e$ the sum $p_e$ of its weights from all these copies. For a fixed edge $e'$ of $H$ and a fixed image $e$, the nonzero horizontal difference of $e'$ determines $S$ up to sign, hence uniquely in our list. The two endpoints then determine $t$ uniquely, for instance by their midpoint. Thus $e'$ contributes to $e$ at most once and $p_e\le\sum_{e'}w_{e'}=1$.
+
+There are $r|B_0|=qW_0$ copies. Applying \eqref{eq:weighted} in each copy proves \eqref{eq:q}. At a given vertex and a given $S$, each possible preimage vertex in the same fibre determines at most one $t$. Thus the weight there is at most $64/(31V)$ for this $S$, and at most $64q/31$ in total. This proves \eqref{eq:copy}.
+
+Finally $N\le R^2$, $n,u\le R$, so $s\le17+2\log_2 u+2(n-2)\log_2 R\le R^2$. The new denominator and coefficient sizes satisfy
+\[
+ \log_2(d_0P)\le R^{855}+2s^2+3s,\qquad
+ \log_2((32d_c+2)A)\le R^{861}.
+\]
+Both bounds are below $h$, and $l\le h$ by \eqref{eq:lit}. Hence the entire set lies in the set \cite[(8)]{Transfer} with the parameters \eqref{eq:height}, using just one list and denominator. The counting and isolating interval estimates of \cite[\S6.2]{Transfer} give the asserted size and coordinate bounds.
+\end{proof}
+
+\section{Selecting a simple graph}\label{sec:select}
+Independently retain each pair $e$ with probability $p_e$. Denote its indicator by $I_e$, and the resulting degree at $x$ by $D_x$. Then remove all retained edges incident with a vertex of degree greater than $4q$. Denote the number of edges removed by $Y$.
+
+\begin{lemma}\label{lem:tails}
+With the notation of Lemma~\ref{lem:copy},
+\begin{equation}\label{eq:trim}
+ \E Y\le 2L_0\,2^{-3q/4}.
+\end{equation}
+For fixed signs $\eta_e\in\{1,-1\}$ and $0<t\le1/16$,
+\begin{equation}\label{eq:sign}
+ \Pr\left\{\left|\sum_e\eta_e(I_e-p_e)\right|\ge tL_0\right\}
+       \le 2\exp\left(-\frac7{15}t^2 L_0\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $m_x=\E D_x\le64q/31$. Differentiating the finite product $\E z^{D_x}=\prod_{e\ni x}(1+p_e(z-1))$ at $z=2$ gives $\E[D_x2^{D_x}]\le2m_x\exp(m_x)$. A degree greater than $4q$ is at least $4q+1$. Hence
+\[
+ \E Y\le\sum_x m_x\exp(m_x)2^{-4q}
+ \le 2L_0\,2^{-(4-96/31)q},
+\]
+using $\exp(1)<2^{3/2}$. This proves \eqref{eq:trim}.
+For $|a|=t$,
+\[
+ \E\exp(a(I_e-p_e))\le \exp(p_e(e^a-1-a))
+ \le \exp\left(\frac8{15}p_e t^2\right)
+\]
+by the exponential series and $t^2/(2(1-t))\le8t^2/15$. Multiply over $e$, apply Markov's inequality with $a=t\eta_e$, and repeat with all signs reversed.
+\end{proof}
+
+\subsection{An additive approximation for every palette}
+Use $q=2^{16}u^2$ and $t=21\eps$. For each assignment of signs $\sigma_x$ to the $m_0$ vertices, put $\eta_{\{x,x'\}}=\sigma_x\sigma_{x'}$. The probability of failure in \eqref{eq:sign} for some such assignment is bounded by
+\[
+ 2\exp\left(\left(\frac{16}{15}\log 2-
+                  \frac{7\cdot441}{15\cdot256}\right)W_0\right)<1/4,
+\]
+where $\log$ denotes the natural logarithm. Here $\log 2<7/10$ and $W_0\ge2^{16}$. With all signs positive, \eqref{eq:sign} at $t=\eps$ gives
+\[
+ \Pr\{|\textstyle\sum I_e-L_0|\ge\eps L_0\}
+     \le 2\exp(-7W_0/(15\cdot256))<1/4 .
+\]
+Finally \eqref{eq:trim} gives $\Pr\{Y>\eps L_0\}\le8192u\,2^{-3q/4}<1/4$. Choose an outcome with none of the failures.
+
+For any colouring $c$ assign independent uniform signs to its colours and give every vertex the sign of its colour. The expectation of the product at two vertices is their agreement indicator. Averaging the simultaneous sign inequalities therefore shows, for every number of colours, that the number of retained monochromatic edges before deletion differs from $Q(c)L_0$ by at most $21\eps L_0$. The use of signs removes any dependence on the size of the palette.
+
+There are at least $(1-2\eps)L_0>0$ edges left. The monochromatic fraction is at least
+\[
+ \frac{Q(c)-22\eps}{1+\eps}
+ \ge Q(c)-23\eps\ge\nu_{n,k}-127\eps
+ >\nu_{n,k}-\delta/32 ,
+\]
+with the assertion immediate if the numerator is negative. The maximum degree is at most $4q=2^{18}u^2$.
+
+\subsection{A relative approximation}
+Let $2\le K\le u$, let $J_0=\lceil u\log_2 K\rceil$ and put $q=6J_0$. This satisfies $q\le2^{16}u^2$. If $J_0<4$ then $K=2$ and $u\in\{2,3\}$. An equilateral triangle works, since $m_2=1/3$ and $\nu_{n,2}\le1/2$. Use the points $0,(1,0),(1/2,\sqrt3/2)$ in the first two coordinates. Assume henceforth $J_0\ge4$.
+
+For each colouring $c$ with labels in $[K]$, let $S_c$ count its selected monochromatic edges before deletion. Its expectation is $Q(c)L_0$. Independence and Markov's inequality give
+\begin{align*}
+ \Pr\{S_c\le(17/32)Q(c)L_0\}
+ &\le \exp\left(-\left(1-e^{-5/8}-\frac58\frac{17}{32}\right)Q(c)L_0\right)\\
+ &\le \exp\left(-\frac{13}{100}Q(c)L_0\right).
+\end{align*}
+For the first inequality use $\E e^{-5S_c/8}\le\exp(-(1-e^{-5/8})Q(c)L_0)$. For the second, use $e^{5/8}>1+5/8+25/128+125/3072$.
+
+Require $S_c\ge(17/32)Q(c)L_0$ whenever $Q(c)\ge31\delta/32$. There are at most $K^{m_0}$ colourings, and the probability of any failure is at most
+\[
+ \exp\left(\left(\frac{16}{15}\log2-
+        \frac{13}{100}\frac{31}{32}\,6\right) W_0\log_2 K\right)<1/4.
+\]
+Independently of this bound, \eqref{eq:sign} with all signs positive and $t=1/64$ gives total count within $L_0/64$ of $L_0$ except with probability at most $2\exp(-7q W_0/(15\cdot4096))<1/4$. Also
+\[
+ \Pr\{Y>\delta L_0/256\}\le512u\,2^{-9J_0/2}
+     \le512J_0\,2^{-9J_0/2}\le1/128.
+\]
+Choose an outcome satisfying all three requirements. Its remaining graph is nonempty. If $k\le K$ and $\nu_{n,k}\ge\delta$, every $k$-colouring satisfies $Q(c)\ge\nu_{n,k}-104\eps\ge(31/32)\nu_{n,k}$ by \eqref{eq:q}. The monochromatic fraction after deletion is therefore at least
+\[
+ \frac{(17/32)(31/32)-1/256}{65/64}\,\nu_{n,k}
+       =\frac{523}{1040}\nu_{n,k}\ge\tfrac12\nu_{n,k}.
+\]
+The degree bound is $4q=24J_0$. No information about which palettes attain the threshold is used in choosing the outcome.
+
+\subsection{The opposite inequality and the finite algorithms}
+For every finite unit-distance graph with algebraic vertices and any periodic table $f$,
+\begin{equation}\label{eq:reverse}
+ m_k(G)\le\mu(f).
+\end{equation}
+Here is the finite argument of \cite[\S3.7]{Transfer}. Average the colouring induced on the vertices by one translation and one orthogonal transformation. For a fixed transformation one can replace the uniform translation on a period by a mesh of spacing $1/(mp)$. In each coordinate of each endpoint at most two of the $m$ residue classes per cell meet a cell boundary under the replacement. Thus the error for a pair is at most $4n/m$, uniformly in the transformation. The continuous translation average for that pair is the function of its transformed displacement in \cite[(23)]{Transfer}. By \cite[(24)--(26)]{Transfer} this function is approximable uniformly by a finite real trigonometric polynomial. Use the same finite spherical quadrature \cite[(18)]{Transfer} for all its frequencies and every unit edge of $G$, with arbitrarily small tolerance. The averaged fraction of monochromatic edges tends to $\mu(f)$. Each summand is at least $m_k(G)$, proving \eqref{eq:reverse}. The case $k=1$ is immediate. This proves the two finite bounds of Theorem~\ref{thm:main} and the supremum assertion with $\nu_{n,k}$ for algebraic graphs.
+
+The selections above can all be made by finite search. Compute $J_0$ by comparing $2^j$ with $K^u$. Use the generator in \cite[\S\S5--6]{Transfer} with the specified tolerance. Merge points using exact real algebraic comparison. Compute the law of \eqref{eq:vertices} by enumeration, the weights by \eqref{eq:b}, and the inclusion probabilities as in Lemma~\ref{lem:copy}. Enumerate subsets of the unit pairs in lexicographic order. In the additive case test all vertex signs and the two bounds on the edge count and deletions. In the relative case test the colourings satisfying $Q(c)\ge31\delta/32$ and the corresponding two bounds. All tests are on algebraic numbers. Delete the indicated edges from the first successful subset. The probability estimates prove that the searches terminate. In particular, deciding whether $\nu_{n,k}\ge\delta$ plays no part in the algorithm.
+
+There is a simpler exhaustive algorithm for Corollary~\ref{cor:certificate} which need not reconstruct any of the intermediate distributions. Enumerate finite lists of the triples \eqref{eq:monomial}, a positive denominator, a finite list of vertices with integer coefficients and vertical indices, and a finite list of edges. Use any enumeration by increasing code length. Test the bounds $h,2^h$ for the list length and integer magnitudes, the vertical indices in $[N]_0$, the reality of the radicals and the condition $b_j=0$ when $n=2$. Check distinctness of the vertices, simplicity, unit lengths and the degree bound on the listed edges. Compute \eqref{eq:mk} by finite enumeration. Stop at the first graph with $m_k(G)\ge\rho/2$. Lemma~\ref{lem:copy} and the selection argument guarantee a successful code. The exceptional triangle also has such a code, with denominator two and $s_1=\sqrt3$. This algorithm permits testing small configurations first. Its termination gives no assertion of practical running time.
+
+The arithmetic interpretation uses \cite[\S6.3 and Appendices A--B]{Transfer}. All grid laws in the algorithms are rational and all supports and weights thereafter are algebraic. The comparisons with the spherical mean use ordinary finite approximations. In particular, the clipped radial factor $1/\max(s,s_0)$ is bounded, and the proof of Lemma~\ref{lem:rounded} supplies polynomial approximations to the continuous rounded probabilities with any prescribed rational accuracy. The exponential bounds in the finite probability calculations follow from rational series estimates. Each union bound has a finite index set determined before the choices. The comparison for arbitrarily many labels reduces to the finite set of vertex signs. The grid infimum can be interpreted by its arithmetical cut, or by the intervals \eqref{eq:interval} with $u$ increasing. These operations require no iteration of comprehension along an input-dependent hierarchy. Thus the argument for the coded assertions is uniform in $\mathsf{ACA}_0$. Arithmetic conservation applies to the resulting first-order statements, with the radial inequalities interpreted at rational arguments and rational precisions by continuity.
+
+\section{Periodic, asymptotic and random colourings}\label{sec:interpret}
+We now work with ordinary probability measures. In this section the graph may have arbitrary real vertices. A random colouring means a family of random labels on a common probability space, with the events for each finite set of vertices measurable. No joint measurability in the locations is needed for this definition.
+
+\begin{proposition}\label{prop:meas}
+Let $C_R=[-R,R]^n$. For a measurable colouring $f$ of $\R^n$ write $p_R(f)$ for the probability of equal labels at $x,x+y$, where $x$ is uniform in $C_R$, $y$ is uniform on $S^{n-1}$ independently, and we condition on $x+y\in C_R$. Then
+\begin{equation}\label{eq:meas}
+ \inf_{f\ {\rm measurable}}\liminf_{R\to\infty}p_R(f)
+ =\inf_{f\ {\rm asymptotic}}\lim_{R\to\infty}p_R(f)
+ =\mu_{n,k}=\nu_{n,k}.
+\end{equation}
+Here asymptotic means measurable with a limit. The common value also equals each of the following quantities.
+\begin{enumerate}
+ \item The supremum of $m_k(G)$ over all finite unit-distance graphs in $\R^n$.
+ \item The same supremum with arbitrary nonnegative edge weights of sum one and with the minimum taken for the corresponding weighted fraction.
+ \item The infimum over random $k$-colourings of $\R^n$ of the supremum, over all unit pairs, of the probability that their labels agree.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First, conditioning changes the unconditioned probability by at most $1-(1-1/R)^n$ for $R>1$, since the smaller cube $C_{R-1}$ is safe in all directions. For periodic $f$ the unconditioned average tends to \eqref{eq:mu}. Indeed one may discard the incomplete translates of a fundamental parallelepiped at the boundary of the cube. They lie in a shell of bounded thickness and relative volume tending to zero. Thus the quantities on the left of \eqref{eq:meas} are nondecreasing from left to right.
+
+For a fixed finite graph, choose a random orthogonal transformation $O$ such that $Oz$ is uniform on the sphere for each fixed unit vector $z$. One construction orthonormalizes independent uniform vectors in the unit ball by Gram--Schmidt. The conditional probability of hitting the span of the preceding vectors is zero at every step. The construction commutes with left multiplication by orthogonal transformations. Hence $Oz$ has invariant law, which is unique by the moment calculation \eqref{eq:moments}. Indeed the product binomial polynomials used in Lemma~\ref{lem:rounded} approximate every continuous function on the cube uniformly, by uniform continuity and the variance bound. Continuous approximations to indicators of closed sets give uniqueness on Borel sets.
+
+Apply the colouring to the vertices $x+Oz$ with a common $x$ uniform in $C_R$ and independent of $O$. For a fixed edge with endpoints $z,z'$ the change of origin from $x$ to $x+Oz$ costs at most the relative volume of a boundary shell of thickness $|z|$. This tends to zero uniformly in $O$. The transformed displacement $O(z'-z)$ is uniform, so the resulting agreement probability is $p_R(f)+o(1)$. These integrals concern bounded functions on finite measure spaces. Equivalently one may first do the calculation for finite unions of rectangles and then approximate the colour classes in volume on the bounded region of integration. The probability of hitting an error set of volume $b$ at either of two specified endpoints is at most $2b/\vol C_R$ by the uniform translation. Averaging the edges with their weights proves that the minimum weighted fraction is at most $\liminf_R p_R(f)$. In view of \eqref{eq:absolute} and \eqref{eq:reverse}, unweighted graphs with algebraic vertices already have supremum $\nu_{n,k}$. This gives \eqref{eq:meas}, both graph assertions and the remainder of Theorem~\ref{thm:main}.
+
+For random colourings, restricting to any finite graph bounds the worst edge probability below by $m_k(G)$. Conversely a periodic grid colouring gives a random colouring by $z\mapsto f(x+Oz)$, with $x$ uniform in its period and independent of $O$. Every unit edge has agreement probability $\mu(f)$. Take the infimum over tables.
+\end{proof}
+
+In the plane \eqref{eq:meas} gives equality in the first inequality of both Theorems 1 and 2 of \cite{BHMR}, with the graph convention of their Definition 4. Haydn Gwyn and Jacob Stavrianos \cite[\S3]{GS} also considered weighted edges and random colourings. A nonnegative summable weighting of arbitrary support gives the same supremum as in Proposition~\ref{prop:meas}. Indeed for a probability weighting a finite set of edges carries mass at least $1-\eta$ for any $\eta>0$. Minimize on this set and extend the colouring arbitrarily, at additional cost at most $\eta$. The lower bound for random colourings also works for finitely additive distributions, since the restriction is to a finite graph.
+
+\begin{corollary}\label{cor:invariant}
+In the notation of \cite[Definitions 2.4--2.7 and 3.1--3.3]{GS}, the planar quantities $p_k$, $p_k(\mathbb C)$ and $q_k$ all equal $\nu_{2,k}$. The value of the infimum $p_k$ is the same for every choice of the left invariant finitely additive probability on the isometry group used in that definition.
+\end{corollary}
+
+\begin{proof}
+Write $g$ for the inverse of the chosen random isometry. Its law is right invariant. For every colouring $c$, including nonmeasurable ones, the probability of $c(gz)=c(gz')$ is the same at every unit pair by right invariance. Restriction to finite graphs gives the lower bound $\nu_{2,k}$. Proposition~\ref{prop:meas} and the preceding paragraph give the equality for $q_k$ and the lower bound for $p_k(\mathbb C)$.
+
+For the upper bound on $p_k$ take a periodic grid colouring $f$ with parameters $p,T$. We describe a finite average over isometries $h$ for which the average of
+\[
+ \ind_{\{f(gh(0))=f(gh(1))\}}
+\]
+approximates $\mu(f)$ uniformly in $g$. Take $h(z)=x+e^{2\pi\mathrm i j/M}z$ with $j$ uniform in $[M]_0$ and $x$ on a square mesh of side $a$ in $[-R,R)^2$, with $2R/a$ integral. For a fixed $g$ and $j$, the starting points form a rotated or reflected mesh. Replacing mesh points by uniform points in their squares can change the answer only if an endpoint is within $\sqrt2 a$ of a grid line of the colouring. The area fraction in question is $O(pa+a/R)$ uniformly in the location and orientation of the large square. To see this, enclose the square in an axis-parallel square of side $3R$, count at most $3pR+3$ lines per direction meeting it or within the stated distance for $a<1/(2p)$, and sum the strip areas for both endpoints. The continuous translation average differs from the period average by $O(T/R)$ by discarding the incomplete period squares. Finally the agreement probability at a fixed displacement is continuous in that displacement by the two-point rounding formula in \eqref{eq:grid}. Thus the $M$ directions give the uniform circle average up to an error tending to zero uniformly in the initial direction and either orientation. Taking $a$ small and $R,M$ large proves the uniform approximation.
+
+The right invariant mean of the finite average equals the mean of the original indicator. Uniform approximation therefore identifies this mean with $\mu(f)$, without interchanging any infinite integral with a finitely additive mean. Push forward the law of $g$ by $g\mapsto[z\mapsto f(gz)]$. This gives a finitely additive probability on \emph{every} subset of the set of colourings, as required in \cite[Definition~2.3]{GS}. The agreement probability of this random colouring is $\mu(f)$ at each unit edge by right invariance. Thus $p_k(\mathbb C)\le\mu(f)$ as well. Take the infimum over tables.
+\end{proof}
+
+This establishes the Euclidean plane case and its weighted interpretation. It uses no assertion about an invariant mean on the isometry groups of higher dimensional spaces.
+
+\section{Examples and applications}
+\subsection{Two small graphs}
+We first give the exact fractions in two examples from \cite[\S7.3]{Transfer}. In dimension $n=2$ or $3$, take an $n$-clique with two nonadjacent tips joined to every member of the clique. Use two such graphs with just one tip $o$ in common, and add the edge between the other tips $b_+,b_-$. The selected edges have unit length in the following realizations. In the plane take $o=0$ and, for $\sigma\in\{1,-1\}$,
+\[
+ b_\sigma=(\sigma/2,\sqrt{11}/2),\qquad
+ x_{\sigma,s}=\tfrac1{12}(3\sigma-s\sqrt{33},3\sqrt{11}+\sigma s\sqrt3)
+ \quad(s=\pm1).
+\]
+In three dimensions take $o=(0,0,1/2)$ and
+\[
+ \begin{aligned}
+ b_\sigma&=(\sigma/2,\sqrt{87}/6,1/2),\\
+ x_{\sigma,s,z}&=\tfrac1{48}(12\sigma-s\sqrt{174},4\sqrt{87}+3\sigma s\sqrt2,48z),
+ \end{aligned}
+\]
+with $(s,z)=(2,1/2),(-1,0),(-1,1)$. The clique points are the $x$'s for the given $\sigma$. In each case the first coordinates and the vertical levels distinguish the points. Subtracting $(o+b_\sigma)/2$ from the clique points gives vectors perpendicular to $b_\sigma-o$ of squared length $(n-1)/(2n)$, with pairwise differences of length one. Since $|b_\sigma-o|^2=2(n+1)/n$, both tips are unit neighbours of every clique point.
+
+A proper $(n+1)$-colouring of either piece forces its tips to agree. Hence some edge must be monochromatic after the extra edge is added. Giving all three tips the same label and each clique the other $n$ labels makes just the extra edge monochromatic. Thus $m_{n+1}=1/(n^2+3n+1)$, giving $1/11$ on seven vertices and $1/19$ on nine.
+
+\subsection{Two marked tetrahedra}
+For $n=3$, $k=6$ the certificate of \cite[\S7.1]{Transfer} has $a=131/50$, $z=91/1000$ and $g=1/1000$. Its radial estimate has slack at least $1/1000$. Indeed on the bounded interval the lower estimate is $8/5000-1/(8\cdot16^2)>1/1000$, and beyond it the numerator is at least $91-2500/32>1$ with denominator $1000$. Decrease $z$ to $90/1000$ and increase $g$ to $2/1000$. The local tests have not changed. The new normalized gap is $1/1572$. Since $2^{4063}<6^{1572}<2^{4064}$, Corollary~\ref{cor:certificate} gives a simple unit-distance graph in $\R^3$ with
+\[
+  \Delta(G)\le97536,\qquad m_6(G)\ge1/3144 .
+\]
+The bound \eqref{eq:height} uses $X=67156$. Its third coordinate is dyadic.
+
+\subsection{Five colours in the plane}
+Put $T_1=2$, $T_{j+1}=2^{T_j}$, $L=T_6/2^{32}$ and $q_*=\lceil(L-13)/2\rceil$. The geometric inequality of \cite[Theorem~1]{Plane} gives the hypothesis of \cite[\S7.2]{Transfer}. There the five-label test has normalized gap at least $64\cdot2^{-q_*}$. In particular, with $u=2^{q_*-6}$ there is a simple planar unit-distance graph satisfying
+\[
+ |V(G)|<T_9,\qquad \Delta(G)\le24\lceil u\log_2 5\rceil,\qquad
+ m_5(G)\ge32\cdot2^{-q_*}.
+\]
+Indeed $\log_2 X\le L$ and $\log_2 Z\le4+2^{23}L<T_6$. Only one adjunction of a family of square roots is needed. Taking a vertex-minimal subgraph with no proper five-colouring gives chromatic number exactly six, since the deletion of any one remaining vertex permits five colours. The bound on the fraction of monochromatic edges refers to the graph before this last reduction.
+
+\begin{thebibliography}{9}
+\bibitem{BHMR}
+Thomas Bourgeat, Marc Heinrich, Paul Melotti and Jean-Marc Robert,
+\emph{A probabilistic Hadwiger--Nelson problem},
+\href{https://arxiv.org/abs/1501.02441v1}{arXiv:1501.02441v1}, 2015.
+
+\bibitem{Davies}
+James Davies, \emph{Measurable obstructions for unmeasurable colourings},
+\href{https://arxiv.org/abs/2610.12301v1}{arXiv:2610.12301v1}, 2026.
+
+\bibitem{GS}
+Haydn Gwyn and Jacob Stavrianos,
+\emph{A finite graph approach to the probabilistic Hadwiger--Nelson problem},
+\href{https://geombina.uccs.edu/past-issues/volume-xxxii}{Geombinatorics \textbf{32} (2022), no.~1}.
+Numbering as in \href{https://arxiv.org/abs/2008.07987v1}{arXiv:2008.07987v1}.
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{Transfer}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/research/history/editions/d4cc89a5ff80-radicals.pdf}{companion paper}, 2026.
+
+\bibitem{Plane}
+\emph{A quantitative obstruction to five-colourings of the Euclidean plane},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.39.0/releases/v1.0.0/plane.pdf}{companion paper}, 2026.
+\end{thebibliography}
+\end{document}
