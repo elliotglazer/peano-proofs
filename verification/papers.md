@@ -2,12 +2,13 @@
 
 **Public edition · IΣ₁, R44, R43 and PG156.** [By proof system](../STRENGTH.md) · [Current claims and their limits](guide.md) · [Research guide](../RESEARCH.md) · [Public evidence](public/evidence.json)
 
-The 103 current papers have 5,639 pages, including the 143-page prime-gap paper. Four earlier editions retained for comparison bring the total to 107 pairs and 6,014 pages. See the [new papers on Σ₁ induction](public/transfer/README.md). The [36-page unit-distance paper](exponential.md) extends the two earlier planar editions. One [density paper](density.md) replaces five article entries. The [original bound paper](../research/history/editions/regressive.pdf) was issued on a separate tag. Its result is included in Theorem 86.1.
+The 104 current papers have 5,765 pages, including the 143-page prime-gap paper. Four earlier editions retained for comparison bring the total to 108 pairs and 6,140 pages. See the [new papers on Σ₁ induction](public/transfer/README.md). The [36-page unit-distance paper](exponential.md) extends the two earlier planar editions. One [density paper](density.md) replaces five article entries. The [original bound paper](../research/history/editions/regressive.pdf) was issued on a separate tag. Its result is included in Theorem 86.1.
 
 ## Articles
 
 | Paper | Source | Pages | Scope and proof locations |
 | --- | --- | ---: | --- |
+| [Finite simple groups with abelian Sylow $2$-subgroups in $I\Sigma_1$](../releases/abelian-sylow-v1.0.0/abelian-sylow.pdf) | [TeX](../releases/abelian-sylow-v1.0.0/abelian-sylow.tex) | 126 | [CFSG-VI](../research/cfsg-abelian/EDITION.md), Thms 1.1, 1.2 and 31.1 |
 | [The classification of finite simple groups with $\Sigma_1$ induction](../releases/cfsg-transfer-v1.0.0/transfer.pdf) | [TeX](../releases/cfsg-transfer-v1.0.0/transfer.tex) | 174 | [CFSG](../research/cfsg-transfer/Work/Transfer/EDITION.md), Thm 36.1 |
 | [Graph isomorphism with $\Sigma_1$ induction](../releases/graph-isomorphism-v1.0.0/graph.pdf) | [TeX](../releases/graph-isomorphism-v1.0.0/graph.tex) | 47 | [G1–G5](../research/graph-isomorphism/EDITION.md), Thm 1.1 |
 | [Bistellar moves on three-dimensional homotopy spheres with $\Sigma_1$ induction](../releases/pl-three-isigma1-v1.0.0/pl-three.pdf) | [TeX](../releases/pl-three-isigma1-v1.0.0/pl-three.tex) | 93 | [B:transfer](../research/isigma-transfers/pl/three-EDITION.md), Thm 14.2 |

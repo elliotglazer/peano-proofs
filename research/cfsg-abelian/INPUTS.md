@@ -1,0 +1,130 @@
+# Applications of the companion papers
+
+Part VI uses the proofs in [Parts I–V](../cfsg-transfer/README.md) and the [arithmetic specification](../../releases/cfsg-v2.0.0/cfsg.tex#L250-L318). The following links identify the companion texts at `public-v1.41.0`. Their [edition identifiers](chapters/sources.tex) and [chapter hashes](SHA256SUMS) fix the readings. A chapter number in the right column links to the present paper. The [detailed applications](Review/30.md) include the local hypotheses, field conventions and identifications. The [reading index](REVIEW.md) links the remaining checks by subject.
+
+The interpretation in Part I, Chapter 1 is used throughout. All groups are finite. A quotient table uses coset representatives. Masks code subsets, bounded tables code maps and multiplication, and a single application of the finite interpretation allows bounded searches and induction on a primitive recursive test with parameters. Cardinality and divisibility calculations, kernel and image arguments, conjugation, elementary coset counting and the finite field and character operations have these meanings. References to the proof of a result below use only the displayed calculation indicated in the [qualifications](#qualifications).
+
+## Applications in Chapters 1–16
+
+| Part | Companion result | Chapters of Part VI |
+| --- | --- | --- |
+| I | [Theorem 1.4](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/01-arithmetic.tex#L180) | [1](chapters/01-reduction.tex), [8](chapters/08-components.tex), [11](chapters/11-columns.tex), [14](chapters/14-five.tex), [15](chapters/15-defect.tex), [16](chapters/16-janko.tex) |
+| I | [Lemma 2.4](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L185) | [4](chapters/04-quadratic.tex) |
+| I | [Lemma 2.8](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L313-L320) | [5](chapters/05-planes.tex), [8](chapters/08-components.tex), [9](chapters/09-kernels.tex) |
+| I | [Lemma 2.9](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L362) | [1](chapters/01-reduction.tex), [4](chapters/04-quadratic.tex), [6](chapters/06-growth.tex), [7](chapters/07-rotations.tex) |
+| I | [Theorem 2.11](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L438) | [14](chapters/14-five.tex), [15](chapters/15-defect.tex), [16](chapters/16-janko.tex) |
+| I | [Lemma 2.13](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L555) | [12](chapters/12-short.tex) |
+| I | [Theorem 2.14](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L599) | [12](chapters/12-short.tex) |
+| I | [Theorem 2.16](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L748) | [3](chapters/03-balance.tex), [5](chapters/05-planes.tex), [9](chapters/09-kernels.tex), [10](chapters/10-separation.tex), [12](chapters/12-short.tex) |
+| I | [Coset transfer in Theorem 2.18](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L878) | [2](chapters/02-eight.tex), [8](chapters/08-components.tex), [9](chapters/09-kernels.tex), [11](chapters/11-columns.tex) |
+| I | [Corollary 2.19](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L941) | [2](chapters/02-eight.tex), [5](chapters/05-planes.tex), [8](chapters/08-components.tex), [12](chapters/12-short.tex), [14](chapters/14-five.tex) |
+| I | [Chapter 3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex) | [1](chapters/01-reduction.tex), [7](chapters/07-rotations.tex), [13](chapters/13-seven.tex), [15](chapters/15-defect.tex) |
+| I | [Lemma 3.2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L153) | [1](chapters/01-reduction.tex) |
+| I | [Theorem 3.5](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L417) | [15](chapters/15-defect.tex) |
+| I | [Lemma 3.11](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L747) | [15](chapters/15-defect.tex) |
+| I | [Lemma 3.13](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L838) | [14](chapters/14-five.tex), [15](chapters/15-defect.tex) |
+| I | [Lemma 3.14](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L873) | [14](chapters/14-five.tex) |
+| I | [Theorem 3.15](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L974) | [11](chapters/11-columns.tex), [13](chapters/13-seven.tex), [14](chapters/14-five.tex), [16](chapters/16-janko.tex) |
+| I | [Lemma 3.16](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1077) | [14](chapters/14-five.tex), [15](chapters/15-defect.tex) |
+| I | [Lemma 3.17](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1101) | [11](chapters/11-columns.tex), [13](chapters/13-seven.tex), [14](chapters/14-five.tex) |
+| I | [Lemma 3.18](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1145) | [13](chapters/13-seven.tex), [14](chapters/14-five.tex), [16](chapters/16-janko.tex) |
+| I | [Lemma 3.19](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1195) | [11](chapters/11-columns.tex) |
+| I | [Lemma 3.22](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1295) | [11](chapters/11-columns.tex) |
+| I | [Theorem 3.24](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1359) | [15](chapters/15-defect.tex) |
+| I | [Proposition 3.25](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1509) | [15](chapters/15-defect.tex) |
+| I | [Theorem 3.27](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1625) | [11](chapters/11-columns.tex) |
+| I | [Lemma 4.5](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/04-uniqueness.tex#L280) | [4](chapters/04-quadratic.tex) |
+| I | [Theorem 4.6](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/04-uniqueness.tex#L337) | [3](chapters/03-balance.tex) |
+| I | [Theorem 11.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/11-conclusion.tex#L9) | [2](chapters/02-eight.tex), [3](chapters/03-balance.tex), [4](chapters/04-quadratic.tex), [5](chapters/05-planes.tex), [6](chapters/06-growth.tex), [7](chapters/07-rotations.tex), [8](chapters/08-components.tex), [9](chapters/09-kernels.tex), [12](chapters/12-short.tex) |
+| I | [Corollary 11.2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/11-conclusion.tex#L53) | [1](chapters/01-reduction.tex) |
+| I | [Corollary 11.3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/11-conclusion.tex#L64) | [1](chapters/01-reduction.tex), [9](chapters/09-kernels.tex), [10](chapters/10-separation.tex) |
+| II | [Theorem 1.8](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Embedding/01-reduction.tex#L393) | [1](chapters/01-reduction.tex) |
+| II | [Chapter 2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Embedding/02-models.tex) | [1](chapters/01-reduction.tex) |
+| II | [Theorem 12.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Embedding/12-recognition.tex#L12) | [1](chapters/01-reduction.tex) |
+| II | [Lemma 12.3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Embedding/12-recognition.tex#L119) | [1](chapters/01-reduction.tex) |
+| III | [Theorem 1.9](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/01-isolation.tex#L423) | [11](chapters/11-columns.tex) |
+| III | [Theorem 1.16](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/01-isolation.tex#L795) | [2](chapters/02-eight.tex), [5](chapters/05-planes.tex) |
+| III | [Corollary 1.18](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/01-isolation.tex#L903) | [1](chapters/01-reduction.tex), [2](chapters/02-eight.tex) |
+| III | [Lemma 2.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/02-shapes.tex#L23) | [1](chapters/01-reduction.tex) |
+| III | [Theorem 2.3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/02-shapes.tex#L57) | [1](chapters/01-reduction.tex) |
+| III | [Chapter 4](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/04-tori.tex) | [3](chapters/03-balance.tex) |
+| III | [Lemma 4.7](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/04-tori.tex#L404-L430) | [3](chapters/03-balance.tex) |
+| III | [Lemma 5.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/05-four.tex#L20) | [11](chapters/11-columns.tex) |
+| III | [Theorem 5.7](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/05-four.tex#L363) | [11](chapters/11-columns.tex) |
+| III | [Chapter 8](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/08-four-recognition.tex) | [3](chapters/03-balance.tex) |
+| III | [Lemma 8.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/08-four-recognition.tex#L23) | [2](chapters/02-eight.tex), [3](chapters/03-balance.tex), [4](chapters/04-quadratic.tex), [11](chapters/11-columns.tex), [12](chapters/12-short.tex) |
+| III | [Lemma 8.3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/08-four-recognition.tex#L148) | [2](chapters/02-eight.tex), [5](chapters/05-planes.tex), [6](chapters/06-growth.tex), [8](chapters/08-components.tex) |
+| III | [Theorem 8.10](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/08-four-recognition.tex#L646) | [1](chapters/01-reduction.tex), [2](chapters/02-eight.tex), [5](chapters/05-planes.tex), [6](chapters/06-growth.tex), [10](chapters/10-separation.tex), [16](chapters/16-janko.tex) |
+| IV | [Chapter 2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/FinalRank/02-projections.tex) | [11](chapters/11-columns.tex) |
+| IV | [Theorem 2.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/FinalRank/02-projections.tex#L56) | [11](chapters/11-columns.tex) |
+| IV | [Proposition 2.3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/FinalRank/02-projections.tex#L138) | [11](chapters/11-columns.tex) |
+| IV | [Theorem 2.4](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/FinalRank/02-projections.tex#L211) | [11](chapters/11-columns.tex) |
+| IV | [Chapter 22](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/FinalRank/22-catalogue.tex) | [1](chapters/01-reduction.tex) |
+| V | [Theorem 1.5](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Double/01-transfer.tex#L155) | [1](chapters/01-reduction.tex), [16](chapters/16-janko.tex) |
+| V | [Proposition 1.6](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Double/01-transfer.tex#L216) | [16](chapters/16-janko.tex) |
+| V | [Proposition 11.2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Double/11-mcl-words.tex#L164) | [16](chapters/16-janko.tex) |
+
+## Applications in Chapters 17–31
+
+| Part | Companion result | Chapters of Part VI |
+| --- | --- | --- |
+| I | [Lemma 1.2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/01-arithmetic.tex#L86) | [31](chapters/31-witness.tex) |
+| I | [Theorem 1.4](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/01-arithmetic.tex#L180) | [17](chapters/17-rotation.tex), [18](chapters/18-characteristic.tex), [19](chapters/19-torus.tex), [20](chapters/20-order.tex), [21](chapters/21-action.tex), [22](chapters/22-law.tex), [23](chapters/23-subfield.tex), [24](chapters/24-normalizers.tex), [25](chapters/25-fusion.tex), [26](chapters/26-orbit.tex), [27](chapters/27-thompson.tex), [28](chapters/28-exponent.tex), [29](chapters/29-conjugacy.tex), [30](chapters/30-model.tex), [31](chapters/31-witness.tex) |
+| I | [Corollary 1.7](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/01-arithmetic.tex#L335) | [23](chapters/23-subfield.tex) |
+| I | [Lemma 2.8](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L313) | [19](chapters/19-torus.tex) |
+| I | [Lemma 2.9](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L362) | [17](chapters/17-rotation.tex), [19](chapters/19-torus.tex), [24](chapters/24-normalizers.tex), [25](chapters/25-fusion.tex) |
+| I | [Theorem 2.12](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L503) | [24](chapters/24-normalizers.tex) |
+| I | [Lemma 2.13](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L555) | [17](chapters/17-rotation.tex), [19](chapters/19-torus.tex), [23](chapters/23-subfield.tex), [24](chapters/24-normalizers.tex) |
+| I | [Theorem 2.14](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L599) | [18](chapters/18-characteristic.tex), [19](chapters/19-torus.tex) |
+| I | [Theorem 2.16](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L748) | [17](chapters/17-rotation.tex), [18](chapters/18-characteristic.tex), [19](chapters/19-torus.tex), [25](chapters/25-fusion.tex) |
+| I | [Lemma 2.17](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L848) | [19](chapters/19-torus.tex) |
+| I | [Coset transfer in Theorem 2.18](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L894-L917) | [25](chapters/25-fusion.tex) |
+| I | [Corollary 2.19](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L941) | [17](chapters/17-rotation.tex), [18](chapters/18-characteristic.tex), [19](chapters/19-torus.tex), [21](chapters/21-action.tex), [24](chapters/24-normalizers.tex), [25](chapters/25-fusion.tex) |
+| I | [Theorem 2.22](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/02-solvable.tex#L1045) | [21](chapters/21-action.tex), [24](chapters/24-normalizers.tex) |
+| I | [Chapter 3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex) | [18](chapters/18-characteristic.tex), [20](chapters/20-order.tex), [29](chapters/29-conjugacy.tex) |
+| I | [Lemma 3.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L47) | [23](chapters/23-subfield.tex), [26](chapters/26-orbit.tex) |
+| I | [Lemma 3.2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L153) | [19](chapters/19-torus.tex), [22](chapters/22-law.tex), [23](chapters/23-subfield.tex), [28](chapters/28-exponent.tex), [30](chapters/30-model.tex) |
+| I | [Lemma 3.6](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L517) | [19](chapters/19-torus.tex), [23](chapters/23-subfield.tex) |
+| I | [Lemma 3.11](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L747) | [26](chapters/26-orbit.tex) |
+| I | [Lemma 3.13](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L838) | [21](chapters/21-action.tex) |
+| I | [Lemma 3.14](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L873) | [21](chapters/21-action.tex) |
+| I | [Theorem 3.15](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L974) | [21](chapters/21-action.tex), [25](chapters/25-fusion.tex), [27](chapters/27-thompson.tex) |
+| I | [Lemma 3.19](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1195) | [17](chapters/17-rotation.tex), [20](chapters/20-order.tex) |
+| I | [Lemma 3.22](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1295) | [17](chapters/17-rotation.tex), [20](chapters/20-order.tex) |
+| I | [Theorem 3.27](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/03-characters.tex#L1625) | [17](chapters/17-rotation.tex), [20](chapters/20-order.tex), [22](chapters/22-law.tex), [25](chapters/25-fusion.tex) |
+| I | [Lemma 4.4](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/04-uniqueness.tex#L241) | [25](chapters/25-fusion.tex) |
+| I | [Theorem 11.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/OddOrder/11-conclusion.tex#L9) | [17](chapters/17-rotation.tex), [19](chapters/19-torus.tex), [21](chapters/21-action.tex), [24](chapters/24-normalizers.tex), [25](chapters/25-fusion.tex) |
+| II | [Chapter 2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Embedding/02-models.tex) | [23](chapters/23-subfield.tex) |
+| II | [Theorem 12.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Embedding/12-recognition.tex#L12) | [23](chapters/23-subfield.tex) |
+| II | [Proof of Corollary 12.6](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Embedding/12-recognition.tex#L226-L245) | [31](chapters/31-witness.tex) |
+| III | [Lemma 8.1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/08-four-recognition.tex#L23) | [17](chapters/17-rotation.tex), [19](chapters/19-torus.tex), [27](chapters/27-thompson.tex), [29](chapters/29-conjugacy.tex) |
+| III | [Lemma 8.3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/08-four-recognition.tex#L148) | [17](chapters/17-rotation.tex), [19](chapters/19-torus.tex) |
+| III | [Theorem 8.10](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/08-four-recognition.tex#L646) | [17](chapters/17-rotation.tex), [19](chapters/19-torus.tex) |
+| III | [Theorem 15.5](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/RankTwo/15-indices.tex#L344) | [31](chapters/31-witness.tex) |
+| IV | [Theorem 2.4](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/FinalRank/02-projections.tex#L211) | [17](chapters/17-rotation.tex), [20](chapters/20-order.tex) |
+| IV | [Last calculation of Theorem 22.4](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/FinalRank/22-catalogue.tex#L361) | [31](chapters/31-witness.tex) |
+| V | [Theorem 1.5](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Double/01-transfer.tex#L155) | [31](chapters/31-witness.tex) |
+| V | [Proposition 1.6](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Double/01-transfer.tex#L216) | [31](chapters/31-witness.tex) |
+| V | [Proposition 11.2](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-transfer/Double/11-mcl-words.tex#L164-L191) | [31](chapters/31-witness.tex) |
+
+## Qualifications
+
+* **Induction and completion.** The field and map searches for Proposition 1.3 in [Chapter 1](chapters/01-reduction.tex) concern only the centralizer alternatives. The reduction is applied to smaller simple factors before their identification. In [Chapter 8](chapters/08-components.tex) odd order applies after dividing out the central two-group and the components. Solubility then lifts across the abelian kernel. In [Chapters 9–10](chapters/09-kernels.tex), the rank at least three is the rank of the acting group. Proposition 9.4 on completion gives generation on a four inside it. See [the normalizer argument](Review/05.md) and [closing application](Review/01-final.md).
+* **Transfer.** In Chapters 2, 8 and 9 a central element has transfer its odd index power modulo the commutator subgroup of the Sylow group. At a four the calculation counts fixed cosets modulo the indicated subgroup. Chapters 11 and 25 prove the required equalities on returning powers. The more restrictive hypothesis of the full transfer theorem I.2.18 is unnecessary for the coset product. See [the check of the maps](Review/30.md).
+* **Field and character computations.** III.4.7, III.8.1 and III.8.3 are applied for odd field size at least five. For size three the four-point action gives the order-twelve group directly. The first part of III.5.7 uses one class of involutions and a Sylow four. In IV.2.3 it is the index of the normal subgroup that is odd. For IV.2.4 compare the reduced coefficients on the intersection at commuting involutions. They agree by the twist calculation in Chapter 11, the three-orbit calculation in Chapter 17 and the nonsplit torus in Chapter 20. For I.3.11 and I.3.13 in Chapter 15 the conductor is prime to the residue characteristic. The character descent and the integral basis are checked in [09](Review/09.md), [27](Review/27.md) and [30](Review/30.md).
+* **Centralizers.** Strong embedding in Chapter 23 uses the uniqueness of the Sylow eight through an involution in the smaller group. The field action on the smaller kernel is trivial. Its ambient quotient can retain a field action. In Chapter 25 the argument with I.4.4 first assumes the vanishing of the normal prime-to-three subgroup in the indicated odd soluble group. See [field descent](Review/23-final.md) and [fusion](Review/15.md).
+* **Input ranks.** In Chapter 31 the last calculation of IV.22.4 is a comparison only. The predecessor argument in the proof of II.12.6 is given in full for the present input. It requires neither a rank-two hypothesis nor a separate test of the zero row.
+
+## Indexed output
+
+The edition of [the arithmetic specification](../../releases/cfsg-v2.0.0/cfsg.tex) is `cfsg-v2.0.0`. Only its conventions and data are needed.
+
+| Object | Specification | Application |
+| --- | --- | --- |
+| Table, normal generation and witnesses | [Remainders](../../releases/cfsg-v2.0.0/cfsg.tex#L250-L318), [input](../../releases/cfsg-v2.0.0/cfsg.tex#L370-L413), [answers](../../releases/cfsg-v2.0.0/cfsg.tex#L446-L598) | [Chapter 31](chapters/31-witness.tex) keeps the first $n^2$ entries and decreases the rank in the chosen nonzero row. |
+| First Janko group | [Word convention](../../releases/cfsg-v2.0.0/cfsg.tex#L496-L573), [signed relations](../cfsg-mm0/catalogue/words.json) | [Chapter 16](chapters/16-janko.tex) uses the four signed letters at index five. The fixed presentation and the full centralizer of order 120 permit V.1.6 and V.1.5. See [signed transport](Review/23.md). |
+| Rank one | [Parameter exceptions](../../releases/cfsg-v2.0.0/cfsg.tex#L4144-L4149) | III.15.5 gives the label comparison. Only the odd case $q=5$ needs the alternating index. |
+| Lie carrier | [Labels](../../releases/cfsg-v2.0.0/cfsg.tex#L473-L495), [derived quotient](../../releases/cfsg-v2.0.0/cfsg.tex#L4126-L4137) | [Chapter 31](chapters/31-witness.tex) identifies the derived central quotient with the simple model and then converts to its prescribed labels. |
+| Small Ree construction | [Matrix rules](../../releases/cfsg-v2.0.0/cfsg.tex#L1993-L2001), [words](../../releases/cfsg-v2.0.0/cfsg.tex#L2168-L2190), [model](../../releases/cfsg-v2.0.0/cfsg.tex#L4260-L4350), [coefficients](../cfsg-transfer/B4/data/half-certificate.json) | [Chapter 30](chapters/30-model.tex) works over the prime field before specializing. The choices of lifts and coefficient functionals, the word bound and the torus are checked in [19](Review/19.md), [20](Review/20.md) and [30](Review/30.md). |
+
+The [fixed tests](COMPUTATIONS.md) have their own ledger. The comparisons with earlier work at the [end of the article](chapters/sources.tex) give historical context. No recognition theorem of Chevalley, Enguehard, Bombieri or the general classification is taken as a premise.

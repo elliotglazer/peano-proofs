@@ -4,6 +4,8 @@
 
 The [public replay](public/replay.md) specifies which inputs, mathematical checks, outputs and negative controls can be reproduced from this checkout. Its [manifest](public/evidence.json) binds the current edition. The native prime-gap computation and optional typesetting require their own tools.
 
+The [Part VI calculations](../research/cfsg-abelian/COMPUTATIONS.md) cover signed divisors, the Janko matrices and cosets, the small Ree exponent and the model calculations. The [driver](../research/cfsg-abelian/check.py) accepts `--full` for numerical reproduction and `--pdf` for the printed edition. See [the signed derivation generator](../research/cfsg-transfer/Work/T04/J1.md) for the distinction between compressed verification and expanded lists.
+
 The [checks for the Σ₁ induction papers](public/transfer/checks.md) include eleven output comparisons, a reconstruction of three versions of the classification paper and comparisons with the source inventories. The same page describes the separate typesetting and source checks.
 
 ~~~sh

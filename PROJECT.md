@@ -8,6 +8,8 @@ We use [Protocol A, edition 2 with the 16 December 2026 amendment](https://githu
 
 ## Classification and proofs with Σ₁ induction
 
+[Part VI](research/cfsg-abelian/PROJECT.md) treats finite nonabelian simple groups with abelian Sylow 2-subgroups and the recognition problem for a single nonsoluble involution centralizer with an elementary abelian Sylow group of order eight. Its proof is uniform in the multiplication table and uses Parts I–V. The conclusion includes the arithmetic witnesses. The [record](research/cfsg-abelian/EDITION.md) gives the scope of the proof and the checks.
+
 The [classification project](verification/public/transfer/README.md#finite-groups) asks whether the existing proof of the classification of finite simple groups goes through in IΣ₁. The argument cites the ordinary finite group theory and treats the steps whose arithmetic strength needs justification, including the uniform production of finite witnesses. The [application index](research/cfsg-transfer/Work/Transfer/APPLICATIONS.md) identifies the passages used. The [graph isomorphism paper](research/graph-isomorphism/EDITION.md) then gives a deterministic algorithm with time bound $n^{O(\log n)}$.
 
 For the [arithmetic and PL papers](verification/public/transfer/README.md#number-theory-and-topology), the object of the proof is the exact finite assertion stated in each paper. Its input conventions, promises, precision parameters and output certificates are part of that assertion. In particular, [the PL statement](research/isigma-transfers/pl/RESEARCH.md) varies the dimension in a single sentence. See [the limits of the verification](verification/public/gaps.md#the-papers-on-σ₁-induction).

@@ -2,9 +2,11 @@
 
 [Research guide](../RESEARCH.md) · [Articles and statements](papers.md) · [Archived arguments](../research/history/catalogue.md) · [Calculations](computations.md)
 
-The register covers **3,970 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
+The register covers **4,021 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
 
-The tables below cover the original 1,453 files, including two catalogue guides. The first 1,394 entries are the R43 register. The next 35 include the other series and supplements. The last 24 are the HN-44 handoff and reviews. The [file manifest](public/evidence.json) also covers proofs, programs, data, drafts and calculations in other formats. The first link identifies the material as it survives, the second gives the article where the question is treated, and the third gives the verification record. The [application table](applications.md) gives more detail on the first unit-distance drafts. The links trace the development of a question. A paper can dispose of a proposed step by a counterexample, by using different hypotheses, or by replacing it in the argument. Earlier numerical estimates and proposed extensions retain their status as working material.
+The [Part VI register](#part-vi) adds 51 documents on abelian Sylow 2-subgroups.
+
+The first tables cover the original 1,453 files, including two catalogue guides. The first 1,394 entries are the R43 register. The next 35 include the other series and supplements. The last 24 are the HN-44 handoff and reviews. The [file manifest](public/evidence.json) also covers proofs, programs, data, drafts and calculations in other formats. The first link identifies the material as it survives, the second gives the article where the question is treated, and the third gives the verification record. The [application table](applications.md) gives more detail on the first unit-distance drafts. The links trace the development of a question. A paper can dispose of a proposed step by a counterexample, by using different hypotheses, or by replacing it in the argument. Earlier numerical estimates and proposed extensions retain their status as working material.
 
 The seventeen R43 entries cover the [integrated paper](density.md) and the original notes accompanying the [binary bound](../research/history/editions/regressive.pdf). Earlier density and recurrence entries point to the current manuscript and retain the ledgers of the versions originally checked. The [comparison of claims](density.md) gives the corresponding locations in the new proof.
 
@@ -1546,3 +1548,63 @@ The [development guide](../research/hn-exponential/RESEARCH.md) relates the two 
 | [hn-exponential · review · 08-revision](../research/hn-exponential/review/08-revision.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
 | [hn-exponential · review · 08-whole](../research/hn-exponential/review/08-whole.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
 | [hn-exponential · review · README](../research/hn-exponential/review/README.md) | [Unit-distance graphs](../releases/v1.40.0/double.pdf) | [HN-44](exponential.md) |
+
+## Part VI
+
+[Research handoff](../research/cfsg-abelian/RESEARCH.md) · [Article](../releases/abelian-sylow-v1.0.0/abelian-sylow.pdf) · [Findings](../research/cfsg-abelian/FINDINGS.md) · [File hashes](../research/cfsg-abelian/SHA256SUMS)
+
+The 51 entries cover the author records, review material and the earlier sixteen-chapter manuscript. The [alternatives and calculations](../research/cfsg-abelian/REVIEW.md) include TeX and Python material alongside the reports. The [history guide](../research/cfsg-abelian/history/README.md) distinguishes the edited reading from the originals.
+
+| File | Subject | Provenance |
+| --- | --- | --- |
+| [`COMPUTATIONS`](../research/cfsg-abelian/COMPUTATIONS.md) | Part VI. Finite calculations and typesetting | Edition record |
+| [`EDITION`](../research/cfsg-abelian/EDITION.md) | Finite simple groups with abelian Sylow 2-subgroups in IΣ₁ | Edition record |
+| [`FINDINGS`](../research/cfsg-abelian/FINDINGS.md) | Part VI. Findings and dispositions | Edition record |
+| [`history/COMPUTATIONS`](../research/cfsg-abelian/history/COMPUTATIONS.md) | Finite checks through Chapter 16 | Edited historical note |
+| [`history/DRAFT`](../research/cfsg-abelian/history/DRAFT.md) | Abelian Sylow 2-subgroups | Edited historical note |
+| [`history/INPUTS`](../research/cfsg-abelian/history/INPUTS.md) | Prior manuscripts used | Edited historical note |
+| [`history/PROJECT`](../research/cfsg-abelian/history/PROJECT.md) | Part VI · Targets and conventions | Edited historical note |
+| [`history/README`](../research/cfsg-abelian/history/README.md) | Part VI · The sixteen-chapter draft | Earlier draft guide |
+| [`history/RESEARCH`](../research/cfsg-abelian/history/RESEARCH.md) | Part VI · Research handoff | Edited historical note |
+| [`history/RESULTS`](../research/cfsg-abelian/history/RESULTS.md) | Results in proof order | Edited historical note |
+| [`history/REVIEW`](../research/cfsg-abelian/history/REVIEW.md) | Reading record for Chapters 1–16 | Edited historical note |
+| [`INPUTS`](../research/cfsg-abelian/INPUTS.md) | Applications of the companion papers | Edition record |
+| [`PROJECT`](../research/cfsg-abelian/PROJECT.md) | Part VI. Statements and conventions | Edition record |
+| [`README`](../research/cfsg-abelian/README.md) | Part VI. Abelian Sylow 2-subgroups | Edition record |
+| [`RESEARCH`](../research/cfsg-abelian/RESEARCH.md) | Part VI. Research handoff | Edition record |
+| [`RESULTS`](../research/cfsg-abelian/RESULTS.md) | Results in proof order | Edition record |
+| [`Review/01-final`](../research/cfsg-abelian/Review/01-final.md) | Part VI.01 — Closing check of Chapters 1 and 8–10 | Closing reading |
+| [`Review/01`](../research/cfsg-abelian/Review/01.md) | Part VI.01 — Reduction, ascent and the first two catalogue answers | Mathematical review |
+| [`Review/02`](../research/cfsg-abelian/Review/02.md) | Part VI, Chapters 3 and 4 · Balance and the quadratic normalizer | Mathematical review |
+| [`Review/03`](../research/cfsg-abelian/Review/03.md) | VI.03. Odd cores at an eight and growth of a normalizer | Mathematical review |
+| [`Review/04`](../research/cfsg-abelian/Review/04.md) | Binary rotations and the comparison of components | Mathematical review |
+| [`Review/05`](../research/cfsg-abelian/Review/05.md) | Part VI. Extension, separation and the reduction before recognition | Mathematical review |
+| [`Review/06`](../research/cfsg-abelian/Review/06.md) | Ordinary columns at the eight and the field quotient | Mathematical review |
+| [`Review/07`](../research/cfsg-abelian/Review/07.md) | Part VI. The lines at a four and the seven-row alternative | Mathematical review |
+| [`Review/08`](../research/cfsg-abelian/Review/08.md) | The first Janko calculation at five | Mathematical review |
+| [`Review/09`](../research/cfsg-abelian/Review/09.md) | VI.09. Reduction at one prime factor and the seven-dimensional module | Mathematical review |
+| [`Review/10`](../research/cfsg-abelian/Review/10.md) | Review 10. Seven dimensions over eleven | Mathematical review |
+| [`Review/11`](../research/cfsg-abelian/Review/11.md) | The common torus and the defining prime | Mathematical review |
+| [`Review/12`](../research/cfsg-abelian/Review/12.md) | The split torus and the trivial-field index | Mathematical review |
+| [`Review/13`](../research/cfsg-abelian/Review/13.md) | VI.13. The action on the Sylow three-subgroups and its coordinates | Mathematical review |
+| [`Review/14`](../research/cfsg-abelian/Review/14.md) | Field descent and the normalizer of the translation centralizer | Mathematical review |
+| [`Review/15`](../research/cfsg-abelian/Review/15.md) | Fusion at three and elimination of the field image | Mathematical review |
+| [`Review/16-final`](../research/cfsg-abelian/Review/16-final.md) | Closing review of Chapter 16. Seven dimensions over eleven | Closing reading |
+| [`Review/16`](../research/cfsg-abelian/Review/16.md) | Chapter 27. The marked action and the Thompson identity | Mathematical review |
+| [`Review/17`](../research/cfsg-abelian/Review/17.md) | Chapter 28. Determining the Ree exponent | Mathematical review |
+| [`Review/18`](../research/cfsg-abelian/Review/18.md) | VI.18. Conjugacy of the two actions and the normalized exchange | Mathematical review |
+| [`Review/19`](../research/cfsg-abelian/Review/19.md) | VI.19. The seven-dimensional fixed group | Mathematical review |
+| [`Review/20`](../research/cfsg-abelian/Review/20.md) | The simple Ree table and the marked centralizer at index fourteen | Mathematical review |
+| [`Review/21`](../research/cfsg-abelian/Review/21.md) | VI.21 · The two marked actions in the small Ree comparison | Mathematical review |
+| [`Review/22`](../research/cfsg-abelian/Review/22.md) | The small Ree isomorphism on the indexed table | Mathematical review |
+| [`Review/23-final`](../research/cfsg-abelian/Review/23-final.md) | Closing check of the field image and descent | Closing reading |
+| [`Review/23`](../research/cfsg-abelian/Review/23.md) | VI.23. The signed output at five | Mathematical review |
+| [`Review/24`](../research/cfsg-abelian/Review/24.md) | Part VI. Induction on sections and arithmetic witnesses | Mathematical review |
+| [`Review/25`](../research/cfsg-abelian/Review/25.md) | 25. Induction on marked simple sections in Part VI | Mathematical review |
+| [`Review/26`](../research/cfsg-abelian/Review/26.md) | Part VI. Closing the two recognition theorems | Mathematical review |
+| [`Review/27`](../research/cfsg-abelian/Review/27.md) | VI.27. Characters, integral models and the passage to characteristic eleven | Mathematical review |
+| [`Review/28`](../research/cfsg-abelian/Review/28.md) | Part VI. Fixed calculations in the Ree comparison and the signed presentation | Mathematical review |
+| [`Review/29`](../research/cfsg-abelian/Review/29.md) | Field descent and the lower endpoint of the Ree argument | Mathematical review |
+| [`Review/30`](../research/cfsg-abelian/Review/30.md) | Part VI.30. Companion results and the indexed output | Mathematical review |
+| [`Review/31-final`](../research/cfsg-abelian/Review/31-final.md) | Closing review of the marked comparison in Chapters 27, 28 and 31 | Closing reading |
+| [`REVIEW`](../research/cfsg-abelian/REVIEW.md) | Part VI. Author review of the assembled proof | Edition record |

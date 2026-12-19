@@ -55,12 +55,14 @@ def snapshots():
     result += ['releases/cfsg-transfer-v1.0.0/transfer.pdf']
     sizes = [int(images[k]['pages']) for k in result]
     require(sizes == [78, 171, 134, 114, 167, 104, 174] and sum(sizes) == 942, 'classification series')
+    vi = int(images['releases/abelian-sylow-v1.0.0/abelian-sylow.pdf']['pages'])
+    require(vi == 126 and sum(sizes[1:6]) + vi == 816 and sum(sizes) + vi == 1068, 'Part VI series')
     papers = 'research/cfsg-transfer/Work/Papers/'
     supplements = [int(v['pages']) for k, v in images.items()
                    if k.startswith(papers) and k != papers + 'transfer.pdf']
     draft = int(images['research/cfsg-transfer/Abelian/abelian-sylow.pdf']['pages'])
     require(draft == 126 and len(supplements) == 10 and sum(supplements) == 464, 'working papers')
-    require(sum(sizes) + draft + sum(supplements) == 1532, 'working collection')
+    require(sum(sizes) + vi + sum(supplements) == 1532, 'working collection')
     old = rows('readings.tsv')
     require(len(old) == len({r['edition_path'] for r in old}) == 60, 'earlier texts')
     for row in old:
@@ -68,7 +70,7 @@ def snapshots():
         require(within(Path(k)) and k.startswith('verification/public/transfer/earlier/') and
                 k.endswith('/'+row['source_path']) and checksum(k) == row['edition_sha256'],
                 'earlier reading ' + k)
-    print('Seven classification papers, 942 pages. With Part VI and ten supplements, 1532 pages.')
+    print('Eight classification papers, 1068 pages. Parts I-VI, 816 pages. With ten supplements, 1532 pages.')
     print('Ten unchanged pairs, 663 pages. Eight supporting papers and 60 earlier files located.')
 
 

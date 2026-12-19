@@ -10,6 +10,12 @@ Counts in earlier entries refer to their named editions. An unversioned article 
 
 [Scope](../PROJECT.md) · [Inventory](README.md) · [Assembly and findings](assembly.md) · [Evidence](computations.md) · [Labor](labor.md)
 
+## public-v1.42.0 · 19 December 2026 UTC
+
+**`abelian-sylow-v1.0.0` · Protocol_A tracked author verification.** [Part VI](../releases/abelian-sylow-v1.0.0/abelian-sylow.pdf) · [TeX](../releases/abelian-sylow-v1.0.0/abelian-sylow.tex) · [A1 and A2](../research/cfsg-abelian/PROJECT.md) · [Author review](../research/cfsg-abelian/REVIEW.md) · [Applications](../research/cfsg-abelian/INPUTS.md) · [Findings](../research/cfsg-abelian/FINDINGS.md) · [Research handoff](../research/cfsg-abelian/RESEARCH.md) · [Calculations](../research/cfsg-abelian/COMPUTATIONS.md) · [Hashes](../releases/abelian-sylow-v1.0.0/SHA256SUMS).
+
+The paper gives the classification with abelian Sylow 2-subgroups in IΣ₁ and the local recognition theorem. No classification of proper simple sections is assumed. The [working draft](../research/cfsg-transfer/Abelian/README.md) and the [recovered earlier chapters](../research/cfsg-abelian/history/README.md) retain their historical scope. The [changes](public/v142-changes.tsv) are relative to `public-v1.41.0`. The [opening table](../README.md#start-with-the-arithmetic-system) now points to the IΣ₁ papers for results proved in both systems.
+
 ## public-v1.41.0 · 19 December 2026 UTC
 
 [Ten papers with Σ₁ induction and eight source papers](public/transfer/README.md) · [Scope and evidence](public/README.md) · [Research register](public/transfer/notes.md) · [Earlier readings](public/transfer/versions.md).

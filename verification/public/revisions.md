@@ -6,7 +6,11 @@
 
 ## Current edition
 
-Cite the paper, theorem and public tag `public-v1.41.0`. The [public evidence](evidence.json) applies to this checkout. The [current comparison](v141-changes.tsv) starts from `6edd00c8bd8b5f804e899241593ad09293353378`, after `public-v1.40.0`. See [the paper comparisons](transfer/articles.tsv) and [the 60 earlier readings](transfer/versions.md). Paper identifiers refer to the mathematical versions described there. The public tag identifies their distributed files.
+Cite the paper, theorem and public tag `public-v1.42.0`. The [public evidence](evidence.json) applies to this checkout. The [current comparison](v142-changes.tsv) starts from `public-v1.41.0` at `8d639615314060a002a65a4cfd8031417f69b042`. It adds [Part VI](../../research/cfsg-abelian/EDITION.md), its [history](../../research/cfsg-abelian/history/README.md) and [review material](../../research/cfsg-abelian/REVIEW.md). The [opening table](../../README.md#start-with-the-arithmetic-system) highlights IΣ₁ results when both proofs are available. The PA editions remain in the comparison and article registers.
+
+Version 1.42 updates the digest of the [release register](../releases.md) in [the T30 input list](../../research/cfsg-transfer/Work/T30/Inputs.sha256) and the digest of that list in [the work inventory](../../research/cfsg-transfer/Work/SHA256SUMS). The earlier editions and the previous paper texts are unchanged. The T30 input comparison applies to this checkout. Historical readings retain their original scope.
+
+The [1.41 comparison](v141-changes.tsv) starts from `6edd00c8bd8b5f804e899241593ad09293353378`, after `public-v1.40.0`. See [the paper comparisons](transfer/articles.tsv) and [the 60 earlier readings](transfer/versions.md). Paper identifiers refer to the mathematical versions described there. The public tag identifies their distributed files.
 
 The earlier public tag `public-v1.39.0` refers to commit `77ed91a7704ac9d0d551cbe6a543cce3830e9b8b`. The comparison with R44 begins after the later reading-guide correction at `17aff1f722703291518ceacc1f29e9ef084190a1`. Identifiers of earlier working series below are bibliographical references to the versions then checked. Historical results and input hashes retain their original scope.
 

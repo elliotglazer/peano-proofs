@@ -998,6 +998,8 @@ References to the earlier PA Vojta proof designated `e7840896e74c` use [this exa
 
 ## R093 · `a353e318d13a`
 
+The [earlier Part VI manuscript and seven notes](../../../research/cfsg-abelian/history/README.md) are available as a reading supplement in 1.42. The [source table](../../../research/cfsg-abelian/history/SOURCES.tsv) gives the original hashes and editorial changes. See the [later argument](../../../research/cfsg-abelian/RESEARCH.md).
+
 ### Related files R093
 
 * [releases/cfsg-v2.0.0/cfsg.tex](../../../releases/cfsg-v2.0.0/cfsg.tex)

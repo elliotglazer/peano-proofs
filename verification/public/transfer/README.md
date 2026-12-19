@@ -1,16 +1,16 @@
-# Ten papers with Σ₁ induction
+# Finite groups, graph isomorphism, number theory and PL topology in IΣ₁
 
-**Peano Proofs · 19 December 2026 · `public-v1.41.0`**
+**Peano Proofs · 19 December 2026 · `public-v1.41.0` and `public-v1.42.0`**
 
 [Statements and qualifications](../../../STRENGTH.md) · [Release register](../../releases.md) · [Research notes](notes.md) · [Earlier readings](versions.md) · [Reproduction](checks.md)
 
-PA is strictly stronger than IΣ₁. For each result the question is whether one proof works with only Σ₁ induction as the numerical parameters vary. The ten papers in this edition comprise the classification transfer, graph isomorphism and the eight papers on number theory and PL topology below. Together they occupy **663 pages**. The other eight papers document their mathematical inputs and the history of the arguments.
+PA is strictly stronger than IΣ₁. For each result the question is whether one proof works with only Σ₁ induction as the numerical parameters vary. The ten papers of 1.41 comprise the classification transfer, graph isomorphism and the eight papers on number theory and PL topology below. Together they occupy **663 pages**. The eight supporting papers document their mathematical inputs and the history of the arguments. Edition 1.42 adds the [classification with abelian Sylow 2-subgroups](../../../research/cfsg-abelian/README.md).
 
 ## Finite groups
 
 Start with [Theorem 36.1](../../../releases/cfsg-transfer-v1.0.0/transfer.pdf#page=173). Given a finite simple multiplication table, the theorem supplies a model and an isomorphism. For a sporadic presentation the witness also contains word derivations for all signed transitions. The paper follows the existing classification proof, citing the ordinary finite group arguments. The [application index](../../../research/cfsg-transfer/Work/Transfer/APPLICATIONS.md) locates 576 uses of the AxiomMath proof. The [inventory](../../../research/cfsg-transfer/Work/Transfer/INVENTORY.md) identifies where that proof needs additional arguments in IΣ₁.
 
-The seven current CFSG papers total **942 pages**. The first gives the arithmetic specification and finite replacements. Parts I–V give earlier classification arguments. The final paper treats the induction and the remaining cases.
+The eight current CFSG papers total **1,068 pages**. The first gives the arithmetic specification and finite replacements. Parts I–VI give direct arguments for particular cases. The last paper in the table gives the transfer argument for the full classification.
 
 | Paper | Pages | Verification, sources and research |
 | --- | ---: | --- |
@@ -20,9 +20,12 @@ The seven current CFSG papers total **942 pages**. The first gives the arithmeti
 | [III. Simple groups of 2-rank two](../../../releases/rank-two-v1.0.0/rank-two.pdf) | 114 | [R1–R3](../../../research/cfsg-transfer/RankTwo/CHECKS.md) · [TeX](../../../releases/rank-two-v1.0.0/rank-two.tex) · [Notes](../../../research/cfsg-transfer/RankTwo/RESEARCH.md) |
 | [IV. Wreathed and semidihedral groups](../../../releases/low-rank-v1.0.0/low-rank.pdf) | 167 | [L1–L4](../../../research/cfsg-transfer/FinalRank/CHECKS.md) · [TeX](../../../releases/low-rank-v1.0.0/low-rank.tex) · [Notes](../../../research/cfsg-transfer/FinalRank/RESEARCH.md) |
 | [V. Double covers in involution centralizers](../../../releases/double-covers-v1.0.0/double-covers.pdf) | 104 | [D1–D3](../../../research/cfsg-transfer/Double/CHECKS.md) · [TeX](../../../releases/double-covers-v1.0.0/double-covers.tex) · [Notes](../../../research/cfsg-transfer/Double/RESEARCH.md) |
+| [VI. Abelian Sylow 2-subgroups](../../../releases/abelian-sylow-v1.0.0/abelian-sylow.pdf) | 126 | [A1 and A2](../../../research/cfsg-abelian/EDITION.md) · [TeX](../../../releases/abelian-sylow-v1.0.0/abelian-sylow.tex) · [Notes](../../../research/cfsg-abelian/RESEARCH.md) |
 | [Classification of finite simple groups](../../../releases/cfsg-transfer-v1.0.0/transfer.pdf) | 174 | [CFSG](../../../research/cfsg-transfer/Work/Transfer/EDITION.md) · [TeX](../../../releases/cfsg-transfer-v1.0.0/transfer.tex) · [Notes](../../../research/cfsg-transfer/Work/Transfer/RESEARCH.md) |
 
-The [Part VI draft](../../../research/cfsg-transfer/Abelian/abelian-sylow.pdf) on abelian Sylow 2-subgroups adds 126 pages. Thus the numbered series alone runs to **690 pages for Parts I–V**, or **816 with the Part VI draft**. The [ten technical supplements](../../../research/cfsg-transfer/Work/README.md) add 464, including the [binary argument](../../../research/cfsg-transfer/Work/Papers/binary.pdf). This gives **1,532 manuscript pages** across the working collection, with some overlap of arguments. The count excludes the [superseded 46-page audit](../../../releases/cfsg-audit-v1.0.0/cfsg.pdf), historical drafts of the same articles and duplicate PDFs. The [first audit](../../../research/cfsg-isigma1/RESEARCH.md) and [MM0 work](../../../research/cfsg-mm0/RESEARCH.md) have their own scopes.
+[Part VI](../../../releases/abelian-sylow-v1.0.0/abelian-sylow.pdf#page=7) uses Parts I–V and proves both recognition theorems without any classification hypothesis on proper sections. Compare the [sixteen-chapter reading](../../../research/cfsg-abelian/history/README.md) and the [earlier full draft](../../../research/cfsg-transfer/Abelian/README.md) with the [closing review](../../../research/cfsg-abelian/REVIEW.md).
+
+The numbered series I–VI runs to **816 pages**. The [ten technical supplements](../../../research/cfsg-transfer/Work/README.md) add 464, including the [binary argument](../../../research/cfsg-transfer/Work/Papers/binary.pdf). This gives **1,532 manuscript pages** across the working collection, with some overlap of arguments. The count excludes the [superseded 46-page audit](../../../releases/cfsg-audit-v1.0.0/cfsg.pdf), historical drafts of the same articles and duplicate PDFs. The [first audit](../../../research/cfsg-isigma1/RESEARCH.md) and [MM0 work](../../../research/cfsg-mm0/RESEARCH.md) have their own scopes.
 
 ## Graph isomorphism
 

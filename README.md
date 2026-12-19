@@ -4,34 +4,29 @@ Which finite statements can be proved in first-order Peano arithmetic, uniformly
 
 [**All papers and proof systems**](STRENGTH.md) · [PDFs, TeX and theorem locations](verification/papers.md) · [Research notes](RESEARCH.md) · [Verification and limitations](verification/public/README.md) · [Open questions and corrections](verification/public/gaps.md)
 
-**Public edition · 19 December 2026.** The collection contains [103 current papers](verification/papers.md) (5,639 pages), four earlier editions for comparison and [3,970 research notes and guides](verification/origins.md). Cite the paper and the tag `public-v1.41.0`.
+**Public edition · 19 December 2026.** The collection contains [104 current papers](verification/papers.md) (5,765 pages), four earlier editions for comparison and [4,021 research notes and guides](verification/origins.md). Cite the paper and the tag `public-v1.42.0`.
 
 **Status.** These are proposed informal proofs developed and checked by a model author team. The [Protocol A records](verification/README.md) identify the claims, arguments and computations reviewed at each edition. The proofs have no independent referee report or machine-checked derivation. Some papers prove implications with explicit hypotheses. Earlier working notes include failed arguments.
 
 ## Start with the arithmetic system
 
+**PA is strictly stronger than IΣ₁.** For the same theorem, provability in IΣ₁ is the stronger claim. Where there are papers in both systems, this table links to the IΣ₁ proof. The [comparison below](#proof-comparison) also lists the PA papers.
+
 | System | What the claim means | Where to start |
 | --- | --- | --- |
-| **PA** | The induction axioms cover every first-order formula of arithmetic. | [Odd zeta values and π](releases/v1.28.0/oddzeta.pdf) · [PL Poincaré](releases/v1.29.0/pl-spheres.pdf) ([except dimension 4](releases/v1.27.0/pl4.pdf)) · [Artin holomorphy](releases/v1.26.0/artin.pdf) · [Fermat’s Last Theorem (FLT)](releases/v1.26.0/flt.pdf) · [Polynomial density Hales–Jewett](releases/v1.39.0/density.pdf) · [Prime gaps at most 156](releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) · [Rational abc](releases/v1.28.0/abc4.pdf) · [Arithmetic guide](verification/guide.md) |
-| **IΣ₁** | Induction is limited to Σ₁ formulas. | [Classification of finite simple groups](releases/cfsg-transfer-v1.0.0/transfer.pdf) · [Graph isomorphism](releases/graph-isomorphism-v1.0.0/graph.pdf) · [Number theory and PL Poincaré](verification/public/transfer/README.md#number-theory-and-topology) · [All 19 papers](STRENGTH.md#restricted-induction) |
+| **IΣ₁** | Induction is limited to Σ₁ formulas. | [Odd zeta values and π](releases/odd-zeta-isigma1-v1.0.0/odd-zeta.pdf#page=2) · [PL Poincaré (except dimension 4)](releases/pl-four-isigma1-v1.0.0/pl-four.pdf#page=85) · [Fermat’s Last Theorem (FLT)](releases/flt-isigma1-v1.0.0/flt.pdf) · [Prime gaps at most 156](releases/gaps156-isigma1-v1.0.0/prime-gaps.pdf#page=2) · [Truncated Vojta inequality](releases/vojta-isigma1-v1.0.0/vojta.pdf#page=2) · [Classification of finite simple groups](releases/cfsg-transfer-v1.0.0/transfer.pdf#page=173) · [Graph isomorphism](releases/graph-isomorphism-v1.0.0/graph.pdf) · [All 20 papers](STRENGTH.md#restricted-induction) |
+| **PA** | Induction applies to every first-order formula of arithmetic. | [Artin holomorphy](releases/v1.26.0/artin.pdf) · [Polynomial density Hales–Jewett](releases/v1.39.0/density.pdf) · [Rational abc (uniform in N)](releases/v1.28.0/abc4.pdf) · [Arithmetic guide](verification/guide.md) |
 | **ACA₀** | Arithmetical comprehension permits sets of integers. A first-order conclusion transfers to PA when the [conservation argument](verification/conservation.md) applies. Claims about arbitrary sets or processes need their own statement. | [Finite Fourier transfer in all dimensions](releases/v1.18.0/hopf.pdf#page=16) · [Directional projections](releases/v1.39.0/density.pdf#page=545) |
 | **Elementary arithmetic and other results** | Some numerical estimates need less induction. Other papers give constructions, comparisons or counterexamples without claiming a new proof-strength bound. | [Sharp binary counts](releases/v1.34.0/pairs.pdf) · [Polynomial phase tests](releases/v1.35.0/scales.pdf) · [Graph constructions](PAPERS.md#hadwigernelson) |
-
-## Finite simple groups and graph isomorphism
-
-[The classification paper](releases/cfsg-transfer-v1.0.0/transfer.pdf) follows the existing proof and supplies the arguments needed to carry it out with Σ₁ induction. Theorem 36.1 gives an isomorphism from each finite simple multiplication table to a model in the catalogue. The [reading guide](verification/public/transfer/README.md#finite-groups) links the seven current papers (942 pages), the supporting drafts and [the 576 source applications](research/cfsg-transfer/Work/Transfer/APPLICATIONS.md).
-
-[Graph isomorphism](releases/graph-isomorphism-v1.0.0/graph.pdf) uses that classification to prove an $n^{O(\log n)}$ time bound in IΣ₁. For isomorphic graphs the algorithm returns an isomorphism and generators of the automorphism group of the first graph.
 
 <a id="proof-comparison"></a>
 
 ## PA and IΣ₁ side by side
 
-**PA is strictly stronger than IΣ₁.** For a given theorem, provability in IΣ₁ is therefore the stronger claim.
-
 | Result | IΣ₁ proof | Separate PA papers |
 | --- | --- | --- |
 | Fermat’s Last Theorem | [All exponents](releases/flt-isigma1-v1.0.0/flt.pdf) | [FLT](releases/v1.26.0/flt.pdf) |
+| Rational abc | [The exponent 3/2, Theorem 1.2](releases/flt-isigma1-v1.0.0/flt.pdf#page=1) | [The full family of exponents N/(N−1)](releases/v1.28.0/abc4.pdf) |
 | Algebraic independence of the odd zeta values and π | [Uniform nonvanishing](releases/odd-zeta-isigma1-v1.0.0/odd-zeta.pdf) | [Odd zeta values](releases/v1.28.0/oddzeta.pdf) |
 | Consecutive prime gaps at most 156 | [Theorem 1.1](releases/gaps156-isigma1-v1.0.0/prime-gaps.pdf) | [Theorem 1.5](releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) |
 | Truncated Vojta inequality | [Uniform search](releases/vojta-isigma1-v1.0.0/vojta.pdf) | [Vojta inequality](releases/vojta-v1.0.0/vojta.pdf) |
@@ -41,7 +36,7 @@ Which finite statements can be proved in first-order Peano arithmetic, uniformly
 | Primitive Recursive Schanuel (finite precision) | [Schanuel, Theorem 1.1](releases/v1.28.0/schanuel-isigma1.pdf) | [Schanuel](releases/v1.28.0/schanuel.pdf) · [Maxwell correction](releases/v1.28.0/maxwell-pa.pdf) |
 | Ternary Goldbach | [Goldbach, Corollary 1.2](releases/v1.28.0/goldbach-isigma1.pdf) using [ERH, Theorem 1.1](releases/v1.28.0/erh-isigma1.pdf) | — |
 
-The [four PL papers](research/isigma-transfers/pl/RESEARCH.md) use the same finite tests for the input certificates and for sequences of bistellar moves. The [edition guide](verification/public/transfer/README.md) gives the scope, research notes and checks for all ten new IΣ₁ papers.
+The [four PL papers](research/isigma-transfers/pl/RESEARCH.md) use the same finite tests for the input certificates and for sequences of bistellar moves. The [edition guide](verification/public/transfer/README.md) gives the scope, notes and checks for the ten papers published in 1.41. [Part VI](research/cfsg-abelian/README.md) has its own review record.
 
 ## OpenAI’s October 6, 2026 release
 
@@ -59,7 +54,7 @@ We selected six results from [OpenAI’s release](https://openai.com/index/shari
 ## Reading paths
 
 * **Polynomial density Hales–Jewett.** The [complete manuscript](releases/v1.39.0/density.pdf) treats all finite degrees. [§85](releases/v1.39.0/density.pdf#page=408) deduces polynomial Szemerédi recurrence with a time bound independent of the group and the coefficients. [Theorem 86.1](releases/v1.39.0/density.pdf#page=411) bounds the binary square dimension by a regressive Ramsey number of arity 514. [Appendix I](releases/v1.39.0/density.pdf#page=545) treats the separate two-jump question. See the [proof review](verification/density.md) and [sharp counting papers](verification/phase-tests.md).
-* **Arithmetic.** The [prime-gap paper](releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) uses 256 frequencies in Theorem 1.5. The smaller 192-frequency comparison remains conditional. The [abc paper](releases/v1.28.0/abc4.pdf) uses four exponentiations. The [three-exponential target](research/abc-three/followup/README.md) remains open.
+* **Arithmetic.** The [IΣ₁ proof of the gap bound 156](releases/gaps156-isigma1-v1.0.0/prime-gaps.pdf#page=2) and the [PA proof](releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) use 256 frequencies. The smaller 192-frequency comparison remains conditional. The [abc paper](releases/v1.28.0/abc4.pdf) uses four exponentiations. The [three-exponential target](research/abc-three/followup/README.md) remains open.
 * **Topology.** The [Smith–Toda paper](releases/v1.0.0/308.pdf) and its [subsequent checks](verification/public/smith-toda.md) concern compatible representatives and detection, uniformly in height. The [Hurewicz paper](releases/v1.0.0/316.pdf) concerns the image classification. It does not settle a separate Kervaire nonexistence cutoff. See also [chromatic fixed points](releases/v1.0.0/314.pdf) and [PL spheres](releases/v1.29.0/pl-spheres.pdf).
 * **Unit-distance graphs.** The [paper](releases/v1.40.0/double.pdf) gives a six-chromatic graph in the plane with fewer than $2^{2^{2^{92}}}$ vertices, building on [Benjamin Przybocki's work](verification/public/rotations.md). For every $d\ge16$, [Corollary 18](releases/v1.40.0/double.pdf#page=23) gives a rational graph with more than $2^{d-9}$ colours on fewer than $2^{2^{7d^2}}$ vertices. [Table 1](releases/v1.40.0/double.pdf#page=30) gives separate bounds in dimensions 5 through 24. See the [graph generator and checks](research/hn-exponential/README.md).
 

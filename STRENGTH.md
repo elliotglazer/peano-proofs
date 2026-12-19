@@ -6,20 +6,21 @@ The classification follows the **stated conclusion** of each paper. It does not 
 
 | Main claim or role | Current papers | Meaning |
 | --- | ---: | --- |
-| [IΣ₁](#restricted-induction) | 19 | Induction for Σ₁ formulas suffices for the stated arithmetic assertions in number theory, finite groups, graph isomorphism and PL topology. |
+| [IΣ₁](#restricted-induction) | 20 | Induction for Σ₁ formulas suffices for the stated arithmetic assertions in number theory, finite groups, graph isomorphism and PL topology. |
 | [PA](#peano-arithmetic) | 37 | A uniform first-order argument or an explicit first-order consequence. Some statements concern the verification of a certificate supplied as input. |
 | [Supporting arguments for PA](#supporting-arguments) | 4 | A construction, reduction or correction used in a PA paper. |
 | [ACA₀](#arithmetical-comprehension) | 25 | An argument about sets and numbers. The row specifies the finite conclusion or extra hypothesis where applicable. |
 | [Other results](#other-results) | 18 | Ordinary mathematical arguments, including comparisons, counterexamples and conditional statements. |
 
-**103 current papers, 5,639 pages.** The [four earlier editions](#earlier-editions) are listed separately. The identification of a claim with an arithmetic sentence, and the use of a conservation theorem, are mathematical steps. See the [arithmetic guide](verification/guide.md), [conservation argument](verification/conservation.md) and [induction comparison](verification/induction.md).
+**104 current papers, 5,765 pages.** The [four earlier editions](#earlier-editions) are listed separately. The identification of a claim with an arithmetic sentence, and the use of a conservation theorem, are mathematical steps. See the [arithmetic guide](verification/guide.md), [conservation argument](verification/conservation.md) and [induction comparison](verification/induction.md).
 
-**PA is strictly stronger than IΣ₁.** A proof in IΣ₁ also works in PA. The [comparison table](README.md) links corresponding papers in the two systems. The Schanuel result concerns finite precision.
+**PA is strictly stronger than IΣ₁.** A proof in IΣ₁ also works in PA. The [comparison table](README.md#proof-comparison) links corresponding papers in the two systems. The Schanuel result concerns finite precision.
 
 ## Restricted induction
 
 | Paper and verification record | Statement and setting | Scope |
 | --- | --- | --- |
+| [Finite simple groups with abelian Sylow $2$-subgroups in $I\Sigma_1$](releases/abelian-sylow-v1.0.0/abelian-sylow.pdf) · [TeX](releases/abelian-sylow-v1.0.0/abelian-sylow.tex) · [CFSG-VI](research/cfsg-abelian/EDITION.md) | **Proposed proof** · Part VI of the classification in arithmetic. Uses the arguments in Parts I–V. Thms 1.1, 1.2 and 31.1 | Every finite nonabelian simple group with abelian Sylow 2-subgroups admits a catalogue witness. One nonsoluble involution centralizer with a Sylow group elementary abelian of order eight suffices to recognize the first Janko group or a small Ree group. |
 | [The classification of finite simple groups with $\Sigma_1$ induction](releases/cfsg-transfer-v1.0.0/transfer.pdf) · [TeX](releases/cfsg-transfer-v1.0.0/transfer.tex) · [CFSG](research/cfsg-transfer/Work/Transfer/EDITION.md) | **Proposed proof** · Uniform transfer of the finite group arguments in the AxiomMath proof. Thm 36.1 | Every nontrivial finite simple group table admits an isomorphism to an indexed model. For a sporadic presentation the witness includes word derivations for the generator transitions. |
 | [Graph isomorphism with $\Sigma_1$ induction](releases/graph-isomorphism-v1.0.0/graph.pdf) · [TeX](releases/graph-isomorphism-v1.0.0/graph.tex) · [G1–G5](research/graph-isomorphism/EDITION.md) | **Proposed proof** · Uses the classification paper, Thm 36.1. Thm 1.1 | One deterministic multitape machine decides isomorphism of two n-vertex simple graphs in n^{O(log n)} time. On success it returns an isomorphism and at most n⁴ generators of the first graph’s automorphism group. |
 | [Bistellar moves on three-dimensional homotopy spheres with $\Sigma_1$ induction](releases/pl-three-isigma1-v1.0.0/pl-three.pdf) · [TeX](releases/pl-three-isigma1-v1.0.0/pl-three.tex) · [B:transfer](research/isigma-transfers/pl/three-EDITION.md) | **Proposed proof** · WKL₀+BΣ₂. Primitive recursive choice of a move sequence. Thm 14.2 | Given a triangulated three-complex with the prescribed link, loop and integral homology certificates, produce bistellar moves to the boundary of the four-simplex. |

@@ -4,15 +4,15 @@ The original Schanuel review (R27) predates the discovery of a gap in §9.3, in 
 
 [Public edition](public/README.md) · [Scope](../PROJECT.md) · [Release register](releases.md) · [All papers](papers.md) · [Research handoff](../RESEARCH.md)
 
-The [103 current papers](papers.md#articles) include the twelve earlier arithmetic conclusions, a uniform finite transfer theorem and the extensions below. The proofs of PA derivability are mathematical arguments. **Protocol_A tracked author verification** applies to the specified statements. The [article index](papers.md), [integrated checks](integration.md) and [research notes](origins.md) identify their scope. There is no claim of independent peer review or a proof-assistant derivation.
+The [104 current papers](papers.md#articles) include the twelve earlier arithmetic conclusions, a uniform finite transfer theorem and the extensions below. The proofs of PA derivability are mathematical arguments. **Protocol_A tracked author verification** applies to the specified statements. The [article index](papers.md), [integrated checks](integration.md) and [research notes](origins.md) identify their scope. There is no claim of independent peer review or a proof-assistant derivation.
 
 ## Proofs with Σ₁ induction
 
-PA is strictly stronger than IΣ₁. Proving the same sentence in IΣ₁ therefore gives the stronger bound on the axioms required. See [the comparison by problem](../README.md#proof-comparison) and the [full list of 19 papers](../STRENGTH.md#restricted-induction). The [classification and graph isomorphism papers](public/transfer/README.md) use a common finite group catalogue. The [number theory and topology papers](public/transfer/README.md#number-theory-and-topology) specify their input conditions and witnesses separately.
+PA is strictly stronger than IΣ₁. Proving the same sentence in IΣ₁ therefore gives the stronger bound on the axioms required. See [the comparison by problem](../README.md#proof-comparison) and the [full list of 20 papers](../STRENGTH.md#restricted-induction). The [abelian Sylow classification](../releases/abelian-sylow-v1.0.0/abelian-sylow.pdf#page=7) supplies the catalogue answer directly for that class of simple tables. The [classification and graph isomorphism papers](public/transfer/README.md) use a common finite group catalogue. The [number theory and topology papers](public/transfer/README.md#number-theory-and-topology) specify their input conditions and witnesses separately.
 
 ## Current additions and corrections
 
-For all papers see the [classification by system](../STRENGTH.md). [Prime gaps](../releases/pg156-v1.0.0/prime-gaps-156-pa.pdf), Theorem 1.5, gives a proposed PA argument for 156. Its [arithmetic comparison](../research/prime-gaps-156/CHECKS.md) uses the 256-frequency estimate. The 192-frequency comparison remains conditional. See the latest [Smith–Toda checks](public/smith-toda.md).
+For all papers see the [classification by system](../STRENGTH.md). [Prime gaps, Theorem 1.1](../releases/gaps156-isigma1-v1.0.0/prime-gaps.pdf#page=2), gives the bound 156 in IΣ₁. The [PA paper](../releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) gives a separate argument in Theorem 1.5. Its [arithmetic comparison](../research/prime-gaps-156/CHECKS.md) uses the 256-frequency estimate. The 192-frequency comparison remains conditional. See the latest [Smith–Toda checks](public/smith-toda.md).
 
 | Topic | Uniform claim and its limits |
 | --- | --- |
