@@ -1,0 +1,5 @@
+# Independent review of T25 soluble signalizers
+
+On two finite tables $E,X$ let $E$ be elementary abelian of order $p^m$, $p$ any prime and $m\ge4$, acting by automorphisms on $X$. For each line $L$ of $E$ let $K_L\le C_X(L)$ be an $E$-invariant soluble $p'$-subgroup. Assume $C_{K_L}(J)\le K_J$ for all lines $J,L$. The target in $I\Sigma_1$ is that $X_0=\langle K_L\rangle$ is a soluble $p'$-group with $C_{X_0}(L)=K_L$. The action need not be faithful. No upper bound on Fitting height or the number of primes is assumed.
+
+The review tests the proposed [T25](../T25/) induction and the one-group input to [Completion G5](../T25/Completion.md). It includes an independent derivation with explicit constructions and an audit of the role of soluble ambient groups. It has no rank-three claim in general, no classification premise and no recognition conclusion. Part I is read at the project baseline a353e318d13a88a08780c78c7e65853d8389bec6. The statement concerns only mathematical working notes and leaves all releases untouched.

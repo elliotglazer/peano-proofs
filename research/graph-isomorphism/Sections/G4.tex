@@ -1,0 +1,493 @@
+\section{An integer bound for the recursion}\label{sec:g4}
+
+We give a discrete version of the running time argument of
+\cite[\S7]{HR}. Two changes simplify the proof in $\IS$.
+We charge domain losses at a rate fixed throughout a phase.
+We also estimate the hereditary symmetry measure by a second
+induction on group order, including almost simple groups in that
+induction. This avoids a separate entropy estimate for subset actions.
+
+\subsection{Parameters}
+
+For a rational $b>1$ write $u_b(x)$ for the largest $j$ with
+$b^j\le x$, for integers $x\ge1$. We write $u=u_2$, the function denoted by $\ell$ in \S\ref{sec:g2}. For $b=A/B>1$, the binomial inequality
+$b^{Bx}\ge1+x$ bounds the search after denominators are cleared.
+In particular $u_{4/3}(x)\le3L(x)$ and $u_{10/9}(x)\le7L(x)$, since
+$(4/3)^3>2$ and $(10/9)^7>2$. Rational powers in inequalities below
+have their integer comparison meanings. We take
+\[
+ \begin{gathered}
+ N_0=2^{128},\qquad \alpha=2/5,\quad\gamma=9/10,\quad
+ \theta=3/4,\quad\beta=9/10,\\
+ \kappa=64,\qquad q_0=2064,\qquad a=36000,\qquad b_0=2.
+ \end{gathered}
+\]
+The exponent multiplier in the integer enumeration test is $24953$.
+The bounded alternating cases fit since $2064!\le 2^{24768}$.
+These choices replace the nonconstructive base size and the use of
+a real logarithm to specify a fixed integer in
+\GIfile{Assembly/Params}{69--150}.
+
+\begin{lemma}\label{g4:base}
+For $N>N_0$ put $l=L(N)$, $z=\lfloor N^{2/5}\rfloor$ and
+$M=\lceil N^{9/10}\rceil$. Then
+\[
+ \begin{gathered}
+ z>2064,\quad \binom z3>N,\quad \binom z2>N^{3/5},\quad z\ge24l+5,\\
+ M<N,\qquad 20L(M)\le19l .
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+Put $b=\lfloor N^{1/5}\rfloor$. Then $b\ge 2^{25}$,
+$z\ge b^2$, $N<(b+1)^5\le32b^5$ and $l\le 6+5b$ by $b\le2^b$.
+Use $\binom z3\ge z^3/24>32b^5$ and
+$\binom z2\ge z^2/4>8b^3\ge (b+1)^3$.
+For $q^5>N^2$ the program takes the largest odd $k$ at most
+$\lfloor(q+1)/2\rfloor$ (\GIfile{Impl/RowLift}{286--318}).
+Since $2(12l+3)-1\le z<q$, this gives $k\ge12l+3>63$,
+$2k-1\le q$ and $2^k>f^{12}$ for $f\le N$.
+This verifies the threshold of \GIfile{Impl/RowThr}{27--41}.
+Finally $M\le N/2+1<N$ since $N>2^{128}$. We have
+$(M+2)^{10}\le2^{10}N^9$ and $2^{L(M)-1}<M+2$,
+so $10L(M)<9l+20$. Now $l>128$ suffices.
+\end{proof}
+
+\subsection{A bound for visible quotients}
+
+Let $H\le S_m$ on the ambient set and fix a point $v$.
+For an arbitrary action first pass to its permutation image.
+A chain can restrict
+to a subgroup at no charge. A marked step of weight $k\ge64$
+goes from the current group $U$ to the kernel $V$ of a surjection
+$\phi:U\to A_k$. The groups $U,V$ must have the same orbit on $v$,
+and the pointwise stabilizer of $Uv$ in $U$ must lie in $V$.
+Write $\sigma(H,v)$ for the largest sum of weights, as in
+\GIfile{MarkedChains}{12--34}. In degree $m$, erase identity
+restrictions. There are at most $m!$ steps and $k\le m$ at every
+mark, by the group orders. Thus we have a bounded maximum,
+invariant under transport and nonincreasing under restriction at $v$.
+A visible step decreases it by at least $k$.
+
+\begin{lemma}\label{g4:sigma}
+In degree $m\ge2$ we have $\sigma(H,v)\le 32u(m)-3$.
+In degree one it vanishes.
+\end{lemma}
+\begin{proof}
+Induct on $(m,|H|)$, in lexicographic order, over all groups on the
+given numbered set and all base points. At degree $m$ all the groups
+and chains being quantified over are bounded. We give the details of
+the splitting argument since arbitrary restrictions may intervene
+between marked steps.
+
+For $p=3$ or $5$ every mark contributes $v_p(k!/2)\ge k/6$
+to the valuation of the index. Hence even a chain of alternating
+quotients without the orbit conditions has weight at most
+$6v_p(|H|)$. In degree $r\ge1$ this gives at most $3(r-1)$,
+by $v_3(r!)\le(r-1)/2$ from the base-three expansion. We shall
+also use the following observation. If normal subgroups of a group
+$K$ all map onto the same nonabelian simple group under a given map,
+so does their intersection. For two subgroups their commutator
+already maps onto the perfect image. Iterate over the finite list.
+
+For intransitive $H$ pass to its image on $Hv$. Every mark still
+gives a mark there by the pointwise stabilizer condition. For a
+nontrivial block system of transitive $H$, project a chain both to
+the action on the blocks and to the action of the stabilizer of the
+block $B$ of $v$ on $B$. At a mark let $K$ be the kernel in $U$
+on the blocks meeting $Uv$. If $\phi(K)=1$, the mark descends to
+the block action. Otherwise $K$ maps onto $A_k$. In $K$ take
+the pointwise stabilizers of $Uv$ within each of these blocks.
+They are conjugate in $U$ and normal in $K$, and their intersection
+is killed. They must therefore all be killed. An element of
+$U_B$ fixing $Uv\cap B$ pointwise commutes modulo $\ker\phi$ with
+$K$, so is itself killed. Also $U_B$ maps onto $A_k$ and
+$V\cap U_B$ is transitive on $Uv\cap B$. This gives a mark
+on $B$. At every step the lower image in the chosen action is
+exactly the kernel of the induced epimorphism. The other action
+just restricts. Thus for $m=ab$ with $a,b\ge2$ the two induction
+bounds add, and $u(a)+u(b)\le u(m)$ suffices.
+See \GIfile{BlockChain}{91--172}.
+
+In a Cartesian action of degree $d^r$ with $d,r\ge2$ consider also
+the action of the tuple stabilizer on the $r$ positions. At a mark
+its domain $U_v$ maps onto $A_k$ since $U=VU_v$. Let $K$ be the
+kernel in $U$ on positions. If $\phi(K\cap U_v)=1$, count this
+quotient in the position action, without orbit conditions.
+Otherwise $\phi(K\cap U_v)=A_k$. For each $i$ let $U_i$ be the
+stabilizer of position $i$. In $K$ let $K_i$ fix the whole
+$U_i$-orbit of the letter $v_i$ in coordinate $i$, pointwise.
+The $K_i$ are normal in $K$. The intersection of all their
+$U$-conjugates fixes every tuple in $Uv$, as is seen by conjugating
+the tests for its individual coordinates back to $v$.
+Hence $\phi(K_i)=1$ for some $i$. Commuting with $K$ as above
+shows that $\phi|_{U_i}$ kills the pointwise stabilizer of this
+letter orbit. Moreover $K\cap U_v$ supplies every quotient value
+while fixing $v_i$, so $U_i\cap V$ has the same orbit there as
+$U_i$. We obtain a mark on that component. Following all $r$
+component images and the position image along the chain gives
+\[
+ \sigma(H,v)\le 3(r-1)+r(32u(d)-3)\le32u(d^r)-3 .
+\]
+No independence of the component images is necessary. Compare
+\GIfile{CartesianStep}{13--112} and
+\GIfile{CartesianHereditary}{14--86}.
+
+It remains to treat primitive $H$.
+An abelian minimal normal subgroup is regular elementary abelian,
+so $m=p^d$ and $H$ embeds in the affine linear group.
+Take $a\in\{3,5\}$ different from $p$, put
+$e=\operatorname{ord}_a(p)$ and $t=\lfloor d/e\rfloor$.
+The order formula for $\operatorname{GL}_d(p)$ gives
+\[
+ v_a(|H|)\le t\,v_a(p^e-1)+v_a(t!)\le 2u(m).
+\]
+Indeed the factors contributing are $p^{ej}-1$ for $1\le j\le t$.
+Raising a number congruent to $1$ modulo $a$ to the power $a$
+adds one to the valuation of its difference from $1$ by the
+binomial expansion. A power prime to $a$ preserves the valuation.
+For the last bound use $(p^e-1)^t\le p^d$ and $t\le d\le u(m)$.
+
+Otherwise let $S$ be the socle, a product of $r$ nonabelian simple
+factors. If $|S|\le m^2$, then $r\le u(m)$ since each factor has
+order at least four. Split the chain by intersection with $S$ and
+projection modulo $S$. At each mark the intersection maps either
+onto the simple quotient or trivially, so the mark is counted in
+one of the two chains, ignoring orbit conditions. The first has
+weight at most $6v_3(|S|)\le18u(m)$, since
+$v_3(|S|)\le u(m^2)\le 2u(m)+1$. In the second the kernel of
+the action on the $r$ factors is soluble by
+Lemma~\ref{g1:socle} and Proposition~\ref{g1:schreier}. Thus each
+mark passes to the position action and their sum is at most
+$3(r-1)$. Together these estimates suffice.
+
+Two distinct minimal normal subgroups centralize each other and
+are transitive, hence regular and each the full centralizer of the
+other in the symmetric group. In this case $|S|=m^2$.
+With just one minimal normal subgroup, if $S$ is simple then no
+mark starts at $H$. A transitive kernel would be nontrivial, hence
+contain $S$, whereas $H/S$ is soluble. Any positive chain therefore
+starts with a proper restriction, where the second induction applies
+(\GIfile{HbudAlmostSimple}{81--147}).
+
+Finally suppose the unique minimal normal subgroup is $S=T^r$,
+$r\ge2$. It is transitive and $H=SH_v$, so $H_v$ permutes its
+factors transitively. If the projections of $S_v$ are proper, their
+product $D$ is normalized by $H_v$ and $D H_v$ is proper in $H$
+since its intersection with $S$ is $D$. Maximality forces $D=S_v$.
+The cosets of $S_v$ give exactly the Cartesian action already
+treated. If all projections are full, $S_v$ is a product of diagonal
+subgroups on disjoint sets of factors. This follows by appending
+one factor at a time. The kernel of deletion of the last factor
+is either full there or trivial, in which latter case the graph map
+onto $T$ factors through one simple factor of the preceding product,
+since the factor images commute and are normal.
+A singleton set would put an entire factor in $S_v$, hence in the
+kernel on all points since $S$ is transitive. Thus $|S_v|^2\le |S|$
+and $|S|\le m^2$. This completes the induction, specializing
+\GIfile{PrimitiveExhaustion}{50--123} directly by socle type.
+\end{proof}
+
+\subsection{An integer measure for each call}
+
+In a phase on $N$ points let $s$ be the number of active points,
+$h\in\{0,1,2\}$ the row counter and $\sigma$ the largest point
+budget on the active set, or zero if it is empty. For the stored
+intervals with ratios $d_i$ and caps $c_i$, put
+\[
+ \rho=\sum_{d_i>1}(2u(d_i)-1),\qquad
+ Q=\sum_{d_i>1}u(d_i)u_{10/9}(\max(c_i,2)).
+\]
+The second definition replaces the real cap moment. We use the
+splits of \S\ref{sec:g3}, in particular \ref{g3:split}, on the
+runs actually produced by the program. The bare real inequalities
+in \GIfile{Algorithm/Dispatch}{258--287} do not by themselves
+assert the corresponding integer inequalities. For example, consider only
+the numerical data $(d,c)$ with one common origin. Replace
+$((8,2),(9,8))$ by $((8,4),(9,4))$. The second old interval
+dominates each new one, $\rho$ is unchanged and the cap sum
+falls. The real moment decreases since $8\cdot9^3>8^2\cdot9^2$.
+But $u_{10/9}$ takes the values $6,13,19$ at $2,4,8$,
+so $Q$ rises from $75$ to $78$. The actual splits prevent this.
+
+For a family replacing an old interval of ratio $d$,
+$\prod_j d'_j\le d$ gives $\sum_j u(d'_j)\le u(d)$.
+All new caps are bounded by the old cap. Thus $\rho,Q$ cannot
+increase, and $r\ge2$ nontrivial descendants save at least $r-1$
+in $\rho$. If $\rho$ does not fall, each old interval has at most
+one nontrivial descendant and the cap sum cannot grow after trivial
+intervals are dropped. The product step has
+$d=\binom mk^r$ with $r$ nontrivial factors
+(\GIfile{Algorithm/Dispatch}{573--605}). A continuation at
+$q>2064$ replaces one cap $c$ with $q\le c\le d$ by at most
+$\lfloor 9q/10\rfloor$ (\GIfile{Algorithm/Aggregation}{82--99}
+and \GIfile{Algorithm/Aggregation}{674--707}).
+Even after taking the maximum with two,
+this divides the argument of $u_{10/9}$ by at least $10/9$.
+The loss in $Q$ is therefore at least $u(q)$.
+
+\begin{lemma}\label{g4:terminate}
+Every recursive call on a generated input decreases a bounded
+integer rank depending on the initial size.
+\end{lemma}
+\begin{proof}
+Write $a=s$ on \textsc{Solve} and $a=N$ otherwise, and use
+the tuple from \GIfile{Algorithm/Existence}{277--305},
+\[
+ (a,\, [\textsc{Solve}],\,s,\, [\text{transitive}],\,
+       \sigma,\,\rho,\,3[\text{floor}]+h,\,\textstyle\sum_i c_i,\,
+       [\text{not }\textsc{GiantStep}]).
+\]
+A fresh phase lowers the second entry. Returning to \textsc{Solve}
+at threshold or on a fresh query lowers the first, by
+Lemma~\ref{g4:base} and the bounds $N^{3/5},N^{4/5}$ on the two
+kinds of fresh query. Orbit calls shrink the domain. Floor reset
+clears the flag. Enumeration gives an intransitive kernel and
+product refinement lowers $\rho$. Normalization either loses
+transitivity or, if all preceding entries tie, passes to
+\textsc{GiantStep} with a smaller last entry. It retains the flag
+and counter. The column step decreases $h$ with the flag unchanged,
+by the actual state in \GIfile{Impl/ColBrSpec}{296--305}.
+An inherited test at equal size that remains transitive must incur
+the visible loss in $\sigma$. A continuation keeps the flag and
+counter and lowers the cap sum. In these comparisons the preceding
+entries never increase, by subgroup restriction and the split
+bounds. Compare \GIfile{Algorithm/Existence}{458--736}.
+
+For initial size $p$, all phase sizes are at most $p$. The canonical
+input bounds in Lemma~\ref{g3:keys} and \S\ref{sec:g5}
+give at most $p$ intervals of ratios
+and caps at most $p$. On \textsc{Solve} the tuple can end at its
+second entry, with all later entries zero, as this procedure only
+enters a phase or returns. Hence base $100(p+2)^3$ suffices for
+positional coding of the tuple, by Lemma~\ref{g4:sigma}. This is
+the bounded rank used in \ref{g5:cost}.
+\end{proof}
+
+\subsection{Local work}
+
+Use the work convention of \GIfile{Impl/Skeleton}{155--187}.
+The work $w$ at a node is its own case, selection and overhead,
+including the setup of every immediate \textsc{Solve} child.
+A \textsc{Solve} node itself has weight zero. The outermost setup
+is charged separately. Replace each quasipolynomial majorant in the
+specifications by a suitable $E_j$ with fixed integer $j$.
+Indeed $E_iE_j=E_{i+j}$, $E_i+E_j\le E_{i+j+1}$ and
+$K(N+2)^D\le E_{L(K)+D}(N)$. Thus fixed polynomials in a fixed
+number of these bounds have the same form.
+
+\begin{lemma}\label{g4:work}
+There is an integer $e$, independent of the phase and input,
+such that $w\le E_e(N)$ on every generated node in a phase.
+\end{lemma}
+\begin{proof}
+We verify the sizes entering the program bounds of
+\S\ref{sec:g5}. Canonical states on at most $N$ positions have
+weight at most $10^4(N+2)^6$. The selectors, overhead and answer
+bounds are polynomial. For row and aggregation calls there are
+at most $2(N+2)^{36000}$ children, and the state weight used to
+charge each \textsc{Solve} child is at most $10^4(N+2)^6$
+(\GIfile{Assembly/ReqChildren}{210--283}). This includes states
+on the row or pair domain. The threshold child needs only its
+current state. Dispatcher children need no such charge.
+Hence the sum of setup costs $K_0(\text{state weight}+1)^{d_0}$
+is polynomial with fixed coefficients, as in
+\GIfile{Impl/Weights}{677--751}.
+
+The general dispatcher in \GIfile{Assembly/GenReq}{74--107}
+uses a fixed polynomial in the encoding bounds and
+\[
+ (N+2)^{72000u(N+2)}\le E_{72000}(N).
+\]
+Indeed we retain the integer test
+$|\pi(G)|\le d^{24953u(d)}$ at enumeration, where $\pi(G)$
+is the permutation image on the $d$ blocks. The other
+enumeration exit in \GIfile{Impl/GenCase}{179--223} is excluded
+by \ref{g2:dispatch}. For a product $r!\le r^r$ with $2^r\le d$
+suffices. The column and aggregation routines have polynomial
+local work. It remains to check the terminal row calculation.
+
+Put $m$ for the number of positions in one row and $q$ for the
+number of rows, so $m q=s\le N$ and $m,q\ge1$. For $U\lhd H$
+on $m$ letters, $U$ transitive, write $b(H/U)$ for the product
+of the orders of the nonabelian composition factors. By
+\ref{g3:quotients} it is at most $B=m^{u(m)}\le E_1(N)$.
+By Proposition~\ref{g1:radical} the socle order used above the
+radical is at most $B$, and the subgroup $R'$ returned by
+the supplement construction has $[H:R']\le B^2$.
+These two estimates have different uses.
+The nonabelian chief factors already have order at most $B$.
+Thus $B$ serves in \GIfile{Impl/TermRadLoop}{248--255}
+in place of the real-power bound of \GIfile{Impl/TermRadMath}{289--291}.
+In constructing the chain, the two auxiliary indices are bounded
+by $mB$ and $\max(24!,mB)mB$ by \ref{g2:quotient}
+and \GIfile{Impl/TermChainStep}{1141--1161}.
+Thus the polynomial bound for the chain in
+\GIfile{Impl/TermChain}{883--973} accepts the integer $B$.
+The socle preimage calculation uses an index at most $B$ and
+the supplement uses a list of that many representatives at most.
+Their polynomial bounds are \GIfile{Impl/SocPre}{485--501}
+and \GIfile{Impl/OutbSupp}{538--555}. The full calculation
+\GIfile{Impl/OutbRad}{451--584} consequently costs a fixed
+polynomial in the input weight plus $B$. Finally the representatives
+for the terminal split number at most $B^2$ and are obtained in
+time polynomial in this index and the input bound
+(\GIfile{Impl/TermRepsCost}{57--116}).
+
+For one representative the soluble transport recursion uses the
+least $j$ with $3^j\ge m^5$ (\GIfile{Impl/TermCosetFirst}{142--163}).
+It suffices by \ref{g3:quotients}, applied to a soluble supplement,
+and $j\le5l$ for $l=L(N)$, since $m^5\le2^{5l}\le3^{5l}$. Also $j\le m^2+5$ by
+\GIfile{Impl/TermCosetRes}{99--114}. At every level the two lists
+have length at most $q$, each subgroup has at most $m^2$ generators
+in its description and the tags are below $2q$. The recursive
+bound of \GIfile{Impl/TermRecSpec}{37--67} is
+\[
+  \big(5(q+1)^3+1\big)^j K(m+q+2)^D
+     \le E_{30}(N)\,K(m+q+2)^D ,
+\]
+since $5(q+1)^3+1\le 2^{6l}$. It follows by adding one local
+polynomial and at most $5(q+1)^3$ copies of the preceding bound
+at each level, with the same $K,D$. This gives the integer
+counterpart of \GIfile{Impl/TermRecCost}{94--105}.
+For coset input $a$ use $X=100(\operatorname{wt}(a)+B^2+1)$ in
+\GIfile{Impl/TermCosetTop}{193--226}. The remaining polynomial
+is evaluated at this $X$, with
+$X+1\le10^9(N+2)^8+100 B^2$ by the weight calculation in
+\GIfile{Impl/TermCosetCost}{323--346}.
+There are at most $B^2$ such calls. Their answers are combined
+by a fixed polynomial in $10^6(B^2+1)\cdot4\cdot10^6(N+2)^8$
+(\GIfile{Impl/TermSplit}{208--233} and
+\GIfile{Impl/TermSplit}{552--579}). This proves the required
+uniform bound for the terminal case and hence the lemma.
+\end{proof}
+
+\subsection{Counting the calls in one phase}
+
+Regard the recursive execution as a tree of occurrences, so calls
+with identical data are counted separately. Stop at fresh calls
+and at threshold. For each inherited branch process the orbit
+chain into a forest as in \GIfile{Algorithm/PhaseTree}{196--239}.
+The first orbit and all subsequent domains are disjoint, since the
+residual computation uses a subgroup on the remaining set.
+Remove the floor reset, which leads directly to a transitive
+call with the floor cleared. A threshold call may be represented
+by one leaf for each of its orbits. Thus within one branch the
+positive sizes of the resulting vertices sum to at most the
+parent size. Apply the same operation at the root of the phase.
+
+For a transitive normalization, include the at most two ensuing
+giant steps in the same vertex. The three possible classes of
+an aggregation are the small-orbit queries, the visible queries
+and the continuations. Classify an inherited query after the
+orbit expansion, according to the size of each resulting orbit.
+One query can supply one branch in each of the first two classes.
+For a vertex larger than $3s/4$ the original query orbit containing
+it was also larger than $3s/4$, so the visible loss applies.
+The point budget is constant along each orbit by conjugation.
+This justifies the use of the whole decrease at that vertex
+(\GIfile{Algorithm/PhaseTree}{928--959}). Intransitive
+normalization uses only the small-orbit class since a normal
+subgroup of a transitive group has equal orbit sizes.
+
+Put $l=L(N)$. For a vertex of positive size $s$ define
+\[
+ P=l\big(u_{4/3}(s)+\rho+\sigma\big)+Q,\qquad
+ \Psi=100000 P+8h,\qquad W=s\,2^\Psi.
+\]
+
+\begin{lemma}\label{g4:mass}
+The sum of the weights $W$ of the direct forest children of a
+vertex is at most half its weight. The total number of vertices
+so counted in a phase is at most $E_{4400017}(N)$.
+\end{lemma}
+\begin{proof}
+There are at most eight classes, since each of the at most two
+giant steps gives at most three and a dispatcher reduction
+needs only one. For each class the table gives a branch bound
+and a lower bound on the loss of $P$ at every child.
+\[
+\begin{array}{lcc}
+ \toprule
+ \text{Class}&\text{Branches at most}&P-P' \text{ at least}\\
+ \midrule
+ s'\le3s/4 & N^{36000} & l\\
+ \text{visible quotient}&N^{36000}&64l\\
+ \text{product of } r\ge2\text{ factors}&2^r r!&(r-1)l\\
+ \text{enumeration of degree }d\ge2&d^{24953u(d)}&u(d)l\\
+ \text{continuation on }q\text{ labels}&q^{36000}&u(q)\\
+ \text{column step}&2&0\\
+ \bottomrule
+\end{array}
+\]
+The bounds use \ref{g3:fanout}, the preceding split estimates and
+the two dispatcher indices. In enumeration $ds'\le s$ implies
+$u_{4/3}(s)-u_{4/3}(s')\ge u(d)$. Every inherited subgroup
+and restriction preserves or decreases the other resources,
+except for a possible increase of $h$ by at most two.
+In a column step the group and domain persist, the columns are
+proper, and the next call has $h'\le h-1$ with no intervening
+reset. The normalization that precedes a giant step preserves $h$.
+See \GIfile{Algorithm/PhaseTree}{817--880} and
+\GIfile{Algorithm/PhaseTree}{1164--1243}.
+
+For the first five rows let $j$ denote the last column.
+Each branch bound is at most $2^{72000j}$. Indeed
+$2^r r!\le2^{r(l+1)}$, $d\le N$ and $q<2^{u(q)+1}\le2^{2u(q)}$.
+The loss in $\Psi$ is at least $100000j-16\ge72000j+4$.
+For the last row a loss of eight suffices. Thus the sum of
+$W$ over one class is at most $W_{\rm parent}/16$, by
+disjointness within each branch.
+
+Initially the ratios have product at most $N$, the caps equal
+the ratios and $h=2$ (\GIfile{Paper/RootBounds}{137--183}).
+Thus $\rho\le2l$, $Q\le7l^2$ and $\sigma\le32l$ by
+Lemma~\ref{g4:sigma}. With $u_{4/3}(N)\le3l$ we obtain
+$P\le44l^2$. Initial orbit expansion does not increase any of
+these bounds, and the initial sizes sum to at most $N$.
+The sum of the initial weights is at most
+$N2^{4400000l^2+16}\le E_{4400017}(N)$.
+Since $W$ is a positive integer at each vertex, the sum of
+its children's weights is at most $W-1$. Finite induction from
+the leaves bounds the number of vertices by the initial sum.
+\end{proof}
+
+\begin{proposition}\label{g4:total}
+For a fixed integer $c$ the sum of the work $w$ in a generated
+\textsc{Solve} run on a domain of size $p$ is at most $E_c(p)$.
+In particular the total for the graph call is at most $E_{4c}(n)$.
+\end{proposition}
+\begin{proof}
+First count the original nodes hidden by the forest convention.
+Within a branch at most $N$ orbit decisions remove nonempty orbits.
+Each such first orbit is transitive, and at most one floor reset
+is suppressed before a transitive dispatcher. Threshold nodes
+are counted once in the original run, including a possible
+empty-domain call with no representative. Consequently
+$4(N+1)$ is enough for the hidden nodes of one branch, also
+at the initial expansion. Per retained vertex the number of
+branches is at most $8E_{72000}(N)$ by the table. Indeed
+$d,q\le N$ and $r\le l$ since $2^r\le d$, so
+$2^r r!\le2^{l(l+1)}$ and $d^{24953u(d)}\le E_{24953}(N)$.
+The merged
+giant steps contribute at most two additional local costs and
+at most $2N^{36000}$ fresh script calls. Every threshold node
+gives just one fresh call. Empty queries may be counted with
+their parent. Thus by Lemmas~\ref{g4:work} and~\ref{g4:mass}
+a single fixed $b$ bounds both the work in the phase and the
+number of fresh calls by $E_b(N)$.
+
+Every fresh call has active size at most $M$ from
+Lemma~\ref{g4:base}. Fix $c=16(b+1)$. The direct case $N\le N_0$
+has zero work by convention, with the cost of the bounded search
+included in the \textsc{Solve} setup. For $N>N_0$ the bound, with the
+smaller calls included, follows from
+\[
+ E_b(N)\big(1+E_c(M)\big)
+ \le 2^{(b+1+361c/400)L(N)^2}\le E_c(N).
+\]
+This is induction inside the given finite run, with a bound on
+each subtree. It dispenses with the supremum over arbitrary
+executions in \GIfile{Paper/TotalCost}{310--343}.
+Finally $L(n^2)\le2L(n)$, since $n^2+2\le(n+2)^2$.
+\end{proof}

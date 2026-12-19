@@ -2,6 +2,8 @@
 
 **Public edition.** Read the [system index](../STRENGTH.md), [editorial record](public/README.md), [replay instructions](public/replay.md) and [qualification list](public/gaps.md) with this inventory. The [prime-gap argument](../research/prime-gaps-156/CHECKS.md) has a distinct application record. The [Smith–Toda follow-up](public/smith-toda.md) concerns individual steps. The [three-level abc question](three-handoff.md) remains open.
 
+**Classification and Σ₁ induction.** The [reading guide](public/transfer/README.md) links ten new proofs and eight earlier papers to their application and finding records. See the [complete list of working documents for these papers](public/transfer/notes.md), the [comparisons by version](public/transfer/versions.md), the [computational checks](public/transfer/checks.md) and the [limits of the evidence](public/gaps.md#the-papers-on-σ₁-induction).
+
 The original Schanuel review (R27) predates the discovery of a gap in §9.3, in passing from localized states to a minimizing element in the completion. Use the [revised paper](../releases/v1.28.0/schanuel.pdf) with its [Maxwell companion](../releases/v1.28.0/maxwell-pa.pdf) and the [correction record](maxwell.md). The induction version gives a standard constant. The explicit choice $c_0=F_2(6)$ also uses the corrected argument for the finite exceptions.
 
 [ST-32a–g](r32/README.md#st-32-further-work-on-the-filtered-comparisons) revisit seven local comparisons, with the preceding moving-action argument in (29) among their inputs. For the whole induction and the final detector one still needs the [earlier review](integration.md). The arithmetic statement uses integral cobordism witnesses. The Brown–Peterson interpretation requires the additional retraction.

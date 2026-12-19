@@ -4,7 +4,11 @@ The original Schanuel review (R27) predates the discovery of a gap in §9.3, in 
 
 [Public edition](public/README.md) · [Scope](../PROJECT.md) · [Release register](releases.md) · [All papers](papers.md) · [Research handoff](../RESEARCH.md)
 
-The [86 current papers](papers.md#articles) include the twelve earlier arithmetic conclusions, a uniform finite transfer theorem and the extensions below. The proofs of PA derivability are mathematical arguments. **Protocol_A tracked author verification** applies to the specified statements. The [article index](papers.md), [integrated checks](integration.md) and [research notes](origins.md) identify their scope. There is no claim of independent peer review or a proof-assistant derivation.
+The [103 current papers](papers.md#articles) include the twelve earlier arithmetic conclusions, a uniform finite transfer theorem and the extensions below. The proofs of PA derivability are mathematical arguments. **Protocol_A tracked author verification** applies to the specified statements. The [article index](papers.md), [integrated checks](integration.md) and [research notes](origins.md) identify their scope. There is no claim of independent peer review or a proof-assistant derivation.
+
+## Proofs with Σ₁ induction
+
+PA is strictly stronger than IΣ₁. Proving the same sentence in IΣ₁ therefore gives the stronger bound on the axioms required. See [the comparison by problem](../README.md#proof-comparison) and the [full list of 19 papers](../STRENGTH.md#restricted-induction). The [classification and graph isomorphism papers](public/transfer/README.md) use a common finite group catalogue. The [number theory and topology papers](public/transfer/README.md#number-theory-and-topology) specify their input conditions and witnesses separately.
 
 ## Current additions and corrections
 

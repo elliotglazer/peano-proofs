@@ -1,0 +1,20 @@
+# Which steps of CFSG need work in $I\Sigma_1$?
+
+[Paper](../../releases/cfsg-audit-v1.0.0/cfsg.pdf) · [TeX](../../releases/cfsg-audit-v1.0.0/cfsg.tex) · [Scope](PROJECT.md) · [Checks](CHECKS.md) · [Sources](SOURCES.md) · [Findings](REVIEW.md) · [Reproduction](COMPUTATIONS.md) · [Research handoff](RESEARCH.md)
+
+**Review edition cfsg-audit-v1.0.0 · 18 December 2026 UTC.** Protocol_A tracked author verification applies to the specified partial results and conditional reduction. This is an investigation of the [Axiom exhaustiveness proof](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Statement.lean#L3709-L3724). It does not establish CFSG in $I\Sigma_1$.
+
+The most consequential distinction concerns **descending chains of closed sets**. In variable matrix size there is a primitive recursive family of chains for which even the existence of one equal adjacent pair cannot be proved uniformly in $I\Sigma_1$. The sets are finite unions of linear subgroups. For constructible subgroups themselves a different proof works uniformly. For the [particular conjugator sets](editor/11-sylow-tower.md) used in the rational fixed-point argument, the number of strict changes is at most $m(m-1)/2$ in matrix size $m$. The obstruction to the unrestricted principle therefore gives no lower bound for CFSG.
+
+## Where to look
+
+| Question | Result in the paper | What the conclusion requires |
+| --- | --- | --- |
+| Does induction on group order work? | [§21](editor/sections/21-assembly.tex) collects all smaller-table certificates in one list. | The nine statements use the same fixed predicate. The abelian case is proved. The other inputs are not established by the reduction. |
+| What replaces unrestricted Noetherianity? | [§2](editor/sections/02-descent.tex) distinguishes fixed and variable size. [§3](editor/sections/03-groups.tex) proves subgroup stabilization and the bounded-word lemma. | An explicit constructible presentation and the subgroup property are essential for the uniform subgroup argument. |
+| Can the group equations be computed? | [§4](editor/sections/04-equations.tex) gives the integral contraction algorithm. [§§5–10](editor/sections/05-flat.tex) and [§15](editor/sections/15-reductive.tex) treat isogenies, maximal covers, tori, commutators and equivariant lifting. | Keep integral and prime-field constructions separate. A maximal cover in the stated class is obtained by an existence proof. |
+| What about the actual fixed-point argument? | [§§11–12](editor/sections/11-lang.tex) use finite flags, linear rank and truncated lifting. [§§13–14](editor/sections/13-e7.tex) treat the rational four-group and [ground-field descent](editor/sections/14-descent.tex). | The adjoint $E_7$ calculation starts with the rational commuting matrices in odd characteristic. |
+| Is the list a finite test? | [§§16–17](editor/sections/16-catalogue.tex) give candidate generators and [search bounds](editor/sections/17-orders.tex) for the 17 Lie indices. [§21](editor/sections/21-assembly.tex) gives existential certificates for the 26 presentations. | The huge groups are specified by algorithms. The comparison of other models to the listed ones remains a separate task. |
+| Where is other nontrivial work needed? | [§18](editor/sections/18-scores.tex) replaces two compactness arguments, [§19](editor/sections/19-distance.tex) bounds a critical distance on an infinite tree, and [§20](editor/sections/20-characters.tex) treats characters and two block arguments. | These cover the stated operations and hypotheses. They provide no automatic translation of the rest of local or character theory. |
+
+Read the [cumulative handoff](RESEARCH.md) to trace changes from the original agent files to the manuscript. The [manifest](SHA256SUMS) and [driver](replay.py) cover the mathematical data and source checks. The [survey](editor/03-survey.md) is lexical. No Lean build, general soundness assumption, independent peer review or verification of the binary certificates is part of this edition.

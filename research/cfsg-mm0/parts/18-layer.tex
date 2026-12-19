@@ -1,0 +1,185 @@
+\subsection{A computable stage for the factorial tower}\label{cf:effective}
+
+The last proof bounds the number of changes by looking along
+the chain. For the \aline{LieType/AlgebraicGroups/FrobeniusFixedPrimeOrder}{33-L67}{actual layers}
+one can also bound \emph{when} the changes end. We first give
+an extension-degree bound for finding a point. It is useful that
+this bound does not involve the number of equations.
+
+\begin{lemma}[Witness field]\label{cf:witnessfield}
+Consider a nonempty finite disjunction of systems in $r$
+variables over $k=\overline{\F}_p$, with coefficients in
+$\F_{p^b}$, $b\ge1$. Each system consists of equations and at
+most one inequation, all of total degree at most $D\ge1$.
+Put
+\[
+          D_0=D,\qquad D_{j+1}=D_j^2(D_j+2),\qquad
+          R=b\prod_{j<r}D_j .
+\]
+If the disjunction has a solution, one can produce a solution
+over an extension of $\F_p$ of degree at most
+$R\le b(2D)^{(3^r-1)/2}$. The construction is primitive
+recursive.
+\end{lemma}
+\begin{proof}
+Write one system as $f_\nu=0$ for all $\nu$, $B\ne0$, taking
+$B=1$ if necessary. At fixed values of the other coordinates,
+the condition for a value of the last coordinate $T$ is
+\begin{equation}\label{cf:univmembership}
+                     B^D\notin(f_\nu)\quad\text{in } k[T].
+\end{equation}
+If all equations vanish identically, this asks whether $B$
+is a nonzero polynomial, which suffices over the infinite field.
+Otherwise the monic gcd divides $B^D$ precisely when every root
+of the gcd is a root of $B$, since multiplicities are at most
+$D$. This includes a constant gcd.
+
+If membership holds, the coefficients in a representation
+$B^D=\sum u_\nu f_\nu$ can have degree at most $D^2$ in $T$.
+In the all-zero case use zero coefficients. Otherwise choose
+a nonzero $f$ among the equations. Reduce all other multipliers
+modulo $f$, absorbing the changes into the multiple of $f$.
+The remaining dividend has degree at most
+$\max(D^2,2D-1)=D^2$, proving the claim. Existence of the
+initial representation is just the univariate Euclidean
+algorithm with its coefficient identities.
+
+Take $D^2+D+1$ coefficient rows starting at degree zero. Form
+the matrix of columns $T^i f_\nu$ for $0\le i\le D^2$. Append
+the column of $B^D$. For \eqref{cf:univmembership}, disjoin
+over $j$ and over a choice of a $(j+1)$-minor of the enlarged
+matrix. Require that minor nonzero and every $(j+1)$-minor
+of the original matrix zero. This says precisely that the rank
+increases, since it can increase by at most one. There is one
+inequation per disjunct. Only one column can have degree exceeding
+$D$ in the remaining variables, so the new degrees are at most
+\[
+                   (D^2+D)D+D^2=D^2(D+2).
+\]
+
+Eliminate successively, keeping the lists of disjuncts.
+For back substitution suppose the current field has order $Q$.
+At a step of degree $D_j$ with a nonzero equation, choose an
+irreducible factor of the gcd not dividing the forbidden
+polynomial. Such a factor exists by the power test. A root
+costs extension degree at most $D_j$. With no nonzero equation
+use the field of roots of $X^{Q^{D_j}}-X$. It contains the
+current field, has $Q^{D_j}>D_j$ elements by separability,
+and has degree $D_j$ by counting basis vectors and their
+linear combinations. It supplies a point avoiding the forbidden
+roots. Use the subfield of these roots for the degree count,
+even if the calculation temporarily uses a larger splitting
+field. Finite fields are handled as in Section~\ref{cf:towers}.
+
+Forward elimination records a passing disjunct at every step
+from a given solution. Back substitution builds the finite
+fields and points, carrying the product of extension-degree
+bounds. These are inductions on finite calculations as in
+Lemma~\ref{cf:projection}. The new matrix sizes, lists of
+minors, factor searches and field operations use primitive
+recursion. Finally $2D_{j+1}\le(2D_j)^3$, giving the stated
+bound after multiplication.
+\end{proof}
+
+\begin{theorem}[Effective Sylow layer]\label{cf:layer}
+In Proposition~\ref{cf:sylowchain} take $m\ge1$ and
+$X_i=\{a\in H:F^{(i+1)!}(a)=a\}$. Present $H$ in matrix entries
+by disjuncts as in Lemma~\ref{cf:witnessfield}, with degree at
+most $\delta\ge1$ over $\F_{p^b}$. Put
+\[
+ \begin{aligned}
+ M&=m(m-1)/2,\qquad r=m^2(M+1),\\
+ D&=\max\{2,m+1,\delta,m+M(\delta+1)\}.
+ \end{aligned}
+\]
+Use $R$ of that lemma with these $r,D,b$. Then, for
+\emph{every} nested Sylow choice,
+\[
+        i\ge R-1\quad\Longrightarrow\quad
+             L_i=L_{R-1},\qquad T_i=T_{R-1}.
+\]
+For a specified primitive recursive choice, even the first
+permanent stage of the $T_i$ is primitive recursively computable.
+\end{theorem}
+\begin{proof}
+Instead of maximizing over the layer numbers, find the largest
+$d\le M$ for which some flag $B$ and some
+$a_1,\ldots,a_d\in H\cap N_B$ have independent differences
+$a_j-I$. The empty list is allowed. This is a finite sequence
+of projection tests.
+
+Indeed, represent the flag by the columns of an invertible matrix
+$C$. Require
+\[
+              \operatorname{adj}(C)(a_j-I)C
+                        \quad\text{strictly upper triangular}.
+\]
+The equations have degree at most $m+1$. Choose one disjunct
+of membership in $H$ for each $a_j$ and one nonzero $d$-minor
+of their vectorized differences, taking the empty minor to be
+1. Multiply this minor by $\det C$ and the $d$ inequation
+polynomials. Its degree is at most $d+m+d\delta$. This explains
+both bounds, padding by unused variables if necessary.
+Lemma~\ref{cf:witnessfield} supplies all witnesses over a single
+field $E$ of degree $h\le R$ over $\F_p$.
+
+The matrices $a_1,\ldots,a_d$ generate a finite $p$-group by
+unitriangularity in that basis. In \emph{any} finite subgroup
+of $H$ containing this tuple, each Sylow $p$-subgroup contains a conjugate of the
+tuple. Conjugation preserves independence of the differences.
+Conversely every finite $p$-subgroup has a flag by the fixed-vector
+argument, so its span has dimension at most $d$ by maximality.
+Thus the span at such a Sylow subgroup has dimension exactly $d$.
+
+Since $h\mid(i+1)!$ for $i\ge h-1$, each such $X_i$ contains
+the tuple. Indeed $F$ raises entries to $p^e$, so its
+$(i+1)!$-th iterate fixes $E$. The spans in our nested chain
+therefore become constant by $h-1$. This is the point at which
+the factorial indexing enters. An arbitrary exhaustive sequence
+has no such inclusion guarantee from the degree alone.
+
+Write $W=L_{h-1}$ and take a flag $B'$ lowered by $W$.
+A matrix in $H\cap N_{B'}$ whose difference from $I$ was outside
+$W$ would extend an independent list of size $d$ in this same
+flag. Hence
+\[
+        P=H\cap N_{B'}=H\cap(I+W),\qquad
+        T_i=\{g\in H:g^{-1}F(L_i)g\subseteq W\}.
+\]
+Here the first equality follows also from the Sylow count in
+Proposition~\ref{cf:sylowchain}. Frobenius carries a span to
+the span of the images by powering coefficients and taking
+roots in $k$. The inclusion test at $i\ge h-1$ is equality.
+This proves the asserted bound. For $0\le i\le h-1$ test the
+constructible difference $T_i\setminus T_{h-1}$ for emptiness
+by Lemma~\ref{cf:projection}. The least successful $i$ gives the
+first permanent stage by nesting. A single adjacent equality
+would not justify this last inference.
+\end{proof}
+
+\headrow{A smaller finite group for one conjugator.}
+If no particular chain is prescribed, take just
+$Y=H\cap\GL_m(E)$ with the witness field above. Frobenius
+permutes $Y$. For a Sylow $p$-subgroup $S$ take $x\in Y$
+with $F(S)=xSx^{-1}$. Its difference span $W_S$ has dimension
+$d$ by the proof. Hence $U=H\cap(I+W_S)$ is $H\cap N_{B'}$
+for a flag of $S$, and $F(U)=xUx^{-1}$. This yields the
+conjugator without even forming a factorial extension. The
+subgroup obtained this way need not have been specified in
+advance by a chosen chain.
+
+\headrow{Why the two kinds of bound differ.}
+For any $a\ge1$ take the additive subgroup of $\GL_3(k)$
+\[
+        t\longmapsto I+tE_{12}+t^{\,q^{a!}}E_{13}.
+\]
+This is a closed copy of the affine line, since the first
+coordinate recovers $t$ and the power is additive. Each $X_i$
+is its own Sylow $p$-subgroup. Until $i=a$ the two displayed
+coordinates agree on the layer, so the difference span has
+dimension one. At $i=a$ the field has more than $q^{a!}$
+elements, and the polynomial $T^{q^{a!}}-T$ cannot vanish on
+all of them. Together with $t=1$ this gives dimension two.
+Thus even in fixed matrix size a rank change can be delayed.
+All $T_i$ in this example equal $H$ by commutativity. A rank
+increase is necessary for a strict drop, but is not sufficient.

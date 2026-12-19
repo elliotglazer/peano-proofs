@@ -1,0 +1,3690 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,enumitem}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\IS}{I\Sigma_1}
+\AtBeginDocument{\renewcommand{\mathbf}{\symbfup}\renewcommand{\mathsf}{\symsfup}\renewcommand{\setminus}{\mathbin{\backslash}}}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newcommand{\GIfile}[2]{\href{https://github.com/mahdi-jfri/GraphIsomorphismLog2/blob/e8619b6f6d1ec3be87b79aa1de09359e856e51aa/Workspace/#1.lean}{\textup{\small\nolinkurl{#1}, #2}}}
+\newcommand{\MAfile}[2]{\href{https://github.com/mahdi-jfri/MarotiOrdersOfPrimitiveGroups/blob/024b9e6b063e6f74f60025cf52f70a0578f1eca0/Maroti/#1.lean}{\textup{\small\nolinkurl{#1}, #2}}}
+\urlstyle{same}
+\renewcommand{\textsc}[1]{\text{\normalfont\scshape #1}}
+\hypersetup{bookmarksdepth=2,pdftitle={Graph isomorphism with Sigma-one induction}}
+\title{Graph isomorphism with $\Sigma_1$ induction}
+\author{}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a proof in $I\Sigma_1$ that a single deterministic
+multitape machine solves graph isomorphism in time $n^{O(\log n)}$.
+For isomorphic graphs it also returns an isomorphism and a
+generating set for the automorphism group of the first graph.
+We follow the algorithm of Hajiaghayi and JafariRaviz for general
+graphs.  We use the classification of finite simple groups on
+multiplication tables, give integral estimates for the inherited
+decompositions and prove a polynomial bound for the affine
+transporter problem when the linear image is soluble.
+\end{abstract}
+\begingroup
+\small
+\tableofcontents
+\endgroup
+
+\section{The time bound}
+
+For $n\ge0$ set
+\[
+       L(n)=\min\{j\in\mathbb N:n+2\le 2^j\},
+       \qquad E_c(n)=2^{cL(n)^2}.
+\]
+Graphs are simple, undirected and labelled by $[n]=\{0,\dots,n-1\}$.
+Use the two row-major adjacency matrices, in order, as a binary input.
+A negative answer is a single zero.  A positive answer begins with
+one, gives an isomorphism from the first graph to the second,
+then a list of generators of the automorphism group of the first.
+For each generator write one followed by the permutation.
+End the list by zero.  In a permutation write the images in order,
+each with its binary digits starting at the low end, each digit
+preceded by one, with a final zero ending the integer.
+The integer zero has no digits before its terminator.  This is the
+convention of \GIfile{Statement/Turing}{55--94}.
+
+\begin{theorem}\label{thm:graph}
+There are a fixed deterministic multitape Turing machine $P$ and
+a positive integer $c$ for which $\IS$ proves the following.
+For every $n$ and every pair of graphs on $[n]$, $P$ gives a correct
+answer in the indicated format within $E_c(n)$ steps.  It uses
+at most $n^4$ generators in any positive answer.
+\end{theorem}
+
+This is the unrestricted bound of Hajiaghayi and
+JafariRaviz \cite{HR}, Corollary 1.2, with its arithmetic
+justification.  We use the general algorithm, including the
+constructions in \cite{GI}.  We make no assertion here about the
+running time as a function of the maximum degree.  The group
+theory uses the classification theorem of \cite{Classification}
+in its finite-table form.  In particular the choice of a model for
+a simple group is made in the proof of correctness.  No such search
+is charged to the algorithm.
+
+\subsection{The assertion in arithmetic}
+
+For clarity, a configuration consists of a state and, for each
+tape, the head position and the symbols in the visited interval
+together with the input portion, with blanks elsewhere.  Extend
+an interval by a blank on the first visit outside it.  A legal
+computation is a list starting with the input configuration,
+respecting the fixed finite transition table at every step, and
+ending at a halting state.  At time $t$ each interval has size at
+most $2n^2+2t+3$.  The trace relation through time $E_c(n)$ is
+therefore a bounded numerical test, using powers to code the
+rows.  One can also totalize the transition after a halt and
+test the first halt within the bound.
+
+The correctness test permits enumeration of all permutations for
+each input.  To test a generating set, start with the identity
+and close under multiplication by the list and its inverses,
+until stationary, in at most $n!$ strict increases.  Compare with
+the permutations preserving the first graph.  In the negative
+case test every permutation as a possible isomorphism.  Thus both
+the relation being decided and the output guarantee have primitive
+recursive definitions before any complexity assertion is made.
+The proof below constructs $P$ without these exhaustive tests.
+
+We work in the definitional extension of $\IS$ by primitive
+recursive functions.  Here are the induction conventions used
+throughout.  Input and output lists are length-delimited, and a
+finite table on $a$ entries with values below $b$ can be coded
+using base $b+1$.  For an algorithm specified by primitive recursion,
+the assertion that a list of computations for the first $j$ steps
+exists is existential with a bounded local check, including traces
+for previously defined functions.  Appending one entry proves
+existence by $\Sigma_1$ induction.  Uniqueness follows by comparison
+up to the first disagreement.  This justifies the extension, one
+fixed definition at a time.  Bounded tests using these functions
+can be decided by primitive recursion, and both truth values have
+existential computation records.  In particular we may use
+induction for these bounded tests.  A finite sequence of choices
+with unbounded positive witnesses is obtained by the analogous
+existential induction on the length of a list of witnesses.
+When the choices depend on an earlier list, existence of the next
+choice must hold for the list actually constructed.
+
+For example, every group of permutations of a fixed domain is a
+subset of a bounded list.  Subgroups, normal subgroups, quotients,
+actions on sections and orbits are given by finite tables, choosing
+least representatives in fixed orders.  Homomorphisms, kernels,
+normal series and their comparison maps can be checked on these
+tables.  The chain condition used for the soluble radical follows
+by taking the derived series, which decreases strictly until it
+stabilizes.  A soluble normal subgroup of maximum order contains
+all the others, since the product of two soluble normal subgroups
+is soluble by taking the quotient by the first.  For finite vector
+spaces, Gaussian elimination with a first available pivot gives
+ranks, solutions, complements and change of basis matrices.  These
+are all bounded constructions with dimension as input.
+
+A well-founded induction for unrestricted formulas would not be
+justified by this convention.  In Sections~\ref{sec:g1} and
+\ref{sec:g2} we use the finite scopes of the family estimates.
+In Sections~\ref{sec:g3}--\ref{sec:g5} we construct the list of
+solutions at each smaller rank for the legal keys of a fixed
+input.  Its local entries retain the actual representatives,
+subdivisions and choices made on that run.  Termination, the
+arithmetic complexity of the induction and the bound on the
+charged steps are three separate requirements.
+
+\subsection{Proof references}
+
+References of the form \GIfile{Assembly/Main}{1--16} designate
+mathematical arguments or definitions in the general graph
+construction \cite{GI}.  Those of the form \MAfile{Interface}{87--117}
+refer to the auxiliary study \cite{Maroti} of primitive groups.
+We incorporate the specified arguments with their finite
+constructions, substitutions and bounds.  No inference here uses
+acceptance by a proof assistant.  In particular an existence
+statement describing a subroutine is used only with a construction
+of that subroutine.  Section~\ref{sec:primitive} supplies the
+integral and affine algorithms.  Section~\ref{sec:g5} proves the
+remaining elementary permutation and implementation results.
+Our numerical tests specify the branches of the algorithm even
+at ties.
+\section{Simple groups and permutation quotients}\label{sec:g1}
+
+We use two consequences of the classification. The first concerns
+the possible socles in the proof of Mar\'oti's theorem. The second
+concerns the action by conjugation on each simple factor. Both are
+statements about arbitrary finite tables in $\IS$. No classification
+procedure is run on the input graphs.
+
+\begin{proposition}\label{g1:catalogue}
+Every nonabelian simple table $T$ has an identification in at least
+one of the five families of \MAfile{Interface}{87--117}. These are the
+alternating groups, projective special linear groups, other classical
+groups, exceptional groups of Lie type and sporadic groups. On a list
+of such tables the identifications can be chosen simultaneously.
+\end{proposition}
+
+\begin{proof}
+Use \cite[Theorem~36.1]{Classification} for $T$ and Propositions
+12.1 and 13.1 there for the resulting indexed witness. The output
+is an isomorphism to a member of the second catalogue of that paper.
+The cyclic alternative is excluded by a noncommuting pair.
+Of the six classical tags, separate the linear one from the unitary,
+symplectic and three orthogonal tags. This gives precisely the
+disjunction used in \MAfile{Assembly/Classification}{37--89}.
+
+For clarity about the two revisions of the classification used in
+\cite{GI,Classification}, one can compare the \emph{target} models
+directly. Both use the same defining formulas of
+\texttt{Blueprint/Catalog} for the second catalogue. The classical
+quotient is by the scalar subgroup in the given matrix group.
+For $q=p^f$ the unitary group uses the field of order $q^2$,
+and the minus plane uses an irreducible $X^2+bX+c$ over the field
+of order $q$. The exceptional alternatives retain the adjoint
+matrices, the indicated twists and the separate Suzuki representation.
+In particular the Tits case takes the derived group of the fixed
+group before factoring out its centre. The twenty-six sporadic models
+use the same generators, including the two binary matrices in degree
+$4370$, and the same derived subgroup in the last presentation.
+Thus the step in \MAfile{Assembly/Classification}{42--44} through the
+external index is replaced in its entirety by the internal comparison.
+
+For $m=|T|$, the alternating degree is at most $m$, the classical
+dimension or rank parameter is at most $1+\max(4,2m)$ and
+$p,f,q\le\max(9,m)$, by \cite[\S13.3]{Classification}.
+These bounds apply to the parameters before passing to any extension
+field in the models. The fixed sporadic tables are available once
+for all by Proposition~12.1 there. Search the bounded lists of
+field tables, matrices and bijections and take the first successful
+record at each position. This is primitive recursive, including
+the test that each map preserves multiplication.
+\end{proof}
+
+\begin{proposition}[Schreier]\label{g1:schreier}
+For a nonabelian simple table $T$ the group
+$\operatorname{Out}(T)=\operatorname{Aut}(T)/\operatorname{Inn}(T)$
+is soluble.
+\end{proposition}
+
+\begin{proof}
+The first assertion of \cite[Proposition~15.1]{Classification}
+has exactly the indexed witness of Theorem~36.1 as its additional
+hypothesis. Its further hypotheses about a group containing an
+involution concern only the second assertion. For an isomorphism
+$e:T\to U$, the map $\alpha\mapsto e\alpha e^{-1}$ carries
+conjugation by $t$ to conjugation by $e(t)$ and therefore induces
+an isomorphism of outer groups. This supplies the conclusion of
+\GIfile{Schreier}{38--73} on the original table. For $m=|T|$ all
+automorphisms are among the $m!$ permutations and $m!$ derived steps
+suffice to test solubility, since equality at one step forces
+stabilization.
+\end{proof}
+
+\subsection{The action on simple factors}
+
+Write $a(X)$ and $b(X)$ for the products of the orders of the
+abelian and the nonabelian composition factors of $X$, respectively.
+Then $|X|=a(X)b(X)$, and both products are multiplicative across
+normal subgroups and their quotients. Indeed a composition series has
+length at most $|X|$. In the proof of independence by induction on
+the order, compare distinct maximal proper normal subgroups $U,V$
+using $UV=X$ and the two isomorphisms
+$U/(U\cap V)\simeq X/V$, $V/(U\cap V)\simeq X/U$.
+One can then use a series through any prescribed normal subgroup.
+The induction ranges over the finite list of relabelled tables up to
+the current order and the bounded lists of their subgroup chains.
+
+\begin{lemma}\label{g1:socle}
+Suppose $X$ has trivial soluble radical. Its socle, the product of
+its minimal normal subgroups, has the form
+$E=T_1\times\cdots\times T_s$, with $T_i$ the individual nonabelian
+simple factors. Let $P\le S_s$ be the group induced by conjugation
+on the factors, with kernel $D$ in $X$. Then
+\[
+ D/E\ \hookrightarrow\ \prod_{i=1}^s\operatorname{Out}(T_i),
+ \qquad b(X)=|E|\,b(P),\qquad b(X/E)=b(P)\le s!.
+\]
+In particular $D/E$ is soluble. If $X$ maps onto $A_k$ for $k\ge5$
+with $E$ in the kernel, then $k\le s$.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a minimal normal subgroup of $X$ and take a minimal
+normal subgroup of $M$. Its $X$-conjugates generate $M$ by
+minimality. Distinct conjugates commute since their commutators
+lie in their intersection. They are nonabelian since otherwise
+$M$ would be abelian. A normal subgroup of a conjugate is therefore
+normal in $M$, so each conjugate is simple.
+The factors form a direct product since each has trivial centre.
+The same argument combines the distinct minimal normal subgroups of
+$X$. The simple factors are intrinsically the minimal normal
+subgroups of $E$, as commutation with any nontrivial projection
+onto a factor produces a nontrivial intersection with that factor.
+
+Now $C_X(E)=1$, since a nontrivial centralizer would contain a
+minimal normal subgroup of $X$ inside $Z(E)$. The common kernel of
+the outer actions on the $T_i$ in $D$ is $E$. Multiply the inner
+conjugators and cancel their product to centralize $E$.
+Proposition~\ref{g1:schreier} gives solubility, using the maximum of
+the derived lengths of the finitely many factors. Multiplicativity
+gives the identities. In the alternating quotient the image of
+$D$ is soluble and normal, hence trivial. Thus $k!/2\le |P|\le s!$,
+which forces $k\le s$. These are the applications in
+\GIfile{Proved/GMPOuter}{46--87} and
+\GIfile{AffectThreshold}{113--165}.
+\end{proof}
+
+\subsection{A soluble supplement of small index}
+
+The estimate used at \GIfile{RadicalFreeOrder}{245--301} admits a
+short proof with integral exponents.
+
+\begin{lemma}\label{g1:abelian}
+For $P\le S_s$, $s\ge1$, one has $a(P)\le 4^{s-1}$.
+\end{lemma}
+
+\begin{proof}
+Every finite group $X$ contains a soluble subgroup of order at least
+$a(X)$, by induction on $|X|$ as in \GIfile{Proved/SolvAFac}{98--179}.
+The trivial case is immediate. If $V$ is a nontrivial soluble normal
+subgroup of $X$, a preimage under $X\to X/V$ of the subgroup given
+by induction is soluble of order at least $|V|a(X/V)=a(X)$.
+Otherwise take a minimal normal
+subgroup $M$ and a nontrivial Sylow subgroup $U$ of $M$.
+Then $a(M)=1$ and the proper subgroup $N_X(U)$ maps onto $X/M$
+by Sylow conjugacy. It is proper because a nontrivial normal
+$p$-subgroup would be soluble. Consequently
+$a(X)=a(X/M)\le a(N_X(U))$, giving the induction step.
+
+For a soluble permutation group on $s$ letters use induction on $s$.
+The assertion holds for $s=1$. In the intransitive case multiply
+the bounds for the actions on the orbits. For $d$ blocks of size
+$h$, both greater than one, the action on blocks and the projections
+of its kernel into the blocks give the exponent
+$(d-1)+d(h-1)=s-1$. In the primitive case a minimal normal subgroup
+is elementary abelian and transitive, hence regular by commutativity.
+Write $s=p^u$ for its order. A point stabilizer acts faithfully on it
+by conjugation, whence the group order is at most
+\[
+ p^{u(u+1)}\le 2^{(p-1)u(u+1)}
+ \le 4^{(p-1)(2^u-1)}\le 4^{p^u-1}.
+\]
+Here $p\le 2^{p-1}$, $u(u+1)\le 2(2^u-1)$ by induction, and the
+last step compares the two finite geometric sums.
+\end{proof}
+
+\begin{proposition}\label{g1:radical}
+Let $N\trianglelefteq H$. Define subgroups of $H$ by
+\[
+ R/N=\operatorname{Rad}(H/N),\qquad E_H/R=\operatorname{Soc}(H/R),
+ \qquad K_H^*/E_H=\operatorname{Rad}(H/E_H),
+\]
+where $\operatorname{Rad}$ denotes the soluble radical.
+Then $[E_H:R]$ and $[H:K_H^*]$ are at most $b(H/N)$.
+There exists $R\le R'\le K_H^*$ with $R'E_H=K_H^*$ and
+$R'/R$ soluble. Every such $R'$ satisfies
+\[
+ R'/N\ \text{soluble},\qquad [H:R']\le b(H/N)^2.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{g1:socle} to $X=H/R$. Here $b(X)=b(H/N)$
+and $E=E_H/R$. The first bound follows from $|E|\le b(X)$.
+Since $D/E$ is soluble and normal in $X/E$, we have
+$[H:K_H^*]\le |P|$. If $s>0$, Lemma~\ref{g1:abelian} gives
+$a(P)\le 4^{s-1}\le |E|$ since every nonabelian factor has order
+greater than four. Hence $|P|\le |E|b(P)=b(X)$. For $s=0$ the
+group $X$ is trivial.
+
+We give the descent used in \GIfile{Impl/OutbSuppDesc}{196--264}.
+Start with $S=K_H^*$ and maintain $R\le S\le K_H^*$ and
+$SE_H=K_H^*$. Put $J=S\cap E_H$. If a Sylow subgroup $U/R$ of
+$J/R$ is not normal, correct each generator $x$ of $S$ on the
+left by $y\in J$ so that $yx$ normalizes $U$. Indeed $J$ and $R$
+are normal in $S$, so Sylow conjugacy applies to $xUx^{-1}/R$
+and $U/R$. Replace $S$ by the group generated by $R$ and the
+corrected generators. Its image modulo $E_H$ is unchanged, while
+its intersection with $E_H$ lies in $N_J(U)<J$.
+
+At termination $J/R$ is a product of its Sylow subgroups, hence
+soluble. Since $S/J\simeq K_H^*/E_H$, the group $R'=S$ has the
+required properties. For any such $R'$, solubility of $R'/N$
+follows by extension, and
+\[
+ [H:R']=[H:K_H^*][E_H:R'\cap E_H]
+ \le [H:K_H^*][E_H:R].
+\]
+When $H\le S_m$, a transversal for $R$ in $E_H$ suffices both
+for the corrections and for building each Sylow subgroup. Starting
+at $R$, adjoin representatives in $J$ whenever the subgroup grows
+and its order divides $|R|\,|J/R|_p$, with $|J/R|_p$ the $p$-part.
+A proper subgroup of a Sylow subgroup in the quotient can always
+be enlarged in this way. Each pass with an enlargement at least
+doubles the order. Each descent at least halves $|J|$. Thus
+$m^2+1$ passes or descents suffice in the respective loops, since
+$|H|\le m!\le 2^{m^2}$. See \GIfile{Impl/OutbSuppSylow}{217--227}
+and \GIfile{Impl/OutbSupp}{451--519}. No normality of $R'$ in $H$
+is required.
+\end{proof}
+
+\subsection{The length of a tuple}
+
+\begin{lemma}[Wielandt]\label{g1:wiel}
+An $8$-transitive permutation group of degree at least eight
+contains the alternating group.
+\end{lemma}
+
+\begin{proof}
+We give the argument of \GIfile{Proved/WielTheorem}{139--345}
+in finite form. First let $G$ be $7$-transitive of degree $v\ge7$
+and suppose $A_v\not\le G$. Necessarily $v\ge10$, since
+$[S_v:G]\le(v-7)!$ and every subgroup of index two contains $A_v$.
+Fix five letters. Their setwise stabilizer $J$ surjects onto $S_5$.
+On the complementary set $\Delta$ its kernel $B$ is doubly transitive.
+Moreover $J$ acts faithfully on $\Delta$. Indeed if a nonidentity
+element were supported on the five letters, conjugate it by an
+element fixing all but one of its moved letters and sending that
+letter outside the support. The quotient of the two permutations
+is a three-cycle. Transitivity on triples would then give $A_v$.
+
+Take a minimal normal subgroup $M$ of $J$ contained in $B$.
+It is transitive on $\Delta$ by primitivity. We recall why a
+nonabelian $M$ here must be simple
+(\GIfile{Proved/WielBurnside}{357--510}).
+Write $M$ as a product of its nonabelian simple factors. For
+$x\in\Delta$, put $U=M_x$. The group $J_x$ permutes the factors
+transitively since $J=MJ_x$ and $M$ is minimal normal in $J$.
+Every coset $mU\ne U$ has a representative in a single factor.
+Indeed the union of the single-factor orbits of $x$ is $J_x$-invariant
+and contains a point other than $x$. If one projection of $U$ is
+proper, all are. With two or more factors we could then choose
+$m$ outside the corresponding projections in two coordinates, a
+contradiction. In the remaining case $U$ projects onto every
+factor and meets each trivially. Indeed each intersection is normal
+in its factor, and containment of a factor in $U$ would imply
+containment of all factors.
+
+Fix two nonidentity elements $a,b$ of one factor. Some member of
+$J_x$ carries $ax$ to $bx$, so its conjugate $c$ of $a$ belongs
+to a single factor and satisfies $b^{-1}c\in U$. In the same
+factor this gives $b=c$. In distinct factors, raising to the order
+of either element and using the trivial intersections gives
+$\operatorname{ord}(b)=\operatorname{ord}(c)$. Thus all nonidentity elements
+of the factor have the same order, impossible by Cauchy's theorem
+and the nontrivial centre of a nontrivial finite $p$-group.
+This proves the simplicity assertion.
+
+If $M$ were nonabelian, $C_J(M)$ would be trivial. Otherwise that
+centralizer would be transitive and $M$ regular. Then $J_x$ would
+be transitive by conjugation on $M\setminus\{1\}$, again impossible.
+Hence $J/M$ would embed in $\operatorname{Out}(M)$, contradicting
+its quotient $S_5$ by Proposition~\ref{g1:schreier}. We conclude
+that $M$ is abelian and regular. Its centralizer in $J$ is $M$
+itself, since a commuting permutation is determined by its value
+at $x$. It cannot be cyclic, as then $J/M$ would embed in the
+abelian group $\operatorname{Aut}(M)$. This proves the auxiliary
+assertion of \GIfile{Proved/WielLemma}{422--438}.
+
+Now suppose $G$ is $8$-transitive without $A_v$. Apply the
+auxiliary assertion a second time with the same five letters to
+$G_x$ acting on the remaining $v-1$ letters. This action cannot
+contain the alternating group, since that would give a three-cycle
+in $G$. We get a noncyclic abelian subgroup $W\le B_x$ transitive
+on $\Delta\setminus\{x\}$. It acts faithfully on $M$ by conjugation
+and transitively on $M\setminus\{1\}$ via $m\mapsto mx$.
+The commutative subring generated by $W$ in the endomorphism ring
+of the abelian group $M$ is a finite field. Indeed every nonzero
+member has trivial kernel by $W$-invariance, so is invertible by
+taking a positive power in the finite group of permutations of $M$.
+Thus $W$ is cyclic, a contradiction. The ring lies among the
+$|M|^{|M|}$ maps on $M$. Cyclicity of its multiplicative group
+follows by taking elements of maximal prime-power orders and
+counting roots of $X^d-1$ for the resulting exponent $d$.
+\end{proof}
+
+For a group of degree at least eight which does not contain the
+alternating group, the failure of transitivity is therefore witnessed
+on ordered tuples of distinct letters of length at most eight, as in
+\GIfile{Algorithm/OutOrbital}{140--175}. All constructions in these
+proofs use lists on the given groups, subgroups of their permutation
+groups or quotients thereof. For the inductions on order and degree
+one can quantify over all multiplication tables or permutation
+subgroups up to the current bound. Every such test, including
+maximality, solubility and lifting a specified action, is primitive
+recursive on those lists.
+\section{Primitive quotients and alternating actions}\label{sec:g2}
+
+For $d\ge1$ put $\ell(d)=\max\{i:2^i\le d\}$ and
+\[
+ B(d)=d\prod_{0\le i<\ell(d)}(d-2^i).
+\]
+The integer $\ell(d)$ differs from the rounded logarithm $L(d)$
+used for the final time bound.  In the primitive quotient test even
+the direction of rounding is relevant.
+
+\subsection{The order theorem}
+
+\begin{proposition}\label{g2:maroti}
+In $\IS$, let $H\le S_d$ be primitive, $d\ge25$.  Either
+$|H|<d^{1+\ell(d)}$ or, for some $5\le m\le d$, $1\le k<m/2$ and
+$1\le r\le\ell(d)$, there is a bijection
+$e:[d]\longrightarrow\binom{[m]}{k}^{\,r}$ such that
+\[
+ A_m^r\ \le\ e H e^{-1}\ \le\ S_m\wr S_r
+\]
+in product action.  In particular $d=\binom{m}{k}^{r}$.
+\end{proposition}
+
+\begin{proof}
+We use the finite group arguments of \cite{Maroti} for the varying
+families in Mar\'oti's theorem \cite[Theorem~1.1, p.~632]{M02}.
+For the sporadic socles we can apply the published theorem directly
+on a fixed finite list.
+
+For a nonabelian simple group $T$ the two family results are
+\begin{enumerate}
+\item $|\operatorname{Aut}T|\le |T|^2$.
+\item If $T\triangleleft P\le S_s$ is transitive, $P$ is primitive
+and $C_P(T)=1$, then $P$ is of subset type as above with one
+coordinate, has order at most $B(s)$, or satisfies
+$s<25$ and $|P|\le s^{2\ell(s)-1}$.
+\end{enumerate}
+The socle and the point stabilizer must be taken in the
+\emph{same} action.  Indeed $P$ embeds in $\operatorname{Aut}T$
+by conjugation and $s=[T:T_x]$.  Thus lower bounds on proper
+subgroup indices apply to $T_x$ even when $P$ strictly contains
+$T$.  See \MAfile{AlmostSimple/Basic}{228--312}.
+The catalogue in Proposition~\ref{g1:catalogue} supplies exactly
+the five families in \MAfile{Assembly/Classification}{37--89}.
+The cyclic case is excluded by noncommutativity.
+
+First take a sporadic socle.  For the twenty-six fixed tables in
+\cite[\S12 and verification note T30/Edition, \S2]{Classification}
+we have $|\operatorname{Out}T|\le2$, giving the first assertion.
+For the second, $5\le s\le |T|$ by transitivity of $T$ and
+solubility of $S_4$.  On $[s]$ take all subgroups of $S_s$ and all
+embeddings of the fixed table into these groups.  Normality,
+primitivity, transitivity and the centralizer condition are finite
+tests.  The conclusion is also a finite test, since in subset type
+$m\le s$ and we need only try the bijections on the given lists.
+The whole implication is therefore a closed bounded assertion for
+each of the twenty-six tables.  An ordinary proof of these assertions
+gives an $\IS$ proof by evaluation at the finitely many numerals,
+as in \cite[\S2, Closed computations and bounded recognition]{Classification}.
+Relabelling the action and transporting the socle isomorphism then
+covers arbitrary presentations.
+
+Apply \cite[Theorem~1.1]{M02} to each of these primitive groups.
+In its product alternative $r\ge1$ and $1\le k<m$ since $s\ge5$.
+Here $m=2$ is impossible by the simultaneous
+complement pairing.  For $m\ge3$ the base $A_m^r$ is nontrivial
+and normal, so contains $T$.  Otherwise it would centralize $T$.
+This excludes $m=3,4$ by solubility.  Now $T$ is a simple normal
+subgroup of the base, hence one factor, and $C_P(T)=1$ forces $r=1$.
+Complementation gives $1\le k<m/2$, since complementary pairs would
+be blocks at equality.
+
+For the four Mathieu alternatives use just four-transitivity and
+the orders $7920$, $95040$, $10200960$, $244823040$, respectively.
+In the first two $s\ge11$ and in the last two $s\ge23$, by
+divisibility of $s!$.  Hence $|P|\le s^{2\ell(s)-1}$, since
+$95040<11^5$ and $244823040<23^7$.
+For $25\le s\le31$ the product of the four consecutive integers
+ending at $s$ contains $25,26$ or $29$ and cannot divide any of
+the four orders.  For $s\ge32$ we have
+$B(s)\ge B(32)=319979520>244823040$ by monotonicity.
+This proves the required assertion without a uniqueness assumption
+on the Mathieu actions.
+
+We turn to the varying families.
+The alternating calculation uses a least base among the $2^m$
+subsets of the letters and distinguishes the two small socles
+$A_5,A_6$ before using the ordinary automorphisms of $A_m$.
+See \MAfile{Alternating/AutBound}{34--77} and
+\MAfile{Alternating/Case}{112--181}.  In the linear case use
+\MAfile{Linear/OrderAut}{91--195} and
+\MAfile{Linear/Main}{125--387}.  The remaining classical and
+exceptional arguments are collected in
+\MAfile{Classical/Case}{34--43} and
+\MAfile{Exceptional/Case}{35--63}, with the automorphism bounds in
+\MAfile{Classical/AutBound}{302--308} and
+\MAfile{Exceptional/AutBound}{583--646}.
+In particular the numerical bounds on outer automorphisms here
+come from the family calculations.  Solubility alone would give
+no such estimate.
+
+These calculations use orders, stabilizers, matrix and root
+subgroups of the stated models.  The order formulas and automorphism
+descriptions apply under the same finite interpretation as in
+\cite[\S\S4,7,8,10,12,13]{Classification}.  One typical index calculation
+takes a group $U$ with $[U,U]\le Z\le Z(U)$, $Z$ and $U/Z$
+elementary abelian of exponent $p$, and $[u,U]=Z$ for $u\notin Z$.
+If $J\le U$ misses part of $Z$, choose a linear functional on $Z$
+killing $Z\cap J$ but nonzero on $Z$.  Its commutator form on $U/Z$
+is nondegenerate and $JZ/Z$ is isotropic.  Thus
+$[U:JZ]^2\ge[U:Z]$ and $[JZ:J]\ge p$.
+The coset action of a simple group on a proper subgroup is faithful,
+so some stabilizer in $U$ misses part of $Z$.
+This gives the required index bound by finite elimination
+(\MAfile{MinDegree/Heisenberg}{293--331}).
+
+There are two useful checks on the induction predicates.
+At rank $t$ in \MAfile{Linear/DegreeBoundCharTwo}{632--674}
+all subgroups under consideration are bit sets on at most
+$2^{t^2}$ matrices.  In \MAfile{Symplectic/QuadraticZeros}{431--619}
+the varying space has $2^{2j}$ elements at step $j$.
+One can quantify over all forms and functions on this list.
+In each case the induction is on finite table
+tests.  Numerical recursions use integer powers and products.
+
+The weight arguments in
+\MAfile{Exceptional/TorusHeis}{177--352},
+\MAfile{Exceptional/TorusHeis}{884--1177} and
+\MAfile{Exceptional/G2}{583--929} admit the following uniform
+replacement for complex scalars.  For the abelian group $A$ of
+order $a$ whose weights are used, take a prime divisor of
+$(a+2)!+1$ and over this prime field split $X^a-1$.
+At most $a$ adjunctions, each of degree at most $a$, suffice by
+factoring the remaining polynomial.  The roots are distinct.
+On a permutation module, or the invariant subspace in question,
+the projections
+\[
+   a^{-1}\sum_{j=0}^{a-1}\lambda^{-j}\rho(g)^j
+       \qquad (g\in A,\ \lambda^a=1)
+\]
+split each operator, and their products give the simultaneous
+weight spaces.  A nonzero linear map must be nonzero on one of
+these spaces.  Distinct weights give independent vectors.
+
+For example, a nontrivial additive weight $\psi$ on a central root
+group over $K$ yields distinct weights $c\mapsto\psi(uc)$ for
+distinct nonzero torus multipliers $u$.  Translation by $v$ in
+the other half of a Heisenberg system multiplies a weight on the
+first half by the character of the pairing with $v$.  Different
+$v$ give different characters, since a nonzero linear form onto
+$K$ takes every value.  Thus there are at least
+$|\chi(T_0)|\,|V|$ distinct weights for the torus image
+$\chi(T_0)$ and translation space $V$, besides the invariant
+constant vector.  Only the finite image of the torus in the product
+of the acting group and $K^\times$ is needed.
+For the two independent systems in $G_2$ put $z=(|K|-1)|K|$.
+If a weight is nontrivial on both central root groups we get $z^2$
+weights, otherwise the two families of size $z$ are disjoint.
+Here $z^2\ge2z$.  For two commuting involutions moving the same
+point, applying the product of the two differences from the
+identity to its indicator gives a nonzero common negative vector.
+The coefficient at that point is $1$ or $2$.  Each negative
+eigenspace has dimension at most half the degree by counting
+transpositions.  These arguments preserve the dimension
+inequalities in the cited proofs, including characteristic two in
+the root field, since the auxiliary scalar field has odd
+characteristic.
+
+It remains to pass from the family assertions to $H$
+(\MAfile{Reduction/Step1}{52--85}).  Choose a minimal nontrivial
+normal subgroup $M$ of $H$.  It is transitive.  If it is regular,
+a point stabilizer in $H$ embeds into $\operatorname{Aut}M$.
+Choose generators of $M$ successively outside the subgroup
+already generated.  At step $i$, starting at zero, this subgroup
+has at least $2^i$ elements, so the image of the next generator
+has at most $d-2^i$ choices.  There are at most $\ell(d)$ steps.
+This gives $|H|\le B(d)$.  It also covers abelian $M$ and
+$C_H(M)\ne1$, since a nontrivial normal centralizer is transitive,
+forcing $M$ to be regular.
+
+In the other cases $M=T_1\times\cdots\times T_t$, with isomorphic
+nonabelian simple factors of order $u$.  The case $t=1$ is the
+second family assertion.  Suppose $t\ge2$.
+For a point $x$, $H_x$ permutes the factors transitively since
+$H=MH_x$.  Hence the projections of $M_x$ to the factors are
+either all onto or all proper.
+
+If they are onto, $M_x$ is a product of diagonal groups on
+disjoint classes of factors.  Indeed, upon adding one more
+projection, its kernel over the preceding product is trivial
+or the full new simple group.  In the former case the resulting
+surjection from the preceding product factors through a single
+simple factor, since distinct factors commute.  No class has
+size one, as a normal subgroup of $M$ fixing $x$ fixes every
+point.  Hence $d\ge u^h$ for $h=\lceil t/2\rceil$.
+Faithful conjugation on $M$ gives $|H|\le t!\,u^{2t}$.
+Here $u\ge32$ by \MAfile{Reduction/Diagonal}{46--128}.  For
+$h=1$ we have $2u^4\le u^5$, and otherwise
+$t!\le u^{t(t-1)}$ and $t(t+1)\le5h^2$.  Thus
+$|H|\le u^{5h^2}\le d^{\ell(d)}$.
+
+If the projections $R_i$ are proper, then $M_x=\prod_i R_i$.
+Indeed the right side is normalized by $H_x$ and its product
+with $H_x$ is proper in $H$, so maximality of $H_x$ applies.
+The point set is now the product of the coset spaces $T_i/R_i$,
+of common size $s\ge5$.  Identify the coordinates by elements
+of $H_x$.  The group induced by a coordinate stabilizer on
+that coordinate is a primitive group $P$.  Otherwise transporting
+an invariant equivalence to the other coordinates and taking the
+product gives a nontrivial invariant equivalence for $H$.
+The corresponding $T_i$ acts faithfully, transitively and
+nonregularly, so its centralizer in $P$ is trivial.  This gives
+$H\le P\wr S_t$ and $d=s^t$.
+For the maps see \MAfile{Reduction/ProductType}{169--218}
+and \MAfile{Reduction/ProductAction}{260--534}.
+
+In the subset case the image of $T_i$ contains $A_m$ on the
+letters.  Indeed a nontrivial normal subgroup of a group between
+$A_m$ and $S_m$ contains $A_m$, by simplicity and the triviality
+of its centralizer.  This gives the full product inclusion.
+In each other case $|P|\le s^{2\ell(s)-1}$, since
+$B(s)<s^{1+\ell(s)}$ and $\ell(s)\ge2$.
+Consequently
+\[
+  |H|\le t!\,|P|^t
+    \le s^{t(t-2+2\ell(s))}
+    \le s^{t^2\ell(s)}\le d^{\ell(d)}.
+\]
+Here $t!\le s^{t(t-1)}$ and $t\ell(s)\le\ell(s^t)$.
+For a single almost simple group of degree $d\ge25$ the exception
+$s<25$ is already excluded.  Finally
+$B(d)<d^{1+\ell(d)}$, by the first factor in the product.
+
+Replace $k$ by $m-k$ using complementation if necessary.
+Equality $2k=m$ would give a block system by pairing a tuple
+with its simultaneous complement.  The pairs are proper since
+$d\ge25$.  The remaining bounds follow from
+$2\le m\le\binom{m}{k}$ and $d=\binom{m}{k}^r$.
+The subset action is faithful, since the subsets containing a
+given letter distinguish it from every other letter.
+In the convention of \MAfile{Statement}{49--88}, an element
+acts by $e(gx)_i=h_i(e(x)_{\sigma^{-1}(i)})$.
+The permutation quantified in \GIfile{Cited/Facts}{50--75}
+is $\sigma^{-1}$.  It is $\sigma$ which is a homomorphic
+function of $g$.
+\end{proof}
+
+\subsection{Two applications with different order tests}
+
+\begin{lemma}\label{g2:quotient}
+Write $b(Q)$ for the product of the orders of the nonabelian
+composition factors of $Q$, counted with multiplicity.
+For every quotient $Q$ of a primitive group of degree $d\ge1$,
+\[
+    |Q|\le\max\{24!,d^{1+\ell(d)}\}\,b(Q).
+\]
+\end{lemma}
+\begin{proof}
+Only product actions with $d\ge25$ require proof.  The normal
+subgroup $A_m^r$ has index at most
+$2^r r!\le d^{1+\ell(d)}$.  Its image is a product of the
+surviving simple factors, of order at most $b(Q)$ by refining
+the normal series.  This proves the bound directly for arbitrary
+kernels, as required by \GIfile{NonabelianChief}{506--582}.
+
+In particular let $n\ge1$, let $N$ be transitive and normal in
+$U\le S_n$, let $J'\triangleleft J\le U$, and suppose $J$
+maps onto a primitive group of degree $d\le n$ with kernel
+contained in $J'$.  Then $Q=JN/J'N$ is a quotient of the primitive group
+and of $JN/N$.  Since $N$ is transitive,
+Lemma~\ref{g3:quotients}, proved independently below, gives
+$b(Q)\le b(JN/N)\le n^{\ell(n)}$.  In particular
+\[
+ [JN:J'N]\le \max\{24!,n^{1+\ell(n)}\}\,n^{1+\ell(n)}.
+\]
+A trivial action on the empty set gives index one.
+This is the index used in \GIfile{NonabelianChief}{675--749}
+and \GIfile{Impl/TermChainKer}{1215--1235}.
+\end{proof}
+
+\begin{lemma}\label{g2:dispatch}
+For a primitive image $H$ of degree $d\ge2$, the integer
+enumeration test is
+\[
+              |H|\le d^{24953\ell(d)} .
+\]
+If it fails, there are product coordinates as in
+Proposition~\ref{g2:maroti}, with $(k+1)^2<m+2$.
+The possibilities $r=1$ and $r\ge2$ cannot both occur.
+For $r=1$ we have $m>2064$ and the preimage of $A_m$ has
+index at most two.  For $r\ge2$ the kernel on the coordinates
+has index between two and $r!$.
+\end{lemma}
+\begin{proof}
+The test holds below degree $25$ since $24!<2^{80}$,
+and subsumes $|H|<d^{1+\ell(d)}$.  In any product description
+put $x=\binom{m}{k}$ and take the smaller subset size.  If $m\le4$,
+the order is at most $24^r r!\le d^{5+\ell(d)}$ since
+$2^r\le d$.  Thus after failure we always have $m\ge5$ and
+$1\le k<m/2$.
+
+Suppose $m+2\le(k+1)^2$. Then $m\le2k^2$ and
+$x\ge(m/k)^k\ge2^k$, by multiplying the successive ratios
+$(m-i)/(k-i)$ for $0\le i<k$.  If $k^4\le m^3$, then
+$m\le(m/k)^4$ and
+\[
+     m!\le m^m\le (m/k)^{4m}\le (m/k)^{8k^2}\le x^{8k}.
+\]
+Otherwise, with $j=\lfloor\sqrt m\rfloor$, we have
+$m<(j+1)^2\le 2^{2j}$ and $jm<k^2$.  Hence
+$m!\le 2^{2jm}\le x^{2k}$.  In either case
+\[
+     |H|\le (m!)^r r!\le d^{8k+r}\le d^{9\ell(d)}.
+\]
+This excludes the fallback case purely by integer comparisons.
+In \GIfile{Impl/GenCase}{48--64} and
+\GIfile{Impl/GenCase}{179--235} the order test accepts equality.
+After a failure neither output $[0]$ nor output $[2]$ of
+\GIfile{Cited/AlgoCameron}{93--102} is possible.
+
+In the single-coordinate case every nontrivial normal subgroup
+contains $A_m$ and its centralizer is trivial.  A second description
+with at least two coordinates would give a normal product of
+at least two nonabelian simple groups.  The first $A_m$ would
+be a simple normal subgroup of this product, hence one factor,
+centralized by the others.  Also
+$2064!\le 2^{12\cdot2064}<2^{24953}$, so $m>2064$.
+For several coordinates, the action on them is transitive since
+equality on a proper orbit of coordinates would give blocks.
+The coordinate permutation is unique by varying one input
+coordinate at a time.  Its kernel gives the asserted index,
+unchanged on taking the preimage under any surjection onto $H$.
+\end{proof}
+
+\subsection{The kernel of an alternating quotient}
+
+The next bound is linear in the logarithm of the degree.
+The estimate for $b(Q)$ alone would not suffice here.
+
+\begin{lemma}\label{g2:transitive}
+Let $E\le S_f$ and let $\varphi:E\twoheadrightarrow A_q$ have
+transitive kernel $N$.  Then $q\le63$ or $2^q\le f^{12}$.
+\end{lemma}
+\begin{proof}
+Suppose $q\ge64$.  We can reduce to a primitive action as in
+\GIfile{TransitiveKernelReduction}{123--186}.
+For a nontrivial block system write $R$ for the kernel on blocks.
+If $R\le N$, pass to the action on blocks.  Otherwise
+$\varphi(R)=A_q$.  For some block $D$ its pointwise stabilizer
+$R_{(D)}$ lies in $N$.  Indeed the images of these stabilizers
+are normal in $A_q$.  If all were onto, their intersection would
+be onto as well, by taking successive commutators and using
+perfectness.  The intersection is trivial.  An element of $E$
+fixing $D$ pointwise commutes with $R$ modulo $R_{(D)}$, so its
+image is central and hence trivial.  The action of the setwise
+stabilizer $E_D$ on $D$ therefore still maps onto $A_q$ with
+transitive kernel.  In both reductions the degree decreases.
+For the induction fix the original $q$ and degree bound and use
+all permutation subgroups and map tables within these bounds.
+
+Suppose first that some minimal normal subgroup $M$ is not killed.
+Then $\varphi(M)=A_q$ by simplicity and $[M,N]=1$ by minimality, and $M$ acts freely, since
+$N$ is transitive.  We get $2^q\le q!/2\le |M|\le f$.
+Now suppose the socle is killed and $E$ has trivial soluble
+radical.  By the factor action in Lemma~\ref{g1:socle}, $q$ is at most
+the number $t$ of simple factors of the socle.  We have $2^t\le f^2$.
+Indeed, two different minimal normal subgroups are commuting
+transitive groups, hence both regular, and each exhausts the
+centralizer of the other.  The socle then has order $f^2$.
+For just one minimal normal subgroup apply the projection argument
+in the proof of Proposition~\ref{g2:maroti}.  Proper projections
+give $f\ge2^t$, and in the subdirect case the diagonal classes
+all have size at least two.  These arguments cover
+\GIfile{AffectThreshold}{57--239}.
+
+In the remaining case take a minimal nontrivial normal subgroup
+inside the soluble radical.  It is elementary abelian of order
+$f=p^a$ and regular.  The point stabilizer embeds by conjugation
+in $\operatorname{GL}_a(p)$ and still maps onto $A_q$.
+Thus $q!/2$ divides
+$p^{a(a-1)/2}\prod_{i=1}^a(p^i-1)$.  For odd $p$,
+\[
+ v_2(p^i-1)\le\ell(p+1)+v_2(i).
+\]
+For odd $i$ the valuation is $v_2(p-1)$.  On the first doubling
+one adds $v_2(p+1)$, and thereafter one adds one at each doubling.
+Since one of $p\pm1$ has valuation one, the inequality follows.
+Consequently $2^{\lfloor q/2\rfloor-1}\le
+(2(p+1))^a\le f^3$, using $v_2(a!)\le a$.
+Thus $2^q\le 8f^6$.  For $p=2$ take valuations at three.
+The odd indices contribute zero and
+$v_3(4^j-1)=1+v_3(j)$ by factoring off the part prime to three
+and then cubing.  Their sum over $2j\le a$ is at most $a$, so
+$\lfloor q/3\rfloor\le a$ and $2^q\le4f^3$.
+Here $f\ge2$.  This gives the required integer version of
+\GIfile{AffectThreshold}{240--278}.
+\end{proof}
+
+\begin{corollary}\label{g2:support}
+Suppose $N\ge2^{128}$, $f\le N$, $q^5>N^2$,
+and $E\le S_f$ is transitive with a surjection onto $A_q$.
+The kernel orbits, with the action induced by this surjection,
+are equivariantly the letters, the ordered distinct pairs, or
+the unordered pairs.  If $f<\binom q2$, only the letters occur.
+\end{corollary}
+\begin{proof}
+Put $j=\ell(N)$.  For $j\ge128$,
+$2^{2j}>(12(j+1))^5$ by induction, since
+$(130/129)^5<4$.  Hence $q>12(j+1)>201$ and $2^q>f^{12}$.
+Also $\binom q3\ge q^3/24>N$, since $N^{1/5}>24$.
+All comparisons of positive rational powers are made by raising
+to a common positive denominator.
+
+The image $P$ of a point stabilizer is proper by
+Lemma~\ref{g2:transitive}, and its index is at most $f$.
+For $s\ge200$ every proper transitive subgroup of $A_s$
+has index greater than $s^3$.  Indeed in $S_s$ Bochert's
+finite base bound in the primitive case gives index at least
+$\lfloor(s+1)/2\rfloor!$
+(\MAfile{Alternating/Bochert}{219--300}).  For $b$ blocks of size
+$a$ with $a,b\ge2$, the index in $S_s$ is at least
+\[
+ \frac{(ab)!}{(a!)^b b!}
+   =\prod_{i=2}^b\frac{\binom{ai}{a}}{i}
+   \ge 2^{(a-1)(b-1)} .
+\]
+Both lower bounds are at least $2^u$ with $4u\ge s$.
+For $u\ge50$, $2^u>128u^3$ by induction, and passing to $A_s$
+costs a factor two.
+
+Thus $P$ has an orbit of size one or two.  A smallest orbit of
+size $3\le a\le q/2$ would already give index at least
+$\binom qa\ge\binom q3$.  If a letter is fixed, either
+$P=A_{q-1}$ on the remainder or its index there is less than
+$(q-1)(q-2)/6$, forcing a second fixed letter by the same gap
+and subset count.  For an invariant pair with set stabilizer $D$,
+$[D:P]<(q-2)/3$, so $A_{q-2}\le P$.  Indeed any proper subgroup
+of $A_{q-2}$ has index at least $q-2$ by faithfulness of the
+coset action and comparison of factorials.
+As $[D:A_{q-2}]=2$, this gives the two pair stabilizers.
+The map $gx\mapsto\varphi(g)P$, for the chosen point $x$,
+is onto and has the kernel orbits as fibres.  All have equal size.
+This proves the assertions used in
+\GIfile{Paper/SupportThresholds}{202--274} and
+\GIfile{Assembly/AggParams}{30--67}.
+
+In the natural case each fibre has size at most $N/q<N^{3/5}$.
+For any further $q'$ with $(q')^5>N^2$ this is smaller than
+$\binom{q'}2\ge(q')^2/4$.  In particular any such quotient
+on a transitive row has the natural action.  A subset level
+$1\le a\le q'/2$ of degree $q'$ must then be $a=1$ by
+monotonicity of the binomial coefficients up to the middle.
+\end{proof}
+\section{Integral equations and affine transporters}\label{sec:primitive}
+
+Two of the local computations in the graph algorithm involve
+linear algebra of unbounded dimension.  We give the algorithms and
+their cost estimates here.  Throughout, permutation groups are
+specified by lists of permutations, with composition of functions
+as product.  We use the elementary permutation routines of
+Lemma~\ref{g5:primitives} below.  Their proof is independent of the
+present section.  In particular one can compress a generating list
+on $s$ letters to at most $s^2$ elements and express each new element
+by a straight-line program in the old generators.  The program
+is evaluated on any prescribed homomorphic images as soon as the
+new element is obtained.  No iterated substitution of words is needed.
+
+\subsection{Two integral normal forms}
+
+\begin{lemma}\label{pr:integer}
+There are deterministic polynomial bit algorithms for row Hermite
+reduction with a left multiplier on integral matrices of full column
+rank and for Smith reduction with both multipliers on nonsingular
+square integral matrices.  The algorithms, including their bounds,
+are justified in $\IS$.
+\end{lemma}
+
+\begin{proof}
+We use the sign and digit lists of \GIfile{Cited/AlgoLinear}{35--61}
+and the conventions of \GIfile{Cited/AlgoTerminal}{104--174}.
+Given an $r$ by $c$ matrix of rank $c$, append $r-c$ coordinate
+columns, on rows complementary to a nonsingular $c$-row minor.
+Call the resulting square matrix $B$ and set $\Delta=|\det B|$.
+The minor, determinant and inverse can be computed by ordinary
+pivoting with reduced fractions.  After eliminating a nonsingular
+pivot block, an entry of the remaining block is the corresponding
+bordered minor divided by the pivot determinant, by expansion or
+block elimination.  The same applies with extra right hand sides.
+If input entries have at most $a$ bits, the absolute minors of
+order $j$ are bounded by $j!2^{aj}$.  Reduction by the Euclidean
+algorithm after each step thus suffices.  In particular
+$\log_2(1+\Delta)$ has a polynomial bound.
+
+The row lattice contains $\Delta\mathbb Z^r$, by the adjugate
+identity.  At column $i$ keep generators for the lattice with
+its first $i-1$ entries zero, including $\Delta e_j$ for $j\ge i$.
+Other generators may be reduced modulo $\Delta$ in the remaining
+columns.  Make the positive gcd $g$ of column $i$ by successive
+two-entry extended gcd operations.  In the resulting row $v$ reduce
+all entries to the right modulo $\Delta$ after each operation.
+The row still belongs to the lattice.  The next kernel is generated
+by the rows
+\[
+             z-(z_i/g)v
+\]
+for the old generators $z$, with the remaining $\Delta e_j$ retained.
+Indeed, in a combination with vanishing $i$-th entry the subtractions
+cancel.  Reduce the tails again.  Retain $v$ as the $i$-th basis row
+and reduce the entries above it modulo $g$ by subtracting multiples
+of $v$, reducing the still later columns modulo $\Delta$.
+They will be processed in turn.  This preserves generation, since
+the tail kernel is still available.  Each column uses a linear
+number of gcd operations in the current list, whose length increases
+by at most $r$ per column.  For two entries of absolute value at most
+$\Delta$ the Euclidean algorithm uses $O(1+\log(1+\Delta))$ divisions
+(two remainders at least halve the positive argument), with
+coefficients of polynomial bit length by multiplying their
+two-by-two step matrices.  All remaining operations have the same
+kind of bound.  This also covers $\Delta=1$.
+
+The resulting upper triangular matrix $H$ has the required positive
+pivots and reduced entries.  Since the two row bases generate the
+same lattice, $U=HB^{-1}$ and $U^{-1}$ are integral, with polynomial
+bit bounds by minors.  Deleting the appended columns from $UB$
+gives the asserted rectangular reduction, including the zero bottom
+rows.
+
+For Smith reduction first form $H$ for a square input.  Alternate
+transposition and row reduction.  If $H'$ is the reduced transpose,
+the product of its first $i$ pivots divides that of $H$ for each $i$.
+In fact the projection of the row lattice of $H^t$ on the first $i$
+coordinates contains the projection generated by its first $i$
+rows, and the two indices are the respective products.  The index
+formula follows at once by reduction in a triangular basis.  A
+strict change halves the product of all the prefix products at
+least, initially at most $\Delta^r$.  In case of equality at every
+$i$, each projected row is a combination of the first $i$ projected
+rows.  Consequently the entries $h_{ij}$, $j>i$, are divisible by
+$h_{ii}$.  To see this first clear row one by subtracting multiples
+of column one from later columns, using the equality at $i=1$.
+These operations on transposed rows preserve the equalities for all
+longer prefixes.  Continue with rows two through $r$.  Clearing a
+row leaves the lower rows unchanged.  This gives a diagonal matrix.
+
+There are at most $1+r\lceil\log_2(1+\Delta)\rceil$ such comparisons.
+The reduced matrices have entries bounded by $\Delta$.  Carry the
+left and right multipliers, interchanging and transposing them when
+transposing a matrix, and transpose back if necessary.  Bit lengths
+of products grow additively, with an extra $1+\lceil\log_2 r\rceil$
+per factor.  The bounds on individual factors thus give polynomial
+bounds on the accumulated multipliers.
+
+Finally for $i=1,\ldots,r$ compare the $i$-th diagonal entry with
+each later entry.  For the positive pair $a,b$ choose $ua+vb=g$
+with $g=\gcd(a,b)$ and use
+\[
+ \begin{pmatrix}u&v\\-b/g&a/g\end{pmatrix}
+ \begin{pmatrix}a&0\\0&b\end{pmatrix}
+ \begin{pmatrix}1&-vb/g\\1&ua/g\end{pmatrix}
+     =\begin{pmatrix}g&0\\0&ab/g\end{pmatrix}.
+\]
+Both multipliers have determinant one.  Each earlier divisibility
+persists and the current entry divides all later ones after its
+pass.  All diagonal entries still divide $\Delta$.
+The displayed bounds are integer inequalities after clearing
+denominators and replacing logarithms by digit counts.  The loops
+and their checks therefore use bounded induction in a primitive
+recursive language.  A fixed power of the input cell count bounds
+the bit length of every output entry, since the count is at least
+two.
+\end{proof}
+
+Here is how to use the lemma on a finite abelian section $A/N$ of a
+permutation group.  Order a generating set modulo $N$.  For each
+generator take its order modulo $N$ and the preceding generators.
+Start with $s!$ and divide out primes when the corresponding power
+is in that preceding group.  This gives the required order by
+Lagrange's theorem.  Evaluate a straight-line expression for the
+power to obtain a relation with that positive pivot and with
+coefficients on preceding generators.  One may count exponents
+along the program by additions and negations, of bit cost polynomial
+in its length.  These triangular relations present the section, since
+successive division, starting at the last generator, leaves unique
+digits in the indicated ranges.  Direct sums concatenate these
+relations in separate coordinates.  Quotients add rows for the
+subgroup to be killed.
+
+For a map into such a presentation stack the rows of generator
+images over the target relation matrix.  This matrix has full column
+rank even if the image does not.  Row Hermite reduction decides a
+lifting equation by triangular division and supplies its solution
+through the left multiplier.  The rows of the multiplier corresponding
+to zero rows give the integral kernel, whose projection onto the
+source coordinates generates the kernel in the section.  This deals
+also with simultaneous equations and diagonal images.  Smith
+reduction of the square Hermite block supplies cyclic coordinates
+in both directions.  For a trivial section or an empty direct sum
+one uses the unique empty coordinate list.
+
+\subsection{An order estimate for soluble linear groups}
+
+The following elementary bounds will make the cost of splitting a
+module independent of the ambient dimension.
+
+\begin{lemma}\label{pr:order}
+A soluble irreducible subgroup $G$ of $\mathrm{GL}(V)$, for a
+nonzero finite vector space $V$ over $\mathbb F_p$, satisfies
+$4|G|\le |V|^{14}$.  A soluble primitive permutation group of
+degree $b\ge2$ has order at most $b^{15}$.
+\end{lemma}
+
+\begin{proof}
+First a soluble permutation group of degree $t$ has order at most
+$4^{t-1}$ for $t\ge1$.  For several orbits multiply the bounds.
+For a transitive imprimitive action with $h$ blocks of size $l$
+multiply $4^{h-1}$ by $(4^{l-1})^h$.  In a primitive action a
+minimal nontrivial normal subgroup is elementary abelian: take
+its last nontrivial derived group and then a subgroup killed by a
+prime.  Its orbits give transitivity and, being abelian and faithful,
+it is regular.  The point stabilizer acts faithfully by conjugation,
+since an element centralizing a transitive group and fixing one point
+fixes all.  Thus for $t=q^e$ with $q$ prime the order is at most
+$q^{e(e+1)}\le4^{q^e-1}$.  Indeed $q\le2^{q-1}$ and
+$e(e+1)/2\le1+q+\cdots+q^{e-1}$ by summing the inequalities
+$j\le q^{j-1}$.  The stabilizer is irreducible on the regular
+subgroup, as cosets of an invariant proper nonzero subspace would
+be blocks.  Hence the final assertion follows from the linear one.
+
+Write $d=\dim V$.  If $G$ permutes $t>1$ summands of a direct sum
+transitively, the stabilizer of a summand acts irreducibly there.
+Otherwise a proper invariant subspace transports consistently to
+all summands and their sum contradicts irreducibility.  The kernel
+of the permutation embeds in the product of these induced groups.
+The first estimate and induction on dimension give the bound,
+with $4^{t-1}$ absorbed by the $t$ factors of four.
+
+Suppose now there is no such system of summands.  Choose a maximal
+abelian normal subgroup $A$ of $G$.  The commutative algebra
+$L=\mathbb F_p[A]$ is a field.  We recall the finite argument.
+For any commutative matrix algebra with identity its nilpotents
+form the kernel $J$ of $x\mapsto x^{p^a}$ for $p^a$ at least the
+dimension of the algebra.  Indeed, powers of a nilpotent before the
+first zero, starting with $1$, are linearly independent.  A basis of
+$J$ consists of commuting nilpotents, so a sufficiently long product
+is zero by counting the factors.  Thus $JV$, if $J\ne0$, is a proper
+nonzero invariant subspace in our application.  A reduced finite
+commutative algebra is a product of fields.  For a direct proof, a
+nonzero nonunit has a positive power which is a proper idempotent:
+take an exponent in the periodic range divisible by its period.
+Split by this idempotent and iterate.  The primitive idempotents
+are permuted by the normalizing group and give a direct sum, hence
+here there is just one.
+
+The centralizer of $L$ in $G$ has index at most $[L:\mathbb F_p]\le d$.
+Indeed a finite multiplicative subgroup of a field is cyclic:
+the largest prime powers dividing element orders can be attained
+together by multiplying elements of coprime orders, and the root
+bound for the resulting exponent gives the assertion.  A generator
+of $L^\times$ generates the field, and the possible images are roots
+of its minimal polynomial.  Also $G\cap L^\times=A$ by maximality.
+
+Starting with this centralizer $C$, while $C>A$ choose $Y/A$ minimal
+nontrivial normal in $G/A$ inside $C/A$.  It is elementary abelian
+of order $r^u$ for a prime $r$.  Commutation is an alternating
+pairing with values in the scalar $r$-th roots of unity.  Indeed
+$[Y,Y]\le A$ is central in $C$ and $y^r\in A$ for $y\in Y$.
+The centre of $Y$ equals $A$ by maximality, so the pairing is
+nondegenerate and $r\ne p$.  Replace $C$ by $C_C(Y)$, again normal
+in $G$.  The index in this step is at most $(|Y/A|r)^u$: an
+automorphism induced by $C$ is determined by the images of $u$
+basis lifts, and above any one coset a prescribed $r$-th power
+admits at most $r$ scalar multiples.
+
+Let $M$ be the product of the orders of the successive $Y/A$.
+Then $M\le d^2$.  In fact products of one representative from
+each factor are nonzero simultaneous eigenvectors in
+$\operatorname{End}_L V$ for conjugation by the lifts.  Later
+factors commute with earlier ones.  Distinct products are separated
+by the pairing in a coordinate where they differ.  Eigenvectors
+with distinct lists of eigenvalues are independent, as follows by
+applying an operator minus one of its eigenvalues to a shortest
+dependence.  The total index in these steps is at most
+$M^{1+\log_2 M}\le2^{10d}$: for $h=\lceil\log_2 d\rceil$ use
+$2h+4h^2\le10d$, since $h\le d$ and $h^2\le2d$ (check $h\le3$
+directly and use $h^2\le2^h$ for $h\ge4$ by induction).  The final centralizer is $A$.
+Thus $4|G|\le4d\,|V|\,2^{10d}\le |V|^{14}$.
+All subgroup choices in this order proof are bounded by subsets
+of finite multiplication tables.  They are not instructions to
+enumerate the group in the algorithm.
+\end{proof}
+
+\subsection{Finding a decomposition}
+
+We need a polynomial algorithm on a module even when its structure
+as a module is unknown.  Write $H\le S_s$ for the input group,
+$V=\mathbb F_p^d$, $p\le s$, and $G$ for its soluble linear image.
+All groups used for computation are kept by generators of their
+preimages or lifts in $H$.  For example, a subgroup of polynomial
+index specified by a stabilizer test on an orbit is obtained by
+breadth first search on that orbit.  For a representative $t_x$
+sending the initial object to $x$, the elements
+$t_{a x}^{-1} a t_x$, for input generators and inverses $a$, generate
+its stabilizer by telescoping.  A subgroup defined as a kernel is
+handled by the same construction on images.  The normal closures
+and derived groups needed below can be computed on the permutation
+lifts and then mapped down.  No recognition of an arbitrary matrix
+group is involved.
+
+\begin{lemma}\label{pr:split}
+In polynomial time one can obtain one of the following:
+\begin{enumerate}
+\item a nonzero proper invariant subspace of $V$,
+\item a direct sum of $b\ge2$ equal-dimensional spaces and a subgroup
+of $H$ of index at most $b^{58}$ preserving each space,
+\item a subgroup of index at most $24d$ acting by scalar multiplication
+over an explicitly given field $L\subseteq\operatorname{End}_{\mathbb F_p}V$.
+\end{enumerate}
+Here $d>0$.  In the last two alternatives we obtain coset
+representatives as well.
+\end{lemma}
+
+\begin{proof}
+Start with $A=1$ abelian normal in $G$.  We will occasionally
+enlarge $A$ strictly while keeping these properties.  This happens
+at most $s^2$ times since $|G|\le s!$.
+
+Compute $L=\mathbb F_p[A]$ by closing a linear span under products,
+using at most $d^2$ increases.  Find its radical $J$ by the Frobenius
+kernel in Lemma~\ref{pr:order}.  If nonzero, return $JV$.  Otherwise
+the product of fields can be split by solving $x^p=x$.  The solution
+space is the product of their prime fields.  Successively decompose
+$V$ into the common eigenspaces of a basis of this space, trying all
+$p$ eigenvalues at each step.  The nonzero summands are precisely
+the spaces of the primitive idempotents, since the solution space
+contains these idempotents.  There are at most $d$ summands.  If
+there is more than one orbit of summands return an orbit sum.  In
+a transitive action on more than one summand, find a maximal proper
+invariant partition by merging blocks as in Lemma~\ref{g5:primitives}.
+The sums over its $b$ blocks are permuted by a soluble primitive
+group.  By Lemma~\ref{pr:order} the kernel of this permutation action
+has index at most $b^{15}$.  This gives the second alternative.
+
+We are left with a field $L$.  Let $S=G\cap L^\times$ and
+$C=C_G(L)$.  Test membership in $S$ on a given group element by
+linear equations.  We do not need generators of $S$.  The preimage
+of $C$ has index at most $d$, by the field automorphism bound, and
+can be found on the orbit of an ordered basis of $L$ under conjugation.
+If $C=S$ we have the third outcome.
+
+Here is a construction applicable to any normal $C_0$ of $G$ with
+$S<C_0\le C$ for which lifts of generators are available.  Find
+the last member of its derived series not contained in $S$.  The
+series of images decreases strictly down to $1$, in at most $s^2$
+steps, regardless of the kernel on the permutation side.  The
+corresponding image in $C/S$ is a nontrivial abelian normal subgroup
+of $G/S$.  Choose a nonzero characteristic elementary abelian part
+$U$ as follows.  For each prime $r\le s$ raise the generators to the
+largest divisor of $s!$ prime to $r$.  This generates the $r$-part.
+For a nontrivial part take the last nontrivial group of $r^i$-th
+powers.  The generators so obtained have lifts in $C_0$.
+
+The commutator of lifts gives an alternating pairing on $U$ with
+values in $S[r]$, the elements of $S$ killed by $r$.  If all values
+on generators are trivial the lifts commute.  Otherwise use any
+nontrivial value as a primitive $r$-th root and tabulate its $r$
+powers to express the pairing over $\mathbb F_r$.  Solve the radical
+equations on the generator list.  This is valid for a dependent
+list: the nullspace maps onto the radical, and a vector maps
+to zero exactly when its lift is scalar.  If a basis vector of the
+nullspace has nonscalar lift, the full inverse image of the radical
+in $C$ is abelian, normal in $G$ and centralizes $A$.  Here and below
+normality follows since conjugation acts by field automorphisms on
+the scalar values, preserving triviality.  Adjoin the conjugates
+of that lift to $A$ and restart.
+
+Otherwise the pairing is nondegenerate.  The eigenvector argument
+of Lemma~\ref{pr:order} gives $|U|\le d^2$.  Enumerate $U$ by
+multiplication and scalar comparison, storing one lift and additive
+coordinates per class.  Among the spans of $G$-orbits of nonzero
+vectors choose one of smallest dimension, say $W$.  It is irreducible
+for $G$.  If the restricted pairing is trivial enlarge $A$ as before.
+In the remaining case it is nondegenerate, since its radical is
+invariant.  Thus $\dim_{\mathbb F_r} W=2w\ge2$, $r\ne p$ and $L$
+contains the $r$-th roots of unity.  The image on $W$ has order
+at most $|W|^{14}$ by Lemma~\ref{pr:order}.  Both enumeration and
+the computation of the spans require only polynomial time.
+
+Call a class $x\in W$ good if for a lift $X$ the scalar $X^r$ is
+in $(L^\times)^r$.  Changing a lift does not affect this property.
+It can be tested by raising $X^r$ to $(|L|-1)/r$.  On every
+totally isotropic subspace the map
+\[
+                 x\longmapsto X^r\bmod (L^\times)^r
+\]
+is linear with target of order $r$, since the lifts commute.
+On all of $W$ it is linear for odd $r$ by the class-two product
+formula, whose commutator exponent is $r(r-1)/2$.  Construct a
+Lagrangian of dimension $w$ by successively taking paired vectors
+and their perpendicular complement.  Within it the good subspace
+has dimension $k\ge w-1$.  When $w=1$, try all lines, so a nonzero
+good subspace is found for odd $r$ as well.
+
+Suppose $k\ge1$.  Lifts $X_1,\ldots,X_k$ of a basis of this
+subspace commute, and each $X_i^r$ has an $r$-th root in $L$.
+They are simultaneously diagonalizable over $L$, since each
+polynomial $t^r-X_i^r$ splits with distinct roots.  After choosing
+one root per lift, index their possible joint eigenvalues by
+$\mathbb F_r^k$.  Conjugation by lifts of $W$ translates the
+indices through all $r^k$ possibilities by nondegeneracy.  Thus
+$b=r^k$ spaces occur, all of equal dimension.  They are computed
+by splitting the reduced commutative algebra generated by $L$ and
+these matrices, using the Frobenius procedure above.  Indeed this
+algebra is a product of copies of $L$, one for each distinct joint
+eigenvalue tuple, by polynomial interpolation.  Finding a root in
+a large field is unnecessary.
+
+An element acting trivially on $W$ conjugates each $X_i$ to a scalar
+multiple of itself.  On joint eigenvalue indices it acts by
+$x\mapsto ax+c$, where $a$ is the common exponent on the $r$-th
+roots under its field automorphism and $c\in\mathbb F_r^k$ records
+the changes of origins.  Hence the ordered spaces have orbit of
+size at most
+\[
+           |W|^{14}r^{k+1}\le b^{58},
+\]
+since $2w\le4k$.  Search that orbit and return its stabilizer.
+The whole group need not permute the original spaces.
+
+It remains to handle $r=2$, $w=1$ with no good nonzero class.
+In this case centralize the two chosen lifts in $C$.  The resulting
+$C_1$ contains $S$ and is normal in $G$, since it centralizes the
+whole inverse image of $W$ in $C$.  Its index in $C$ is at most
+$6\cdot2^2=24$: the ordered pair of classes has at most six
+images, and the square of each lift is fixed under $C$.  If $C_1=S$
+return the third outcome.  Otherwise apply the construction with
+$C_0=C_1$.  A second exceptional plane commutes with the first.
+For nonzero classes, one in each plane, choose lifts $X,Y$.
+Both squares are nonsquares, so $(XY)^2$ is a square.  The product
+is nonscalar since a companion in the first plane conjugates it
+to $-XY$.  Its two eigenspaces have equal dimension.  They are
+again obtained by splitting the algebra.  Fixing both planes
+pointwise on classes costs index at most $6^2$, after which only
+a swap of the eigenspaces is possible.  Thus the ordered pair has
+orbit of size at most $72$.  This gives the required bound for
+$b=2$ and finishes the construction.
+\end{proof}
+
+\subsection{The affine algorithm}
+
+\begin{proposition}\label{pr:affine}
+Given an affine action of $H\le S_s$ on $\mathbb F_p^d$ by generator
+images, where $p\le s$ is prime and the linear image is soluble,
+one can find the transporter between two given vectors in polynomial
+bit time.  The answer is empty or consists of a representative and
+generators of the source stabilizer in $H$.  This assertion, with
+a fixed polynomial bound, is provable in $\IS$.
+\end{proposition}
+
+\begin{proof}
+For $d=0$ return the whole group.  In positive dimension apply
+Lemma~\ref{pr:split} to the linear parts.  For an invariant
+subspace first solve the problem on the quotient.  Translate the
+target back by the representative found there.  The stabilizer of
+the source class acts affinely on its fibre, so after choosing the
+source as origin solve the remaining problem on the subspace.
+The resulting coset, translated forward, is exactly the answer.
+
+If a subgroup $B$ of bounded index is supplied, run in each coset
+$uB$ with target pulled back by $u$.  When the subgroup preserves
+the summands of a decomposition, impose the coordinate conditions
+successively.  On each component there is a well-defined affine
+action because the linear parts preserve every summand.  After
+each success pull back the target by its representative and
+continue in the stabilizer just obtained.  Combine the nonempty
+answers $x_iD_i$ by retaining $x_1$ and taking the subgroup generated
+by all $D_i$ and $x_1^{-1}x_i$.  Each generator fixes the source,
+and every solution belongs to the resulting coset.
+
+Here is the procedure when $B$ acts by scalars in its linear part.
+Write the action as $v\mapsto\lambda(g)v+t(g)$, and put
+$L_0=\mathbb F_p[\lambda(B)]\subseteq L$.  A finite subalgebra of
+a field containing $1$ is a field.  Compute the preimage
+$N=\ker\lambda$ by successive small orbits.  In detail, for a prime
+$q\le s$ set
+\[
+                 e_q=\prod_{\substack{1\le j\le s\\q\nmid j}}j .
+\]
+The homomorphism $\lambda^{e_q}$ has image of order at most $s$.
+Indeed each permutation has order dividing $\operatorname{lcm}
+(1,\ldots,s)$, and the scalar group is cyclic.  The exponent $e_q$
+kills all other prime parts and is a unit on the $q$-part.  Intersect
+the kernels successively by enumerating the current image and
+using the stabilizer algorithm.  The same argument finds a lift of
+a prescribed scalar: solve one power condition, adjust the target
+by the solution and continue in the kernel.  Check the final value
+to exclude a scalar outside the group.
+
+The translations of $N$ form the $\mathbb F_p$-span $U_0$ of
+the generator translations.  By normality this is stable under
+$\lambda(B)$, hence under $L_0$.  For a general scalar subgroup this proves only $L_0$-stability.
+In our two scalar cases $\lambda(B)$ contains $A$, so $L_0=L$.  On $V/U_0$ the affine action factors through the abelian
+scalar group.  If this group is trivial, only equality of classes
+is required.  Otherwise one element with $\lambda\ne1$ has a unique
+fixed point there, obtained by division by $1-\lambda$.  Commutation
+makes that point fixed by the whole group.  With this point as
+origin, the zero vector can be sent only to zero, by every element.
+For a nonzero source solve for the unique possible scalar in $L_0$
+by linear equations, then perform the lift test.  Uniqueness holds
+because every nonzero difference of scalars acts invertibly on the
+quotient.  The stabilizer of the class is thus either $B$ or $N$.
+
+For the actual vectors correct the representative by a translation
+of $N$ using linear equations in its generators.  Correct each
+generator of the class stabilizer to fix the actual source in the
+same manner.  Adjoin the kernel of the translation homomorphism on
+$N$, computed by setting translation coordinates to zero one at a
+time, each with orbit size at most $p$.  These generate the full
+stabilizer: modulo the translation kernel every translation is
+specified by its value, and the corrected generators cover the
+quotient of the class stabilizer by $N$.  This finishes the scalar
+case without any further recursion.
+
+At a node all computations apart from its children cost a fixed
+polynomial in the original data size.  Keep each subgroup on the
+original $s$ letters, with compressed generators.  Record the
+current affine matrices and vectors in the current basis and
+evaluate lifts by straight-line programs in the current generators.
+This prevents the size of a call from depending on products of
+earlier word lengths.  Quotient and fibre dimensions sum to $d$.
+For $b$ equal summands there are at most $b^{59}$ child calls of
+dimension $d/b$.  Thus the sum of the sixtieth powers of positive
+child dimensions is at most $d^{60}$.  Along a proper recursive
+call dimension decreases.  The total count of nodes is at most
+$(d+1)d^{60}$ for $d\ge1$, by summing over levels.  The at most
+$24d$ scalar trials are local work.  These estimates give one
+polynomial bit bound.
+
+For the arithmetic justification, at fixed input sizes one can
+list all subgroups on the given letters, all affine tables in
+dimensions up to $d$, and the vector pairs.  Validity, including
+solubility of the image, and equality with a specified transporter
+are primitive recursive tests on these tables.  Induct on dimension
+for the existence of a list of checked executions up to that
+dimension.  All same-level loops are bounded by the displayed
+estimates.  The group order lemma is proved by the same bounded
+table induction, with ambient bounds enlarged in advance to cover
+the smaller linear groups and permutation images used there.
+The algorithm itself uses only the generator computations.
+\end{proof}
+
+Taking zero translations and equal vectors gives exactly
+\GIfile{Cited/AlgoLinear}{117--159}.  The distinction between the
+linear image and the input group matters in this application.
+For a right action pass to the left action by inverses and invert
+the representative on return.  The same procedure works for the
+finite abelian affine actions below.  Filter a finite abelian
+group by successive multiplication by primes in a factorization of
+its order, repeating with multiplicity.  The filtration is
+characteristic and ends at zero.  Its layers are elementary abelian
+and the primes in our applications divide products of permutation
+group orders and a sign factor.  Trial division up to the largest
+permutation degree, increased to two if needed, suffices.  Use
+Lemma~\ref{pr:integer} for the coordinates.  At each step work in
+the stabilizer of the previous source class and solve on its
+fibre.  The new linear action is a subquotient action of the
+soluble image.  The number of steps is bounded by the bit length
+of the order.  One may use the original cyclic coordinates at
+every step, since a subgroup in this filtration is just the
+multiple by the product of the primes so far.  Hence the
+presentations and lifts keep polynomial size.
+\section{Inherited decompositions and exact transporters}\label{sec:g3}
+
+We follow the unrestricted string procedure of \cite{HR}, in the form
+\GIfile{Algorithm/Procedure}{135--261}. The initial domain for graphs will
+be the ordered vertex pairs. Two points of the transfer merit particular
+care. The algorithms for a small test set and for a rectangle make
+recursive calls on the current permutation action. This is what preserves
+earlier progress. Also, some of the choices in the mathematical description
+are functions on collections of arbitrary sets. We shall need only their
+values on finite lists.
+
+\subsection{The recursion invariant}
+
+Write $D\subseteq\Omega$ for the active domain, $s=|D|$,
+$G\leq\mathrm{Sym}(\Omega)$ for the group preserving $D$, and $x,y$ for
+the strings. Permutations compose from right to left. The answer sought is
+\[
+ I(G,D,x,y)=\{g\in G:\ y(gv)=x(v)\text{ for every }v\in D\}.
+\]
+It is empty or a left coset $t A$, where $A=I(G,D,x,x)$. For an invariant
+$D_1\subseteq D$, first solve on $D_1$. Failure there is final. With answer
+$t H$ there, the answer on $D$ is
+\[
+ t I(H,D\setminus D_1,x,y\circ t).
+\]
+We also use a cover by cosets $t_j H_j$ in $G$, together with a list of
+pieces $P_i$ already known to lie in the answer. It suffices that their
+union contain the answer. The exact result is then
+\begin{equation}\label{g3:union}
+ \bigcup_i P_i\ \cup\
+ \bigcup_j t_j I(H_j,D,x,y\circ t_j).
+\end{equation}
+Indeed the term at $j$ is the intersection with $t_jH_j$. If the
+nonempty cosets in the resulting union are $u_i V_i$, choose $u_0$ among
+the representatives. The generators of the $V_i$ and the differences
+$u_0^{-1}u_i$ generate $A$. All these elements belong to $A$, and
+multiplication by $u_0^{-1}$ on the left puts every term of the union
+inside their group. This last argument needs equality with the answer
+before taking generators. See \GIfile{Algorithm/Exact}{123--235} and
+\GIfile{Algorithm/Exact}{267--325}.
+
+A call to \emph{Solve} of size at most $N_0=2^{128}$ uses direct search
+on the restricted action, lifting the result by full preimage. At larger
+sizes start a phase of size $N=s$. Pass to the faithful image on $D$,
+number both palettes together, and retain the restriction homomorphism
+for lifting the answer. Initialize the following data, as in
+\GIfile{Algorithm/State}{126--187} and
+\GIfile{Algorithm/FreshState}{91--130}.
+
+\begin{itemize}
+\item Keep a chain of invariant equivalence relations from equality
+to a relation identifying points of the same orbit. For consecutive levels
+$F\le C$, store an upper bound $d$ on the number of $F$-classes
+in each $C$-class within one orbit. Store also a bound $c\le d$ on
+the alternating width of the action on these classes by the stabilizer
+of the coarse class. Initially take one interval up to the orbit
+partition, with $d=c$ the largest orbit size. Omit it if $d=1$.
+See \GIfile{Algorithm/FreshState}{186--209}.
+\item The alternating width is the largest $t\ge5$ for which a subgroup
+has a quotient $\mathrm{Alt}(t)$, or zero if there is none. This width is
+at most the permutation degree, by order, and does not increase under
+sections. An extension has width bounded by the maximum for kernel and
+quotient. Indeed a simple image of a subgroup either kills its intersection
+with the kernel or is already the image of that intersection. This applies
+also to subgroups of direct products.
+\item A retained row action of degree $m$ consists of an equivariant
+surjection to $m$ rows with action $\mathrm{Alt}(m)$, and a partition into
+at least two columns occurring in the chain. In the kernel fixing each
+column all even row permutations occur. Its row kernel is transitive on
+each cell. Initially there is no row record. A counter $h$ starts at two.
+\end{itemize}
+
+Restriction to a subgroup and an invariant subdomain preserves the
+interval inequalities. Indeed each new coarse class inside an orbit
+is part of an old one. Its stabilizer in the subgroup acts on the
+surviving fine classes by restriction from a subgroup of the old
+constituent. Restricting both the class and the orbit matters here.
+Equivalently one tests all epimorphisms on subgroups of the stabilizer
+that kill the pointwise kernel on fine classes
+(\GIfile{Algorithm/HierInv}{170--221}, \GIfile{Algorithm/HierInv}{534--579}).
+The parameter $t$ in such a test can always be bounded by $|\Omega|$.
+
+A \emph{Continue} call retains $N$. At $s^{10}\le N^9$ it calls
+\emph{Solve}. Otherwise, for an intransitive group use the orbit rule
+with a largest orbit first. Keep the row data on this orbit if at least
+two columns remain. The full kernel fixing each column acts transitively
+on it within each surviving column, since it can move the row and then
+move within the cell. Thus the orbit is a union of whole columns.
+With only one column, or on the remainder after the first call, clear
+the row data and reset $h=2$. Every orbit on this remainder has size at
+most $s/2$ even after restriction to $H$. A separate instruction for
+entering a single column would leave the answer unchanged, and is
+unnecessary with the two-column invariant.
+See \GIfile{Algorithm/OrbitKeep}{42--151}.
+
+In the transitive case, take the interval in which the levels first
+become universal on $D$. Between its fine level and the universal
+relation expose a maximal proper invariant equivalence $M$. The retained
+columns, when present, are below or equal to $M$. The action on the
+$b\ge2$ classes is primitive. Apply the alternatives of
+Lemma~\ref{g2:dispatch}.
+
+\begin{enumerate}
+\item If the order is at most $b^{24953\lfloor\log_2 b\rfloor}$,
+cover by cosets of the kernel on the classes. Every child orbit has
+at most $s/b$ points.
+\item For a product of $r\ge2$ coordinates of size $e$, $e^r=b$,
+pass to the kernel of the coordinate permutation, of index at most
+$r!$. Insert the levels obtained by forgetting one coordinate at a time.
+\item For a single factor, take the preimage of the even permutations
+of its $q$ labels. This subgroup is normal of index at most two.
+A proper orbit of it has size at most $s/2$ by normality. In the
+transitive case call the alternating step immediately.
+\end{enumerate}
+
+Each coset is treated by \eqref{g3:union}. In the last case $q>2064$.
+The label epimorphism $\pi:G\to\mathrm{Alt}(\Gamma)$, $|\Gamma|=q$,
+now refers to the normalized group. It has kernel precisely the
+kernel on the exposed blocks, since the action on nonempty proper
+subsets of one size is faithful. There is an equivariant map
+$p:D\to\binom{\Gamma}{a}$ with equal positive fibre sizes and
+$1\le a\le q/2$, using complements if necessary. The selected interval
+has coarse level universal, fine level $M$, and
+$q\le c\le b$. Full preimages preserve the column kernel, hence
+the row data. These are the extra properties used beyond surjectivity
+in \GIfile{Algorithm/LabelData}{42--70} and
+\GIfile{Algorithm/NormLabels}{166--266}.
+
+Use the row procedure if $q^5>N^2$, the kernel orbits have the
+natural action on $\Gamma$, and either no rows are retained or their
+degree is smaller than $q$. In the other cases use the local tests
+and aggregation below.
+
+\subsection{Large natural actions}
+
+Write $D=B\times\Gamma$ in row coordinates, with $f=|B|=s/q<N^{3/5}$.
+Here and below a fractional power in a guard is shorthand for the
+integer comparison after clearing denominators. We explain how the
+coordinates are chosen. For the threshold in Lemma~\ref{g2:transitive},
+take an odd $k>63$ with $2^k>f^{12}$ and $2k-1\le q$, possible by
+Lemma~\ref{g4:base}. The following construction concerns the faithful
+image on $D$.
+
+Let $K=\ker\pi$. For a $k$-set $T$ of rows the preimage of the
+alternating group supported on $T$ induces on each outside row a
+group containing the transitive image of $K$ as a normal subgroup.
+The quotient is an image of $\mathrm{Alt}(T)$, hence trivial by
+Lemma~\ref{g2:transitive}. Thus the pointwise stabilizer of each such
+row still maps onto $\mathrm{Alt}(T)$. Their intersection does too,
+since the commutator of two normal subgroups mapping onto a perfect
+group lies in their intersection and maps onto the group.
+Use two $k$-sets meeting just in row $i$ and lift their cycles, fixing
+all outside points. If these lifts are $u,v$, the commutator
+$vuv^{-1}u^{-1}$ cycles the triples $(z,vz,uz)$ for $z$ on row $i$
+and fixes everything else. In particular its cube is the identity.
+Conjugation gives such a cycle on any three specified rows.
+
+For odd $q$ pair the rows other than $i$, and on each pair use the
+cycle through $i$ to identify the two rows with $B$. The pure cycles
+generate $\mathrm{Alt}(\Gamma)$, by adjoining successive pairs with
+one common point. For even $q$ do this on $q-1$ rows. Take a pure
+cycle $u$ through $i$ and two other old rows. Choose $v$ on a $k$-set
+containing $i$ and the new row but avoiding those other two rows,
+with $v$ taking $i$ to the new row. The same commutator now identifies
+the new row compatibly with the old coordinates. This produces the
+pure alternating complement. All support restrictions are point
+stabilizers and full preimages. The intersection proof imposes no
+requirement to expand iterated commutators as words.
+See \GIfile{CleanComplementLog}{30--173},
+\GIfile{CleanComplementLocal}{90--129},
+\GIfile{CleanCompletion}{134--208} and
+\GIfile{CleanComplementEven}{78--112}.
+
+Let $H\le\mathrm{Sym}(B)$ be a coordinate projection of $K\le H^q$.
+Let $U$ be the projection on one coordinate of the kernel on another,
+and $U_*$ the elements supported on one coordinate, read there.
+Alternating invariance makes these definitions independent of the
+ordered choices. Both are normal in $H$, and $U_*\le U$. In a tuple
+of $K$ any two coordinates agree modulo $U$. Indeed, divide by a
+three-cycle translate and use an untouched coordinate. For $u\in U$
+choose $x\in K$ with $x_i=1,x_j=u$. Divide by a three-cycle translate
+on $i,j,k$ with entry $1$ at $j$. The result is supported on
+$i,j,k$ with entry $u$ at $j$. Move $i,k$ to two spare positions
+by a double transposition. Dividing a cycle translate of the new
+tuple on $i,j,k$ by that tuple now gives $(u,u^{-1})$ on $i,j$
+with all remaining entries trivial. See
+\GIfile{RowTransfers}{90--149}.
+Commuting two transfers meeting at one coordinate gives $[U,U]\le U_*$.
+With $\varphi:U\to V=U/U_*$, it follows that
+\begin{equation}\label{g3:sum}
+ M_0=K\cap U^q=
+ \{(u_i)\in U^q:\ \textstyle\sum_i\varphi(u_i)=0\}.
+\end{equation}
+Indeed consolidate the entries into one by transfers. The last entry
+must belong to $U_*$. Consequently $K/M_0\simeq H/U$ by projection,
+and any lift $k(h)\in K$ of $h\in H$ at the reference row has
+$k_i(h)\in hU$. These facts also give the converse membership test
+for the domain group, by adjoining the pure row permutations.
+To obtain generators for $H,U,U_*$ project $K$, the stabilizer
+fixing another row pointwise, and the stabilizer fixing all other
+rows pointwise, respectively. Lift a prescribed coordinate by
+evaluating its straight-line expression on the original generators.
+The latter step remains valid if a computed lift is prescribed only
+modulo $U$, since two such lifts differ by $M_0$.
+See \GIfile{RowZeroSum}{54--122} and
+\GIfile{Paper/RowNormalFormDefs}{74--95}.
+
+\paragraph{Intransitive variation.}
+If $U$ is intransitive on $B$, retain the rows and take as columns
+the sets $O\times\Gamma$ for the $U$-orbits $O$. They form an
+invariant partition because all coordinates agree modulo $U$.
+The pure permutations and the transfers in \eqref{g3:sum} prove
+both kernel requirements. Continue in the same phase, decrementing
+$h$ by one. A first such step gives $N<m^3$, where $m$ is the retained
+degree. At a subsequent enlargement to $q>m$, each old row stabilizer
+maps onto $\mathrm{Alt}(q)$, since its index is at most $m$ and a
+proper subgroup of $\mathrm{Alt}(q)$ has index at least $q$ by
+simplicity and order. The two partitions therefore give $mq$ equal
+nonempty cells, each of size $u$ with $mqu\le N<m^3$, so $u<q$.
+By the extension rule the faithful action has width at most
+$\max(m,q,u)=q$. This bound survives subgroup restriction and passage
+to images on invariant domains. It forbids a further enlargement before
+a reset. See \GIfile{Algorithm/Counter}{84--176} and
+\GIfile{Algorithm/Counter}{224--294}.
+
+\begin{lemma}\label{g3:split}
+At each exposure, product refinement and change to columns in the
+constructed procedure, the new intervals can be assigned to old ones
+so that for each old interval $(d,c)$ the product of assigned ratios
+is at most $d$ and every assigned cap is at most $c$. The hierarchy
+invariant is preserved.
+\end{lemma}
+
+\begin{proof}
+At exposure let $v$ be the number of old fine classes in an $M$-class.
+By transitivity $vb\le d$. The intervening actions are restrictions
+or quotients of the old constituent on subgroups. Clamp the inherited
+cap by each new ratio and omit unit ratios. This is the actual construction
+in \GIfile{Algorithm/Expose}{483--535} and
+\GIfile{Impl/GenExposeCand}{307--357}. Renumbering the blocks preserves
+the three lists in \GIfile{Impl/GenExposeMath}{112--138}. The product
+case splits $b=e^r$ and the coordinate kernel preserves the inserted
+levels. Each new constituent again comes from the old action
+(\GIfile{Algorithm/DispatchInv}{123--212}).
+
+For the change to columns, every old level has classes each lying
+in one row or each meeting every row. In fact the row sets met by
+two classes are equal when they intersect, by transitivity of $K$
+on each row. They form a block system for the natural alternating
+action. Intersect the levels with the row partition. At the first
+transition from one row to all rows, the old class count is $q$
+times the count within a row. At every other transition it is the
+same as the count within a row. At the exceptional transition the
+old cap is at least $q$, since the stabilizer of an all-row class
+maps onto the row action by adjusting with $K$, and the preceding
+classes refine rows. Split off this ratio $q$. The remaining
+within-row actions are restrictions, with caps bounded by the old
+ones. These are the counts used by
+\GIfile{Algorithm/RowLevels}{179--255} and
+\GIfile{Impl/ColStep}{56--165}.
+
+Within the reference row the chain corresponds to subgroups between
+a point stabilizer and $H$. For adjacent $J'\le J$ use
+\[
+ [J:J']=[J\cap U:J'\cap U]\,[UJ:UJ'].
+\]
+The first index describes the lower action inside a $U$-orbit.
+The second describes the upper action on the merged classes. The
+lower action is a restriction on an orbit of $J\cap U$, the upper
+one an image of $J$ on cosets of $J\cap UJ'$. Thus both have the
+old width bound. Stack the lower intervals, the row ratio $q$,
+then the upper intervals. Concretely the lower levels intersect
+the within-row levels with the columns and the upper levels join
+them to the columns. On these joins, pure row moves and corrections
+by $U$ are invisible, so passing from one row to all rows leaves the
+upper action unchanged. After clamping and deleting unit ratios
+this is the new chain, with the column partition at the end of
+the row interval. See \GIfile{Paper/NormalTranspose}{87--145},
+\GIfile{Algorithm/RowSteps}{469--489} and
+\GIfile{Algorithm/ColumnInv}{310--428}.
+\end{proof}
+
+For the time estimate we retain this assignment as data of each
+generated run. It is supplied by the two constructions just proved.
+This strengthens the collected inequalities in
+\GIfile{Algorithm/Dispatch}{258--287} and
+\GIfile{Algorithm/RowSteps}{446--453}, which by themselves would
+give no such rule for changing the logarithmic weights. The extra
+data are needed only in the proof.
+
+\subsection{The transitive row terminal}
+
+We give integer forms of the two group estimates used by the terminal.
+Write $b(X)$ for the product of the orders of the nonabelian composition
+factors of $X$. It is multiplicative on extensions and monotone on
+subgroups. For the latter statement intersect a composition series with
+the subgroup. Each induced factor inside an abelian factor contributes
+one and each inside a nonabelian factor contributes at most the order
+of that factor.
+
+\begin{lemma}\label{g3:quotients}
+For $U\unlhd H\le\mathrm{Sym}(f)$ with $f\ge1$ and $U$ transitive,
+\[
+ b(H/U)\le f^{\lfloor\log_2 f\rfloor}.
+\]
+Every soluble quotient of a subgroup of $\mathrm{Sym}(f)$ has derived
+length at most $\lfloor\log_3(f^5)\rfloor$.
+\end{lemma}
+
+\begin{proof}
+For the first assertion we need only the socle estimate of
+Lemma~\ref{g1:socle} and finite permutation group theory. In particular
+there is no dependence here on the primitive order dichotomy.
+Induct on $f$, testing all pairs of subgroups of $\mathrm{Sym}(f)$.
+The case $f=1$ is immediate. In the primitive case with an abelian
+minimal normal subgroup $V_0$ the degree is $p^j$. Since the regular
+abelian group $V_0$ is its own centralizer, a nontrivial normal
+subgroup cannot meet it trivially. Thus $V_0\le U$ and the linear
+group has order at most $f^j$. Otherwise choose a minimal normal subgroup
+$T^r\le U$. We have $2^r\le f$. To see this, a point stabilizer in
+$T^r$ has core one. On coordinates with full projection it is
+subdirect, hence a product of diagonals on disjoint sets of coordinates.
+This follows by projecting off a last coordinate, whose kernel there
+is either $T$ or trivial. In the latter case a surjection from a
+direct product of simple groups to $T$ uses one factor. The remaining
+proper projections together have no section isomorphic to $T$, by
+filtering their product by coordinates. By the two-factor subdirect
+product lemma the two projections combine independently. No diagonal
+is a singleton, by the core condition. Each proper projection costs
+at least index two, and each diagonal of length $j\ge2$ costs index
+$|T|^{j-1}\ge 2^j$.
+
+With a unique minimal normal subgroup the bound now follows from
+$b(H/U)\le r!$. With two, they commute and are regular, each the full
+centralizer of the other, so $f=|T|^r$ and the socle has $2r$ factors.
+Now $b(H/U)\le f(2r)!$ and $2^{2r+1}\le f$. These give the claimed
+integer powers. See \GIfile{Proved/GMPPrimitive}{60--125}.
+
+In the imprimitive case let $K'$ be the block kernel and let
+$H_i,U_i$ denote the images of the respective setwise stabilizers
+on one block $i$. Then
+\[
+ b(K'/(K'\cap U))\le b(H_i/U_i).
+\]
+Indeed, in $K'/(K'\cap U)$ all kernels on individual blocks have the
+same image, since $U$ permutes the blocks transitively and acts
+trivially on this quotient. That image is soluble. An iterated
+commutator of the kernels, taking one more block at each step, lies
+in their intersection, which is trivial. Factoring out the image leaves
+the restriction of $K'$ to $i$ modulo the image of $K'\cap U$.
+The part of that factor killed by reduction modulo $U_i$ is central,
+since we may compute a commutator by lifting the first restriction
+to the block stabilizer in $U$ and the second to $K'$. The image
+in $H_i/U_i$ is normal there, by normality of $K'$ in the block
+stabilizer. This proves the inequality. Use induction on the block
+and on the set of blocks,
+with transitive normal images of the stabilizer in $U$ and of $U$
+respectively. The degrees multiply to $f$, and each exponent is at
+most $\lfloor\log_2 f\rfloor$. Compare
+\GIfile{Proved/GMPBlocks}{19--60} and
+\GIfile{Proved/GMPTransitive}{21--86}.
+
+For the second assertion a soluble quotient has a soluble supplement
+to its kernel. Indeed take a subgroup of least order still mapping
+onto the quotient. If its kernel has a nonnormal Sylow subgroup,
+the normalizer still maps onto the quotient by the Frattini argument,
+a contradiction. Thus this kernel is nilpotent. This is the reduction
+of \GIfile{MulticosetSupplement}{45--120} used at
+\GIfile{Impl/TermCosetRes}{505--510}.
+
+Put $D(f)=\lfloor\log_3(f^5)\rfloor$. For a soluble permutation group
+induct on the degree. Use the maximum on orbits and addition on a
+block system, as $D(a)+D(b)\le D(ab)$. In the nontrivial primitive
+case take the regular elementary abelian normal subgroup $V_0$ and
+its irreducible point stabilizer $P$. If $P$ has several orbits on
+the nonzero vectors, a smallest one spans $V_0$ and gives a faithful
+action of degree $j\le f/2$. Otherwise, for $P\ne1$, a nontrivial
+abelian normal subgroup $A$ of $P$ is semiregular there. In fact the
+stabilizers $A_v$ all have the same order. If $A_v\ne A_w$, put
+$u=v+w\ne0$. For $a\in A_u$ the vector $av-v=w-aw$ is fixed by
+both $A_v$ and $A_w$, hence is zero by equality of stabilizer orders.
+This would give $A_u\le A_v\cap A_w$. Thus all stabilizers agree
+and are trivial. On a minimal nonzero $A$-submodule the commutative
+algebra generated by $A$ is a field, since each nonzero operator
+has zero kernel. Therefore $A$ embeds in a finite cyclic group.
+A characteristic subgroup of prime order in $A$ gives a partition
+of the nonzero vectors into $j\le f/2$ orbits. The kernel on these
+orbits embeds in a product of normalizers of regular cyclic groups of
+prime order, so has derived length at most two. Including the regular
+normal subgroup costs at most three steps in all, and
+$D(j)+3\le D(f)$ since $27\le32$. The trivial stabilizer and degree
+one require no reduction. Compare
+\GIfile{Proved/DixonCore}{93--289} and
+\GIfile{Proved/DixonPrimitive}{35--118}.
+\end{proof}
+
+\paragraph{From row types to an affine problem.}
+Suppose $U$ is transitive on $B$. Use the right action $z^d=z\circ d$
+on row strings. A row permutation $\tau$ and local elements $d_i$
+mean that the point $(b,i)$ is sent to $(d_i^{-1}b,\tau i)$.
+The equations are $x_i^{d_i}=y_{\tau i}$. In particular a query
+for $z^d=w$ must pass the strings in the order $w,z$ to \emph{Solve}
+(\GIfile{Algorithm/RowSteps}{185--197}). The program obtains
+the complete table of $U$-transporters on the $2q$ rows of the two
+strings, and of $H$-transporters from a source row to a target row.
+These are $(2q)^2+q^2$ fresh string calls in degree $f$.
+See \GIfile{Algorithm/RowTerminalOf}{53--89} and
+\GIfile{Algorithm/RowSteps}{243--300}. To verify the table description
+in \GIfile{Algorithm/RowSteps}{327--373}, use \eqref{g3:sum}.
+The $d_i$ have the form $k_i(h)\mu_i$ with $(\mu_i)\in M_0$ and
+$\tau$ even. The common $h$ must transport the multiset of row types,
+where a type is a $U$-orbit of strings. Conversely these conditions
+with the table tests give a domain transporter.
+
+Here is how the table is used without listing the group elements or
+the strings in each type. Write $R$ for the subgroup $R'$ of
+Proposition~\ref{g1:radical} with $N=U$ in that proposition.
+Combining its conclusion with Lemma~\ref{g3:quotients} gives
+\[
+ U\le R\le H,\qquad R/U\ \text{soluble},\qquad
+ [H:R]\le b(H/U)^2\le f^{2\lfloor\log_2 f\rfloor}.
+\]
+Work separately in each $Rr$, moving the target back by $r^{-1}$.
+For a local transporter $gJ$, put $J'=rJr^{-1}$. To compute
+$R\cap gr^{-1}J'$, enumerate the right cosets of $R\cap J'$ in $J'$.
+There are at most $[H:R]$ of them. For their representatives $t$
+test $gr^{-1}t^{-1}\in R$. On success this element represents the
+intersection over $R\cap J'$, generated by the Schreier calculation.
+This works without normality of $R$
+(\GIfile{OutbRebMath}{198--239}, \GIfile{OutbRebMath}{297--353}).
+If any row has no partner, discard this coset. Otherwise compositions
+of cross transporters recover the within-side transporters for rows
+in a common $R$-orbit. Multiplying by $U$ gives the transporters
+of types. Hence each type has a description by its orbit name and
+a coset of a stabilizer, with $U$ acting trivially
+(\GIfile{Impl/TermCosetRes}{498--520}).
+
+We recall the multiset step in \GIfile{MulticosetSolvable}{51--107}.
+Suppose the acting group $P$ has a normal subgroup $Z$ fixing the objects,
+and $(P/Z)^{(\ell)}=1$. Initially use $(R,U)$ and the least $\ell$
+with $3^\ell\ge f^5$. At $\ell=0$ compare the multisets. Otherwise let
+$A$ be the preimage of $(P/Z)^{(\ell-1)}$. Split each multiset into
+its nonempty intersections with $A$-orbits, retaining multiplicities.
+For two pieces $S,T$ choose $x\in T$ and try each $y\in S$ for
+which $x^\tau=y$ with $\tau\in P$. All maps taking $y$ to $x$
+are $\tau^{-1}P_x$. Compare $S^{\tau^{-1}}$ with $T$ recursively
+using $(P_x,A\cap P_x)$. Both lists now lie in $x^A$, which the
+new kernel fixes pointwise since $A/Z$ is abelian. The quotient
+embeds in $P/A$. These calls give the exact pair transporters,
+in the orientation of \GIfile{Impl/TermRecProgMath}{68--77}.
+
+For the second recursion replace each piece $S$ by the pair consisting
+of a common representative $S_0$ of its $P$-class and the coset
+$A\,\mathrm{Iso}_P(S_0,S)$. These objects record the pieces up to
+independent $A$-moves. Recurse on their multisets with $(P,A)$.
+Both recursions use $\ell-1$.
+
+We detail a local computation needed to restore compatibility.
+For an object with stabilizer $J\le P$, suppose the transporter
+to another object is $Jd$ in the right action. For coset objects of
+a given color this is read from the two representatives and the
+stabilizer. To test for an $A$-move use $A d^{-1}\cap J$.
+Here $J$ normalizes $A$, so the intersection is within
+Lemma~\ref{g5:primitives}. For pieces on a single $A$-orbit
+choose an object in the first, try all its images in the second,
+and for each nonempty test compare the whole pieces under one
+such map. Its alternatives differ by the point stabilizer in $A$,
+which fixes that orbit elementwise. This computes the exact transporter
+as a union of cosets, hence supplies generators by the difference
+rule, including for the stabilizer $B_T$ of a target piece $T$ in $A$.
+It uses no further recursive query. The inclusion $J\le P$
+after changing the ambient group is justified by the two-color
+comparison in Section~\ref{sec:g5}. A profile match
+identifies the moved source piece at $T$ with $T^{w_T}$, for a unique
+class $w_T$ modulo $B_T$. Each profile specifies an $A$-orbit of
+objects, so two different pieces on one side cannot share it.
+One common correction exists precisely when the vector vanishes in
+\[
+ \left(\bigoplus_T A/B_T\right)\big/\mathrm{diag}(A).
+\]
+More explicitly, if the profile transporter is $B\tau$, apply $\tau$
+first. The group $\tau^{-1}B\tau$ stabilizes the target profile.
+For $g$ in this group let $T'$ be the unique piece whose image is
+$T$ up to an $A$-move, say $(T')^g=T^{a(g,T)}$. Its action on
+displacements is
+\[
+ (w^g)_T=a(g,T)+g^{-1}w_{T'}g\pmod{B_T}.
+\]
+Here conjugation is written multiplicatively and the quotients
+additively. This follows by moving $(T')^{w_{T'}}$ by $g$.
+Conjugation identifies $B_{T'}$ with $B_T$ and respects the diagonal,
+so the formula descends and composes. Since $P/Z$ is soluble and
+$Z$ acts trivially, the image is soluble. Apply the finite affine
+transporter to reach zero. Lift a representative and the stabilizer
+generators by solving for their common corrections, retaining
+$\bigcap_T B_T$ in $A$. These give the entire answer since two such
+corrections differ by this intersection. The empty multiset is handled
+by equality. At most $4q^3+2$ calls including local work are charged at
+each branching, from at most $2q$ pieces and at most $q$ images per
+pair. See \GIfile{MulticosetPieces}{258--290},
+\GIfile{MulticosetPieces}{367--491} and
+\GIfile{MulticosetSolvable}{495--586}.
+
+A final compatibility test is needed on the resulting coset of type
+transporters. Within $Rr$ this coset has form $D_0\tau$ with
+$D_0$ the type multiset stabilizer of the source in $R$. Replace
+the target by its translate under $k(\tau)^{-1}$. The two
+multisets of types now agree and $U\le D_0$. For each type $a$
+choose a source row $z_a$, and set
+$V_1=\sum_a\varphi(U_{z_a})\le V$. For a tuple with entries
+$z_{a_i}^{u_i}$ record
+\[
+ \sum_i\varphi(u_i)\pmod{V_1},
+\]
+and, when all types are distinct, the sign of their ordering relative
+to a fixed order. These coordinates classify the orbits of $M_0$
+together with the pure alternating action. Indeed any matching by type
+can be made even when a type repeats, by exchanging two matches.
+Its total displacement is the difference of the sums modulo $V_1$.
+Varying the local transporters by their stabilizers realizes every
+correction in $V_1$, for each fixed matching. This proves the criterion
+by \eqref{g3:sum} and gives its lifts.
+
+For $h$ preserving the type multiset write
+$z_a^h=z_{a^h}^{t_a(h)}$ and $k_i(h)=h d_i(h)$.
+The new sum is the conjugate by $h$ of the old sum plus
+\[
+ \sum_a m_a\varphi(t_a(h))+\sum_i\varphi(d_i(h)),
+\]
+where $m_a$ is the multiplicity of $a$. The sign is multiplied by that
+of the induced permutation when applicable. Conjugation identifies the
+local stabilizer images, since $U_*\unlhd H$ and inner automorphisms
+of $U$ act trivially on $V$. Thus changing $t_a(h)$ has no effect.
+The terms for $gh$ can be computed using
+$t_{a^g}(h)(h^{-1}t_a(g)h)$ and $k(g)k(h)$, since different lifts
+differ by $M_0$. This proves the action law on the entire abelian
+group. Lifts of elements of $U$ act trivially. The image of $D_0$
+is therefore soluble, even when $D_0$ itself is not.
+See \GIfile{Impl/TermGlueLabTorsor}{217--344},
+\GIfile{Impl/TermGlueLabLift}{173--283} and
+\GIfile{Impl/TermGlueLabRT}{118--199}.
+
+The needed offsets can be computed from the tables. In particular
+to find $t\in U$ with $z_a^h=z_b^t$ use the intersection
+$U\cap \mathrm{Iso}_H(z_b,z_a)h$. This is the preceding normalized
+test with $U$ in place of $A$. The same test with a target row and
+a known coordinate of the aligning lift gives the aligned target
+labels. Within-side $H$-transporters are available by composition
+through a common partner, as every row now has a partner.
+
+One affine transporter computation on these labels gives the
+admissible $h$ after restoring $\tau$. For each such $h$ a match
+of row $i$ with row $j$ needs a local transporter in $hU$.
+For a table entry $gJ$ this amounts to $g^{-1}h\in JU$.
+Factor $g^{-1}h=ju$ to obtain $gj$, using normality of $U$.
+The possible matches form complete bipartite graphs on corresponding
+types. Choose an even matching as above and correct the sum using
+the local stabilizers by the integral equations of
+Lemma~\ref{pr:integer}.
+
+For the kernel at the source let $J_i=U_{x_i}$. A generator list
+for the tuples of total zero consists of generators of
+$J_i\cap U_*$ at each coordinate, together with lifts of the
+integer kernel of the sum on the generator exponents of all $J_i$.
+The intersections are normalized since $U_*\unlhd H$.
+The exponent calculation is valid modulo those intersections,
+where each factor is abelian. For two equal-type rows with
+$x_i^c=x_j$, $c\in U$, lift their exchange using $c,c^{-1}$
+on the two rows. Its total is zero. Products of a fixed exchange
+with each such exchange generate the required even permutations
+on the rows. If no exchange exists the row action of the kernel
+is trivial. These two lists therefore generate the full kernel,
+by projecting to the row permutations
+(\GIfile{Impl/TermJAutJ3}{50--126},
+\GIfile{Impl/TermJGlueAut}{101--155}).
+
+For a nonempty label answer $h_0\langle u_j\rangle$ lift
+$h_0$ and each $h_0u_j$ to corrected point permutations $a_0,a_j$.
+Use $a_0$ and the subgroup generated by $a_0^{-1}a_j$ and the
+kernel just computed. Indeed the class map to $H/U$ on point
+permutations reverses products, so the differences generate the
+whole image of the source stabilizer for this piece. This proof
+works for every simultaneous choice of corrected lifts, even for
+repeated labels. It returns the left coset used in \eqref{g3:union},
+with the full pointwise kernel on $D$ included on lifting.
+See \GIfile{Impl/TermJAlg}{120--185} and
+\GIfile{Impl/TermJAlg}{220--244}.
+
+In both affine steps all abelian sections are given on generators.
+The primes involved are at most $\max(f,2)$ by divisibility into
+products of $f!$ and the sign factor. Their primary filtrations have
+length bounded by the binary length of those products. At a lifting
+step preserve the previous class, compute the affine action on its
+fibre modulo the next term, and adjoin a last coordinate one to
+linearize. A transporter between two vectors is obtained by stabilizing
+the ordered vector pair for two copies of the group with a swap, and
+testing whether an element interchanging the copies occurs. Restriction
+to the first copy then gives every transporter. Solubility of the image
+survives this extension. Equivalently use Proposition~\ref{pr:affine}
+directly, passing from right to left actions by inversion. For $f=1$
+or an empty generator list, compare the two points directly, as in
+\GIfile{Impl/LinAffineCallerSpec}{63--105}. Otherwise all the primes
+are at most $f$. Straight-line programs lift the solutions.
+All the module operations here are on finite lists or integer matrices,
+and the derived length induction can use a fixed upper bound on the
+length of the two object lists. The profile step never increases it.
+
+\subsection{The local tests}
+
+In the remaining alternating step put $\kappa=64$. Work first in the
+faithful image on $D$. For a $\kappa$-set $T\subset\Gamma$ let $P_T$
+be the part of its setwise stabilizer inducing even permutations on
+$T$, with restriction $\phi:P_T\to\mathrm{Alt}(T)$. This is onto
+by surjectivity of $\pi$. For each string $z$ start with $W=\varnothing$
+and $A=P_T$. Maintain the invariant
+\[
+ A=\{g\in P_T:\ g\text{ preserves the string }z
+                   \text{ masked outside }W\}.
+\]
+Use a new symbol off $W$. If $\phi(A)$ is proper, stop with a
+nonfull test. Otherwise add all outside points $v$ with
+$\phi(A_v)\ne\mathrm{Alt}(T)$, if any. If there are none and the
+pointwise stabilizer in $A$ of $D\setminus W$ still maps onto
+$\mathrm{Alt}(T)$, stop with this stabilizer as certificate. It consists
+of genuine automorphisms of $z$.
+
+In the remaining case add all outside orbits on which $\phi$ is visible,
+meaning that their pointwise kernels in $A$ are killed by $\phi$.
+At least one exists. These kernels are normal, so each image is trivial
+or full, and an intersection of full-image normal subgroups still
+has full image by perfection. This would contradict the failed
+pointwise test. Each increment is $A$-invariant. To update $A$, take
+cosets of $A_0=\ker(\phi|_A)$ in $A$ and check the new portion in each
+coset by a \emph{Continue} call. By \eqref{g3:union} this preserves
+the invariant. The window grows at most $s$ times. One may pad stopped
+tests to $s$ stages with empty increments
+(\GIfile{CertificateEndpoint}{178--233},
+\GIfile{CertificateTermination}{60--160},
+\GIfile{CertificateTermination}{263--293}).
+
+For these operations keep the graph of the label homomorphism
+on the disjoint union of positions and labels. The group $P_T$
+is the preimage of
+$\mathrm{Alt}(T)\times\mathrm{Alt}(\Gamma\setminus T)$.
+Pointwise stabilizers on either side give the tests and kernels.
+A subgroup of the domain action can be put back in graph form by
+evaluating expressions in the generators. At each stage the coset
+enumeration uses the image on $T$, of order at most $64!$.
+For the initial comparison lift the prescribed map between the
+two ordered tuples, adjusting parity on two unused labels.
+Thus all these operations use Lemma~\ref{g5:primitives}.
+
+There are two kinds of payment for each $v$ in an increment.
+Orbit-stabilizer gives
+\[
+ [\mathrm{Alt}(T):\phi(A_v)]\,|A_0v|=|Av|.
+\]
+In the first case the index is at least $\kappa$. In the second it
+is one and the pointwise kernel on $Av$ is contained in $A_0$.
+This gives a marked step of weight $\kappa$ on the same orbit.
+Specifically, let $\sigma$ be the maximum, over active points, of
+the weight of a descending chain of subgroups. A restriction has
+weight zero. A marked step is an epimorphism to $\mathrm{Alt}(t)$
+with $t\ge\kappa$, visible on the orbit at the chosen point,
+followed by passage to its kernel without changing that orbit.
+Its weight is $t$. The marked step above can be prefixed to any
+chain in the child at $v$, preceded by the restriction to $A$.
+These tests also work for the full preimages in the ambient group,
+since the orbit and its pointwise action do not change. Thus every
+child orbit has size at most $s/\kappa$ or its budget drops by at
+least $\kappa$. See \GIfile{MarkedChains}{14--30} and
+\GIfile{Algorithm/LocalTestCalls}{40--85}.
+
+Compare all ordered injective test tuples from both strings. At time
+$j$ compare two masked strings subject to the specified ordered
+tuple map. If nonempty the answer is $g_0 A_0$, where $A_0$ is the
+source stage kernel. The tuple condition fixes the source labels
+pointwise in differences of two maps. Moreover the comparison at
+$j+1$ is obtained by filtering this coset on the next source increment.
+For the forward inclusion, a map of the later masks carries all
+earlier windows to their counterparts. Indeed start with the empty
+windows, conjugate the current stabilizers, and apply the equivariant
+increment rule. The later masks already supply the colors on every
+earlier window. Conversely a map at $j$ carries the next increment
+to the target increment, so agreement there suffices. Hence a single
+call for $A_0$ with target composed with $g_0$ implements each
+comparison update. Failure cannot revive
+(\GIfile{CertificateComparison}{101--190},
+\GIfile{Algorithm/ComparisonPhase}{109--200}).
+
+Nonempty final comparison is an equivalence relation, by composing
+maps of masks. Use its classes as common colors on the two lists of
+injective tuples, and use equality patterns in a disjoint palette for
+the rest. Refine on both sides with the same names, preserving the old
+color, equality and coordinate substitutions, and the multiset of
+simultaneous one-coordinate replacement colors. Refinement terminates
+after at most $2q^\kappa$ strict splits. We use the coherent refinement
+of Lemma~\ref{g5:primitives}. Every solution transports the resulting
+colors. Let $F$ be the group generated by all full certificates of
+the source and $P=\pi(F)$, using full preimages back in $G$.
+Every solution carries $F$ to the corresponding target group by
+conjugation, since the tests are equivariant.
+
+\subsection{Aggregation and coherent configurations}
+
+For the following choices fix a source tuple of length $\kappa+1$,
+allowing repetitions, and try every image tuple. An isomorphism
+survives at least at its own image tuple. The choices can be padded
+when fewer entries are needed. See
+\GIfile{Algorithm/AggregationPlan}{568--602}.
+
+If all $P$-orbits have size at most $q/2$ and the support has size
+at least $q/2$, use the orbit partition colored by orbit size. Its
+even stabilizer has width at most $\lfloor q/2\rfloor$, since the
+sizes of blocks and the numbers of blocks of any one color have
+this bound. Align it with the target partition, retaining the full
+even transporter. Failure to align gives an empty branch.
+
+Suppose there is a dominant orbit $\Phi$, of size greater than $q/2$.
+If the induced group contains $\mathrm{Alt}(\Phi)$, then $P$ contains
+this alternating group supported on $\Phi$. Indeed the kernel of the
+complement action in the preimage of $\mathrm{Alt}(\Phi)$ has normal
+image there. A trivial image would make $\mathrm{Alt}(\Phi)$ a section
+of a permutation group on fewer points. Align the two dominant orbits
+by an even permutation and lift. The even set stabilizer of $\Phi$
+has at most two cosets modulo
+$\mathrm{Alt}(\Phi)\times\mathrm{Alt}(\Phi^c)$. Use a paired transposition
+for the second when it exists. Let $H_0$ be the preimage of this product,
+$K_0$ its kernel on $\Phi$ and $F_0=F\cap H_0$. Then $H_0=K_0 F_0$
+and $F_0$ fixes the source string. For each of the at most two translated
+targets it suffices to find a transporter in $K_0$ and multiply the
+answer on the right by $F_0$. With the common source stabilizer
+this uses at most three inherited calls. The orbits of $K_0$ have
+size at most $s/2$. Indeed $p(v)\cap\Phi$ is fixed. If this intersection
+contains a label, all images contain it, restricting to a fraction
+$a/q\le1/2$ of the $a$-sets. If empty, the fraction avoiding $\Phi$
+is at most $|\Phi^c|/q$. Equal fibres transfer these counts to $D$.
+See \GIfile{Algorithm/AuxItems}{188--249}.
+
+On a dominant orbit without this alternating group take the largest
+degree of transitivity $j$. Here $1\le j\le7$ by
+Lemma~\ref{g1:wiel}. Fix $j-1$ distinct anchors in $\Phi$.
+Their stabilizer acts transitively but not doubly transitively on the
+remaining points. Mark a proper nondiagonal orbital by specifying two
+more entries, and jointly refine the resulting binary relation with
+the anchors individualized. The remaining set is one vertex color
+class by transitivity and its pair configuration is nontrivial.
+Its size is at least $q/4$. This works on the source side for every
+target refinement partner, since an automorphism of one side still
+preserves its colors in a joint refinement
+(\GIfile{Algorithm/OutOrbital}{520--763}).
+
+We give the design argument for the last case, in which the support
+has size less than $q/2$. A set of mutually interchangeable labels in
+the refined coloring has size at most $q/2$. Otherwise enumerate any
+$\kappa$-subset of this set. All its reorderings have the same
+color, hence have nonempty comparisons with it. In particular every
+even reordering is induced on the final mask by an element of $P_T$.
+This makes the test full. Its certificate subgroup puts any two
+points of the subset in one $P$-orbit. The subsets together contradict
+the support bound (\GIfile{Algorithm/AuxOut}{149--245}).
+
+For a prefix $u$ of length less than $\kappa$, color a vertex $v$
+by the color of $(u,v,\ldots,v)$, and when two positions remain,
+a pair by the color of $(u,v,w,\ldots,w)$. Restriction to a vertex
+class gives a homogeneous coherent pair configuration by coordinate
+substitution and the common replacement counts. There exists a
+prefix such that either every class has size less than $3q/4$, or
+the class of size at least $3q/4$ has two different nondiagonal
+pair colors. In the first case take the colored partition, in the
+second take this nontrivial configuration.
+
+Indeed, failing both outcomes, each prefix has a large class $C_u$
+and it is monochromatic on distinct ordered pairs whenever two slots
+remain. Fix $z\notin C_u$. If the pair color from $z$ varies on
+$C_u$, form its zero-one incidence matrix for one distinguishing
+color, with rows $C_u$ and columns the vertex class of $z$.
+Coherence gives constant row sum $r$ and constant intersection
+$\ell$ for distinct rows, by inserting a common new point and
+reordering the positions. We have $\ell<r$ by the distinguishing
+column. The row Gram matrix $(r-\ell)I+\ell\mathbf 1\mathbf 1^t$
+has full rank over the rationals, impossible since the column class
+is smaller. This is the finite rank calculation of
+\GIfile{Proved/DesignClique}{149--210}. For $z\in C_u$ the same
+constancy holds on $C_u\setminus\{z\}$ by monochromaticity.
+Thus $C_u\setminus\{z\}\subseteq C_{uz}$, since that set meets the
+new large class. By induction a transposition of two points of
+$C_\varnothing$ preserves every tuple color. List the other distinct
+entries as a prefix, apply constancy to the one or two remaining
+points, and restore repetitions and order by coordinate substitution.
+This contradicts the interchangeable-set bound
+(\GIfile{Proved/DesignLemma}{51--205}). All the size comparisons
+are integral, including equality at $4|C_u|=3q$.
+
+\subsection{The pair and rectangle calls}
+
+Let $C$ be the selected class of size $c_0\ge q/4$ in a nontrivial
+homogeneous coherent pair configuration. In the orbital case and
+in the design case the source tuple includes a distinguished point
+$x_0\in C$. Denote its proposed image by $y_0$.
+
+If $q^5\le N^2$, solve for the pair colors on $C^2$ in a fresh
+call, using the diagonal action of $\mathrm{Sym}(C)$. Match
+cardinalities with the target first. Extend over the complement
+by matching diagonal colors, retaining even extensions. This is
+a coset computation. One takes the product of the transporter on
+$C$ with the transporter on the remaining color classes and tests
+the sign on a representative and generators. It gives exactly the
+even maps subject to these partial constraints
+(\GIfile{Algorithm/AuxConfig}{397--454}).
+
+The resulting stabilizer has width at most $\lfloor 9q/10\rfloor$.
+Here is an integer proof of the estimate of
+\GIfile{ExactConfiguration}{101--307}. A larger orbit, of size
+$d>9q/10$, would be contained in $C$. The kernel on it has degree
+at most $q-d$. An imprimitive image has width at most $d/2$, by the
+extension rule applied to its blocks. For a primitive image use
+Proposition~\ref{g2:maroti}. Writing $j=\lfloor\log_2 d\rfloor\ge10$,
+the small order alternative gives
+\[
+ |P'|<d^{1+j}<2^{(j+1)^2}\le2^{d/4},
+\]
+too small for a section of degree $t>9q/10$ since $t!/2\ge2^{t/2}$.
+The product alternative has width at most $\max(m,r)\le d/2$
+for $d=\binom mk^r$, except when $k=r=1$. In that case the image
+contains $\mathrm{Alt}(d)$, forcing one color on distinct pairs
+in the orbit. Another nondiagonal color has constant positive outdegree
+and the same indegree throughout $C$. Counting its edges from the
+orbit to the remainder gives $d\le c_0-d$, impossible. When every
+orbit is small the assertion follows by embedding in the product
+of the orbit actions.
+
+Now let $q^5>N^2$. If a nondiagonal color gives a disconnected
+undirected graph after adjoining its transpose, use its components
+as blocks and distinguish the outside of $C$. Component sizes are
+equal. Indeed the powers through $c_0$ of the symmetrized adjacency
+matrix are constant on pair colors by coherence, so reachability is
+a union of colors of constant valencies. Thus the component sizes
+lie between $2$ and $c_0/2$, and the number of components is at most
+$c_0/2$. Otherwise try the partition by color from $x_0$ inside $C$,
+again distinguishing the outside. If each inner part has size at
+most $3c_0/4$, this suffices. In either case the width is at most
+$3q/4$.
+
+In the remaining case let $W$ be the dominant color class at $x_0$,
+of size $w>3c_0/4$. Its defining color is symmetric since its transpose
+has the same valency. Another nondiagonal color, with its transpose,
+has an edge crossing from $W$ to $C\setminus W$ by connectivity.
+Take its outside endpoint $v$, necessarily distinct from $x_0$,
+and let $R$ be the color class of $v$ at $x_0$. Form the binary matrix
+$M$ on $W\times R$ for the color of this edge directed from $W$.
+Intersection numbers at $x_0$ give constant row sums and constant
+column sums. The column of $v$ contains a one and has sum
+$b'\le c_0-w<w$. Thus every row contains both a zero and a one.
+A class of identical rows has size at most $\min(b',w-b')\le w/2$.
+We have $w\ge3$, $W\cap R=\varnothing$ and
+\[
+ w|R|\le w(c_0-w)\le 3q^2/16 .
+\]
+Use the same colors at $y_0$, checking disjointness and sizes.
+An even permutation aligning the two sides exists by a possible
+transposition in $W$. Pull back the target matrix along this alignment.
+See \GIfile{Paper/Rectangles}{445--495} and
+\GIfile{Algorithm/AuxRectangle}{287--330}.
+
+The permitted group $P_1$ consists of the even permutations of
+$\Gamma$ preserving $W$ and $R$ separately. Generate it by products
+$t_0 t$ with $t_0$ a fixed transposition in $W$ and $t$ any
+transposition internal to one of the three parts. This suffices
+since $t_1t_2=(t_0t_1)^{-1}(t_0t_2)$.
+To realize its action on the matrix in an inherited call use
+Corollary~\ref{g2:support}.
+
+Here is how to read the alternative and its labels. For $x\in D$
+the image $\pi(G_x)$ stabilizes the kernel orbit of $x$, and is
+its entire stabilizer since a lift returning $x$ to that orbit
+can be adjusted by the kernel. In the three possible actions,
+the orbits of this image of size at most two are respectively
+a singleton, two singletons or one pair. The complement is transitive
+of size greater than two. Transport the singleton, the ordered
+singletons in one fixed order, or the pair along an orbit search
+from $x$. The stabilizer description makes this well defined.
+See \GIfile{Impl/AggRectRepKq}{39--151} and
+\GIfile{Impl/AggRectRepPair}{104--183}.
+
+\begin{itemize}
+\item For the ordered or unordered pair action on kernel orbits take
+the full preimage of $P_1$ and the inverse image $\Delta$ of
+$W\times R$, using the indicated order or forgetting order respectively.
+All fibres have the same size, so
+$|\Delta|/s\le2w|R|/(q(q-1))\le3/4$.
+\item For the natural action we already have $m\ge q$ rows, since
+the row procedure did not apply. The column kernel is transitive
+on each old column and is killed by $\pi$, so the natural label is
+constant on each column. The joint image on old rows and new labels
+is the full product, since the column kernel gives all even row
+permutations. Thus the $mq$ cells of the joint partition are nonempty
+and equally large. Embed the $q$ labels into the old rows. Take the
+subgroup over $P_1$ whose row action equals the corresponding action
+on the chosen rows and fixes the others. It maps onto $P_1$. Use the
+cells with chosen row in $W$ and label in $R$ as $\Delta$. Here
+$|\Delta|/s=w|R|/(mq)\le3/16$.
+\end{itemize}
+
+Each subgroup is obtained by the graph preimage operation. In the
+row case the product image proved above contains the prescribed
+diagonal group, as required by that operation
+(\GIfile{Impl/AggRectRepH}{157--240}).
+The map of $\Delta$ onto $W\times R$ is equivariant.
+Hence the inherited call with the two pulled back matrix strings
+gives exactly the matrix transporters upon projection. Indeed
+every permitted label map lifts, and the colors are constant
+on the fibres. One query therefore suffices here. The general
+two-coset version translates the target in a second call and uses
+the difference rule on the two projections. If every projection is
+empty the item gives no continuation. Otherwise the projected answer
+supplies generators of the full matrix stabilizer in $P_1$.
+See \GIfile{Algorithm/AuxPairRect}{215--246},
+\GIfile{Algorithm/AuxCarrierRect}{213--246} and
+\GIfile{Impl/AggItemCiSojCC}{35--113}.
+
+Adjoin the even permutations fixing $W$ pointwise and restore
+the alignment. This retains all even extensions of the resulting
+maps on $W$, since the difference of two such extensions with
+the same restriction fixes $W$ pointwise
+(\GIfile{Impl/AggItemCiSojLeft}{50--78}). In the
+matrix automorphism group the kernel on $R$, restricted to $W$,
+permutes only identical rows. Thus the width on $W$ is at most
+$\max(w/2,|R|)$. The further kernel fixing $W$ pointwise is bounded
+in degree by $q-w$, so the width after extension is at most
+$\max(w/2,|R|,q-w)\le13q/16$. These extensions are used to cover
+the solutions. Each retained coset $\sigma E$ in the label action
+gives a continuation on the full preimage of $E$, translating the
+target by any lift of a coset representative. The selected interval
+can now have cap $\lfloor9q/10\rfloor$ since its action factors
+through $E$. Its previous cap was at least $q$. The column kernel
+is retained and the remaining intervals are unchanged
+(\GIfile{Algorithm/Existence}{203--219},
+\GIfile{Algorithm/Aggregation}{689--709}).
+
+\subsection{Finite choices, branching and correctness}
+
+\begin{lemma}\label{g3:choices}
+The instructions specifying an aggregation can be interpreted by
+finite tables. In particular the source tuple can be chosen before
+the list of candidate image tuples is processed.
+\end{lemma}
+
+\begin{proof}
+Consider the fields of \GIfile{Algorithm/Aggregation}{279--309}.
+All orderings are lists without repetition of subsets or tuples
+of one finite alphabet. Record representatives on the pairs of
+subgroups and on the cosets actually queried. A repeated query with
+the same mathematical argument reuses its entry. Consistency is tested
+by mutual containment of subgroups and membership of a difference of
+representatives. This is the finite content of
+\GIfile{Impl/AggChoice}{29--120},
+\GIfile{Impl/AggCache}{87--179} and
+\GIfile{Impl/AggCmpPick}{36--147}. Every consistent record extends
+to any additional finite list by choosing valid entries on the new
+keys, for instance by first occurrence in a fixed enumeration.
+The assertion also applies to the rectangle representations on
+admissible pairs $W,R$, by the preceding constructions. Alignment,
+component and incidence choices can be fixed by ordered searches
+on the given arrays (\GIfile{Algorithm/AuxRectangle}{234--249}).
+
+For the class numbering in
+\GIfile{Algorithm/AggregationCanon}{149--178}, restrict the comparison
+relation to tuples from the two given strings. Two represented classes
+are equal precisely when their representatives are related, so restriction
+preserves the equality test. For tuples of arity $\kappa$ on $q$
+points, give each class the first position of a source tuple in it,
+starting at zero. Use $q^\kappa$ if there is no such tuple.
+This separates source classes and keeps both inputs within the
+refinement bound. An isomorphism carries every target tuple back to
+a source member of its class. Thus a class confined to the target
+already precludes an isomorphism, and identifying such classes
+loses no required transporter. See \GIfile{Impl/AggStructMath}{55--85}
+and \GIfile{Impl/AggStructCol}{34--49}. The joint refinements at
+arities $64$ and $2$ are fixed finite procedures.
+In the orbital case the source choice worked for every refinement
+partner. In the design case start with a prefix witnessing one of the
+two alternatives, pad the tuple and take its first successful prefix.
+The last slot, numbered $64$ from zero, does not affect any tested
+prefix. Fill it with a point of the selected class if one is needed,
+as in \GIfile{Algorithm/OutDesign}{319--363}. These arguments give
+the required uniformity in the partner.
+
+Finally the certificate, comparison and item procedures use successive
+portions of the choices. The certificate computation uses the set
+order and the subgroup representatives. The comparison computation
+uses the tuple order and the coset choices. Fixing these portions
+preserves both computations when completing the remaining fields.
+Their exact outputs are the certificate groups and relations used
+to form the items (\GIfile{Algorithm/Aggregation}{428--477}).
+Thus at the handovers of \GIfile{Impl/AggSpecDefs}{81--139} one
+can keep a record of the fixed portions and the equalities of the
+computed lists. The unqueried parts of a choice function and the
+possible continuations at incorrect answers need no codes.
+\end{proof}
+
+\begin{lemma}\label{g3:fanout}
+In an aggregation the number of inherited auxiliary calls is at most
+\[
+ 2\binom q{64}s\,64!+4q^{128}s+3q^{65}.
+\]
+There are at most $2q^{65}$ further continuations on the full domain
+and at most $q^{65}$ fresh calls on at most $N^{4/5}$ points each.
+A row terminal makes $5q^2$ fresh calls on fewer than $N^{3/5}$ points
+each.
+\end{lemma}
+\begin{proof}
+There are two strings and at most $64!$ kernel cosets per window
+increment, followed by all ordered comparisons on at most $2q^{64}$
+test tuples. Each process has at most $s$ updates. Each of the
+$q^{65}$ image tuples requires at most three inherited calls or
+one fresh call, giving at most two cosets for continuation. The fresh
+pair call is made only for $q^5\le N^2$. The row count is the sum
+of the two table sizes. Since $2064<q\le s\le N$, the inherited
+and fresh counts together are bounded by $N^{36000}$, the continuation
+count by $q^{36000}$. Compare
+\GIfile{Algorithm/Aggregation}{545--595}.
+\end{proof}
+
+\begin{proposition}\label{g3:exact}
+In $\IS$, every completed run of the procedure returns
+$I(G,D,x,y)$. The successive subroutine answers in a completed
+script equal the results of substituting the exact transporters.
+\end{proposition}
+\begin{proof}
+List returns in order, including the intermediate returns of scripts.
+Induct on the length of the verified prefix of this list, with the
+complete record as a parameter. Answer equality is tested by scanning
+the finite ambient permutations. The script induction substitutes
+the previous return in the next instruction. On a direct return use
+the restricted action and on a fresh phase its full preimage.
+For an orbit use the two-part formula. For dispatch, normalization
+and aggregation use \eqref{g3:union}. In aggregation the earlier
+script returns supply the test and comparison data by
+Lemma~\ref{g3:choices}. Every genuine solution survives the item
+for its image tuple. Every piece returned without a continuation is
+already a transporter by the calculation with $K_0 F_0$. The two
+row cases follow from the table calculation and the unchanged
+instance respectively. Threshold and clearing row data leave the
+answer unchanged. This proves the two assertions simultaneously,
+as in \GIfile{Algorithm/Correctness}{117--173}.
+\end{proof}
+
+\begin{lemma}\label{g3:keys}
+From an initial graph instance on $p=n^2$ points the mathematical
+states, supplied labels and exact answers admit a primitive recursive
+bound on their codes in terms of $p$. The same holds for the local
+finite verification data of the preceding arguments.
+\end{lemma}
+
+\begin{proof}
+No ambient set exceeds $p$. Inherited calls retain their ambient
+set and a fresh phase uses its active domain. The two auxiliary
+domains $B$ and $C^2$ have the bounds just proved. Use ordinal
+numberings and at most twice the ambient size for the joint palette,
+renumbering at recursive calls. The product of the nontrivial ratios
+starts at most $N$ and never increases within a phase, by
+Lemma~\ref{g3:split}. Thus the chain has length at most $N$, with
+ratios and caps at most $N$. The interval origins are copied from
+the initial intervals, or bounded by the phase size. The row and
+label degrees are at most $N$. These bounds are compatible with
+\GIfile{Impl/SmallInv}{48--64} and \GIfile{Impl/Canon}{85--96}.
+
+One may use subsets of a list of $p!$ permutations for all ambient
+subgroups and answers, and tables of at most $p!$ permutations
+on at most $p$ letters for label maps. A chain for the point budget
+can omit stationary restrictions. Each remaining step strictly lowers
+group order, so length $p!$ suffices. The local tables of
+Lemma~\ref{g3:choices} use finite powers, subsets and lists with
+the bounds of Lemma~\ref{g3:fanout}. The row recursion has depth
+bounded by $1+\lfloor\log_3(f^5)\rfloor$, with at most $2q$ objects
+per pair of lists. Its coset objects can be renumbered at each level,
+and its abelian sections use subquotients of products of at most
+$2q$ permutation groups and a sign group. All these bounds are
+primitive recursive. Thus a bounded check of a local step may even
+use full tables. The running time concerns the generator implementation
+of Section~\ref{sec:g5}.
+
+By Lemma~\ref{g4:terminate} below every child decreases a bounded
+integer rank. This gives a primitive recursive bound for an entire
+mathematical run, by raising a branching bound plus one to a height
+bound plus one. Equivalently the assertion of existence of completions
+can be proved by induction on the rank for the bounded list of states
+satisfying the displayed invariants. At each script query use the
+lower rank and Proposition~\ref{g3:exact} before determining the
+next query. This avoids induction on formulas quantifying over all
+possible input types or procedures.
+\end{proof}
+
+\begin{corollary}\label{g3:graph}
+On the initial graph state, the answer is the diagonal image of
+the full isomorphism set.
+\end{corollary}
+\begin{proof}
+Use $\Omega=D=[n]^2$ and the diagonal image of $\mathrm{Sym}(n)$.
+Color $(u,v)$ by the equality bit and the adjacency bit, in the two
+graphs respectively. A diagonal permutation carries the first
+string to the second exactly when it preserves adjacency in both
+directions. Apply Proposition~\ref{g3:exact}. The diagonal map is
+injective, by its values on $(u,u)$, including vacuously $n=0$.
+Therefore a representative and generators of a nonempty answer
+give an isomorphism and generators of the source automorphism group
+by inverse image
+(\GIfile{Paper/Algorithm}{90--179}).
+\end{proof}
+\section{An integer bound for the recursion}\label{sec:g4}
+
+We give a discrete version of the running time argument of
+\cite[\S7]{HR}. Two changes simplify the proof in $\IS$.
+We charge domain losses at a rate fixed throughout a phase.
+We also estimate the hereditary symmetry measure by a second
+induction on group order, including almost simple groups in that
+induction. This avoids a separate entropy estimate for subset actions.
+
+\subsection{Parameters}
+
+For a rational $b>1$ write $u_b(x)$ for the largest $j$ with
+$b^j\le x$, for integers $x\ge1$. We write $u=u_2$, the function denoted by $\ell$ in \S\ref{sec:g2}. For $b=A/B>1$, the binomial inequality
+$b^{Bx}\ge1+x$ bounds the search after denominators are cleared.
+In particular $u_{4/3}(x)\le3L(x)$ and $u_{10/9}(x)\le7L(x)$, since
+$(4/3)^3>2$ and $(10/9)^7>2$. Rational powers in inequalities below
+have their integer comparison meanings. We take
+\[
+ \begin{gathered}
+ N_0=2^{128},\qquad \alpha=2/5,\quad\gamma=9/10,\quad
+ \theta=3/4,\quad\beta=9/10,\\
+ \kappa=64,\qquad q_0=2064,\qquad a=36000,\qquad b_0=2.
+ \end{gathered}
+\]
+The exponent multiplier in the integer enumeration test is $24953$.
+The bounded alternating cases fit since $2064!\le 2^{24768}$.
+These choices replace the nonconstructive base size and the use of
+a real logarithm to specify a fixed integer in
+\GIfile{Assembly/Params}{69--150}.
+
+\begin{lemma}\label{g4:base}
+For $N>N_0$ put $l=L(N)$, $z=\lfloor N^{2/5}\rfloor$ and
+$M=\lceil N^{9/10}\rceil$. Then
+\[
+ \begin{gathered}
+ z>2064,\quad \binom z3>N,\quad \binom z2>N^{3/5},\quad z\ge24l+5,\\
+ M<N,\qquad 20L(M)\le19l .
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+Put $b=\lfloor N^{1/5}\rfloor$. Then $b\ge 2^{25}$,
+$z\ge b^2$, $N<(b+1)^5\le32b^5$ and $l\le 6+5b$ by $b\le2^b$.
+Use $\binom z3\ge z^3/24>32b^5$ and
+$\binom z2\ge z^2/4>8b^3\ge (b+1)^3$.
+For $q^5>N^2$ the program takes the largest odd $k$ at most
+$\lfloor(q+1)/2\rfloor$ (\GIfile{Impl/RowLift}{286--318}).
+Since $2(12l+3)-1\le z<q$, this gives $k\ge12l+3>63$,
+$2k-1\le q$ and $2^k>f^{12}$ for $f\le N$.
+This verifies the threshold of \GIfile{Impl/RowThr}{27--41}.
+Finally $M\le N/2+1<N$ since $N>2^{128}$. We have
+$(M+2)^{10}\le2^{10}N^9$ and $2^{L(M)-1}<M+2$,
+so $10L(M)<9l+20$. Now $l>128$ suffices.
+\end{proof}
+
+\subsection{A bound for visible quotients}
+
+Let $H\le S_m$ on the ambient set and fix a point $v$.
+For an arbitrary action first pass to its permutation image.
+A chain can restrict
+to a subgroup at no charge. A marked step of weight $k\ge64$
+goes from the current group $U$ to the kernel $V$ of a surjection
+$\phi:U\to A_k$. The groups $U,V$ must have the same orbit on $v$,
+and the pointwise stabilizer of $Uv$ in $U$ must lie in $V$.
+Write $\sigma(H,v)$ for the largest sum of weights, as in
+\GIfile{MarkedChains}{12--34}. In degree $m$, erase identity
+restrictions. There are at most $m!$ steps and $k\le m$ at every
+mark, by the group orders. Thus we have a bounded maximum,
+invariant under transport and nonincreasing under restriction at $v$.
+A visible step decreases it by at least $k$.
+
+\begin{lemma}\label{g4:sigma}
+In degree $m\ge2$ we have $\sigma(H,v)\le 32u(m)-3$.
+In degree one it vanishes.
+\end{lemma}
+\begin{proof}
+Induct on $(m,|H|)$, in lexicographic order, over all groups on the
+given numbered set and all base points. At degree $m$ all the groups
+and chains being quantified over are bounded. We give the details of
+the splitting argument since arbitrary restrictions may intervene
+between marked steps.
+
+For $p=3$ or $5$ every mark contributes $v_p(k!/2)\ge k/6$
+to the valuation of the index. Hence even a chain of alternating
+quotients without the orbit conditions has weight at most
+$6v_p(|H|)$. In degree $r\ge1$ this gives at most $3(r-1)$,
+by $v_3(r!)\le(r-1)/2$ from the base-three expansion. We shall
+also use the following observation. If normal subgroups of a group
+$K$ all map onto the same nonabelian simple group under a given map,
+so does their intersection. For two subgroups their commutator
+already maps onto the perfect image. Iterate over the finite list.
+
+For intransitive $H$ pass to its image on $Hv$. Every mark still
+gives a mark there by the pointwise stabilizer condition. For a
+nontrivial block system of transitive $H$, project a chain both to
+the action on the blocks and to the action of the stabilizer of the
+block $B$ of $v$ on $B$. At a mark let $K$ be the kernel in $U$
+on the blocks meeting $Uv$. If $\phi(K)=1$, the mark descends to
+the block action. Otherwise $K$ maps onto $A_k$. In $K$ take
+the pointwise stabilizers of $Uv$ within each of these blocks.
+They are conjugate in $U$ and normal in $K$, and their intersection
+is killed. They must therefore all be killed. An element of
+$U_B$ fixing $Uv\cap B$ pointwise commutes modulo $\ker\phi$ with
+$K$, so is itself killed. Also $U_B$ maps onto $A_k$ and
+$V\cap U_B$ is transitive on $Uv\cap B$. This gives a mark
+on $B$. At every step the lower image in the chosen action is
+exactly the kernel of the induced epimorphism. The other action
+just restricts. Thus for $m=ab$ with $a,b\ge2$ the two induction
+bounds add, and $u(a)+u(b)\le u(m)$ suffices.
+See \GIfile{BlockChain}{91--172}.
+
+In a Cartesian action of degree $d^r$ with $d,r\ge2$ consider also
+the action of the tuple stabilizer on the $r$ positions. At a mark
+its domain $U_v$ maps onto $A_k$ since $U=VU_v$. Let $K$ be the
+kernel in $U$ on positions. If $\phi(K\cap U_v)=1$, count this
+quotient in the position action, without orbit conditions.
+Otherwise $\phi(K\cap U_v)=A_k$. For each $i$ let $U_i$ be the
+stabilizer of position $i$. In $K$ let $K_i$ fix the whole
+$U_i$-orbit of the letter $v_i$ in coordinate $i$, pointwise.
+The $K_i$ are normal in $K$. The intersection of all their
+$U$-conjugates fixes every tuple in $Uv$, as is seen by conjugating
+the tests for its individual coordinates back to $v$.
+Hence $\phi(K_i)=1$ for some $i$. Commuting with $K$ as above
+shows that $\phi|_{U_i}$ kills the pointwise stabilizer of this
+letter orbit. Moreover $K\cap U_v$ supplies every quotient value
+while fixing $v_i$, so $U_i\cap V$ has the same orbit there as
+$U_i$. We obtain a mark on that component. Following all $r$
+component images and the position image along the chain gives
+\[
+ \sigma(H,v)\le 3(r-1)+r(32u(d)-3)\le32u(d^r)-3 .
+\]
+No independence of the component images is necessary. Compare
+\GIfile{CartesianStep}{13--112} and
+\GIfile{CartesianHereditary}{14--86}.
+
+It remains to treat primitive $H$.
+An abelian minimal normal subgroup is regular elementary abelian,
+so $m=p^d$ and $H$ embeds in the affine linear group.
+Take $a\in\{3,5\}$ different from $p$, put
+$e=\operatorname{ord}_a(p)$ and $t=\lfloor d/e\rfloor$.
+The order formula for $\operatorname{GL}_d(p)$ gives
+\[
+ v_a(|H|)\le t\,v_a(p^e-1)+v_a(t!)\le 2u(m).
+\]
+Indeed the factors contributing are $p^{ej}-1$ for $1\le j\le t$.
+Raising a number congruent to $1$ modulo $a$ to the power $a$
+adds one to the valuation of its difference from $1$ by the
+binomial expansion. A power prime to $a$ preserves the valuation.
+For the last bound use $(p^e-1)^t\le p^d$ and $t\le d\le u(m)$.
+
+Otherwise let $S$ be the socle, a product of $r$ nonabelian simple
+factors. If $|S|\le m^2$, then $r\le u(m)$ since each factor has
+order at least four. Split the chain by intersection with $S$ and
+projection modulo $S$. At each mark the intersection maps either
+onto the simple quotient or trivially, so the mark is counted in
+one of the two chains, ignoring orbit conditions. The first has
+weight at most $6v_3(|S|)\le18u(m)$, since
+$v_3(|S|)\le u(m^2)\le 2u(m)+1$. In the second the kernel of
+the action on the $r$ factors is soluble by
+Lemma~\ref{g1:socle} and Proposition~\ref{g1:schreier}. Thus each
+mark passes to the position action and their sum is at most
+$3(r-1)$. Together these estimates suffice.
+
+Two distinct minimal normal subgroups centralize each other and
+are transitive, hence regular and each the full centralizer of the
+other in the symmetric group. In this case $|S|=m^2$.
+With just one minimal normal subgroup, if $S$ is simple then no
+mark starts at $H$. A transitive kernel would be nontrivial, hence
+contain $S$, whereas $H/S$ is soluble. Any positive chain therefore
+starts with a proper restriction, where the second induction applies
+(\GIfile{HbudAlmostSimple}{81--147}).
+
+Finally suppose the unique minimal normal subgroup is $S=T^r$,
+$r\ge2$. It is transitive and $H=SH_v$, so $H_v$ permutes its
+factors transitively. If the projections of $S_v$ are proper, their
+product $D$ is normalized by $H_v$ and $D H_v$ is proper in $H$
+since its intersection with $S$ is $D$. Maximality forces $D=S_v$.
+The cosets of $S_v$ give exactly the Cartesian action already
+treated. If all projections are full, $S_v$ is a product of diagonal
+subgroups on disjoint sets of factors. This follows by appending
+one factor at a time. The kernel of deletion of the last factor
+is either full there or trivial, in which latter case the graph map
+onto $T$ factors through one simple factor of the preceding product,
+since the factor images commute and are normal.
+A singleton set would put an entire factor in $S_v$, hence in the
+kernel on all points since $S$ is transitive. Thus $|S_v|^2\le |S|$
+and $|S|\le m^2$. This completes the induction, specializing
+\GIfile{PrimitiveExhaustion}{50--123} directly by socle type.
+\end{proof}
+
+\subsection{An integer measure for each call}
+
+In a phase on $N$ points let $s$ be the number of active points,
+$h\in\{0,1,2\}$ the row counter and $\sigma$ the largest point
+budget on the active set, or zero if it is empty. For the stored
+intervals with ratios $d_i$ and caps $c_i$, put
+\[
+ \rho=\sum_{d_i>1}(2u(d_i)-1),\qquad
+ Q=\sum_{d_i>1}u(d_i)u_{10/9}(\max(c_i,2)).
+\]
+The second definition replaces the real cap moment. We use the
+splits of \S\ref{sec:g3}, in particular \ref{g3:split}, on the
+runs actually produced by the program. The bare real inequalities
+in \GIfile{Algorithm/Dispatch}{258--287} do not by themselves
+assert the corresponding integer inequalities. For example, consider only
+the numerical data $(d,c)$ with one common origin. Replace
+$((8,2),(9,8))$ by $((8,4),(9,4))$. The second old interval
+dominates each new one, $\rho$ is unchanged and the cap sum
+falls. The real moment decreases since $8\cdot9^3>8^2\cdot9^2$.
+But $u_{10/9}$ takes the values $6,13,19$ at $2,4,8$,
+so $Q$ rises from $75$ to $78$. The actual splits prevent this.
+
+For a family replacing an old interval of ratio $d$,
+$\prod_j d'_j\le d$ gives $\sum_j u(d'_j)\le u(d)$.
+All new caps are bounded by the old cap. Thus $\rho,Q$ cannot
+increase, and $r\ge2$ nontrivial descendants save at least $r-1$
+in $\rho$. If $\rho$ does not fall, each old interval has at most
+one nontrivial descendant and the cap sum cannot grow after trivial
+intervals are dropped. The product step has
+$d=\binom mk^r$ with $r$ nontrivial factors
+(\GIfile{Algorithm/Dispatch}{573--605}). A continuation at
+$q>2064$ replaces one cap $c$ with $q\le c\le d$ by at most
+$\lfloor 9q/10\rfloor$ (\GIfile{Algorithm/Aggregation}{82--99}
+and \GIfile{Algorithm/Aggregation}{674--707}).
+Even after taking the maximum with two,
+this divides the argument of $u_{10/9}$ by at least $10/9$.
+The loss in $Q$ is therefore at least $u(q)$.
+
+\begin{lemma}\label{g4:terminate}
+Every recursive call on a generated input decreases a bounded
+integer rank depending on the initial size.
+\end{lemma}
+\begin{proof}
+Write $a=s$ on \textsc{Solve} and $a=N$ otherwise, and use
+the tuple from \GIfile{Algorithm/Existence}{277--305},
+\[
+ (a,\, [\textsc{Solve}],\,s,\, [\text{transitive}],\,
+       \sigma,\,\rho,\,3[\text{floor}]+h,\,\textstyle\sum_i c_i,\,
+       [\text{not }\textsc{GiantStep}]).
+\]
+A fresh phase lowers the second entry. Returning to \textsc{Solve}
+at threshold or on a fresh query lowers the first, by
+Lemma~\ref{g4:base} and the bounds $N^{3/5},N^{4/5}$ on the two
+kinds of fresh query. Orbit calls shrink the domain. Floor reset
+clears the flag. Enumeration gives an intransitive kernel and
+product refinement lowers $\rho$. Normalization either loses
+transitivity or, if all preceding entries tie, passes to
+\textsc{GiantStep} with a smaller last entry. It retains the flag
+and counter. The column step decreases $h$ with the flag unchanged,
+by the actual state in \GIfile{Impl/ColBrSpec}{296--305}.
+An inherited test at equal size that remains transitive must incur
+the visible loss in $\sigma$. A continuation keeps the flag and
+counter and lowers the cap sum. In these comparisons the preceding
+entries never increase, by subgroup restriction and the split
+bounds. Compare \GIfile{Algorithm/Existence}{458--736}.
+
+For initial size $p$, all phase sizes are at most $p$. The canonical
+input bounds in Lemma~\ref{g3:keys} and \S\ref{sec:g5}
+give at most $p$ intervals of ratios
+and caps at most $p$. On \textsc{Solve} the tuple can end at its
+second entry, with all later entries zero, as this procedure only
+enters a phase or returns. Hence base $100(p+2)^3$ suffices for
+positional coding of the tuple, by Lemma~\ref{g4:sigma}. This is
+the bounded rank used in \ref{g5:cost}.
+\end{proof}
+
+\subsection{Local work}
+
+Use the work convention of \GIfile{Impl/Skeleton}{155--187}.
+The work $w$ at a node is its own case, selection and overhead,
+including the setup of every immediate \textsc{Solve} child.
+A \textsc{Solve} node itself has weight zero. The outermost setup
+is charged separately. Replace each quasipolynomial majorant in the
+specifications by a suitable $E_j$ with fixed integer $j$.
+Indeed $E_iE_j=E_{i+j}$, $E_i+E_j\le E_{i+j+1}$ and
+$K(N+2)^D\le E_{L(K)+D}(N)$. Thus fixed polynomials in a fixed
+number of these bounds have the same form.
+
+\begin{lemma}\label{g4:work}
+There is an integer $e$, independent of the phase and input,
+such that $w\le E_e(N)$ on every generated node in a phase.
+\end{lemma}
+\begin{proof}
+We verify the sizes entering the program bounds of
+\S\ref{sec:g5}. Canonical states on at most $N$ positions have
+weight at most $10^4(N+2)^6$. The selectors, overhead and answer
+bounds are polynomial. For row and aggregation calls there are
+at most $2(N+2)^{36000}$ children, and the state weight used to
+charge each \textsc{Solve} child is at most $10^4(N+2)^6$
+(\GIfile{Assembly/ReqChildren}{210--283}). This includes states
+on the row or pair domain. The threshold child needs only its
+current state. Dispatcher children need no such charge.
+Hence the sum of setup costs $K_0(\text{state weight}+1)^{d_0}$
+is polynomial with fixed coefficients, as in
+\GIfile{Impl/Weights}{677--751}.
+
+The general dispatcher in \GIfile{Assembly/GenReq}{74--107}
+uses a fixed polynomial in the encoding bounds and
+\[
+ (N+2)^{72000u(N+2)}\le E_{72000}(N).
+\]
+Indeed we retain the integer test
+$|\pi(G)|\le d^{24953u(d)}$ at enumeration, where $\pi(G)$
+is the permutation image on the $d$ blocks. The other
+enumeration exit in \GIfile{Impl/GenCase}{179--223} is excluded
+by \ref{g2:dispatch}. For a product $r!\le r^r$ with $2^r\le d$
+suffices. The column and aggregation routines have polynomial
+local work. It remains to check the terminal row calculation.
+
+Put $m$ for the number of positions in one row and $q$ for the
+number of rows, so $m q=s\le N$ and $m,q\ge1$. For $U\lhd H$
+on $m$ letters, $U$ transitive, write $b(H/U)$ for the product
+of the orders of the nonabelian composition factors. By
+\ref{g3:quotients} it is at most $B=m^{u(m)}\le E_1(N)$.
+By Proposition~\ref{g1:radical} the socle order used above the
+radical is at most $B$, and the subgroup $R'$ returned by
+the supplement construction has $[H:R']\le B^2$.
+These two estimates have different uses.
+The nonabelian chief factors already have order at most $B$.
+Thus $B$ serves in \GIfile{Impl/TermRadLoop}{248--255}
+in place of the real-power bound of \GIfile{Impl/TermRadMath}{289--291}.
+In constructing the chain, the two auxiliary indices are bounded
+by $mB$ and $\max(24!,mB)mB$ by \ref{g2:quotient}
+and \GIfile{Impl/TermChainStep}{1141--1161}.
+Thus the polynomial bound for the chain in
+\GIfile{Impl/TermChain}{883--973} accepts the integer $B$.
+The socle preimage calculation uses an index at most $B$ and
+the supplement uses a list of that many representatives at most.
+Their polynomial bounds are \GIfile{Impl/SocPre}{485--501}
+and \GIfile{Impl/OutbSupp}{538--555}. The full calculation
+\GIfile{Impl/OutbRad}{451--584} consequently costs a fixed
+polynomial in the input weight plus $B$. Finally the representatives
+for the terminal split number at most $B^2$ and are obtained in
+time polynomial in this index and the input bound
+(\GIfile{Impl/TermRepsCost}{57--116}).
+
+For one representative the soluble transport recursion uses the
+least $j$ with $3^j\ge m^5$ (\GIfile{Impl/TermCosetFirst}{142--163}).
+It suffices by \ref{g3:quotients}, applied to a soluble supplement,
+and $j\le5l$ for $l=L(N)$, since $m^5\le2^{5l}\le3^{5l}$. Also $j\le m^2+5$ by
+\GIfile{Impl/TermCosetRes}{99--114}. At every level the two lists
+have length at most $q$, each subgroup has at most $m^2$ generators
+in its description and the tags are below $2q$. The recursive
+bound of \GIfile{Impl/TermRecSpec}{37--67} is
+\[
+  \big(5(q+1)^3+1\big)^j K(m+q+2)^D
+     \le E_{30}(N)\,K(m+q+2)^D ,
+\]
+since $5(q+1)^3+1\le 2^{6l}$. It follows by adding one local
+polynomial and at most $5(q+1)^3$ copies of the preceding bound
+at each level, with the same $K,D$. This gives the integer
+counterpart of \GIfile{Impl/TermRecCost}{94--105}.
+For coset input $a$ use $X=100(\operatorname{wt}(a)+B^2+1)$ in
+\GIfile{Impl/TermCosetTop}{193--226}. The remaining polynomial
+is evaluated at this $X$, with
+$X+1\le10^9(N+2)^8+100 B^2$ by the weight calculation in
+\GIfile{Impl/TermCosetCost}{323--346}.
+There are at most $B^2$ such calls. Their answers are combined
+by a fixed polynomial in $10^6(B^2+1)\cdot4\cdot10^6(N+2)^8$
+(\GIfile{Impl/TermSplit}{208--233} and
+\GIfile{Impl/TermSplit}{552--579}). This proves the required
+uniform bound for the terminal case and hence the lemma.
+\end{proof}
+
+\subsection{Counting the calls in one phase}
+
+Regard the recursive execution as a tree of occurrences, so calls
+with identical data are counted separately. Stop at fresh calls
+and at threshold. For each inherited branch process the orbit
+chain into a forest as in \GIfile{Algorithm/PhaseTree}{196--239}.
+The first orbit and all subsequent domains are disjoint, since the
+residual computation uses a subgroup on the remaining set.
+Remove the floor reset, which leads directly to a transitive
+call with the floor cleared. A threshold call may be represented
+by one leaf for each of its orbits. Thus within one branch the
+positive sizes of the resulting vertices sum to at most the
+parent size. Apply the same operation at the root of the phase.
+
+For a transitive normalization, include the at most two ensuing
+giant steps in the same vertex. The three possible classes of
+an aggregation are the small-orbit queries, the visible queries
+and the continuations. Classify an inherited query after the
+orbit expansion, according to the size of each resulting orbit.
+One query can supply one branch in each of the first two classes.
+For a vertex larger than $3s/4$ the original query orbit containing
+it was also larger than $3s/4$, so the visible loss applies.
+The point budget is constant along each orbit by conjugation.
+This justifies the use of the whole decrease at that vertex
+(\GIfile{Algorithm/PhaseTree}{928--959}). Intransitive
+normalization uses only the small-orbit class since a normal
+subgroup of a transitive group has equal orbit sizes.
+
+Put $l=L(N)$. For a vertex of positive size $s$ define
+\[
+ P=l\big(u_{4/3}(s)+\rho+\sigma\big)+Q,\qquad
+ \Psi=100000 P+8h,\qquad W=s\,2^\Psi.
+\]
+
+\begin{lemma}\label{g4:mass}
+The sum of the weights $W$ of the direct forest children of a
+vertex is at most half its weight. The total number of vertices
+so counted in a phase is at most $E_{4400017}(N)$.
+\end{lemma}
+\begin{proof}
+There are at most eight classes, since each of the at most two
+giant steps gives at most three and a dispatcher reduction
+needs only one. For each class the table gives a branch bound
+and a lower bound on the loss of $P$ at every child.
+\[
+\begin{array}{lcc}
+ \toprule
+ \text{Class}&\text{Branches at most}&P-P' \text{ at least}\\
+ \midrule
+ s'\le3s/4 & N^{36000} & l\\
+ \text{visible quotient}&N^{36000}&64l\\
+ \text{product of } r\ge2\text{ factors}&2^r r!&(r-1)l\\
+ \text{enumeration of degree }d\ge2&d^{24953u(d)}&u(d)l\\
+ \text{continuation on }q\text{ labels}&q^{36000}&u(q)\\
+ \text{column step}&2&0\\
+ \bottomrule
+\end{array}
+\]
+The bounds use \ref{g3:fanout}, the preceding split estimates and
+the two dispatcher indices. In enumeration $ds'\le s$ implies
+$u_{4/3}(s)-u_{4/3}(s')\ge u(d)$. Every inherited subgroup
+and restriction preserves or decreases the other resources,
+except for a possible increase of $h$ by at most two.
+In a column step the group and domain persist, the columns are
+proper, and the next call has $h'\le h-1$ with no intervening
+reset. The normalization that precedes a giant step preserves $h$.
+See \GIfile{Algorithm/PhaseTree}{817--880} and
+\GIfile{Algorithm/PhaseTree}{1164--1243}.
+
+For the first five rows let $j$ denote the last column.
+Each branch bound is at most $2^{72000j}$. Indeed
+$2^r r!\le2^{r(l+1)}$, $d\le N$ and $q<2^{u(q)+1}\le2^{2u(q)}$.
+The loss in $\Psi$ is at least $100000j-16\ge72000j+4$.
+For the last row a loss of eight suffices. Thus the sum of
+$W$ over one class is at most $W_{\rm parent}/16$, by
+disjointness within each branch.
+
+Initially the ratios have product at most $N$, the caps equal
+the ratios and $h=2$ (\GIfile{Paper/RootBounds}{137--183}).
+Thus $\rho\le2l$, $Q\le7l^2$ and $\sigma\le32l$ by
+Lemma~\ref{g4:sigma}. With $u_{4/3}(N)\le3l$ we obtain
+$P\le44l^2$. Initial orbit expansion does not increase any of
+these bounds, and the initial sizes sum to at most $N$.
+The sum of the initial weights is at most
+$N2^{4400000l^2+16}\le E_{4400017}(N)$.
+Since $W$ is a positive integer at each vertex, the sum of
+its children's weights is at most $W-1$. Finite induction from
+the leaves bounds the number of vertices by the initial sum.
+\end{proof}
+
+\begin{proposition}\label{g4:total}
+For a fixed integer $c$ the sum of the work $w$ in a generated
+\textsc{Solve} run on a domain of size $p$ is at most $E_c(p)$.
+In particular the total for the graph call is at most $E_{4c}(n)$.
+\end{proposition}
+\begin{proof}
+First count the original nodes hidden by the forest convention.
+Within a branch at most $N$ orbit decisions remove nonempty orbits.
+Each such first orbit is transitive, and at most one floor reset
+is suppressed before a transitive dispatcher. Threshold nodes
+are counted once in the original run, including a possible
+empty-domain call with no representative. Consequently
+$4(N+1)$ is enough for the hidden nodes of one branch, also
+at the initial expansion. Per retained vertex the number of
+branches is at most $8E_{72000}(N)$ by the table. Indeed
+$d,q\le N$ and $r\le l$ since $2^r\le d$, so
+$2^r r!\le2^{l(l+1)}$ and $d^{24953u(d)}\le E_{24953}(N)$.
+The merged
+giant steps contribute at most two additional local costs and
+at most $2N^{36000}$ fresh script calls. Every threshold node
+gives just one fresh call. Empty queries may be counted with
+their parent. Thus by Lemmas~\ref{g4:work} and~\ref{g4:mass}
+a single fixed $b$ bounds both the work in the phase and the
+number of fresh calls by $E_b(N)$.
+
+Every fresh call has active size at most $M$ from
+Lemma~\ref{g4:base}. Fix $c=16(b+1)$. The direct case $N\le N_0$
+has zero work by convention, with the cost of the bounded search
+included in the \textsc{Solve} setup. For $N>N_0$ the bound, with the
+smaller calls included, follows from
+\[
+ E_b(N)\big(1+E_c(M)\big)
+ \le 2^{(b+1+361c/400)L(N)^2}\le E_c(N).
+\]
+This is induction inside the given finite run, with a bound on
+each subtree. It dispenses with the supremum over arbitrary
+executions in \GIfile{Paper/TotalCost}{310--343}.
+Finally $L(n^2)\le2L(n)$, since $n^2+2\le(n+2)^2$.
+\end{proof}
+\section{A single machine on pairs of graphs}\label{sec:g5}
+
+We use the unrestricted program of \cite{GI}, with a different construction
+of the coordinates in its primitive group subroutine.  The proof below
+uses the finite lists of instructions and the local proofs about them.
+It also gives a direct simulation, so that the bounded degree reduction
+and its implementation can be omitted.
+
+\subsection{Permutation algorithms}
+
+A permutation of \(b\) points is a list of \(b\) images.  We multiply as
+functions.  A group input includes the identity before the given generators,
+so its length is at least \(b\), even for an empty generating list.  We
+omit this extra entry when indexing the original generators.
+
+\begin{lemma}\label{g5:primitives}
+The following tasks in \GIfile{Assembly/FinalContracts}{37--42} have
+deterministic polynomial time algorithms whose correctness and running time
+are provable in \(\IS\).
+\begin{enumerate}
+\item Membership, constructive membership, order, pointwise stabilizer
+and preimage of a subgroup of the image.
+\item Intersection with a normalized subgroup, factorization in a
+normalized product, normal closure, derived subgroup and a block system
+with primitive quotient.
+\item Johnson identification in the promised range and joint coherent
+refinement at each of the arities \(2,64\).
+\end{enumerate}
+Here the time is polynomial in the number of input cells, with every
+integer in a cell processed in binary.
+\end{lemma}
+
+\begin{proof}
+We give the details which control space, iteration and the promises on the
+inputs.  The permutation tasks are specified in
+\GIfile{Cited/AlgoPermGroups}{62--208} and
+\GIfile{Cited/AlgoPermGroups}{224--280}.
+
+Order the points as \(a_0,\ldots,a_{b-1}\).
+Maintain inverse-closed lists for groups \(H_0\ge\cdots\ge H_b=1\)
+where \(H_i\) fixes the first \(i\) points.  Initially only \(H_0\)
+has generators, those of the input and their inverses.  At level \(i\)
+find by breadth first search representatives \(u_{i,x}\) carrying
+\(a_i\) to \(x\) in its \(H_i\)-orbit, with \(u_{i,a_i}=1\).
+To sift \(z\) starting at level \(i\), replace it successively by
+\(u_{j,z(a_j)}^{-1}z\) for \(j=i,\ldots,b-1\), stopping if the required
+representative is missing.
+
+For each generator \(s\) at level \(i\) and orbit point \(x\), sift
+\(u_{i,sx}^{-1}s u_{i,x}\) from level \(i+1\).  Upon failure at \(j\)
+adjoin the residue and its inverse at every level from \(i+1\) through
+\(j\) and restart.  The residue belongs to \(H_i\) and fixes the first
+\(j\) points, so nesting persists.  The \(j\)-th orbit grows strictly
+and no orbit shrinks.  Thus there are at most \(b^2\) restarts.  Each
+pass is polynomial since each list acquires at most two entries per
+restart.  At the end each displayed element belongs to \(H_{i+1}\).
+Inserting the representatives and their inverses after each letter of
+a word fixing \(a_i\) shows that these elements generate its stabilizer
+in \(H_i\).  For the arithmetic argument each element of \(H_i\) has
+a word of length at most \(b!\) by deleting repeated partial products.
+This last bound is used only to prove the equality of subgroups.
+
+It follows that a successful sift characterizes membership, orbit sizes
+multiply to the order, and beginning the base with the prescribed distinct
+points gives their pointwise stabilizer.  Record each multiplication
+and inversion by indices of earlier results.  The factors of a successful
+sift, in order, give the requested straight-line program
+(\GIfile{Cited/AlgoTerminal}{178--243}).  The empty program suffices for
+the identity.  Other identity references may be replaced by a generator
+times its inverse.  No word expansion occurs.  The number of instructions
+is polynomial in the input cell count \(s\), hence at most \(s^D\) for
+a fixed \(D\), since \(s\ge2\).  Reduce every subgroup output by retaining
+successive generators only when they enlarge the generated group.
+There are at most \(b^2\) of these since each at least doubles the order
+and \(b!\le 2^{b^2}\).  For a group preserving two parts, lift the
+given generators in the second projection by straight-line programs,
+adjoin the pointwise stabilizer of that part and project onto the first.
+The image hypothesis ensures the lifts exist.
+
+When \(G\) normalizes \(N\), the paired generators \((g,g),(1,h)\)
+for \(G,N\), respectively, generate precisely
+\(\{(a,az):a\in G,\ z\in N\}\).  Fix the second part pointwise to
+obtain \(G\cap N\) on the first.  Lifting \(x\in GN\) from the second
+projection gives \((a,x)\) and the factors \(a,a^{-1}x\)
+(\GIfile{Cited/AlgoPermGroups}{314--347}).  For normal closure, test
+conjugates of the current generators by the given generators and insert
+any new element until closure, again in at most \(b^2\) enlargements.
+Inclusions under conjugation suffice by finiteness.  Apply this to the
+pairwise commutators to obtain the derived subgroup.  For blocks start
+with equality and merge two classes, closing under equivalence and the
+generators.  Accept a merge only if the closure is proper.  If every pair
+fails, every strictly coarser invariant equivalence is indiscrete.
+The number of accepted merges is below \(b\) and each closure can be
+computed by filling a \(b\)-by-\(b\) table.  This is used for transitive
+groups with \(b\ge2\).
+
+For Johnson identification suppose \(m\ge5\), \(k\ge1\) and
+\((k+1)^2<m+2\), as in \GIfile{Cited/AlgoJohnson}{45--74}.
+Then \(m\ge k^2+2k\).  The orbitals on ordered pairs of \(k\)-sets
+are indexed by \(j=|A\setminus B|\).  The parity of a bijection of
+pairs can be adjusted on two unused letters.  The valencies are
+\[
+ v_j=\binom{k}{j}\binom{m-k}{j},\qquad
+ \frac{v_{j+1}}{v_j}=\frac{(k-j)(m-k-j)}{(j+1)^2}>1
+ \quad(0\le j<k),
+\]
+since \(m-2k+1>k^2\).  Thus the least non-diagonal orbital gives the
+Johnson graph, whose distance is \(j\) by successive single exchanges.
+Disjointness is distance \(k\).  For each ordered edge \(A,B\) form the
+family of all \(R\) meeting every \(k\)-set disjoint from \(B\) and
+meeting \(A\).  It is exactly the star of the letter of
+\(A\setminus B\).  Indeed if \(R\) misses the letter, complete that
+letter to a \(k\)-set outside \(R\cup B\), possible since \(m\ge3k\).
+The distinct stars identify the letters up to permutation.  Number
+them in a fixed order and list the stars through each vertex in that
+order.  All computations use the given vertices, even when \(k\) varies.
+
+For refinement, use a single list of signatures on both structures.
+Include the old colour, equality pattern, colours under all coordinate
+maps and the multiset, as \(z\) runs through the points, of the vector
+of colours obtained by replacing each coordinate in turn by the same
+\(z\).  Give distinct signatures distinct consecutive numbers starting
+at zero, in sorted order.  With arity \(a\) there are \(2b^a\) tuples
+and every strict refinement increases the number of classes.  At
+stability equal colours determine all coordinate substitutions and all
+the required multiplicities.  Every isomorphism or automorphism preserves
+the signatures at every stage.  This proves the joint requirements of
+\GIfile{Cited/AlgoRefinement}{63--95}, including cross-comparison.
+The empty universe gives two empty tables.  The \(a^a\) substitutions
+are a constant here.
+
+All loops just used have fixed polynomial bounds on passes and table
+sizes.  Points, pointers and counts have polynomial bit length.  The
+order products are bounded by \(b!\) and have at most \(b^2+1\) bits.
+The stated input formats supply \(b\le s\).  Input colours in the
+refinement task are at most \(b^a\), and \(m,k\) for Johnson
+identification are at most \(b\).  All assertions about tables can be checked by
+primitive recursive tests, including generation by finite closure.
+This proves the induction claims independently of the time spent in
+those tests.
+\end{proof}
+
+\subsection{Recovering the product coordinates}
+
+The next construction replaces the search through normal subgroups in
+\GIfile{Impl/CamFinal}{11--19}.  The primitive group acts on \(d\)
+points.  The order test in the lemma uses Mar\'oti's threshold.  The
+recursion calls this procedure only after the larger test of
+Lemma~\ref{g2:dispatch} fails.
+
+\begin{lemma}\label{g5:cameron}
+For a primitive group of degree \(d\ge25\), one can obtain a valid
+answer to \GIfile{Cited/AlgoCameron}{93--102} in polynomial time in
+\(\IS\), with an explicit coordinate map whenever the second
+alternative is returned.
+\end{lemma}
+
+\begin{proof}
+If \(|G|<d^{1+\lfloor\log_2 d\rfloor}\), return the first answer.
+Otherwise Proposition~\ref{g2:maroti} gives a product action on
+\(r\) copies of the \(k\)-subsets of \(m\) letters, with independent
+alternating groups below and the full wreath product above.  We may
+take \(m\ge5\), \(1\le k<m/2\) and \(d=\binom{m}{k}^r\).
+
+Suppose there is a description with \((k+1)^2<m+2\).
+The coordinate action is transitive, since agreement on a proper
+nonempty orbit of coordinates would define a nontrivial invariant
+equivalence.  In the pair action of the alternating base group the
+orbitals correspond to vectors of Johnson distances and have valencies
+\(\prod_i v_{j_i}\).  The larger group fuses them according to its
+coordinate action.  A distance vector of support size \(s>0\) has
+at least \(r/s\) translates, since the supports cover all coordinates.
+With \(u=k(m-k)\ge4\), an orbital of support size \(s\ge2\) therefore
+has valency at least \((r/s)u^s>ru\).  For \(s=1\), strict increase
+of \(v_j\) shows that the unique least off-diagonal orbital is adjacency
+in the Cartesian product of \(r\) Johnson graphs.
+
+Compute this orbital by searches on ordered pairs.  Identify two
+undirected edges when they lie in a triangle or are opposite edges
+of a four-cycle, and take the equivalence generated by these rules.
+The resulting classes are exactly the directions.  Each triangle
+uses one direction.  A simple four-cycle changing two coordinates must
+alternate them, since each changed coordinate has to be restored.
+Conversely the neighbours in a fixed direction at one vertex are
+indexed by a removed and an inserted letter.  Those sharing either
+letter are adjacent, so triangles connect all incident edges in that
+direction.  Any edge can be translated along a path in the other
+coordinates by opposite edges of squares.  Connectedness of the factors
+now proves the assertion.
+
+Delete one direction at a time.  The connected components are its
+individual coordinate values, and the deleted edges induce the Johnson
+graph on these components.  Take its diameter as \(k\) and reconstruct
+letters by the stars in the preceding proof.  The number of stars gives
+\(m\), and the number of directions gives \(r\).  This inspection of
+the original \(d\) points recovers the desired product up to permutations
+of coordinates and of their letters.
+
+Check the proposed answer before returning it.  Require a unique
+symmetric least orbital, nonempty directions, consistent dimensions,
+\(m\ge5\), \(1\le k\le m/2\), \((k+1)^2<m+2\) and
+\(\binom{m}{k}^{r}=d\).  Check all tuple entries and injectivity, which
+now gives surjectivity.  Each generator must permute directions and
+carry the stars of a coordinate to the stars of the image coordinate.
+Read its letter permutations from these bijections and check the
+coordinate formula on all \(d\) points.  For the convention of
+\GIfile{Cited/AlgoCameron}{70--78}, output coordinate \(i\) reads
+from the inverse image of \(i\) under the direction permutation.
+Finally test membership of every single-coordinate \(3\)-cycle.
+This certifies both inclusions, since \(3\)-cycles generate the
+alternating group.  These tests require only polynomial time.  Reject
+malformed data as soon as a test or graph construction fails, in
+particular if \(m>d\) or \(r>d\).  No search over permutations of
+the coordinates is needed.
+
+Success supplies the map of the second alternative.  On failure the
+preceding recovery argument excludes every description in its range.
+Thus a product description furnished by Mar\'oti satisfies
+\(m+2\le(\min(k,m-k)+1)^2\), precisely the third answer.  This supplies
+the procedure called in \GIfile{Impl/GenCase}{100--106}.
+\end{proof}
+
+\subsection{From one step to an execution}
+
+A number \(z\) occupies the two cells \(0,z\).  A list occupies three
+header cells \(1,t,s\) followed by \(s\) cells encoding its \(t\) entries.
+Write \(|v|\) for the cell count and \(\operatorname{wt}(v)\) for
+the sum, over cells \(z\), of one plus the binary length of \(z\).
+Use length zero for zero.  These are the representations of
+\GIfile{Lang/Val}{25--76}.  The language of
+\GIfile{Lang/Syntax}{43--68} evaluates expressions from left to right,
+evaluating only the selected branch of a test.  Besides the costs of
+its children every expression returning \(v\) pays \(1+\operatorname{wt}(v)\).
+A primitive on \(u\) pays an extra \(c(|u|+2)^j\) from its own polynomial
+bound.  The constants may differ between the fixed, finitely many
+primitives.
+
+The use of arbitrary postconditions in
+\GIfile{Lang/Syntax}{144--196} has a first-order interpretation.
+Choose a fixed implementation of each primitive.  At every call use
+its actual output and the proof that it satisfies the indicated relation.
+The rule for a variable is a lookup.  An arithmetic or list operation
+combines records of its operands.  A binding appends the recorded value
+to the environment, a user call starts the indicated body in the
+one-entry environment, and a branch uses its actual test record.
+These are concatenations of finite records with the indicated final
+operation.  In particular a proof applying to every permitted output
+of a primitive specializes to the one computed.  This interpretation
+avoids quantification over predicates on a space of computations.
+For a list iteration the invariant is the prefix of completed
+records with its accumulated charge.
+
+The solver uses the three modes \textsc{Solve}, \textsc{Continue}
+and \textsc{GiantStep}.  In the notation of
+\GIfile{Assembly/Encoding}{61--101}, a state stores the ambient size,
+generators, active domain, two strings, hierarchy, possible row
+record, floor bit, counter and phase size.  A nonempty answer stores
+a left coset \(x\langle U\rangle\) with \(|U|\le b^2\) on \(b\)
+positions.  The empty list represents the empty set
+(\GIfile{Impl/Canon}{272--289}).  Giant calls also store the
+label action on generators, the selected interval and the block data.
+The labels carried by an actual value are unique.  On the listed
+generators the images are given, so they agree on every product.
+The block data and the interval are read in the given enumeration
+(\GIfile{Impl/Weights}{190--199}, \GIfile{Impl/Weights}{254--290}).
+
+We record how to use the implemented one-step reductions.  The three
+selectors and eight cases are in \GIfile{Impl/Cases}{128--161}.
+The fixed list in \GIfile{Impl/LayoutAsm}{278--311} installs the
+selectors, direct enumeration, the fresh restriction and lift, threshold,
+orbit and floor steps.  Use the integer \(N_0\) of Lemma~\ref{g4:base}
+both in the selector literal \(N_0+1\) (\GIfile{Impl/Size}{169--191})
+and in the enumeration bound \(N_0!\) and its charge
+(\GIfile{Impl/LayoutAsm}{92--99}, \GIfile{Impl/Direct}{99--111}).
+These two constants can also be computed once at initialization.
+The remaining three entries are installed by
+\GIfile{Impl/GenSpecLayout}{163--185},
+\GIfile{Impl/RowReq}{120--151} and
+\GIfile{Impl/AggSpecBody}{54--86}.  In these local arguments a recursive
+call consumes an input and returns an exact canonical answer.  It is
+permitted to charge that call only once.  The following details explain
+the interpretation of the three entries.
+
+\paragraph{Exposure.}
+Transitivity, class numbering and the integer order test use explicit
+lists.  The primitive calls satisfy the promises of
+Lemmas~\ref{g5:primitives} and~\ref{g5:cameron}.  The branches sift,
+lift and combine the answers in the recorded order.  The witnesses of
+the ratio subdivisions in \ref{g3:split} travel with the run.
+Renumbering the quotient leaves its three hierarchy lists unchanged
+(\GIfile{Impl/GenExposeCand}{307--360},
+\GIfile{Impl/GenExposeMath}{112--139}).  The enumeration and normalization
+constructors use the actual children with those lists
+(\GIfile{Impl/GenEnum}{343--372},
+\GIfile{Impl/GenNormTail}{116--138}).  In the row case the column
+constructor uses the chosen switch and resulting child
+(\GIfile{Impl/ColStep}{56--165}, \GIfile{Impl/ColBrSpec}{552--569}).
+Thus the quantitative argument applies to these witnesses even if
+an abstract specification of a run permits other hierarchies.
+
+\paragraph{The terminal row.}
+The object subroutine for cosets \(Lh,Lh'\) calls for
+\(G(h'^{-1}h)\cap h^{-1}Lh\), where \(h^{-1}Lh\) normalizes \(G\)
+(\GIfile{Impl/TermRecProgTest}{157--163},
+\GIfile{Impl/TermRecProgTest}{247--281}).
+In general, if \(H\) normalizes \(G\), test \(x^{-1}\in HG\).
+For \(x^{-1}=u g\), \(u\in H\), \(g\in G\), the answer to
+\(Gx\cap H\) is \((G\cap H)u^{-1}\).  Failure gives the empty set.
+This uses Lemma~\ref{g5:primitives}.  The name of the entry in the
+program refers to soluble groups, but its definition uses precisely
+this normalizer hypothesis (\GIfile{Impl/NormCosetInt}{407--429}).
+There are two further uses, both with \(x=1\).  A point stabilizer
+normalizes any relative derived term of the acting group
+(\GIfile{Impl/TermRecProgY}{280--298}).  In the affine kernel
+calculation each successive intersection \(K\) lies between
+\([A,A]\) and \(A\).  The next subgroup lies in \(A\), so also
+normalizes \(K\) (\GIfile{Impl/LinObjectKernel}{53--73},
+\GIfile{Impl/LinObjectKernelStep}{48--56}).
+
+Here a change of ambient groups needs care.  For the relative derived
+series recursion fix the degree \(b\), the bound \(M\) on each of the
+two lists and the remaining length \(h\le b^2+5\).  Objects have
+colour below \(2M\), and lists for their subgroups have length at most
+\(b^2\).  Equal colours have equal subgroups
+(\GIfile{Impl/TermRecSpec}{36--65}).  Initially the object stabilizers
+need only normalize the acting group \(H\).  Take profiles for the
+normal subgroup fixing every object.  Each part then consists of
+copies of one object, and the profile records its multiplicity and
+its transporters within \(H\).  This preserves the transporter set
+and gives stabilizers inside \(H\)
+(\GIfile{Impl/TermRecStep}{843--868}).
+
+There is a second such change, from \(H\) to \(H_x\) in a pair
+comparison for a normal layer \(A\).  Write \(N\) for the kernel
+fixing the objects, so that \([A,A]\le N\le A\).
+After translating the first part, the two lists lie in \(x^A\).
+The ambient stabilizer of any member is thus an \(A\)-conjugate
+of \(H_x\), contained in \(A H_x\).  The kernel \(A\cap H_x\)
+is normal in \(A H_x\) since it contains \(N\) and is normalized by
+\(H_x\).  It fixes all of \(x^A\).
+Reject unequal multiplicities or incompatible colours before
+comparing constant parts.  Adjoin \(x\) on both sides in one
+colour and put the two objects to compare in a second colour.  The
+first colour forces the transporter in \(A H_x\) into \(H_x\).
+This gives the required comparison by the affine step
+(\GIfile{Impl/TermRecReb}{436--535}).  Forming the profiles
+with this table now puts their stabilizers inside \(H_x\).
+In particular the next recursive call has the stronger inclusion
+it needs.  For the ordinary profile call,
+\GIfile{Impl/TermRecProgMath}{229--267} gives the five transporter
+and stabilizer conditions of \GIfile{Impl/TermGlue}{244--267} with
+the profile coset written \(B\tau\).  The resulting affine calculation
+uses the routines of Section~\ref{sec:primitive} and
+Lemma~\ref{g5:primitives}, as in
+\GIfile{Impl/LinObjectGlueUniform}{21--47}.
+
+Consequently induction on \(h\) has a finite list of possible inputs
+for fixed \(b,M\).  At zero the acting group fixes each listed object, so compare
+the multisets (\GIfile{Impl/TermRecBase}{45--57}).  At a successor there are at most \(4M^3\) pair calls and
+one profile call at the previous level.  With a common polynomial
+\(P(b,M)\) for the base and own cost, the bound
+\[
+ \bigl(5(M+1)^3+1\bigr)^hP(b,M)
+\]
+follows by addition (\GIfile{Impl/TermRecInd}{92--178}).
+The passage from \(h\) to the required running time is in
+\ref{g4:work}.
+
+\paragraph{Queries and aggregation.}
+A script can be read as its finite sequence of queries along exact
+answers.  Before execution, the length bound for a row terminal is
+\(5q^2\), and for an aggregation it is
+\[
+ 2\binom q{64}s\,64!+4q^{128}s+3q^{65}
+\]
+with \(s\) active points (\GIfile{Paper/ScriptCalls}{172--229}).
+These bounds count the respective tables and loops, independent of
+having a terminating evaluation of the solver.  The program state
+returns either a finished value or a mode, a canonical argument of
+strictly smaller rank and a saved continuation.  On resumption the
+next state is the saved continuation paired with the answer.  The
+invariant in \GIfile{Impl/ScriptRun}{65--97} applies to precisely this
+pair, since the smaller call returns the exact set.  If a step and
+its state cost at most \(B\) in time and weight, respectively, the
+driver adds at most \(40(t+1)(B+1)\) besides the charges of its \(t\)
+child calls (\GIfile{Impl/ScriptRun}{198--209},
+\GIfile{Impl/ScriptRun}{311--322}).  Apply induction on processed
+queries.  This counts entire steps.  Inside a step the certificate
+loop can make passes without a query.  Each such pass decreases its
+integer measure and restricts the compatible choices.  For an initial
+measure \(m\) at most \(m+1\) passes occur, including the final one.
+Their costs are included in \(B\) (\GIfile{Impl/AggCertLoop}{62--83}).
+
+In particular the three phases of an aggregation must refer to a common round.
+The choices in \ref{g3:choices} start with the supplied labels and
+selected interval.  Fix the order and representatives used by the
+certificate phase, then keep them while extending by the comparison
+order and choices.  The cache equates choices on repeated cosets
+(\GIfile{Impl/AggCertHand}{36--58}, \GIfile{Impl/AggCmpPick}{73--111}).
+Finally take the items of a completion respecting both earlier phases.
+The sets of candidate rounds in \GIfile{Impl/AggSpecDefs}{90--111}
+can thus be replaced by the recorded finite choices and a compatible
+completion.  Along both earlier lists each next query and its answer
+are unchanged.  Concatenate their executions with the items, adding
+the costs as in \GIfile{Impl/AggSpecBody}{128--167}.  A lift used by
+the program need only lie in the specified coset.  At each list
+index use its actual representative and child record, which gives the
+inclusions and cost sum of \GIfile{Impl/AggItemRun}{104--143}.
+This preserves the annotations of the smaller runs.
+
+\begin{lemma}\label{g5:cost}
+Fix the graph input \(G,H\) of order \(n\), and let \(v\) be the
+value of its initial pair state.  There is one deterministic program
+for which \(\IS\) proves existence of a completed evaluation at \(v\)
+with a generated run \(R\), including the subdivision data of
+\ref{g3:split}.  It returns a canonical answer for \(R\).  If \(T\)
+is the total integer work charged to \(R\) in \ref{g4:work}, its
+language cost is at most
+\[
+ K\bigl(T+\operatorname{wt}(v)+1\bigr)^e
+\]
+for fixed positive integers \(K,e\).
+\end{lemma}
+
+\begin{proof}
+The remaining two lists of instructions, for the first rectangle and
+the object comparison, are fixed before the input in
+\GIfile{Assembly/FinalGlue}{78--105} and \GIfile{Assembly/Main}{30--57}.
+The composition of the reductions is that of
+\GIfile{Assembly/Stage2}{159--173}.  One takes the programs just
+described for the required primitives, with their particular
+polynomial bounds.  Constants chosen from polynomial estimates can be
+replaced throughout by the coefficients and degrees of dominating
+monomials.  For instance, the choice in
+\GIfile{Impl/AggItemCiSojEnvelope}{11--20} is only an upper estimate.
+A primitive code at a fixed position is independent of the number of
+procedures in the implementation of that primitive.
+
+Here is the precise restriction of the induction on calls.
+Use numbered positions and colour codes.  Include the initial
+\textsc{Solve} argument separately.  All other calls have canonical
+state values with \(b\le N\le n^2\) and the validity conditions of
+\GIfile{Algorithm/Existence}{405--422}.  Canonical states have
+colours below \(2b\), only nontrivial intervals, \(\rho\le N\),
+at most \(N\) intervals and ratios, caps, origins and row sizes
+at most \(N\), as in Lemma~\ref{g3:keys}.  The state and additional label
+values have weight at most
+\[
+  10^4(N+2)^6,\qquad 2000(b+1)^4+2N+100
+\]
+respectively (\GIfile{Impl/Canon}{85--97},
+\GIfile{Impl/SmallInv}{48--64}, \GIfile{Impl/Weights}{103--125}
+and \GIfile{Impl/Weights}{190--199}).
+In particular \textsc{Solve} below a phase threshold keeps its
+possibly smaller domain inside the old ambient set.  It receives
+the old canonical argument (\GIfile{Impl/Threshold}{52--64}).
+The other new \textsc{Solve} arguments are row or ordered-pair
+inputs with the whole new set active and with size at most \(N\)
+(\GIfile{Assembly/ReqChildren}{20--54}).
+A fresh phase sets \(N\) to the active size.  Other successors
+within a phase retain \(N\).
+
+Thus there is a primitive recursive enumeration of possible call
+keys, including the exact input lists.  For a weight bound \(W\)
+it suffices to enumerate at most \(W\) cells below \(2^W\).
+Relabel colours by the actual stored colours, keeping equality on
+the union of both strings.  Homomorphisms and the structural data
+needed to check validity are tables on finite sets.  In testing an
+alternating section of degree \(a\ge5\) inside a group of order at
+most \(b!\), the inequality \(a!/2\le b!\) bounds \(a\).
+Hence even the section restrictions on a key are decidable by
+primitive recursion.  This enumeration is only used in the proof.
+
+Use the decreasing ranks of \ref{g4:terminate}, or simply order the
+distinct rank tuples of the enumerated keys lexicographically.  The
+induction assertion is that a single coded list supplies, for every
+valid key below the current rank, a trace, its value and cost and
+an annotated run satisfying the local output and charge equations.
+The prefix, the input keys and the entries of that list are bounded
+in the verification.  All run checks are finite, using the choices
+of \ref{g3:choices} and the integer bounds of \ref{g4:work}.
+Existence of the list is therefore \(\Sigma_1\), even without a
+prior bound on the trace lengths.
+
+In the successor step evaluate the appropriate selector and case.
+At each recursive request use the earlier record for its actual key,
+copying it anew at every occurrence.  Correctness of that record
+warrants each continuation used above.  Loops use the stated length
+bounds, and a second prefix induction concatenates the completed
+records for the finitely many keys of this rank.  The program itself
+makes the calls, with no table of mathematical witnesses supplied
+to it.  This is the needed instance of the well-founded argument
+of \GIfile{Impl/Skeleton}{210--236}.
+
+For clarity, the additive bookkeeping is as follows.  A
+\textsc{Solve} entry has setup charge
+\(p(v)=K_0(\operatorname{wt}(v)+1)^{e_0}\) for a fixed \(e_0\ge1\).
+Its own work is zero and its children, if any, are continuation
+calls.  At other nodes charge the selector, the case excluding
+recursive work, the cost of passing values, and for each immediate
+\textsc{Solve} child the bound for \(p\) using its canonical
+state weight.  The selector has at most four cases.  Its comparisons,
+input copies and result copies are covered by three times the input
+weight bound plus eleven times the answer weight bound plus \(300\)
+(\GIfile{Impl/Dispatch}{178--220}).  These are the charges of
+\GIfile{Impl/Skeleton}{155--186} with the integer majorants already
+obtained.  Adding the costs of the children gives at most the
+subtree sum plus \(p(v)\) at a \textsc{Solve} entry, and the
+subtree sum alone otherwise.  Each child setup occurs exactly once
+in this inequality.  At the root this gives the claimed bound with
+\(K=K_0+1\) and \(e=e_0\).
+\end{proof}
+
+\subsection{Bit cost and output}
+
+\begin{lemma}\label{g5:simulation}
+A completed evaluation of the fixed solver of language cost \(C\)
+on \(v\) is simulated by one deterministic multitape machine in
+time polynomial in \(C+\operatorname{wt}(v)+1\).  The simulation
+and its time bound are provable in \(\IS\).
+\end{lemma}
+
+\begin{proof}
+Use a stack of expression positions and environments, with one tape
+for values in prefix form.  A binary integer is delimited by writing
+each digit as a pair with a leading one, followed by a single zero
+after its last digit.  Concatenation represents a value in at most
+twice its weight in bits.  Each subevaluation pays at least one, so
+there are at most \(C\) visited expression nodes, and each return
+value has weight at most \(C\).  Since program syntax is fixed, a
+frame holds boundedly many such values and there are at most
+\(C+1\) frames.  Scans, copying, list access and ordinary binary
+arithmetic on these tapes are polynomial in
+\(U=C+\operatorname{wt}(v)+1\).  Subtraction is truncated.  A
+zero divisor gives quotient zero and remainder the dividend, as
+in \GIfile{Statement/Machine}{27--39} and
+\href{https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Data/Nat/Div/Basic.lean\#L164-L166}{\texttt{Nat.mod\_zero}}.
+
+For a primitive specified by a log-cost RAM use a fresh dictionary
+with the input at address zero, default value zero and the argument
+zero in the call to its first procedure.  This is the base-zero
+instance of \GIfile{Cited/Algorithm}{42--57}.  The cost bound is
+already paid in the language.  During a run of cost \(t\) there are
+at most \(t\) statement visits, including recursive entries and loop
+tests.  The bit length of the result of a RAM expression is at most
+its cost.  For a binary operation its result length is at most one
+plus the two operand lengths, and for a load the read value is
+charged (\GIfile{Statement/Machine}{88--105}).  The number of stored
+address records is at most the input cell count plus \(t\).
+Each address or value has \(O(U)\) bits, including the return
+address.  Only a fixed number of registers per frame are mentioned
+by the program.  Use a stack for the saving and restoration of
+registers and a single shared dictionary across the calls of this
+primitive, as in \GIfile{Statement/Machine}{121--171}.
+
+Thus a primitive uses \(O(U^2)\) tape cells for these records.  A
+linear search with binary comparisons, school multiplication or long
+division, and rewriting a list of records all take polynomial time.
+Decode the returned value by its header, looking up one address at
+a time.  Even when many cells are zero, the returned weight is
+charged separately in \GIfile{Lang/Syntax}{140--142}.  There are
+therefore at most \(C\) cells to decode.  A directly implemented
+polynomial time primitive may instead write its value on the
+auxiliary tape.  There are at most \(C\) primitive calls.
+
+The simulation invariant reads the stack, the latest stored value
+at each represented address and the next instruction.  All other
+addresses denote zero.  A call pushes its return position, and a
+return restores this position with the result.  Induction on the
+recorded visits verifies this invariant, using binary division with
+remainder for a nonzero divisor.  A fuel parameter is unnecessary.
+All comparisons can be bounded by the codes of the records or the
+polynomial length bound on the simulated tapes.  Thus existence of
+a simulation of each prefix with its time bound uses only
+\(\Sigma_1\) induction.
+\end{proof}
+
+The machine reads two consecutive row-major adjacency matrices.
+Determine \(n\) from the length \(2n^2\) by bounded search.  One
+may reject malformed lengths, asymmetric matrices and nonzero
+diagonals in polynomial time.  The initial value on \(n^2\) points
+uses the diagonal action on pairs, the whole domain, colours
+\(2[i=j]+[i\sim j]\), empty hierarchy and row record, floor bit
+zero and counter two (\GIfile{Assembly/Build}{196--211}).
+Listing the simultaneous transpositions on pairs and both strings
+takes polynomial time.  The initial weight is polynomial in \(n+1\).
+
+An empty answer gives the bit zero.  Otherwise
+\(x\langle U\rangle\) is the set of diagonal lifts of the
+isomorphisms, so \(x\) projects to an isomorphism and multiplying
+the answer on the left by \(x^{-1}\) shows that \(\langle U\rangle\)
+is the diagonal lift of \(\operatorname{Aut}(G)\).  Read each permutation on \((i,i)\)
+to recover its values on vertices.  This is the conversion in
+\GIfile{Assembly/Convert}{370--398}.  Write one, then the images
+of the isomorphism in vertex order, then for each projected generator
+one followed by its images, and terminate by zero.  For integers use
+the digit pairs above, least significant digit first, with zero
+encoded by the single zero.  This gives exactly
+\GIfile{Statement/Turing}{58--94}.  The empty graph on zero vertices
+uses the empty list of generators.  The generator bound is \(n^4\)
+before any redundant identity is added.
+
+By \ref{g4:total}, the run of Lemma~\ref{g5:cost} has
+\(T\le E_{4c}(n)\) for a fixed \(c\).  Including input and output and
+applying Lemma~\ref{g5:simulation} gives a fixed polynomial in
+\(n+2+E_{4c}(n)\).  All procedure choices and all exponents precede
+the input quantifier.
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+Use the program in Lemma~\ref{g5:cost}.  For $n=0,1$ we may return
+the identity and the empty generator list directly.  For all larger
+$n$ the chosen transformations of the ordered pairs are exactly
+the diagonal permutations.  Testing equality of the pair colours
+under one of them tests preservation of every adjacency entry.
+Proposition~\ref{g3:exact} gives the whole coset of successful
+permutations, including the empty case.  Projection to the diagonal
+and the compression in Lemma~\ref{g5:primitives} give the asserted
+answer with at most $(n^2)^2$ generators.
+
+By Proposition~\ref{g4:total} and Lemmas~\ref{g5:cost}
+and~\ref{g5:simulation} the number of steps, including setup and
+output, is bounded by $A(n+2+E_a(n))^h$ for some fixed positive
+integers $A,a,h$.  Since $n+2\le 2^{L(n)}\le E_a(n)$, take
+$c=ah+h+\lceil\log_2 A\rceil$, increasing $A$ first for the two
+direct answers.  All comparisons are on integers and are valid
+also for $L(n)=1$.  Finally $L(n)\le3\log_2 n$ for $n\ge2$,
+so this is $n^{O(\log n)}$.  The instruction list, tape alphabet,
+number of tapes and constants have all been chosen before $n$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Classification} Peano Proofs,
+\emph{The classification of finite simple groups with $\Sigma_1$ induction},
+2026, especially \S\S1--3, 12, 13, 15 and 36.
+\bibitem{HR} M.~Hajiaghayi and M.~JafariRaviz,
+\href{https://arxiv.org/abs/2611.01399v2}{\emph{Deterministic
+$n^{O(\log n)}$ graph isomorphism algorithm via inherited decompositions}},
+arXiv:2611.01399v2, 2026.
+\bibitem{GI} \href{https://github.com/mahdi-jfri/GraphIsomorphismLog2/tree/e8619b6f6d1ec3be87b79aa1de09359e856e51aa}{\emph{Graph isomorphism in quasipolynomial time, in Lean}},
+revision \texttt{e8619b6}, 2026.
+\bibitem{Maroti} \href{https://github.com/mahdi-jfri/MarotiOrdersOfPrimitiveGroups/tree/024b9e6b063e6f74f60025cf52f70a0578f1eca0}{\emph{MarotiOrdersOfPrimitiveGroups}},
+revision \texttt{024b9e6}, 2026.
+\bibitem{M02} A.~Mar\'oti,
+\href{https://www.sciencedirect.com/science/article/pii/S0021869302006464}{\emph{On the orders of primitive groups}},
+J.~Algebra \textbf{258} (2002), 631--640.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,668 @@
+# Odd primes outside the semidihedral centralizer quotient
+
+## 1. Statement and inputs
+
+Work with a nonabelian simple group $G$ having a semidihedral Sylow
+$2$-subgroup of order at least $16$. For an involution $i$ use
+\[
+ H_i=C_G(i),\qquad O_i=O_{2'}(H_i),\qquad
+ \pi_i:H_i\longrightarrow H_i/O_i=Y_i\rtimes\Gamma .
+\]
+Here $L_i=\mathrm{SL}_2(q)$ has index two in $Y_i$,
+$Y_i/\langle\pi_i(i)\rangle=\mathrm{PGL}_2(q)$, the field group
+$\Gamma$ has odd order, and $q=p^f\ge7$ is odd. Say that a subgroup
+$M$ containing $i$ covers at $i$ if $\pi_i(C_M(i))\ge L_i$.
+Write $E=\langle i,j\rangle$ for a four-group and $K=O_{2'}(C_G(E))$.
+
+**Theorem.** Let $r$ be a prime dividing $|O_i|$ with
+$r\nmid |H_i/O_i|$. Then every Sylow $r$-subgroup $P$ of $O_i$ is
+Sylow in $G$, and
+\[
+                    \pi_i(C_{H_i}(P))\ \ge\ L_i .                 \tag{1}
+\]
+In particular the normality of $C_P(E)$ in an $E$-invariant $P$ in
+[B3.23](SemidihedralLocalPrimes.md) is unnecessary. Nothing is
+assumed about the other primes of $O_i$.
+
+The following are the inputs used before (1).
+
+* [Fusion](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B2/lowrank/fusion.md) and the
+  [centralizer calculation](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B2/lowrank/centralizer.md) give the
+  groups above, a single involution class, $N_G(E)$ inducing $S_3$,
+  and conjugacy of ordered commuting pairs of distinct involutions.
+  The centralizer of $E$ in a Sylow $2$-subgroup containing $E$ is $E$
+  itself, so $C_G(E)=E\times K$ by transfer.
+* Use odd solvability from [Volume I](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/verification/public/transfer/earlier/R081/research/cfsg-transfer/OddOrder/README.md), the
+  [rank-one exclusion](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B3/RankOne.md),
+  [Glauberman's theorem](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B3/ZStar.md) on an isolated involution,
+  and the [dihedral recognition theorem](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B3/DihedralRecognition.md),
+  including its four-group case. We use the elementary replacement
+  lemma of Volume I, Chapter 4. Its hypotheses will be checked.
+* Use the [two-cover exclusion](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B2/lowrank/sd-cover.md) and
+  [degree formulas](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B2/lowrank/sd-columns.md), both preceding
+  the normal component assumption (C). For the order induction take
+  semidihedral recognition on simple sections of **proper** subgroups
+  that have semidihedral Sylow subgroups of the original order.
+  Besides the specific section in the two-cover exclusion, §3 below
+  needs only that the odd core of each involution centralizer of such
+  a section is central there. This is immediate in the recognized
+  models by [the matrix calculation](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B2/lowrank/sd-models.md),
+  including the small parameters. A catalogue certificate alone
+  does not supply this implication.
+
+For later use, if $1\ne U$ is odd, $E$-invariant, and $N_G(U)$ covers
+at $i$, put $N=N_G(U)$ and $B=O_{2'}(N)$. The two-cover exclusion
+makes $i$ isolated in $N$. Indeed a different commuting $N$-conjugate
+would give the second cover, and $U\le B$. Consequently
+\[
+        N=B C_N(i),\qquad C_B(i)=C_N(i)\cap O_i .                 \tag{2}
+\]
+The factorization follows by the isolated involution theorem and
+lifting involutions through an odd kernel. The image of $C_N(i)$ in
+$H_i/O_i$ contains $Y_i$ because it also contains the outer
+involution $\pi_i(j)$. It has trivial odd core, by the trivial
+centralizer of the special projective group in the projective
+semilinear group. This proves one inclusion. For the other,
+$C_N(i)\cap O_i$ has odd normal image in $N/B$ by the factorization.
+
+We give the local argument first. The only use of small character
+degrees in this note comes after proving $P$ Sylow in $G$.
+
+## 2. A quadratic action lemma
+
+The following proof avoids assuming a general $r$-stability theorem.
+Call a matrix quadratic if its difference from the identity has
+square zero.
+
+**Lemma 2.1.** Let $J$ have an odd normal subgroup $B$ such that
+\[
+            D=\mathrm{PSL}_2(t)\ \le J/B\le
+                      \mathrm{P}\Gamma\mathrm L_2(t)
+\]
+with $t$ odd, $t\ge5$. Let $r$ be odd, $r\nmid t$. If $X$ is a
+normal $r$-subgroup of $J$, set
+\[
+              K_X/C_J(X)=O_r(J/C_J(X)).
+\]
+An $r$-element acting quadratically on $X/\Phi(X)$ belongs to $K_X$.
+In particular every abelian $r$-subgroup normalized by $X$ lies in
+$K_X$.
+
+**Proof.** The subgroup generated by the $r$-elements of $J$ has
+dihedral Sylow $2$-subgroups, allowing also subgroups of dihedral
+groups. Indeed its image modulo $B$ lies above a group of odd order
+in the abelian outer quotient, and $D$ has dihedral Sylow subgroups.
+Every $r$-element of a linear image lifts to an $r$-element by
+Sylow conjugacy in the preimage of its cyclic group.
+Thus in any linear image two conjugate quadratic $r$-elements
+generate an $r$-group. Here are details of this assertion.
+
+On an irreducible factor for the pair write the matrices as
+$1+A,1+B_0$ where $A^2=B_0^2=0$, extending scalars to split the
+characteristic polynomial of $AB_0+B_0A$. This latter operator
+commutes with both and acts by a scalar on each irreducible factor.
+If the scalar is zero the algebra generated by $A,B_0$ without a
+unit has zero triple products, so the factor is trivial. Otherwise
+take $0\ne v\in\ker A$. The span of $v,B_0v$ is invariant and
+two-dimensional, since $AB_0v$ is a nonzero multiple of $v$.
+The pair on this factor generates a subgroup of $\mathrm{SL}_2$
+in odd characteristic. Its Sylow $2$-subgroups are quotients of
+subgroups of dihedral groups and contain at most one involution.
+They are cyclic. A cyclic Sylow $2$-subgroup gives a normal odd
+complement by transfer, since its automorphism group is a $2$-group.
+The pair has odd order generators, so the whole image is odd.
+It is solvable by Volume I. A nontrivial abelian normal subgroup
+has either a nontrivial normal $r$-part, which would fix the whole
+irreducible module, or a nontrivial normal $r'$-part. In the latter
+case extend scalars to split the weights and take irreducible factors
+over that field from the outset. The odd group cannot permute two
+distinct weights transitively, and an odd scalar in $\mathrm{SL}_2$
+is trivial. This rules out the two-dimensional factor. Alternatively
+the displayed basis $v,B_0v$ already proves absolute irreducibility
+in that case. Thus both generators are simultaneously unitriangular
+along a composition flag, as claimed.
+
+Let $J_0$ be the image on $X/\Phi(X)$. For a quadratic element $x$
+the property that $\langle x,x^g\rangle$ is an $r$-group for every
+$g$ passes to quotients. In a solvable group it puts $x$ in the
+$r$-core. To see this first divide by that core. Then $x$
+centralizes every normal $s$-subgroup for $s\ne r$, since its
+commutator with an element of such a subgroup lies also in the
+$r$-group generated by $x$ and one conjugate. The product of the
+normal prime-power cores is self-centralizing in a solvable group,
+and now has order prime to $r$.
+
+If the kernel of $J\to J_0$ has nontrivial image in $J/B$, that
+normal image contains $D$, by simplicity and $C_{J/B}(D)=1$.
+Then $J_0$ is solvable. Otherwise $J_0$ still maps onto $J/B$.
+An element of order $r$ in $D$ with the pair property there is
+impossible. Sylow $r$-subgroups of $D$ are cyclic by the two tori,
+so all its conjugates would commute. An element of order $r$
+outside $D$ must have field part of order $r$. A representative
+semilinear operator $T$ has $T^r=cI$ with $c$ fixed by that field
+automorphism. Rescaling by an element of norm $c^{-1}$ makes
+$T^r=1$. In some basis $T$ is pure field action. Indeed the vectors
+$\sum_{b=0}^{r-1}T^b v$ are fixed and span over the full field.
+Otherwise apply a nonzero functional annihilating their span with
+$v$ replaced by $\lambda v$ and vary $\lambda$. Independence of
+distinct field automorphisms, or the polynomial root bound on the
+distinct Frobenius powers, forces the functional to vanish. In this
+basis a translation of parameter moved by the field action gives a
+nontrivial translation commutator, contrary to the pair property
+since $r\nmid t$. Such translations belong to $D$ in any basis.
+
+Thus the quadratic element lies in the image of $B$ whenever
+$J_0$ is nonsolvable. That image is solvable, so the same argument
+there puts it in the characteristic $r$-core of the image, hence in
+$O_r(J_0)$. Finally the kernel on $X/\Phi(X)$ inside
+$\operatorname{Aut}(X)$ is an $r$-group. It acts freely on the lifts
+of one ordered basis, since all lifts generate, and the number of
+lifts is a power of $r$. This proves the assertion about $K_X$.
+If $A$ is abelian normalized by $X$, then $[X,a]\le A\cap X$ for
+$a\in A$, and $[X,a,a]=1$, giving the last assertion. $\square$
+
+For a nontrivial $r$-group $T$ put
+\[
+ d(T)=\bigcap\{A\le T:A\text{ abelian of largest order in }T\}.
+\]
+This characteristic subgroup contains $Z(T)$.
+
+**Lemma 2.2.** In Lemma 2.1 suppose $Q\triangleleft J$ is Sylow
+at $r$ in $B$ and $C_J(Q)\le B$. Then $d(T)$ is normal in $J$ for
+each Sylow $r$-subgroup $T$ of $J$.
+
+**Proof.** We spell out the passage from quadratic action because
+applying replacement with an arbitrary normal $Q$ in place of the
+class-two group below would require extra hypotheses.
+
+We have $K_Q\le B$, since its image in $J/B$ is a normal $r$-group
+and that quotient has none. Thus $K_Q\cap T=Q$. Let $D_0=d(T)$
+and $I$ be the largest normal subgroup of $J$ inside $D_0$. If
+$I<D_0$, choose $I<X\le D_0$ with $[X,T]\le I$ by the center of
+$T/I$. Then $X$ is abelian and normalized by $Q$, so $X\le Q$ by
+Lemma 2.1. Its normal closure $F$ in $J$ lies in $Q$ and satisfies
+$[F,Q]\le I$. Also $I$ centralizes every conjugate of $X$, whence
+$F'\le Z(F)\cap D_0$. We have $F\nleq D_0$ by the definition of $I$.
+By the replacement lemma of Volume I, Chapter 4, there is an
+abelian subgroup $A$ of largest order in $T$ missing part of $F$
+and normalized by $F$. Lemma 2.1 gives $A\le K_F$. Thus
+$T_0=K_F\cap T$ contains $A$ and
+\[
+                   X\le d(T)\le d(T_0)\le A .
+\]
+Here $T_0$ is Sylow in the normal subgroup $K_F$. As $K_F/C_J(F)$
+is an $r$-group, $J=K_F N_J(T_0)=C_J(F)N_J(T_0)$ by Sylow
+conjugacy. Consequently every conjugate of $X$ is in $d(T_0)$,
+contrary to the choice of $A$. $\square$
+
+## 3. The proper subgroup containing a moving odd subgroup
+
+**Lemma 3.1.** Under the hypotheses of the theorem let $J<G$
+contain $E$. Write
+$B=O_{2'}(J)$ and use bars modulo $B$. If an $E$-invariant
+$r$-subgroup $W$ of $J$ has $[\bar W,\bar E]\ne1$, then
+\[
+    D=\mathrm{PSL}_2(t)\ \le\ \bar J\ \le\
+              \mathrm{P}\Gamma\mathrm L_2(t),\qquad r\nmid t
+                                                                  \tag{3}
+\]
+for some odd $t\ge5$. Moreover $W$ lies in an $E$-invariant Sylow
+$r$-subgroup of $J$.
+
+**Proof.** The prime $r$ is at least five since $3\mid q(q^2-1)$.
+For each $a\in E^\#$ we have $C_W(a)\le O_a$. The image of
+$C_J(a)$ is all $C_{\bar J}(\bar a)$ by conjugacy of involution
+lifts over the odd kernel. In particular
+\[
+          C_{\bar W}(\bar a)\le O_{2'}(C_{\bar J}(\bar a)) .       \tag{4}
+\]
+Indeed fixed cosets lift in $W$, and $C_J(a)\cap O_a$ is normal
+and odd in $C_J(a)$.
+
+If $\bar J$ has a central involution then it belongs to $\bar E$,
+since the $2$-rank is two. This contradicts (4) as $\bar W\ne1$.
+A nontrivial $2$-core in $\bar J$ would now give a normal
+four-group via the central elements killed by two. Its centralizer
+has Sylow $2$-subgroup that four-group itself, by the semidihedral
+presentation and lifting Sylow subgroups over $B$. It is the direct
+product of that four-group with an odd group by transfer. The odd
+group is normal in $\bar J$, hence trivial. The quotient by the
+centralizer embeds in $S_3$, excluding $r\ge5$. Thus the $2$-core
+is trivial.
+
+A minimal normal subgroup $D$ of $\bar J$ is nonabelian simple and
+$C_{\bar J}(D)=1$. In fact its simple direct factors have even
+order by odd solvability and have $2$-rank at least two by the
+rank-one exclusion. The rank bound permits only one factor and
+only one minimal normal subgroup. This also proves the centralizer
+assertion. Equivalently one can use the minimal-normal-subgroup
+argument of [B3.13 §1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B3/DihedralStructure.md). A subgroup
+of the semidihedral Sylow group of $G$ with rank two has dihedral
+type, allowing order four, or is the whole semidihedral group.
+To check this, intersect with its cyclic subgroup of index two.
+If that intersection is proper the outside generator inverts it
+and has square either trivial or its unique involution. The
+second choice gives rank one.
+
+If $D$ has semidihedral Sylow subgroup, $\bar E\le D$ by equality
+of the Sylow orders. By the smaller-section input the group
+$O_{2'}(C_D(\bar a))$ is central in $C_D(\bar a)$ for every
+$a\in E^\#$. Commutators of $C_{\bar W}(\bar a)$ with $\bar E$
+belong to that odd core by (4) and normality of $D$. Thus $\bar E$
+centralizes these commutators. For a single involution its
+commutators with individual elements are inverted, so must be
+trivial. The three fixed subgroups generate $\bar W$ by coprime
+action of a four-group on an odd group, contradicting the
+hypothesis. For the generation one may decompose each abelian
+factor of the derived series into the four sign groups, lifting
+fixed elements through odd kernels. Oddness of coset sizes
+supplies these lifts.
+
+In the dihedral case use recognition, followed by the automorphism
+arguments of [B3.13 §1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B3/DihedralStructure.md). For $A_7$ the
+outer extension has $2$-rank three and is excluded. Each involution
+centralizer in $A_7$ has order $24$, again impossible by generation.
+Thus $D=\mathrm{PSL}_2(t)$ and $\bar J\le\mathrm P\Gamma\mathrm L_2(t)$.
+Every involution in this overgroup $\bar J$ is projective linear.
+Indeed, one with a field part could be made pure field by the
+semilinear rescaling and fixed basis argument of Lemma 2.1 with
+order two. It would centralize a four-group over the quadratic
+subfield, for example the maps $z\mapsto-z$ and $z\mapsto 1/z$
+and their product. Their determinants become squares, giving a
+four-group in $D$ and rank three. This argument concerns individual
+involutions. It does not require the whole field projection of
+$\bar J$ to be odd.
+
+The outer quotient is abelian, so $[\bar W,\bar E]\le D$. For
+each $a$ the commutator $[C_{\bar W}(\bar a),\bar E]$ is contained
+in $C_D(\bar a)$, a subgroup of a dihedral group of order
+$2(t-1)$ or $2(t+1)$ by the two eigenlines. Some such commutator
+is nontrivial, proving $r\nmid t$.
+
+It remains to lift $W$ to an invariant Sylow subgroup. The group
+$U=[\bar W,\bar E]$ is nontrivial cyclic, since the odd
+nondefining Sylow subgroups of $D$ are cyclic. It is normalized by
+$\bar W\bar E$, using
+$[uv,a]=[u,a]^v[v,a]$ for normality under $\bar W$.
+Its two eigenlines are either rational or a conjugate pair over
+the quadratic extension. Let $F$ be the pair stabilizer in $\bar J$.
+Then $\bar W\bar E\le F$ and $F$ has the full $r$-part of
+$\bar J$. In $D$ this follows from the split or nonsplit torus
+containing $U$. The image of $F$ in $\bar J/D$ is full because
+$D$ is transitive on pairs of the given type. Indeed the projective
+linear group is transitive by a change of basis, using conjugate
+vectors as a basis over the quadratic extension for the nonsplit
+case. The determinant square class can be corrected in the torus
+using rational scalings or the surjectivity of the quadratic norm.
+
+In $F_0=F\cap\mathrm{PGL}_2(t)$ the pointwise stabilizer of the
+pair is cyclic of index two. Its odd part $Z$ is normal in $F$,
+and $F_0/Z$ is a $2$-group, cyclic or dihedral including the
+four-group. Its automorphism group has no prime divisor $\ge5$,
+by the cyclic rotations and a reflection, or $S_3$ in the
+four-group case. Thus every $r$-element of $F/Z$ centralizes
+$F_0/Z$. Since $F/F_0$ is cyclic, two such elements commute.
+For example choose a lift of a generator of the subgroup of
+their images among the two elements, and express each as a power
+of that lift times an element of $F_0/Z$. The latter factors
+centralize $F_0/Z$ as well. Hence $F/Z$ has a normal Sylow
+$r$-subgroup. Its inverse image in $F$ is odd and has full
+$r$-part. Its inverse image in $J$ is still odd and is normalized
+by $E$. It contains $W$.
+
+Inside an odd group an $E$-invariant $r$-subgroup extends to an
+$E$-invariant Sylow one. If it is not yet Sylow the normalizer
+modulo it has nontrivial $r$-part by normalizer growth, and the
+number of Sylow subgroups of that odd quotient is odd. An
+$E$-fixed choice enlarges the subgroup. This proves the assertion.
+$\square$
+
+## 4. Intersections of invariant subgroups
+
+Choose an $E$-invariant Sylow $r$-subgroup $P$ of $O_i$ and put
+$A=C_P(E)$. Then $P$ is Sylow in $H_i$ by the prime hypothesis,
+and $A$ is Sylow in $K$. In detail all $r$-subgroups of $K$ lie
+in $C_{O_i}(E)$. A Sylow subgroup of the latter extends to an
+$E$-invariant Sylow subgroup of $O_i$. Two such invariant Sylow
+subgroups are conjugate by $C_{O_i}(E)$, since their transporter
+is an $E$-invariant odd coset. This proves the assertion for $P$.
+
+Call an $E$-invariant $r$-subgroup maximal if it has no strictly
+larger $E$-invariant $r$-overgroup in $G$. There exists a maximal
+one $V$ containing $P$ that is Sylow in $G$ and whose normalizer
+covers at $i$. To see this maximize its order subject to containing
+$P$ and coverage at $i$. The initial choice $P$ works by the
+Frattini argument in $H_i$. Apply (2) to $N=N_G(V)$ and its odd
+core $B$. Then $N/B$ has order prime to $r$ by (2) and the prime
+hypothesis. An $E$-invariant Sylow $r$-subgroup $T$ of $B$ through
+$V$ again has normalizer covering at $i$. Indeed for each
+$g\in C_N(i)$ the $i$-invariant Sylows $T,T^g$ of $B$ are
+conjugate by $C_B(i)\le O_i$. Correct $g$ by such an element.
+Hence $T=V$, which makes $V$ Sylow in $N$. Normalizer growth
+inside any Sylow $r$-subgroup of $G$ containing $V$ gives the claim.
+
+**Intersection assertion.** Any maximal $E$-invariant $r$-subgroup
+$V'$ whose intersection with a $K$-conjugate of $V$ has order
+greater than $|A|$ and contains an $r$-Sylow of $K$ is itself a
+$K$-conjugate of $V$.
+
+Here the containment concerns the intersection. Suppose the assertion
+fails. Maximize $|U|$ for such a failure
+$U=V_1\cap V_2$, with $V_1$ in the $K$-orbit of $V$ and $V_2$
+outside. Throughout the proof all intersections used to appeal to
+maximality contain a full Sylow $r$-subgroup of $K$. Conjugate the
+initial choices by $K$ so that $A= C_U(E)$. We have $U<V_a$ for
+$a=1,2$. Put
+\[
+               M=N_G(U),\quad R=O_{2'}(M),\quad
+               W_a=N_{V_a}(U)>U .
+\]
+All these groups are $E$-invariant and $U\le R$.
+
+First $U$ is Sylow in $R$. Otherwise for each $a$ take an
+$E$-invariant Sylow $r$-subgroup of the odd group $RW_a$ containing
+$W_a$, and extend to a maximal $E$-invariant $r$-subgroup $X_a$ in
+$G$. Since $X_1$ meets $V_1$ in at least $W_1$, it is in the
+specified orbit. The analogous comparison with $V_2$ shows $X_2$
+is outside that orbit. The two chosen Sylow subgroups meet $R$ in
+$E$-invariant Sylow subgroups of order greater than $|U|$. Conjugate
+one to the other by $C_R(E)\le K$. The new intersection contradicts
+maximality. In particular
+\[
+                    W_a\cap R=U,\qquad C_{W_a}(E)=A.              \tag{5}
+\]
+Since fixed cosets lift, $[W_1,E]$ has nontrivial image in $M/R$.
+Apply Lemma 3.1. In particular $M/R$ has trivial center.
+
+Next $E$ acts faithfully on $U$. If $b\in E^\#$ centralizes $U$,
+the group $C_G(U)$ has $2$-rank one. Any four-group there would
+put $U$ into a conjugate of $C_G(E)$, impossible by $|U|>|A|$.
+Each Sylow $2$-subgroup of $C_G(U)$ has a unique involution, and
+the involutions form one class by Sylow conjugacy. The isolated
+involution theorem in $C_G(U)$ therefore puts all involutions into
+one coset of its odd core. As $C_G(U)$ is normal in $M$, that core
+lies in $R$ and $bR$ is central in $M/R$, a contradiction.
+
+### The normalizer enlargement
+
+Fix this initial $U,M,W_1$. Among proper subgroups $J$ of $G$
+containing $M$ take one of largest order subject to
+\[
+          Q=U\cap B\ \triangleleft J,\qquad B=O_{2'}(J).
+                                                                  \tag{6}
+\]
+The initial $J=M$ works. For **every** such overgroup, before
+using normality in (6), the following facts hold.
+
+1. We have $M\cap B\le R$, hence $W_1\cap B=Q$ by (5).
+   Thus $[W_1,E]$ still has nontrivial image modulo $B$. Lemma 3.1
+   gives (3) and an $E$-invariant Sylow $r$-subgroup $T$ of $J$
+   containing $W_1$.
+2. The subgroup $Q$ is Sylow in $B$. Otherwise a Sylow
+   $r$-subgroup $S$ of $BU$ containing $U$ would properly contain
+   it. Then $N_S(U)>U$, whereas
+   $M\cap BU=(M\cap B)U\le R$ has Sylow subgroup $U$.
+3. The subgroup $[U,E]$ is contained in $Q$. Indeed $U\le W_1$,
+   and in $J/B$ the commutator $[\bar W_1,\bar E]$ is cyclic as
+   in §3. The group $\bar U$ is normal in $\bar M$, and $\bar M$
+   has $M/R$ as a quotient by an odd normal subgroup.
+   We give the full argument for this third assertion below.
+
+To verify 3, let $\mathcal D$ denote the linear socle of $J/B$.
+The nontrivial cyclic subgroup $[\bar W_1,\bar E]$ lies in
+$\mathcal D$. Also $[\bar U,\bar E]$ lies in
+$\bar U\cap\mathcal D$, which is an $r$-subgroup normalized by
+$\bar M$. If this intersection were nontrivial, its two eigenlines
+would be preserved by $\bar M$, since $r\nmid t$ in (3). The
+pair stabilizer in the semilinear group is solvable, being cyclic
+by a group of order two by a cyclic group. But $\bar M$ maps onto
+$M/R$, which is nonsolvable by (5) and Lemma 3.1. This proves 3.
+
+By coprime action $U=C_U(E)[U,E]$, using fixed cosets in
+$U/[U,E]$. Hence $E$ acts faithfully also on $Q$ by 3 and the
+faithful action on $U$. In consequence $C_G(Q)$ is odd. Otherwise
+the involutions in this centralizer form a set of odd cardinality
+and $E$ fixes one. Such an involution belongs to $C_G(E)=E\times K$
+and hence to $E$, impossible. Thus $C_J(Q)\le B$ by (6).
+
+Apply Lemma 2.2 to $J,Q,T$. We have $J\le J_1=N_G(d(T))$, which
+is proper by simplicity. Extend $T$ to a maximal $E$-invariant
+$r$-subgroup $V_3$. Its intersection with $V_1$ contains $W_1$,
+so $V_3$ is in the specified $K$-orbit. In particular $N_G(V_3)$
+covers at $i$.
+
+If $T=V_3$, then $N_G(T)\le J_1$ by characteristicity. Thus $J_1$
+covers at $i$ and has nontrivial odd core, since $1\ne d(T)$ is
+normal there. By (2), $i$ is central modulo the odd core of $J_1$.
+It would then be central modulo $R$ in $M$, as $M\le J_1$.
+This contradicts the trivial center of $M/R$.
+
+If $T<V_3$, let $W=N_{V_3}(T)>T$. Then $W\le J_1$ by
+characteristicity. Put $B_1=O_{2'}(J_1)$ and $Q_1=U\cap B_1$.
+We have $J\cap B_1\le B$ and therefore
+\[
+                  Q_1=Q\cap B_1\ \triangleleft J.
+\]
+By 2 for $J_1$, $Q_1$ is Sylow in $B_1$, so $W\cap B_1=Q_1$,
+which $W$ normalizes. Consequently $J_2=N_{J_1}(Q_1)$ contains
+both $J$ and $W$, and strictly contains $J$ by the Sylow order
+of $T$. Finally $Q_1\triangleleft J_2$ is odd, and
+$J_2\cap B_1\le O_{2'}(J_2)$. To see that
+$U\cap O_{2'}(J_2)=Q_1$, use the Frattini argument
+$J_1=B_1 J_2$ since $Q_1$ is Sylow in $B_1$.
+The image of $O_{2'}(J_2)$ is an odd normal subgroup of $J_1/B_1$,
+hence trivial. This proves (6) for the larger $J_2$, the last
+contradiction. The intersection assertion follows.
+
+### Consequence for the Sylow order
+
+For $b\in E^\#\setminus\{i\}$ the subgroup $C_V(b)$ lies in
+$O_b$ and contains $A$. Extend it to an $E$-invariant Sylow
+$r$-subgroup $P_b$ of $O_b$ and repeat the first paragraph's
+maximization at $b$ to get a Sylow subgroup $V_b$ of $G$ with
+normalizer covering at $b$. It is outside the $K$-orbit of $V$,
+since a member of that orbit has normalizer covering at $i$, and
+$N_G(V_b)$ has nontrivial odd core. Therefore
+$C_V(b)=A$ by the intersection assertion. Since the three fixed
+subgroups generate $V$ and $C_V(i)=P$, we have $V=P$. This proves
+the first conclusion of the theorem.
+
+## 5. A multiplier bound in cross characteristic
+
+We include a dimension estimate which allows arbitrary kernels
+in a linear group mapping onto a projective group. Write $p$ for
+an odd prime in this section.
+
+**Lemma 5.1.** Suppose a subgroup of $\mathrm{GL}_n(r)$ for
+$r\ne p$ has a quotient isomorphic to the affine group
+$\mathbf F_{p^f}\rtimes\mathbf F_{p^f}^\times$. Then
+\[
+                       p^f-1\le (1+1/p)n .                        \tag{7}
+\]
+
+**Proof.** We prove two bounds for a $p$-group $T$ normalized
+by an element $x$. The order of any eigenvalue of $x$ on an
+$x$-invariant elementary abelian section of $T$ is at most
+
+* $n-1$ for a faithful permutation action of $\langle T,x\rangle$
+  on $n$ letters,
+* $(1+1/p)n$ for a faithful linear action of that group on $n$
+  dimensions in characteristic other than $p$.
+
+Here an elementary abelian section is $U/V$ with $V$ normal in $U$
+and both normalized by $x$. In either proof a normal $x$-invariant
+subgroup $N$ of $T$ permits splitting this section into
+$(U\cap N)/(V\cap N)$ and $UN/VN$. Each eigenvalue occurs on one
+of these. Thus a list of actions with jointly trivial kernel on
+$T$ suffices, by filtering through successive kernels. The same
+reasoning applies to $x^l$ and the $l$-th power of the eigenvalue.
+
+For the permutation assertion proceed by induction on $n$.
+For intransitive $T$, take a cycle of $l$ of its orbits under
+$x$, each of size $b<n$. Filter first on whole cycles, then for
+$x^l$ on the individual orbits. The eigenvalue order is at most
+$l(b-1)\le n-1$. In the transitive case with $T\ne1$, the
+nontrivial elementary group $Z=\Omega_1 Z(T)$ acts freely.
+Induct on the action on its orbits. On the kernel of that action,
+every element of $T$ acts by translations on the separate orbits
+since it centralizes $Z$. The kernel thus embeds in a product of
+copies of $Z$. On a cycle of $l$ blocks, $x^l$ acts on each by an
+automorphism of $Z$. Its eigenvalue orders are at most $|Z|-1$
+by their degrees over the prime field. Thus the order for $x$ is
+at most $l(|Z|-1)<n$.
+
+In the linear assertion extend scalars to split the abelian
+$p$-groups in question and use induction on $n$. If some abelian
+$x$-invariant normal subgroup of $T$ acts nonscalarly, take its
+distinct weight spaces. They are permuted by both $T$ and $x$.
+On the induced permutation quotient use the preceding bound.
+On the kernel in $T$ use a cycle of $l$ weight spaces of common
+dimension $b<n$. The kernel acts separately on them, and $x^l$
+normalizes its action on each. The same filtering and induction
+give the bound $l(1+1/p)b\le(1+1/p)n$.
+
+Otherwise $Z(T)$ acts by scalars, and $T$ has class at most two.
+Indeed if its lower central series has class $c\ge3$, the term
+$\gamma_{c-1}(T)$ is characteristic, noncentral, and abelian.
+It commutes with $T'$ since commutation with any one of its
+elements maps $T$ homomorphically into $Z(T)$. This contradicts
+the scalar assumption.
+
+The center is fixed pointwise by $x$, and $D=T/Z(T)$ is abelian
+with a perfect alternating pairing into the scalar group given by
+commutation. The pairing is nondegenerate by definition of the
+center. It identifies $D$ with its character group by the finite
+abelian decomposition. Also $|D|\le n^2$. Indeed representative
+matrices of distinct cosets are eigenvectors for conjugation by
+$T$ with distinct characters by that same pairing, hence linearly
+independent.
+
+It remains to bound the eigenvalue order on $D$. The multiset of
+eigenvalues on its elementary factors is closed under inverses.
+Here is an explicit justification even when the exponent is larger
+than $p$. Pair
+$p^aD/p^{a+1}D$ with $D[p^{a+1}]/D[p^a]$ by evaluating the
+bicharacter. This is perfect into the $p$-th roots, since
+the annihilator of $p^aD$ is $D[p^a]$. Equivariance under $x$
+gives inverse eigenvalues. The multisets for the two series are
+the same by refining their intersections. For two consecutive
+pairs $U_0<U_1$ and $V_0<V_1$ the common refinement factor is
+\[
+          (U_1\cap V_1)/
+          ((U_0\cap V_1)(U_1\cap V_0)).
+\]
+Any section contributes its eigenvalues to this total by the
+filtering argument above.
+
+Let the Frobenius orbit of an eigenvalue have length $a$. If
+the inverse orbit is distinct, $p^{2a}\le |D|\le n^2$, so its order
+is at most $p^a-1<n$. If the orbit is self-inverse and the order
+exceeds two, then $a$ is even and the order divides $p^{a/2}+1$.
+Now $p^a\le n^2$, so the bound is $n+1\le(1+1/p)n$, using
+$n\ge p$. For order two a nontrivial alternating group $D$ already
+has order at least $p^2$, giving the bound again. This proves the
+linear assertion.
+
+Finally in the preimage of the translations choose a Sylow
+$p$-subgroup. It maps onto the translations and by Sylow conjugacy
+its normalizer maps onto the full affine quotient. Lift a multiplier
+generating the multiplicative group to this normalizer. Its
+eigenvalues on the translation quotient all have order $p^f-1$.
+This proves (7). $\square$
+
+## 6. From the Sylow order to coverage
+
+Work with $P$ and $A$ of §4. Put $b=|P:A|$, the $r$-part of
+$e=|O_i:C_{O_i}(E)|$. Write $h=\delta q\equiv-1\bmod4$ and
+$m=(q+\delta)_2\ge4$. The degree calculation preceding (C) gives
+odd integers $X,Y_1$ with
+\[
+ \begin{aligned}
+ Y_1&=\frac{X(X-1)}{h^2-X},\\
+ [G:H_i]&=e^2h(h-1)(h+1)^2\frac{X(X-1)}{(X-h)^2},\\
+ X-h&\equiv Y_1-1\equiv 2m\pmod{4m}.
+ \end{aligned}
+\]
+The index is prime to $r$ since $P$ is Sylow in $G$. Thus
+$b\mid X-h$. If $b>1$ the denominator $h^2-X$ is prime to $r$
+because $r\nmid h(h-1)$, and
+\[
+           X+Y_1-1-h=\frac{h(h+1)(X-h)}{h^2-X}.
+\]
+Hence both nonzero differences $X-h$ and $X+Y_1-1-h$ are divisible
+by $2mb$, also when $b=1$. The smaller of $|X|$ and
+$|X+Y_1-1|$ is less than $2q^2$, since the second is
+$q^2|X-1|/|q^2-X|$ when $|X|\ge2q^2$. We get
+\[
+                             b<\frac{2q^2+q}{8}.                 \tag{8}
+\]
+
+Let $T=P/\Phi(P)$, and let $d$ be the rank of $j-1$ on $T$.
+Then $r^d\le b$, since $j$ fixes $A$ pointwise. The subgroup
+$J=N_{H_i}(P)\cap\pi_i^{-1}(Y_i)$ maps onto $Y_i$ by Sylow
+conjugacy. Let $F$ be the kernel of its action on $T$. If its
+image in $\mathrm{PGL}_2(q)$ is nontrivial it contains the simple
+special projective group. Since $i\in F$ this gives $\pi_i(F)\ge L_i$.
+The kernel of the action on $T$ in $\operatorname{Aut}(P)$ is an
+$r$-group as before, so $F=P C_F(P)$ since $P\le F$ is Sylow.
+This gives (1).
+
+Otherwise $J/F$ maps onto $\mathrm{PGL}_2(q)$ with odd kernel,
+since $i\in F$. Choose four outer involutions generating that
+projective group as follows. Take $a$ generating
+$\mathbf F_q^\times$, $t=\mathrm{diag}(a^2,1)$ projectively,
+$x$ an antidiagonal matrix of nonsquare determinant, and $u$ a
+nonidentity upper translation. Then
+\[
+                           x,\ xt,\ x^u,\ (xt)^u
+\]
+are outer involutions. They generate $t,t^u$ and hence a nonzero
+translation. The powers of $a^2$ span the field over its prime
+field by $(q-1)/2>\sqrt q-1$. Thus all translations occur, and
+conjugation by $x$ gives the opposites. These generate the special
+projective group, and $x$ lies outside it.
+
+Lift these four involutions to involutions in $J/F$ over the odd
+kernel. They are conjugate to the image of $j$ by the single outer
+class and conjugacy over that kernel. Their common fixed space has
+codimension at most $4d$. On the quotient by this space the image
+of the generated subgroup still maps onto $\mathrm{PGL}_2(q)$,
+since the kernel fixes the space and the quotient pointwise and
+is abelian, with trivial normal image in the projective group.
+Apply (7) to the preimage of a point stabilizer. This yields
+\[
+                   d\ \ge\ \frac{q-1}{4(1+1/p)}
+                               \ \ge\ \frac{3(q-1)}{16}.          \tag{9}
+\]
+For $q=7,9$ we get $d\ge2$ and $r^d\ge25$, contradicting (8).
+At $q=11$ we have $r\ge7$ and $d\ge2$. At $q=13$ we have
+$d\ge3$. Both contradict (8). For $q\ge17$ one has
+$5^{3(q-1)/16}>(2q^2+q)/8$, by the initial value $125$ at $17$
+and a growth factor $5^{3/16}>(18/17)^2$ for a unit increment.
+This excludes the last case and proves the theorem.
+
+## 7. Scope and arithmetic
+
+The pair argument of §2 uses only the odd-order theorem on images
+of subgroups and the transfer lemma for cyclic Sylow subgroups.
+The field extensions used to split the two-generator calculation
+can be bounded by factoring a characteristic polynomial of degree
+at most the dimension and adjoining the prime-to-characteristic
+roots for a finite group of bounded order. The semilinear and
+torus computations use the base field and its quadratic extension.
+The order induction of §1 applies to actual simple sections of
+proper subgroups, hence to tables of order at most $|G|/2$. All
+other maxima are over subgroup masks in $G$, with intersections,
+normalizers, cosets and flags formed within explicitly bounded
+groups or vector spaces. The induction of §5 decreases degree or
+dimension, and (9) can be compared with (8) by clearing exponents.
+These are paper arguments in the finite arithmetic framework.
+
+By [B3.23 §5](SemidihedralLocalPrimes.md), coverage (1) for
+one Sylow subgroup at each prime of $O_i$ implies (C) on the full
+odd core. This paper handles all primes outside $|H_i/O_i|$.
+For a shared prime the uses of $C_W(a)\le O_a$ in (4), of
+$A\in\mathrm{Syl}_r(K)$, and of absence of an $r$-part in (2)
+need separate arguments. The conclusion that $P$ is Sylow in $G$
+could even be false for such a prime, as the torus factors of the
+linear and unitary models illustrate.

@@ -1,0 +1,329 @@
+\clearpage
+\partmark{III \quad An MM0 derivation as a research programme}
+\section{MM0 proofs with a restricted induction rule}\label{cf:kernel}
+
+Metamath Zero (MM0) \cite{MM} separates a specification from
+a proof. The specification fixes sorts, terms, axioms, definitions
+and theorems to check. The proof may come from a different
+program. A successful check is relative to the given specification.
+The question for us is what mathematical judgement that specification
+assigns to an accepted theorem.
+
+We built a \paper{proof/finite.mm0}{small specification} and
+\paper{proof/finite.mmb}{binary proof}, with a
+\paper{proof/README.md}{replay against the reference C verifier}.
+Their logic is a fragment of $\IS$. In particular the
+\mmref{examples/peano.mm0}{unrestricted induction in the Peano example}
+would be unsuitable here. We start with the three results
+in this first file. A \paper{proof/rank.mm0}{second specification}
+adds two results about the input itself.
+
+\subsection{Keep formation separate from theoremhood}
+There are three sorts. The first gives number terms, the second
+formulas, and the only provable sort is a third sort of judgements.
+In the first file it has three constructors.
+\[
+\begin{array}{ll}
+ \Prf(P) & P\text{ is a theorem, with free variables as parameters},\\
+ \Bdd(P) & P\text{ has bounded syntax},\\
+ \Sig(P) & P\text{ is a bounded formula preceded by zero or more }
+                 \exists\text{ quantifiers}.
+\end{array}
+\]
+The latter two are syntactic judgements. No rule turns either
+into a proof of $P$. In particular an unbounded formula cannot
+be used as an induction predicate merely by substituting it
+for a formula variable in a propositional lemma.
+
+For a formula $P$ allowed to depend on $i$, abbreviate
+$[P]_t=\forall i(i=t\to P)$ with $i$ absent from $t$.
+The only induction rule is
+\begin{equation}\label{cf:indrule}
+ \frac{\Sig(P)\qquad\Prf([P]_0)\qquad
+                \Prf([P]_j\to[P]_{Sj})}
+      {\Prf(\forall i\,P)} .
+\end{equation}
+Here $j$ is fresh for $P$. The \texttt{induct} declaration states
+these dependencies. Equality identifies $[P]_t$ with $P(t)$
+after capture-free substitution. Convert the two premises first
+and use induction on $P$. One must not apply induction to the
+formula with its extra universal guard.
+
+\begin{proposition}[Interpretation of the pilot]\label{cf:interp}
+Under the interpretations above, each of the thirty rules in the
+specification preserves validity of judgements in $\IS$. For a
+schematic theorem the assertion is for each substitution satisfying
+the dependency conditions and each derivation of its premises.
+\end{proposition}
+\begin{proof}
+There are ten propositional rules. Identity and the two projections
+are tautologies. Chain composes implications. Fork and application
+use two implications with common antecedent. Weakening introduces
+a redundant antecedent and currying moves a conjunct to the
+consequent as a hypothesis. The two case rules use excluded middle
+or an available disjunction. Each implication is propositional
+logic applied to theorems.
+
+Of the three quantifier rules, \texttt{close} generalizes a theorem
+and \texttt{generalize} generalizes a consequent when the variable
+is absent from the antecedent. For \texttt{renameAt} the input
+is $(i=j\land P(i))\to Q(j)$. Substituting $j$ for $i$ after
+renaming bound variables gives $P(j)\to Q(j)$ and hence
+$[P]_j\to Q(j)$. These are rules of theoremhood. Treating the
+premises as assertions at one assignment would invalidate
+generalization.
+
+Six equality and arithmetic rules give symmetry, transitivity,
+congruence for addition in its second argument, the two recursion
+equations for addition and injectivity of successor. Eight bounded
+formation rules introduce equality, strict inequality, negation,
+implication, conjunction, disjunction and the two bounded
+quantifiers. The bound cannot depend on the new variable. The
+next two rules include bounded formulas in $\Sig$ and prepend
+one existential. This leaves only \eqref{cf:indrule}, justified
+above. Induction on a supplied proof now gives the claim for
+the displayed language. The proof file uses no local definitions,
+new axioms or conversions.
+\end{proof}
+
+\subsection{What the verifier accepted}
+\headrow{A calculation with induction.}
+\texttt{cancelRight} concludes, with no premises,
+\[
+                    \Prf\bigl(\forall i\ (a+i=d+i\to a=d)\bigr).
+\]
+The formula under the universal is bounded by two atomic formation
+steps and the implication constructor. Addition by zero gives the
+base. At the step, transport the two sums along $i=Sj$. Addition
+by a successor and injectivity reduce the equality to $a+j=d+j$.
+Use the previous implication at $j$ and generalize. The
+\paper{proof/pilot.py}{proof generator} supplies the syntax proof
+and all transports.
+
+\headrow{The actual input formula.}
+\texttt{inputBounded} concludes $\Bdd(\In(n,b,c))$, without
+premises. All reads and group clauses of Section~\ref{cf:input}
+are expanded. For example the test $gd=ag$ uses two reads at
+$ng+d,na+g$ with the same result. The rank indices have offset
+$n^2$. This is a check of formation. The mathematical interpretation
+of the ranks is Theorem~\ref{cf:inputthm}. Its forward rank
+argument is the subject of Section~\ref{cf:maskproof}.
+
+\headrow{The conditional section induction.}
+The third conclusion, \texttt{sectionPasses}, is most easily read
+as a rule with fourteen inputs. In its declaration the iteration
+indices are $i,j$, the position is $t$, and $v$ holds the certificate
+and all auxiliary traces. Write $P(i)=\exists v\,D(i,v)$ and
+$B=[P]_j$. At stage $j$ use the following formulas, with $j,t$
+as permitted dependencies.
+\begin{chart}
+\begin{tabularx}{\linewidth}{@{}P{.18\linewidth}L@{}}
+\toprule
+Symbol & Intended substitution for this application\\\midrule
+$G$ & The position is active, a simple section through size $2^{j+1}$.\\
+$A,E,F,R$ & Abelian, even order, graph preconnected, 2-rank at most two.\\
+$J,M,T$ & Graph connected, component type, characteristic two type.\\
+$Q,U$ & Even rank at most two, even rank three.\\
+$K,C$ & The proper-section premise and the indexed answer predicate.\\
+\bottomrule
+\end{tabularx}
+\end{chart}
+
+Set $N=G\land\neg A$. Apart from the one formation input, the
+premises below are all under $\Prf$. Parentheses within a conjunction
+are suppressed. The \paper{proof/finite.mm0}{specification} gives
+their exact association.
+\begin{align*}
+ &\Bdd(D),\qquad [P]_0,\qquad B\land G\to K,\\
+ &N\to E,\qquad G\land A\to C,\\
+ &N\land E\land\neg F\to C,\qquad N\land E\land R\to C,\\
+ &N\land E\land F\to J,\qquad N\land\neg R\land J\to M\lor T,\\
+ &N\land K\land\neg R\land M\to C,\\
+ &N\land K\land T\land Q\to C,\qquad
+              N\land K\land T\land U\to C,\\
+ &N\land K\land T\land\neg Q\land\neg U\to C,\\
+ &\bigl(\forall t\,(G\to C)\bigr)\to[P]_{Sj}.
+\end{align*}
+The conclusion is $\Prf(\forall i\,\exists v\,D(i,v))$.
+The proof first obtains $B\land G\to C$ by the case splits.
+Currying and generalizing over $t$, which is absent from $B$,
+give $B\to\forall t\,(G\to C)$. Compose with the last premise.
+Two formation rules give $\Sig(P)$, so \eqref{cf:indrule} applies.
+This verifies the case distinction and the induction as one
+inference. The first three premises concern syntax, initialization
+and section transport. The next ten supply the nine rows, using the
+even-order consequence of row 1, and the passage to connectedness.
+The last is collection. A closed proof still needs all these
+instantiations, the arithmetic inputs and the final specialization
+at $(X,1)$.
+
+\subsection{A reproducible cost comparison}
+The \paper{proof/check.py}{test} rebuilt the first specification and proof,
+required byte identity, and ran \mmref{mm0-c/main.c}{\texttt{mm0-c}}
+at the revision of \cite{MM} with its parser enabled.
+The specification has 8,308 bytes. The
+\paper{proof/replay.txt}{accepted proof} has 10,693 bytes.
+Nine corruptions were rejected. These include treating a bare
+expression as a proof at each of the three conclusions,
+using a boundedness judgement or a truth proof directly in the
+$\Sig$ slot, violating freshness, changing the output quantifier,
+reversing the predecessor comparison, and truncating the binary.
+
+With no sharing of proof applications the three counts for
+cancellation, the section induction and input formation are
+$122,301,103$. With sharing within a theorem they are
+$106,135,103$. Expressions use common references in all three
+experiments below. A \paper{proof/size.py}{second run} used the
+verifier's occupancy counters.
+\begin{chart}
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Proof applications saved & Binary bytes & Peak stack & Peak heap\\\midrule
+None & 12,174 & 26 & 343\\
+All distinct applications & 10,834 & 20 & 478\\
+Only repeated applications & 10,693 & 20 & 357\\
+\bottomrule
+\end{tabularx}
+\end{chart}
+Peak stack and heap are numbers of entries. The
+\paper{proof/size.txt}{recorded measurements} show the tradeoff
+between repetition and saving every result. They give no estimate
+of the eventual size of a classification proof. They also test
+neither the correctness of the C implementation nor the adequacy
+of a future expanded specification.
+
+\subsection{A proof about every supplied mask}\label{cf:maskproof}
+
+Can the same method prove anything about a group?
+The \paper{proof/rank.mm0}{second file} gives an example.
+Write $D(w,m,r)$ for the right side of \eqref{cf:read} with
+dividend $w$. Its first new theorem, \texttt{cellUnique}, is
+\[
+             D(w,m,r)\land D(w,m,t)\to r=t.
+\]
+The code of a mask need not be canonical. Use two new free
+parameters $u,v$ and set
+\[
+         L(h)=D\bigl(u,1+(h+1)v,1\bigr).
+\]
+This reads an affirmative bit. Every subset of $[n]$ can be
+coded in this way by Lemma~\ref{cf:codes}. Even a malformed bit
+string defines a predicate, which suffices here.
+
+\begin{theorem}[Normal masks]\label{cf:maskthm}
+The following implication, \textup{\texttt{simpleMask}}, has a checked
+MM0 proof without theorem premises. In the hypotheses and
+conclusion take all group variables in $[n]$, including $a$.
+Assume $\In(n,b,c)$ and
+\begin{align*}
+ &L(0),\\
+ &\forall x,d,h\ \bigl(L(x)\land L(d)\land T(x,d,h)\to L(h)\bigr),\\
+ &\forall a,g,d,y\ \bigl(L(a)\land T(g,d,y)\land T(a,g,y)\to L(d)\bigr),\\
+ &\exists a\ (0<a\land L(a)).
+\end{align*}
+Then $\forall h\ L(h)$.
+\end{theorem}
+\begin{proof}
+Here is the structure of the \paper{proof/rank.mmb}{proof}.
+For \texttt{cellUnique} let $p,q$ witness the two divisions.
+If $p<q$, then
+\[
+       pm+r<pm+m=(p+1)m\le qm\le qm+t,
+\]
+contradicting equality to the same $w$. Interchange the two
+readings for $q<p$. For $p=q$ commute the two sums and use
+\texttt{cancelRight} from the first file, also proved in this one.
+
+Choose $k$ witnessing the last condition. Write $C$ for the
+other assumptions together with $k<n$, $0<k$ and $L(k)$.
+The induction predicate is the following bounded formula.
+\[
+ P(i)=\bigl(C\to\forall h<n\ \forall r<i\
+              (R(k,h,r)\to L(h))\bigr).
+\]
+There is no $r<0$. In the step let $r<Sj$ and $R(k,h,r)$.
+At $h=0$ use equality. Otherwise obtain $x,d,g,y,t,s$ from the
+input, in particular $R(k,h,t)$, $R(k,x,s)$ and $s<t$.
+The two reads at $h$ have the same modulus. By
+\texttt{cellUnique}, $r=t$, so $s<j$. Apply $P(j)$ at $x,s$
+to get $L(x)$. The third line of assumptions gives $L(d)$
+and the second gives $L(h)$. Use induction and specialize at
+$n$. At positive $h$ open the input clause again to obtain an
+actual $t<n$ for this specialization. At zero use the first line.
+Generalize over $h$ and discharge the existential choice of $k$.
+
+The conclusion is the normal-mask part of one direction of
+Theorem~\ref{cf:inputthm}. Reading the table as a group and
+encoding a given subgroup are still paper arguments. The
+construction of ranks in the opposite direction is also separate.
+\end{proof}
+
+\begin{proposition}\label{cf:interp2}
+The extra rules of the second file are admissible under the
+interpretation of Proposition~\ref{cf:interp}, extended by
+capture-free substitution.
+\end{proposition}
+\begin{proof}
+There are 31 extra rules. Twelve build the two new judgements
+$\mathsf{sn}(i,t,x,y)$ and $\mathsf{sf}(i,t,P,Q)$ saying that
+substituting $t$ for $i$ gives the specified term or formula,
+respectively. The three starting cases are $i$ itself and a
+term or formula independent of $i$. The seven operations are
+$S,+,\cdot,=,<,\to,\land$. The two remaining cases are bounded
+quantifiers. In descending under a binder $j$, $j$ differs from
+$i$ and is absent from $t$. The bound is treated separately,
+with $j$ absent. Thus each rule preserves the intended reading,
+up to renaming bound variables. These constructors need cover
+only the substitutions actually used.
+
+Eight rules are logical. If $Q=P[t/i]$, then $Q$ and $[P]_t$
+imply each other, $\forall i\,P$ implies $Q$, and $i=t$
+together with $Q$ implies $P$. Bounded specialization requires
+$t<m$ as well. For bounded introduction and elimination the
+substitution gives $Q=P[j/i]$, and the rules are
+\[
+ \frac{A\land j<m\to Q}{A\to\forall i<m\ P},
+ \qquad
+ \frac{A\land j<m\land Q\to B}{A\land(\exists i<m\ P)\to B}.
+\]
+All displayed implications are theorems. The parameter $j$ is
+fresh for $A,B,m,P$, and $i$ is absent from the bound. Hence
+one may generalize over $j$ in the first case and specialize
+at the witness in the second. The eighth rule is modus ponens.
+
+The eleven remaining rules are discrete order, equality and
+arithmetic. Write $x\le y$ as $x<Sy$. In the additive definition
+of order $x<y$ means $x+St=y$ for some $t$. The recursion
+equations give $0+x=x$, $Sx+y=S(x+y)$ and associativity by
+induction on the last argument, hence commutativity by induction
+on $y$. They identify $x\le y$ with $x+t=y$ for some $t$.
+Zero is least and $x<x$ is impossible by cancellation. Choose the largest $k\le x+y$ with $x=k+r$, $y=k+s$
+for some $r\le x$, $s\le y$. Such a $k$ exists by bounded search
+starting at zero. If both $r,s$ were positive, taking
+their predecessors would permit $k+1$. Thus at least one is zero.
+This gives trichotomy. The two contradiction rules, $x<y\le a\Rightarrow x<a$, $Sx<Sy$ from $x<y$,
+preservation of $<$ by addition and $x\le x+y$ follow.
+Substitution in $<$ is equality logic. Finally, induction on $a$
+using the recursion for multiplication gives both
+$(x+t)a=xa+ta$ and $1a=a$, by associativity and commutativity
+of addition. This gives the successor product and monotonicity
+in the first factor. These arguments use bounded induction with
+parameters. They justify the arithmetic rules without a rule for
+any particular group or encoding.
+\end{proof}
+
+\headrow{Costs of the second proof.}
+The \paper{proof/check_rank.py}{second replay} checks all three
+theorems in this file and rejects twelve damaged versions. The
+\paper{proof/rank.txt}{specification and binary} have 13,085 and
+46,691 bytes, respectively. For \texttt{simpleMask} the proof
+tree has 2,891 applications. Reuse cuts this to 1,379, of which
+617 build substitution judgements. In the
+\paper{proof/rank-size.txt}{three sharing experiments} the binary
+sizes are 65,619, 46,968 and 46,691 bytes. Reusing checked
+substitutions and breaking large repeated contexts into proved
+lemmas deserve attention even before the group computations
+become large. A \paper{tests/masks.py}{separate reader} checks
+the two formula shapes and exact agreement of the input with
+\texttt{inputBounded}. The syntax proof in the first file and
+the argument in the second have distinct conclusions.

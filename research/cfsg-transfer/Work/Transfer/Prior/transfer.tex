@@ -1,0 +1,1770 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\IS}{I\Sigma_1}
+\newcommand{\CF}{C}
+\newcommand{\ok}{\operatorname{Hit}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{K_{\CF}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ax}[2]{\href{https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/#1.lean}{#2}}
+\newcommand{\supp}[2]{\textup{Supplement #1, \S#2}}
+\newcommand{\suppfile}[3]{\textup{Supplement #1, \emph{#2}, #3}}
+\AtBeginDocument{\renewcommand{\setminus}{\mathbin{\backslash}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\division}[1]{\clearpage\phantomsection
+  \addcontentsline{toc}{part}{#1}\part*{#1}}
+\hypersetup{bookmarksdepth=2,pdftitle={The classification of finite simple groups with Sigma-one induction}}
+\title{The classification of finite simple groups\\with \texorpdfstring{$\Sigma_1$}{Σ₁} induction}
+\author{}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an argument for the classification of finite simple groups
+in first-order arithmetic with $\Sigma_1$ induction. We follow the
+proof of AxiomMath, citing the ordinary finite group arguments.
+The assertion is that each simple multiplication table admits
+an isomorphism to an indexed model, with word derivations for
+the sporadic presentations.
+One finite parameter decides membership in this catalogue at every
+order. It allows the classification argument and its subsidiary
+inductions to use different collections of smaller groups.
+We give uniform substitutes for several infinitary constructions,
+including a bound of $2n^2$ on products from a symmetric rational
+image containing the identity in $\mathrm{GL}_n$, a counting
+proof of Lang's theorem over the algebraic closure of a finite
+field and a primitive recursive bound on the equations of the
+identity component of a constructible matrix group. We then trace the use of these and other substitutions in the
+component, quasithin and higher local rank cases of the classification.
+\end{abstract}
+
+\noindent
+The question concerns one proof for groups of arbitrary order.
+A calculation for a specified sporadic group can be used quite
+differently from a calculation for groups of variable Lie rank.
+This distinction matters even when the assertions to be proved are
+identical in form.
+
+\medskip
+\noindent
+The reader interested primarily in the finite group theory can begin
+with Theorem~\ref{split} and its strengthened form in
+Corollary~\ref{all}. For each of the four cases we state the
+implication needed in that reduction and examine its proof where
+the restriction on induction matters. Throughout we retain the
+ordinary finite group arguments of~\cite{AX} by reference.
+The references to that source specify mathematical arguments
+incorporated here. We use neither acceptance by a proof assistant
+nor the assertion of the classification in that source as a premise.
+
+\medskip
+\noindent
+The supplementary proofs are numbered independently of the sections.
+For example, Supplement 03 is the file \texttt{T03.md} in the source
+directory. References to a named part of it denote the corresponding
+file in the subdirectory \texttt{T03}. The links to individual
+arguments of~\cite{AX} use the revision specified in the bibliography.
+
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\division{The arithmetic argument}
+
+\section{The assertion}
+
+Given a simple group by its multiplication table, can one prove with
+$\Sigma_1$ induction that the table belongs to the classification?
+There are two distinct issues. Induction on the order of the group
+ranges over the conclusions of earlier classification arguments.
+Moreover some of the methods used to identify even one group refer
+to objects such as algebraic closures and groups given by generators
+and relations. We treat the first question by a uniform argument.
+For the second we examine the proof at the places where those objects
+are used.
+
+We use the proof in \cite{AX}, with its choice of catalogue
+\cite{TC}. The arithmetic specification is that of \cite{II},
+in particular its conventions on small parameters and relators.
+We cite ordinary group theory with the same convention as in a proof
+over stronger arithmetic. Each use requires an interpretation of its
+argument in the fragment. A verification of a statement in a stronger
+theory gives no general rule for inferring its provability in $\IS$.
+
+\subsection{A certificate}
+Write $[m]=\{0,\ldots,m-1\}$. Put the identity at $0$ in a group
+table on $[m]$. Simplicity includes nontriviality. We write
+$\ok(X,t,i,w)$ for the following primitive recursive test, using the
+lists and matrices of \cite[§§2--4]{II}. The first three cases
+require a bijection $w$ from the labels of $X$ to a table $Y$ with
+$w(xy)=w(x)w(y)$.
+\begin{enumerate}
+\item[$0$.] $Y$ is the additive group of order $i$, where $i=m$
+is prime.
+\item[$1$.] $Y=A_i$, where $5\le i\le m$.
+\item[$2$.] $Y=H'/Z(H')$, where $H$ is the finite fixed point
+group of the prescribed row. The index specifies a row, the varying
+rank if applicable, the characteristic and a positive exponent.
+The field parameter $q$ is the small parameter for twisted rows.
+Use the seventeen rows, omissions and conventions of \cite{II}.
+In particular $G_2(2)$ is excluded, and the Tits row has $q=2$.
+For the variable ranks use $r\le\max(4,2m)$ and for the parameter
+use $q\le\max(3,m)$, by the index bounds of \cite{II}.
+\item[$3$.] The index is one of the twenty-six sporadic presentations
+of \cite{TC}, in the order of \cite{II}. The data $w$ consist of an
+assignment of the generators to $X$ satisfying all the relators,
+words $u_x$ with value $x$ and $u_1$ empty, and, for each $x$ and
+signed letter $a$, a derivation
+\begin{equation}\label{transition}
+                  u_x a\equiv u_{x\bar a}.
+\end{equation}
+Here the bar denotes evaluation. A move inserts or removes, in any
+context, an inverse pair, a listed relator or the inverse of a
+listed relator. The order of letters matters.
+\end{enumerate}
+The sentence under consideration is
+\begin{equation}\label{exhaustion}
+ \forall X\ \bigl(X\text{ is a finite simple group table}
+           \ \longrightarrow\ \CF(X)\bigr),\qquad
+ \CF(X)\ \equiv\ \exists t,i,w\ \ok(X,t,i,w).
+\end{equation}
+Throughout, $X$ stands for numerical input, including its order.
+One may include an accepting computation with $w$.
+The sentence asserts neither simplicity of each entry nor uniqueness
+of its name.
+
+To compare with the three numerical inputs of~\cite{II}, place
+the multiplication array first. Read $R(a,h)<m$ only for $a\ne1$,
+ignoring the unused row entirely. Give $1$ rank zero and require every
+$h\ne1$ to be of the form $xg^{-1}ag$ with $R(a,x)<R(a,h)$.
+These conditions imply simplicity by induction on rank within any
+normal subgroup containing $a$. Conversely the positive words in
+the conjugates of $a$, including the empty word, form a normal
+subgroup, since inverses are positive powers. In a simple group
+they reach every element. A shortest path to $h$ in this directed
+graph has length less than $m$, by deleting repetitions. Use
+first reaching times as ranks, and zeros for the unused row.
+The remainder coding of~\cite{II} gives a passing numerical input.
+The output depends only on the multiplication array. This proves
+equivalence over $\IS$ in both directions, including for a table
+given by a noncanonical numerical code.
+
+\subsection{One parameter for all groups}
+
+A useful elementary observation dispenses with repeated choices of
+bounds for derivations. The presentation part of the argument works
+for an arbitrary finite list of finite presentations, even if some
+presentations have no finite group admitting the three lists above.
+
+\begin{lemma}\label{scores}
+In $\IS$, for any list of $d$ questions $\exists z\,R(i,z)$,
+$i<d$, with a fixed primitive recursive test $R$, there is a mask
+of the true positions together with witnesses at every marked position.
+\end{lemma}
+\begin{proof}
+Call $j$ attainable if a list of $j$ distinct positions with witnesses
+exists. This is a $\Sigma_1$ predicate. Zero is attainable. Scores
+are downward closed, so if there were no greatest score then every
+attainable $j$ could be increased by one. Induction gives $d+1$,
+contrary to distinctness. Take a list of greatest length. A witness
+at an omitted position would extend it. The assertion that no position
+has been missed was kept outside the induction.
+\end{proof}
+
+\begin{proposition}\label{global}
+There are fixed primitive recursive functions $D,W$ such that $\IS$
+proves the existence of a number $b$ with the following properties
+simultaneously for every group table $X$.
+\begin{align*}
+ D(b,X)=1&\ \longleftrightarrow\ \CF(X),\\
+ D(b,X)=1&\ \longrightarrow\
+ W(b,X)\text{ is a passing triple for }X .
+\end{align*}
+The construction of $b$ does not use the classification.
+\end{proposition}
+
+\begin{proof}
+First suppose $X,Y$ have passing certificates for the same
+presentation, with respective generators $x_j,y_j$. Evaluate
+the word $u_x$ for $x\in X$ in the $y_j$ to define $f(x)\in Y$.
+A move preserves evaluation in $Y$. By induction on the path
+in \eqref{transition}, for both signs,
+\[
+             f(xx_j^{\pm1})=f(x)y_j^{\pm1}.
+\]
+Starting with $f(1)=1$, traverse the representative of $h\in X$,
+first at $1$ and then at $x$. This gives $f(xh)=f(x)f(h)$.
+The map with the roles interchanged is inverse to $f$ since
+the composites fix the generators and every element is represented.
+This proof uses only the two lists of certificates supplied.
+
+Apply Lemma~\ref{scores} once, with one question for each presentation.
+The question asks whether \emph{any} finite group table has a passing
+certificate for that presentation. The witness includes the table.
+Take for $b$ the resulting mask and the selected certified tables.
+In case $3$ search for an isomorphism to any marked table by listing
+bijections. The argument just given proves that a passing input can
+never be missed. Conversely carry the generator images back by a
+found isomorphism $\theta:X\to Y$. At $x$ use the word at $\theta(x)$,
+and at $(x,a)$ copy the transition at $(\theta(x),a)$. Its endpoint
+is correct since $\theta(x\bar a)=\theta(x)\theta(\bar a)$.
+For the other cases one has the bounded indices above and can again
+list bijections. Return the first successful triple in the fixed
+ordering of the searches.
+\end{proof}
+
+In particular $b$ can be chosen before an induction which changes
+the universe of groups. Its specification is a standing hypothesis
+in the proof of the step. Neither the specification nor a universal
+quantifier over groups need occur in the induction formula. This
+does not decide for varying presentations which ones define finite
+groups. Nor does the proposition identify any particular marked
+table with the matrix or permutation model used in a group-theoretic
+argument. That comparison is a separate mathematical assertion.
+
+\section{Transfer of finite arguments}
+
+All proofs below take place in first-order arithmetic, except that
+rules about a fixed proof are stated in the metatheory. We recall
+the details which are important when the input sizes vary. A record
+is a tuple or a finite list of numbers. We work in the usual
+definitional extension of $\IS$ by primitive recursive functions.
+For a fixed such function its graph is given by an existential
+computation record. In a recursion the induction asserts existence
+of the record through the current position, with previously constructed
+subcomputations attached. A first disagreement proves uniqueness.
+Thus the use of these functions in a bounded test can equivalently
+be written with an existential trace and a bounded matrix.
+
+\subsection{Records and extensionality}
+
+\begin{lemma}\label{classes}
+Fix an equivalence relation on descriptions admitted by a $\Sigma_1$
+test. Suppose inequivalence of admitted descriptions has a $\Sigma_1$ test,
+and every exhibited list of pairwise inequivalent descriptions
+has length at most $l$. Then there exists a list of at most $l$
+representatives, one per class. Relative to the list, the index of
+an admissible description has a $\Sigma_1$ test.
+\end{lemma}
+\begin{proof}
+Use as score the length of a list, adjoining all admissibility
+and pairwise separation witnesses. As in Lemma~\ref{scores}
+a greatest score exists. If an admissible $a$ belongs to no class
+on the list, collect witnesses separating it from all entries
+by induction on the length of the partial witness list. This
+extends the list, a contradiction. To witness that $a$ belongs
+to position $j$, separate it from every other position.
+\end{proof}
+
+For a finite set of sorts with a supplied list of bounds, maximize
+the sum of the scores using the sum of the bounds as upper
+bound. A missing representative in a single sort increases
+the total. If instead equality has positive witnesses, one may
+start with a known finite list meeting all classes, apply
+Lemma~\ref{scores} to all its pairs and delete repetitions.
+The two sets of hypotheses are different.
+
+\begin{proposition}[Finite interpretation]\label{interpret}
+Consider a fixed classical deduction on finite sorts, their
+subsets, finite families, functions, relations and quotients.
+Allow also the descriptions of Lemma~\ref{classes}. Suppose that
+\begin{enumerate}
+\item the initial lists and the tables of the atomic operations
+and relations have been given or constructed in $\IS$, and each
+operation on descriptions respects the specified equivalences,
+\item all additional axioms used have been proved for the
+interpretation, and each call of a previously interpreted result
+supplies its hypotheses and the transports required for its output,
+\item inductions either range over tabulated predicates with a
+proved order of descent, have the form in
+Lemma~\ref{recursion} below, or have separate proofs in $\IS$.
+\end{enumerate}
+Then one obtains an arithmetic proof of the interpreted conclusion,
+uniform in the sizes of the input lists.
+\end{proposition}
+
+\begin{proof}
+Use masks for subsets and rows on products for relations. In a
+dependent product enumerate all rows choosing at each argument one
+label from the corresponding fibre. The empty product has one row.
+If a fibre is empty and the argument occurs, there are no rows.
+Form the quotient of a list by taking its first label in each
+class. Descent of a function then uses exactly invariance of
+its output class. When positive witnesses give values on a tuple of
+representatives, collect their values and the indices supplied by
+Lemma~\ref{classes} along the tuple list. For equivariant or coherent
+choice one must prove the extra identities or produce a row
+satisfying them. Choosing least labels alone rarely does this.
+
+For each fixed formula, construct the relation on the list of
+tuples of its free variables. Complement and intersection give
+negation and conjunction. Projection gives existential quantification,
+including over rows of a function sort. The substitution law follows
+by induction on the formation of the formula, with bound variables
+renamed and the same fibre used on both sides of a substitution.
+In particular all the usual classical logical inferences hold.
+This is an external induction on a fixed formula. Its nesting depth
+is independent of the orders of the groups. If a varying iteration of
+a construction is needed, prove totality of that iteration separately.
+
+For induction on a list minimize a failure using the given rank.
+Acyclicity also suffices, since a nonempty subset with a predecessor
+for each point in it gives a walk of the length of the list and hence
+a repeated vertex. To construct the least closure under positive
+rules, retain the old entries and adjoin all forced entries until
+stationary. Each strict round adds a label, and induction puts
+every round inside every closed set. This proves the least property.
+With these interpretations one can read the given deduction in
+arithmetic, applying its inferences in the given order.
+\end{proof}
+
+In particular, an element of a generated subgroup has a word of
+length less than the group order, by deleting repetitions among
+prefix products of a shortest word. A subnormality chain contracts
+to strict inclusions. The lower central series and the derived
+series stabilize within the group order. The same tests apply in
+sections and automorphism groups using their own orders.
+
+\begin{lemma}[Changing domains]\label{recursion}
+Fix a table of states and a predecessor relation with a decreasing
+natural rank. Assume a row at any state can be produced from passing
+rows at all its predecessors and its validity has a positive
+existential test on that row and its predecessors. Then there is a
+simultaneous record of passing rows. Alternatively, suppose the
+children of a state are given by a total primitive recursive list
+operation and a numerical bound on descent is available. The conclusion
+holds on all states requested from that initial state, even when
+the sizes of the carriers change.
+\end{lemma}
+\begin{proof}
+Sort the states by increasing rank. Induct on the existence of a
+verified prefix of length $j$, including all tests and subsidiary
+traces. The next step is precisely the production hypothesis.
+For the second assertion take successive concatenations of the lists
+of children starting with the initial state. Iterate up to the given
+bound, retaining occurrences with their paths, and order by decreasing
+depth. If shared values are needed and the child relation is intrinsic
+to the state, identify equal states and use the maximum depth of each
+occurrence. A child then has strictly greater maximum depth.
+\end{proof}
+
+The lemma does not permit producing arbitrary descendants in response
+to an unbounded auxiliary witness without controlling later calls.
+One useful variant puts a computable list of possible children in
+place of the exact list and puts a verified conditional row at every
+position, for example by giving a negative test for inapplicability.
+Another variant replaces every group of order at most $m$ by its
+table on an initial segment. To use such a bound one must transport
+all relevant marked data.
+
+\subsection{Chains and finite length}
+
+A dimension bound limits the number of strict changes in a chain.
+It need not bound the time of its last change. The following
+observation handles both questions.
+
+\begin{lemma}\label{chains}
+Suppose a sequence $W_i$ has a total single-valued $\Sigma_1$
+description and is increasing in an order with a rank in $[0,d]$
+strictly increasing at strict inclusions. Assume the rank is
+given by a total $\Sigma_1$ test on the descriptions.
+There is an $N$ such that $W_i=W_N$ for all $i\ge N$.
+If $W_{i+1}$ depends only on $W_i$ by a fixed rule, one may
+take $N=d$.
+\end{lemma}
+
+\begin{proof}
+For each $j\le d$ ask if there is an $i$ with rank $j$,
+including the description and the traces. Lemma~\ref{scores}
+gives the greatest realized rank with an index $N$ realizing it.
+An increase after $N$ is impossible. In the second case two
+equal consecutive terms force equality from then on. For the
+induction, equality of ranks after the first repetition suffices,
+and can be expressed by supplying their numerical values. Thus
+all strict increases precede the first equality.
+\end{proof}
+
+In \ax{LieType/BorelTits/Flag}{the fixed-space flag, lines 286--307},
+take the inverse image of the fixed space in each successive
+quotient. On a nonzero finite vector space in characteristic $p$
+a $p$-group has a nonzero fixed vector, by counting orbits including
+the zero vector. Hence the flag reaches the whole space by the
+dimension. For a general increasing sequence of subspaces use
+the first assertion, delete repetitions through $N$, and extend
+a basis at each step to insert the missing dimensions.
+In the \ax{LieType/BorelTits/FormFlag}{isotropic case, lines
+630--687}, and the
+\ax{LieType/BorelTits/OrthogonalSingular}{singular case, line 663},
+require each subspace to satisfy the indicated form condition.
+Choose a containing subspace of greatest allowable dimension
+above the last term before refining. The conditions are hereditary
+and testable on bases, including the diagonal conditions for a
+quadratic form in characteristic two. This explains how a lemma
+stated with an abstract downward closed predicate is used here.
+
+For a finite-dimensional algebra $A$ over a finite field, or over
+the field of Section~\ref{fields}, submodules of a given finite
+module can be specified by bases with the stability equations.
+Searches over the latter field use Lemma~\ref{qe}. A nonzero
+module of dimension $d$ has a nonzero submodule of least dimension,
+which is simple. Quotienting and lifting bases gives a composition
+series of length at most $d$. To see that its multiplicities do
+not depend on the series, let $U,V$ be two different first simple
+submodules. Their intersection is zero. Compare the two tails
+with the series through $U+V$ and a common series above $U+V$,
+using $(U+V)/U\simeq V$ and $(U+V)/V\simeq U$. This is induction
+in smaller dimensions. The assertion at every dimension up to
+$d$ for a fixed algebra can be tested on action matrices,
+flags and change of basis matrices. The number of field blocks
+is bounded independently of $d$, since the lists and a permutation
+pairing the simple factors are finite data. In comparing the same
+first submodule just pass to the common quotient.
+
+Two further consequences explain the Artinian ring arguments.
+Let $d=\dim A>0$, with $A$ unital. The intersection $J$ of the
+maximal left ideals kills every simple module, since each nonzero
+vector of one generates it and gives a map from $A$ with maximal
+kernel. Hence $J^d=0$ by a composition series of the regular
+module. This gives a bound in
+\ax{CharacterTheory/BrauerThirdMainTheorem/ModularRadical}
+{the group algebra argument, lines 101--102}.
+If $A$ is commutative and reduced then $J=0$. Distinct maximal
+ideals are comaximal. For any list of distinct such ideals
+$I_1,\ldots,I_s$, choose for each $i$ a product of elements,
+one in each $I_j$ with $j\ne i$, each congruent to $1$
+modulo $I_i$. These products give the coordinate idempotents in
+the product of residue fields, proving surjectivity of the
+simultaneous reduction. Thus $s\le d$, and a longest list
+exhausts the ideals. The reduction now has kernel $J=0$.
+The resulting isomorphism uses the actual quotient maps.
+In a faithful matrix algebra on a space of dimension $m$ the
+coordinate idempotents have disjoint nonzero summands, whence
+$s\le m$. These are the projections used in
+\ax{LocalAnalysis/RankThreeUC/AGL81I/Section9/LowDimSection/Components}
+{the rank-three decomposition, lines 26--77} and
+\ax{LocalAnalysis/StandardType/StarFour/SemisimpleFrame}
+{the standard subgroup argument, lines 82--116 and 203--207}.
+
+\subsection{Closed computations and bounded recognition}
+
+Suppose $P,Q$ are primitive recursive tests and $N$ is a fixed
+standard integer. An ordinary proof of
+\[
+          \forall i<N\quad (P(i)\longrightarrow\exists z\,Q(i,z))
+\]
+gives an $\IS$ proof. For each of the $N$ numerals evaluate $P$.
+In each positive case take an actual witness and verify $Q$ by
+unrolling its fixed computation. Arithmetic proves that an index
+below the numeral for $N$ is one of the indicated numerals.
+This proves the assertion, including the exclusion case $Q=0$
+where $Q$ denotes the constantly false test. In particular a
+closed evaluation can be cited with its specified input, predicate
+and result. The argument gives no rule of inference from all the
+standard instances of an unbounded induction.
+
+An exclusion hypothesis in a bounded calculation deserves care.
+Suppose the assertion proved on each of the canonical inputs
+$i<N$ is
+\[
+ P(i)\ \land\ \bigwedge_{j<s}\neg\exists w\,R(i,j,w)
+              \quad\Longrightarrow\quad \exists z\,Q(i,z),
+\]
+where $R$ is again a primitive recursive test. For fixed $s$ we can
+apply the preceding argument with conclusion
+\[
+      (\exists j<s\,\exists w\,R(i,j,w))\ \lor\ \exists z\,Q(i,z).
+\]
+One tag and one accepting computation suffice. On returning to
+the original input, transport the first kind of witness to the
+excluded alternative and the second kind to the desired conclusion.
+An unbounded \emph{positive} existential hypothesis cannot in
+general be retained by the same reasoning. One needs a finite
+test with both the necessary implications. See
+\suppfile{10}{Bounded}{\S1} for the use with proper sections.
+
+Here is a useful extension of the involution bound in \cite[§1]{D}.
+
+\begin{lemma}\label{bf}
+Suppose $S\triangleleft G$ is nonabelian simple and $C_G(S)=1$.
+If $t$ is an involution and $c=|C_G(t)|$, then $G$ has a faithful
+action on at most $c^2$ points. In particular $|G|\le(c^2)!$.
+\end{lemma}
+\begin{proof}
+Every nontrivial normal subgroup $N$ contains $S$, since otherwise
+$[N,S]\le N\cap S=1$. Thus the conjugation action on the class
+of any nonidentity element is faithful. Put $g=|G|$ and
+$d=|t^G|=g/c$. If $d\le c^2$ we are done. Otherwise the $d(d-1)$
+ordered pairs of distinct members of $t^G$ have a product $z\ne1$
+of multiplicity at least $d(d-1)/(g-1)$. The first factor determines
+the second and inverts $z$. All such inverters lie in a coset of
+$C_G(z)$, whence
+\[
+ |z^G|\le \frac{g(g-1)}{d(d-1)}
+       = c^2+\frac{c(c-1)}{d-1}<c^2+1 .
+\]
+Now use integrality and the faithful action just proved.
+\end{proof}
+
+\begin{corollary}\label{closed}
+Suppose the hypotheses of Lemma~\ref{bf} and $c\le c_0$ are
+established in $\IS$, with $c_0$ standard. If the remaining hypotheses
+are tests on the table and on marks drawn from fixed computable
+finite lists on that table, an ordinary recognition theorem with a
+positive existential output transfers. Here the lists must have
+proved primitive recursive constructions, and the recognition
+must hold for the actual tests used.
+\end{corollary}
+\begin{proof}
+For each $n\le(c_0^2)!$ list the $n^{n^2}$ possible arrays and
+all allowed marked data. This is a fixed standard list. Apply the
+closed calculation argument to the canonical indices, then transport
+by the given recoding. In particular the possibly large input code
+for a small table need not itself be bounded.
+\end{proof}
+
+A bound on $|C_G(t)/O(C_G(t))|$ leaves the odd core uncontrolled.
+Further, a mask of answers known only to exist does not by itself
+make the hypotheses tests on a fixed standard list. For the
+catalogue, once one has exhibited the twenty-six fixed certified
+tables one may take those tables as the particular parameter in
+Proposition~\ref{global}. In such an application it suffices to
+know by ordinary mathematics that each specified presentation has
+the claimed finite model with an isomorphism. Indeed, choose one
+representing word for each element, empty at the identity. Equality
+in the presentation is precisely the congruence generated by the
+moves in \eqref{transition}. The quotient by these moves is a group
+satisfying the relators and every assignment respecting them factors
+uniquely through it. Each of the finitely many transition equalities
+therefore has an actual finite derivation. One can find these paths
+by enumeration at the fixed instances, verifying each path on
+numerals. This argument is independent of the feasibility of writing
+out the resulting proof.
+
+\section{Induction in the classification}
+
+\subsection{The four implications}
+
+Let $O(H)$ and $O_2(H)$ be the largest normal subgroup of odd
+order and the largest normal $2$-subgroup of $H$, respectively.
+A component of $H$ is a subnormal perfect subgroup with nonabelian
+simple central quotient. Say that $G$ has component type if
+$C_G(t)/O(C_G(t))$ has a component for some involution $t$.
+A $2$-local subgroup is $N_G(Q)$ for $Q$ a nontrivial $2$-subgroup.
+Write $\mathcal T(G)$ for the condition
+\begin{equation}\label{chartwo}
+                C_H(O_2(H))\le O_2(H)
+              \quad\text{for every $2$-local $H$ of $G$.}
+\end{equation}
+For a prime $p$ let $r_p(H)$ be the greatest rank of an elementary
+abelian $p$-subgroup of $H$, and set
+\[
+ e(G)=\max\bigl(\{0\}\cup
+       \{r_p(H):p\text{ an odd prime},\ H\text{ a $2$-local of }G\}\bigr).
+\]
+These are numerical tests. For example $p^k\le |G|$ for a positive
+rank $k$ at $p$, so only primes up to $|G|$ can increase the
+initial value $0$. We never take the rank at $1$ by this convention.
+
+Write $\K(G)$ if every nonabelian simple $U/V$, where
+$V\triangleleft U<G$, satisfies $\CF(U/V)$. Let $\HH$ consist of
+the nonabelian simple tables $G$ of even order with $\K(G)$,
+$r_2(G)\ge3$, connected commuting graph on involutions and no
+strongly embedded subgroup. The last condition excludes a proper
+subgroup $M$ of even order with $|M\cap M^g|$ odd for every
+$g\notin M$.
+
+\begin{theorem}[Reduction, cf.\ {\cite[Corollary 22.5]{IV}}]\label{split}
+Over $\IS$ the sentence \eqref{exhaustion} is equivalent to the
+conjunction of the following four assertions. In each row take
+$G\in\HH$ and conclude $\CF(G)$ from the indicated extra hypotheses.
+\[
+\begin{array}{cl}
+\toprule
+\mathrm{I}   & G\text{ has component type}\\
+\mathrm{II}  & \mathcal T(G),\quad e(G)\le 2\\
+\mathrm{III} & \mathcal T(G),\quad e(G)=3\\
+\mathrm{IV}  & \mathcal T(G),\quad e(G)\ge4\\
+\bottomrule
+\end{array}
+\]
+Each proof may assume $\neg\CF(G)$ and derive a contradiction.
+\end{theorem}
+
+\begin{proof}
+Necessity is immediate. For sufficiency first consider any simple
+table $X$ with $\K(X)$. The powers of a nonidentity element give
+the answer for an abelian simple group, since a proper divisor of
+its order would give a proper nontrivial subgroup.
+Otherwise \cite[Corollary 11.2]{I} gives even order. Inversion
+pairing gives an involution. For $r_2(X)\le2$ apply
+\cite[Theorem 22.4]{IV}, including the conversion of the
+degree-three groups and the presentation of $M_{11}$.
+
+If the graph is disconnected or there is a strongly embedded
+subgroup, use \cite[Theorem 12.5]{E}. We now have $X\in\HH$.
+The dichotomy in \cite[Theorem 13.15]{E} gives component type or
+\eqref{chartwo}. In the latter case $e(X)$ selects one of the
+last three rows. This proves $\CF(X)$ from $\K(X)$ under the
+four implications.
+
+For a given input $G$ of order $m$, list the at most $3^m$ pairs
+$V\triangleleft U\le G$, using the letters for $G-U,U-V,V$.
+Order the simple quotients by size, retaining duplicate isomorphism
+types. For $X=U/V$ and $D\triangleleft B<X$ take the inverse
+images $Z,W$ in $U$. The isomorphism
+\[
+             W/Z\longrightarrow B/D,\qquad wZ\longmapsto (wV)D
+\]
+identifies the requested section with one of order at most $|X|/2$.
+Thus all simple sections needed for $\K(X)$ occur earlier. Apply
+Lemma~\ref{recursion} with one passing triple and computation trace
+per position. Transport the first three tags by composition and the
+last one as in Proposition~\ref{global}. The row $G/1$ gives an
+answer on the original labels. The last assertion is ordinary
+classical logic at a fixed $G$.
+\end{proof}
+
+In \ax{Assembly/Reduction}{the source induction} the catalogue is a
+predicate parameter. It is instantiated at the
+\ax{Assembly/InCatalog}{indexed predicate} by
+\ax{Statement}{the classification theorem}. The proof just given
+uses this one instance. In particular it has no induction over
+predicates and does not assume a decision procedure for $\K$ in
+order to collect the answers.
+
+
+\subsection{Induction over unrelated smaller groups}
+
+A distinction about the scope of the inductive hypothesis is
+particularly important for sectional $2$-rank four. A smaller simple
+group occurring in a subsidiary induction need not have been
+exhibited as a section of $G$. In that case we use the following
+version of the reduction.
+
+\begin{corollary}\label{all}
+In the four rows of Theorem~\ref{split} one may add the hypothesis
+\[
+          \forall Y\quad
+          \bigl(Y\text{ simple and } |Y|<|G|\ \Longrightarrow\ C(Y)\bigr)
+\]
+and still obtain the equivalence with \eqref{exhaustion}.
+All the smaller answers may be used simultaneously, including their
+certificates.
+\end{corollary}
+
+\begin{proof}
+For an input of order $m$ list, in order of increasing $j$, every
+array on $[j]$, $1\le j\le m$. There are
+$\sum_{j=1}^m j^{j^2}$ positions. Test the group laws and simplicity
+by masks and retain the simple tables with identity at zero.
+Use the same verified prefix induction, now on this larger list.
+At size $j$ it supplies \emph{all} simple tables of smaller orders.
+An arbitrary numerical input for one of these groups is read as
+the corresponding canonical array. If the labels change, transport
+the retained answer by the explicit isomorphism. This supplies
+$\K$ as well. The one-group argument of Theorem~\ref{split} now
+extends the prefix using the strengthened hypotheses. Conversely
+the unrestricted conclusion gives the four implications immediately.
+\end{proof}
+
+In each proof of a row we shall therefore fix $G$, write $N=|G|$,
+and retain the smaller answers of Corollary~\ref{all}. This permits
+a second induction which treats unrelated groups at orders below
+$N$ and at order $N$ treats only $G$ with its specified marks.
+An order-preserving passage to a subgroup or to a quotient of a
+finite group gives an isomorphism. Such a passage at the top order
+is harmless only after the required marks have been transported.
+A call on a different group of order $N$ is outside this convention.
+
+\subsection{Specialization at the place of use}
+
+The following logical point shortens several proofs. Suppose a
+deduction for $G\in\HH$ invokes a stronger theorem giving
+$A(G)\lor B(G)$, and either alternative suffices for $\CF(G)$.
+It suffices to prove $A(G)\lor B(G)$ assuming $\neg\CF(G)$.
+A consequence giving $\CF(G)$ directly is equally good.
+One must check every use which extracts information from a positive
+identification, especially for a different group. In particular,
+$\neg\CF(G)$ says nothing of the kind about a quotient of a
+proper subgroup.
+
+For example, in row III of Theorem~\ref{split} suppose no prime
+greater than three has local rank three. The proof at
+\ax{RankThree/PartTwo/Setup}{the second rank-three outcome,
+lines 96--118} splits on the indexed predicate. The positive case
+uses the result there numbered 433 to obtain a model of type II.
+At the \ax{Assembly/RankThreeEven}{caller, lines 2748--2771} the
+sole purpose of the model is to prove $\CF(G)$. Retain the original
+answer instead. In the negative case the two results numbered
+236 and 2011 yield the required core condition. Its exclusion still
+has to be proved. Thus this use of 433 disappears without any
+assertion that its proof transfers. A different use of the same
+result, if retained, would require a separate check.
+
+
+\section{Root groups and algebraic closures}\label{fields}
+
+Some of the inputs to the standard subgroup argument involve the
+group generated by root groups over $\overline{\F}_p$. One first
+forms this group and then passes to fixed points. Taking only the
+fixed points of the individual generators at the outset would
+require a separate generation theorem. We give a direct bound for
+the first operation. The rank and the list of root subgroups may
+both vary.
+
+\subsection{Arithmetic of the ground field}
+
+Put $k=\overline{\F}_p$. Start with the prime field and, at step
+$s$, list every polynomial of degree between $1$ and $s+1$ on the
+present table. Successively adjoin a root of each by taking a monic
+factor of least positive degree over the current table. Use polynomial
+residue coordinates with constant term first and preserve the old
+field labels. After the list, if the current order is $q$, adjoin a
+root of $T^q-T-1$, so that the labels strictly increase in number.
+All loops are primitive recursive. A given finite list of labels lies
+in one table, and each nonconstant polynomial is split after finitely
+many further root adjunctions, bounded by iterating the construction
+on the successive residual factors. Thus field quantification can be
+read as quantification over numbers with arithmetic operations on a
+common table.
+
+\begin{lemma}\label{qe}
+Consider a fixed number of blocks of quantifiers over tuples of
+elements of $k$ with polynomial tests. The tuple lengths, lists of
+polynomials, degrees and coefficients may be input data. One can
+eliminate the quantifiers by primitive recursion. Positive
+existential assertions so obtained admit witnesses in the coded
+field. One may include finite table parameters and quantification
+over their rows.
+\end{lemma}
+
+\begin{proof}
+Expand the finite choices and put the Boolean condition in
+disjunctive normal form. In one disjunct the elimination of a single
+coordinate $T$ asks whether
+\[
+               f_1(T)=\cdots=f_r(T)=0,\qquad B(T)\ne0
+\]
+has a solution, using the product for the inequations.
+The coefficients depend on the remaining coordinates. Branch on
+vanishing coefficients to determine degrees and, throughout the
+Euclidean algorithm, retain nonzero denominator tests. Clear the
+denominators on the corresponding branches. If every $f_i$ vanishes
+identically, the condition is that $B$ is a nonzero polynomial.
+Testing more than $\deg B$ points then gives a witness. Otherwise
+form the monic greatest common divisor $P$ of the nonzero $f_i$.
+The equivalent condition is
+\[
+                 d=\deg P>0,\qquad \deg\gcd(P,B^d)<d .
+\]
+Indeed $B^d$ contains the full multiplicity of every root of $P$
+at which $B$ vanishes. A root of the residual quotient therefore
+gives the required witness.
+
+Iteration through a block is primitive recursion on its length.
+One division step updates finite coefficient and branch lists, with
+the number of successive remainders bounded by the current degrees.
+For correctness push a supplied solution forward through the lists
+of tests, or lift a satisfying assignment backwards by adding one
+coordinate at a time. These two inductions use only records of
+evaluations and witnesses. A universal block is handled by complement
+before and after elimination. The argument over the successive
+blocks is external, of fixed length. Expanding a finite universal
+choice over a block of existential field variables can equivalently
+use a tuple of witnesses with one block per position, obtained by
+induction on a verified prefix after eliminating the inner quantifiers.
+\end{proof}
+
+For a list of polynomials on a nonempty principal open set in
+affine space, the tests for being identically zero have simultaneous
+generic values. More precisely there is a point at which each
+polynomial not identically zero has nonzero value. Multiply these
+polynomials and the one specifying the open set and evaluate on
+a grid with more points in each direction than its total degree.
+Univariate root counting, successively in the coordinates, suffices.
+The same assertion holds for rational functions defined on the open
+set by including denominators. In particular, identities there may
+be checked as polynomial identities after clearing denominators.
+
+\subsection{A uniform word bound}
+
+\begin{theorem}\label{rational}
+Let $X\subseteq {\rm GL}_n(k)$ be symmetric, contain $1$, and be
+the image of a rational map on a nonempty principal open subset of
+an affine space, with all denominators nonzero there. Then, in
+$\IS$,
+\[
+                         \gen{X}=X^{2n^2}.
+\]
+Here $X^i$ denotes the set of products of $i$ members of $X$,
+with $X^0=\{1\}$. Membership on the left is existence of a finite
+word. The data for the rational map may vary along with $p$ and $n$.
+\end{theorem}
+
+\begin{proof}
+Put $d=n^2$. Every $X^i$ is again the image of a single such
+parametrization, by taking independent parameters for the factors.
+Use the constant parametrization for $i=0$. If for some $0\le i\le d$
+we have $X^{2i+1}=X^{2i}$, multiplication on the right by each
+letter preserves $X^{2i}$. By induction on word length, using
+Lemma~\ref{qe} for the membership test, the result follows. Assume
+therefore that all these inclusions are strict.
+
+Fix $i$ and choose $g\in X^{2i+1}\mathbin{\backslash} X^{2i}$. The sets $X^i$
+and $gX^i$ are disjoint by symmetry. Write a quantifier-free test
+$\phi$ for membership in $X^i$ by Lemma~\ref{qe}. Its atoms are
+polynomial zero tests on the matrix entries. We claim some atom
+$P$ vanishes identically on $X^i$ and fails to vanish identically
+on $X^{5i+2}$.
+
+Otherwise let $x$ range over the parametrization of $X^{3i+1}$.
+Both $x$ and $g^{-1}x$ belong to $X^{5i+2}$. The range of each
+contains $X^i$, since $gX^i\subseteq X^{3i+1}$. Hence the atoms in
+$\phi(x)$ and $\phi(g^{-1}x)$ which vanish identically in the
+parameters are precisely the atoms vanishing identically on $X^i$.
+All the other atoms in the two tests can be made simultaneously
+nonzero by the grid argument. The truth values then agree with
+the simultaneous generic values on $X^i$, which make $\phi$ true.
+This would put $x$ in both disjoint sets, proving the claim.
+
+We can separate \emph{consecutive} powers. Choose a shortest witness
+$P(x_1\cdots x_k)\ne0$ with $x_j\in X$, so $i<k\le5i+2$. This
+is a finite search on $k$ with the tests of Lemma~\ref{qe}.
+Set
+\[
+                    Q_i(A)=P(Ax_{i+2}\cdots x_k).
+\]
+For $A\in X^i$ the argument of $P$ has a word of length $k-1$,
+so $Q_i(A)=0$. On the prefix $x_1\cdots x_{i+1}$ it is nonzero.
+Right multiplication by the specified suffix is linear in the
+matrix entries and the empty suffix is allowed.
+
+The polynomials $Q_0,\ldots,Q_d$ in $d$ entries satisfy a nonzero
+polynomial relation. Indeed, with $D\ge1$ bounding their degrees,
+choose $N>((d+1)D+1)^d$. The products of powers with each exponent
+from $0$ to $N$ number $(N+1)^{d+1}$, while their monomials occupy
+at most $((d+1)DN+1)^d$ positions. Gaussian elimination in a common
+finite field of coefficients gives the relation.
+
+Suppose we have a nonzero formal relation in $Q_0,\ldots,Q_j$
+which holds on $X^{j+1}$. Divide out the highest common power of
+the last variable. The new relation still holds there, since
+the pullback of $Q_j$ to the parametrization is nonzero, and
+one can cancel in the polynomial ring after clearing denominators.
+On $X^j$ the last variable vanishes. The surviving relation in
+earlier variables is formally nonzero by the choice of the power.
+Iterating from $j=d$ down to $0$ gives a nonzero constant vanishing
+at the identity. In this descent one needs only the initial relation,
+deletions of terms and shifts of exponents. Each identity on the
+parametrization is a finite coefficient test. The contradiction
+proves the theorem.
+\end{proof}
+
+The single parametrization is essential to the cancellation step.
+For a finite list of rationally parametrized root groups, take one
+product of the groups in order followed by one product in reverse
+order, with independent parameters. This is symmetric and contains
+every factor. The theorem bounds the number of these whole products
+by $2n^2$. Consequently for a list of $h$ such groups at most
+$4hn^2$ individual letters suffice. The argument makes no such
+assertion for an arbitrary disconnected set.
+
+\subsection{Passage to fixed points}
+
+Suppose an endomorphism of this group acts in the matrix coordinates
+by $v\mapsto Mv^{[q]}$, where $[q]$ denotes entrywise powering by
+$q=p^a$ with $a>0$ and $M$ is invertible. More generally suppose
+one specified positive iterate has this form, with the original
+fixed point condition a constructible test. In the vector space
+of $n^2$ matrix coordinates, choose a maximal $k$-linearly
+independent list of fixed vectors for the displayed map. At every
+stage ask for a further vector outside the span by Lemma~\ref{qe}.
+There are at most $n^2$ additions. For every fixed vector the
+coefficients in this basis are fixed by the $q$-power map, by
+uniqueness of the expansion. Thus at most $q^{n^2}$ possibilities
+remain. List them over the field of roots of $t^q-t$ and test
+invertibility, membership by Theorem~\ref{rational} and the
+original fixed point equation. Products and inverses in this list,
+the derived subgroup and its central quotient are now finite
+calculations.
+
+For instance in
+\ax{LocalAnalysis/StandardType/GGLangRatFixedChassis}{the standard
+type argument, lines 227--262, 473--489}, one uses a positive
+orbit length $s$ of a set of roots. This is bounded by the number
+of subsets of the finite root list. Enumerate the matrices fixed by
+the prescribed $s$-th iterate, intersect with the specified group
+generated over $k$ and take the join of its perfect subgroups.
+Each subgroup is contained in the derived subgroup of their join,
+so the join is perfect. Under a map commuting with the endomorphisms
+the image of a perfect fixed subgroup is again perfect and fixed.
+These are the two operations used here. The same argument would
+give no finite list for the zeroth iterate.
+
+\subsection{A finite counting proof of Lang's assertion}
+
+A matrix group $H$ will have the \emph{product property} if, given
+a finite list of polynomials in the entries, each nonzero somewhere
+on $H$, their product is nonzero somewhere on $H$. This is the
+form of irreducibility that we need. The preceding parametrization
+and the grid argument give the property for the group in
+Theorem~\ref{rational}. The following proof also applies when a
+description of the identity component with this property is given
+by other means.
+
+\begin{lemma}\label{dense}
+Let $H\le{\rm GL}_n(k)$ be constructible with the product property.
+Let $f:H\longrightarrow H$ have constructible graph, with every
+fibre of size at most $B$, where $B\ge1$. Every polynomial vanishing
+on $f(H)$ vanishes on $H$. The images of any two such maps meet.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be a polynomial of degree $s$ nonzero somewhere on $H$.
+For $y\in H$ form the row $v(y)$ of all monomials of degree at
+most $s$ evaluated at $y$. Let $r$ be the largest number of
+independent rows. We have $r\ge1$ by the constant monomial.
+The number of monomials bounds the search and Lemma~\ref{qe}
+tests the existence of independent rows and supplies witnesses.
+
+Put $M=B(r-1)+1$. Choose $y_1,\ldots,y_M$ so that any $r$ of
+their rows are independent. At each step avoid the spans of all
+sublists of fewer than $r$ rows already chosen. For each such
+span some evaluation row is outside it. A linear functional
+vanishing on the span and nonzero at that row gives a polynomial
+in the entries of $y$ nonzero somewhere on $H$. The product
+property avoids all the spans at once. These choices use induction
+on the length of the list with the independence test on the
+supplied rows. This works also for $r=1$.
+
+For every $x\in H$, the polynomial $P(xy)$ in $y$ has degree at
+most $s$ and does not vanish on all of $H$. Hence it vanishes on
+at most $r-1$ of the selected points, since any $r$ of their rows
+span all evaluation rows. Choose one finite field $K$ containing
+the entries of the points and all parameters of $H$, $f$ and $P$.
+The subset $H(K)$ of matrices in $H$ with entries in $K$ is a finite
+group. Moreover $f$ maps $H(K)$ into itself. Indeed the graph is
+preserved by $|K|$-power Frobenius. Uniqueness of the output makes
+every output coordinate fixed whenever the input is fixed.
+
+Each right translation by $y_j$ permutes $H(K)$. Counting pairs
+$(x,j)$ with $P(xy_j)=0$ gives
+\[
+ \bigl|\{z\in H(K):P(z)=0\}\bigr|
+   \le \frac{r-1}{M}|H(K)|
+   < \frac{|H(K)|}{B} \le |f(H(K))|.
+\]
+Thus $P$ cannot vanish on the image.
+
+Finally express $f(H)$ inside $H$ by a disjunction of nonempty
+systems of equations and inequations, using Lemma~\ref{qe}.
+If each system has an equation nonzero somewhere on $H$, the
+product of one such polynomial from each system contradicts the
+first assertion. Thus some system imposes only inequations on
+$H$, after deleting the identically satisfied equations. For two
+maps the two lists of inequations are simultaneously satisfiable
+by the product property.
+\end{proof}
+
+\begin{theorem}\label{lang}
+Let $H$ be as in Lemma~\ref{dense}. Let $F:H\to H$ be a group
+endomorphism with constructible graph. Suppose for a specified
+$t\ge1$ that
+\[
+            F^t(h)=D h^{[q]} D^{-1},
+       \qquad q=p^a,\quad a>0,\quad D\in{\rm GL}_n(k).
+\]
+Then for every $y\in H$ there exists $h\in H$ such that
+$h^{-1}F(h)=y$. A solution can be obtained in a finite coefficient
+field extending the given data.
+\end{theorem}
+
+\begin{proof}
+For $u\in H$ put $f_u(h)=h^{-1}uF(h)$ and
+$W(u)=uF(u)\cdots F^{t-1}(u)$. If $f_u(h)=z$, multiplication of
+the successive identities gives
+\[
+                D h^{[q]}D^{-1}=W(u)^{-1}h W(z).
+\]
+This is a semilinear fixed vector equation on the entries of $h$,
+so at most $q^{n^2}$ choices are possible by the preceding
+independence argument. With $t$ variable, record all iterates in
+a tuple of length $t+1$ and test consecutive pairs by the graph
+of $F$. Thus Lemma~\ref{dense} applies to $f_1$ and $f_y$.
+The images are orbits of the right action $u\cdot h=h^{-1}uF(h)$,
+so their intersection implies $y\in f_1(H)$. Lemma~\ref{qe}
+supplies a solution.
+\end{proof}
+
+
+\subsection{Components in variable dimension}
+
+Even if $G$ has the product property, $C_G(A)$ can be
+disconnected. We construct the component over $k$ with no
+restriction on the size of the matrices or of the system
+defining the subgroup. All tests are carried out after
+Lemma~\ref{qe}, so a constructible set is given by a Boolean
+combination of polynomial zero tests.
+
+\begin{lemma}\label{closed-group}
+Let $H\le\mathrm{GL}_n(k)$ be given by a constructible test whose
+polynomials have sum of degrees $D$. Inside $\mathrm{GL}_n(k)$
+the group is cut out by equations of degrees at most $D$.
+\end{lemma}
+
+\begin{proof}
+Use degree zero for a zero polynomial. Let $V$ be the space of
+polynomials of degree at most $D$ vanishing on $H$. As in
+Lemma~\ref{dense}, find a basis of the span of the evaluation
+rows, then take its annihilator. Let $g$ be an invertible matrix
+annihilating all of $V$. For $P\in V$ and $h\in H$ the polynomial
+$X\mapsto P(Xh)$ belongs to $V$. Thus $P(gh)=0$. Left substitution
+$P(X)\mapsto P(gX)$ maps $V$ into itself and is injective, so
+it maps $V$ onto itself. It follows that the vanishing spaces of
+$H$ and $gH$ in degree at most $D$ are equal.
+
+Suppose these cosets are disjoint. Among the points of
+$H\cup gH$ take one at which as few as possible of the polynomials
+in the test vanish. This minimum is found by testing the finitely
+many patterns. Form the product of the polynomials nonzero there,
+with empty product $1$. Wherever this product is nonzero on the
+union, the vanishing set of indices is contained in the chosen
+one and hence equal to it. The membership test has the same truth
+value at all such points. Our product therefore vanishes on just
+one of the two whole cosets, contrary to the equality of spaces.
+\end{proof}
+
+We need a dimension calculation in which the number of variables
+may be part of the input. For a constructible set $X$ write
+$\delta(\varnothing)=-\infty$, with $-\infty+j=-\infty$.
+The unique nonempty subset of $k^0$ has dimension zero. For
+$X\subseteq k^a\times k$ write $X_0,X_1\subseteq k^a$ for the
+bases of its finite nonempty and infinite fibres, respectively.
+Put
+\begin{equation}\label{rec-dim}
+           \delta X=\max\{\delta X_0,\,1+\delta X_1\}.
+\end{equation}
+An infinite fibre is cofinite. Indeed specialize the coefficients
+of the polynomials in the last variable, set the identically zero
+atoms to true and the others to false. This gives the truth value
+off the roots of the nonzero polynomials. Thus $X_1$ is given by
+a coefficient test. Subtract it from the projection to get $X_0$.
+The sum of the degrees in the last variable bounds the sizes of
+all finite fibres. In particular all level sets of dimension in
+constructible families are constructible by the same recursion
+with the parameters left free.
+
+\begin{lemma}\label{dimension}
+The dimension of a finite union is the largest dimension of its
+members. Dimension is invariant under constructible bijections.
+For $X\subseteq k^a\times k^b$ and $S_i=\{x:\delta X_x=i\}$,
+where $X_x$ denotes the fibre, one has
+\[
+          \delta X=\max_{0\le i\le b}\{\delta S_i+i\}.
+\]
+Moreover one can compute an integer $B(X)$ such that, if $X$ is
+nonempty, $Y_1,\ldots,Y_l$ are constructible subsets of $X$ with
+$\delta Y_j=\delta X$ for each $j$, and every point belongs to at
+most $r$ of the subsets, then $l\le r B(X)$.
+\end{lemma}
+
+\begin{proof}
+For a function $w$ on tuples with a finite list of integer values
+and possibly $-\infty$, all fibres constructible, eliminate a
+coordinate $t$ by taking, for each finite value $j$, the value
+$j$ if the $t$-fibre there is finite nonempty, $j+1$ if cofinite
+and $-\infty$ if empty, and then taking the maximum. This
+operation preserves pointwise maximum. Indeed the result is
+the larger of the greatest value attained and the generic value
+plus one. In a finite family the generic values hold simultaneously.
+Start with $0$ on $X$ and $-\infty$ elsewhere. Eliminating all
+coordinates from right to left gives \eqref{rec-dim}, since
+one can take the maximum over level sets before or after each
+step. This proves the assertion on unions and the fibre formula.
+
+Two adjacent eliminations commute. By the maximum rule it
+suffices to test a single subset of $k^2$ with remaining
+parameters fixed. The result is $-\infty$ for the empty set
+and $0$ precisely for a finite nonempty set. The latter assertion
+uses the bound on finite fibres. The result is $2$ precisely when
+the set contains a nonempty principal open. Indeed in that case
+all but finitely many vertical fibres are cofinite. Conversely, if
+cofinitely many fibres are cofinite, take the product of all
+nonzero polynomials in a defining test. Its nonvanishing makes
+every atom take its generic value, and this pattern occurs in
+the set by first avoiding coefficient exceptions and then
+univariate roots. The only remaining value is $1$. These criteria
+are symmetric. Now permute by adjacent exchanges and use the fibre
+formula on both projections of the graph of a bijection. This also
+gives additivity for products.
+
+For the bound put $B(\varnothing)=0$ and $B(k^0)=1$. If $X$ is
+nonempty with at least one coordinate, put
+\[
+              B(X)=D B(X_0)+B(X_1),
+\]
+where $D$ bounds the finite fibres as above. Set $d=\delta X$.
+Each full-dimensional member $Y$ of the list either has
+$\delta Y_0=d$ or has $\delta Y_1=d-1$ with $Y_1$ nonempty.
+In the first case $Y_0\cap X_0$ still has dimension $d$, since
+$\delta X_1\le d-1$. These sets have overlap at most $rD$,
+by counting in the fibres. In the second case the $Y_1$ have
+overlap at most $r$, since any finite list of cofinite fibres
+has nonempty intersection. Assigning each $Y$ to one of the
+applicable cases gives the stated bound.
+
+For clarity about induction, the successive eliminations are
+primitive recursive operations on lists of tests. Equality of
+two lists as functions is decided by asking about a point of
+disagreement by Lemma~\ref{qe}. Thus one can record all intermediate
+identities, also when the number of parameters varies. For the
+last assertion form the binary tree of projected lists, with their
+assigned overlaps, by at most $a+b$ successive expansions. A point
+exceeding a given overlap is tested by a finite disjunction and
+field elimination. Verify the bounds from the leaves upwards.
+There is no induction on a formula quantifying over all possible
+families of subsets.
+\end{proof}
+
+\begin{theorem}\label{component-general}
+For a constructible $H\le\mathrm{GL}_n(k)$, $\IS$ proves the
+existence of a constructible subgroup $H^\circ$ with the product
+property, of index at most $B(H)$. It is normal, is closed in
+$\mathrm{GL}_n$ and is contained in every constructible subgroup
+of finite index. Such a subgroup with the product property is
+unique.
+\end{theorem}
+
+\begin{proof}
+Call a subset small if its dimension is less than $d=\delta H$.
+Use $H$ as a subset of $k^{n^2}$, including $\det X\ne0$
+in its test. At every node of the projection tree use the degree
+bound for the test at that node.
+Choose a longest list of disjoint constructible subsets of $H$
+of dimension $d$. Here the tests defining the subsets range over
+codes of arbitrary length. Existence of a list of a specified
+length is $\Sigma_1$, by the preceding calculations, and the
+length is bounded by $B(H)$. The argument of Lemma~\ref{scores}
+applies. The list is nonempty. A member $X$ of it admits no
+two disjoint constructible subsets of dimension $d$.
+
+Put $K=\{g\in H:\delta(X\mathbin{\triangle}gX)<d\}$, where
+$\triangle$ denotes symmetric difference. The family calculation
+shows that $K$ is constructible. It is a subgroup since translations
+preserve smallness and so do finite unions. If two translates of
+$X$ meet in dimension $d$, their symmetric difference is small
+by the choice of $X$. Thus representatives of distinct left cosets
+of $K$ give translates of $X$ with pairwise small intersections.
+From any list of them subtract from each translate all earlier
+ones. This leaves disjoint sets of dimension $d$, so the index
+is at most $B(H)$. A list of representatives is obtained by testing
+successive extensions up to that bound. In particular $\delta K=d$.
+
+Some right coset $Ka$ meets $X$ in dimension $d$. Write
+$Y=(X\cap Ka)a^{-1}$. This subset of $K$ has dimension $d$,
+admits no two disjoint subsets of that dimension among constructible
+sets, and $gY$ differs from $Y$ by a small set for every $g\in K$.
+In fact $K\setminus Y$ is small. Otherwise
+\[
+             \{(g,x):g\in K,\ x\in Y,\ gx\in K\setminus Y\}
+\]
+has dimension $2d$ by the bijection $(g,x)\mapsto(x,gx)$ onto
+$Y\times(K\setminus Y)$. Its fibres over $g$ are small, which
+contradicts Lemma~\ref{dimension}. Hence any two constructible
+subsets of $K$ of dimension $d$ meet, by intersecting each with $Y$.
+
+If a polynomial $P$ is nonzero somewhere on $K$, its nonvanishing
+set in $K$ has dimension $d$. Choose a basis of the span of
+$P(gX')$ for $g\in K$, with matrix variable $X'$, from these
+polynomials themselves. This is a search for independent coefficient
+rows up to the number of monomials. The nonvanishing sets for the
+basis cover $K$, since at any point some translate is nonzero.
+They are translates of the original set, which proves the claim.
+The intersection assertion therefore gives the product property
+for two factors. Iterating on the given list, testing nonvanishing
+by elimination, gives it for all finite products.
+
+In fact the length of a longest disjoint list is $[H:K]$.
+The cosets give such a list of that length. Conversely each member
+meets some coset in full dimension, and two disjoint members cannot
+do so in the same coset, by translation into $K$.
+
+By Lemma~\ref{closed-group}, $K$ and every constructible subgroup
+of finite index in $H$ are closed in $\mathrm{GL}_n$. The cosets
+of such a subgroup are closed there as well. A finite cover of
+$K$ by these cosets must have a member containing $K$, since
+otherwise a product of one separating equation per coset
+contradicts the product property. That coset contains $1$.
+Thus $K$ is contained in every such subgroup. Applying the
+same argument to two candidates in both directions proves
+uniqueness, and conjugation gives normality.
+\end{proof}
+
+A homomorphism $f:H\to L$ with constructible graph carries
+$H^\circ$ into $L^\circ$. Indeed $f^{-1}(L^\circ)$ is
+constructible by projection and has index at most $[L:L^\circ]$,
+by sending its cosets injectively to the cosets of $L^\circ$.
+Now apply minimality. This gives monotonicity under inclusion
+and applies also to the exceptional endomorphisms below.
+
+For a finite list of groups one can choose all these components
+simultaneously by maximizing the sum of the list lengths, bounded
+by the sum of the respective $B(H)$. These bounds depend on the
+given tests. Neither maximality nor the product property is
+required to be a primitive recursive test. The maximization argument does not
+by itself bound the lengths
+of the auxiliary descriptions. We next bound the equations
+of the resulting subgroup.
+
+\subsection{A degree bound for the identity component}
+
+\begin{lemma}\label{monic}
+Let $Z$ be a tuple of variables and $T$ one further variable.
+If a polynomial in $k[Z,T]$, monic in $T$, is a product of two
+monic polynomials in $k(Z)[T]$, both factors belong to $k[Z,T]$.
+This holds in $\IS$ for a variable number of variables.
+\end{lemma}
+
+\begin{proof}
+Let $a$ avoid all denominators of the factors, by the grid test.
+Restrict to $Z=a+zv$ for any $v$ over $k$, with $z$ an
+indeterminate. At any $z=c$, multiply each factor by the least
+nonnegative power of $z-c$ removing its poles. The resulting
+polynomials in $T$ have nonzero specializations at $c$, by
+monicity if the power is zero and by minimality otherwise.
+If either power were positive their product would specialize to
+zero, which is impossible. Splitting the univariate denominators
+over $k$ shows that the factors on this line are polynomials.
+Their degrees in $z$ are bounded by the original total degree $E$,
+by additivity of degree.
+
+For a coefficient $N/D$ of a factor, compute modulo $z^{E+1}$
+\[
+  \frac{N(a+zv)}{D(a)}
+  \sum_{i=0}^E\left(1-\frac{D(a+zv)}{D(a)}\right)^i .
+\]
+The coefficient of $z^j$ is homogeneous of degree $j$ in $v$.
+On every line the remainder is the exact polynomial just found.
+Putting $z=1$ gives a polynomial in $v$ representing $N/D$
+where $D(a+v)\ne0$. Clearing the denominator and using the grid
+test proves the identity of rational functions. The calculation
+uses only supplied fractions, univariate division and finite
+arrays. It does not require a factorization algorithm over $k(Z)$.
+\end{proof}
+
+\begin{theorem}\label{component-bound}
+Let $H$ be as in Lemma~\ref{closed-group}, $n\ge1$, and
+$d=\delta H$. Define
+\[
+ D_0=\max(D,n+1),\qquad D_{i+1}=2D_i^2,\qquad
+ E=(n+1)D_{n^2-d}.
+\]
+Inside $\mathrm{GL}_n$, the group $H^\circ$ is cut out by at most
+$\binom{n^2+E}{n^2}$ equations of degrees at most $E$. A defining
+list over the given finite coefficient field can be found by a
+primitive recursive procedure in $\IS$.
+\end{theorem}
+
+\begin{proof}
+Adjoin the coordinate $w$ with $w\det X=1$. We now have closed
+sets $Y\subseteq V$ in $k^{n^2+1}$ representing $H^\circ\le H$,
+both of dimension $d$. Equations for $V$ have degrees at most
+$D_0$ by Lemma~\ref{closed-group}. For $Y$ we have some finite
+list, as yet without a bound. The product property passes to $Y$
+by clearing powers of the determinant.
+
+Fix a point $x$ outside $Y$. We shall separate it from $Y$ by
+an equation of bounded degree. Suppose at some stage the ambient
+dimension is $m>d+1$, and equations for $V$ have degrees at most
+$b$. Choose a nonzero such equation $p$, possible since $d<m$.
+There is a direction $v$ at which the top form of $p$ is nonzero
+and which is outside
+\[
+                   \{c(y-x):c\in k,\ y\in Y\}.
+\]
+Indeed the displayed image has dimension at most $d+1$ by
+Lemma~\ref{dimension}. The zeros of a nonzero polynomial have
+dimension at most $m-1$, as is seen by making the polynomial
+monic up to a scalar in the last variable by a linear change
+of coordinates. The direction for this latter change is supplied
+directly by the grid test. A finite union of these exceptional
+sets therefore misses a point.
+
+Use $v$ as the last coordinate direction and divide $p$ by a
+scalar so that it is monic in this coordinate $T$, of degree
+$r=\deg p$. Project away $T$. Both projections have finite fibres,
+so the dimensions are unchanged. The projected $x$ still lies
+outside the projected $Y$. Both images are closed. In fact for
+either list of equations $F_j$ form the matrix with $r$ rows
+whose columns are the coefficient vectors of
+\[
+                      T^iF_j\bmod p,\qquad 0\le i<r .
+\]
+In each fibre these span the ideal of the $F_j$ in $k[T]/(p)$.
+Its being proper is equivalent to a common root, by univariate
+division and splitting. Thus the projection is cut out by the
+maximal minors of size $r$. For $V$, division never increases
+total degree since the coefficient of $T^i$ in $p$ has degree
+at most $r-i$. The minors have degrees at most
+$r(b+r-1)\le2b^2$. The argument uses the whole quotient, including
+multiplicities.
+
+Repeat until the ambient dimension is $d+1$. The product property
+passes to the final image of $Y$ simply by pulling polynomials
+back along the composite projection. In the final coordinates
+choose a nonzero polynomial $f$ of least total degree vanishing
+on this image. We can search up to $D_{n^2-d}$, since some
+equation of the image of $V$ is nonzero. Each test of existence
+at a given degree uses Lemma~\ref{qe} on the coefficient tuple.
+The product property makes $f$ irreducible. Make it monic in the
+last coordinate $T$ as above, writing $Z$ for the other $d$
+coordinates. By Lemma~\ref{monic} it is irreducible over $k(Z)$.
+
+The final image of $Y$ is all of $f=0$. Otherwise some equation
+$h$ of the image is nonzero at a point with $f=0$. Monic division
+shows that $f$ does not divide $h$ over $k(Z)$. The Euclidean
+algorithm and clearance of denominators give a nonzero polynomial
+in $Z$ in the ideal $(f,h)$. The projection to $Z$ then has
+dimension less than $d$, a contradiction since its fibres are
+finite and the image of $Y$ has dimension $d$. This argument
+also covers $d=0$, when the nonzero polynomial is constant.
+It needs no separability assumption. Pulling back $f$ separates
+the original point $x$.
+
+Substitute $w=(\det X)^{-1}$ and clear the denominator. We have
+proved separation in degree at most $E$ inside $\mathrm{GL}_n$.
+The annihilator of the evaluation rows of degree at most $E$
+on $H^\circ$ therefore supplies the required equations. Its
+reduced row echelon basis is over the given finite coefficient
+field. Indeed powering by the size of that field maps $H$ onto
+itself, and it preserves $H^\circ$ in both directions by
+Theorem~\ref{component-general}. It preserves the annihilator
+and thus fixes the unique reduced basis.
+
+For the procedure, enumerate all lists of the stated size and
+degree over that finite field. Keep those defining subgroups
+of $H$ of index at most $B(H)$. The subgroup test and coverage
+by a list of cosets are field tests. The desired subgroup occurs
+and is contained in every retained subgroup. One may therefore
+return any retained list of largest index. In the proof of the
+bound, the successive choices of directions, equations and
+minors are tests or constructions on finite lists. At each step
+one verifies the dimension, degree bound and exclusion of the
+given point by elimination. The induction on the number of
+projections uses these tests, without an induction on
+irreducibility. See also \suppfile{15}{Projection}{the degree bound}
+and \suppfile{01}{Separation}{the alternative projection}.
+\end{proof}
+
+\section{Central extensions and presentations}
+
+The Schur multiplier occurs both in the numerical description of
+groups of Lie type and in the comparison of two extensions over a
+specified group. A table of orders alone would lose the maps in
+the second application. We construct a common finite realization.
+
+\begin{theorem}\label{hopf}
+Let $X$ be a finite group of order $h$. Write $F$ for the free
+group on the underlying set of $X$ and $R$ for the kernel of
+evaluation. In $\IS$ one can construct a finite central surjection
+$P\to X$ of order $|P|\le h^{1+h^2}$ such that
+\[
+ U=P'\ \simeq\ F'/[F,R],\qquad
+ \ker(U\to X)\ \simeq\ (F'\cap R)/[F,R].
+\]
+These identifications respect the maps to $X$ and are natural
+under relabelling of $X$. The assertions on the right are understood
+as assertions on words and their equality derivations.
+
+If $X$ is perfect, so is $U$, and $U$ maps to each finite central
+extension of $X$ uniquely over $X$. The map is onto any perfect
+extension. A perfect central extension $Y$ of $X$ is isomorphic to
+$U$ over $X$ if every central extension of $Y$ by a cyclic group
+of prime order splits. For this last test it suffices to exclude
+perfect such extensions of total order at most $h^{1+h^2}$.
+\end{theorem}
+
+\begin{proof}
+We keep the symbol $[1]$ in the free alphabet, as required by
+\ax{RankThree/PerfectCover/HopfCover}{the definition of the cover}
+and \ax{Open/GriessSchurMultipliersMilestoneDefs}{the multiplier
+used in the order formula}. In $F/[F,R]$ the defects
+$[x][y][xy]^{-1}$ are central. Write $c(x,y)$ for the corresponding
+additive symbols. Comparing the two associations of $[x][y][z]$
+gives the relations
+\begin{equation}\label{cocycle}
+                 c(x,y)+c(xy,z)=c(y,z)+c(x,yz).
+\end{equation}
+Use $D$ for integral vectors on these symbols subject to
+\eqref{cocycle}. An integral equality means a supplied integral
+linear combination of the $h^3$ rows. Put $e=c(1,1)$, so
+$c(1,x)=c(x,1)=e$. Then
+\[
+             (a,x)(b,y)=(a+b+c(x,y),xy)
+\]
+is associative, with identity $(-e,1)$, inverse
+$(-e-a-c(x,x^{-1}),x^{-1})$ and central inclusion
+$a\mapsto(a-e,1)$.
+
+These coordinates on words are exact. Send $[x]$ to $(0,x)$.
+Every word evaluating to $1$ in $X$ has central image, so the
+allowed commutator relations hold. Conversely expand the integral
+coordinates as products of defects, followed by the last letter
+$[x]$. The calculation of \eqref{cocycle} gives a word derivation
+for each generating row. Each supplied row combination expands by
+addition, inversion and reordering of central factors. The two
+procedures are inverse, by the multiplication rule and induction
+on a word. In particular the defect for $1,1$ accounts for the
+letter $[1]$.
+
+Define $P$ by the same multiplication using $D/hD$ in the first
+coordinate. Enumerate the $h^{h^2}$ residue vectors and the
+$h^{h^3}$ combinations of the relation rows modulo $h$, taking
+least representatives. This gives the asserted size bound. The
+images of the letters generate $P$, since the defects generate its
+central coordinate.
+
+Return temporarily to the integral group $F/[F,R]$. On the
+central element $(a-e,1)$ the exponent vector is $\partial a$,
+where
+\[
+     \partial c(x,y)=\symbf{e}_x+\symbf{e}_y-\symbf{e}_{xy}
+                   \quad\text{in }\ZZ^X .
+\]
+On $(a,x)$ it is $\partial a+\symbf{e}_x$. Vanishing of the vector
+is equivalent to membership in the derived group. For the only
+nontrivial direction, sort by neighbouring exchanges, recording
+each exchange as a conjugated commutator, and cancel inverse pairs.
+Thus the central cycles are the elements of $\ker\partial$.
+
+Write $u(x)=\sum_z c(x,z)$. Summing \eqref{cocycle} over $z$ yields
+\[
+                         h c(x,y)=u(x)+u(y)-u(xy).
+\]
+Consequently $h$ kills every integral cycle. If a word in the
+derived group maps to $1$ in $P$, its central vector is $ha$ in
+$D$ for some integral $a$. Indeed lift the residue row combination
+and divide the remaining coordinates by $h$. We have
+$h\partial a=0$ in $\ZZ^X$, whence $\partial a=0$ and $ha=0$
+already in $D$. This proves injectivity on the derived group,
+and surjectivity onto $P'$ follows from generation. Notice the
+order of the operations. We first take integral cycles, then
+reduce into the finite table. Taking all cycles after reducing the
+boundary modulo $h$ could enlarge the kernel.
+
+For perfect $X$ the image of $U$ is $X$, so $P$ is the product
+of $U$ and a central subgroup. Hence $U=P'=U'$. Given a central
+surjection $Y\to X$, choose lifts of the letters. Their evaluation
+kills the commutators with $R$. Keep a word of zero exponent vector
+for each element of $U$ while generating the derived subgroup.
+By the injection just proved, evaluating these words in $Y$ is
+well defined and respects multiplication. Two such maps over $X$
+differ by a homomorphism from $U$ into a central abelian kernel,
+so are equal. For the image $V$ we have $Y=V\ker(Y\to X)$
+with central second factor. Thus $Y'=V'\le V$, giving $V=Y$
+if $Y$ is perfect. Relabelling
+the symbols transports every construction, with inverse given by
+the inverse relabelling.
+
+Finally if $U\to Y$ has nontrivial kernel, take a subgroup of prime
+index in this central kernel, for example a maximal proper
+subgroup. Its quotient in $U$ is a perfect central extension of
+$Y$ of the indicated size by a group of prime order. A splitting
+would give an abelian direct factor. This proves the criterion.
+All uses of integral equality above are computations on supplied
+derivations or the explicit combinations obtained by lifting and
+summing the rows. In particular the proof need not decide membership
+in an arbitrary infinite normal subgroup.
+\end{proof}
+
+For centreless perfect $X$ the centre of $U$ is the multiplier.
+If its $2$-part has order two, its odd part is the unique subgroup
+of index two. Thus any two perfect double covers are isomorphic
+over the given base, and their isomorphism is unique over that base.
+This is the comparison needed at
+\ax{RankThree/PerfectCover/HopfCentralCovers}{the double cover
+argument}. For nonperfect $X$ the image of $U$ is $X'$, as is
+also required in using the formula before perfectness has been
+established.
+
+\subsection{Compatibility with the prescribed quotient}
+
+Write $u_X:U_X\to X$ for the map of Theorem~\ref{hopf}. For any
+central surjection $p:E\to X$ evaluation on lifts gives a map
+$\lambda_p:U_X\to E$, independently of all choices, since the
+exponent sums are zero. Even without perfectness,
+\[
+ p\lambda_p=u_X,\qquad \lambda_p(U_X)=E',\qquad
+ \lambda_p(\ker u_X)=E'\cap\ker p.
+\]
+Indeed a commutator of lifts depends only on their images. In
+particular this compares the actual kernels in the integral and
+word descriptions of the multiplier
+(\suppfile{09}{Cohomology}{\S 4} and
+\suppfile{12}{Universal}{\S\S 1--3}).
+We give two applications where the choice of base matters.
+
+First suppose $\Gamma\to\mathrm{Sp}_4(2)\simeq S_6$ is a stem
+extension, with central kernel $Z\le\Gamma'$. Put $E$ equal to
+the inverse image of $A_6$. Then $E=E'Z$ by perfectness of $A_6$,
+so $\Gamma/E'$ is generated by the central image of $Z$ and one
+lift of a transposition. It is abelian. Thus $Z\le E'$ and $E$ is
+perfect. For double covers it is over $A_6$ that one compares the
+lifts of products of two disjoint transpositions. The multiplier of
+$A_6$ has order six. The preceding uniqueness argument applies to
+these restrictions, which suffices for the calculation in
+\suppfile{12}{Universal}{\S 7}.
+
+Next take $R={}^2E_6(q)$, $q=2^a$, $a\ge1$, $3\mid q+1$. In
+\ax{LocalAnalysis/StandardType/GGTablePThreeTableZHopf}
+{the comparison with the minuscule model} let $p:P\to R$ be its
+specified perfect central cover with kernel of order three. Put
+$H=U_R$, write $\nu:H\to H/Z(H)$ for the quotient and
+$u_R=\theta_0\nu$. For a prescribed isomorphism
+$\theta:H/Z(H)\to R$ lift $\delta=\theta\theta_0^{-1}$ by
+relabelling. Then $\kappa=\lambda_p U_\delta$ is onto and
+\[
+              p\kappa=\delta u_R=\theta\nu .
+\]
+Its kernel has index three in $Z(H)$. By the multiplier rows this
+is the $2$-part, trivial except at $q=2$, where it is $C_2^2$
+(\suppfile{12}{Universal}{\S 8}). In particular it is characteristic.
+
+\subsection{Finite completions of amalgams}
+
+The passage to a finite quotient of a tree presents a different
+problem. The quotient must preserve both vertex groups and avoid
+every short circuit. The following argument replaces residual
+finiteness at
+\ax{Quasithin/Background/F3FiniteCompletion}{lines 972--1012}.
+
+\begin{lemma}\label{large-girth}
+Let $A,B$ be finite groups with specified common subgroup $C$,
+and let $Y_0$ be a finite completion with injective vertex maps.
+For $m\ge0$ put
+\[
+ L=m+2,\quad d=\operatorname{lcm}([A:C],[B:C]),\quad
+ N=|C|\left(d-1+\sum_{j=0}^{L}(|A|+|B|)^j\right).
+\]
+There is a finite group $Y$ of order at most $|Y_0|N!$
+generated by embedded copies of $A$ and $B$ agreeing on $C$,
+with a homomorphism to $Y_0$ inducing both prescribed maps. The two
+images intersect in the image of $C$, and the bipartite coset
+graph of $Y$ has no cycle of length at most $m$.
+\end{lemma}
+
+\begin{proof}
+Choose representatives for $aC$ and $bC$, using $1$ for $C$.
+A normal form consists of alternating nonidentity representatives
+and a final element of $C$. Right multiplication by an element of
+one factor combines the final element and, if of that type, the
+last representative with the new letter. Decompose the product in
+that factor, dropping a trivial representative. For two multipliers
+in the same factor this is just multiplication there on the final
+block, allowing the representative $1$ in that block. Hence these
+updates are right actions, free by cancellation in the block, and
+they agree on $C$.
+
+Take the forms with at most $L$ representatives. They are a union
+of regular $C$-orbits. Add fewer than $d$ regular $C$-orbits to
+make their total number divisible by $d$. Call the set $P$.
+For $A$, keep every full orbit which meets the ball of radius
+$L-1$. Each lies in $P$ and consists of $[A:C]$ regular $C$-orbits.
+Group the unused $C$-orbits into batches of that size. Identify
+each batch with $A$ as a right $C$-set, then transport the right
+regular action. Do this independently for $B$. This gives two
+actions on $P$ extending the same $C$-action.
+
+In right action convention take the subgroup of
+$Y_0\times\operatorname{Sym}(P)$ generated by the two diagonal
+images. It has the required order bound and projection. Starting
+at the empty form, a word of at most $L$ factor letters acts
+exactly by the updates above, by induction on its prefixes.
+Length two already proves the claimed intersection. The edges are
+therefore the translates of $C$. Translate the first edge of a
+circuit of length $r\le m$ to $C$. Successive changes of edge
+multiply on the right by elements of alternating factors outside
+$C$. Returning to the first edge gives a product in $C$. Appending
+its inverse yields a relation of length $r+1\le L$ whose normal
+form has $r$ representatives, a contradiction.
+\end{proof}
+
+For subgroups $A,B\le X$ take $C=A\cap B$,
+$Y_0=\gen{A,B}$ and compose the projection with inclusion in $X$.
+For the additional conditions of
+\ax{Quasithin/Recognition/Stroth/WeissFQ}{the finite quotient argument},
+assume the corresponding tree conditions at $n\ge1$. The map
+from the coset tree is bijective on each neighbour list and
+identifies the vertex stabilizers. For the Moufang condition lift a
+nonbacktracking path and two allowed continuations. Project the
+witness fixing the neighbours of every interior vertex pointwise.
+For freeness take an element fixing the path and all neighbours
+of its first two vertices pointwise. Lift it into the stabilizer
+of the first lifted vertex. Injectivity on neighbour lists forces
+the lift to fix the path and those stars pointwise. Tree freeness
+now gives the identity. All lifts are finite words. The two uses have
+$(n,m)=(8,18),(4,10)$, with $n$ the path parameter
+(\suppfile{16}{Words}{\S 2} and \suppfile{20}{Trees}{\S\S 1--2}).
+
+\division{Methods used in the classification}
+
+\input{T01/section}
+\input{T03/section}
+\input{T04/section}
+\input{T05/section}
+\input{T02/section}
+\input{T24/section}
+
+\division{Comparison of the models}
+
+\input{T29/section}
+\input{T30/section}
+
+\division{Groups of component type}
+
+\input{T06/section}
+\input{T07/section}
+\input{T08/section}
+\input{T09/section}
+\input{T10/section}
+\input{T11/section}
+\input{T12/section}
+\input{T13/section}
+\input{T14/section}
+\input{T15/section}
+\input{T16/section}
+
+\division{The quasithin case}
+
+\input{T17/section}
+\input{T18/section}
+\input{T19/section}
+\input{T20/section}
+
+\division{Local rank three at odd primes}
+
+\input{T21/section}
+\input{T22/section}
+\input{T23/section}
+
+\division{Higher local rank at odd primes}
+
+\input{T25/section}
+\input{T26/section}
+\input{T27/section}
+\input{T28/section}
+
+\section{Conclusion}\label{conclusion}
+
+We put the four deductions together. We use the ordinary finite
+group proofs cited above, including the specified fixed calculations.
+All appeals to classification of smaller groups refer to the same
+induction.
+
+\begin{theorem}[Transfer of the classification]\label{classification}
+The foregoing argument gives, in $\IS$, an accepting triple for
+every finite simple multiplication table, in the sense of
+\eqref{exhaustion}.
+\end{theorem}
+
+\begin{proof}
+For each of the twenty-six presentations take the fixed table
+of Proposition~\ref{s29:models} with one passing certificate.
+Use the full mask with these tables and certificates for the
+parameter $b$ of Proposition~\ref{global}. The two directions
+proved there apply to this particular choice. In particular
+any use of Corollary~\ref{closed} can employ a fixed numeral
+for $b$ before varying the input.
+Run the list induction of Corollary~\ref{all}. At a simple group $G$ of order
+$N$ use the initial cases of Theorem~\ref{split}. For each
+nonabelian simple section of a proper subgroup the prefix supplies
+a certificate, which Proposition~\ref{s30:comparison} converts
+to a model when required. Keep both descriptions with their
+isomorphisms. In the remaining cases $G\in\HH$.
+
+For component type apply Theorem~\ref{s06:component}. Otherwise
+we have \eqref{chartwo}. If $e(G)\le2$, apply
+Proposition~\ref{s17:row} with that condition on every $2$-local.
+If $e(G)=3$, Theorem~\ref{s21:rankthree} applies.
+For $e(G)\ge4$ use Theorem~\ref{s25:large}. In its first case
+Proposition~\ref{s26:local} gives the answer. In the second apply
+Proposition~\ref{s27:binary} at the same maximal local.
+In the third apply Theorem~\ref{s28:standard} with both markings
+on the supplied tuple. These exhaust the alternatives.
+
+Where a contradiction was obtained under $\neg\CF(G)$, the
+resulting proof of $\CF(G)$ is available at the present position
+in the induction. Use $W(b,G)$ from Proposition~\ref{global}
+for the actual row. This extends the verified prefix and proves
+the assertion also on the original labels.
+\end{proof}
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus 0.5pt minus 0.5pt}
+\bibitem{AX} AxiomMath,
+\emph{Classification of finite simple groups},
+\href{https://github.com/AxiomMath/CFSG/tree/a41915e0ff87cecea74bdae2913db9b498a39c90}
+{revision \texttt{a41915e}}.
+\bibitem{TC} Tau Ceti Project,
+\emph{Classification and catalogue of finite simple groups},
+\href{https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/GroupTheory/SpecificGroups/CFSG}
+{revision \texttt{8da081f}}.
+\input{T07/edition-bib}
+\input{T16/edition-bib}
+\bibitem{Griess} R.\,L.~Griess, Jr.,
+\href{https://doi.org/10.1007/BF01389186}{\emph{The Friendly Giant}},
+Invent.\ Math.\ \textbf{69} (1982), 1--102.
+\bibitem{Ivanov} A.\,A.~Ivanov,
+\href{https://doi.org/10.1006/jabr.1999.7882}{\emph{$Y$-groups via transitive extension}},
+J.~Algebra \textbf{218} (1999), 412--435.
+\bibitem{Milne} J.\,S.~Milne,
+\href{https://www.jmilne.org/math/Books/iAG2017.pdf}{\emph{Algebraic Groups}},
+Cambridge University Press, 2017.
+\bibitem{Departures} AxiomMath,
+\href{https://cfsg.axiommath.ai/CFSG_errata.pdf}{\emph{Selected Departures from Published Arguments}},
+28 October 2026.
+\bibitem{II} Peano Proofs,
+\emph{Finite replacements in the Axiom proof of the classification
+of finite simple groups}, version 2.0.0, 2026.
+\bibitem{I} Peano Proofs,
+\emph{Finite groups of odd order in arithmetic},
+version 1.0.0, 2026.
+\bibitem{E} Peano Proofs,
+\emph{Strong embedding and involution centralizers},
+version 1.0.0, 2026.
+\bibitem{III} Peano Proofs,
+\emph{Simple groups of $2$-rank two}, version 1.0.0, 2026.
+\bibitem{IV} Peano Proofs,
+\emph{Wreathed and semidihedral groups}, version 1.0.0, 2026.
+\bibitem{D} Peano Proofs,
+\emph{Double covers in involution centralizers}, version 1.0.0, 2026.
+\bibitem{VI} Peano Proofs,
+\emph{Abelian Sylow $2$-subgroups}, research manuscript, 2026.
+\bibitem{Local} Peano Proofs,
+\emph{Solvable local actions in quasithin groups},
+research manuscript, 2026.
+\bibitem{Binary} Peano Proofs,
+\emph{Recognition of finite simple groups from a binary $2$-local},
+research manuscript, 2026.
+\end{thebibliography}
+\end{document}

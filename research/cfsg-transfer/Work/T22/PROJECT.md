@@ -1,0 +1,7 @@
+# T22. Strong odd embedding at local rank three
+
+The inputs are the finite group table of order $n$ and the [B7 hypotheses](../../B7/B7.md) §§1,4, as specialized in the [plan](../../PLAN-30.md). Thus $G$ is nonabelian simple, $K_C(G)$ holds for nonabelian simple sections $U/V$ with $U<G$, $r_2(G)\ge3$, $e(G)=3$, each full $2$-local has characteristic two, the involution graph is connected, and $G$ has no strongly $2$-embedded subgroup. Fix $p\in S_*$ exactly as selected there. Assume a strongly $p$-embedded maximal $2$-local $H$ such that every $2$-local $X$ with $r_p(X\cap H)\ge2$ is contained in $H$. Strong embedding gives $P\in\operatorname{Syl}_p(G)$ in $H$, whence $r_p(P)=3$.
+
+The target for T21 and T24 is a contradiction for $p\ge5$, or for $p=3$ when $D=H/O_{3'}(H)$ has nonabelian Sylow $2$-subgroups. T23 handles abelian Sylow image at three. No rank-four input is allowed. Any surviving model needs a specified indexed witness or separate recognition hypothesis. The arguments must transfer uniformly to $I\Sigma_1$ with finite encodings and explicit bounds. Start with [Primitive](../../HighRank/three/Primitive.md), [Twice](../../HighRank/three/Twice.md) and the full domain of [IV §22](../../FinalRank/22-catalogue.tex).
+
+This is mathematical working material in Work/T22 on the PLAN-30 baseline a353e318d13a88a08780c78c7e65853d8389bec6. The intended artifacts are the proof notes and a README giving sources, tests, status and dependencies. Publication and release assembly belong to the project lead.

@@ -1,0 +1,151 @@
+\subsection{Lifting local logarithmic derivatives}
+\label{v:br:projection-section}
+
+We will need to project a tangent space to a smaller function field.
+A local lift must keep track of the same residue multiplier on an entire
+list of functions. We give the construction also for an extension of
+positive transcendence degree. It uses the algebraic comparison of
+Lemma~\ref{v:ed:critical}. For related elimination with local orders see
+\cite[project~06, \texttt{JacobianHeightDescent},
+\texttt{ArithmeticCondition.lean}]{LAC}.
+
+Write $\Q_M,\Q_N$ for the two rational fields. Consider a finitely
+generated field $E/\Q_M$ in $M$ with generic rational evaluation
+$z$ in $N$. Use $\mathcal T_E$ for the evaluated tangent space.
+Concretely, a basis of the differentials over $\Q_M$ is given by
+the differentials of a transcendence basis. Evaluate the matrix of
+each needed list of differentials at $z$ and take tangent coordinates
+in the dual basis over $\Q_N$. Thus $D\log f$ denotes the value
+of $d\log f$ on such a vector $D$. We suppress $z$ in absolute
+values and orders. For a list $f$ of nonzero elements of $E$ put
+\begin{align}
+ B_\infty(E,f)&=\{D\in\mathcal T_E:
+                  |D\log f_i|_\infty\le1\ \text{for all }i\},\notag\\
+ B_p(E,f;\lambda)&=\left\{D\in\mathcal T_E:
+   \left|D\log f_i-\frac{\lambda}{p}\ord_p f_i\right|_p\le1\
+          \text{for all }i\right\},\qquad \lambda\in\Z^N,\label{v:br:euler}\\
+ B_p(E,f)&=\bigcup_{\lambda\bmod p} B_p(E,f;\lambda).\notag
+\end{align}
+We work with rational vectors in these sets. The finite-place
+coefficient ring is the localization of $\Z^N$ at $p$.
+The list need not span the differentials in the next lemma.
+
+\begin{lemma}[Local projection]\label{v:br:projection}
+Let $E_0\subset E$ be finitely generated over $\Q_M$, with the fields,
+inclusion and list $f$ given in $M$. There are a list $b$ of nonzero
+elements of $E_0$, an integer $P$ and an integer $C\ge1$, all in $M$,
+with the following properties for restriction
+$\rho:\mathcal T_E\longrightarrow\mathcal T_{E_0}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $p>P$ and any $\lambda$,
+\[
+       B_p(E_0,b;\lambda)\subset \rho B_p(E,f;\lambda).
+\]
+\item At infinity, $B_\infty(E_0,b)\subset C\,\rho B_\infty(E,f)$.
+At a prime $p\le P$, each $D_0\in B_p(E_0,b)$ lifts to a
+$D$ with $|D\log f_i|_p\le C$ for every $i$.
+\end{enumerate}
+If $E_0=\Q_M$, we may increase $P$ so that $B_p(E,f;1)$ is
+nonempty for every $p>P$.
+\end{lemma}
+
+\begin{proof}
+Choose a relative transcendence basis $t_1,\ldots,t_s$, and set
+$L_i=E_0(t_1,\ldots,t_i)$. In particular $E/L_s$ is finite.
+Lemma~\ref{v:ed:critical} first gives a list in $L_s^\times$
+for the elements of $f$. We specify the lists in $L_{i-1}^\times$
+successively, working down from $i=s$ to $1$.
+
+Write $U=t_i$ and $L=L_{i-1}$. Each entry of the list in $L(U)$
+is a product
+\begin{equation}\label{v:br:factor}
+                     a\prod_{\alpha}(U-\alpha)^{m_\alpha}
+\end{equation}
+with $a\in L^\times$, integers $m_\alpha$ and roots in one finite
+extension of $L$. Take the union of the roots, without repetition.
+Apply Lemma~\ref{v:ed:critical} over $L$ to all nonzero differences
+of two roots. For our next list take the resulting tests together
+with the $a$'s. The final list in $E_0$ is $b$.
+
+All these choices precede evaluation. Work in one finite extension
+of $E$ containing the splitting and comparison data. Adjoining
+roots successively gives a bound in $M$ on the degree of a number
+field over $\Q_N$ in which the diagram can be evaluated. Indeed at
+each step the polynomial for the new root has degree bounded by
+the degree of that step. Every required nonzero denominator remains
+nonzero. One can record its multiplicative inverse in the diagram.
+Use $P\ge2$ larger than the degree bound and all the thresholds of
+Lemma~\ref{v:ed:critical}. Choose an extension of the place to
+this number field. Its order divided by the absolute ramification
+index is denoted by $v$ at a finite place, its maximal ideal by
+$\mathfrak m$.
+
+Consider first $p>P$. On the base start with $D^*=pD_0$. On every
+member $a$ of the base list, $D^*\log a$ is integral and
+\begin{equation}\label{v:br:residual}
+               D^*\log a\equiv\lambda v(a)\pmod{\mathfrak m}.
+\end{equation}
+The normalized orders have denominators prime to $p$. The two
+assertions pass to the elements of an algebraic comparison whenever
+they hold on its tests, by the simultaneous differential and order
+identities in Lemma~\ref{v:ed:critical}. In particular at a step
+$L\subset L(U)$ they hold on the nonzero differences of roots.
+
+Choose a root $\alpha_0$ nearest to the given value of $U$ among
+the union of roots. If the union is empty set $D^* U=0$. Otherwise
+prescribe
+\[
+    D^*U=D^*\alpha_0+\lambda v(U-\alpha_0)(U-\alpha_0).
+\]
+The value on $\alpha_0$ is obtained by algebraic extension of the
+derivation. There is no constraint on $D^*U$ because $U$ is a free
+coordinate over $L$. For each other root write
+$U-\alpha=(U-\alpha_0)+(\alpha_0-\alpha)$. Both summands, divided
+by the left side, are integral by the nearest-root choice. Each
+ratio with nonzero residue corresponds to a summand of the same
+order as the left side. Hence the weighted addition formula for
+$D^*\log$ preserves integrality and~\eqref{v:br:residual}. Products
+and integer powers preserve them as well. This gives the assertions
+for~\eqref{v:br:factor} and so for the entire next list.
+After all the transcendental steps, algebraic comparison gives
+the assertions for $f$.
+
+At infinity, or $p\le P$, start instead with $D_0$. Its logarithmic
+values on $b$ are bounded by $1$ at infinity and by $p$ at $p$.
+Use $D U=D\alpha_0$ at each step with roots. In the addition formula
+only the term from $\alpha_0-\alpha$ survives, with multiplier bounded
+by two at infinity and one at a finite place. At a step without roots
+use $D U=0$. Product~\eqref{v:br:factor} costs at most
+$1+\sum_\alpha |m_\alpha|$ in a bound by the maximum, and every
+algebraic comparison has an $M$-bound by Lemma~\ref{v:ed:critical}
+and the number of terms. Products of these bounds over all steps
+give an integer in $M$.
+
+It remains to descend the chosen lift to rational tangent coordinates.
+With the base coordinates fixed, the expressions to be bounded have
+the form $A y+b'$ with entries of $A,b'$ in $\Q_N$. Here $y$ consists
+of the free coordinates of the lift, and for $p>P$ we use
+$D^*\log f_i-\lambda\ord_p f_i$ with the strict bound $<1$.
+Take a maximal-rank square minor of $A$ of largest local absolute
+value. Prescribe zero for the corresponding rows of $A y+b'$,
+using only the selected columns to solve for $y$ and setting the
+remaining coordinates to zero. Every other row of $A$ is a linear
+combination of the selected rows with coefficients of absolute
+value at most one by Cramer's rule. Thus the new residual in such a
+row is the old residual minus the same combination of the selected
+old residuals. This includes rank zero with the empty combination.
+The bound is preserved at finite places and increases by at most
+$1+\rk A$ at infinity. At $p>P$ strict smallness in $\Q_N$ means
+divisibility by $p$ in the localization. Dividing $D^*$ by $p$ now
+gives precisely~\eqref{v:br:euler}. Enlarge $C$ for the other places.
+
+These inductions use two finite tables. In $M$ one records all the
+lists, algebraic identities, derivatives in the chosen coordinates
+and bounds. In $N$ one evaluates the tables and verifies the choices
+and inequalities by induction on the stored steps. In particular a
+nonstandard $s$ does not call for an external iteration of field
+extensions. When $E_0=\Q_M$, all members of $b$ have order zero
+outside the primes dividing their $M$-numerators and denominators.
+Increasing $P$ beyond those primes makes $D_0=0$ admissible with
+$\lambda=1$.
+\end{proof}

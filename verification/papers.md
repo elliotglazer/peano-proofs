@@ -1,13 +1,30 @@
 # Mathematical papers
 
-**Public edition · R44, R43 and PG156.** [By proof system](../STRENGTH.md) · [Current claims and their limits](guide.md) · [Research guide](../RESEARCH.md) · [Public evidence](public/evidence.json)
+**Public edition · IΣ₁, R44, R43 and PG156.** [By proof system](../STRENGTH.md) · [Current claims and their limits](guide.md) · [Research guide](../RESEARCH.md) · [Public evidence](public/evidence.json)
 
-The 86 current papers have 4,122 pages, including the 143-page prime-gap paper. Three earlier editions retained for comparison bring the total to 89 pairs and 4,451 pages. The [36-page unit-distance paper](exponential.md) extends the two earlier planar editions. One [density paper](density.md) replaces five article entries. The [original bound paper](../research/history/editions/regressive.pdf) was issued on a separate tag. Its result is included in Theorem 86.1.
+The 103 current papers have 5,639 pages, including the 143-page prime-gap paper. Four earlier editions retained for comparison bring the total to 107 pairs and 6,014 pages. See the [new papers on Σ₁ induction](public/transfer/README.md). The [36-page unit-distance paper](exponential.md) extends the two earlier planar editions. One [density paper](density.md) replaces five article entries. The [original bound paper](../research/history/editions/regressive.pdf) was issued on a separate tag. Its result is included in Theorem 86.1.
 
 ## Articles
 
 | Paper | Source | Pages | Scope and proof locations |
 | --- | --- | ---: | --- |
+| [The classification of finite simple groups with $\Sigma_1$ induction](../releases/cfsg-transfer-v1.0.0/transfer.pdf) | [TeX](../releases/cfsg-transfer-v1.0.0/transfer.tex) | 174 | [CFSG](../research/cfsg-transfer/Work/Transfer/EDITION.md), Thm 36.1 |
+| [Graph isomorphism with $\Sigma_1$ induction](../releases/graph-isomorphism-v1.0.0/graph.pdf) | [TeX](../releases/graph-isomorphism-v1.0.0/graph.tex) | 47 | [G1–G5](../research/graph-isomorphism/EDITION.md), Thm 1.1 |
+| [Bistellar moves on three-dimensional homotopy spheres with $\Sigma_1$ induction](../releases/pl-three-isigma1-v1.0.0/pl-three.pdf) | [TeX](../releases/pl-three-isigma1-v1.0.0/pl-three.tex) | 93 | [B:transfer](../research/isigma-transfers/pl/three-EDITION.md), Thm 14.2 |
+| [A four-dimensional obstruction to bistellar equivalence with $\Sigma_1$ induction](../releases/pl-four-isigma1-v1.0.0/pl-four.pdf) | [TeX](../releases/pl-four-isigma1-v1.0.0/pl-four.tex) | 86 | [C:negative](../research/isigma-transfers/pl/four-EDITION.md), Thm 5.3, Cor 7.1 |
+| [Bistellar moves and handle cancellation with $\Sigma_1$ induction](../releases/pl-high-isigma1-v1.0.0/pl-high.pdf) | [TeX](../releases/pl-high-isigma1-v1.0.0/pl-high.tex) | 66 | [H:high, E:conclusion](../research/isigma-transfers/pl/high-EDITION.md), Thms 5.2 and 11.3 |
+| [Fermat's Last Theorem with $\Sigma_1$ induction](../releases/flt-isigma1-v1.0.0/flt.pdf) | [TeX](../releases/flt-isigma1-v1.0.0/flt.tex) | 32 | [F-T1–F-T3](../research/isigma-transfers/flt/EDITION.md), Thms 1.1 and 1.2, Prop 3.1 |
+| [Algebraic independence of the odd zeta values and $\pi$ with $\Sigma_1$ induction](../releases/odd-zeta-isigma1-v1.0.0/odd-zeta.pdf) | [TeX](../releases/odd-zeta-isigma1-v1.0.0/odd-zeta.tex) | 23 | [Z-M, Z-T](../research/isigma-transfers/odd-zeta/EDITION.md), Thms 1.1 and 1.2 |
+| [Gaps of at most 156 between primes with $\Sigma_1$ induction](../releases/gaps156-isigma1-v1.0.0/prime-gaps.pdf) | [TeX](../releases/gaps156-isigma1-v1.0.0/prime-gaps.tex) | 72 | [G1, G2](../research/isigma-transfers/prime-gaps/EDITION.md), Thm 1.1 |
+| [The truncated Vojta inequality with $\Sigma_1$ induction](../releases/vojta-isigma1-v1.0.0/vojta.pdf) | [TeX](../releases/vojta-isigma1-v1.0.0/vojta.tex) | 63 | [VE1](../research/isigma-transfers/vojta/EDITION.md), Thm 1.1 |
+| [Bistellar moves and integral certificates in dimensions zero, one and two](../releases/pl-low-isigma1-v1.0.0/pl-low.pdf) | [TeX](../releases/pl-low-isigma1-v1.0.0/pl-low.tex) | 7 | [L](../research/isigma-transfers/pl/low-EDITION.md), Thm 1.1 |
+| [Double covers in involution centralizers](../releases/double-covers-v1.0.0/double-covers.pdf) | [TeX](../releases/double-covers-v1.0.0/double-covers.tex) | 104 | [D1–D3](../research/cfsg-transfer/Double/CHECKS.md), Def 1.1, Thms 1.2 and 1.5, Cors 22.1 and 22.2 |
+| [Wreathed and semidihedral groups](../releases/low-rank-v1.0.0/low-rank.pdf) | [TeX](../releases/low-rank-v1.0.0/low-rank.tex) | 167 | [L1–L4](../research/cfsg-transfer/FinalRank/CHECKS.md), Ch 22, 22.1–22.5 |
+| [Simple groups of 2-rank two](../releases/rank-two-v1.0.0/rank-two.pdf) | [TeX](../releases/rank-two-v1.0.0/rank-two.tex) | 114 | [R1–R3](../research/cfsg-transfer/RankTwo/CHECKS.md), 2.13, 3.9, 8.10, 14.10 and 15.5–15.6 |
+| [Strong embedding and involution centralizers](../releases/embedding-v1.0.0/embedding.pdf) | [TeX](../releases/embedding-v1.0.0/embedding.tex) | 134 | [E1–E3](../research/cfsg-transfer/Embedding/CHECKS.md), 1.18–1.19, 12.1–12.6, 13.1 and 13.15–13.16 |
+| [Finite groups of odd order in arithmetic](../releases/odd-order-v1.0.0/odd-order.pdf) | [TeX](../releases/odd-order-v1.0.0/odd-order.tex) | 171 | [O1, O1a–O1b](../research/cfsg-transfer/OddOrder/CHECKS.md), Thm 11.1, Cors 11.2 and 11.3 |
+| [Finite replacements in the Axiom proof of the classification of finite simple groups](../releases/cfsg-v2.0.0/cfsg.pdf) | [TeX](../releases/cfsg-v2.0.0/cfsg.tex) | 78 | [V1–V10](../research/cfsg-mm0/CHECKS.md), §§6, 8–10 and 28–30 |
+| [The truncated Vojta inequality in Peano arithmetic](../releases/vojta-v1.0.0/vojta.pdf) | [TeX](../releases/vojta-v1.0.0/vojta.tex) | 86 | [VO-PA, VO-G](../research/vojta/CHECKS.md), Thm 1.1, Cor 7.10, §8.1, Cor 9.1 |
 | [Polynomial density Hales–Jewett in Peano arithmetic](../releases/v1.39.0/density.pdf) | [TeX](../releases/v1.39.0/density.tex) | 561 | [D43](density.md), Theorem 1.1, §§84–90 and Appendices A–I. |
 | [The prime gap bound 156 in Peano arithmetic](../releases/pg156-v1.0.0/prime-gaps-156-pa.pdf) | [TeX](../releases/pg156-v1.0.0/prime-gaps-156-pa.tex) | 143 | [PG156](../research/prime-gaps-156/CHECKS.md), Theorem 1.5. Corollary 1.4 is conditional. |
 | [A uniform recurrence bound for two quadratic shifts in finite abelian groups](../releases/v1.0.0/parity.pdf) | [TeX](../releases/v1.0.0/parity.tex) | 5 | [SZ-P, SZ-Q](sz.md), §§1–4. The explicit bound requires strict inequality in the density. |
@@ -97,10 +114,11 @@ The 86 current papers have 4,122 pages, including the 143-page prime-gap paper. 
 
 ## Earlier editions retained for comparison
 
-Use the [revised Schanuel proof](../releases/v1.28.0/schanuel.pdf) with the [correction record](maxwell.md) and the [unit-distance paper with exponential bounds](../releases/v1.40.0/double.pdf) for current statements. These three earlier pairs preserve the references in the original reviews.
+Use the [revised Schanuel proof](../releases/v1.28.0/schanuel.pdf) with the [correction record](maxwell.md) and the [unit-distance paper with exponential bounds](../releases/v1.40.0/double.pdf) for current statements. These four earlier pairs preserve the references in the original reviews.
 
 | Paper | Source | Pages | Scope and proof locations |
 | --- | --- | ---: | --- |
+| [Finite descriptions in the classification of finite simple groups](../releases/cfsg-audit-v1.0.0/cfsg.pdf) | [TeX](../releases/cfsg-audit-v1.0.0/cfsg.tex) | 46 | [C1–C7](../research/cfsg-isigma1/CHECKS.md), §§2, 11 and 21 |
 | [Finite six-chromatic unit-distance graphs in the plane](../releases/v1.21.0/double.pdf) | [TeX](../releases/v1.21.0/double.tex) | 22 | [DE-C1–C6](double.md), Theorem 1, Corollary 2, Propositions 3, 10 and 13, Lemmas 4–9 and 11–12, Corollaries 14–15, Proposition 16 and Corollary 17. |
 | [Finite six-chromatic unit-distance graphs in the plane, with Corollary 18](../releases/v1.28.0/double.pdf) | [TeX](../releases/v1.28.0/double.tex) | 23 | [HN-6](dimension.md) |
 | [Primitive Recursive Schanuel in Peano arithmetic](../releases/v1.23.0/schanuel.pdf) | [TeX](../releases/v1.23.0/schanuel.tex) | 284 | [PS-1–8](schanuel.md), Theorem 1.1, Corollary 1.2 and Proposition 20.1. The argument in §§2–21 is for one numerical PA sentence. |

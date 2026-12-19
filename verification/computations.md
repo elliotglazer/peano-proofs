@@ -4,6 +4,8 @@
 
 The [public replay](public/replay.md) specifies which inputs, mathematical checks, outputs and negative controls can be reproduced from this checkout. Its [manifest](public/evidence.json) binds the current edition. The native prime-gap computation and optional typesetting require their own tools.
 
+The [checks for the Σ₁ induction papers](public/transfer/checks.md) include eleven output comparisons, a reconstruction of three versions of the classification paper and comparisons with the source inventories. The same page describes the separate typesetting and source checks.
+
 ~~~sh
 python -E -B -X utf8 scripts/protocol_a.py --hashes
 python -E -B -X utf8 scripts/protocol_a.py

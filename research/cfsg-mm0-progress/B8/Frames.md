@@ -1,0 +1,54 @@
+# Generation from the split normalizer and a sextet
+
+Assume the surviving local data proved in [Parity](Parity.md) through [Split](Split.md). Write $\mathcal F=J^G$ and call its members frames. A point means a member of $\mathcal X=x^G$. Incidence means containment. In this note an edge of the point graph still means membership in the other point's 2-core. We will distinguish this relation from mere commutation.
+
+**Theorem.** Each point belongs to 135 frames, and each frame contains 759 points. There is a four-space $V\le J$ consisting of zero and 15 points with $N_G(V)/C_G(V)\simeq S_6$. Such a $V$ is shared by three frames, and an element $s\in C_G(V)$ of order three cycles them. For any one of these choices with $x\in V$, the ambient simple group satisfies
+$$
+                          G=\langle C_G(x),N_G(J)\rangle
+                           =\langle N_G(J),s\rangle .                     \tag{1}
+$$
+The subgroup $N_G(J)$ is the pinned split Mathieu normalizer of Split. This reduces the choice of extra generator but does not yet prove a presentation.
+
+## 1. Incidence and the first generation result
+
+A frame contains 759 points in one orbit of its normalizer by [FourSpace](FourSpace.md) and [Geometry](Geometry.md). Therefore all frames through $x$ are conjugate under $M_x=C_G(x)$. Indeed a conjugator taking one frame to the other can be followed by a member of the second normalizer returning the moved point to $x$. In the model of $V_x=Q_x/\langle x\rangle$ these frames correspond exactly to the 135 elementary choices of maximal totally singular four-space $W$. The assignments are inverse since a frame recovers the full inverse image $A$ of $W$ as its intersection with $Q_x$, and is $C_G(A)$.
+
+Every two distinct commuting points share a frame. For $y\in Q_x$ this follows by extending its singular vector to a four-space of the required family, or by transitivity of the even orthogonal group on nonzero singular vectors. For $y$ at distance two commuting with $x$, its image has a totally singular moved plane $P$ and its sign functional is zero, by Geometry §2. Every elementary choice of $W$ containing $P$ gives such a frame since $y$ centralizes the inverse image of $P^\perp$. There are three choices. Indeed the maximal singular planes of $P^\perp/P$ in its plus four-space are the graphs of the six isometries between two anisotropic summands. The parity kernel there has two orbits of size three. In the eight-space these are in opposite families, since changing one graph by a reflection in one plane is odd, and the full stabilizer of a maximal singular four-space is even. In the remaining commuting case Geometry §2 gives a maximal singular moved space $W$, zero functional and membership in $C_G(A)$. This centralizer must be elementary since the other case gives a nonzero square on each rank-four shear.
+
+For a fixed frame $J$ through $x$ put $H=\langle M_x,N_G(J)\rangle$. This subgroup preserves the component $\Delta$ of $x$ in the **commuting** graph on $\mathcal X$. The first generator subgroup fixes $x$ and the second moves it within the abelian group $J$. Every point commuting with $x$ is in its $H$-orbit by the preceding paragraph, since $H$ contains the normalizers of all frames through $x$. The same holds at every point in that orbit by conjugation. Thus $x^H=\Delta$, and $H$ is the entire stabilizer of $\Delta$ since it contains $M_x$. In particular $|\Delta|$ is odd since $M_x$ contains a Sylow 2-subgroup of $G$.
+
+If $H$ were proper, it would be strongly embedded by the argument of [Unitary §5](Unitary.md). For clarity, every involution of $\mathcal X$ stabilizing $\Delta$ fixes a point there by parity and so belongs to $\Delta$. If $R$ is a nontrivial Sylow 2-subgroup of $H\cap H^g$ with $g\notin H$, it fixes points in both components. Each fixed point normalizes $D=O_2(N_G(R))$. A Sylow 2-subgroup containing $D$ and that point has a central involution in $\mathcal X$, so its conjugates of the point lie in the same component. Hence $D\le H\cap H^g$, so $D=R$. Characteristic two gives $C_G(R)\le R$, forcing the fixed points into the intersection, contrary to the components being distinct. Strong embedding would make all involutions in $H$ conjugate in $G$ by the odd product argument of Unitary §5. But $J\le H$ contains $2047-759$ involutions outside $\mathcal X$. This proves $H=G$.
+
+## 2. The two intersections between different frames through a point
+
+For distinct frames $J,J'$ through $x$ the corresponding spaces $W,W'$ meet in dimension zero or two. To see the possibilities, fix $W$ and a totally singular dual $W^\vee$. The singular complements of $W$ are graphs of alternating matrices $W^\vee\to W$, giving 64 and forming one orbit of the alternating shears. They are in the same even-group family as $W$ since interchanging four dual pairs is even. A plane in $W$ lies in exactly two other members of its family as above. These intersections are exactly planes since distinct graphs in the same parity class in the corresponding plus four-space are disjoint. There are 35 planes, giving 70 members in a single orbit under the stabilizer of $W$. Indeed the stabilizer realizes $\mathrm{GL}(W)$ transitively on planes and the residual alternating shear in the quotient fixing the chosen maximal plane there interchanges the other two in its triple. In hyperbolic coordinates this last map adds the nonzero alternating two-by-two matrix to the two possible graphs of complements and lifts by adding the same block in the four-by-four matrix. These counts exhaust $1+64+70=135$ members.
+
+The quotient image of $J\cap J'$ lies in the intersection of the two alternating-shear spaces. The moved space of each common element lies in $W\cap W'$. Thus for disjoint spaces the intersection is $\langle x\rangle$. For a common plane $P$ there is only one possible nonidentity common shear, with moved plane $P$. Its eight zero-functional lifts all belong to both frames, and the intersection in $Q_x$ is the inverse image of $P$ of order eight. Thus $J\cap J'$ has order 16, all its nonzero vectors in $\mathcal X$. For any lift $y$ just described this intersection is exactly
+$$
+                         V=\langle x,y\rangle(Q_x\cap Q_y)
+$$
+as studied in FourSpace §1. Conversely $x,y$ in the commuting distance-two case determine that same four-space, contained in all three frames through $x,y$ and in no others.
+
+## 3. The six tetrads
+
+Fix one of the four-spaces $V\le J$ of §2. In the [Golay code description](Golay.md) of $J$, the two-core edges between class points correspond to disjoint octads. Indeed for the octad $I$ of $x$, a different class vector has constant restriction of its representative on $I$ exactly when it is annihilated by all pair sums internal to $I$. Those span $A^\perp$ by Golay §3, so this is equivalent to membership in $A$. The weight-eight representative then cannot contain all of $I$, hence is disjoint from it. Apply transitivity to the other points.
+
+Now $x,y$ in §2 have octads with intersection four. Their sum is a class point, and disjointness was excluded by the distance-two hypothesis. Writing $m$ for the intersection size, their difference has weight $16-2m$ equal to 8 or 16, proving the count. The two differences of the octads and their intersection are three disjoint four-sets. The three nonzero members of $Q_x\cap Q_y$ give octads disjoint from both original octads since they are common neighbors. Among themselves they intersect in four by the same argument, since each pair is at distance two with product in the class. The symmetric difference of any two of these three is the third, so their three pairwise intersections are disjoint four-sets. This gives a partition into six tetrads. The 15 nonzero elements of $V$ correspond exactly to all unions of two tetrads. Indeed in the space of subsets of the six parts modulo complementation the even subsets of the first triple and the even subsets of the last triple together generate the four-space of even subsets modulo complementation.
+
+There are 1,771 such four-spaces in a frame. For each $x$ in the frame the rank-two fibers in Geometry §4 give $35\cdot8=280$ choices of $y$. Each resulting four-space accounts for $15\cdot8$ ordered pairs, since each pair of tetrads meets eight other distinct pairs in one tetrad. These are precisely the commuting nonedges with product in the class. Thus the count is $759\cdot280/(15\cdot8)=1771$. They form one normalizer orbit. The group is transitive on $x$, and for fixed $x$ the 35 resulting four-spaces correspond to the 35 planes of $W$, with all eight lifts over a plane giving one four-space by §2. The induced $\mathrm{GL}(W)$ is transitive on these planes.
+
+## 4. The extra generator
+
+Fix $x,y,V$ as above, and write $D_V=N_G(V)$. It acts on the three frames through $V$. In the notation of FourSpace §§2–4 the quotient of $C_G(V)$ by its normal 2-core acts on the residual plus four-space $P^\perp/P$ as the subgroup $D$ of order 18. It contains both independent rotations of its two anisotropic planes. A rotation in one of the planes cycles the three graphs in either parity family, so $C_G(V)$ acts transitively on the three frames. One may realize such a cycle by an element of order three. Indeed the group mapping onto $D$ has 2-group kernel, so a Sylow 3-subgroup of the inverse image of the specified cyclic subgroup maps isomorphically onto it. Choose such an element $s$.
+
+By the two transitivity statements,
+$$
+         |D_V|=3\,|N_G(J)|/1771,\qquad
+         |D_V/C_G(V)|=\frac{3\cdot2^{11}\cdot244823040}
+                                  {1771\cdot 2^{16}\cdot18}=720 .
+$$
+The quotient acts faithfully on the pairs of six tetrads, preserving disjointness by the edge criterion. Such a permutation is induced by a permutation of the six labels. Indeed the maximal intersecting families of largest size are the five-element stars, since families not through one point have size at most three. Hence $D_V/C_G(V)\simeq S_6$.
+
+Finally the $M_x$-action on 135 frames is primitive by the subdegrees $1,70,64$ in §2. A group between a stabilizer and $M_x$ would give an orbit of the original point of size a sum of subdegrees including one, and dividing 135. The only possibilities are 1 and 135. Thus $s$ together with $N_G(J)\cap M_x$ generates $M_x$, since it moves $J$ to a different frame through $x$. This proves (1).
+
+The resulting order data and generation are local algebraic consequences. To certify tag 3, position 15 in v2 §3, one still needs an exact comparison with the [pinned eight-generator presentation](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/GroupTheory/SpecificGroups/CFSG/Sporadic/Conway/One.lean), including the direction from equalities of the table back to word derivations. Generation alone does not supply it.

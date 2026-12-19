@@ -1,0 +1,189 @@
+\section{The arithmetic of a finite record}\label{cf:arithmetic}
+\subsection{A trace convention}\label{cf:coding}
+
+All intervals $[n]$ start at 0 and end just before $n$. We use
+bounded quantifiers, with each bound independent of the variable
+it binds. A $\Sigma_1$ assertion here has a block of existential
+quantifiers followed by a bounded matrix. When a predicate with a
+primitive recursive test occurs in such a matrix, the expression
+is shorthand for a formula with an extra trace, as detailed below.
+
+Pair $x,y$ by $(x+y)^2+x$. For a fixed sum $s$ the values occupy
+$[s^2,s^2+s]$, disjoint for distinct sums. Both projections are
+bounded by the code. Use right nesting for tuples of specified
+length. For arbitrary lists one useful coding is
+\[
+  (\ell,b,c),\qquad
+  \beta(b,c,k)= b\bmod(1+(k+1)c)\quad(0\le k<\ell),\qquad c>0 .
+\]
+For a read with result $r$ and modulus $m=1+(k+1)c$, require
+\begin{equation}\label{cf:read}
+       r<m\quad\land\quad \exists q<b+1\ (b=qm+r).
+\end{equation}
+This is bounded even with $k$ and $c$ variable. Division is proved
+by successively increasing the dividend, resetting the remainder
+at $m$. Uniqueness follows by comparing two quotients.
+
+\begin{lemma}\label{cf:codes}
+In $\IS$ one may append to such lists, recode a given bounded
+array in this form, and verify each fixed primitive recursive
+algorithm by a bounded relation on its inputs, result and a
+supplied computation trace. Existence and uniqueness of the result
+are provable for each fixed algorithm.
+\end{lemma}
+\begin{proof}
+For length $\ell$ and a bound $D$ for the entries choose $c>D$
+positive and divisible by all $1,\ldots,\ell$. Existential induction
+on the endpoint works, multiplying by the next positive integer.
+The moduli $1+jc$ for $1\le j\le\ell$ are pairwise coprime. A common
+divisor is coprime to $c$, so divides the difference of the indices,
+hence divides $c$.
+
+For detail on the modular arithmetic, the least positive residue
+of a multiple of $a$ modulo $m$ (allow $m$ itself for zero) divides
+$m$ and $a$. Otherwise reducing $m$ or a residue of $a$ by that
+least residue gives a smaller positive residue of a multiple.
+Here multiples with coefficients below $m$ suffice, and negative
+coefficients may be reduced modulo $m$. Thus a number coprime to
+$m$ has an inverse modulo $m$ for $m>1$. This also proves cancellation
+of a coprime factor and closure of units under products.
+
+Keep $0\le b<W$ matching the first $k$ entries, where $W>0$ is
+a multiple of the used moduli and a unit at all unused ones.
+Start with $0,1$. For the next modulus $m$, choose $u<m$ so that
+$b+uW$ has the desired residue, then use $b+uW,Wm$. Existence
+of $b,W$ with the displayed finite properties is an existential
+invariant. For appending, the old reads and one new entry specify
+the new list and their maximum is bounded by the old code plus the
+new entry. The same proof recodes any bounded array supplied by
+bounded tests with unique entries under a common bound. No
+factorial or general sequence function is needed in these
+induction formulas.
+
+Now use primitive recursion from zero, successor and projections.
+For composition store the intermediate results and traces.
+For recursion to $k$, store a list of $k+1$ values with their
+initial and step traces. Verify every row by the earlier bounded
+formulas. For each fixed program this description expands finitely,
+by induction \emph{outside} arithmetic on its construction.
+Inside arithmetic, existential induction appends the rows.
+Two purported traces agree on their results by bounded induction
+on the rows with both traces supplied, using the already proved
+functionality of each subroutine. This proves the assertions.
+\end{proof}
+
+Coefficients, exponent vectors, finite matrices, masks and tuples
+are lists of numbers, using sign and magnitude for integers and
+positive denominators for rationals. An alternative internal list
+format prefixes each binary entry by its length in unary and a zero,
+with one initial sentinel bit. The two formats convert by bounded
+loops with primitive recursive intermediate bounds. For the return
+to remainder codes one may choose $c=(D+1)\ell!$ with $D$ at least
+the largest entry. Unless explicitly testing a well-formed field or
+table, use total operations with a fixed failure value on malformed
+codes, an invalid denominator or a failed division hypothesis.
+A failed validity test always rejects a certificate.
+
+For any fixed primitive recursive predicate both signs have
+existential definitions, by supplying the trace of its Boolean
+value. A finite Boolean computation, including bounded loops with
+primitive recursive tests and limits, can be treated as one such
+test. A list of unbounded positive witnesses is itself one witness.
+These conventions justify the frequent use of existential induction
+below. They give no universal primitive recursive evaluator for all
+primitive recursive programs.
+
+\subsection{Three uses of induction}
+If a universal invariant with a primitive recursive matrix fails
+at $n$, its failure has an existential witness. Propagate failure
+backwards, using existential induction for a failure at $n-i$,
+$i\le n$. This proves the corresponding induction rule for the
+universal invariant.
+
+Every inhabited existential predicate has a least index. Otherwise,
+starting at any witnessing $n$, existential induction gives a
+witness at some index at most $n-i$ at step $i\le n$, contradicting
+the absence of a least witness. In particular if the scores of
+codes admitting existential evidence are bounded by $B$, take
+the least attainable deficit from $B$. This gives a maximum
+without bounding the code which attains it. We will also use a
+fixed standard number of such minimizations in succession.
+
+Finally, suppose a finite list of questions has the form
+$\exists y\,R(i,y)$, $i<N$, with $R$ primitive recursive. Count
+the indices admitting witnesses $y\le s$, and maximize this count
+over $s$ by the preceding argument. At any attaining $s$ the answers
+are correct, since a later witness at a missing index would increase
+the count. One can therefore freeze the answers to finitely many
+such questions when both signs are needed in a finite calculation.
+This assertion supplies neither a uniform computable stage nor
+a rule for inducting on formulas of arbitrary complexity.
+
+\subsection{A bounded certificate of simplicity}\label{cf:input}
+An input has just three numbers $n,b,c$. Require $n>1$, $c>0$.
+Interpret the first $2n^2$ slots of the remainder code as two arrays.
+Write
+\[
+\begin{aligned}
+ T(x,y,z)&\ \Longleftrightarrow\ \beta(b,c,nx+y)=z,\\
+ R(a,h,r)&\ \Longleftrightarrow\ \beta(b,c,n^2+na+h)=r .
+\end{aligned}
+\]
+Use \eqref{cf:read} for each read. In the following list all
+displayed object variables other than $n,b,c$ range over $[n]$.
+The predicate $\In(n,b,c)$ conjoins the two initial requirements
+and the following clauses.
+\begin{align*}
+ &\forall x,y\ \exists z\ T(x,y,z),\\
+ &\forall x\ \bigl(T(0,x,x)\land T(x,0,x)
+            \land\exists u\,(T(x,u,0)\land T(u,x,0))\bigr),\\
+ &\forall x,y,z\ \exists u,v,w\
+       \bigl(T(x,y,u)\land T(y,z,v)\land T(u,z,w)\land T(x,v,w)\bigr),\\
+ &\forall a\ne0\ \bigl(R(a,0,0)\land
+       \forall h\ne0\ \exists x,d,g,y,r,s\ \bigl(
+         R(a,h,r)\land R(a,x,s)\land s<r\\[-2pt]
+ &\hspace{44mm}{}\land T(g,d,y)\land T(a,g,y)\land T(x,d,h)\bigr)\bigr).
+\end{align*}
+The row $a=0$ of the second array is unused. The single witness
+$y$ in the two products enforces $gd=ag$. In group notation
+use $1$ for the identity, represented by the label 0.
+
+\begin{theorem}\label{cf:inputthm}
+The predicate $\In$ is bounded. Every passing input gives a
+nontrivial simple group. Every nontrivial finite simple group
+table can, after putting the identity first, be equipped with
+passing data. The conversions on finite tables are primitive
+recursive and their correctness is provable in $\IS$.
+\end{theorem}
+\begin{proof}
+Uniqueness of the remainder makes the first three clauses precisely
+totality, the identity and inverse laws, and associativity. Suppose
+a normal subgroup contains $a\ne1$. For each $h\ne1$ the last clause
+provides a predecessor $x$ of smaller rank and
+$h=xd$ with $d=g^{-1}ag$. Thus induction on ranks below $n$ puts
+every $h$ in that subgroup. At rank zero there can be no nonidentity
+element. This proof tests membership in any supplied subgroup mask.
+
+Conversely fix $a\ne1$. Starting at the identity, allow right
+multiplication by a conjugate of $a$. All positive products,
+including the empty product, form a normal subgroup. They are
+closed under inverses since the powers of a single element repeat
+among its first $n+1$ powers, and cancellation gives a positive
+power equal to 1. Conjugation permutes the generators. Reachability
+can be calculated by $n$ passes, since a path with a repeated
+vertex can be shortened, and a simple path has length at most $n-1$.
+Equivalently the set of reached vertices stops growing within
+$n$ passes and is then closed under every allowed step. Simplicity
+makes this set the whole group. Use the first reaching times
+as ranks. A shortest path to $h\ne1$ supplies the required
+predecessor. This works independently for all $a\ne1$, by loops
+on $[n]$. Recode both arrays using Lemma~\ref{cf:codes}.
+\end{proof}
+
+A simple group with a wrong rank array is allowed to fail.
+The forward implication uses \emph{any} successful array.
+The converse uses existence of \emph{one}. This distinction will
+matter when the antecedent is universally quantified. The test
+\paper{proof/front.py}{written in MM0 constructors} has also been
+checked for syntactic boundedness. Section~\ref{cf:maskproof}
+verifies the rank argument for the forward implication in MM0.

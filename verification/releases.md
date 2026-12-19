@@ -10,6 +10,154 @@ Counts in earlier entries refer to their named editions. An unversioned article 
 
 [Scope](../PROJECT.md) · [Inventory](README.md) · [Assembly and findings](assembly.md) · [Evidence](computations.md) · [Labor](labor.md)
 
+## public-v1.41.0 · 19 December 2026 UTC
+
+[Ten papers with Σ₁ induction and eight source papers](public/transfer/README.md) · [Scope and evidence](public/README.md) · [Research register](public/transfer/notes.md) · [Earlier readings](public/transfer/versions.md).
+
+This edition adds 1,563 pages in 18 PDF and TeX pairs, including a 46-page earlier audit. The ten new papers occupy 663 pages. The entries below identify the author checks at their original dates. For the full classification transfer see Theorem 36.1 in the first entry. Open classification steps in earlier entries describe those proofs at the time.
+
+## cfsg-transfer-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/cfsg-transfer-v1.0.0/) · Protocol_A tracked author verification.** [The classification of finite simple groups with $\Sigma_1$ induction](../releases/cfsg-transfer-v1.0.0/transfer.pdf) · [TeX](../releases/cfsg-transfer-v1.0.0/transfer.tex) · 174 pages.
+
+Theorem 36.1 proves in $I\Sigma_1$ that every nontrivial finite simple multiplication table admits an isomorphism to an indexed model. For a sporadic presentation the certificate includes derivations of all right transitions by the generators and their inverses.
+
+[Production and scope](../releases/cfsg-transfer-v1.0.0/README.md) · [Application checks and findings](../research/cfsg-transfer/Work/Transfer/EDITION.md) · [Cumulative handoff](../research/cfsg-transfer/Work/Transfer/RESEARCH.md) · [Hashes](../releases/cfsg-transfer-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## graph-isomorphism-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/graph-isomorphism-v1.0.0/) · Protocol_A tracked author verification.** [Graph isomorphism with $\Sigma_1$ induction](../releases/graph-isomorphism-v1.0.0/graph.pdf) · [TeX](../releases/graph-isomorphism-v1.0.0/graph.tex) · 47 pages.
+
+Theorem 1.1 proves in $I\Sigma_1$ that a single deterministic multitape machine decides isomorphism of simple labelled graphs on $n$ vertices in $n^{O(\log n)}$ time. On success it returns an isomorphism and at most $n^4$ generators of the automorphism group of the first graph.
+
+[Production and scope](../releases/graph-isomorphism-v1.0.0/README.md) · [Application checks and findings](../research/graph-isomorphism/EDITION.md) · [Cumulative handoff](../research/graph-isomorphism/RESEARCH.md) · [Hashes](../releases/graph-isomorphism-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## pl-three-isigma1-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/pl-three-isigma1-v1.0.0/) · Protocol_A tracked author verification.** [Bistellar moves on three-dimensional homotopy spheres with $\Sigma_1$ induction](../releases/pl-three-isigma1-v1.0.0/pl-three.pdf) · [TeX](../releases/pl-three-isigma1-v1.0.0/pl-three.tex) · 93 pages.
+
+Theorem 14.2 gives a primitive recursive choice of a trace to the boundary of a four-simplex from a finite complex and its accepted link, loop and integral homology certificates. Its correctness for all inputs is provable in $I\Sigma_1$.
+
+[Production and scope](../releases/pl-three-isigma1-v1.0.0/README.md) · [Application checks and findings](../research/isigma-transfers/pl/three-EDITION.md) · [Cumulative handoff](../research/isigma-transfers/pl/three-RESEARCH.md) · [Hashes](../releases/pl-three-isigma1-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## pl-four-isigma1-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/pl-four-isigma1-v1.0.0/) · Protocol_A tracked author verification.** [A four-dimensional obstruction to bistellar equivalence with $\Sigma_1$ induction](../releases/pl-four-isigma1-v1.0.0/pl-four.pdf) · [TeX](../releases/pl-four-isigma1-v1.0.0/pl-four.tex) · 86 pages.
+
+Theorem 5.3 gives a certified combinatorial homotopy four-sphere for which $I\Sigma_1$ proves the failure of every proposed bistellar trace to the boundary of a five-simplex. Corollary 7.1 combines all four papers into one proof of $\forall d\,(P_d\leftrightarrow d\ne4)$, where $P_d$ is the assertion that every certified input admits such a trace in dimension $d$.
+
+[Production and scope](../releases/pl-four-isigma1-v1.0.0/README.md) · [Application checks and findings](../research/isigma-transfers/pl/four-EDITION.md) · [Cumulative handoff](../research/isigma-transfers/pl/four-RESEARCH.md) · [Hashes](../releases/pl-four-isigma1-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## pl-high-isigma1-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/pl-high-isigma1-v1.0.0/) · Protocol_A tracked author verification.** [Bistellar moves and handle cancellation with $\Sigma_1$ induction](../releases/pl-high-isigma1-v1.0.0/pl-high.pdf) · [TeX](../releases/pl-high-isigma1-v1.0.0/pl-high.tex) · 66 pages.
+
+Theorems 5.2 and 11.3 yield one proof in $I\Sigma_1$, uniform in $d\ge5$, that an accepted input admits a trace to the boundary of a $(d+1)$-simplex. The primitive recursive function takes $d$, the entire complex and its certificates.
+
+[Production and scope](../releases/pl-high-isigma1-v1.0.0/README.md) · [Application checks and findings](../research/isigma-transfers/pl/high-EDITION.md) · [Cumulative handoff](../research/isigma-transfers/pl/high-RESEARCH.md) · [Hashes](../releases/pl-high-isigma1-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## flt-isigma1-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/flt-isigma1-v1.0.0/) · Protocol_A tracked author verification.** [Fermat’s Last Theorem with $\Sigma_1$ induction](../releases/flt-isigma1-v1.0.0/flt.pdf) · [TeX](../releases/flt-isigma1-v1.0.0/flt.tex) · 32 pages.
+
+Theorem 1.1 gives a single $I\Sigma_1$ proof for all integer exponents $m\ge3$ and positive bases. Theorem 1.2 gives the uniform inequality $c^2\le\operatorname{rad}(abc)^3$ for coprime $a,b>0$ with $c=a+b>2^{2^{2^{2^{1094}}}}$.
+
+[Production and scope](../releases/flt-isigma1-v1.0.0/README.md) · [Application checks and findings](../research/isigma-transfers/flt/EDITION.md) · [Cumulative handoff](../research/isigma-transfers/flt/RESEARCH.md) · [Hashes](../releases/flt-isigma1-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## odd-zeta-isigma1-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/odd-zeta-isigma1-v1.0.0/) · Protocol_A tracked author verification.** [Odd zeta values and $\pi$ with $\Sigma_1$ induction](../releases/odd-zeta-isigma1-v1.0.0/odd-zeta.pdf) · [TeX](../releases/odd-zeta-isigma1-v1.0.0/odd-zeta.tex) · 23 pages.
+
+Theorem 1.1 proves the rational nonvanishing test in $I\Sigma_1$ for every $k\ge0$ and every nonzero integral polynomial, at $R=F_9(\max\{10F_2(6),H\})$ in the notation of §1. Its ordinary consequence is algebraic independence of $\pi,\zeta(3),\zeta(5),\ldots$ over $\mathbb Q$. Theorem 1.2 replaces the variable iteration by a fixed number of $F_8$ iterations, without computing that number.
+
+[Production and scope](../releases/odd-zeta-isigma1-v1.0.0/README.md) · [Application checks and findings](../research/isigma-transfers/odd-zeta/EDITION.md) · [Cumulative handoff](../research/isigma-transfers/odd-zeta/RESEARCH.md) · [Hashes](../releases/odd-zeta-isigma1-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## gaps156-isigma1-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/gaps156-isigma1-v1.0.0/) · Protocol_A tracked author verification.** [Gaps of at most 156 between primes with $\Sigma_1$ induction](../releases/gaps156-isigma1-v1.0.0/prime-gaps.pdf) · [TeX](../releases/gaps156-isigma1-v1.0.0/prime-gaps.tex) · 72 pages.
+
+Theorem 1.1 gives an $I\Sigma_1$ proof that for every sufficiently large integer $x$ there are consecutive primes $x<p<q<2x+156$ with $q-p\le156$. The complete-sum theorem and the implication to this eventual assertion use different conservation arguments.
+
+[Production and scope](../releases/gaps156-isigma1-v1.0.0/README.md) · [Application checks and findings](../research/isigma-transfers/prime-gaps/EDITION.md) · [Cumulative handoff](../research/isigma-transfers/prime-gaps/RESEARCH.md) · [Hashes](../releases/gaps156-isigma1-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## vojta-isigma1-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/vojta-isigma1-v1.0.0/) · Protocol_A tracked author verification.** [The truncated Vojta inequality with $\Sigma_1$ induction](../releases/vojta-isigma1-v1.0.0/vojta.pdf) · [TeX](../releases/vojta-isigma1-v1.0.0/vojta.tex) · 63 pages.
+
+Theorem 1.1 treats the presented varieties over number fields and the promises specified in the paper. A single algorithm produces a proper exceptional closed set and a constant. For every admitted point of bounded relative degree outside it, the theorem supplies one list of distinct contacts satisfying the height bound. The field, dimension and degree bound may all vary. In positive dimension the constant can be prescribed as an integer input.
+
+[Production and scope](../releases/vojta-isigma1-v1.0.0/README.md) · [Application checks and findings](../research/isigma-transfers/vojta/EDITION.md) · [Cumulative handoff](../research/isigma-transfers/vojta/RESEARCH.md) · [Hashes](../releases/vojta-isigma1-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+## pl-low-isigma1-v1.0.0 · 19 December 2026 UTC
+
+**[Edition](../releases/pl-low-isigma1-v1.0.0/) · Protocol_A tracked author verification.** [Bistellar moves and integral certificates in dimensions zero, one and two](../releases/pl-low-isigma1-v1.0.0/pl-low.pdf) · [TeX](../releases/pl-low-isigma1-v1.0.0/pl-low.tex) · 7 pages.
+
+Theorem 1.1 gives a common decision test and primitive recursive functions of $d,K$ that supply both witnesses in dimensions $d\le2$. In dimension two on $n$ vertices the bound is $(n-4)+(n-5)_+ +(n-11)_+$ exchanges, without new vertices. The bases and their inverses have entries in $\{-1,0,1\}$.
+
+[Production and scope](../releases/pl-low-isigma1-v1.0.0/README.md) · [Application checks and findings](../research/isigma-transfers/pl/low-EDITION.md) · [Cumulative handoff](../research/isigma-transfers/pl/low-RESEARCH.md) · [Hashes](../releases/pl-low-isigma1-v1.0.0/SHA256SUMS). Codex performed the mathematical author checks. The additional readings are internal. No independent or machine certification is claimed.
+
+**Research supplement of 19 December 2026.** [Handoff supplement 1](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/isigma-transfers/pl/Handoff-1/README.md) records a reconstruction of the earlier L.F3 fragment matching its recorded SHA-256 digest. It documents the corrected triangular-link case. The original L.F2 text is still missing. The tagged article and its verification are unchanged.
+
+## double-covers-v1.0.0 · 18 December 2026 UTC
+
+**Part V · [Edition](../releases/double-covers-v1.0.0/) · Protocol_A tracked author verification.** [Double covers in involution centralizers](../releases/double-covers-v1.0.0/double-covers.pdf) · [TeX](../releases/double-covers-v1.0.0/double-covers.tex) · 104 pages.
+
+[Theorem 1.5](../research/cfsg-transfer/Double/01-transfer.tex#L155) gives transfer through an actual bounded centralizer. [Theorem 1.2](../research/cfsg-transfer/Double/01-transfer.tex#L49) and [Chapter 22](../research/cfsg-transfer/Double/22-witnesses.tex) give the McLaughlin and Lyons identifications and indexed word witnesses under the normal double-cover and centralizer conditions. The four general higher-rank implications remain open. [Scope and author checks](../research/cfsg-transfer/Double/CHECKS.md) · [Findings](../research/cfsg-transfer/Double/REVIEW.md) · [Calculations](../research/cfsg-transfer/Double/COMPUTATIONS.md) · [Build](../research/cfsg-transfer/Double/BUILD.md) · [Digests](../research/cfsg-transfer/Double/SHA256SUMS) · [Cumulative handoff](../research/cfsg-transfer/Double/RESEARCH.md).
+
+Codex prepared the paper and performed the author checks for D1–D3, including the applications of Parts I–IV, the character calculations, the two uniqueness arguments and the direct counts on the signed presentations. The other readings were internal. There is no outside refereeing or machine verification. The full word derivations are specified by a terminating generator.
+
+## low-rank-v1.0.0 · 18 December 2026 UTC
+
+**B3, conclusion · [Edition](../releases/low-rank-v1.0.0/) · Protocol_A tracked author verification.** [Wreathed and semidihedral groups](../releases/low-rank-v1.0.0/low-rank.pdf) · [TeX](../releases/low-rank-v1.0.0/low-rank.tex) · 167 pages.
+
+[Chapter 22](../research/cfsg-transfer/FinalRank/22-catalogue.tex) gives recognition for the last two Sylow types, a word witness for the eleven-point model, the catalogue assertion through 2-rank two and a reduction of indexed exhaustiveness to four higher-rank implications. The implications remain open here. [Scope and author checks](../research/cfsg-transfer/FinalRank/CHECKS.md) · [Findings](../research/cfsg-transfer/FinalRank/REVIEW.md) · [Computation](../research/cfsg-transfer/FinalRank/mathieu/README.md) · [Reproduction](../research/cfsg-transfer/FinalRank/BUILD.md) · [Digests](../research/cfsg-transfer/FinalRank/SHA256SUMS) · [Cumulative handoff](../research/cfsg-transfer/FinalRank/RESEARCH.md).
+
+Codex prepared the paper and performed the author checks for L1–L4, including the uses of Parts I–III and the two replays of the integer coset history. The other readings were internal. No outside refereeing or formal verification is claimed. The large elementary word lists are given by a finite generator.
+
+## rank-two-v1.0.0 · 18 December 2026 UTC
+
+**B3, first part · [Edition](../releases/rank-two-v1.0.0/) · Protocol_A tracked author verification.** [Simple groups of 2-rank two](../releases/rank-two-v1.0.0/rank-two.pdf) · [TeX](../releases/rank-two-v1.0.0/rank-two.tex) · 114 pages.
+
+The [four Sylow types](../research/cfsg-transfer/RankTwo/02-shapes.tex#L623) lead to the [unitary exception](../research/cfsg-transfer/RankTwo/03-exception.tex#L760), the [dihedral classification](../research/cfsg-transfer/RankTwo/14-dihedral.tex#L561) and two outstanding cases in this volume. [Chapter 15](../research/cfsg-transfer/RankTwo/15-indices.tex) converts linear and unitary identifications to the prescribed index and bijection. [Scope and author checks](../research/cfsg-transfer/RankTwo/CHECKS.md) · [Findings](../research/cfsg-transfer/RankTwo/REVIEW.md) · [Reproduction](../research/cfsg-transfer/RankTwo/BUILD.md) · [Digests](../research/cfsg-transfer/RankTwo/SHA256SUMS) · [Cumulative handoff](../research/cfsg-transfer/RankTwo/RESEARCH.md).
+
+Codex prepared this edition and performed the author checks for R1–R3, including the uses of the first editions of Parts I and II. Other readings were internal. There was no external refereeing, machine verification or essential external computation. Earlier records describe their own versions. Part IV and higher ranks are outside this assessment.
+
+## embedding-v1.0.0 · 18 December 2026 UTC
+
+**B2 and B4 · [Edition](../releases/embedding-v1.0.0/) · Protocol_A tracked author verification.** [Strong embedding and involution centralizers](../releases/embedding-v1.0.0/embedding.pdf) · [TeX](../releases/embedding-v1.0.0/embedding.tex) · 134 pages.
+
+[Chapter 12](../research/cfsg-transfer/Embedding/12-recognition.tex) identifies the simple group and coset action with the specified stabilizer, gives the general section and normal series statements, and constructs the indicated catalogue witnesses. [Chapter 13](../research/cfsg-transfer/Embedding/13-cores.tex) treats odd cores under the coverage hypothesis and proves the type alternative in the simple case of rank at least three. [Scope and author checks](../research/cfsg-transfer/Embedding/CHECKS.md) · [Findings](../research/cfsg-transfer/Embedding/REVIEW.md) · [Reproduction](../research/cfsg-transfer/Embedding/BUILD.md) · [Digests](../research/cfsg-transfer/Embedding/SHA256SUMS) · [Cumulative handoff](../research/cfsg-transfer/Embedding/RESEARCH.md).
+
+Codex prepared this edition and performed the author checks, including the applications of `odd-order-v1.0.0`. Other readings were internal. There was no external refereeing, machine verification or essential external computation. The assessment concerns E1–E3 and their supporting proof. Earlier records describe status as of their own date and tag.
+
+## odd-order-v1.0.0 · 18 December 2026 UTC
+
+**B1 · [Edition](../releases/odd-order-v1.0.0/) · Protocol_A tracked author verification.** [Finite groups of odd order in arithmetic](../releases/odd-order-v1.0.0/odd-order.pdf) · [TeX](../releases/odd-order-v1.0.0/odd-order.tex) · 171 pages.
+
+[Theorem 11.1 and Corollaries 11.2–11.3](../research/cfsg-transfer/OddOrder/11-conclusion.tex) give the derived-series bound for all odd-order group tables in first-order $I\Sigma_1$, even order of nonabelian simple groups, and completion for odd values under the stated rank and balance hypotheses. [Scope and application checks](../research/cfsg-transfer/OddOrder/CHECKS.md) · [Findings](../research/cfsg-transfer/OddOrder/REVIEW.md) · [Reproduction](../research/cfsg-transfer/OddOrder/BUILD.md) · [Digests](../research/cfsg-transfer/OddOrder/SHA256SUMS) · [Cumulative handoff](../research/cfsg-transfer/OddOrder/RESEARCH.md).
+
+Codex prepared the paper and performed the author checks. Other readings were internal to the project. There was no external refereeing, machine verification or essential external computation. The earlier classification editions keep their original scope. This entry covers Part I only. The other papers on the branch problems are working drafts.
+
+## cfsg-v2.0.0 · 18 December 2026 UTC
+
+**CFSG · [Edition](../releases/cfsg-v2.0.0/) · Protocol_A tracked author verification.** [Finite replacements in the Axiom proof of the classification of finite simple groups](../releases/cfsg-v2.0.0/cfsg.pdf) · [TeX](../releases/cfsg-v2.0.0/cfsg.tex) · 78 pages.
+
+The [scope](../research/cfsg-mm0/PROJECT.md) and [claim register](../research/cfsg-mm0/CHECKS.md) cover the arithmetic formulation and comparison, selected reductions and group arguments, effective stabilization of the specified Sylow tower, the conditional assembly and the stated interpretations of the [MM0 demonstrations](../research/cfsg-mm0/proof/). Five distinct results run against their own specifications. The assembly inference retains fourteen premises. The roadmap leaves eight mathematical inputs and the implementation of the full proof open. **This is not a proof of CFSG in $I\Sigma_1$.**
+
+[Source ledger](../research/cfsg-mm0/SOURCES.md) · [Findings and changes](../research/cfsg-mm0/REVIEW.md) · [Evidence and commands](../research/cfsg-mm0/COMPUTATIONS.md) · [File hashes](../research/cfsg-mm0/SHA256SUMS) · [Cumulative handoff](../research/cfsg-mm0/RESEARCH.md). The [earlier audit](../releases/cfsg-audit-v1.0.0/cfsg.pdf) is retained for comparison. There was no independent review of the new edition, full Lean rebuild or verification of Axiom's external binary witnesses.
+
+## cfsg-audit-v1.0.0 · 18 December 2026 UTC
+
+**Earlier audit · [Edition](../releases/cfsg-audit-v1.0.0/) · Protocol_A tracked author verification.** [Finite descriptions in the classification of finite simple groups](../releases/cfsg-audit-v1.0.0/cfsg.pdf) · [TeX](../releases/cfsg-audit-v1.0.0/cfsg.tex) · 46 pages.
+
+The [inventory](../research/cfsg-isigma1/CHECKS.md) covers the [specified partial results](../research/cfsg-isigma1/PROJECT.md) and the implication in §21. The unrestricted stabilization obstruction of §2 has a finite replacement for the particular chain of §11. Neither proves a lower bound on CFSG. The full classification in $I\Sigma_1$ remains open in this investigation. See the [findings](../research/cfsg-isigma1/REVIEW.md), [evidence](../research/cfsg-isigma1/COMPUTATIONS.md) and [cumulative handoff](../research/cfsg-isigma1/RESEARCH.md). No external refereeing, formal proof or Lean build is claimed.
+
+## vojta-v1.0.0 · 18 December 2026 UTC
+
+**VO-1 · [Edition](../releases/vojta-v1.0.0/) · Protocol_A tracked author verification.** [The truncated Vojta inequality in Peano arithmetic](../releases/vojta-v1.0.0/vojta.pdf) · [TeX](../releases/vojta-v1.0.0/vojta.tex) · 86 pages.
+
+The [five inventoried claims](../research/vojta/CHECKS.md) are assessed as [specified in the author review](../research/vojta/REVIEW.md), with [earlier project dependencies](../research/vojta/SOURCES.md), [reproduction commands](../research/vojta/COMPUTATIONS.md) and [cumulative research notes](../research/vojta/RESEARCH.md). The degree bound is an input and the output may depend on it. The author assessment covers a paper proof, without external refereeing, machine verification or a complexity estimate. It assigns no verdict to other projects sharing this tree.
+
 ## v1.40.0 · 17 December 2026 UTC
 
 **R44 · `public-v1.40.0` · Protocol_A tracked author verification.** [Finite six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](../releases/v1.40.0/double.pdf) · [TeX](../releases/v1.40.0/double.tex) · [HN-44](exponential.md) · [Findings](../research/hn-exponential/VERIFICATION.md#findings) · [Handoff](../research/hn-exponential/RESEARCH.md) · [Evidence](public/evidence.json).

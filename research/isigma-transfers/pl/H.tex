@@ -1,0 +1,1717 @@
+\section{Finite PL constructions with restricted induction}\label{H:start}
+
+We use the tests of \cite[\S1]{H:PP}. A pure $d$-complex is given by
+a nonempty list of distinct facets of cardinality $d+1$ covering its
+vertex set. Include all their subsets. A trace records the successive
+complexes under bijective relabellings and exchanges
+\[
+ A*\partial B\longrightarrow\partial A*B,\qquad
+ |A|+|B|=d+2,\quad A\in K,\quad B\notin K,\quad
+ \operatorname{lk}_K A=\partial B.
+\]
+Both simplices are nonempty and disjoint. Delete all cofaces of $A$
+and adjoin the faces on the right. The test $M_d(K,r)$ requires a
+trace ending at $\partial\Delta^{d+1}$. In positive dimension the
+test $C_d(K,w)$ requires the following data.
+\begin{enumerate}
+\item Each vertex link has a trace to $\partial\Delta^d$.
+\item For $d\ge2$ a rooted spanning tree comes with reductions of all
+fundamental edge loops, one for each edge outside the tree.
+Allow constant steps, immediate reversals and passage between one
+and two sides of a triangle, in either direction.
+\item Integral changes of chain bases, with two-sided inverses, give
+disjoint pairs under the differential, each upper member mapping to
+the lower with coefficient one. Only one vector in each of degrees
+$0,d$ remains unpaired. The other images are zero.
+\end{enumerate}
+At zero require two vertices. Reject malformed inputs. We shall prove
+a single assertion for the unbounded range $d\ge6$, as well as a
+criterion involving one more dimension for $d=5$. Our proof develops
+the constructions in \cite[\S\S2,24--26]{H:PP} and
+\cite[\S\S3--4]{H:PL4}. The change in the use of induction matters
+both for the subdivision argument and for the Whitney trick.
+
+\subsection{Induction on supplied data}
+
+All arguments below take place in $\IS$. We give the conventions for
+interpreting geometric notation there. Finite lists have a length and
+a sequence of nested pairs, with a fixed end marker. We may use
+primitive recursive functions and tests in induction. In detail, start
+with the initial functions, compose by adjoining the intermediate
+values and for a primitive recursion induct on the existence of a
+coded list of previous values and computations. Each step appends one
+computation, and comparison of two such lists proves uniqueness by a
+bounded induction. Thus both truth values of each test have existential
+records with bounded checks. This justifies the use of the corresponding
+definitional extension, including in existential induction. All orders,
+matrices and incidence tables below are on given finite sets.
+
+Here is a useful form of that induction.
+\begin{lemma}\label{H:rows}
+Suppose a numerical request with a checked input has rank $a\ge0$.
+One can prepare a finite list of checked requests of ranks strictly
+below $a$, and supplementary data. From these data and any list of
+checked answers to those requests one can produce a checked answer to
+the given request. If the two constructions are proved separately in
+$\IS$ and the checks are primitive recursive, then every checked
+request has an answer in $\IS$.
+\end{lemma}
+\begin{proof}
+Start with the one given request. For a row of requests prepare the
+next row by concatenation, recording the offsets. Induct on the
+prefix of the current row already treated, asserting existence of the
+prepared data with the local checks. Then induct on the number $i$
+of rows prepared, storing all data so far. Each request left after
+$i$ steps has rank at most $a-i$ when $i\le a$, and the row after
+$a+1$ steps is empty. Construct the answers upwards by the same two
+existential inductions, storing all completed rows. A test requiring
+a computation table can include that table in the data. Preparation
+uses no answers at the lower ranks.
+\end{proof}
+
+In particular a loop with any given number of iterations can use
+previously proved constructions on inputs obtained during the loop.
+The induction assertion includes the current checked state. In the
+rank argument it would be invalid simply to invoke induction on the
+assertion that \emph{all} requests of a given rank have answers.
+
+\subsection{Charts}
+
+We realize abstract vertices by coordinate vectors. A rational
+PL map gives a rational subdivision and affine formulas on the pieces.
+An identification gives matched subdivisions with a simplicial
+isomorphism. An isotopy of a polyhedron is an identification of its
+product with an interval preserving the last coordinate, starting at
+the identity. The models $D^i,S^{i-1}$ are a simplex and its boundary.
+We use $S^{-1}=\{\varnothing\}$ as join identity. To specify a manifold
+give its boundary subcomplex, and for every nonempty $r$-face a link
+identification with $S^{n-r-1}$ for an interior face, or with
+$D^{n-r-1}$ for a boundary face, carrying its link in the boundary to
+the model boundary. A face is interior when its relative interior lies
+in the interior. A marking is a specified map or subpolyhedron retained
+in the common subdivisions.
+
+\begin{lemma}\label{H:charts}
+The link data are interchangeable with finite rational full and
+half-space charts with the boundary marked. They pass through
+identifications, in particular through traces of arbitrary length.
+The vertex data in $C_d$ suffice. Products, joins of model balls and
+spheres, and gluings along matched boundary patches with product charts
+at their rims admit compatible subdivisions and the corresponding
+charts. Orientations can be transported, and facets in a connected
+manifold are connected by adjacency across ridges.
+\end{lemma}
+\begin{proof}
+We detail the arithmetic of the charts. For a sign table of rational
+affine forms eliminate one coordinate at a time, comparing all lower
+and upper bounds, using strictness on a comparison if either bound is
+strict. A section through the resulting table is obtained in reverse
+order by choosing a midpoint, an endpoint when forced, or a point
+one unit beyond a one-sided bound. Enumerating sign tables handles
+unions, complements, containment and coverage. A bounded closed cell
+is the convex hull of its vertices. At a point where the active
+constraints do not span, take a rational direction in their common
+kernel to the two endpoints of its chord. Both active ranks increase,
+and iteration to the ambient dimension gives a convex expression in
+solutions of spanning systems. At a relative interior point of a face
+the active constraints describe that face, since segments from other
+points in their common locus can be extended slightly past the point.
+Thus vertices, faces and relative interiors are available by linear
+tests. A positive distance between disjoint closed bounded cells in
+the maximum norm is obtained by minimizing the distance variable in
+the linear inequalities, with a bounding box. The same calculation
+gives a rational margin inside an open patch. Finite open chart covers
+can be used with a common mesh. For example on each compact domain
+cell minimize the maximum of the distances to the closed bad sets,
+on the finitely many linearity pieces of those distances. The pieces
+come from eliminating the coordinates of the other point in the
+distance inequalities. Empty bad sets can be assigned constant
+distance one, and all distances may be truncated at one.
+
+For a PL map $f$ on closed compact chart pieces use a common
+Lipschitz bound also on nonconvex unions. On each product of
+two affine pieces cut according to the signs and maximizing
+coordinates of $s=|x-y|_\infty$ and $t=|f(x)-f(y)|_\infty$.
+Both are affine on each resulting cell. At vertices with $s=0$
+we have $t=0$ by agreement. The maximum of $t/s$ on the other
+vertices, enlarged to at least one, bounds the ratio throughout
+by convex combinations. Apply this also to the inverse of an
+identification and all changes of chart on closed overlaps.
+Use these bounds whenever a slope estimate across pieces is needed.
+
+Intersect subdivisions and cut by the forms defining all markings.
+Triangulate common faces first and cone to rational interior points
+in increasing dimension. A ray from the chosen point reaches the
+boundary exactly at the first tight inequality. The resulting flag
+triangulation also turns an isomorphism of face orders into a PL
+identification. Triangulations already on common whole faces extend
+by the same coning rule. When cutting is necessary, transport the
+subdivisions of a prescribed map on both sides, leaving the map itself
+unchanged. Products use the product cells. To glue, make the two
+attaching complexes full on their vertices by one barycentric
+subdivision before identifying them.
+
+For two convex balls take the common fan of cones from interior
+origins over their faces. Subdivide it by coning with interior rays,
+match the intersection points on each ray, extend affinely on the
+resulting boundary pieces and cone. Between strictly nested convex
+balls this fan decomposes the shell into cells with the face orders
+of prisms. This identifies the shell with a boundary times an
+interval, with either boundary parametrization prescribed. A given
+identification between boundaries of modelled balls extends over
+the balls by coning. Products of balls and joins of balls are convex
+models. Boundaries of cross polytopes on disjoint coordinates show the
+sphere join rule by adding the sums of absolute values. Writing a ball
+as the cone on its boundary gives the remaining join rule.
+
+The local coordinates at an interior point of a face are the free
+coordinates along it and the fan on its link. Indeed allow all but
+one barycentric coordinate in the face to vary freely nearby, use
+the nonnegative coordinates off the face and solve for the remaining
+coordinate. A link model gives the chart by coning. The charts on
+open vertex stars suffice to cover the complex. They are obtained
+by coning the vertex links and taking the part short of the bases.
+For the converse take a point in the relative interior of a
+full-dimensional piece of the face in a chart subdivision. Translate
+to the origin, extend incident linear pieces along rays and divide
+out the common translation space along the face. All maps agree
+linearly there. Applying the inverse on the common subdivision gives
+the inverse on the quotient. Sections of the transverse fans are
+the link on one side and a cross polytope boundary or its half on
+the other. The latter half cones off the equator. Match subdivisions
+of the rays as above, keeping the equator. For quotient dimensions
+zero and one the full-space sections are the empty link and two
+points, respectively. All tangent cones here are found by retaining
+the active forms. A bistellar exchange has a common subdivision
+obtained by starring $A$ and $B$ on their respective sides, with
+the same new vertex. It fixes the shared boundary. Composing along
+any supplied list and applying the chart calculation proves the
+claim about traces, including the link traces of $C_d$.
+
+An orthant of positive corner codimension is a half space by
+matching the transverse cone on a simplex to the cone on a hemisphere.
+Along a gluing, extend a boundary chart change as a product in the
+normal direction. Two half spaces give a full space along an entire
+boundary and a half space along the rim of a glued patch, as one sees
+by subdividing the normal plane into sectors. Orient by signs on
+ordered facets giving opposite induced signs on a shared ridge.
+Signs transport by determinants of subdivision simplices with
+outward normal first on a boundary. To see uniqueness, incident
+facets at a face are joined by ridge adjacency in its star. This
+follows by descending face dimension on the given list of faces.
+In codimension one it holds immediately. In higher codimension
+the link is edge connected by the model, reading a polygonal path
+by vertices of successive carriers. Incidence at each such vertex
+has already been treated at a larger face. Now connect abutting
+stars along edge paths. This argument also applies inside each
+old simplex, proving the orientation rule in reverse. The induction
+can store the finite adjacency paths, or just their transitive
+closure on the given facets.
+\end{proof}
+
+\subsection{Collars and exteriors}
+
+For a nonempty face $\sigma$ of $K$ let $H_K(\sigma)$ be the order
+complex of flags of nonempty faces containing the entry $\sigma$,
+ordered by inclusion of flags. It is a closed block of the second
+barycentric subdivision. For a subcomplex $S$ let $N_K(S)$ be the
+union of the blocks at its nonempty faces, and $R_K(S)$ the union
+of the remaining blocks. The frontier means their intersection.
+
+\begin{lemma}\label{H:collar}
+The frontier has collars on both sides respecting restrictions to
+subcomplexes. Suppose $K$ is a manifold and $\partial K=S\cup T$
+is a union of codimension-zero patches with common boundary $E$
+and product charts there. Empty patches are allowed. There is an
+identification
+\[
+ N_K(S)\ \simeq\ S\times[0,1]
+\]
+identical on the bottom, taking the frontier to the top,
+$N_K(S)\cap T$ to $E\times[0,1]$, and each $H_K(\sigma)$,
+$\sigma\in S$, to $H_S(\sigma)\times[0,1]$, identical on its
+lower flag factor. Also $R_K(S)\simeq K$, matching the frontier
+to $S$ and its remaining boundary patch to $T$.
+The exterior of a codimension-zero submanifold of a closed manifold
+is the closure of its complement. It is a manifold, possibly
+empty, with product charts along their common boundary. In a
+modelled sphere the exterior of a modelled ball is a modelled ball.
+\end{lemma}
+\begin{proof}
+In $\operatorname{sd}K$ colour the vertices in $\operatorname{sd}S$
+by $0$ and the others by $1$, and let $h$ be affine on the simplices
+with these values. Straighten the frontier to $h=1/2$ by a map
+preserving each simplex. Work in increasing simplex dimension.
+On a mixed simplex each of the two unions of blocks is the cone on
+its boundary part with apex the barycentre. Send that point to an
+interior point at height $1/2$ and cone the prescribed boundary map.
+On monochromatic simplices use the identity. In a closed slab strictly
+between zero and one each level in a mixed simplex has the product
+order of its two monochromatic faces, and the slab has the order of
+that product times an interval. Use the flag triangulations to make
+this a PL product. At a point of the level, $h$ can be taken as one
+of the free coordinates along its carrier in Lemma~\ref{H:charts},
+also in restriction to a boundary face. Thus the cut produces
+manifolds with the asserted transverse charts when $K$ is a manifold.
+
+Splitting a flag before and after the entry $\sigma$ gives
+\[
+ H_K(\sigma)=D_\sigma\times B_K(\sigma),\qquad
+ D_\sigma=\operatorname{cone}(\operatorname{sd}^2\partial\sigma),
+ \qquad
+ B_K(\sigma)=\operatorname{cone}(\operatorname{sd}^2
+                           \operatorname{lk}_K\sigma).
+\]
+Each empty flag gives the cone minimum. The order triangulation of a
+product uses interleavings of the two chains, seen by merging the
+lists of cumulative barycentric coordinates. Blocks can meet only at
+comparable entries. For $\sigma<\tau$ the two descriptions coincide as
+\begin{equation}\label{H:blocks}
+ D_\sigma\times H_{\operatorname{lk}_K\sigma}(\tau\setminus\sigma)
+   = H_{\partial\tau}(\sigma)\times B_K(\tau).
+\end{equation}
+
+For the marked product, prepare the following lower-dimensional
+requests, one list for the whole of $S$. Put
+$D=\operatorname{lk}_K\sigma$, $P=\operatorname{lk}_S\sigma$.
+At an inner face of $S$ we have $P=\partial D$. At a face of $E$
+we have $\partial D=P\cup Z$ for $Z=\operatorname{lk}_T\sigma$,
+two balls meeting along their boundaries with product charts by
+the transverse fan calculation. Request the same construction on
+$D$ with patch $P$, and in the second case also on $Z$ with patch
+$\partial P$. In particular it will give ball models for $R_D(P)$
+and $R_Z(\partial P)$, respectively. All input models are given
+by links. There is no request for a boundary extension depending
+on a previously chosen product. In dimension zero there is no
+boundary to treat.
+
+Given the answers, treat $\sigma$ in decreasing dimension. Suppressing
+subdivision symbols, the required normal map is
+\[
+ \operatorname{cone}D\longrightarrow(\operatorname{cone}P)\times[0,1].
+\]
+At a facet of $S$ this is an interval with the cone point at zero.
+Prescribe the identity on $\operatorname{cone}P$ at the bottom.
+On the base, the maps for larger entries already map $N_D(P)$
+onto $P\times[0,1]$. Indeed \eqref{H:blocks} splits off the unchanged
+$D_\sigma$ and gives exactly the blocks indexed by faces of $P$.
+Their intersections agree by further splitting. In a flag with entries
+in and out of $P$ the latter entries lie above the former. Thus
+their interface goes to the top as prescribed in the larger blocks.
+In the case with $Z$, restriction to $Z$ gives
+$N_Z(\partial P)\to\partial P\times[0,1]$.
+
+In that case fill $R_Z(\partial P)$ first, extending the upper rim
+map to a map of balls onto $(\operatorname{cone}\partial P)\times
+\{1\}$. Together with the side and the bottom this prescribes the
+whole boundary of $\operatorname{cone}Z$. Extend over that cone
+onto $(\operatorname{cone}\partial P)\times[0,1]$. A zero-dimensional
+$Z$ has empty side and gives an interval. Now the boundary of
+$R_D(P)$ consists of the upper edge of the prescribed product
+on $N_D(P)$ and, if present, $R_Z(\partial P)$. Map $R_D(P)$ to
+$(\operatorname{cone}P)\times\{1\}$ by extending this boundary
+map. This prescribes the entire boundary on the desired normal
+factor, so coning finishes it. The product thus obtained can be
+absorbed into the frontier collar of $R_K(S)$ by a linear change
+of interval, also at the rim. This gives the remainder assertion.
+The rank in Lemma~\ref{H:rows} is the dimension of $K$.
+
+For the exterior assertions run a second application of that lemma.
+At an interior face the submanifold link fills the ambient sphere
+link by adjacency, with both directions present in dimension zero.
+At each boundary face prepare the request for the exterior of its
+ball link in the ambient sphere link. The initial case is the other
+point of a zero-sphere. On return match the two balls along their
+boundary to hemispheres by boundary extension. This gives the exterior
+charts. If the given submanifold is a ball $P$ in a sphere, choose
+an inner point in a full-dimensional common linearity region of the
+two models, away from the sphere model's lower skeleton. A sufficiently
+small convex simplex there is interior to one facet in the sphere
+model, and interior to the ball in the other model. Its exterior in
+the sphere consists of the cone of the other facets on that facet's
+boundary together with a prism shell, hence is a ball. On the $P$
+side the same exterior is the original exterior enlarged by a shell.
+Absorb the shell by the collar construction just proved. The larger
+dimension collar used here is already available independently of the
+second rank argument. Only the exterior of a ball \emph{given} on
+one side has been used.
+\end{proof}
+
+In particular if blocks are taken in an order extending inclusion,
+the intersection of the next block with the preceding ones is
+$\partial D_\sigma\times B_K(\sigma)$ by \eqref{H:blocks}. It is
+a whole boundary patch with product edge by the frontier and
+exterior assertions, with boundary marks retained whenever the
+blocks meet a marked end.
+
+\subsection{Paths and chains}
+
+\begin{lemma}\label{H:strips}
+Edge reductions and PL homotopies of paths relative to the endpoints
+give one another, compatibly with change of subdivision. The product
+and strip rules for paths hold with finite word derivations in both
+directions. In particular when simply connected pieces with given
+tree reductions are joined by strips with connected simply connected
+sections, paths reduce to their traversals in the incidence graph.
+In a union obtained by further adjoining balls along connected
+patches a reducing disk gives a derivation using the old relations
+and the images of loops in the attaching patches. All these statements
+apply to supplied compact path and homotopy diagrams in marked open
+complements.
+\end{lemma}
+\begin{proof}
+Read a polygonal path by cutting into simplex pieces and labelling
+each cut by a vertex of the least target face containing its image.
+Choices differ by relations in the simplex. On a homotopy square
+triangulate a rectangular grid and choose at each vertex a maximal
+target coordinate. If there are $v$ target vertices, that coordinate
+is at least $1/v$. Use mesh with each triangle's image diameter
+less than $1/(2v)$ by the piecewise slope bound on the square.
+Thus all labels on a triangle lie in a common simplex. Include
+boundary breakpoints and use the same label on constant sides.
+Sweeping each row gives the required relations. Conversely each
+relation fills by triangles in a simplex. A free homotopy is handled
+by keeping its base path. Inserting the two tree paths at every
+edge reduces arbitrary loops from the tree data. A loop in a ball
+bounds its cone, and in a simplex boundary of dimension at least
+two one uses the triangles through a single vertex. A circle is
+read by lifting its successive edges to a chain of intervals,
+where a path with zero terminal displacement reduces by retracing.
+Products are read by projection and commuting the projected paths
+across rectangles. In an open complement cut on the common subdivision
+by a small positive level of the function vanishing at the missing
+vertices and one at the others, first making the missing complex
+full. Use a level below the least positive value on the supplied
+compact images. Any new finite diagram in the open part can be
+included by decreasing the level.
+
+Here are details about word derivations when the number of pieces
+varies. On a connected piece take directed edge letters, kill its
+tree edges, identify reverse letters with inverses and record the
+triangle relations. A letter stands for its loop with two tree
+whiskers. The presentations and the path readings thus transform
+each other's relators by explicit lists of elementary steps. For a
+strip $S\times I$ choose a vertex of the connected $S$ and approaches
+from the two piece bases. Take the corresponding crossing as a
+letter, deleted if in an incidence tree. A crossing at any other
+vertex is read using the paths in a chosen tree of $S$ at the two
+ends and the one chosen crossing. Use the rectangles to read
+diagonals, and the resulting edge rectangle relations are exactly
+the identifications of the two end words for fundamental loops
+of $S$ transported by the crossing. This verifies the triangle
+relations in a prism triangulation. Conversely each identification
+fills by those same rectangles. Inserting a strip at a boundary
+attachment is allowed by Lemma~\ref{H:collar}. A ball as the new
+piece has all its edge letters trivial. Thus a connected attaching
+patch adds just the relations from its loops. A section with a
+given reduction list adds none, and a section retracting onto
+a circle adds just its meridian word, using the interval lift to
+write its other loops as powers.
+
+More explicitly, keep the substitution on the finite list of
+letters and a derivation on the finite list of relators each time
+a triangulation or a presentation changes. Substitute also into
+each preceding derivation. Fixed-end word equalities are stable
+under concatenation, inversion and adjoining the same prefix and
+suffix. A finite derivation deleting a word in the resulting
+presentation gives an expression of the word, in the free group,
+as a product of conjugates of the relators and their inverses.
+For a step replacing $u$ by $v$ after prefix $a$ the contribution
+is $auv^{-1}a^{-1}$. Multiply in order and cancel. All cancellations
+use free adjacent inverse pairs, equivalently the procedure of
+appending a letter to a reduced list and removing the last one
+when inverse. This produces the same reduced list after insertion
+of an inverse pair. Thus the derivation can be extracted from
+the supplied disk, including for a variable number of attachments.
+It requires no test of equality in a presented group.
+\end{proof}
+
+\begin{lemma}\label{H:chains}
+Integral simplex chains, including relative chains, have the usual
+subdivision and prism comparisons. Kernels, images, primitive
+generators of cyclic free quotients, preimages when they exist, and
+paired bases when homology is free, can be calculated with checked
+integer matrices. Exact sequences of pairs, triples and subcomplex
+unions may be used with these data.
+\end{lemma}
+\begin{proof}
+Use ordinary increasing vertex orders and the alternating boundary,
+augmenting at degree zero for reduced homology. To clear a row and
+column choose a nonzero pivot, make it positive, and divide the
+entries in its column and row with remainder. Any nonzero remainder
+becomes a strictly smaller positive pivot. When the row and column
+are clear isolate the pivot and continue on the remaining rectangle.
+Each stage has at most the starting pivot many decreases and each
+pass uses at most the two current dimensions many divisions.
+Carry the unimodular operations and inverses. Diagonal form suffices
+without divisibility between successive pivots. In the changed
+source basis the zero columns give a kernel basis. The nonzero
+columns give an image basis. To compute homology express the
+boundary basis in the cycle basis and repeat. Nonunit nonzero
+pivots exhibit torsion, and zero target rows give the free
+coordinates. For free homology extend boundary bases by lifts
+of a homology basis and finally lift the preceding boundary basis
+into the whole chain group. Independence and spanning follow by
+applying the differential first and then the quotient map. This
+also proves that an exact bounded complex of free groups has the
+fully paired bases. Equality of image and kernel throughout can
+always be tested on the two finite bases.
+
+For a subdivision replace each simplex by the signed sum of its top
+pieces. Internal facets cancel. Map back simplicially using one
+vertex of the least old carrier for each new vertex, taking
+degenerate images as zero. To justify fillings in subdivided
+carriers directly, consider an augmented cycle in a triangulation
+of a convex simplex. Cone it geometrically to a rational point of
+the simplex and cut the resulting mapped simplices into a common
+subdivision with the given triangulation. One precise implementation
+uses a domain cone on the triangulation, affine on each cone simplex,
+and cuts the domain by pullbacks of the target faces. On the base
+keep the old triangulation, since there the map is the identity.
+Indeed the preimage cells within each domain simplex are obtained
+by intersecting it with the inverse images of the closed target
+simplices. They meet face to face and induce the old faces on the
+base. Extend the triangulation over these cells by coning. Label
+each vertex by one vertex of the least target carrier of its
+image, fixing the old vertices. This gives a simplicial map
+since each cell maps into a simplex. Applying it to the subdivided
+cone chain fills the original cycle, also for augmentation-zero
+zero-chains. Degenerate simplices present no problem since the two
+nondegenerate boundary terms of a repeated pair cancel after
+orientation, or all terms degenerate.
+
+For each composite of the comparison maps subtract the identity,
+and on each simplex subtract also the homotopy already constructed
+on its boundary. The result is an augmented cycle in its original
+simplex carrier or that carrier with the subdivision. Fill by the
+preceding argument. This induction on the actual face table gives
+chain homotopies respecting all subcomplexes. Two choices of
+labels give homotopic maps by the same argument on a common
+refinement, using the least target carrier containing the image
+of each piece. This also gives the comparison for compositions
+after cutting the source by the domains of the two maps. The oriented
+interleavings of a simplex with an interval cancel on internal
+faces, giving the prism homotopy between the ends. For a PL map
+of the prism use a common cutting and vertex labelling as above,
+retaining simplicial end maps after subdivision. It follows in
+particular that a disk factor projects away. For a sphere model
+the quotient of the simplex chains by the boundary has a single
+generator in top degree, and coning contracts the augmented
+simplex. Thus the oriented boundary generates the sphere's top
+reduced group.
+
+For clarity, a degreewise short exact sequence gives its connecting
+map by lifting a cycle, taking its boundary and lifting back through
+the injection. A change of lift adds a boundary, and a boundary
+in the quotient can be lifted as a boundary. A zero connecting
+class permits correcting the lift to a cycle. A cycle killed by
+projection in homology can be corrected by a lifted boundary into
+the subcomplex, and a subcomplex cycle bounding upstairs is the
+connecting image of the projected primitive. This proves all
+three exactness checks. Use basis deletion for a quotient by a
+subcomplex, also for triples. For a union use $x\mapsto(x,-x)$
+on the intersection and addition on the two pieces. A relative
+quotient by one piece is the chain quotient of the other by their
+intersection. In a connected oriented manifold the top relative
+cycle with coherent signs on all facets is a generator relative
+to the entire boundary, by adjacency in Lemma~\ref{H:charts}.
+Conversely in a connected closed manifold a nonzero top cycle
+forces these signs, as its coefficients have the same absolute
+value across each ridge.
+\end{proof}
+
+\subsection{Conversion to a trace}
+
+\begin{lemma}\label{H:stellar}
+A rational PL identification of finite complexes gives a sequence
+of stellar subdivisions, inverse subdivisions and relabellings.
+\end{lemma}
+\begin{proof}
+For a geometric subdivision $L$ of $K$, cut the old simplices by
+all the affine forms defining the simplices of $L$, including
+their affine spans. The resulting polytopal complex refines $L$
+by the sign tests. Starting at $K$ and at $L$ separately, treat
+one cutting plane at a time by stellar subdivision of every edge
+strictly crossing it at the intersection point. No new edge
+strictly crosses that plane. Previous cuts persist. Thus both
+triangulations refine the same cell complex.
+
+Within each starting simplex retain rational heights making the
+current triangulation regular. This means that the height interpolant
+on each maximal simplex is strictly below the heights at all vertices
+outside that simplex. Initially take zero. At an edge split put
+the new point a little below its old interpolation. A maximal
+simplex missing the edge had strict inequality at some endpoint,
+and each half of a split simplex now gives strict inequality at
+its omitted endpoint. Keep every other strict inequality by a
+small enough decrease, common to the list. Restriction to each cut
+cell is regular. Indeed a supporting plane of a containing simplex
+restricts to the required one, since no further vertex of that
+simplex in the cell can lie outside the maximal restricted face.
+
+On each positive-dimensional cell $D$ in decreasing dimension,
+turn its regular triangulation into a cone over its present
+boundary, leaving that boundary unchanged. We give details of this
+step of \cite[\S3, \emph{From PL maps to finite moves}]{H:PL4}.
+Perturb the heights so each dependent set of old vertices has
+at least one affine dependence whose height sum is nonzero,
+retaining regularity. Avoid one hyperplane for each such set.
+Choose a common interior point $v$ for the two triangulations
+avoiding all proper spans of old vertices and the equality
+hyperplanes of distinct interpolants on full simplices. These
+choices are effective. In $s$ coordinates a direction
+$(1,t,\ldots,t^{s-1})$ avoids the parallel spaces by excluding
+at most the sum of the degrees of the corresponding nonzero
+polynomials, by division by linear factors. Then avoid at most
+one point per plane on a short rational segment.
+
+Descend with the height of $v$ from above to below all old full
+interpolants at $v$. The lower faces of the lifted convex hull
+give a subdivision by projection. To see coverage, minimize the
+height in convex expressions for each projected point. The graph
+is the maximum of the lower affine bounds in the inequalities
+for the hull obtained by elimination. On full-dimensional regions
+an active bound has spanning contact set, and the remaining points
+are included on their faces. This is a finite affine calculation
+also when the hull is a graph. At a change the only dependent
+contact set is $v$ with the vertices of a full old simplex, since
+$v$ avoids proper spans and the other heights are generic. Its
+height is on the indicated list, and different such events are
+separated. At that event all coefficients of the unique affine
+dependence are nonzero. If $A,B$ are its sign sets, the two
+triangulations there are
+$A*\partial B$ and $\partial A*B$. Indeed the height difference
+at the omitted vertex from the other interpolant is the dependence
+sum of the heights divided by the omitted coefficient. The exterior
+inequalities persist. The two convex combinations on $A$ and $B$
+meet at a point interior to the cell and to the full circuit hull,
+since the combination on one side uses $v$ and averaging the two
+uses every vertex. Thus the first $A$ has exactly link $\partial B$
+in the cell and $B$ is missing. The common subdivision starring
+$A$ or $B$ realizes the exchange by stellar operations. For a
+singleton the starring is a relabelling. At the end every maximal
+simplex contains $v$ and its opposite face belongs to the boundary,
+since otherwise a second simplex on that face would omit $v$.
+
+The strict cofaces of $D$ have already been coned. Thus the same
+stellar operations on the entire complex carry just the extra join
+factor of chains of strict cofaces. The interior point of the two
+convex combinations ensures that the appearing simplex could
+not already occur outside the cell. No lower cell has been changed
+in its interior. The two procedures end with identical flag
+triangulations, and reversing one gives the required list. Apply
+this to the two subdivisions of an identification. All loops above
+use the plane, edge, cell and event lists at the start of the
+respective step, with a checked current triangulation.
+\end{proof}
+
+\begin{lemma}\label{H:moves}
+For closed PL manifolds in arbitrary dimension, a rational PL
+identification gives a trace between the specified triangulations.
+\end{lemma}
+\begin{proof}
+We give the arithmetic of the interchange in
+\cite[Lemma 2.1]{H:PP}. A request consists of an exchange
+\[
+ A*\partial B*S*L\ \longrightarrow\ \partial A*B*S*L,
+\]
+where $B$ is missing in the entire current complex, the displayed
+link of $A$ is exact, $S$ is a join of simplex boundaries, and $L$
+has a sphere model of dimension $m\ge-1$. All factors use disjoint
+vertices. Its rank is $m+1$. The target is determined by face
+deletion and insertion. The two complexes are PL identified by
+a common stellar subdivision even before computing a trace.
+
+First let $L$ be the join identity, absorbing any simplex boundary
+into $S$. On either side it suffices to star the indicated simplex,
+say $A$, with link $\partial D_1*\cdots *\partial D_b$. Order the
+vertices in each $D_i$. Use a single fresh vertex $v$ and visit
+the facets
+\[
+ F=A\cup\bigcup_i(D_i\setminus\{r_i\})
+\]
+in lexicographic order of the tuple $(r_i)$. At $F$ put
+$R=\bigcup_i\{u\in D_i:u<r_i\}$ and exchange $F\setminus R$
+against $\{v\}\cup R$. The processed union has been replaced
+by the cone from $v$ on its exposed ridges. For the next facet,
+each previous facet misses a member of $R$ at the first differing
+coordinate, so $v*R$ is absent. No later facet contains
+$F\setminus R$ and none outside the star can contain $A$. Thus
+the exposed ridges containing $F\setminus R$ must be shared with
+$F$ and are exactly those omitting one member of $R$. Their
+cones and $F$ give precisely the required link. The exchange
+removes those cones and adds the cones on the newly exposed ridges.
+This proves the invariant from the empty prefix, also for a single
+facet. At the end we have the desired starring. Use the same $v$
+for the two sides and reverse the second list.
+
+Otherwise give $L$ the stellar path to a simplex boundary from
+Lemma~\ref{H:stellar}. Read a step as the exchange of $C$ against
+$D$ in $L$, with $\operatorname{lk}_L C=\partial D*T$. The
+residual $T$ is a modelled sphere of smaller dimension, by taking
+the link of $C$ joined to a facet of $\partial D$. Propagate
+renamings along the path, keeping new labels fresh in the entire
+configuration. When $D$ is globally missing, on the first side
+exchange $A*C$ against $D$, and on the second side $B*C$ against
+$D$. These are lower requests, adjoining $\partial B$ or $\partial A$
+to the factor $S$. The new sides differ by the original exchange
+at $A,B$ with the next $L$. For example, on the affected part,
+after that exchange both expressions are
+\[
+ \bigl((B*D*\partial A*\partial C)\ \cup\
+       (C*D*\partial A*\partial B)\bigr)*S*T.
+\]
+This follows by separating the two parts of $\partial(A*C)$
+or $\partial(B*C)$. The first outside step introduces no $B$,
+and the original exchange introduces no $D$ because $D$ was
+absent in $L$.
+
+If $D$ occurs elsewhere and is a singleton, rename its prospective
+vertex. Otherwise choose $u\in D$, a vertex of $L$, and first
+star $A*u$ on the first side and $B*u$ on the second by the
+same new $v$. These two lower requests have residual
+$\operatorname{lk}_L u$. The preceding interchange with $u,v$
+in place of $C,D$ says that now $u$ is replaced by $v$ in the
+residual $L$. The corresponding $D$ is globally absent, since
+$D\setminus\{u\}$ did not occur in $\operatorname{lk}_L u$.
+The original path step can now be processed immediately.
+
+Prepare both sequences of complexes through the entire given path,
+with at most one such preparation before each step. The endpoints
+of every lower request are known by the face rule, and all link
+models needed during preparation come from the common stellar
+identifications. The same-rank work ends at the join case. On
+return concatenate the first-side traces, the join-case trace
+and the reverses of the second-side traces. Extra temporary labels
+in a returned trace can be recoded fresh off its prescribed endpoints.
+Lemma~\ref{H:rows} applies. Each starring in a closed manifold
+has the required form with $B$ fresh and $L$ its original link.
+Process the stellar list of Lemma~\ref{H:stellar}, reversing traces
+when required.
+\end{proof}
+
+\section{Transverse disks and cancellation}\label{H:disks}
+
+We work in the interior of a finite model, possibly with finitely
+many marked subpolyhedra removed. All changes have compact support
+in the indicated open region. Interior path diagrams may use the
+boundary of the original manifold temporarily, by subsequently
+pushing a short collar inwards off the fixed data. A sheet with
+product tube means the zero section of a specified PL product
+neighbourhood. Disk interiors can be used when the rim is excluded
+and the sheet is closed in the open region. Shrink the product
+on the compact portion in use. The following arguments refine
+\cite[\S24]{H:PP}.
+
+\begin{lemma}\label{H:position}
+The following constructions are available uniformly.
+\begin{enumerate}
+\item One may move compact polyhedra by small supported ambient
+isotopies to miss given polyhedra when their dimensions sum to
+less than the ambient dimension $m$. At equality one obtains
+finitely many transverse intersections. At a crossing of tubed
+sheets use the fixed sheet's product chart and make the moving
+core affine there. In axes parallel to the two cores, the moving
+tube can be taken to have local expression
+\begin{equation}\label{H:skew}
+ (u,z)\longmapsto (Au+a(z),b(z))
+\end{equation}
+with $A$ invertible and $b$ a PL fan isomorphism. The axes
+may involve a linear shear preserving the fixed sheet.
+\item In $m\ge5$ an embedded polygon bounding a given mapped disk
+bounds an embedded disk whose interior avoids a given list of
+polyhedra of dimension at most $m-3$. The boundary may meet them.
+For avoiding such polyhedra by a mapped disk, or polyhedra of
+dimension at most $m-2$ by a path, the dimension restriction on
+$m$ is unnecessary.
+\item In $m\ge4$ a free PL homotopy of embedded polygonal circles
+gives an ambient isotopy taking one circle to the other as a set.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In a convex ball centred at zero, a PL automorphism $f$ fixing
+the boundary extends to an isotopy by using $t f(x/t)$ on $tD$
+and the identity elsewhere, with identity at $t=0$. This is
+linear on the cones in the cylinder on the affine pieces of $f$.
+A boundary isotopy $F_t$ extends over a collar with parameter
+$s\in[0,1]$ by $(x,s)\mapsto(F_{\min(t,1-s)}x,s)$, jointly PL
+in both parameters. In a coordinate box prescribe a small constant
+translation on an inner box and zero on the outer boundary.
+Triangulate and extend the displacement on vertices linearly, using
+zero at unspecified vertices. The smallness can be calculated to
+make its norm of slope below $1/2$ on every simplex. Thus the sum
+with the identity is injective by subdivision of segments, with
+all determinants positive. It covers by counting oriented facets
+along a generic segment from outside to a point off all image
+faces. Crossings of interior faces cancel in pairs, leaving the
+multiplicity of the original box. Points on faces are covered as
+well, since the complement of the finitely many closed image
+simplices would be open. The same proof allows a small linear
+change or several disjoint closed prescriptions, with compatible
+values at intersections and the triangulation fixed first.
+
+For the first assertion, translations yielding contact of two
+linear pieces lie in their difference. At equality of dimensions
+with $m$ exclude the differences involving lower faces or
+nonspanning direction spaces. They are all in proper affine
+subspaces. Include among the lower faces those in the subdivision
+of the moving parametrization \emph{restricted to the core}.
+This gives the desired choice in a single box. Use finitely many
+inner boxes covering the possible contact locus with a margin
+for all preimages of the small moves. In the open case take
+compact truncations about that locus first. Keep smaller closed
+neighbourhoods of previously attained transverse points fixed.
+Inside slightly larger neighbourhoods the intervening closed annuli
+have positive clearance. For the next box omit these larger open
+neighbourhoods from its translated core and prescribe zero on the
+smaller ones, interpolating on the gap. Enlarge the translation
+region a little at the new core boundary so all preimages there
+are translated. Take the displacement below the clearances on
+the annuli and on the previously treated closed sets outside
+their crossing neighbourhoods, using the finite slope bounds for
+changes of chart. This proves the assertion by induction on the
+boxes with a list of settled points and margins. At a new point
+the tangent space along the moving core piece is lineality for
+each incident cone of the tube map. The linear parts agree on it.
+Quotienting as in Lemma~\ref{H:charts} proves \eqref{H:skew}.
+The tube itself may be creased along its core.
+
+For the second assertion, triangulate the given disk finely enough
+that each small simplex and its neighbouring pieces map inside a
+convex coordinate box with room for the next three operations.
+Such a mesh follows from the distance computation of
+Lemma~\ref{H:charts}. For instance, take $L\ge1$ bounding chart and
+inverse slopes on the finitely many chart boxes in use, including
+changes on overlaps. Work first below a common interior margin
+and divide the diameter bound by $(10+10L^2)^3$. Each coning in a
+box increases a diameter bound by at most $L^2$ before allowing
+the smaller perturbations of its endpoints and apex. One can
+refine the parameter triangles by equal affine grids and further
+subdivide relative to the rim. Keep the boundary polygon fixed,
+choose new interior vertex images, draw each remaining edge using
+a nearby intermediate point in its box, and cone each triangular
+boundary from a nearby point in its box. Choose generically in
+this order. For an intersection off the base of a cone with an
+old $s$-piece the apex must lie in its affine span with one
+base edge, of dimension at most $s+2$. For avoidance this is
+at most $m-1$, and likewise for already drawn triangles when
+$m\ge5$. For self-intersections of one cone avoid the spans
+of two base edges, of dimension at most three. For a new edge
+use a base point instead of a base edge. These tests also
+exclude tangencies causing overlap at a shared face. Work
+piecewise at chart changes, and use the point and direction
+choices of Lemma~\ref{H:stellar}. If self-intersections are
+allowed only the tests against the prescribed sets are needed.
+One can keep the homotopy class relative to fixed faces by
+coning on the boundary of each simplex prism in its common box.
+
+For the third assertion move the circles disjoint first and
+subdivide the annulus of a homotopy into a fine cyclic grid
+of rows with at least four columns. Subdivide the boundary paths
+at all breaks. Draw the one-skeleton of the triangulated grid
+embedded and each triangle embedded separately with interior
+missing that one-skeleton. The preceding cone tests need only
+$1+2<m$ for this. Sweep the first quadrilateral of a row from
+one side to the other three, then two sides to two sides in
+order around the row, finally three to one. Diagonals give two
+triangle changes at each step, keeping an embedded circuit.
+A coned triangle has a fan subdivision with flat faces in its
+chart. Sweep the fan by introducing the apex, moving along
+the two boundary paths by the successive fan edges, then
+removing the apex. The current circuit outside a triangle
+lies on the grid edges during its change, so intersections
+of interiors of distinct grid triangles cause no problem.
+
+For a flat triangle $xyz$ replacing $xy$ by $xz,zy$, use an
+affine coordinate with values $0,1,1/2$ at $x,y,z$. In the middle
+plane enclose the segment from the midpoint of $xy$ to $z$
+inside a thin convex box and cone to $x,y$. This ball misses
+the remainder of the circuit except at the tips by separation
+of the incident rays from the triangle there and compact
+clearance elsewhere. Coning the same ball boundary from the
+midpoint and from $z$ gives a supported change taking the
+first arc to the second. The ball isotopy and its inverse
+therefore accomplish every step.
+\end{proof}
+
+\subsection{A neighbourhood of two arcs}
+
+\begin{lemma}\label{H:neighbourhood}
+Let an embedded polygonal disk in an $m$-manifold meet a product-tubed
+sheet only along a boundary arc straight in a ball chart on the sheet.
+A sufficiently small closed neighbourhood of this disk, with its
+intersection with the sheet, is PL identified with a ball and a
+proper equatorial ball. For finitely many such sheets one can use
+the same neighbourhood and separate identifications.
+\end{lemma}
+\begin{proof}
+Use small sublevels of a nonnegative rational PL function vanishing
+precisely on the disk. On a common triangulation for two such
+functions and all marked polyhedra, a level below all positive
+vertex values has cut face orders determined just by the zero
+faces. Matching these orders, with the same triangulation at zero,
+identifies the pairs. For a single function the sufficiently small
+levels all give the same type. The frontier straightening in
+Lemma~\ref{H:collar}, followed by a change of height on the
+mixed simplices, gives precisely the block neighbourhood model
+$N_K(X)$ of a subcomplex $X$. For the height change, on each
+mixed simplex the two cut polytopal face orders agree, and the
+matches restrict to the same orders on its faces.
+
+Suppose $X$ collapses to $X'$ by deleting a simplex $\tau$ and
+a free facet $\sigma$ of dimension $j$, neither in the marked
+sheet. Their closed blocks miss the sheet, since the support of
+each point includes the whole marked flag entry of its block.
+In the original inclusion order they meet by \eqref{H:blocks}
+in $D^j$ times a ball in the normal sphere of $\sigma$, or
+a ball in $\partial D_\tau$ times $D^{m-j-1}$. Both are full
+dimensional in the respective boundaries. To see explicitly two
+ball additions to $N_K(X')$, first adjoin $H_K(\tau)$. Its
+attaching set is the complementary ball in $\partial D_\tau$
+times $D^{m-j-1}$, by Lemma~\ref{H:collar}. Indeed all the proper
+faces except $\sigma$ are already present, and no coface is.
+Now adjoin $H_K(\sigma)$. Its attaching set is the complement
+in its boundary of the interior of $D^j$ times the complementary
+normal ball, again a ball. This includes $j=0$. Each attaching
+set lies in the current boundary and has product edge by the
+exterior assertion. Each addition is absorbed by an inside
+collar there. In detail identify the added ball with the region
+between the patch at height zero and a PL tent on the patch,
+positive inside and zero at the rim. Match the two boundary
+balls, extend by coning and absorb using the collar, triangulating
+the region between graphs. For the last step one may cut the
+collar bottom into the same simplices and match the face orders
+of vertical prisms. The change can miss the marked sheet by
+taking the collar thin enough.
+
+In a triangulated disk collapse to the given arc as follows.
+Root a spanning tree of the triangle adjacency graph at a
+triangle with a boundary edge outside the arc. Remove triangles
+parent first, using that first edge and then the newly exposed
+edge from each parent. The remaining graph contains the arc,
+is connected, and has Euler characteristic one by the disk
+chain calculation and the removed pairs. It is a tree by
+counting edges of a spanning tree. Remove its branches away
+from the arc. No deleted simplex belongs to the sheet. The
+neighbourhood of the straight arc in its product chart can be
+a rectangular box by using maximum-norm distance in suitable
+axes. The collapse comparison gives the asserted unknotted pair.
+For several sheets use compatible triangulations and the least
+of their allowable positive levels. The collapse lists need
+not agree.
+\end{proof}
+
+\subsection{A local form of the Whitney trick}
+
+An intersection of oriented sheets of complementary dimensions is
+signed by the ordered transverse axes in the oriented ambient chart.
+Changing the order changes all signs by a common factor.
+
+\begin{lemma}\label{H:whitney}
+Suppose $p+q=m\ge5$ and $2\le p\le q$. Let $P^p,Q^q$ be oriented
+product-tubed spheres or interiors of proper disks in an oriented
+open region, with finitely many transverse crossings. Choose two
+crossings of opposite signs. Take joining arcs on the two sheets,
+straight in charts of the individual sheets and avoiding all
+other crossings.
+\begin{enumerate}
+\item If $p\ge3$, give a mapped disk on the loop of the two arcs.
+\item If $p=2$, take the crossings affine transverse in the
+product charts of $Q$. Give a mapped disk in the complement of
+$Q$ on the loop obtained by the strip displacement described below.
+\end{enumerate}
+There is a compactly supported ambient isotopy which, applied to
+$P$, removes just the two crossings, fixed near all other crossings.
+One can instead move $Q$. Further marked polyhedra of dimension
+at most $m-3$ disjoint from the arcs can be kept off the support.
+\end{lemma}
+\begin{proof}
+The arcs exist in the stated models. A finite set in a sphere can
+be put inside one ball by removing a small open model ball disjoint
+from it and using Lemma~\ref{H:collar}. In a ball move the other
+points off the segment between the two chosen points by small
+supported changes and pull the segment back. When extra sets
+must be fixed we assume the chosen arcs miss them.
+
+\emph{The initial disk.}
+When $p\ge3$ apply Lemma~\ref{H:position} to embed the disk with
+interior avoiding both sheets. For $p=2$ write $\alpha,\beta$
+for the arcs on $P,Q$. In the product tube of $Q$ straighten
+$P$ near each crossing to a normal disk. A transverse linear graph
+is straightened by a shear fixing $Q$. Split it into small equal
+steps and extend in a box as in Lemma~\ref{H:position}, including
+$Q$ with zero displacement, with a sufficiently small inner box
+for all intermediate images. This can be done by a reparametrization
+of the tube. The end segments of $\alpha$ now give two nonzero
+directions in its normal two-plane. Join the directions by a
+polygonal path off zero. Subdivide $\beta$ so consecutive directions
+lie in a common open half-plane on each linear piece. In the
+product over each piece join the two base endpoints to their
+small normal translates and triangulate the quadrilateral by a
+diagonal. Projection to the arc parameter and a common positive
+normal functional gives a trapezoid. Hence this is an embedded
+strip meeting $Q$ just along its base and $P$ just in the two
+short prescribed end segments. Away from the end boxes take its
+width below the compact clearances. The far arc and the remainder
+of $\alpha$ constitute the displaced loop. Embed the supplied
+filling off $Q$, missing the strip and $P$ in its interior since
+$2+2<m$. Gluing the strip gives the required disk. The extra
+marked sets can be avoided during these constructions by the
+same estimates.
+
+Take a small closed neighbourhood $N$ of the disk as in
+Lemma~\ref{H:neighbourhood}, missing the other crossings and the
+extra markings. Thus we have a ball $N$ and two individually
+equatorial proper balls $B_P,B_Q$ with disjoint rims $J,K$
+in $S=\partial N$. Their only intersections are the two given
+crossings. The local request will consist just of these data,
+with the orientations and models. Its answer is a PL automorphism
+of $N$ fixed on $S$ taking $B_P$ off $B_Q$. The inverse interchanges
+the moving side. The desired isotopy then comes from the supported
+ball construction.
+
+\emph{The meridian.}
+Use the separate identification
+\[
+ (N,B_Q)\simeq(D^q\times D^p,D^q\times0).
+\]
+For finite diagrams in $N-B_Q$ truncate at a smaller positive
+normal radius. Retract the shell onto the outer normal sphere by
+the PL prism of Lemma~\ref{H:charts}. The restriction to $S-K$
+uses the same deformation, since the extra shell there lies over
+$\partial D^q$. On $D^q\times\partial D^p$ contract the first
+factor. Decreasing the inner radius as needed, this calculates
+both groups $H_{p-1}$ as $\mathbb Z$ and identifies their
+generators by inclusion. All uses of an open complement refer
+to the indicated finite chains and homotopies in such truncations.
+For $p=2$ the same calculation reads loops by their integer
+displacement in the circle, detected by the oriented edge chain.
+
+Delete two tiny transverse disks at the crossings from $B_P$.
+The remaining chain equates $J$ with the sum of the two meridians
+in $N-B_Q$, with the local signs up to one common sign.
+Here is a chart check of the sign. In the crossing chart a
+positive normal disk gives the positive meridian. To compare
+with the chosen global product, transport its small boundary
+inside that chart along the sheet to a nearby point regular
+for the restriction of the change of charts to $B_Q$. The
+transport is a cylinder off the sheet. At the regular point
+the change has form \eqref{H:skew} along the sheet. Its
+determinant sign on each linear sector is the tangent sign
+times the normal fan sign. A normal sphere maps in the normal
+coordinates to the boundary of a radial ball, homologous with
+that sign to a smaller model boundary by the shell on the
+common fan. The tangential displacement can be contracted in
+the product. This compares the orientations even when no
+whole crossing box is an affine piece of the global product.
+Thus the opposite signs cancel, and $J$ is zero in
+$H_{p-1}(S-K;\mathbb Z)$ as well.
+
+\emph{From a standard spanning disk to an answer.}
+A standard $p$-disk in $S$ means a hemisphere of an equatorial
+$p$-sphere in a specified PL model of $S$. If $J$ bounds such
+a disk $E$ missing $K$, parametrize $S$ and cone over it to
+write $N$ in the model
+\[
+  |x|_1+|y|_1\le1,\qquad x\in\mathbb R^p,\qquad y\in\mathbb R^q,
+  \qquad E=\{y=(1-|x|_1,0,\ldots,0),\ |x|_1\le1\}.
+\]
+These inequalities abbreviate finite rational polyhedral charts.
+Move the graph inwards by multiplying its first normal coordinate
+by $1-\epsilon$, with $\epsilon>0$ small enough for separation
+from $B_Q$. This is an unknotted proper disk with rim $J$.
+Indeed on the interval $[-b,b]$ in the first normal coordinate,
+$b=1-|x|_1-\sum_{j>1}|y_j|$, send $0$ to $(1-\epsilon)b$,
+fix the endpoints and interpolate on the halves. The slopes
+are constant, so this is PL, including at $b=0$. It sends the
+flat proper disk to the new graph. Two individually equatorial
+proper disks with the same rim are identified relative to the
+boundary. Use the two standardizations and cone their boundary
+discrepancy in the standard pair, where it preserves the equator.
+This gives the required answer.
+
+\emph{The case $p=2$ in every dimension.}
+The meridian calculation gives a nullhomotopy of $J$ in $S-K$.
+Take a small standard circle with its flat spanning disk in
+that region. By Lemma~\ref{H:position} in $m-1\ge4$ carry $J$
+to that circle and pull the disk back. Here and below a small
+flat disk in a model chart can be taken standard. For instance
+in $\partial(D^{p+1}\times D^{q-1})$ take a hemisphere of
+$\partial D^{p+1}\times0$, move it to a little cube in one
+facet by matching the boundary and extending on the two balls
+of $\partial D^{p+1}$, then cone over $D^{p+1}$ and take the
+product. A chart box elsewhere can be matched by a ball map
+extended over its complementary ball. This proves the local
+request for $p=2$ directly, hence also the stated two-dimensional
+sheet operation whenever the strip filling is supplied.
+
+\emph{Preparation in higher dimensions.}
+For $p\ge3$ the model of $(N,B_P)$ gives a standard spanning disk
+$E_0$ of $J$ in $S$. Put its interior transverse to $K$ keeping
+a short collar of its rim fixed. A standard hemisphere has the
+product tube supplied by the preceding model, restricted off
+its rim. For crossings regular in a prescribed larger sheet's
+product coordinates one can move the other sheet first and
+invert the change, transporting the coordinates. The same deletion
+of small transverse disks now on $E_0$ in $S$ says the sum of
+its intersection signs with $K$ vanishes. The normal meridian
+to $K$ is the same generator as above. Pair the crossings with
+opposite signs.
+
+The new ambient region $S-J$ has the path calculation of
+$S^{q-1}$ by the truncated product for the standard $J$.
+In particular all the required loops there fill. Its sheets
+$\operatorname{Int}E_0,K$ have dimensions $p,q-1$.
+There are two cases.
+\begin{enumerate}
+\item For $p=q=3$ keep $E_0$ fixed and move the two-dimensional
+$K$. After each strip displacement the needed filling is in
+\[
+ (S-J)-\operatorname{Int}E_0=S-E_0 .
+\]
+Put $E_0$ into the flat cube model just described. Any supplied
+polygon missing the cube misses a sufficiently small full
+rectangular ball about it. That ball's exterior in $S$ is a
+modelled ball by Lemma~\ref{H:collar}, giving the filling.
+Apply the already proved $p=2$ operation repeatedly, retaining
+the transported model of $K$ and fixing the remaining crossing
+boxes. The number of pairs was specified before this loop.
+Invert the composite once to move $E_0$ off the original $K$.
+All changes extend by the identity near $J$.
+\item Otherwise both new dimensions are at least three and
+$m-1\ge6$. Prepare \emph{all} pairs in the same $S-J$, before
+any move. In each individual sheet model choose one ball chart
+containing all marked crossings. By small changes in disjoint
+boxes put them in positions with no three collinear and no four
+coplanar, avoiding finitely many proper spans one point at a
+time. Pull back the straight segments joining paired points.
+The arcs of different pairs are disjoint in either model and
+meet the other sheet only at their own endpoints. Fill each loop
+in $S-J$ as above. Embed the fillings successively with interiors
+missing both sheets and all previously embedded disks. Both
+sheets have codimension at least three and $2+2<m-1$.
+Thus these disks are disjoint, including their boundaries.
+Take pairwise disjoint small neighbourhoods, using the minimum
+of the positive clearances and the thresholds in
+Lemma~\ref{H:neighbourhood}. This produces the list of local
+requests of dimension $m-1$, sorting their two dimensions.
+On return use the given automorphism or its inverse on each
+neighbourhood to move the disk side. The supports are disjoint.
+\end{enumerate}
+In either case the resulting $E$ is still standard in $S$,
+has boundary $J$ and misses $K$. The construction from $E$
+finishes the local request. The second case of this preparation
+is the only recursive step. Lemma~\ref{H:rows} with rank $m$
+therefore applies to the local requests, whose input checks
+involve just the supplied ball models, incidences and signs.
+In particular no lower-dimensional list depends on the result
+of an earlier cancellation at that lower dimension. No group
+triviality assertion for an arbitrary open set occurs in the
+rank induction.
+\end{proof}
+
+\section{A relative product construction}\label{H:handles}
+
+Here $W$ is a connected oriented finite PL $n$-manifold, $n\ge6$,
+with boundary the disjoint union of two nonempty connected closed
+manifolds $M_0,M_1$. We work with a decomposition and a PL
+identification of its total space with $W$, retaining the two
+parametrized ends under each change. The parametrizations can
+be transported, so the final product need only carry ends to
+ends. We give the details of the handle argument of
+\cite[\S25]{H:PP} needed for this interpretation.
+
+\subsection{Changes of decomposition}
+
+Start with $M_0\times I$. An index $k$ handle is a ball
+$D^k\times D^{n-k}$ attached to the current upper boundary
+along the first of the two tubes
+\[
+ T_a=\partial D^k\times D^{n-k},\qquad
+ T_b=D^k\times\partial D^{n-k}.
+\]
+On the level the latter replaces the former. Their central
+spheres are the attaching sphere and belt sphere. Zero starts a
+component and $n$ caps one. The blocks of $W$ indexed by faces
+of $M_0$ give the starting product by Lemma~\ref{H:collar}.
+Take all remaining blocks in nondecreasing face dimension,
+\emph{including} the faces of $M_1$. In \eqref{H:blocks} every
+proper face is earlier and every proper coface later. Thus for
+a $j$-face the full attaching region is
+$\partial D_\sigma\times B_W(\sigma)$, off $M_0$. The normal
+ball is the cone on a sphere or, on $M_1$, the cone on a ball
+$L$. In the latter case the original boundary portion is
+$D_\sigma\times\operatorname{cone}\partial L$ in the second
+tube, touching the first only at the rim. The frontier cut is
+still a free coordinate on the mixed carriers in $M_1$. Thus
+this gives genuine handles of the intrinsic cobordism, with
+the final level exactly $M_1$.
+
+Insert or absorb short product collars using
+Lemma~\ref{H:collar}. For reversal let $F$ be the unchanged
+closed exterior in the level and $R$ the common rim. The trace
+of a handle, with a short preceding collar, consists of
+$F\times I$ and $(T_a\times I)\cup H$, glued on $R\times I$.
+The second piece is a ball by absorbing the collar at its
+boundary patch. Its boundary is the two labelled tubes and
+the intervening rim cylinder. Match to the analogous ball
+made with $T_b\times I$ instead by the given tube maps and
+reversed rim parameter, then extend by coning. This proves
+reversal with index $n-k$, also for empty end tubes.
+
+An isotopy of an attaching map induced by an ambient level
+isotopy extends over a preceding collar by the time cutoff in
+Lemma~\ref{H:position}. Carry all later data by the resulting
+identification. A tube can be shrunk to any prescribed smaller
+similar normal ball. Indeed use an outside collar of its rim
+for room in a larger concentric model of radius two. In each
+simplicial cone of rays and with time $t$ replace the cut at
+radius one by the cut at $1-(1-\lambda)t$, $0<\lambda<1$.
+The inner and outer regions in the cylinder have the same
+respective face orders as the old ones. On a cone the radial
+height is affine. Matching flag subdivisions preserves time,
+since corresponding vertices of the regions are at the same
+end times and averages preserve that equality. This gives a
+PL isotopy fixed on the outer rim, with the actual homothety
+on the inner ball at the end. Use its product with the central
+sphere. Positive normal size can be shrunk as far as needed.
+
+If consecutive indices are $k\ge j$, the two relevant spheres
+on the intermediate level have dimension sum
+$n-k-1+j-1<n-1$. Separate them by Lemma~\ref{H:position} and
+shrink the later attaching tube. An ambient shrink of the belt
+tube off this attachment can be implemented by applying its
+inverse to the attachment instead. The attachment now lies on
+the unchanged level and can precede the first handle. Empty
+spheres give independent operations. The same argument works
+against the union of a disjoint family of equal index. Thus sort
+by decreasing inversion count and make each equal-index family
+simultaneous by processing its prefixes.
+
+To remove zero handles use the graph with vertices the initial
+collar and the zero balls, with edges the one-handles. It is
+connected since all higher attaching regions are connected.
+Along a rooted spanning tree absorb each new zero ball with
+its incident tree handle into the preceding collar. They form
+a ball attached at the other foot, as seen by matching the
+attaching disks to hemispheres and extending over the two balls.
+Carry the remaining attachments. Insert a terminal collar, reverse
+and repeat to remove $n$-handles with some $(n-1)$-handles.
+Reverse back. These operations eliminate both extreme indices.
+
+\begin{lemma}\label{H:single}
+Two consecutive handles of indices $k,k+1$, $1\le k\le n-2$,
+can be removed when the second attaching sphere meets the first
+belt sphere at just one point in the regular transverse position
+of Lemma~\ref{H:position}.
+\end{lemma}
+\begin{proof}
+Put $p=k$, $q=n-k-1$. Make both tubes thin enough for their
+entire intersection to lie in the crossing chart, using the
+inverse-shrink convention for the belt tube. In axes $x,y$
+along the attaching and belt spheres the belt tube is locally
+$x\in X$ with $X$ a small convex $p$-ball. The attaching tube
+is locally $y\in Y=b(Z)$ for a small normal $q$-ball $Z$, by
+\eqref{H:skew}. Choose the radii so $X-a(Z)$, and $Y$ with
+the shifts arising from the linear change of belt coordinates,
+stay inside the core chart patches. Off the smaller patches
+compact separation excludes further overlap. The intersection
+is therefore the whole $X\times Y$. In either tube separately
+this gives a core ball patch translated by a small PL function
+of the normal parameter, times that parameter. In the attaching
+tube the patch is $A^{-1}X$ up to translation, and in the belt
+tube it is $Y$ up to a linear coordinate change and translation.
+
+To undo the translations choose a fixed larger core cube $D$.
+For translation components $v_i(z)$ depending on the parameter
+$z$, use in that cube the displacements
+\[
+ \max\{-h(x),\min\{v_i(z),h(x)\}\},\qquad
+ h(x)=\tfrac14\operatorname{dist}_\infty(x,\partial D).
+\]
+Here $x$ denotes the core coordinates of the tube being treated.
+Use zero outside. Shrink the radii first so this agrees with the
+full required translation on the smaller patch. The displacement
+has slope at most $1/4$ in the maximum norm for fixed $z$, with
+joint PL dependence. Hence the injectivity and coverage argument
+of Lemma~\ref{H:position} applies on each slice and gives a PL
+identification. By Lemma~\ref{H:collar} the closure of either
+tube outside the other is now a ball, being a complementary
+core ball times the normal ball.
+
+Write $O$ for the preceding manifold and $H,H'$ for the two
+handles. First view $H'$ alone as added to $O$. Their intersection
+is the closed part of its attaching tube outside the belt tube,
+a ball with product edge in either boundary. At the seam this
+patch touches the old attaching tube of $H$ along precisely
+$\partial X\times Y$ in the coordinates of the thinned tubes.
+Thus the old attaching tube together with $X\times Y$ is
+embedded in the new free boundary of $O\cup H'$. In $\partial H$
+the exposed part in the full union is the other closed difference,
+also a ball. Its complement there is the attaching ball for $H$
+on $O\cup H'$. The intersections include the common rims by the
+product description. Thus these are two ball additions absorbed
+by collars as in Lemma~\ref{H:neighbourhood}. The decomposition
+above them is carried along.
+\end{proof}
+
+\subsection{Slides}
+
+\begin{lemma}\label{H:slide}
+On a connected level $C$ with two disjoint index $r$ attachments,
+$2\le r\le n-3$, one can change the first attaching sphere $A_i$
+to an oriented sum with a parallel of the second $A_j$, adding
+either sign of $[A_j]$ in $H_{r-1}(C;\mathbb Z)$. For circles
+one can multiply its based word by any prescribed conjugate
+of the second word or its inverse. The total manifold is preserved
+with all subsequent attachments transported. One can leave the
+other members of a simultaneous family unchanged after shrinking
+their tubes.
+\end{lemma}
+\begin{proof}
+Attach $j$ first. A parallel of $A_j$ just outside its old tube
+now bounds a product-thickened $r$-disk, using $D^r$ times a point
+of $\partial D^{n-r}$ on the new side, extended across a short
+exterior collar. Join a patch of $A_i$ to a patch of that parallel
+by an embedded arc, otherwise in the unchanged level and off the
+other spheres. The relative class in the old $C$ may be prescribed.
+Choose short straight end intervals. Make the middle path miss
+the spheres by Lemma~\ref{H:position}, since each has codimension
+$n-r\ge3$. Use the punctured normal prism to push it past the
+$j$-tube enlarged by an exterior collar containing the chosen
+parallel, retaining only a last radial segment from outside.
+Thus the interior of the spanning disk is avoided. Perturb in
+the permitted open region to embed the arc by the edge construction
+there, since $2<n-1$. These changes have homotopies in the old
+level by the prism and box construction. Shrink other tubes.
+
+Here are details of the thickening of the arc. Write $m=n-1$ and
+$c=m-r\ge1$. Use $r-1$ transverse coordinates for a solid bridge
+and $c$ for a product thickening. In a straight chart these are
+ordinary prisms. At a bend the incoming and outgoing velocities
+are not negative multiples, by embeddedness. Take a rational
+linear coordinate $t$ positive on both, prescribing value one
+on both when independent. The arc is locally a broken linear
+graph $w(t)$ in the other coordinates. Subtraction of $w(t)$
+straightens it, with affine changes near both cuts away from
+the vertex. Where the arc changes charts one may take the cuts
+in affine regions of the overlap by first perturbing the crossing
+points there. A short straight common interval through each such
+point can be prescribed, and the intervening segments chosen
+in the old boxes by the path construction, keeping the two end
+intervals.
+
+For precision about fitting the prisms, at a straight overlap cut
+use the same small transverse parallelepiped in the two charts.
+In straight longitudinal coordinates it may be a graph of a
+linear shear over the transverse coordinates. Change to a
+perpendicular slice on a short subinterval by triangulating the
+product with that subinterval by interleavings, prescribing the
+shear at one end and zero at the other. Preserve the transverse
+coordinates. On each interleaving simplex the longitudinal edge
+has unchanged transverse coordinates, so the longitudinal
+displacement slope is bounded by twice the maximum shear
+displacement divided by the subinterval length. A sufficiently
+thin parallelepiped makes this less than $1/2$. Thus each
+longitudinal fibre is carried monotonically to its prescribed
+interval. The two resulting transverse bases, taken with compatible
+orientation, are connected by shears and positive scalings.
+Indeed row elimination uses signed swaps given by quarter turns,
+each a product of three shears, and paired sign changes given
+by squares of such turns. Divide each shear into equal small
+increments, and use successive ratios in a rational subdivision
+of the interval of a positive scaling. On each step preserve the
+longitudinal parameter and interpolate by interleavings. In the
+current transverse basis every interleaving simplex has transverse
+edges spanning that basis with parameter fixed, so the perturbation
+slope in the transverse directions is bounded by the vertex
+displacement times a constant obtained from the inverse edge
+matrices of the fixed transverse triangulation. Scaling the box
+and all displacements together preserves this estimate. Take the
+increments small enough for slice injectivity. These finite PL
+embeddings match at the cuts. Reverse one bridge coordinate and
+one spare coordinate together to choose the other orientation
+at the far end.
+
+At the two ends use the old product patches, continuing the
+spanning disk collar with its extra normals at the parallel.
+Thus the disk and the solid bridge form a product-thickened
+$r$-ball $B$, with one side a disk $L$ in $A_i$. Indeed the
+bridge adds a collar to a boundary disk of the spanning disk
+and carries the $c$ extra coordinates as a product. The other
+side of $\partial B$ is a disk by the exterior assertion of
+Lemma~\ref{H:collar}. Make all widths small enough for separation
+away from the stated common patches.
+
+To push $L$ over $B$, identify $B$ by boundary extension with
+\[
+ |t|\le h(x),\qquad h(x)=1-|x|_1,\qquad x\in D^{r-1},
+\]
+using the cross polytope for the base and $L$ as lower graph.
+Thicken the model to the ball $|t|+|z|_1\le2h(x)$,
+$z\in\mathbb R^c$. Here is an explicit embedding of this support.
+In the product thickening of $B$ use the base point with $t$
+clamped to $[-h(x),h(x)]$ and normal coordinate $\lambda z$.
+When $|t|>h(x)$ continue in an exterior collar of that product
+ball a distance $\delta(|t|-h(x))$ from the corresponding graph
+point with that normal coordinate. Take $\lambda,\delta$ positive
+and small. The formulas agree at the seam and give a PL embedding.
+The remaining sheet $F=\overline{A_i\setminus L}$ meets $B$
+only at the rim of $L$. On $B$ we have $h\le C\operatorname{dist}
+(\,\cdot\,,F)$ for a computed constant $C$. Indeed both functions
+are nonnegative PL on a common subdivision, and comparison at
+vertices with positive denominator suffices, the other vertices
+having numerator zero. The extra displacement from the clamped
+point on $B$ is at most $C'(\lambda+\delta)h$ by the finite
+slope bounds. Choose $CC'(\lambda+\delta)<1$. This keeps the
+support off $F$ except at the fixed rim. Other disjoint compact
+attachments can be avoided by their clearances.
+
+On each $t$-interval of this support send the quarter point to
+the three-quarter point, fixing the endpoints and interpolating
+affinely on the two parts. The slopes are constant, giving a
+PL change fixing the boundary and moving the lower graph at
+$z=0$ to the upper one. Apply the supported ball isotopy in the
+level after the $j$ attachment. The resulting attaching sphere
+lies in the unchanged part of $C$, since the part of the spanning
+disk inside the new tube is interior to $B$. Shrink its transported
+tube into that unchanged part. We can again attach both handles
+simultaneously. In $C$ the boundary of the bridge gives the stated
+homology addition with the chosen sign, using the parallel collar.
+For circles the new detour crosses the bridge, goes around the
+parallel and returns along the bridge. More precisely write the
+based old word as $w=\alpha\tau\beta$ with $\tau$ the replaced
+interval and both whiskers included. If $c$ goes from its entry
+to the parallel and $\eta$ is the whisker for the second based
+relator $R_j$ there, the new word is
+\[
+ (\alpha c\eta^{-1})R_j^{\pm1}(\alpha c\eta^{-1})^{-1}w .
+\]
+Endpoints on the small disk patches are identified by their
+short arcs. Thus for right multiplication by
+$T R_j^{\pm1}T^{-1}$ prescribe $c=\alpha^{-1}wT\eta$ and
+retain a marked base point away from the patches.
+\end{proof}
+
+We will also use an insertion in an empty level box, shrinking
+existing tubes first. Attach a ball
+$D^2\times[-1,3]\times D^{n-3}$ along
+\[
+ \bigl((\partial D^2\times[-1,3])\cup(D^2\times\{-1\})\bigr)
+     \times D^{n-3}.
+\]
+The patch is a ball by the complement of the opposite disk in
+the first three coordinates. The entire addition is absorbed
+by a collar. First adding the part over $[1,3]$ gives index
+two with a circle null in the box. The part over $[-1,1]$
+then attaches along its entire first-factor boundary as index
+three. The ordering argument allows postponing this three-handle.
+
+\subsection{The end indices}
+
+\begin{lemma}\label{H:one}
+Given tree reductions for $M_0,M_1,W$, one can eliminate handles
+of indices $0,1,n-1,n$.
+\end{lemma}
+\begin{proof}
+Work after the extreme-index removal. The level just above all
+one-handles has free edge group on their passages, with the same
+readings as the part of the manifold up to that level. Indeed
+the punctured $M_0$ left after removing the feet is connected by
+replacing path portions in the balls by paths on their rims.
+It has tree reductions obtained from $M_0$ by Lemma~\ref{H:strips},
+since the balls and their rims have reductions. For the level
+the new strips have sections $S^{n-2}$ and for the manifold
+the sections are $D^{n-1}$. Thus the same oriented letters
+and the same cancellations apply. Each two-handle introduces the
+relation from its attaching circle and higher handles introduce
+none. The attaching section for index $j\ge3$ retracts to
+$S^{j-1}$.
+
+Choose a passage letter $s$ and its loop. Using the identification
+of the decomposition with $W$, fill the loop from the given tree
+reductions. Read the disk by the substitutions of
+Lemma~\ref{H:strips}. This supplies an actual list of words
+and signs with free cancellations giving
+\[
+              s=\prod_{\ell=1}^a
+              T_\ell R_{j_\ell}^{\epsilon_\ell}T_\ell^{-1},
+ \qquad \epsilon_\ell\in\{-1,1\},
+\]
+where the $R_j$ are the old two-handle words. The existence of
+this list follows by reading a particular reducing disk. In
+particular an empty list of relators with a passage would give
+a free reduction of one letter, which is impossible.
+
+Insert the pair of indices two and three in a box off the old
+two-handle tubes. The new three-handle can follow those attachments
+without changing them. Slide the new null circle according to
+the displayed list, keeping the old circles fixed in the common
+level. Lemma~\ref{H:slide} and free cancellation now give a free
+homotopy to an embedded loop with one straight passage through
+the chosen one-handle and return in the punctured $M_0$. Such
+a return path can be made embedded by the edge construction.
+Use Lemma~\ref{H:position} to carry the new circle to this
+representative, transporting all other attachments at its level.
+In a crossing box a further small translation can avoid the
+lower faces on the transported core while keeping exactly one
+crossing. Place the chosen one-handle last and the new two-handle
+first. Lemma~\ref{H:single} removes them.
+
+Repeat by induction on the number of one-handles removed, carrying
+the current decomposition, its identification with $W$, and the
+three tree reduction tables through each step. The number of
+other handles need not decrease. On reversal the analogous
+procedure introduces original indices $n-2,n-3$ only and so
+cannot recreate a one-handle. Reverse back to finish.
+\end{proof}
+
+\subsection{The middle indices}
+
+\begin{theorem}\label{H:product}
+In $\IS$, uniformly in $n\ge6$, suppose $W,M_0,M_1$ as above
+have tree reductions, and both pairs $(W,M_i)$ have acyclic
+integral relative chains. Then $W$ admits a rational PL
+identification with $M_0\times I$ carrying ends to ends.
+In particular $M_1$ and $M_0$ are PL identified.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{H:one}. At each further stage let $k$ be the
+smallest remaining index and let $W_i$ denote the manifold
+through the handles of index $i$, including the starting collar.
+The calculations below use Lemma~\ref{H:chains}. By excision
+and projection to $(D^i,\partial D^i)$, the relative groups of
+$(W_i,W_{i-1})$ are free on the $i$-handles in degree $i$,
+zero elsewhere. Therefore $H_k(W_k,M_0)$ is free on the lower
+handles. For $i\ge k+2$ the two relative groups at $k+1$ and
+$k$ of the new stage vanish, giving an isomorphism at $k$
+relative to $M_0$. Since $H_k(W,M_0)=0$ we obtain
+$H_k(W_{k+1},M_0)=0$. The connecting map
+\begin{equation}\label{H:row}
+ H_{k+1}(W_{k+1},W_k;\mathbb Z)\longrightarrow
+ H_k(W_k,M_0;\mathbb Z)
+\end{equation}
+is consequently onto. If no upper handles are present this is
+already a contradiction.
+
+One can extract a preimage directly. Represent a chosen lower
+generator by its core with the attaching cylinder continued
+through the collar to $M_0$. Fill this relative cycle by a
+$(k+1)$-chain $c$ in $W$ using the given relative exactness.
+For $i$ descending from the top to $k+2$, the image of $c$ in
+the chains of $(W_i,W_{i-1})$ is a cycle. Solve there for a
+primitive $b$ and subtract the boundary of a lift of $b$.
+This leaves $c$ in $W_{i-1}$ with the same relative boundary.
+At $W_{k+1}$ its upper coefficients give the desired integral
+combination. This uses just the supplied subcomplexes after
+common subdivision.
+
+The image of an upper generator is represented by its oriented
+attaching sphere. Its coordinate at a chosen lower handle is
+the signed intersection with the corresponding belt sphere,
+up to a common orientation sign. In the lower product project
+to $D^k$ relative to its boundary. Zero has precisely the belt
+crossings as preimages on the attaching sphere. Pass to the
+quotient relative to the complement of a tiny open central
+ball, which preserves the top generator by the prism shell.
+After transverse position and shrinking this ball further,
+only the affine crossing patches remain, by compact clearance
+elsewhere. Each has projection degree the sign of its linear
+determinant. This proves the formula integrally and also
+shows that the coordinate is a homomorphism on the homology
+of the intermediate level.
+
+Assume first $2\le k\le n-4$ and denote that level by $C$.
+It is obtained from $M_0$ by replacing the disjoint tubes
+$S^{k-1}\times D^{n-k}$ by $D^k\times S^{n-k-1}$. The exterior
+of the open tubes is connected and has tree reductions. Indeed
+for paths between its vertices and for the finite list of
+fundamental loops, use paths and disks in $M_0$, perturb off
+the cores of codimension $n-k\ge4$ by Lemma~\ref{H:position},
+and push out of the punctured tubes by the truncated prism.
+The new pieces have reductions since $n-k-1\ge3$, and their
+rims are connected since $k\ge2$. Lemma~\ref{H:strips} gives
+the corresponding path data on $C$. With one chosen belt
+deleted there is the same filling procedure for any supplied
+loop. Its portion in the corresponding punctured replacement
+piece pushes back onto that rim by the prism in the $D^k$
+coordinate. The remaining pieces are as before. This supplies
+the extra disks required when $k=2$.
+
+Fix one lower handle. Its row in \eqref{H:row} has integer gcd
+one. By Lemma~\ref{H:slide} on $C$ with $r=k+1\le n-3$ one
+can add or subtract one upper coordinate to another. Compute
+a list of such operations giving a unit by Euclidean division,
+expanding quotients into repetitions, allowing permutation of
+the disjoint family. The one-entry case needs no operation.
+Perform these slides on the attaching spheres. Only the one
+homology coordinate has been prescribed. Carry the other
+attaching data along.
+
+Place this lower handle last and the resulting upper handle
+first among their respective families. In $C$ arrange transverse
+position of this one attaching sphere against the chosen belt.
+Their dimensions are $k,n-k-1$ in $n-1\ge5$. The sum of signs
+is a unit. Keep one crossing of the required sign and its
+regular chart, and remove the opposite pairs by
+Lemma~\ref{H:whitney}. The disk hypotheses follow from the
+level calculations above. If the attaching sphere has larger
+dimension, use the inverse change to move that sphere, retaining
+the belt. Only when $k=2$ is a two-dimensional sheet involved,
+and then the fixed larger sheet is precisely the belt. Other
+attachments on that level move with the selected attaching
+sphere. Each operation removes exactly two crossings for this
+one pair of handles and fixes the retained crossing neighbourhood.
+Use Lemma~\ref{H:single} for the last crossing. This removes two
+handles without introducing any new ones.
+
+Reorder and repeat until either the list is empty or only
+$n-3,n-2$ occur. On reversal these are three and two. The
+relative calculation at the other end allows the same procedure
+for a smallest index two, including at $n=6$. A remaining list
+consisting solely of threes contradicts the relative acyclicity,
+by the free relative calculation. Thus only a product collar
+remains, and the carried PL identifications give the result.
+
+For the formal inductions one can keep at each cancellation the
+current finite handle list, the gluing and collar maps and the
+identification with the original marked manifold and its ends.
+The link charts, tree reductions and exactness matrices are
+transported by Lemmas~\ref{H:charts}, \ref{H:strips}
+and \ref{H:chains}, or recomputed from these data. All these
+conditions have positive finite checks. Order changes use the
+inversion and family counts, and the end procedures have their
+own two initial counts. Within a middle cancellation take first
+the calculated division list and then the actual transverse
+crossing count. The two outer middle passes each use at most
+their starting handle count, allowing idle steps at the end.
+The proof at every loop is induction on existence of a checked
+prefix as in Lemma~\ref{H:rows}. In particular the dimension is
+free throughout this argument. The filling procedure in a belt
+complement was used only on the loops actually constructed.
+\end{proof}
+
+\section{Punctures and the six-dimensional filling test}\label{H:end}
+
+\begin{lemma}\label{H:puncture}
+For $d\ge3$, from $C_d(K,w)$ one obtains an oriented closed
+PL manifold. Removing the interior of a small model $d$-ball
+gives a connected PL manifold with modelled spherical boundary,
+tree reductions and integral homology of a point, with the
+corresponding bases.
+\end{lemma}
+\begin{proof}
+Use the vertex traces in Lemma~\ref{H:charts}, the tree for
+connectivity and the unpaired top cycle in Lemma~\ref{H:chains}.
+Divide by its common absolute coefficient to obtain the coherent
+primitive generator. Take the little ball inside a facet chart,
+subdividing at its boundary. Paths crossing the removed ball
+can use its connected rim, and the strip substitutions with ball
+and simply connected rim give tree reductions on the exterior.
+For the pair of $K$ with that exterior the only nonzero relative
+group is $\mathbb Z$ in degree $d$ by excision. The map on top
+homology is a unit, by restriction of the coherent cycle to the
+little ball. Exactness gives the claimed homology and the integral
+algorithm gives bases.
+\end{proof}
+
+\begin{theorem}\label{H:high}
+For the specified finite tests,
+\[
+ \IS\ \vdash\
+ \forall d,K,w\ \bigl((d\ge6\ \land C_d(K,w))
+                    \ \longrightarrow\ \exists r\,M_d(K,r)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Remove the interiors of two disjoint small balls $D_0,D_1$,
+obtaining $W$ with ends $M_i=\partial D_i$. The path argument
+of Lemma~\ref{H:puncture} applies twice. For either $i$, the
+single puncture $W\cup D_i$ has the homology of a point. Its
+pair with $D_i$ is acyclic, including degree zero by connectedness.
+Excision gives $H_*(W,M_i;\mathbb Z)=0$. Theorem~\ref{H:product}
+now gives a cylinder between the ends. Both matching maps on
+the caps extend by coning, so this is the sphere with a product
+collar between its hemispheres, absorbed into one of the balls.
+Lemma~\ref{H:moves} gives the trace starting at the specified
+$K$. All procedures use the given $w$, without a search for
+certificates from $K$ alone.
+\end{proof}
+
+Call a \emph{filling} of a certified five-complex a finite connected
+oriented PL six-manifold $V$ with boundary PL identified with
+$K$, tree reductions and integral homology of a point. Include
+all link charts with boundary rims marked, the identification,
+tree data and integral paired bases with inverses, leaving just
+one degree-zero generator. This is the numerical test in
+\cite[\S26]{H:PP}.
+
+\begin{proposition}\label{H:filling}
+In $\IS$, under $C_5(K,w)$ the existence of a filling is equivalent
+to $\exists r\, M_5(K,r)$.
+\end{proposition}
+\begin{proof}
+A trace identifies $K$ with the simplex boundary. Use the simplex
+with its cone contractions and the given boundary identification.
+Conversely remove a little open six-ball from a filling and call
+the result $W$ with new boundary component $S$. The ball and its
+rim give tree reductions on $W$ by the strip calculation.
+Excision from the pair of $V$ with the ball gives
+$H_*(W,S;\mathbb Z)=0$ since the inclusion is an isomorphism
+on degree zero and both spaces have the homology of a point.
+Thus $S$ generates $H_5(W)$, and the other positive groups
+vanish. The sum of oriented top simplices of $W$ has as boundary
+the two coherent end cycles with their boundary orientations.
+Their images therefore sum to zero in homology. The generator
+from $K$ maps to a generator as well. By the given sphere
+homology and the degree-zero comparison, exactness yields
+$H_*(W,K;\mathbb Z)=0$. Theorem~\ref{H:product} in dimension
+six identifies the two ends, and Lemma~\ref{H:moves} converts
+this identification to the required trace.
+\end{proof}
+
+\begin{corollary}\label{H:double}
+For $C_5(K,w)$ let $W$ be the single puncture of
+Lemma~\ref{H:puncture}. Its double with an intervening boundary
+collar has a trace to the standard five-sphere. In particular
+one obtains a rational PL realization of $W$ as a compact
+domain in $\mathbb R^5$ with an exterior collar. There is a
+rational PL embedding of a closed cubical shell
+\[
+ P\colon U=\{x\in\mathbb R^5:1\le |x|_\infty\le4\}
+      \longrightarrow\mathbb R^5
+\]
+parametrizing a two-sided collar, with smaller radii toward
+the cap. The shell with a model cap on the inner end and the
+remaining core of $W$ attached along the outer end is PL
+identified with $K$.
+\end{corollary}
+\begin{proof}
+Give $W\times I$ the product data of
+Lemmas~\ref{H:charts}, \ref{H:strips} and \ref{H:chains}.
+It has reductions and the homology of a point. Its boundary
+is the double $D$ with a collar on $\partial W=S^4$. It has
+tree reductions by the strip calculation. Relative to one
+copy of $W$ together with this collar, the homology of $D$
+is that of $(W,\partial W)$ by excision. This is $\mathbb Z$
+in degree five only, by the pair sequence. The same sequence
+for $D$ therefore gives the sphere homology, and integral
+reduction supplies the specified bases. Its vertex links have
+traces by Lemma~\ref{H:moves} applied to the product link
+models. Hence $D$ has an actual $C_5$ certificate and
+$W\times I$ is an actual filling of $D$. Apply
+Proposition~\ref{H:filling} to $D$.
+
+In the opposite copy of $W$ omit a small open ball. The remainder
+of the modelled sphere is a modelled ball by
+Lemma~\ref{H:collar}. Put it in a convex five-ball, retaining
+the original copy of $W$ and collars on both sides of its
+boundary. Use the given standard boundary model and the fan
+shell identifications on the two parts of $U$, for instance
+using $|x|_\infty=2$ as the common cut. The Euclidean sphere
+of radius three lies strictly inside $U$, since $\sqrt5<3<4$.
+The remaining compact core meets the shell image just in its
+outer end. Replacing the collar widths and matching the cap
+by coning recovers $K$. The use of a filling here is confined
+to the double, whose filling is already given.
+\end{proof}

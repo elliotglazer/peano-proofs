@@ -1,0 +1,237 @@
+\section{Computing equations before reduction}\label{cf:integral}
+
+In an integral presentation the root map $t\mapsto 1+ptE_{12}$
+has the identities of the full root line. The reduced map in
+characteristic $p$ is constant. This distinction matters for the
+\record{editor/04-integral-closure.md}{toral closure definitions}.
+
+\begin{theorem}\label{cf:hopf}
+For a finite list of maps from additive groups or split tori to
+a finite product of general linear groups over $\Z$ or a finite
+field, given by polynomial or Laurent polynomial entries including
+the reciprocal determinants, one can compute by primitive recursion
+generators of the largest Hopf ideal killed by all the maps. The
+maps are assumed to respect the group laws as polynomial identities.
+The calculation over $\Z$ gives equations that can subsequently be
+reduced at any prime.
+\end{theorem}
+
+We prove the theorem in stages. The first three also give a division
+procedure over the fields in Section~\ref{cf:towers}.
+
+\subsection{A bound from a counting polynomial}\label{cf:count}
+Let $U\subseteq\N^r$ be closed downwards with a fixed primitive
+recursive membership test. Assume we have a rational polynomial $P$
+of degree at most $r$ and $A\in\N$ with
+\[
+            \#\{v\in U:|v|\le t\}=P(t)\qquad(t\ge A),
+            \qquad |v|=\sum_jv_j.
+\]
+We bound the degrees of all minimal excluded vectors by a primitive
+recursive function of $(r,P,A)$.
+
+Start with one cell $\N^r$. At level $k$, initially $r$, maintain
+disjoint cells $b+\N^J$ with free coordinates $J$ of number at most
+$k$. Maintain the formula for the count in their union for
+$t\ge A$ with $\deg P\le k$, updating both $P$ and $A$. For $k>0$
+a full cell with $k$ free coordinates contributes
+$B_b(t)=\binom{t-|b|+k}{k}$ once $t\ge|b|$, by counting the
+increments and a slack coordinate. Choose $T\ge\max(1,A)$ above
+all base sizes and all sign thresholds of the nonzero polynomials
+\[
+                P-\sum_{b\in L}B_b
+\]
+for all sublists $L$ of the $k$-cells, counting each by its label.
+For a threshold take one plus the sum of absolute values of lower
+coefficients divided by the absolute leading coefficient.
+
+Mark each $k$-cell for which $b+T\mathbf1_J\in U$. All its points
+of total degree at most $T$ belong to $U$. At $T$ the difference
+for the marked sublist is thus nonnegative, so its coefficient in
+degree $k$ is nonnegative. If $m$ cells are marked,
+$[t^k]P\ge m/k!$. In an unmarked cell at least one increment of
+a surviving point is less than $T$. Its contribution is at most
+$kT(t+1)^{k-1}$. Each smaller cell contributes at most $(t+1)^{k-1}$.
+If any marked cell misses a point $b+u$, use the same bound there
+with $T$ replaced by $1+\max_j u_j$. The resulting upper polynomial,
+using the full counts for the other marks, has smaller coefficient
+in degree $k$ than $P$. Evaluation past the sign threshold of the
+difference contradicts the bound. Thus every mark is full. Using
+the upper estimate with all marks retained also gives
+$[t^k]P=m/k!$.
+
+Remove the marked cells, subtract their polynomials and raise $A$
+to include their base sizes. Split each unmarked $k$-cell by the
+nonempty set of increments below $T$ and their exact values,
+shifting the other free coordinates up by $T$. No point of $U$ is
+lost. This takes us to $k-1$. At zero test the singletons. For a
+uniform bound branch over all mark choices consistent with the
+coefficient count, including all singleton bases at the end. Take
+$B$ strictly larger than zero and all base coordinates seen. In the
+actual union of accepted cells clipping every coordinate at $B$
+preserves membership, even for fixed coordinates. Hence $rB$ bounds
+the minimal excluded degrees. The tree is expanded by $r+1$
+applications of a finite list operation. The assertions of coverage,
+degree and count on the actual path are universal with primitive
+recursive matrices. No uniform evaluation of membership programs
+is involved.
+
+\subsection{Obtaining the count}\label{cf:hilbert}
+Work over $\Q$, a finite field or $k$. In $r$ polynomial variables
+take a free graded module with basis shifts $s_i\ge0$ and relations
+given by homogeneous columns of degrees $d_j$. Entry $ij$ has
+degree $d_j-s_i$ when nonzero. We compute the cumulative polynomial
+and a valid threshold for the quotient.
+
+Take a largest nonzero minor $\delta=\det C_R$ with selected columns
+$C$ and rows $R$. If the matrix has rank zero use just the free
+counts $\binom{t-s_i+r}{r}$ valid for $t\ge s_i$. Otherwise for
+each column $u$,
+\[
+                 \delta u=C\operatorname{adj}(C_R)u_R .
+\]
+This follows on other rows by the vanishing of bordered minors.
+Thus projection to $R$ preserves the dimensions of the relation
+spaces. Add the free counts on the other rows to the quotient
+count on $R$. This is an equality of counts. On $R$ the adjugate
+shows that $\delta$ kills the quotient. A nonzero constant ends
+the calculation, including for zero variables.
+
+For $e=\deg\delta>0$, homogeneity follows from the shifts.
+Make $\delta$ monic in the last variable by a linear change of
+coordinates and rescaling. Take for the last axis a vector with
+nonzero value, by the grid test. Enlarge a small finite field first,
+which preserves each graded rank by minors. Division by $\delta$
+leaves a free module over one fewer variable on the selected rows
+times $X_r^j$ for $0\le j<e$, with shifts $s_i+j$. Present the
+required quotient by reducing the projected columns times the same
+powers modulo $\delta$. Indeed any multiplier first reduces to such
+powers and degrees are preserved. Add the successive free counts
+and take the maximum of their thresholds. There are at most $r+1$
+passes. For each supplied $t$ above the threshold the calculation
+is checked by ranks in finite coefficient spaces.
+
+\subsection{Division and elimination}\label{cf:division}
+For a homogeneous ideal specified by generators, form the matrix in
+each requested degree from their monomial multiples. In lexicographic
+order the possible leading monomials are exactly the pivot positions.
+Their complement is closed downwards by multiplication, and its
+cumulative count is the quotient count. The preceding two procedures
+therefore bound the degrees of the minimal leaders. Keep homogeneous
+pivot rows through the bound. Every nonzero homogeneous ideal member
+can be reduced to zero by these rows. The number of monomials in
+its degree bounds the successive cancellations. With eliminated
+variables first, rows led by a retained monomial lie in the retained
+variables. These rows generate the elimination ideal, by the same
+division.
+
+For an affine calculation homogenize the given generators with a
+retained $h$. Every supplied ideal expression homogenizes to a
+common degree at least the maximum product degree. Thus some power
+of $h$ times the homogenized result lies in the generated homogeneous
+ideal. Setting $h=1$ after elimination gives precisely the affine
+elimination ideal. For affine division use instead, within each
+homogeneous degree, total degree away from $h$ followed by
+lexicographic order away from $h$. This respects multiplication.
+On setting $h=1$ the leaders are degree-lexicographic and still
+divide the required leaders. Retain all row expressions. Divide any
+input, setting aside terms indivisible by the leaders. The degree
+does not increase. A remainder in the ideal has to be zero, so
+the standard monomials, those divisible by no leader, form a basis
+of the quotient.
+
+For a substitution $X_i\mapsto f_i(z)$ use graph equations and
+$z_jz'_j-1$ for inverted parameters. Eliminate all parameters and
+their inverses. In fact for a kernel polynomial $f$ of degree $d$,
+put $M=\max(1,\max_i\deg f_i)$ after replacing negative powers by
+inverse variables. Replacing one factor at a time expresses the
+difference from the substituted polynomial using products of
+degree at most $Md$. Cancel opposite powers by the inverse relations.
+The final Laurent polynomial is zero. Thus
+$h^{Md-d} f^{\rm hom}$ is already in the homogeneous graph ideal.
+The zero input needs no expression.
+
+\subsection{Integral contraction}\label{cf:lattice}
+For an integral substitution let $J$ be the homogeneous rational
+elimination ideal, retaining $h$. In each degree take
+$L_d=J_d\cap\Z^{N_d}$ in the coefficient lattice. To compute
+it, impose integer linear equations for $J_d$ one at a time.
+On the current basis, reduce a nonzero equation by unimodular
+column operations to one gcd and zeros, then drop that pivot.
+Successive extended Euclidean algorithms suffice. Thus $L_d$ is a
+direct summand with rank $\dim_{\Q}J_d$. The $L_d$ form a graded
+ideal, and its images over all prime fields have precisely the same
+graded dimensions as $J$.
+
+Compute the quotient count for $J$ and the uniform degree bound
+$b$ of Section~\ref{cf:count}. It applies to the leading monomials
+over $\Q$ and over every prime field. The required tests over a
+prime field use degree matrices from $L_d$ reduced modulo the
+prime. No integral generator list is presumed. In degree $t$,
+monomial multiples of the bases through $b$ consequently span
+$L_t$ rationally and modulo every prime. Write the columns in a
+basis of $L_t$. For positive rank the maximal minors have gcd one,
+since a prime dividing that gcd would lower the rank. Each minor
+times any coordinate vector is in the span by the adjugate, so
+B\'ezout gives the whole lattice. Rank zero needs no columns.
+Set $h=1$. The explicit homogenization above applied to an integral
+kernel element yields an integral member of $J$, and every output
+row vanishes integrally since it vanishes rationally. This proves
+the integral kernel calculation. Merely clearing denominators of
+some rational generators would fail even for $x+2y,x-2y$ at two.
+
+\subsection{A defining word}
+\begin{proof}[Proof of Theorem~\ref{cf:hopf}]
+Use $r$ ambient coordinates, the matrix entries and reciprocal
+determinants, retaining the equations of the latter. Start over the
+field, taking $\Q$ for integral data. For a word $Y$ compute the
+substitution kernel in these coordinates. Treat all parameters
+as indeterminates, even over a finite field. Start at the identity
+and append a signed letter in fresh parameters whenever a current
+generator fails on the extended word.
+
+At most $r$ appends are possible. The proof of
+Lemma~\ref{cf:losses} applies verbatim to the matrix coordinates
+and reciprocal determinants, with cancellation in the Laurent
+polynomial ring and restriction by setting the last letter to the
+identity. At termination every identity of $Y$ survives appending
+any letter $g$. Consequently all Laurent coefficients in the
+parameters of $g$ of $f(Xg)$ are themselves identities of $Y$
+whenever $f$ is. Applying this successively from the last letter of
+any supplied word back to the first shows that $f$ vanishes on that
+word. Here one uses that $Y$ specializes to the identity. For
+integral data contract the terminal substitution kernel by
+Section~\ref{cf:lattice}. Rational vanishing of an integral Laurent
+polynomial implies integral vanishing.
+
+The counit and antipode conditions follow from the empty word and
+reversing signed words. For comultiplication write
+\[
+                 f(XX')=\sum_i a_i(X)b_i(X').
+\]
+Take a basis of the span of the $a_i(Y)$, lifting by the same
+linear combinations to $A_j(X)$. Over $\Z$ use the actual image
+lattice. In successive coefficient rows reduce the remaining
+columns by unimodular operations to one gcd and zeros, setting
+aside each nonzero pivot. This supplies a basis with expressions
+in both directions, without saturation. Modulo relations in the
+first block the displayed expression becomes
+$\sum_j A_j(X)B_j(X')$. Its evaluation on two independent copies
+of $Y$ is zero. Comparing coefficients in the second block and
+using independence in the first gives $B_j(Y)=0$. This is the
+required sum of the two extended ideals.
+
+A competing Hopf ideal killed by the letters is killed by each
+word, by expanding the coproduct and using the antipode. This proves
+maximality. In arithmetic compare any given generators with ideal
+and Hopf certificates by induction on word length. More generally
+for fixed existential membership with the same laws, the assertion
+that all members vanish on words through a given length is $\Pi_1$.
+This is a schema for individual presentations.
+\end{proof}
+
+Finiteness of the list matters for the algorithm. A list enumerated
+by a program could give the trivial letter up to a halting time and
+the full root map afterwards. Testing all output equations on the
+latter would decide halting. See the
+\record{structure/review.md}{review of the degree and base changes}.

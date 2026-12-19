@@ -1,0 +1,9 @@
+# T17 · Empty faithful locals
+
+Starting revision `a353e318d13a88a08780c78c7e65853d8389bec6`. Internal working material under [PLAN-30](../../PLAN-30.md). See [the branch](../../B6/B6.md) and [the final induction](../../FinalRank/22-catalogue.tex).
+
+Given a finite nonabelian simple multiplication table $G$ of 2-rank at least three with connected commuting-involution graph, no strongly embedded subgroup at two, and the indexed answers $K_C(G)$ for nonabelian simple sections of proper subgroups, suppose each full 2-local has characteristic two and elementary rank at most two at each odd prime. Fix $T\in\mathrm{Syl}_2(G)$ in at least two maximal 2-locals. Assume the exact [faithful test](../../HighRank/quasithin/Empty-soluble.md) has no witness.
+
+Write $Z=\Omega_1 Z(T)$ and $C=C_G(Z)$. Determine the cases according to the maximal 2-locals containing $C$. For the surviving distinguished $M$ control $V=\langle Z^M\rangle$ and the full image of $M$ on it, including the case in which $J(T)$ acts trivially. The intended exits for T18 and T19 are the full $O_4^+(2)$ action of order 72 on a space of order 16 and the full $\mathrm{GL}_2(2)$ action on a four, with the local and centralizer conditions stated explicitly. Resolve any further cases or record the missing implication. The final conclusion for T30 requires the indexed catalogue output $C(G)$, with actual witnesses on $G$.
+
+Check all inductions and constructions in $I\Sigma_1$ with the project's table coding. Start from the [centralizer analysis](../../HighRank/quasithin/Empty-centralizer.md) and [Baumann argument](../../HighRank/quasithin/Empty-baumann.md). Check any use of [pushing up](../../HighRank/quasithin/MS93.md) on its own triple. The unique maximal local over $T$ and nonempty cases are separate. Work here is a paper investigation with checks and source records, without changes to a release or public material.

@@ -1,0 +1,7 @@
+# T11 · Input orders and ranks for the projective-line test
+
+Work from revision `a353e318d13a88a08780c78c7e65853d8389bec6` of this project. The fixed inputs are the [v2 verifier](../../../../releases/cfsg-v2.0.0/cfsg.tex#L496-L573) and [signed words](../../Shared/catalogue_data/words.json), using zero-based indices $19,20,23,24,25$.
+
+**Target.** For any nonabelian simple group table $J$ with an accepting tag-3 witness at one of these indices, prove in $I\Sigma_1$ numerical bounds excluding the simultaneous existence of a section $\operatorname{PSL}_2(r)$ of $J$ and the inequality $|J|\le r^2(r^4-1)/2$, for every odd prime power $r\ge5$ congruent to $\pm1$ modulo eight. This stronger premise on the scope of the test suffices when a fixed subgroup has the section. Isolate any remaining external presentation theorem from the unconditional computations. Give any independent rank bounds and their precise domain, including central covers when justified.
+
+**Inputs and outputs.** Audit [45](../../HighRank/projective/45-orders.md), [48](../../HighRank/projective/48-diagrams.md), [F1–F3](../../HighRank/transfer/Fixed.md) and the arithmetic and proper-section uses. T06, T07, T09, T10 and T29 may use only the individual implications demonstrated. This work does not presume a named group has the listed presentation, produce a new ambient catalogue answer or use classification. Keep proofs, source and computation records, replay files and a guide here for assembly.

@@ -1,0 +1,1896 @@
+\section{Function fields and specializations}\label{V1:fields}
+
+We work in the pair of \S\ref{V2:pair}. Write $M$ for the lower
+sort, $N$ for the upper, $H\in N$ for the integer above $M$, and
+$\mathbb Q_M,\mathbb Q_N$ for their rational fields. All symbolic
+function fields, their presentations and the lengths of their input
+lists belong to $M$. Their values can belong to $N$. A rational
+evaluation is \emph{generic} if it preserves all polynomial identities
+and inequations over $\mathbb Q_M$ in the specified generators, with
+polynomial codes in $M$. In particular every indicated nonzero
+denominator survives. We call a field with such an evaluation a
+rational germ.
+
+We use the scales of Remark~\ref{V2:scales} and write
+$L=\log_2$, $h_2=h/\log 2$ for logarithmic heights in bits. Thus
+$h_2(a/b)=L\max(|a|,|b|)$ in lowest terms. A comparison between
+rational linear combinations of $L$ of positive rational numbers
+and rational multiples of $H$ is exact. Clear the exponents and use
+rational products and powers of $2$. This convention applies to
+determinants, lattice minima after squaring, and thresholds such as
+$2^{aH}$. When comparing an algebraic absolute value with a rational
+power, one can raise to the positive denominator and use the ordered
+real algebraic arithmetic of Lemma~\ref{V3:number}.
+
+The determinant and rank arguments below follow the geometric method
+of the PA manuscript~\cite[\S\S 2, 5--6]{V3:V}. That manuscript
+attributes the interpolation and critical points to OpenAI and
+the derivation flags and bracket argument to Alp\"oge, Anonymous
+and Claude. We give the arguments needed here, including new
+arguments for three choices. They are the field operations with variable
+degrees, the choice of a basis relative to small coefficients, and the
+minimum in the rank argument. In particular we will never use
+induction on the predicate that a field admits a generic evaluation.
+
+For later use we specify some elementary conventions for finite
+calculations. A matrix over a presented field is reduced by
+selecting the first nonzero pivot in a remaining block and
+clearing its column and row. Keep both changes of basis, using
+the inverse elementary matrices in reverse order. Rank, bases of
+images and kernels, and the first dependence in a list are then
+tests on the resulting matrices. The permutation expansion of
+the determinant gives alternation by pairing terms and expansion
+along a row by grouping them. It gives the adjugate identity by
+expanding against the same row or a repeated row. This proves
+the minor and inverse formulas used below, including Cramer's
+rule. The identity for a determinant of a product follows by
+multilinearity, since terms with repeated columns vanish. To
+interpolate on a grid in one variable use the polynomials
+$\prod_{i\ne j}(X-a_i)/(a_j-a_i)$ at distinct points $a_i$.
+Uniqueness follows by successively dividing out the distinct
+linear factors. In a Chinese remainder calculation use the
+extended Euclidean identity $uf+vg=1$ for coprime moduli, so
+$vg,uf$ are the two idempotents modulo $fg$. Integer Euclidean
+division decreases the positive remainder, and polynomial
+division decreases degree. These calculations, with their
+intermediate lists, are primitive recursive. Their verifications
+use induction on pivot counts, products and divisions, with
+bounded checks on the lists.
+
+\begin{lemma}[Presentations]\label{V1:field}
+A function field is represented by a simple finite extension of
+$K=\mathbb Q_M(T_1,\ldots,T_d)$. There are primitive recursive
+procedures, with correctness provable in $\IS$, for testing these
+presentations, for arithmetic and differentiation, and for factoring
+univariate polynomials and adjoining roots with a new simple
+presentation. These procedures allow input lists of variable length
+and towers of variable finite length.
+\end{lemma}
+\begin{proof}
+We give the details of the factor test since unbounded minimization
+among all possible factors would introduce an unnecessary
+quantifier. Rational functions use cross multiplication, with
+nonzero products detected by leading monomials. Division, gcd and
+the extended Euclidean algorithm in one variable have a degree
+bound on the number of divisions. First factor a monic polynomial
+over $K$. Multiplying its roots by a common denominator of its
+coefficients gives a monic polynomial
+$F(Y)\in\mathbb Z_M[T_1,\ldots,T_d][Y]$.
+
+Any monic factorization $F=GJ$ over $K$ already has integral
+polynomial coefficients. Here is a finite argument for this
+assertion. Specialize the parameters to integers avoiding all
+denominators. Then $G,J$ are integral by the following content
+calculation. For each prime, the minimum valuation of coefficients
+adds on products of polynomials, since after rescaling the two
+reductions modulo the prime have nonzero product. For monic factors
+each minimum is at most zero. The minimum for $F$ is zero. This
+also proves the same assertion over many variables as soon as the
+coefficients in question are polynomials with rational coefficients.
+
+Fix all but one parameter at integers so that the remaining
+denominators are nonzero polynomials in the last parameter $t$.
+Each coefficient of $G,J$ is then an integer at every sufficiently
+large integral $t$. Divide its numerator by its denominator over
+the rationals. For a proper fraction $R(t)/B(t)$ with
+$B(t)=b_e t^e+\cdots+b_0$ and $D$ a common denominator of the
+polynomial part, take
+\[
+ t>2+\frac{2}{|b_e|}
+         \left(\sum_{i<e}|b_i|+D\sum_i |R_i|\right).
+\]
+Then $|R(t)/B(t)|<1/D$, so it is zero at every such integer
+avoiding the original denominators. Taking more integers than
+the sum of their degrees and the remainder degree proves
+$R=0$. Now the degrees in this parameter
+of the two specialized factors are at most $\deg_t F$, by addition
+of degrees in their product.
+
+For clarity this separate polynomial assertion gives a single
+polynomial identity. Put $e_i=\deg_{T_i} F$. Choose a rectangular
+integer grid avoiding all denominators at every point, with side
+length greater than each $e_i$, each numerator degree, and each
+denominator degree plus $e_i$ in its variable. Such a translate of
+a box exists by taking the product of all translated denominators
+and finding a nonzero value. The grid test for a polynomial of
+individual degrees at most $b_i$ follows by applying the invertible
+Vandermonde matrices on sets of $b_i+1$ distinct integers, one
+coordinate at a time. On every coordinate line of our box the
+values are polynomial of degree at most $e_i$. Applying the inverse
+matrices gives zero coefficients outside the box of degrees
+$(e_i)$, hence an interpolating polynomial there. After clearing
+denominators, the grid test proves the identity. The content
+calculation now applies to all variables.
+
+Encode the monomials in $T,Y$ by powers of one variable using
+mixed radices one larger than the individual degrees of $F$.
+This preserves multiplication and is injective on the relevant
+coefficient boxes. If the resulting nonzero polynomial has degree
+$B$, at least $B+1$ of the integers $0,\ldots,2B$ are nonroots.
+The values of each integral factor there are bounded by the maximum
+absolute value of the product there. Interpolation, for example by
+Cramer's rule with nonzero integer denominator, gives a primitive
+recursive bound on every factor coefficient. Test the finitely
+many possibilities and undo the original scaling. Iteration by
+degree gives all factors over $K$.
+
+Now write $E=K[\theta]$, with monic irreducible equation $q$.
+Arithmetic uses reduction modulo $q$ and inversion by the Euclidean
+algorithm. Remove repeated factors of a monic polynomial over $E$
+by gcd with its derivative, retaining multiplicities by division.
+For its squarefree part $f$ of positive degree set
+$A=E[X]/(f)$, $\xi=X\bmod f$, and $m=\dim_K A$. We show that
+$u=\xi+a\theta$ generates $A$ for some integer $0\le a\le m^2$.
+Over the first factor of $A\otimes_K A$ split off the root
+$\theta'=\theta$ in the second copy of $q$ and on that component
+split off $\xi'=\xi$ in the second copy of $f$. These are
+comaximal splittings by the inverse identities for $q'(\theta)$
+and $f'(\xi)$. The diagonal component is $A$. On the complement
+there are two pieces, each free over $A$ by monic division.
+On one $\theta'-\theta$ is a unit, and on the other it is zero
+and $\xi'-\xi$ is a unit. Consequently the $K$-determinant of
+multiplication by $u'-u$ on the complement is a nonzero polynomial
+in $a$ of degree at most $m^2-m$. Its leading coefficient on the
+first piece and its constant value on the second are nonzero.
+Take a nonroot.
+
+Let $P$ be the characteristic polynomial of multiplication by $u$.
+Computing the same determinant over $A$ on the split tensor product
+gives $P(u)=0$ and $P'(u)$ a unit, by the diagonal factor and the
+invertible complementary matrix. If an irreducible factor of $P$
+divided $P'$, reduction to the field of that factor would give an
+eigenvector of multiplication by $u$ on which $P'$ acts as zero,
+contrary to invertibility. Similarly every annihilator of $u$
+is divisible by every irreducible factor of $P$. Thus $P$ is
+squarefree and $1,u,\ldots,u^{m-1}$ form a basis. Factoring $P$
+over $K$ and using the Chinese remainder identities now expresses
+$A$ as a product of simple fields. In each component compute the
+first dependence of the powers of $\xi$ over $E$ by elimination.
+The resulting minimal polynomials are irreducible, and their
+product is $f$ since the components are the distinct field
+quotients of $E[X]/(f)$. This gives both the factorization and
+the new presentations.
+
+Adding free parameters first preserves irreducibility over a
+purely transcendental extension, by specializing a proposed monic
+factorization away from its denominators on a grid. All the
+procedures just described consist of bounded searches or iterations
+of a fixed arithmetic procedure, including iteration of the
+one-step presentation change over a list of root adjunctions.
+For example a splitting field for a finite list needs at most the
+sum of its degrees in adjunctions. At every step the simple field
+test is available with the same algorithm. The inductions check
+lists of polynomial identities, pivots and inverse identities,
+including the grid and determinant calculations above. Finally
+formal differentiation in the parameters extends uniquely by
+\[
+              D\theta=-\frac{(Dq)(\theta)}{q'(\theta)} ,
+\]
+where $Dq$ acts on coefficients. This formula kills the defining
+equation, so the quotient and product rules give the asserted
+derivations.
+\end{proof}
+
+\begin{lemma}[A single choice of germ]\label{V1:germ}
+A rational tuple in $\mathbb Q_N$ of length in $M$ has a rational
+germ generated by the tuple. A prescribed independent subtuple
+may be extended to the transcendence basis. The construction works
+relative to a given rational germ. In a presented function field
+the field generated by a list, its inclusion and a compatible
+relative transcendence basis admit such presentations in $M$.
+Every list of functions with data in $M$ has evaluated heights
+$O_M(H)$ if the generators do.
+\end{lemma}
+\begin{proof}
+Dependence of any one subtuple has a witness in $M$, a nonzero
+polynomial which evaluates to zero. With a given base field use
+coefficients in that field, clearing denominators. The test of a
+witness is a fixed table operation. Lemma~\ref{V2:tables} gives a
+simultaneous table of the answers on all subtuples by maximizing the
+number of witnessed positive answers. Select a largest independent
+subtuple extending the prescribed one. For every remaining entry
+there is an equation in that entry with nonzero leading coefficient
+over the selected parameters. All these equations can be retained
+from the table.
+
+Start with the independent parameters and the given field if any.
+The joint parameters are independent over $\mathbb Q_M$.
+Conversely extending a basis of a presented field by a jointly
+independent tuple gives relative independence over that field.
+Indeed the determinant of multiplication by a nonzero polynomial
+over the field in the new indeterminates is nonzero, since the
+primitive equation stays irreducible after adjoining indeterminates.
+This determinant is a polynomial in those indeterminates over the
+old parameter field. Vanishing at the tuple would make the
+determinant zero there, by applying the evaluated basis row to
+the multiplication matrix. Adjoin
+the remaining entries by Lemma~\ref{V1:field}, choosing a factor
+vanishing at the given value. In this iteration require of a
+prefix only an irreducible simple presentation over the fixed
+joint parameters, the identities for the generators in both
+directions, a value of the simple generator satisfying the equation,
+and the finite substitution and nonvanishing checks for the displayed
+identities. Every such prefix is automatically generic. Indeed a
+nonzero polynomial in the parameters survives, and the inverse
+identity for a nonzero reduced element evaluates after clearing
+only parameter denominators. Thus the factorization at the next
+step specializes correctly and some factor vanishes. The new simple
+generator is evaluated by its expression in the old generator
+and the new entry. Existence of a prefix with these finite checks
+is $\Sigma^0_1$ relative to the tables, so this argument actually
+gives the full list.
+
+The same proof with values in a presented lower field gives the
+subfield assertion. To change basis, extend the independent list
+by a subtuple of generators and present the whole field again.
+The product and quotient rules applied to the two presentations
+give mutually inverse changes on differentials, as is seen by
+applying the coordinate derivations. In particular the maximal
+independent lists have the same length. For a subfield this proves
+injectivity on differentials after scalar extension and surjectivity
+of restriction on tangent spaces. Degrees of transcendence add
+by extending the basis from the subfield. For the final height
+claim express the list as rational functions of the given
+generators. Sums cost at most the sum of the heights plus one bit,
+products cost at most the sum, and inversion preserves height.
+Even a circuit with reused values expands into a formula of size
+in $M$.
+\end{proof}
+
+A finite extension of a generic field can be evaluated in a number
+field of $N$ by taking a root of the specialized primitive equation.
+The same inverse argument applies. In particular distinct named
+elements remain distinct. An extension of degree $b$ needs a field
+of relative degree at most $b$. No assertion of irreducibility
+after specialization over the whole upper field is required.
+
+\section{Local logarithmic derivatives}\label{V1:local}
+
+We record two facts concerning logarithmic derivatives which will
+also be used in the geometric application. In a number field write
+$u$ for a place, $|\cdot|_u$ for the extension of the rational
+absolute value, $e_u=\operatorname{ord}_u p$ at a place over $p$,
+$v_u=\operatorname{ord}_u/e_u$, and $\mathfrak m_u$ for the
+maximal ideal of the local ring $\mathcal O_u$.
+
+\begin{lemma}[Critical points]\label{V1:critical}
+Let $t_i\ne0$ be a finite list in a finite extension of a presented
+field $E$ of characteristic zero. Put
+$d=\max(\{1\}\cup\{[E(t_i):E]\}_i)$. One can construct a list
+$r_1,\ldots,r_l\in E^\times$ and finite row lists over a further
+finite extension such that
+\[
+             d\log t_i=\sum_j a_{ij}\,d\log r_j .
+\]
+Here $d\log b=db/b$. In any specialization preserving the indicated
+identities and nonzero entries, at each place $u$ one can select
+one row for each $i$ so that
+\[
+ |a_{ij}|_u\le
+ \begin{cases}
+  1& u\mid p,\quad p>d,\\
+  2^{4d^2}&\text{otherwise}.
+ \end{cases}
+\]
+For $p>d$ and $p\nmid e_u$, the same selection satisfies
+\[
+         v_u(t_i)\equiv \sum_j a_{ij} v_u(r_j)
+                                      \pmod{\mathfrak m_u}.
+\]
+\end{lemma}
+\begin{proof}
+A degree-one argument is already a test. For a higher-degree
+argument $t$ with monic minimal polynomial $P$ of degree $s$,
+consider zero and every root $\alpha$ of $P'$. For each choice write
+\[
+ b=t-\alpha,\qquad P(\alpha+X)=\sum_i c_iX^i,\qquad
+ C_i=\frac{c_i b^i}{bP'(t)} .
+\]
+Separability and $t\ne0$ ensure the denominator is nonzero.
+Omit zero terms. Since $\sum C_i=0$ and $\sum iC_i=1$,
+differentiation of the equation for $b$ gives
+\[
+ d\log b=-\sum_i C_i\,d\log c_i,\qquad
+ d\log t=\frac{\alpha}{t}\,d\log\alpha+\frac bt\,d\log b ,
+\]
+omitting the first term if $\alpha=0$. All the new arguments
+$\alpha,c_i$ belong to an extension of $E$ of degree at most $s-1$.
+
+At a given place take $\alpha$ nearest to $t$ among these candidates.
+Then $|b/t|_u\le1$ and $|\alpha/t|_u\le1$ at finite places, at
+most two at infinity. In the identity
+\[
+ \frac{P'(t+bX)}{P'(t)}
+   =\prod_{P'(\beta)=0}\left(1+\frac{bX}{t-\beta}\right)
+\]
+with multiplicities, every slope has absolute value at most one.
+Integrating formally with zero constant and replacing $X$ by $X-1$
+gives $\sum_i C_iX^i$. At a finite place the bound is
+$\max_{1\le i\le s}|1/i|_u\le s$, equal to one for $p>s$.
+At infinity the sum of coefficient norms is at most $2^{s-1}$
+before integration, does not increase in integration, and
+increases by at most $2^s$ under translation.
+
+If $p>d$ and $p\nmid e_u$, all the normalized orders reduce in
+the residue field. Each $C_i v_u(C_i)$ reduces to zero, since
+$C_i$ is integral and a unit has order zero. Expanding
+$v_u(C_i)=v_u(c_i)+iv_u(b)-v_u(bP'(t))$ gives
+$v_u(b)\equiv-\sum_i C_i v_u(c_i)$. The two coefficients in
+the formula for $d\log t$ sum to one, and a nonzero residue means
+that the numerator and $t$ have the same order. This proves the
+second congruence step.
+
+Construct the tree for every candidate, giving each leaf occurrence
+a separate column. Insert zeros off the selected branches. A final
+nonzero coefficient is a product along a path of at most $d$ steps
+with factors at most $2^{2d+1}$, which suffices for the displayed
+bound. The branching is at most $d(d+2)$. Use
+Lemma~\ref{V1:field} to construct the entire tree in $M$, adjoining
+the required roots in a common extension. The computation at a
+place in $N$ is the verification of the resulting lists of
+polynomial identities, inequalities and residue calculations,
+from leaves to root. These are primitive recursive table assertions
+proved by induction on the table in $\IS$, hence available in $N$.
+The product of all adjunction degrees, times the initial evaluated
+field degree, bounds the absolute degree of the simultaneous
+specialization. Excluding primes up to this bound suffices for
+$p\nmid e_u$ at all the places simultaneously.
+\end{proof}
+
+\begin{corollary}[One column for all derivations]\label{V1:alglift}
+Suppose $E$ has rational evaluation. Let $D_k$ be vectors at this
+evaluation, extended to the algebraic functions by the separable
+derivative formula. Suppose at $p>d$ that
+\[
+        D_k\log r_j-\frac{\lambda_{p,k}}p\operatorname{ord}_p r_j
+                         \in\mathbb Z^N_{(p)}
+ \qquad (1\le j\le l),
+\]
+where $\lambda_{p,k}\in\mathbb Z^N$ is independent of $j$.
+For every $u\mid p$ with $p\nmid e_u$ there is one integral
+column $\theta_u$ such that, simultaneously for all $k$,
+\[
+  (D_k\log t_i)_i\in\mathcal O_u^m+
+                    \frac{\lambda_{p,k}}p\theta_u,\qquad
+   (\theta_u)_i\equiv v_u(t_i)\pmod{\mathfrak m_u},
+\]
+where $m$ is the number of $t_i$. At every place the maximum
+bound on the old logarithmic derivatives transfers with factor
+at most $2^{4d^2}$ at a finite place, one if $p>d$, and
+$\max(1,l)2^{4d^2}$ at infinity.
+\end{corollary}
+\begin{proof}
+At $u$ use a single matrix $A=(a_{ij})$ from
+Lemma~\ref{V1:critical} and take
+$\theta_u=A(\operatorname{ord}_p r_j)_j$.
+Multiplication by $A$ gives the first inclusion, its order
+comparison gives the residue assertion, and the triangle inequalities
+give the remaining bounds. In particular the first assertion after
+multiplication by $p$ is modulo $p\mathcal O_u$, also at ramified
+places.
+\end{proof}
+
+For a rational germ $E$ let $\mathcal T_E$ be the tangent space
+over $\mathbb Q_N$ in the coordinates dual to the differentials
+of a transcendence basis. A list $f$ of nonzero elements defines
+sets of rational vectors
+\begin{align*}
+ B_\infty(E,f)&=\{D: |D\log f_i|_\infty\le1\text{ for all }i\},\\
+ B_p(E,f;\lambda)&=
+ \{D: D\log f_i-(\lambda/p)\operatorname{ord}_p f_i
+                           \in\mathbb Z^N_{(p)}\text{ for all }i\},\\
+ B_p(E,f)&=\bigcup_{\lambda\bmod p} B_p(E,f;\lambda).
+\end{align*}
+The multiplier is common to the entire list.
+
+\begin{lemma}[Projection]\label{V1:projection}
+For an inclusion $E_0\subset E$ of presented fields with generic
+rational evaluation and a list $f$ in $E^\times$, there exist
+a list $b$ in $E_0^\times$ and integers $P,C\ge1$ in $M$ such
+that restriction $\rho:\mathcal T_E\to\mathcal T_{E_0}$ satisfies
+\[
+ B_p(E_0,b;\lambda)\subset \rho B_p(E,f;\lambda)
+                                             \qquad(p>P).
+\]
+At infinity $B_\infty(E_0,b)\subset C\rho B_\infty(E,f)$.
+At $p\le P$ each vector in $B_p(E_0,b)$ lifts with all
+$|D\log f_i|_p\le C$. For $E_0=\mathbb Q_M$ we may arrange
+$B_p(E,f;1)\ne\varnothing$ at every $p>P$.
+\end{lemma}
+\begin{proof}
+Choose relative parameters and first use Lemma~\ref{V1:critical}
+to descend the list across the finite extension. For a remaining
+step $F\subset F(U)$ with free coordinate $U$, factor every
+argument over one splitting field as
+\[
+                       a\prod_\alpha (U-\alpha)^{m_\alpha}
+           \qquad(a\in F^\times,\ m_\alpha\in\mathbb Z^M).
+\]
+Descend to $F$ by taking the leading factors $a$ and the tests
+of Lemma~\ref{V1:critical} for all nonzero differences of the
+distinct roots on the combined list. The last list is $b$. Work
+in one common finite extension, extending the evaluation once,
+and take $P$ larger than its absolute degree bound and every
+degree threshold used in the comparisons.
+
+For $p>P$, start with $D^*=pD_0$ on $E_0$. At an extension of
+$p$ the property
+\[
+ D^*\log a\in\mathcal O_u,\qquad
+ D^*\log a\equiv\lambda v_u(a)\pmod{\mathfrak m_u}
+\]
+holds on $b$ and passes across every algebraic comparison by the
+two identities in Lemma~\ref{V1:critical}. At a free step take
+the nearest root $\alpha_0$ to $U$ and set
+\[
+       D^*U=D^*\alpha_0+\lambda v_u(U-\alpha_0)(U-\alpha_0).
+\]
+Set $D^*U=0$ if the root list is empty. In
+$U-\alpha=(U-\alpha_0)+(\alpha_0-\alpha)$ the ratios of both
+summands to the left side are integral by minimality. Each ratio
+of nonzero residue represents equality of orders. Thus logarithmic
+differentiation of this sum preserves the displayed property,
+as do products and integral powers. This yields it for $f$.
+
+At infinity and at $p\le P$ start with $D_0$ itself. Its logarithmic
+values on $b$ have norm at most one at infinity and $p$ at $p$.
+At the free steps use $DU=D\alpha_0$ or $DU=0$ for the empty list.
+In the addition formula the term from $U-\alpha_0$ disappears,
+and the other coefficient has norm at most two at infinity or
+one at a finite place. The products cost at most
+$1+\sum_\alpha |m_\alpha|$ in an upper bound. Combining with the
+algebraic bounds along the list gives a constant in $M$.
+
+Finally descend to rational coordinates. In the free coordinates
+$y$ the residuals have the form $Ay+b'$ over $\mathbb Q_N$,
+using $D^*\log f_i-\lambda\operatorname{ord}_p f_i$ for the
+large primes. Take a maximal-rank minor of $A$ of largest absolute
+value, solve its selected rows with residual zero using the
+selected columns, and put the remaining coordinates equal to
+zero. Each other row of $A$ is a combination of the chosen rows
+with coefficients of norm at most one. Thus its new residual is
+its old residual minus the same combination of the chosen old
+residuals. This works also for the empty minor. It costs at most
+$1+\operatorname{rank} A$ at infinity and nothing at finite places.
+At a large prime strict norm less than one in $\mathbb Q_N$ now
+means divisibility by $p$ in the localization. Division of $D^*$
+by $p$ gives the required multiplier. If $E_0=\mathbb Q_M$,
+increase $P$ past the supports of the lower rational list $b$
+and take $D_0=0$. The descending lists and degrees above are
+constructed by iteration of Lemma~\ref{V1:field} in $M$, and
+the ascending choices and their bounds are induced on the
+specialized table by fixed primitive recursive operations in $N$.
+\end{proof}
+
+\section{Logarithmic Jacobians with finite avoidance}\label{V1:charts}
+
+For a set $S$ of rational places put
+$s(S)=\sum_{p\in S,\ p<\infty} Lp$. For a tuple of rational
+numbers in $N$ let $\mathcal A(x;D,a)$ mean
+\[
+ P(x)\ne0\quad\text{for every }0\ne P\in\mathbb Z^N[X],\qquad
+       \deg P\le D,\quad \max_\nu |P_\nu|\le2^{aH}.
+\]
+It is a primitive recursive test. A chart in $n$ variables is a
+tuple of nonzero rational functions with
+\[
+              J_f=\det\bigl((\partial_j f_i)/f_i\bigr)\ne0
+\]
+as a rational function. A separated chart has $f_i$ in the
+single variable $X_i$. A generated chart consists of a word of
+coordinate changes followed by a separated chart. They are defined
+over $\mathbb Q_N$. An allowed change acts on an ordered subtuple
+and fixes every other coordinate.
+\begin{enumerate}
+\item At level one,
+\[
+ U\longmapsto e+c(U-e)\quad(c\ne0),\qquad
+ (X_1,\ldots,X_l)\longmapsto(1/X_1,X_2/X_1,\ldots,X_l/X_1).
+\]
+\item At level $d\ge2$, substitute a monic polynomial of degree
+$d$ in $U$ for $U$, with coefficients polynomial in the other
+coordinates of the indicated subtuple.
+\end{enumerate}
+Two reflections give any translation. Applying the second change
+to $(V,U)$ and then inverting the first slot divides $U$ by $V$
+while fixing $V$. Reversing the word multiplies by $V$.
+Conjugating translations by these scalings gives addition of any
+monomial in the other variables. Hence polynomial shears and,
+by elimination, all invertible linear maps are available at level
+one. Each substitution is injective on the function field by
+invertibility or the leading term in $U$, and its ordinary
+Jacobian is nonzero.
+
+\begin{proposition}[Finite choice of charts]\label{V1:generated}
+Fix in $M$ bounds on the number of variables, number of charts,
+word lengths, levels and degrees, an integer $W\ge1$ and a rational
+$0<\epsilon\le1$. One can choose $D\ge1$ in $M$, and, given
+$0<a\le1$ in $\mathbb Q_M$, one can then choose
+$\mu>0$ in $\mathbb Q_M$, with the following property.
+Suppose
+\[
+ h_2(x_i)\le WH,\qquad \mathcal A(x;D,a),\qquad s(S)\le WH ,
+\]
+where $S$ contains infinity and all poles of the $x_i$.
+The degree bounds include every polynomial in a change of
+coordinates and both polynomials presenting each separated
+rational entry. For every nonempty list of generated charts
+within the bounds,
+with coefficient heights at most $\mu H$, the charts and
+nonzero Jacobians are defined and nonvanishing at $x$, and
+\begin{equation}\label{V1:choice}
+      \sum_{v\in S} L\max_f |J_f(x)|_v\le s(S)+\epsilon H.
+\end{equation}
+Both parameter choices are primitive recursive in the specified
+lower data.
+\end{proposition}
+
+\subsection{The separated case}
+
+Here and below a bound on polynomial operations counts rational
+coefficient operations, without charging the bit length of an
+input coefficient. In a calculation with at most $A$ such operations,
+heights are bounded by $2^{A+1}(1+h_{\max})$ if all inputs,
+including numerical constants, have height at most $h_{\max}$.
+This follows successively for addition, multiplication and
+inversion. The exception cost of excluding the supports of a
+list of nonzero rational numbers is at most twice the sum of
+their heights. In estimates below write $b$ for the maximum
+coefficient height of the current input. Constants multiplying
+$1+b$ can be obtained from degree, length and operation bounds
+alone. More explicitly one may propagate an integer bound for
+the coefficient of $1+b$ in each height estimate. Start at one
+for input coefficients, and use one plus the larger bit length
+of numerator and denominator for a fixed rational. For products
+and quotients add the two bounds, for sums add one more, and
+for selections take the maximum. Clearing denominators uses the
+sum of all their bounds in addition to the bound on the original
+coefficient. Charge twice a bound for a support, the term count
+for its logarithm, and $B^2$ for all primes up to a fixed
+threshold $B$. Sum over the lists, multiplying by the indicated
+degrees where necessary. These rules can be run on the structural
+bounds for all branches, so need no information about which
+coefficients vanish. We use this convention also for later
+estimates on rational functions of an auxiliary tuple.
+
+Mark each line by infinity and the zeros of a monic squarefree
+polynomial $F_i$ of degree $d_i-1\ge1$. A contact prime means
+that the primitive integral form for the marked divisor vanishes
+modulo that prime at a primitive pair for $x_i$ on at least one
+line. Denote its union weight by $R$. We claim that
+\begin{equation}\label{V1:marks}
+                 \sum_i(d_i-2)h_2(x_i)
+              \le R+\epsilon H/4+C(1+b) .
+\end{equation}
+Here the coefficient heights of the $F_i$ can themselves be
+bounded by a constant times $1+b$. The assertion will require
+finite avoidance for $x$ and sufficiently small $b/H$.
+
+To obtain rational marks, maintain on each line the known rational
+marks, initially infinity, and a monic squarefree polynomial $P$
+of unresolved marks. If $\ell=\deg P>0$, map by $P$, carry forward
+the known images and add zero and infinity. Take the new unresolved
+polynomial to be the squarefree part of
+\[
+                   \prod_{P'(\beta)=0}(Y-P(\beta)),
+\]
+deleting known roots. This is computed before squarefree reduction
+as the characteristic polynomial of multiplication by $P$ modulo
+the monic normalization of $P'$. Over the splitting field the
+quotient separates into the primary factors, and multiplication
+on powers of the corresponding linear factor is triangular with
+diagonal $P(\beta)$. For $\ell=1$ the product is empty. The
+unresolved degree decreases. Thus after at most $d_i-1$ steps the
+composite monic polynomial $R_i$ of degree $m_i\le(d_i-1)!$
+has all images of marks and all branch values in a rational list
+of size $a_i\ge2$. This uses the chain rule for the composite,
+including the image of every earlier critical value. Remove
+duplicates throughout.
+
+Put $y_i=R_i(x_i)$. Then
+\[
+          |h_2(y_i)-m_i h_2(x_i)|\le C_1(1+b).
+\]
+The upper bound follows by evaluating locally. For the lower bound
+at a finite place, if $|x_i|_v$ exceeds the maximum of one and
+all coefficient norms, the leading term dominates. Otherwise the
+loss is at most $m_i$ times the positive logarithm of that maximum.
+At infinity multiply the threshold by $2(m_i+1)$ to leave at
+least half the leading term in the first case. Summing gives the
+claim. All arithmetic sizes in the construction have bounds from
+the original degrees and counts. Determinants can be expanded by
+permutations and each gcd uses at most one more division than the
+input degree.
+
+The reduced inverse image of the list has degree $e_i$ satisfying
+$e_i-2=m_i(a_i-2)$. In fact its finite fibres account for all
+$m_i-1$ zeros of the derivative, a root of multiplicity $j$ in
+a fibre contributing $j-1$. Infinity has one preimage. The
+original divisor is included. Its complement in the inverse image
+is finite, of degree $e_i-d_i$, obtained by squarefree reduction
+and division. Outside primes of weight at most $C_2(1+b)$ a
+contact of $y_i$ with the rational list gives a contact of $x_i$
+with the reduced inverse image. Clear denominators in the maps,
+the rational marks, the factorization of the squarefree polynomial,
+and the identity that the product of the fibre polynomials divides
+a power of its squarefree part. At an integral point these identities
+give the assertion by reduction. At a pole the original mark
+infinity suffices. The extra contacts have weight at most
+$(e_i-d_i)h_2(x_i)+C_3(1+b)$, by evaluating the cleared
+homogeneous polynomial for the complement on the primitive pair.
+Its value is nonzero by finite avoidance, or is a nonzero constant.
+
+Apply Theorem~\ref{V3:joint} to $y$, with an upper bound on its
+height ratios obtained using $b\le H$, and natural-log error
+$\epsilon H/12$. The bit error is at most $\epsilon H/4$.
+Its avoidance degree is chosen before its coefficient tolerance.
+A nonzero polynomial in $y$ stays nonzero formally on substituting
+$R_i(X_i)$, by the separate leading terms. Clearing denominators
+therefore translates the required tests to finite avoidance on
+$x$. The quantitative allocation of coefficient tolerances is
+given below. Subtract the extra contacts using
+$e_i-2=m_i(a_i-2)$ to obtain~\eqref{V1:marks}.
+
+For a separated list take the union of all finite zeros and poles
+on each line to define $F_i$. A nonconstant univariate rational
+function has a finite zero or pole. Its logarithmic derivative
+has only simple poles and vanishes at infinity, by factoring
+numerator and denominator. Thus $F_i f_i'/f_i$ is polynomial of
+degree at most $d_i-2$. The maximum on the left of~\eqref{V1:choice}
+in logarithms at a place is bounded by
+\[
+           U_v+c_v,\qquad
+ U_v=\sum_i\big((d_i-2)L^+|x_i|_v-L|F_i(x_i)|_v\big),
+\]
+where $L^+t=\max(0,Lt)$ and $\sum_v c_v\le C_4(1+b)$.
+Take the sum of positive logarithms of coefficient norms and add
+the logarithms of the term counts at infinity. By the product
+formula and~\eqref{V1:marks}, the sum of $U_v$ over all places
+is at most $R+\epsilon H/4+C(1+b)$. For $p\notin S$ the
+coordinates are integral. If $C_{ip}$ is the maximum of one and
+the coefficient norms of $F_i$ at $p$, then
+\[
+        U_p+\sum_i L C_{ip}\ge
+              \mathbf 1_{\{\text{contact at }p\}} Lp .
+\]
+Indeed division by a coefficient of maximal norm gives a primitive
+local equation, and the infinity factor is a unit. The correction
+summed over $p$ is at most the sum of coefficient heights. Removing
+the terms outside $S$ proves the separated bound with error
+$\epsilon H/4+C_5(1+b)$.
+
+\subsection{Interpolation of one change}
+
+We first note an elementary comparison at a root $\beta$ of a
+polynomial $P$ of degree $m>0$. If all derivatives through order
+$m$ are nonzero at $u$, then
+\begin{equation}\label{V1:root}
+ \max_{0\le j<m}\left|\frac{P^{(j+1)}(u)}{P^{(j)}(u)}\right|_v
+ \ge \frac{b_{m,v}}{|u-\beta|_v},\qquad
+ b_{m,\infty}=\tfrac12,\quad
+ b_{m,p}=\min_{1\le j\le m}|j!|_p^{1/j}.
+\end{equation}
+With $B$ the maximum, the positive-degree Taylor terms at $\beta$
+divided by $P(u)$ sum to $-1$, and their $j$th norm is at most
+$(B|u-\beta|_v)^j/|j!|_v$. Use the ultrametric inequality or
+the finite geometric sum.
+
+For one generator $b_1$ at level $d$, put $b_0$ equal to the
+identity. For $a_*\in\{0,1\}$ construct $Y=g_t(X)$ taking the
+values $b_0,b_1,b_{a_*}$ at $0,1,\infty$ in the variable $t$,
+using respectively for $a_*=0,1$ the functions
+\[
+          \lambda=A/D=\frac{4t}{(1+t)^2},\qquad
+          \lambda=A/D=\frac{t^2}{(2-t)^2}.
+\]
+Write $\Delta=\det(\partial Y/\partial X)$. Each map below gives
+a dominant substitution $(X,t)\mapsto(Y,t)$ and $\Delta\ne0$.
+We construct auxiliary generated charts $\psi$ on $(Y,t)$
+using only levels less than $d$ with the following property. If
+$(x,t)$ is integral at $p$ and either $y=g_t(x)$ has a pole or
+$|\Delta(x,t)|_p\ne1$, then
+\begin{equation}\label{V1:gain}
+                \max_\psi|\Delta(x,t)J_\psi(y,t)|_p\ge p .
+\end{equation}
+The claim excludes primes of weight at most $C_6(1+b)$ and
+assumes nonvanishing of the finitely many nonzero polynomials
+in the calculations. Unchanged slots use their own logarithmic
+differentials, giving factors of norm at least one. Terms involving
+$dt$ disappear against the last slot, a function of $t$ alone.
+
+Exclude $p\le\max(2,d)$ and denominator primes of the coefficients.
+To detect a zero modulo $p$ of a fixed nonconstant polynomial in
+$t$, use its monic squarefree part $Q$ as last slot. Exclude the
+denominators in a divisibility identity by a power of $Q$ and
+in a B\'ezout identity for $Q,Q'$. The contribution at a zero
+is then $|Q'(t)/Q(t)|_p\ge p$. For nonzero constant factors
+exclude their supports.
+
+For a scaling use $Y=e+B(U-e)$ with $B=1+(c-1)\lambda$. A new
+prime requires $|B|_p\ne1$. Use $Y-e$ and test the numerator and
+denominator of $B$ in the last slot. The coefficient along $dU$
+is $1/(U-e)$ in the pulled-back logarithmic differential.
+
+For the second level-one change put
+\[
+ L_0=D-A+AX_1,\quad M_0=A+(D-A)X_1,\qquad
+ Y_1=M_0/L_0,\quad Y_i=DX_i/L_0\quad (2\le i\le l).
+\]
+If $D,D-2A,L_0$ are units, $Y$ is integral and the Jacobian
+is a unit. With logarithmic slots $Y_1-s,Y_2,\ldots,Y_l$ the
+pulled-back coefficient in this block is
+\[
+       \frac{D(D-2A)}{L_0(M_0-sL_0)}\prod_{i=2}^l X_i^{-1}.
+\]
+For $p\mid D$ use $s=-1$, since $M_0+L_0=D(1+X_1)$.
+For $p\mid D-2A$ use $s=1$, since $M_0-L_0=(D-2A)(X_1-1)$.
+The remaining numerator is a unit since $A,D$ have no common
+root modulo these primes. Test $D(D-2A)$ in the last slot.
+If only $L_0$ is a nonunit, take $s=0$ and the last slot $t$.
+These charts and those for the scaling are separated.
+
+For a monic change $F$ of degree $d\ge2$ use
+\[
+   Y=G(U)=(1-\lambda)U+\lambda F(U),\qquad \Delta=G'(U).
+\]
+If $|\lambda|_p<1$ there is no new prime. Otherwise the norms
+of $Y,G'(U)$ are at most $|\lambda|_p$. In case of equality for
+$G'$ a new prime requires $|\lambda|_p>1$. Use the slot $Y$ and
+test the denominator of $\lambda$. In the remaining case take
+a nearest root $\alpha$ of $G'$ in a splitting field and put
+$R=|U-\alpha|_p$. The leading coefficient $d\lambda$ and the
+strict inequality $|G'(U)|_p<|\lambda|_p$ imply $R<1$.
+The coefficient of $Z^j$ in $G'(U+Z)$ has norm at most
+$|G'(U)|_p R^{-j}$ by the linear factors. Formal integration
+uses unit denominators. Hence
+\[
+                   |Y-G(\alpha)|_p\le |G'(U)|_p R .
+\]
+The monic polynomial $P(V)=\prod_{G'(\xi)=0}(V-G(\xi))$
+has degree $d-1$ and coefficients polynomial in the unchanged
+active slots and $\lambda,\lambda^{-1}$ by the multiplication
+matrix used for critical values above. Formula~\eqref{V1:root}
+gives some $j<d-1$ with
+\[
+           |G'(U)P^{(j+1)}(Y)/P^{(j)}(Y)|_p\ge R^{-1}>1.
+\]
+This is a rational norm, so it is at least $p$. Take
+$P^{(j)}(Y)$ as moving logarithmic slot and $t$ as last slot.
+To realize this by lower levels, normalize the derivative to
+a monic polynomial $P_j$ of degree $e<d$. Its coefficients
+have common denominator $Q(t)$ a product of rational linear
+factors up to a scalar, since the zeros and poles of $\lambda$
+are rational. Scale to $V=Q(t)Y$ by level one operations, translating
+and restoring $t$ for the linear factors. Apply the monic polynomial
+$Q(t)^e P_j(V/Q(t))$ to $V$, using a shear if $e=1$. The extra
+$e\,d\log Q(t)$ disappears against the last slot.
+This proves~\eqref{V1:gain}. In particular every newly introduced
+word uses only the original active subtuple of the removed
+generator and one new variable, independent of the number of
+other variables.
+
+\subsection{Removal of words and order of the parameters}
+
+\begin{proof}[Proof of Proposition~\ref{V1:generated}]
+For zero slots the empty determinant proves the estimate. Suppose
+there is at least one slot. The separated estimate above will be
+used at the end of the construction. At a nonterminal step choose
+a chart with a nonempty word. Denote its first generator by
+$b_1$, and write the full list
+$f_j=\theta_j\circ b_{\tau_j}$ with $\tau_j=1$ for that occurrence
+and zero for all others. Adjoin the identity chart with $\tau_j=0$.
+At a prime outside $S$ its norm is at least one, since $x$ is
+integral there. Thus adjoining $2$ and all exceptional primes of
+both interpolations to $S$ costs at most $C_7(1+b)$ in the excess
+of the left side of~\eqref{V1:choice} over $s(S)$. Use $S$ for
+this enlarged set. Choose a maximizing $j(v)$ at each place in
+$S$, and use $a_*=\tau_{j(\infty)}$.
+
+The rational function
+\[
+                I_j(T)=\Delta(x,T)J_{\theta_j}(g_T(x))
+\]
+has the nonzero value $J_{f_j}(x)$ at $T=\tau_j$, and the same
+value at infinity when $\tau_j=a_*$. Indeed the formulas for
+$g_T$ are regular at the relevant endpoints as maps over the
+function field, the specialized maps are dominant, and the chain
+rule gives the stated value. Use $T-\tau_j$ at the finite endpoint
+and $1/T$ at infinity. In the numerator and denominator divide
+the coefficients by their respective nonzero constant terms.
+At $p\in S$ let $m_p$ be the least integer at least one and
+strictly greater than every $-\operatorname{ord}_p c$ of a nonzero
+normalized coefficient for $j(p)$. The congruence
+$t\equiv\tau_{j(p)}\bmod p^{m_p}$ preserves the required norm.
+For $B=\prod_{p\in S,\ p<\infty}p^{m_p}$ this gives
+\[
+                      LB\le s(S)+\sum_c h_2(c),
+\]
+where the sum uses all indices and endpoints. Increase $m_2$
+minimally until $B$ exceeds four times one plus four times the sum
+of the absolute values of the normalized coefficients at infinity.
+For $t\ge B$ the two normalized polynomials there differ from one
+by at most $1/4$, so $|I_{j(\infty)}(t)|_\infty$ is at least
+half the required value.
+
+Let $\eta>0$ be specified below. The Chinese remainder theorem
+by the extended Euclidean algorithm gives at least
+$2^{\lfloor\eta H\rfloor}$ distinct admissible integers in
+$[B,B(1+2^{\lfloor\eta H\rfloor})]$. Choose one passing the
+additional finite avoidance test below. At the point
+$(y,t)=(g_t(x),t)$ take the charts
+$(\theta_j(Y),t-\tau_j)$ and the auxiliary charts
+of~\eqref{V1:gain}. Enlarge $S$ to $S'$ by the poles of $y$ and
+the primes where $\Delta(x,t)$ is a nonunit. Multiplication of
+the new Jacobians by $\Delta(x,t)$ does not change their sum of
+logarithmic maxima over $S'$ by the product formula.
+At the new primes~\eqref{V1:gain} pays at least $s(S')-s(S)$.
+At the old places use $I_{j(v)}(t)/(t-\tau_{j(v)})$. The last
+slots give
+\[
+            -\sum_{v\in S} L|t-\tau_{j(v)}|_v
+                       \ge LB-Lt\ge-\eta H-1.
+\]
+With the loss at infinity, the excess has decreased by at most
+$\eta H+2+C_7(1+b)$ from the original list.
+
+Here are uniform bounds for iteration. They ensure in particular
+that no descent on a variable-length lexicographic order is needed.
+Regard each generator occurrence as carrying the ordered subtuple
+on which it was introduced. The unremoved occurrences in the
+$\theta_j$ persist exactly once and acquire no new active variables.
+Every new occurrence comes from the auxiliary words of one
+removed occurrence and has strictly smaller level. For a generator
+whose level, arity and input degrees are at most $s$, a primitive
+recursive nondecreasing function $F(s)\ge s+2$ bounds the number of children
+and their respective levels, arities, degrees and word lengths.
+Indeed the only determinant in their construction has size at
+most $s$, the denominators in $t$ come from powers of $A,D$,
+and the shear and scaling expansions run over the monomials and
+their exponents. In bounding these loops one may expand the
+determinant by permutations, multiply numerator and denominator
+pairs without cancellations, and replace every polynomial of
+degree $b'$ in $n'$ slots by the full coefficient box
+$(1+b')^{n'}$. For substitution of pairs of degree $\le b''$
+into degree $b'$ use the product of the denominators to power
+$b'$ and degree bound $b'(1+n')(1+b'')$. Multiplication of
+pairs adds degree bounds. These rules, with each gcd limited by
+its input degree plus one divisions, give $F$ by counting the
+operations and the output slots of the indicated formulas. All
+branches of coefficient tests may be included in taking upper
+bounds. The identity slots on unused coordinates create no
+children.
+
+Take $s$ above the initial sizes, $d_*$ the largest initial level
+bound and $U$ the total initial occurrence bound. With
+$K=F^{d_*+1}(s)$ denoting fixed-function iteration, a bound on
+the number of removals is
+\[
+                     T=(U+1)(1+K)^{d_*+1}.
+\]
+Indeed the descendants of an occurrence are indexed by paths of
+length at most $d_*$ with at most $K$ choices at each step.
+The labels of removed occurrences are distinct. There are at most
+$T$ new variables and at most $T$ applications of the list
+construction. Take $\eta=\epsilon/(16(T+1))$. Iterating the
+degree and coefficient-box rules for $T$ steps now bounds every
+list and degree, including the terminal separated calculations.
+
+Before any avoidance tests are chosen, bound the heights of points
+and the weights of place sets using input coefficient heights
+$\le H$. More explicitly let $A\ge2$ bound, in each step and
+the separated calculation, all counts of rational operations,
+counts of entries, determinant sizes, numerical constant heights
+and fixed exceptional prime thresholds in the preceding expansions.
+Here we count coefficient operations for all chart data and the
+evaluations producing the normalized coefficients and $y,\Delta$.
+The division and residue operations selecting the integer $t$ are
+accounted for by the displayed bound on $LB$ and the bound on
+$t$, without counting its bits as coefficient operations.
+Starting with a bound $W_jH$ on point heights, coefficient
+heights and $s(S)$, one bound for the corresponding quantities
+after the step is $W_{j+1}H$ with
+$W_{j+1}=2^{20(A+1)^2}(W_j+1)$. Indeed each list of at most
+$A$ rational expressions has heights at most
+$2^{A+1}(1+A+W_jH)$ before choosing $t$. Sum twice these heights
+for exceptional supports, add their sum and the place weight for
+$LB$, and at most $3+L(A+1)$ plus the maximum height for the
+archimedean enlargement. Add $H+1$ for $Lt$. Applying the same
+expression bound to $y,\Delta$ and summing twice their heights
+for the new supports fits the displayed recurrence. It covers
+also $R_i(x_i)$ at the terminal step. All these bounds lie in
+$M$. Coefficients of the charts, as distinct from the points
+and the endpoint evaluations, use only the original coefficients
+and fixed numerical constants. If the original bound is $\mu H$,
+all their heights, all terminal mark heights, and the total of
+all errors $C_j(1+b)$ and fixed additive errors above are bounded
+by $C(1+\mu H)$ for a primitive recursive $C$ independent of $\mu$.
+The factor $T+1$ is included in $C$.
+
+We give the remaining choices explicitly in their order of
+dependence. Use the height and degree bounds just obtained to
+take the maximum of the finitely many degrees in
+Theorem~\ref{V3:joint} at all possible terminal separated lists,
+using their numbers of marks. For each step $j=T,T-1,\ldots,0$
+choose $D_j\ge1$ bounding the degrees in three lists.
+\begin{enumerate}
+\item All nonzero expressions required to survive at that step,
+including chart entries, denominators, Jacobians, endpoint
+denominators and constant terms, the interpolation tests and all
+the required derivatives. Include tests on $(X,t)$ and after
+substitution of $g_t$.
+\item The cleared pullbacks by the separated polynomials $R_i$
+of the terminal tests from the joint count, as well as the
+polynomials for the extra contacts.
+\item If $j<T$, all cleared pullbacks by $(g_t(X),t)$ of
+polynomials of degree at most $D_{j+1}$.
+\end{enumerate}
+Use the degree rules above. Evaluating a nonzero fixed rational
+expression requires the tests on its numerator and denominator.
+Selection of a nearest root in~\eqref{V1:gain} needs no extra
+avoidance, since the critical-value polynomial and its derivatives
+were included. Taking a maximum for all structural sizes at each
+step makes these choices primitive recursive. Put $D=D_0$.
+This entire choice precedes $a$.
+
+For the chosen degrees there is an integer $E\ge1$ in $M$ such
+that the cleared integral coefficient bounds for these pullbacks,
+in bits, are at most
+\[
+                         E(1+\mu H+qH)
+\]
+when the new integral polynomial has coefficients bounded by
+$2^{qH}$. The fixed tests have $q=0$. Use the same coefficient
+operation count including multiplication by all rational
+denominators of the output coefficient table. All variable
+coefficients here come from the initial charts, the new test
+and fixed constants. In particular the congruence solution $t$
+has not been inserted into these formal pullbacks.
+
+Set $a_0=a$ and, in increasing order, take
+\[
+ b_j=\min\left(\frac{a_j}{2},
+      \frac{\eta}{16(D_j+1)^{n_*+1}}\right),\qquad
+ q_j=\frac{b_j}{8E},\qquad a_{j+1}=q_j ,
+\]
+where $n_*$ bounds all dimensions. Take $\mu\le1$ small enough
+that $E\mu\le\min_j b_j/8$, $C\mu\le\epsilon/16$, and
+$C\mu$ is less than half every terminal mark tolerance given by
+Theorem~\ref{V3:joint} with $\sigma=q_j/2$. There are boundedly
+many choices of $j$ and of the terminal sizes in $M$. The
+additive terms are absorbed since $H>M$, as are all the joint
+count height thresholds. Because $\log 2>1/2$, the bit tests at
+$q_j$ include the required natural-log tests. For example, if
+$q_j=b'/c'$ and $A$ is the largest absolute coefficient, the
+contrary inequality $A^{c'}>2^{b'H}$ gives
+$c'\log A\ge b'H\log 2>b'H/2$. In the same way the slack between
+$\epsilon/12$ in natural units and $\epsilon/4$ in bits makes the
+conclusion an exact rational power comparison.
+
+Suppose the current tuple satisfies $\mathcal A(x;D_j,a_j)$.
+Every nonzero polynomial tested on $(x,t)$ for
+$\mathcal A((x,t);D_j,b_j)$ remains nonzero as a polynomial
+in $t$ after inserting $x$, by a nonzero coefficient in $t$.
+It eliminates at most $D_j$ candidates. The total excluded is
+at most
+\[
+       D_j\,2^{(b_j H+2)(D_j+1)^{n_*+1}}
+                                   <2^{\lfloor\eta H\rfloor}.
+\]
+A successful candidate exists. Dominance and the cleared bounds
+give $\mathcal A((y,t);D_{j+1},a_{j+1})$. If the list is already
+separated the same bounds give the terminal avoidance on $y_i=R_i(x_i)$
+directly from $x$. Thus the construction terminates in the
+separated case with all tests satisfied. Its error $\epsilon H/4$
+together with $T\eta H+C(1+\mu H)$ is below $\epsilon H$.
+
+Each transition can be performed by primitive recursive operations
+in $N$ using the bounded searches displayed above. The estimates
+are inductive checks on finite tables with rational power
+comparisons. The path count, the degrees and the tolerance arrays
+are supplied in $M$. The upper argument from those arrays up to
+the one final application of Theorem~\ref{V3:joint} has only
+universal primitive recursive assertions, with the stated elementary
+bounds on $H$ as hypotheses. This proves~\eqref{V1:choice}.
+\end{proof}
+
+\section{The determinant of a rational germ}\label{V1:determinant}
+
+Let $E$ have generic rational evaluation with heights $O_M(H)$ on
+a generating tuple $z$ of length $m$. Write $t$ for a
+transcendence basis of length $d$. Suppose an $M$-list $f$ of
+nonzero functions has spanning logarithmic differentials. In the
+basis $dt$ let $A$ be their evaluated matrix, and put
+\[
+ M_v(A)=\max_{|I|=d}|\det A_I|_v,\qquad
+ R_f=\{p:\operatorname{ord}_p f_i\ne0\text{ for some }i\}.
+\]
+Here $I$ ranges over sets of rows.
+
+\begin{theorem}\label{V1:full}
+In every presented pair as above,
+\[
+                        \sum_v L M_v(A)\le s(R_f)+o_M(H).
+\]
+\end{theorem}
+
+We prepare the finite data needed to prove the theorem. The order
+of the choices matters. In particular a possible dependence with
+coefficients of height $o_M(H)$ is described by an existential
+degree in $M$ followed by a universal precision in $M$. We do
+not select a maximal independent tuple using that predicate.
+
+\subsection{Eliminating algebraic functions}
+
+Suppose for the moment that a field $E'$ has been given, finite
+over $\mathbb Q_M(x,u)$ for independent tuples $x,u$ of lengths
+$n,s$, with rational specialization of its generators. Consider
+a nonempty list of nonzero top wedges of logarithmic differentials
+in $E'$ with coefficients $J_j$ in the basis
+\[
+              dx_1\wedge\cdots\wedge dx_n
+                 \wedge du_1\wedge\cdots\wedge du_s .
+\]
+There is a finite calculation in $M$ reducing these coefficients
+to generated Jacobians on $x$ with coefficients in $\mathbb Q_M(u)$.
+We specify also the specialization requirements for that calculation.
+
+Apply Lemma~\ref{V1:critical} over $\mathbb Q_M(x,u)$ and expand
+the wedges. At any fixed extension of a place, this bounds the
+maximum by that for rational wedges times a numerical factor
+bounded in $M$, equal to one for every prime above a bound in
+$M$. At infinity include the number of terms. Zero wedges can
+be discarded. When there are no $x$ variables, the coefficients
+left are rational functions of $u$.
+
+Otherwise make a linear change among the $x$ over $\mathbb Q_M$
+so that each nonzero numerator and denominator, regarded as
+a polynomial in $x$ over $\mathbb Q_M(u)$, is monic up to a
+scalar in the last slot $U$. The last direction can avoid the
+product of their top homogeneous parts by the grid test. The
+same ordinary determinant occurs on both sides of a Jacobian
+comparison when the change is included by precomposition.
+Write $x'$ for the other slots in this system. Factor in $U$
+over a finite extension of $\mathbb Q_M(u,x')$. In expanding
+each logarithmic differential keep the differential of its
+leading scalar since it may depend on $u$. The other terms are
+integer multiples of $d\log(U-\alpha)$. To separate two distinct
+such factors $a=U-\alpha$, $b=U-\beta$ use
+\[
+ d\log a\wedge d\log b
+        =(d\log a-d\log b)\wedge d\log(b-a).
+\]
+The identity follows by expansion. A repeated factor gives zero,
+and each replacement reduces the number of factors involving $U$.
+A term with none is zero by dimension. With exactly one such
+factor its $d\alpha$ part drops out for the same reason. What
+remains is a sum with integral multipliers of terms
+$J'(u,x')/(U-\alpha)$ for top logarithmic wedges on the base.
+
+Choose an original monic polynomial $P$ with root $\alpha$.
+Formula~\eqref{V1:root} bounds the reciprocal of the distance
+by the maximum of the logarithmic derivatives in $U$ of
+$P,P',\ldots,P^{(\deg P-1)}$ times a numerical factor of the
+kind just described. Each derivative normalized to be monic is
+an allowed change in $U$, with coefficients polynomial in $x'$
+over $\mathbb Q_M(u)$. A linear change of this kind is a shear.
+First apply it to $U$, then a generated chart on $x'$, finally
+using the identity in the $U$ slot. The derivative in the
+moving slot multiplies the base Jacobian since the other
+components disappear in the wedge. Iteration gives the desired
+list of generated charts $\mathcal F$.
+
+All these constructions are finite in the following precise
+sense. Store the factorization, differential and wedge identities,
+the rows of Lemma~\ref{V1:critical}, the derivative lists and
+the nonzero rational expressions used as denominators, pivots,
+coefficients of prescribed leading terms and arguments of
+logarithmic derivatives. Store the assigned changes and chart
+expressions. Finite extensions of a subfield can be embedded
+in a common further extension by adjoining a root of its
+primitive equation over the larger field. The construction uses
+one fixed step of Lemma~\ref{V1:field} and polynomial and finite
+list operations iterated over $n$ slots, retaining the whole
+current list at each step. Relations between supplied fields
+are checked by the equations for their generators and inverse
+expressions where equality of fields is asserted. For the
+specialization, give the common upper number field, the values
+of the named elements, and check these finite identities and
+the indicated nonvanishings in it. In particular the factorizations
+at which a nearest root is used survive with their degrees,
+the derivative denominators survive, and the charts after
+substitution of $u$ retain their specified form. With a generic
+evaluation all the requirements can be met by
+Lemma~\ref{V1:germ} and the paragraph following it. For use of
+a stored list they are just finite checks.
+
+Let $B_u=\max_j h_2(u_j)$, taking zero for the empty tuple.
+The rational residual factors on $u$ and all the chart
+coefficients have heights bounded by $C(1+B_u)$ from their
+explicit expressions. For the residual factors, even varying
+with the place, the sum of positive logarithms is bounded by
+the sum of their heights. The numerical factors just introduced
+cost $O_M(1)$ in total. The calculation on the specialized lists
+therefore gives, with a possibly larger $C\in M$,
+\begin{equation}\label{V1:reduction}
+ \sum_{v\in S}L\max_j|J_j|_v
+ \le \sum_{v\in S}L\max_{f_*\in\mathcal F}|J_{f_*}(x)|_v
+                                      +C(1+B_u).
+\end{equation}
+For $n=0$ the sum on the right is zero by the empty determinant
+convention. For a nonempty list of nonzero wedges there is
+at least one nonzero term at each required reduction. All
+inequalities here are obtained by induction on the stored
+specialized lists. Thus~\eqref{V1:reduction} is valid under the
+finite checks themselves.
+
+\subsection{The supplementary primes}
+
+In the application $x$ is a subtuple of $z$ and $u$ is chosen
+among additional rational coordinates $c$. Assume provisionally
+that the field $E'$ is generated by $z,c$, contains $E$, is finite
+over $\mathbb Q_M(x,u)$ and over $E(u)$, and has the compatible
+rational evaluation. Enlarge $t$ to a transcendence basis of $E'$
+by a subtuple $u'$ of $u$. Define
+\[
+ \gamma=
+ \frac{\bigwedge_i dt_i\wedge\bigwedge_j d\log u'_j}
+      {\bigwedge_i dx_i\wedge\bigwedge_j du_j}.
+\]
+This is nonzero. For each nonzero minor of $A$, the tuple
+$w=(f_I,u')$ has top logarithmic wedge with coefficient
+$\gamma\det A_I$. It is another transcendence basis by
+Lemma~\ref{V1:germ} and the rank of the differentials.
+
+Let $S$ consist of infinity and the supports of the $f_i$, the
+nonzero maximal minors, $\gamma$ and the nonzero $x_i$. Write
+$B_c=\max_i h_2(c_i)$ with the empty convention. If $B_c\le H$,
+then $s(S)\le WH$ and $h_2(x_j)\le WH$ for all $j$, with a
+common $W\in M$. Indeed take $Z\ge1$ in $M$ with
+$h_2(z_j)\le ZH$ for all $j$. For each function $b$ defining
+$S$, its rational expression in $z,c$ gives an integer $c_b$
+in $M$ with
+\[
+ h_2(b)\le c_b\bigl(1+\max_j h_2(z_j)+B_c\bigr).
+\]
+Its finite support costs at most $2h_2(b)$. Thus one may use
+$W=\max(1,Z,2(Z+2)\sum_b c_b)$.
+For a fixed $I$ take, for each
+function $b$ defining $S$, an equation
+\[
+         \sum_{\nu=0}^l P_\nu(w)b^\nu=0,\qquad
+          P_0P_l\ne0,\qquad P_\nu\in\mathbb Z^M[W_1,\ldots,W_{n+s}].
+\]
+Such equations exist by algebraicity over $\mathbb Q_M(w)$.
+Include $w$ in a list of logarithmic wedges. For each endpoint
+polynomial $P_0,P_l$, include every replacement of one entry
+$w_j$ by a partial derivative $R(w)$, including order zero,
+when $\partial_j R$ is not the zero polynomial. These are
+nonzero wedges, the logarithmic determinant being multiplied by
+\[
+                           w_j\,\frac{\partial_j R(w)}{R(w)}.
+\]
+Take the union over $I$.
+
+Outside the support of $u'$ and an initial prime segment bounded
+in $M$, every $p\in S\setminus R_f$ gains at least $Lp$ on this
+enlarged list. Indeed choose $I$ maximizing the old minor there.
+All entries of $w$ are units. Some $b$ has nonzero order, so
+the equation or its reverse divided by $b^l$ forces an endpoint
+value to vanish modulo $p$. A top coefficient of that polynomial
+and all factorials through its degree are units by the exclusion.
+Differentiating at the exponents of that monomial gives a unit.
+Take a derivative of least total order with unit value, and
+its immediate predecessor $R$. The latter has positive order,
+is nonzero on evaluation, and $\partial_j R(w)$ is a unit.
+The displayed multiplier has norm at least $p$. The index $j$
+may belong to $u'$.
+
+The support of $u'$ costs at most $2|u'|B_c$. Outside $S$,
+$M_v(A)=|\gamma|_v=1$. The product formula on $\gamma$
+therefore gives, for this list of wedges with coefficients $J_j$,
+\begin{equation}\label{V1:paid}
+ \sum_v L M_v(A)+s(S)-s(R_f)
+                 \le\sum_{v\in S}L\max_j|J_j|_v+C(1+B_c).
+\end{equation}
+The witnesses for this calculation are the equations for $b$,
+the determinant identities, the representations in $z,c$, and
+the finite nonvanishing checks including those for $\gamma$,
+the tuples $w$ and every nonzero polynomial derivative used.
+They suffice for~\eqref{V1:paid} also without assuming genericity
+of the enlarged field. The computation of $S$ and the choice
+of $I$ at each prime are upper finite operations.
+
+\subsection{A finite sequence of degree tests}
+
+\begin{proof}[Proof of Theorem~\ref{V1:full}]
+For $d=0$ use the empty minor. Fix $0<\epsilon\le1$ in
+$\mathbb Q_M$ and an integer $Z\ge1$ in $M$ with
+$\max_j h_2(z_j)\le ZH$, using Remark~\ref{V2:scales}.
+Starting at $D_0=1$ we construct increasing degrees
+through $D_{m+1}$ in $M$. The height tolerances will be chosen
+only afterwards.
+
+For a degree $D_i$ and each subtuple $x$ of $z$, find for each
+omitted coordinate $z_j$ a nonzero integral polynomial on
+$(x,z_j)$ of degree at most $D_i$ vanishing there, minimizing
+the maximum coefficient modulus subject to the bound $2^H$.
+Use the first in a fixed order, or a zero table if none exists.
+This is a bounded upper calculation. Concatenate the coefficients
+as $c$. If a table is zero or an equation becomes the zero
+polynomial in the omitted variable on inserting $x$, record
+this fact. Otherwise we will use one of the two following
+finite records.
+\begin{enumerate}
+\item A nonzero polynomial equation on $x$ whose coefficients
+are given by integral polynomials in a subtuple $u$ of $c$
+with lower data, with at least one coefficient nonzero after
+evaluation. Record its degree in $x$ and a bound
+$C_i(1+B_c)$ on the bit height of its coefficients.
+\item The data of~\eqref{V1:paid} and~\eqref{V1:reduction},
+including their finite specialization checks, all the rational
+expressions for height bounds, and the generated charts.
+Record the degree of Proposition~\ref{V1:generated} for their
+structural bounds, $W$ as above, and error $\epsilon H/4$.
+Record a bound $C_i(1+B_c)$ for the sum of the two error terms
+and for all chart coefficient heights. If $x$ is empty no chart
+degree is needed.
+\end{enumerate}
+
+To prove existence of such a record at a given $i,x$, take
+\emph{once} the exact germ of $(z,c)$ extending $E$, by
+Lemma~\ref{V1:germ}. Choose a transcendence basis $u$ among $c$
+for the subfield they generate. If $x,u$ are dependent over
+$\mathbb Q_M$, expand a nonzero relation as a polynomial in
+$x$. A nonzero coefficient in $u$ survives and the first record
+is available. Otherwise the equations for the omitted coordinates
+show that the enlarged field is finite over $\mathbb Q_M(x,u)$,
+since $c$ is algebraic over $\mathbb Q_M(u)$. It is also finite
+over $E(u)$. The construction of the second record applies.
+All its nonvanishing requirements are then satisfied. The bounds
+on heights use only the explicit expressions, with $B_c\le H$.
+
+Take $D_{i+1}$ greater than $D_i$ and at least the maximum of
+the recorded degrees. Use a common $C_i\ge1$ at this stage.
+For each second record retain the same structural bounds,
+$W\ge Z$ and error parameter $\epsilon/4$ for the degree and
+the subsequent tolerance in Proposition~\ref{V1:generated}.
+Take the maximum of the resulting degrees. To justify
+iteration, check a record by the finite procedures just described.
+For the second alternative one may supply the two presentations
+in the bases $(x,u)$ and $(t,u')$, their rational changes of
+generators and inverse identities, the equation and derivative
+lists for the supplementary primes, and the full reduction tree.
+Check the displayed identities and the specialization tables
+and compute the required bounds by the indicated operations.
+In particular testing the records does not ask whether every
+lower polynomial identity and inequation specializes correctly.
+It does not require any universal test on the point beyond
+bounded upper computations. Existence of a history of records
+through a specified stage is $\Sigma^0_1$ relative to the
+tables of Lemma~\ref{V2:tables}. Every accepted history admits
+another stage, since the only information needed from the last
+stage to construct it is the integer $D_{i+1}$.
+Consequently lower $\Sigma^0_1$ induction supplies the whole
+history, including the records for the lower finite list of
+all subtuples at each stage.
+
+Set $a_{m+1}=1$. In reverse order, after $a_{i+1}$ has been
+chosen, take the minimum $\mu_i>0$ of one and all the tolerances
+in Proposition~\ref{V1:generated} for the second records at level
+$i$ with input tolerance $a_{i+1}$, using one for empty $x$.
+Set
+\[
+        \tau_i=\min(a_{i+1},\mu_i,\epsilon/2),\qquad
+        a_i=\frac{\tau_i}{8C_i}<a_{i+1}.
+\]
+These are primitive recursive choices from the saved lower data.
+All resulting thresholds, including the ceilings of $8C_i/\tau_i$,
+have a common upper bound in $M$. In particular the $c$ used in
+making the records have not been chosen using these tolerances.
+
+The maximum cardinality of a subtuple of $z$ passing
+$\mathcal A(x;D_i,a_i)$ is a nonincreasing integer between zero
+and $m$. Two successive cardinalities agree. Take $x$ of maximum
+cardinality for the stronger test at $i+1$ there. The index
+of this tie and the subset code are old by the bounds $m$ and
+$2^m$ and initiality. Every omitted
+coordinate makes a larger tuple fail at $i$. Thus the minimizing
+coefficient tables are nonzero, $B_c\le a_iH$, and some coefficient
+of each equation survives upon insertion of $x$, by the stronger
+test. Thus
+\[
+       C_i(1+B_c)\le C_i+\tau_i H/8<\tau_i H/4.
+\]
+The first record is impossible since its degree is at most
+$D_{i+1}$ and its bit bound is at most $a_{i+1}H$. For the second,
+the chart coefficients have bit heights at most $\mu_i H$.
+Equation~\eqref{V1:choice}, or the empty determinant, together with
+\eqref{V1:reduction} and~\eqref{V1:paid}, gives
+\[
+               \sum_v L M_v(A)\le s(R_f)+\epsilon H.
+\]
+The additive constants are absorbed by $H>M$. The plateau
+argument is a bounded calculation on the two arrays and the
+upper tuple, so applies at arbitrary $m$ in $M$. This proves
+the theorem.
+\end{proof}
+
+\section{Determinants on quotients and short vectors}\label{V1:quotients}
+
+\begin{theorem}[Short vectors]\label{V1:short}
+Let $E$ be a rational germ with generator heights $O_M(H)$.
+For every $M$-list $f$ of nonzero functions and every
+$\eta>0$ in $\mathbb Q_M$ there is a basis $D_1,\ldots,D_d$
+of $\mathcal T_E$ over $\mathbb Q_N$ with
+\[
+       |D_j\log f_i|_\infty\le 2^{\eta H},\qquad
+                  D_j\in B_p(E,f)\quad\text{for all }p .
+\]
+In particular each vector has a single multiplier for the whole
+list at each finite place.
+\end{theorem}
+
+We may append a transcendence basis to the list, and hence assume
+spanning throughout. Use the same letter for a space of derivations
+over $E$ and the rational space obtained by evaluating its basis.
+Ranks are preserved by genericity. All brackets are formed before
+evaluation.
+
+\subsection{Costs and dual vectors}
+
+For rational spaces $A_0\subset B\subset\mathcal T_E$ intersect
+$B_v(E,f)$ with $B$ and project to $B/A_0$. Write $L_v(B/A_0)$
+for the largest determinant norm of a full set of columns in
+this projected set, in a single rational basis for all places,
+and set
+\[
+                  C_f(B/A_0)=-\sum_v L\bigl(L_v(B/A_0)\bigr).
+\]
+The empty determinant has value one. The product formula makes
+the cost independent of basis. Enlarging $f$ increases it weakly.
+
+\begin{lemma}\label{V1:flag}
+The maxima are positive, attained by rational columns, and
+computable in $N$ by primitive recursive procedures. The sum has
+finite support. For $A_0\subset B\subset T\subset\mathcal T_E$,
+\[
+        C_f(T/A_0)=C_f(T/B)+C_f(B/A_0)+O_M(1).
+\]
+Moreover $C_f(\mathcal T_E)\le o_M(H)$.
+\end{lemma}
+\begin{proof}
+At $p$ the logarithmic value vector must belong to the local
+module generated by the coordinate vectors and
+$p^{-1}(\operatorname{ord}_p f_i)_i$. Its inverse image under
+the injective logarithmic matrix is a full lattice. Pivoting
+on an entry of least valuation and clearing the corresponding
+row and column by integral operations computes bases for these
+lattices, their intersections and their projections. A basis
+attains the determinant maximum. Outside the supports of $f$,
+the denominators of the matrix in adapted coordinates and the
+support of one invertible maximal minor, these are the coordinate
+lattices.
+
+At infinity the intersection is a bounded rational polytope
+containing a neighborhood of zero in its space. For any point
+with tight rows of rank below the dimension, move along a nonzero
+rational vector killing those rows to the two extreme permitted
+positions. The original point lies between them, and the two
+endpoints each have a new independent tight row. Iteration for
+at most the dimension steps along each branch expresses the
+point as a convex combination of vertices found by elimination.
+Multilinearity permits taking the maximum on projected vertices.
+
+In adapted bases, concatenating lifts of maximizers for $T/B$
+with those for $B/A_0$ gives a lower bound on $L_v(T/A_0)$
+by the product. Conversely subtract from each column combinations
+of the chosen lifts on $T/B$ to bring it into $B$. By maximality
+and Cramer's rule the coefficients have norm at most one.
+Writing $b=\dim(T/B)$, $a=\dim(B/A_0)$, the remainders stay
+in the finite-place lattice and at infinity are in $(b+1)$ times
+the ball. In the determinant expansion only terms with exactly
+$b$ columns of lift combinations contribute. Their projected
+columns on $T/B$ are the original projections. The upper factor
+relative to the product is thus one at finite places, and at most
+$\binom{a+b}{b}(b+1)^a$ at infinity.
+
+For the last assertion use the matrix $A$ of
+Theorem~\ref{V1:full}. Choose a maximizing block $A_I$. The
+columns of $A_I^{-1}$ lie in the unmodified ball $|AD|_v\le1$
+by Cramer's rule, giving determinant norm $M_v(A)^{-1}$. At a
+finite prime they are a local basis of this ball. By
+Lemma~\ref{V1:projection} applied over $\mathbb Q_M$, for all
+$p$ beyond an old threshold there exists a vector with multiplier
+one. If some $\operatorname{ord}_p f_i$ is nonzero modulo $p$,
+this vector is outside the unmodified lattice but its $p$-multiple
+is primitive in that lattice. Pivoting the multiple into a basis
+and dividing that column by $p$ gains a factor $p$ in determinant
+norm. Primes of $R_f$ with all orders zero modulo $p$ cost only
+$o_M(H)$, since the part above any old $B$ is at most
+\[
+           \frac1B\sum_{i,p}|\operatorname{ord}_p f_i|Lp
+                 \le \frac2B\sum_i h_2(f_i)=O_M(H)/B .
+\]
+Choose $B$ arbitrarily large in $M$ after fixing the height bound.
+The part below $B$ costs $O_M(1)$. Subtracting the gains from
+Theorem~\ref{V1:full} proves the assertion.
+\end{proof}
+
+For a positive-rank space $V$ with an $E$-basis
+$v_1,\ldots,v_r$ evaluated at the point, now let
+$A=(v_j\log f_i)$ at the evaluation and $m=|f|$. Use coordinates
+$x$ in this basis and put
+\[
+ \Lambda=\{x:\textstyle\sum_j x_jv_j\in B_p(E,f)\text{ at all }p\},
+ \quad \|x\|^2=x^\top A^\top A x,\qquad
+ \|q\|_*^2=q^\top(A^\top A)^{-1}q .
+\]
+Define $\lambda_f(V)$ as the least $\|q\|_*$ for $q\ne0$ with
+$q^\top\Lambda\subset\mathbb Z^N$.
+
+\begin{lemma}\label{V1:dual}
+A minimizing column $q$ can be selected by a primitive recursive
+procedure. For $D$ in $V\cap B_v(E,f)$,
+\[
+ |q(D)|_p\le1,\qquad |q(D)|_\infty\le\sqrt m\,\lambda_f(V)
+\]
+at the respective places. If $\lambda_f(V)\le2^{\beta H}$ for
+$\beta\in\mathbb Q_M$ of either sign, the entries of $q$ have
+height $O_M(H)$. There is a basis in $\Lambda$ satisfying
+\[
+                  \max_i |D\log f_i|_\infty
+                        \le r2^r/\lambda_f(V).
+\]
+\end{lemma}
+\begin{proof}
+Let $\Delta$ be the product of the denominators in $A$ and
+$P$ the product of the primes of $R_f$. Then $PAx$ is integral
+for $x\in\Lambda$. For an invertible row block $A_I$, let $B$
+be $P$ times the product of the denominators in $A_I^{-1}$.
+Thus
+$\Delta(\mathbb Z^N)^r\subset\Lambda\subset B^{-1}(\mathbb Z^N)^r$.
+Enumerate the grid modulo the smaller lattice, testing the local
+conditions at the primes of $B\Delta P$. A rational vector
+admissible at one prime $p$ has a multiple prime to $p$ in
+$\Lambda$, by clearing the denominators of $x/\Delta$ outside
+$p$. This gives the local bound on $q$. At infinity use
+Cauchy--Schwarz and the $m$ bounds on $Ax$.
+
+The dual lies between $B(\mathbb Z^N)^r$ and
+$\Delta^{-1}(\mathbb Z^N)^r$. Search the latter grid up to
+the squared dual norm of $Be_1$, using
+$|q_j|_\infty\le\|q\|_*\|Ae_j\|_2$ with the Euclidean norm on
+$Ae_j$. The product $(1+\|Be_1\|_*^2)(1+\|Ae_j\|_2^2)$
+is a rational upper bound for this coordinate in the search.
+This gives a finite rational box and a fixed first
+minimizer. The same inequality and the denominator $\Delta$
+give the height assertion since all entries of $A$ have
+height $O_M(H)$. Apply Lemma~\ref{V3:number} to $A\Lambda$,
+whose dual in its span is represented by
+$q\mapsto A(A^\top A)^{-1}q$, and take inverse images.
+\end{proof}
+
+\subsection{Decrease of rank}
+
+\begin{lemma}\label{V1:drop}
+Let $V\subset\operatorname{Der}_{\mathbb Q_M} E$ be involutive,
+of rank $r>0$, with $\lambda_f(V)\le2^{\beta H}$. For each
+integer $R\ge1$ in $M$ there are an extension $E'$ of the
+germ by at most $r-1$ rational values of height $O_M(H)$, a
+spanning list $f'$ and an involutive $V'$ of strictly smaller
+rank such that for some $0\le c\le2r-2$,
+\begin{equation}\label{V1:loss}
+ C_{f'}(\mathcal T_{E'}/V')\ge C_f(\mathcal T_E/V)
+   -(1+c/2)\beta H-\frac cR\sum_i h_2(f_i)-O_M(1).
+\end{equation}
+The values to be adjoined can be chosen before computing their
+relations.
+\end{lemma}
+\begin{proof}
+Choose $u_1,\ldots,u_r$ from $f$ with logarithmic differentials
+a basis on $V$. Write the minimizing functional at the point
+as $q=\sum_i\gamma_i d\log u_i|_V$. Fix $\gamma_j\ne0$ and
+adjoin the rational values $\gamma_i/\gamma_j$ for $i\ne j$.
+Their heights are $O_M(H)$ by Lemma~\ref{V1:dual} and matrix
+inversion. Use a compatible exact germ $E'$ and denote the
+functions by $g_i$, with $g_j=1$.
+
+Over $E'$ let $P$ be the inverse image of the scalar extension
+of $V$ by restriction, and $\mathcal K$ the vertical kernel of
+restriction. For $\kappa=\operatorname{trdeg}_E E'$ they have
+dimensions $r+\kappa,\kappa$ and $\kappa\le r-1$. Lifting the
+old basis while fixing the relative parameters, and adjoining
+the relative partial derivatives, shows that $P$ is involutive.
+Their brackets restrict on $E$ to old brackets or zero, and
+the product rule handles scalar multiples. Set
+\[
+ \omega=\sum_i g_i\,d\log u_i\big|_P,\qquad
+ W=\ker\omega,\qquad
+ \Omega=\left.\sum_i dg_i\wedge d\log u_i\right|_W,\qquad
+ V'=\operatorname{rad}\Omega .
+\]
+The form $\omega$ is nonzero. On $W$ the product rule gives
+$\Omega(D,D')=-\omega([D,D'])$, using cancellation of the
+two terms with denominator $u_i^2$ in the commutator.
+Thus $V'$ consists of the elements of $W$ whose brackets with
+$W$ remain in $W$. For two such elements their bracket belongs
+to $W$ and has the same property by the Jacobi identity, obtained
+by expanding commutators. The subspace $\mathcal K$ lies in
+$W$ and is isotropic. If $D\in\mathcal K\cap V'$, the vector
+$(Dg_i)_i$ annihilates the hyperplane
+$\sum_i g_i x_i=0$, since the $(D'\log u_i)_i$ for $D'\in W$
+range over that hyperplane. It is a multiple of $(g_i)_i$,
+with multiple zero by $g_j=1$. Since the $g_i$ generate over
+$E$, $D=0$. Thus $\mathcal K$ embeds isotropically in the
+nondegenerate space $W/V'$ of dimension $c$. Its orthogonal
+has dimension $c-\kappa$, giving
+\[
+       2\kappa\le c\le r+\kappa-1\le2r-2,\qquad
+                 \dim V'=r+\kappa-1-c<r .
+\]
+
+Include $f$ and all nonzero $g_i$ in $f'$. For every choice
+$F_1,\ldots,F_r$ from $f$ giving a logarithmic basis on $V$,
+write $\omega=\sum_i b_i\,d\log F_i$ on $P$. For each nonzero
+$b_l$ put $h_i=b_i/b_l$ and include in $f'$ every nonzero
+\[
+               \sum_i a_i h_i,\qquad
+                  a_i\in\mathbb Z^M,\quad |a_i|\le R.
+\]
+This finite list spans by its first entries. The bracket formula
+on $P$ yields
+\[
+                   \Omega=b_l\sum_i dh_i\wedge d\log F_i
+                                              \quad\text{on }W ,
+\]
+since the term involving $db_l$ vanishes there.
+
+At a place choose $F$ with maximal minor norm on $V$ and
+$l$ maximizing $|b_l|_v$. The basis dual to $d\log F_i$
+has logarithmic values on $f$ of norm at most one by Cramer's
+rule, hence is admissible at $p$ with multiplier zero. The values
+of $q$ there are $\gamma_j b_i$, so $|h_i|_v\le1$ and
+\[
+      |\gamma_j b_l|_v\le
+       \begin{cases}
+          1&v=p,\\ \sqrt m\,2^{\beta H}&v=\infty .
+       \end{cases}
+\]
+The same bound holds for $\gamma_j\omega$ on $P\cap B_v(E',f')$
+by restriction. The scalar $\gamma_j$ is used only after
+differentiation.
+
+For $D,D'\in W\cap B_v(E',f')$ the form $\gamma_j\Omega$ is
+bounded by $2r\sqrt m\,2^{\beta H}$ at infinity, since the
+nonzero $h_i$ are tested. At $p$ the $Dh_i,D'h_i$ are integral.
+For a unit this follows from order zero, and for a rational
+nonunit the factor $h_i$ cancels the possible denominator $p$
+in $D\log h_i$. An identically zero entry has derivative zero.
+Thus the form is bounded by $p$. Improve this to one whenever
+$|\operatorname{ord}_p f_i|\le R$ for the entire old list.
+Set $e_i=\operatorname{ord}_p F_i$ and $h_*=\sum_i e_i h_i$.
+The bounded vector $(e_i)$ belongs to $M$ by initiality and
+the bound on its code. Hence $h_*$ is zero as a function or
+is among the tests. Modulo integral terms, before multiplying
+by $\gamma_j b_l$, the pairing is
+\[
+                  \frac{\lambda'D h_*-\lambda D'h_*}{p}
+\]
+for the two multipliers. If $h_*=0$ or both multipliers vanish
+modulo $p$, this is integral. Otherwise a kernel equation
+$\sum_i h_i D\log F_i=0$ or its counterpart for $D'$ gives
+$h_*\equiv0\bmod p$. Then
+\[
+ D h_*\equiv\lambda(h_*/p)\operatorname{ord}_p h_*\pmod p
+\]
+and the corresponding formula for $D'$ cancels the numerator.
+The primes still charged have total weight at most
+$2\sum_i h_2(f_i)/R$ by summing the absolute orders.
+
+The quotient by $P$ maps into the old quotient with its local
+sets, so its cost is at least $C_f(\mathcal T_E/V)$.
+The coordinate $\gamma_j\omega$ on $P/W$ gives cost at least
+$-\beta H-\tfrac12 Lm$. Let $S_0$ be the invertible matrix of
+$\gamma_j\Omega$ on $W/V'$ in a fixed rational basis. For local
+maximizing columns $X$ on this quotient the entries of
+$X^\top S_0 X$ have the bounds $U_v$ just proved. Consequently
+\[
+          |\det X|_v^2|\det S_0|_v\le U_v^c
+           \begin{cases}1&v=p,\\ c!&v=\infty.\end{cases}
+\]
+Sum the logarithms and use the product formula for $\det S_0$.
+This gives the cost of $W/V'$ at least
+$-(c/2)\beta H-(c/R)\sum_i h_2(f_i)-O_M(1)$, also for $c=0$.
+Combining by Lemma~\ref{V1:flag} proves~\eqref{V1:loss}.
+\end{proof}
+
+\subsection{The alternative of first integrals}
+
+\begin{lemma}\label{V1:first}
+For an involutive $V$ of positive rank $r$ and
+$0<\delta\in\mathbb Q_M$, there is an $M$-list $F$ extending
+$f$ such that $\lambda_F(V)>2^{\delta H}$ implies
+$V=\operatorname{Der}_{E_0}E$ for a finitely generated presented
+subfield $E_0\subset E$ of transcendence degree $d-r$.
+\end{lemma}
+\begin{proof}
+Use $u_1,\ldots,u_r$ as in Lemma~\ref{V1:drop} and take the
+dual basis $v_i$ on $V$. These derivations commute, since
+$v_i u_j$ is $u_j$ for $i=j$ and zero otherwise, and their
+brackets lie in $V$ and kill every $u_j$. Choose $W\ge1$ in
+$M$ with
+$\sum_i h_2(u_i)+\max_i h_2(f_i)\le WH$. Put
+\[
+     a=\lceil16W/\delta\rceil,\qquad m_0=2a^r,\qquad
+     j_0=am_0,\qquad n=(m_0+1)^{r+1}.
+\]
+Then $n\ge2j_0^r$. For each $t$ from $f$ take the row
+\[
+              \Psi=(u_1^{b_1}\cdots u_r^{b_r}t^e)_
+                                     {0\le b_i,e\le m_0}.
+\]
+Its evaluated projective height is at most $m_0WH$ by the
+local maxima of the $r+1$ coordinate pairs. In $E^n$ take
+\[
+       U_j=\operatorname{span}_E
+       \{v_1^{b_1}\cdots v_r^{b_r}\Psi:\sum_i b_i<j\},
+                        \qquad 0\le j\le n .
+\]
+For each $t,j$ normalize a row basis by each possible invertible
+full column block, turning that block into an identity. Append
+all nonzero entries of all these normalized matrices to $f$
+to obtain $F$.
+
+If $\lambda_F(V)>2^{\delta H}$, Lemma~\ref{V1:dual} supplies
+a basis $D_1,\ldots,D_r$ at the point, admissible at every
+prime and with $|D_i\log g|_\infty\le2^{-\delta H/2}$ on $F$,
+since $r2^r\le2^{\delta H/2}$. At a given place take each
+normalizing block with maximal determinant norm. Its normalized
+entries $g$ have norm at most one. Then $D_i g$ has norm at
+most one at a finite place by the integral-value argument in
+Lemma~\ref{V1:drop}, and at most $2^{-\delta H/2}$ at infinity.
+
+Because $v_i U_j\subset U_{j+1}$, entrywise differentiation
+induces linear maps $U_{j+1}/U_j\to U_{j+2}/U_{j+1}$ for
+$j\le n-2$. Terms differentiating scalar coefficients disappear
+in the target quotient. The maps commute in successive degrees.
+Evaluate their matrices and combine them using the coefficients
+of $D_i$ in the evaluated basis $v_i$. These commuting maps
+between evaluated quotients involve no differentiation of
+pointwise coefficients. Products of exactly $j$ maps on the
+initial class of $\Psi$ span the $j$th quotient. This holds
+for $v_i$ by construction and is preserved by an invertible
+linear change. At each place every such product has a
+representative of maximum coordinate norm at most
+\[
+        \max_l|\Psi_l|_v
+               \begin{cases}
+                 1&v=p,\\
+                 (n2^{-\delta H/2})^j&v=\infty .
+               \end{cases}
+\]
+Indeed express a representative in the locally normalized
+basis of the relevant space. Its coefficients are its selected
+coordinates. Replace the basis rows by their entrywise
+$D_i$-derivatives, keeping those coefficients. This represents
+the next class and gives precisely the stated estimate.
+
+If $U_n=E^n$, select a basis of each successive quotient among
+these product classes and lift them in order to rational rows.
+Their nonzero determinant is unchanged by using the local
+representatives since each difference is a combination of
+earlier rows. In particular the chosen product classes are the
+same at every place. Only their representatives may vary.
+Writing $J$ for the sum of chosen orders, the
+product formula gives
+\[
+          0\le nm_0WH+L(n!)+J(Ln-\delta H/2).
+\]
+At most $j_0^r$ classes have order below $j_0$, since the
+commuting products can be sorted and each exponent is then
+less than $j_0$. Hence $J\ge nj_0/2$. Since $Ln\le\delta H/4$,
+the final term is at most $-nj_0\delta H/8\le-2nm_0WH$, a
+contradiction. All the symbolic flags and normalization matrices
+are obtained by primitive recursive iterations in $M$. In $N$
+the spanning and determinant checks induct on lists of evaluated
+matrices, products and bases with rational arithmetic.
+
+Thus for each $t$ there exists $1\le j<n$ with $U_j=U_{j+1}$.
+Every $v_i$ sends each normalized row of $U_j$ to a row in
+$U_j$ vanishing on the identity block, hence to zero. Let
+$E_0$ be generated by the entries of one such normalized matrix
+for each $t$. Each matrix has a nonzero kernel column over
+$E_0$ by elimination, giving a nonzero polynomial relation in
+$u_1,\ldots,u_r,t$ since $\Psi$ belongs to its row space.
+The $u_i$ are independent over $E_0$. Indeed among relations
+supported on the monomials of any proposed relation choose
+one of smallest support, by the finite table of existential
+linear dependence tests. Apply a $v_i$ for which two exponents
+differ and subtract a multiple by one of the exponents.
+The support decreases and the other term survives, a
+contradiction. Thus each $t$ is algebraic over $E_0(u_1,\ldots,u_r)$.
+Since the differentials from $f$ span, $E$ is algebraic over
+the field generated by $f$, by the relative basis argument of
+Lemma~\ref{V1:germ}. It follows that $E_0$ has transcendence
+degree $d-r$, and the inclusion of $V$ in
+$\operatorname{Der}_{E_0}E$ is equality.
+\end{proof}
+
+\begin{proposition}\label{V1:quotient}
+For every rational germ with generator heights $O_M(H)$,
+spanning list $f$ and involutive $V$ as above,
+\[
+                         C_f(\mathcal T_E/V)\le o_M(H).
+\]
+\end{proposition}
+\begin{proof}
+If $V=\operatorname{Der}_{E_0}E$ as in Lemma~\ref{V1:first},
+restriction identifies the quotient with $\mathcal T_{E_0}$.
+Take the list $b$ of Lemma~\ref{V1:projection}, appending a
+transcendence basis of $E_0$. The projected unit set contains
+the base unit set at $p>P$, its $1/C$ multiple at infinity,
+and its $p^{a_p}$ multiple at $p\le P$ where $a_p$ is the
+least nonnegative integer with $p^{a_p}\ge C$. Indeed the
+scaled lifts at small primes work with multiplier zero.
+The total cost of these factors is at most
+$d(LC+\sum_{p\le P}a_p Lp)=O_M(1)$. The generators of $E_0$
+have height $O_M(H)$ by Lemma~\ref{V1:germ}. Thus
+Lemma~\ref{V1:flag} proves the proposition in this case.
+
+Suppose now that a quotient has cost at least $\alpha H$,
+$0<\alpha\in\mathbb Q_M$. Its rank $r=\dim V$ is positive
+by Lemma~\ref{V1:flag}. Use Lemma~\ref{V1:first} with
+$\delta=\alpha/(8r)$. The large dual minimum alternative is
+impossible by the preceding paragraph. The extended list $F$
+still has cost at least $\alpha H$ by monotonicity and now
+$\lambda_F(V)\le2^{\alpha H/(8r)}$. Choose $R\ge1$ in $M$
+such that
+\[
+                      \frac{2r}{R}\sum_i h_2(F_i)
+                                      \le \alpha H/8 .
+\]
+This choice follows the choice of $F$. Thus any failure with
+generic evaluation can be put in the following form. The spanning
+list, henceforth again called $f$, satisfies
+\begin{equation}\label{V1:ready}
+ C_f(\mathcal T_E/V)\ge\alpha H,\qquad
+ \lambda_f(V)\le2^{\alpha H/(8r)},\qquad
+                 \frac{2r}{R}\sum_i h_2(f_i)\le\alpha H/8 .
+\end{equation}
+A single use of Lemma~\ref{V1:drop} would give a strictly smaller
+rank with cost at least $3\alpha H/4-O_M(1)\ge\alpha H/2$.
+We must justify descent when the initial rank $r_0$ is nonstandard.
+The assertion that a rank admits a failure with generic evaluation
+has a universal condition on each proposed witness. We use a
+different minimum.
+
+Fix the initial failure in form~\eqref{V1:ready} and its
+independent parameter tuple $T_0$. A history consists of at most
+$r_0$ records with strictly decreasing positive ranks, beginning
+with this initial datum. In a record require the following
+finite data and checks.
+\begin{enumerate}
+\item A parent field in simple presentation over the rational
+function field in the current parameters $T$, with a rational
+value of its primitive element satisfying the defining equation.
+Include the list, subspace and basis matrices and their spanning,
+rank and bracket checks. Compute every required evaluation from
+the assigned values of $T$ and the primitive element by substitution
+in the displayed field expressions. Check all required nonzero
+arguments, denominators and pivots. Include an old bound on the
+height ratios of these field generators, $0<\alpha\in\mathbb Q_M$
+and $1\le R\in M$. Verify the three inequalities of~\eqref{V1:ready} using
+Lemmas~\ref{V1:flag} and~\ref{V1:dual} as finite algorithms.
+\item Choose the block $u$ and the index $j$ in the first
+paragraph of Lemma~\ref{V1:drop}. Compute the tuple $G$ of
+$r-1$ values $\gamma_i/\gamma_j$, $i\ne j$, from the minimizing
+functional. No field containing the new values is required in
+this record.
+\item Designate an ordered subtuple $U$ of $G$ as free. For
+the other entries give an ordering and triangular equations.
+For each such entry the equation is an integral polynomial
+over the lower integers in that entry, $T,U$, and earlier
+entries in the dependent ordering. It vanishes on the rational
+values and has positive degree in that entry with nonzero leading
+coefficient on substitution of the others. For the next record
+the parameter tuple is the concatenation $(T,U)$.
+\end{enumerate}
+Require the finitely many computations in a record to be defined
+and the stated tests to pass. Genericity is absent from the
+requirements. We need no condition relating the next field to
+the preceding one other than the parameter tuple and the strict
+rank bound. At a generic parent we will construct an actual
+extension to prove existence of a successor.
+
+The score is the string of the numbers $|U|$ in order, padded
+to length $r_0$ with $r_0$. It is an integer in base $r_0+1$,
+with the first entry most significant. Each actual entry is
+at most $r_0-1$, so the score is below $(r_0+1)^{r_0}$.
+Existence of a history of a given score is
+$\Sigma^0_1$ on the lower sort with the tables of
+Lemma~\ref{V2:tables}. The symbolic tests are primitive recursive
+by Lemma~\ref{V1:field}. The upper tests have the same property,
+including~\eqref{V1:ready} by the rational power convention.
+The needed list of upper names can be existentially supplied.
+We have a one-record history by taking all of $G$ free.
+Take a history of least score, using lower $\Sigma^0_1$
+minimization.
+
+Concatenate $T_0$ and all free subtuples, including the final
+one. We claim this whole tuple is independent over $\mathbb Q_M$.
+Suppose a nonzero lower polynomial vanishes there. Starting with
+the last variable, if all its coefficients vanish on the preceding
+variables, replace the polynomial by a formally nonzero one of
+these coefficients and go back one variable. Otherwise discard
+terms above the last coefficient which survives substitution.
+Its exponent is positive since the value is zero. This yields
+an equation for one free variable in terms of earlier ones with
+nonzero specialized leading coefficient. The procedure is a
+bounded calculation on the witness, testing coefficient values
+in $N$ and using only subpolynomials of the original lower
+polynomial. It cannot reach the independent tuple $T_0$.
+Truncate the history at the record introducing this variable,
+remove it from $U$, and place it first in the dependent order
+with the new equation. The other equations still hold, with
+unchanged specialized leading coefficients, since they can now
+use this earlier dependent entry. Nothing in that record's parent
+tests has changed. This strictly decreases the score, proving
+the claim.
+
+The last parent is therefore genuinely generic, since its parameters
+are independent and each nonzero reduced element has an inverse
+identity over those parameters. The final $U$ is independent
+over the parent field since the latter is finite over
+$\mathbb Q_M(T)$. For instance the norm of a nonzero polynomial
+over that finite extension is a nonzero polynomial over
+$\mathbb Q_M(T)$, by preservation of irreducibility after adding
+indeterminates, and vanishing would force this norm to vanish.
+The triangular equations make all remaining entries of $G$
+algebraic over the enlarged basis. This follows also by adjoining
+them in order with the nonvanishing leading coefficients, using
+the prefix argument of Lemma~\ref{V1:germ}. Consequently the
+exact extension required by Lemma~\ref{V1:drop} can be presented
+over precisely $(T,U)$. All its generator heights are $O_M(H)$.
+
+Apply Lemma~\ref{V1:drop} once with the minimizing functional,
+block $u$ and index $j$ of the last record. Its proof works for
+every such choice, so the tuple $G$ is unchanged even in a tie.
+The smaller rank has cost at least
+$\alpha H/2$. Rank zero contradicts Lemma~\ref{V1:flag}.
+In positive rank the opening argument of this proof puts the
+new failure in form~\eqref{V1:ready}. Append its record with
+every new entry free. There is room since the ranks are strictly
+decreasing positive integers starting at $r_0$. This replaces
+a padding digit by a smaller digit, again a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{V1:short}]
+In dimension zero use the empty basis. Otherwise take the full
+space as $V$. If $\lambda_f(V)\le2^{-\eta H/2}$, use
+Lemma~\ref{V1:drop} with $\beta=-\eta/2$ and $R\in M$ large
+enough that $(2d/R)\sum_i h_2(f_i)\le\eta H/8$.
+The initial quotient has cost zero, so~\eqref{V1:loss} gives
+a new quotient of cost at least $\eta H/4$, contrary to
+Proposition~\ref{V1:quotient}. Hence Lemma~\ref{V1:dual}
+gives the required basis, since $d2^d\,2^{\eta H/2}\le2^{\eta H}$.
+\end{proof}

@@ -1,0 +1,31 @@
+# The two Held arguments and the exceptional common component
+
+The case numbers refer to [Selected Departures from Published Arguments](https://cfsg.axiommath.ai/CFSG_errata.pdf). Source references use [CFSG a41915e0ff87cecea74bdae2913db9b498a39c90](https://github.com/AxiomMath/CFSG/tree/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG). Below, C denotes LocalAnalysis/ComponentClassification. R and S denote the filename prefixes C/GrSLit and LocalAnalysis/StandardType/GGSix respectively.
+
+## Case 16
+
+In Griess–Solomon, Lemma 3.5, the fixed diagonal of an exchanged pair gives no direct maximality or centralizer rank estimate for an individual factor. The replacement at C/HeldBalStatements 50–59 and C/HeldBalSwappedCIT 28–60 retains the simple ambient group $X$ and the whole Held end setting. For $u$ of type $2A$ in the Held group $L$, let the involution $a\in C_X(L)$ exchange $M,M^a$ in $C_X(u)$. Under the trivial odd-core hypothesis on involution centralizers, C/HeldBalSwapped 42–68, 85–113 identifies the given fixed component of $L$ with the actual fixed layer of the product. The central step in R/MainL34 102–123 also serves the unbalanced argument once $O(M)\le Z(M)$ and the fixed-layer equality have been obtained (R/HeKDMain 48–65).
+
+The Held maximal-component input at C/Foote5WMNMaxTwo 12–39 uses the classical involution theorem, Schreier, multipliers and Solomon's Theorem 1.3 with Lemma 3.15(b) on a simple ambient group. Excluding proper fixed Held components on known sections justifies the Held specialization. R/HeKMURPump 48–92, 96–140 carries $M$ to every $C_X(w)$ for $w$ an involution centralizing $M$. In a commuting step a strict fixed inclusion with $w\in M$ encounters Case 17. With $w\notin M$ the strict fixed target is tested as a new Held configuration. A further exchange has its own diagonal calculation in R/L34Sec5SHeNDiag 128–163, where commutation with the image of the diagonal would force a perfect factor to be abelian. For noncommuting involutions use conjugacy when their product has odd order, otherwise pass through the central involution of their dihedral group.
+
+By R/HeKDUniversal 37–48, 59–106, centrality of the odd core gives ordinary components. The diagonal calculation supplies an elementary eight **in $M$**. Thus $M$ is universal of sufficient rank, $u$ witnesses that its centralizer is even and simplicity makes the block normalizer proper. The universal-component equality theorem applied to the commuting conjugates gives $M=M^a$, a contradiction.
+
+For [T06 §6c](../T06.md) retain the marked unbalanced $X$ and all smaller simple tables, with the simple-ambient restriction of [Review §3](Review.md). The conjugacies and intermediate involutions are in $X$. The fixed standard applications in [T14 §2.1](../T14.md) and [T16 S1, S3](../T16.md) use the ordinary proof inside the bounded outer implication. Its order bound need not apply to nested auxiliary groups.
+
+## Case 17
+
+Global normality in Griess–Solomon, Corollary 2.14, would fail for a factor of $Q\wr C_2$ with $Q$ a central $C_2\times C_2$-cover of $L_3(4)$. R/HeKInputs 12–18 and R/L34RMain 16–48 use the following local conclusion. Let $Q$ be quasisimple with 2-group center and catalogued simple quotient, $\sigma\in\mathrm{Aut}(Q)$ with $\sigma^2=1$, and $P<Q$ a 2-component of $C_Q(\sigma)$. Write $Z^*(P)$ for the inverse image of $Z(P/O(P))$. Then
+$$
+ P/Z^*(P)\simeq L_3(4),\qquad r_2(Z^*(P))\ge2
+ \quad\Longrightarrow\quad P\cap Z(Q)=1 .
+$$
+
+R/L34RSimple 18–58 descends to a **proper** fixed component on the simple quotient, preserving the top. The size comparison is $[P:O(P)]\le |P|<|Q|=[Q:O(Q)]$ since $O(Q)=1$. R/L34RCenterTrivial 30–62 can even exclude $Z(Q)\ne1$. The code uses this extra assumption during the family tests (R/L34REven 44–76, R/L34RSporMain 18–48). Of the relevant $L_3(16),\mathrm{Suz},O'N,\mathrm{He}$ rows, only the sporadic Suzuki group admits an even multiplier. There the actual fixed group has trivial odd core and $Z^*(P)=Z(P)\le Z(Q)$, of order at most two (R/L34RSuz 104–166).
+
+In R/HeKFixed 161–174, 252–277 the ambient cover is the target modulo its odd core. The marked involution in the smaller component centralizes that target and survives in the forbidden intersection. The two independent central involutions also survive the odd kernel. Quotient maps, marked inclusions and the catalogued proper sections suffice. R/L34TerminalFullCover 47–84 uses the stronger center test on the bounded paths of [T06 §6c](../T06.md).
+
+## Case 85
+
+The application of Gilman–Griess, Lemma 2.44 in Lemma 6.6(iii), needs $C_G(J)\le M=N_G(H)$ for $H=E_6(2)$ in [T28](../T28.md), step one. See Yardstones/M3f9567aba59d/Reduction 2143–2145, 2167–2168, 2875 and S/LSixSevenCases 56–64. Conjugating the elementary nine into $J$ fails. S/E6TwoTransport 23–80 places the distinguished order-three element at $z^{\pm1}$ in the $A_1$ factor and adjusts $J=\mathrm{SL}_3(4)$ within the commuting $A_5$ factor. For $1\ne d\in D$, S/LSixSevenE6Proof 194–259 writes $d=cg$ with $c\in C_G(H)$ and $g\in H$. Since $Z(H)=1$ and $3\nmid |C_G(H)|$, $g$ has order three. It belongs to $C_H(z)\cap C_H(J)=\langle z,y\rangle$, with $y$ the scalar on the three-space over $\mathbf F_4$ (S/E6TwoRestCentD 195–229).
+
+On $\langle y\rangle$ the designated component containing $J$ equals $J$. On each other line a conjugator preserving both $J$ and its chosen root subgroup $R_0$ takes $z$ to $g^{\pm1}$ (S/E6TwoRestA4 116–152, S/E6TwoRestAssembly 130–178). This carries the root-normalizer tests to the actual component (S/E6TwoRestNC1 342, 410 and S/E6TwoRestNC2 114, 146). S/E6TwoRestAut 553 supplies the ambient innerness test. For $Q=O_2(N_H(R_0))$, adjoining the opposite-root pair to $Q$ generates $H$. Each of the two $N_H(R_0)$-invariant subgroups strictly between $Z(Q)$ and $Q$ generates $H$ together with $J$ (same Assembly 110–128). With the odd-center hypotheses and the marked component of each centralizer retained, S/LSixSevenRootNormCtx 157–186 now gives the containment. All exceptional model calculations use fixed tables. Transporting the same root, conjugators and subgroup masks along the marked isomorphism leaves only subgroup and centralizer tests in the variable ambient group.

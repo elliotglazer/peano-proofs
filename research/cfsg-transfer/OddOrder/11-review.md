@@ -1,0 +1,26 @@
+# Chapter 11 · The implication on the original input
+
+**Scope.** This ledger checks how the assertions in [the closing chapter](11-conclusion.tex) follow from the numbered statements used there. It is conditional on the validity of those proofs. The [arithmetic review](review/01-by-02.md), [middle chapters](review/05-07-by-07.md), [inner actions](review/08-by-10.md) and [last comparison](review/10-by-09.md) include checks of the assembly. The [index](RESULTS.md) gives physical source locations.
+
+## Elimination of alternatives
+
+| Application | Available facts | Match at the next step |
+| --- | --- | --- |
+| C1. Proposition 1.8 to Theorem 6.17 | The least failing section is finite, nonabelian simple, of odd order, with every proper subgroup solvable. | These are the hypotheses for the local analysis. Solvability of the full section has not been assumed. Each normalizer of a nontrivial proper subgroup is proper. |
+| C2. Theorem 6.17 to Corollary 9.28 | If all maximal subgroups are ordinary, a maximal over every noncyclic Sylow normalizer is ordinary. | Theorem 9.2 applies on this hypothesis alone. It gives split Frobenius structure for all these maximal subgroups. The noncovering argument excludes this possibility. Neither the action list nor the existence of a pair is needed. |
+| C3. Theorem 6.17 to Theorem 7.24 | Otherwise there are precisely two exceptional classes, with representatives $S,T$, one inner group $U\ne1$, opposite inner group $V$, and fixed cyclic groups $A,B$. If $V=1$ then $B\le Y'$ and the one-sided intersection statements hold. | This is the one-inner alternative, with $|B|$ prime but no primality requirement on $|A|$. Chapter 7 handles its two divisibility cases separately. It never requires trivial intersections on the second side in the branch using centralizer packets. |
+| C4. Theorem 6.17 to Theorem 8.9 | If $V\ne1$, both inner groups act nontrivially. Their images are abelian and the orders of the fixed groups are distinct primes. Both intersection assertions and disjointness are available. | The moving summand and corrected variance estimate apply before abelianness of the regrouped kernel. The two decompositions still refer to the same actual maximal subgroups. |
+| C5. Corollary 8.10 and Lemma 8.11 to Propositions 8.21 and 8.23 | After interchanging all labels together, $p>q$. The smaller-complement bound uses the two-sided character identities, inequalities and the definition of a supporting family. | In the diagonal case Proposition 8.23 applies Lemma 8.22 to construct precisely that family. Its use of Proposition 8.21 is earlier than Chapter 9. This is why the middle portion of the old last chapter was moved. |
+| C6. Theorem 8.24 to Theorem 9.2 | Every noncyclic Sylow normalizer has a maximal overgroup which is ordinary **or** contains every nonidentity element centralizer of that Sylow subgroup. | The two elementary Sylow subgroups can require the second clause. Theorem 9.2 uses exactly this disjunction and makes every ordinary maximal split Frobenius. |
+| C7. Theorems 6.17, 8.9 and 9.2 to Theorem 10.12 | No further exceptional classes exist. All classes outside the specified two have the required split structure. The ordered action list, size estimates and diagonal exclusion have already been proved. | Chapter 10 uses the specific order-seven kernel case and the diagonal alternative before the two field actions. The last comparison excludes the pair. This closes the case list for the least section. |
+| C8. Theorem 11.1 to Corollary 11.2 | Every finite odd table of order $n$ passes the $n$th derived subgroup test. | A nonabelian simple group is equal to its nontrivial derived subgroup. Its derived series stays there, so its order is even. The corollary is not substituted for the stronger solvability statement at uses involving arbitrary odd subgroups. |
+
+The converse use of a classification result to get solvability would render this application circular. No classification or other branch is used. The historical noncoherence experiment is also absent from these implications.
+
+## Checks on the last revision
+
+The equations in the target have scope over the input table and its size, including $n=1$. When a nontrivial case is eliminated in a section, the argument returns to the original group by contradiction. It does not transfer a numerical derived length from the section to the whole group. The bound follows afresh from the original decreasing series.
+
+The supplementary [order-nine example](03-example.tex) is expository and is not used in C1–C8. On each line either the second coordinate vanishes identically or all its nonzero vectors have nonzero second coordinate. The exponent in the formula is therefore linear on the line. Summing over the first coordinate in each row gives zero, and pairing with $\omega^i$ has numerator $6+1+\omega+\omega^2=6$. The coefficient is $2/3$. The example shows why a cyclic restriction test alone would be inadequate. Adding it and changing the math font leave the theorem numbering and proofs in the numbered chapters intact.
+
+**Conclusion of this check.** The listed implications fit their consumers in the assembled text. Verification of every premise is the larger obligation recorded in [the review guide](REVIEW.md).

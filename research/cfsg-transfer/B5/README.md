@@ -1,0 +1,31 @@
+# B5 · Component type
+
+The target is [v2 §30 B5, row 6 of §6](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/releases/cfsg-v2.0.0/cfsg.tex). For a finite nonabelian simple table $G$ of 2-rank at least three, assume $K_C(G)$ and that $C_G(t)/O_{2'}(C_G(t))$ has a component for some involution $t$. Obtain a certificate $C(G)$ in the exact catalogue of §3. The premise $K_C(G)$ supplies certificates for simple nonabelian quotients of **proper** subgroups. It supplies none for $G$.
+
+**Status.** B5 remains open. The notes give finite-table paper proofs aimed at $I\Sigma_1$. The main conditional result takes the component-type input to either a standard component or a quaternion component, including an exclusion of all commuting families of conjugates. An infinite alternating family is recognized, and the possible local quaternion covers are determined. The scripts check finite arithmetic, words and examples. They do not check the mathematical deductions or compile MM0 proofs.
+
+## Route through the papers
+
+1. [Components](Components.md) defines the minimal perfect lift, gives a module obstruction to its being a component, and uses maximality and centralizer transfer to obtain a quaternion component or a universal component of rank at least two. The [catalogue parity argument](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B4/CatalogueParity.md) supplies odd-section solvability using $K_C(G)$, and [B3](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B3/RankOne.md) gives the lower rank bound on simple quotients. [Generators](Generators.md) gives the needed outer order bound on the alternating and presentation tags and several Lie families.
+2. [Blocks](Blocks.md) proves factor containment and excludes larger blocks with some odd pairwise intersection. [SharedCentres](SharedCentres.md) handles even intersections when noncentral involutions exist. [Noncentral](Noncentral.md) supplies such involutions for every actual catalogue quotient of a rank-at-least-two component, by central extension calculations. Therefore only pairs need further work.
+3. [Paired](Paired.md) excludes noncentral factor involutions interchanging another pair and proves an obstruction to commuting full Sylow groups. [Crossings](Crossings.md) completes the case of odd centre. In even centre, [EvenPairs](EvenPairs.md) and [Interchanges](Interchanges.md) treat the possible interchanges of factors by higher-order elements. [Directions](Directions.md) excludes a noncentral involution in an equal-order crossing by fusion, an order-four quotient action and the [isolated-involution theorem](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-mm0-progress/B3/ZStar.md). [PairConclusion](PairConclusion.md) returns to arbitrary crossings and rules out the remaining central case by a dihedral orbit argument. This gives standardness under the selection hypotheses.
+4. [Alternating](Alternating.md) proves $G\cong A_{m+4}$ for a standard $A_m$ with $m\ge12$ and centralizer $A_4$. This recognition uses only its explicit hypotheses. [Quaternion](Quaternion.md) analyzes the other exit. For a quaternion component $J$ with centralizing involution in $J$ the local possibilities are $\operatorname{SL}_2(q)$ for odd $q$, the double cover of $A_7$, and possible perfect sixfold covers of $A_6,A_7$. This is not ambient recognition. [Sporadic](Sporadic.md) contains the presentation exclusions and the data provenance, with a second application to all presentations in Noncentral.
+
+## Inputs still needed
+
+* The lifting step remains open. In the language of [local B at the pinned source](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Milestones/CTB_KProper_component_local_B.lean), the notes use only the lift property for involution centralizers. For a component of the odd-core quotient, its minimal lift must centralize its own odd core. Components §2 gives an equivalent failure test on an actual chief factor.
+* The bound on the size of the outer automorphism group relative to the simple quotient is sufficient for the transfer and diagonal-action arguments. A uniform proof for the remaining Lie indices, or an argument bypassing the bound, is still needed.
+* The [source standard recognition assembly](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Milestones/CT_standard_recognition_assembly.lean) combines unbalanced, odd, even, sporadic and classical-involution results. The single family proved here leaves the other standard configurations open. The [source quaternion recognition statement](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Milestones/CT_quaternion_component_recognition_frontier.lean) concludes odd Lie type or $M_{11}$. The latter has too small 2-rank for B5. Recognizing the ambient group and producing the precise numerical certificate for the former remain open.
+* All paper proofs still need arithmetization and formal checking against the specified tables and output verifier. The source links refer to the pinned mathematical interfaces. A theorem proved in another foundational system is not used as an inference rule.
+
+## Replaying the finite tests
+
+From the workspace root run
+
+```
+node outputs/B5/replay.mjs
+```
+
+This runs ten checks using Node.js and its standard library. The original signed words and half-Frobenius coefficients are compared to the copies in [B4/data](../B4/data). The standalone scripts also support the alternate filenames in the local working directory via `node outputs/B5/replay.mjs work/b5`. The comparisons are of actual signed words, generator counts and numerical matrix entries. Presentation data and the adapted tuples have their attribution in [Sporadic](Sporadic.md) and [LICENSE](LICENSE).
+
+The checks include the alternating overlap calculations, successful and failing lift models, the spin construction through degree seven, exceptional and special Lie constants, the presentation and central-extension tests for all 26 rows, two-generator certificates, classical matrix examples, the odd-centre calculations and the even-centre graph and dihedral calculations. The finite examples do not identify an arbitrary simple input.

@@ -6,7 +6,9 @@
 
 ## Current edition
 
-Cite the paper, theorem and public tag `public-v1.40.0`. The [public evidence](evidence.json) applies to this checkout. The preceding public tag `public-v1.39.0` refers to commit `77ed91a7704ac9d0d551cbe6a543cce3830e9b8b`. The comparison with R44 begins after the later reading-guide correction at `17aff1f722703291518ceacc1f29e9ef084190a1`. Identifiers of earlier working series below are bibliographical references to the versions then checked. Historical results and input hashes retain their original scope.
+Cite the paper, theorem and public tag `public-v1.41.0`. The [public evidence](evidence.json) applies to this checkout. The [current comparison](v141-changes.tsv) starts from `6edd00c8bd8b5f804e899241593ad09293353378`, after `public-v1.40.0`. See [the paper comparisons](transfer/articles.tsv) and [the 60 earlier readings](transfer/versions.md). Paper identifiers refer to the mathematical versions described there. The public tag identifies their distributed files.
+
+The earlier public tag `public-v1.39.0` refers to commit `77ed91a7704ac9d0d551cbe6a543cce3830e9b8b`. The comparison with R44 begins after the later reading-guide correction at `17aff1f722703291518ceacc1f29e9ef084190a1`. Identifiers of earlier working series below are bibliographical references to the versions then checked. Historical results and input hashes retain their original scope.
 
 The original edition identifiers and working revision numbers distinguish otherwise identical filenames. The table of [reading copies](readings.tsv) pairs the identified source with a local document and its SHA-256. Its 480 cited addresses identify 479 distinct revision and path pairs. The spectral obstruction note is cited under both a short and a full revision number. Some historical references identify a body of work rather than a single file. In that case the [catalogue](../../research/history/catalogue.md) or [research register](../origins.md) supplies the context. See [limitations](gaps.md) for the extent of the archive.
 

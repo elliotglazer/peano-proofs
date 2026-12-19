@@ -1,0 +1,117 @@
+\section{The question and the finite language}\label{cf:intro}
+
+The \source{Statement}{exhaustiveness statement} in the Axiom
+development \cite{Axiom} asks for an isomorphism from every finite
+simple group to some member of a specified list \cite{Tau}. It does
+not also ask for simplicity of every entry or uniqueness of the index.
+Even for exhaustiveness, a finite input table and a finite answer do
+not bound the induction used in a proof.
+
+Consider the \source{LieType/AlgebraicGroups/SeminaireExp3Basic}{Noetherian-space
+instance}, uniform in matrix size. A proof of existence of a
+\source{LieType/AlgebraicGroups/FrobeniusFixedPrimeOrder}{fixed point of
+prime order} uses descending closed sets, including sets of conjugators
+which need not be subgroups. In the
+\source{LieType/AlgebraicGroups/E7RationalFourFixedPrime}{application
+in type $E_7$} the matrix size is 133. Keeping that size fixed changes
+the induction problem. In a different direction, the
+\source{Quasithin/MS93/Amalgam}{critical distance} in pushing-up analysis
+involves a tree whose vertex set can be infinite even for finite vertex
+groups.
+
+A proof in $\IS$ here means a paper argument on number codes with
+an explicit account of the induction. For a geometric object the
+arithmetic assertion concerns its indicated presentation.
+References to the formal development specify definitions and
+applications. The \record{CHECKS.md}{verification inventory} links
+the longer arguments and finite data used here. No efficiency
+assertion is intended.
+
+\subsection{Rules for coding}\label{cf:coding}
+Use fixed primitive recursive functions, obtained by composition and
+primitive recursion from zero, successor and projections. Encode a list
+by binary entries, each prefixed by its length in unary followed by a
+zero, with a leading one for the whole list. Parsing, concatenation
+and checking a finite computation are bounded calculations. Integers,
+rationals, polynomials by coefficient and exponent lists, matrices and
+finite tables are number data. Use division with remainder by testing
+candidates up to the dividend. Rational operations use integer
+numerators and positive denominators. Compute ranks by pivoting,
+retaining the operations and inverses. Verification on a supplied
+column is induction on this history.
+
+For each fixed primitive recursion, $\Sigma_1$ induction proves
+existence of a trace on an initial segment, including the traces for
+earlier subroutines. Determinism gives uniqueness by comparing two
+traces. Hence a fixed primitive recursive predicate and its negation
+have existential definitions. There is no assumption of a primitive
+recursive universal evaluator for this class. Universal invariants
+with primitive recursive matrices admit induction too. If one fails
+at $n$, work backwards by existential induction on $i\le n$ with a
+failure witness at $n-i$.
+
+If an existential property has a true index $n$ but no least one,
+existential induction gives a true index at most $n-i$ at step
+$i\le n$, impossible at the last step. In particular a nonempty
+family of codes with an existential test and numerical score at most
+$B$ has a largest attained score. Minimize $B$ minus the score.
+This need not bound the size of a code attaining it.
+
+\subsection{Field convention and projections}\label{cf:towers}
+Throughout the positive-characteristic arguments $k$ denotes
+$\overline{\F}_p$. Every finite list is in a common finite extension.
+Enlarge a field table by a root of a nonconstant polynomial by taking
+a monic divisor of minimum positive degree and quotienting by it.
+Search the finitely many coefficient lists through the input degree.
+Division proves the field laws using the Euclidean algorithm, and the
+power basis preserves old labels. At most the polynomial degree many
+adjunctions split a polynomial. These procedures compare choices of
+extensions by adjoining roots of their successive defining polynomials.
+Retain chosen embeddings on all previously shared data. For a single
+field of codes one may start with $\F_p$ and at stage $s$ take the
+list of all nonconstant polynomials through degree $s+1$ over the
+current table. Adjoin a root of each. Also adjoin a root of
+$T^q-T-1$ for the current size $q$ before this last enlargement.
+It has no old root since every nonzero element permutes the nonzero
+elements by multiplication, giving $a^{q-1}=1$ by taking products.
+Number a power-basis tuple by its base-$q$ digits with the constant
+term first. Growth and preservation ensure that every desired finite
+list occurs by a stage bounded by its length and largest label. Thus
+the operations are primitive recursive and the algebraic-closure
+property here has a witness procedure.
+
+We repeatedly use the grid test. A nonzero polynomial of degree at most
+$D$ in each variable has a nonzero value on any grid of $D+1$ distinct
+entries per axis. Keep a nonzero coefficient in the remaining variables
+nonzero at each step, using the univariate root bound from division.
+The test applies to a product of a finite list of nonzero polynomials.
+
+\begin{lemma}[Projection]\label{cf:projection}
+For a finite Boolean combination of polynomial equations on $k^r$,
+nonemptiness, projection to a coordinate sublist, and production of
+a point of a nonempty fibre over a specified base point are primitive
+recursive. A witness may enlarge the coefficient field.
+\end{lemma}
+\begin{proof}
+Write a disjunction of conjunctions, combining the inequations of
+each into $B\ne0$. To eliminate a variable $T$, branch on leading
+coefficients, retaining the corresponding conditions on the remaining
+variables. If all equations vanish identically in $T$, test that $B$
+is not the zero polynomial. Otherwise take the monic gcd $P$ of the
+nonzero equations. Require $d=\deg P>0$ and
+\[
+                 \deg\gcd(P,B^d)<d.
+\]
+All multiplicities at the forbidden roots have been removed from
+$P/\gcd(P,B^d)$, so every root of this quotient works. The cases of
+the division algorithm are polynomial tests after clearing nonzero
+denominators. Each division uses at most one more cancellation than
+the dividend degree and each gcd decreases degree. Formal addition
+or multiplication of rational expressions of degree at most $b$
+gives numerator and denominator degrees at most $2b$.
+Keep all branches up to these finite limits. Iterate the one-variable
+procedure on lists of formulas for the input number of eliminations.
+Given a witness, following its evaluations proves the forward tests.
+For a passing test go backwards, adjoining a root or using the grid.
+Both inductions are on lists of finite data.
+\end{proof}

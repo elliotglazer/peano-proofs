@@ -4,6 +4,17 @@
 
 Paths below are relative to the collection root. In the tables, [`HJ/`](../../research/polynomial-density-hales-jewett) denotes [`research/polynomial-density-hales-jewett/`](../../research/polynomial-density-hales-jewett). Dates and checksums in earlier reports identify the versions then examined.
 
+## The papers on Σ₁ induction
+
+The [reading guide](transfer/README.md) states the scope of the ten papers. The following distinctions matter when applying the results.
+
+* **Finite simple groups.** The [classification argument](../../research/cfsg-transfer/Work/Transfer/EDITION.md) cites the finite group theory of the existing proof. The [576 applications](../../research/cfsg-transfer/Work/Transfer/APPLICATIONS.md) identify where the transfer and its repairs are used. The paper contains no independent derivation of every cited theorem. The [graph isomorphism argument](../../research/graph-isomorphism/SOURCES.md#release-comparison) uses this classification.
+* **Number theory.** The [Fermat paper](../../research/isigma-transfers/flt/EDITION.md) specifies a generator for the last fixed finite calculation. Its justification uses Wiles’s theorem externally. The full numeral derivation has not been generated. For [odd zeta values](../../research/isigma-transfers/odd-zeta/EDITION.md) the formal arithmetic assertion concerns a rational nonvanishing test. The [Vojta paper](../../research/isigma-transfers/vojta/EDITION.md) requires the stated promises on the input presentations.
+* **Prime gaps.** The [endpoint calculation](../../research/isigma-transfers/prime-gaps/Review/numerical/RUN.md) uses the 256-frequency enclosures. The [external interval computations](../../research/prime-gaps-156/COMPUTATIONS.md) were not rerun for this edition. Their numerical and software assumptions still apply.
+* **Topology.** The [common statement](../../research/isigma-transfers/pl/RESEARCH.md) specifies the input certificates. In dimension four the authors propose a counterexample, with the complex fixed before the universal quantifier over move sequences. See the [review of that argument](../../research/isigma-transfers/pl/four-EDITION.md).
+
+**Earlier texts.** The [60 historical readings](transfer/versions.md) do not include every intermediate manuscript. For the low-dimensional PL result the full text L.F2 is missing. [L.F3](../../research/isigma-transfers/pl/Handoff-1/README.md) is a reconstruction matching its recorded digest. Use the corrected statement in [the paper](../../releases/pl-low-isigma1-v1.0.0/pl-low.pdf). The [odd zeta handoff](../../research/isigma-transfers/odd-zeta/RESEARCH.md) records an earlier draft whose digest starts with `46342251`. Neither surviving draft has that digest. Some changes are documented by findings alone. The surviving mathematical records omit private communications, local machine details and unrelated work.
+
 ## What remains to be checked
 
 We compared the [claim registers](../README.md), [research notes](../origins.md) and recorded findings. We found no additional required premise in that comparison. The judgments are the authors’ and have the [scopes stated for each paper](../../STRENGTH.md). The [numerical replay](replay.md) covers a specified set of computations. It does not decide whether the applications in the proofs are valid. Two earlier arguments needed substantive repair. A further result depends on a computation whose full reproduction needs external material.

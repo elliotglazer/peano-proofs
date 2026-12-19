@@ -1,0 +1,31 @@
+# Separation on the full subgroups
+
+For a finite table $G$, let $P_i\in\operatorname{Syl}_2(G)$, $A_i\le P_i$ strongly closed with respect to $G$, $[A_1,A_2]=1$, $A_1\cap A_2=1$. Then
+\[
+ [\langle A_1^G\rangle,\langle A_2^G\rangle]\ \le\ O(G).
+\]
+This is [Goldschmidt75/TheoremA.lean, theoremA, lines 42–55](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Goldschmidt75/TheoremA.lean#L42-L55), including its common-Sylow form [thmAFor](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Goldschmidt75/TheoremA.lean#L11-L40). Here $O$ is the largest normal odd subgroup. In the [applications below](#applications) one needs the **entire** normal closures. [Separation S](../../T08/02-Separation.md#L5-L27) gives the assertion for the normal closures of the involutions. This note supplies the missing implication. All uses of isolation are instances of [III.1.16](../../../RankTwo/01-isolation.tex#L795-L803).
+
+Since $A_1,A_2$ commute, their product is a 2-group and we can use one ambient Sylow $P$. Strong closure in any other Sylow containing the same $A$ follows by transporting the Sylow to the original one. The image of $A$ must then equal $A$ by containment and order. Write $A=A_1$, $B=A_2$.
+
+**Auxiliary observation.** Suppose $O(G)=1$, $N\triangleleft G$ and $A\cap N=1$. Then $[A,N]=1$. For $a\in A$ work in $D=N\langle a\rangle$ with Sylow $R=(N\cap P)\langle a\rangle$. Every power $x$ of $a$ is weakly closed in $R$ with respect to $D$. A conjugate there belongs to $A$ by strong closure and coincides with $x$ modulo $N$ since $D/N$ is cyclic. Also $O(N)=1$ by characteristicity, and $O(D)=1$ since $D/N$ is a 2-group.
+
+More generally use these conditions within $D$ and induct on $|a|$. For $a\ne1$ let $t$ be the unique involution in $\langle a\rangle$. It is central in $R$ by weak closure. Hence $R$ is Sylow in $C_D(t)$. A conjugate of $t$ commuting with $t$ is conjugated into $R$ within $C_D(t)$, where weak closure identifies it with $t$. Thus $t$ is isolated and III.1.16 makes it central in $D$. In $D/\langle t\rangle$ the image of $N$ is isomorphic to $N$ and still disjoint from the cyclic factor. Weak closure of all powers persists since $\langle t\rangle\le R$ and the full preimage of the Sylow image is $R$. Induction makes $[a,N]\le\langle t\rangle\cap N=1$. This proves the observation.
+
+**Proof of separation.** Use induction on the table order. Passing through $O(G)$ preserves the hypotheses. In fact conjugacy modulo an odd normal subgroup into the Sylow image lifts into $P$ after conjugation inside $P O(G)$ by Sylow conjugacy. Also $P$ maps injectively. Thus we may suppose $O(G)=1$. Put $X=\langle A^G\rangle$, $Y=\langle B^G\rangle$.
+
+If $M=A\cap O_2(G)\ne1$, then $M$ is normal by strong closure, since $O_2(G)\le P$. It centralizes $Y$ by normality and $[A,B]=1$. In $G/M$ both subgroups are still strongly closed since the preimage of $P/M$ is $P$. They are disjoint since $M\le A$. Induction makes $L=[X,Y]$ odd modulo $L\cap M$. This intersection is a central Sylow subgroup of $L$, since $L\le Y$. Transfer from $L$ to the intersection is an isomorphism on that Sylow subgroup, being the power by its odd index. The kernel is a normal odd complement, hence is $O(L)$ and is trivial since $L\triangleleft G$ and $O(G)=1$. So $L\le M$.
+
+Consequently every $B^g$ normalizes $A$. Their product $A B^g$ is a 2-group, and $A\cap B^g=1$ by the strong closure of $B$ in $P$. In a Sylow containing this product both factors are normal by strong closure. They therefore commute, proving $[X,Y]=1$. The same argument applies with $A,B$ interchanged.
+
+It remains that $A\cap O_2(G)=B\cap O_2(G)=1$. Write $X_1,Y_1$ for the normal closures of their respective involutions. Separation S gives $[X_1,Y_1]=1$. Any involution in $A\cap Y_1$ would lie in $Z(Y_1)$, hence in $O_2(G)$ since $Y_1$ is normal and the 2-part of its center is characteristic. Therefore $A\cap Y_1=1$. The observation gives $[X,Y_1]=1$ by normality. Now any involution in $B\cap X$ would belong to $Z(X)$, again impossible. Apply the observation to $B$ and $X$ to get $[X,Y]=1$.
+
+The outer induction can prelist the quotients with both subgroup marks and Sylow marks. For the observation one can prelist all sections with a normal subgroup, a cyclic generator and a Sylow mark. The only new induction step halves the generator order in a quotient of the current section. Mark the properties $O(N)=1$, $D=N\langle a\rangle$, $N\cap\langle a\rangle=1$ and weak closure of each power, with the indicated Sylow group. All are table tests. For transfer the transversal and the finite products are on the subgroup table. Thus [finite interpretation](../../../Transfer/General.md#L50-L82) and [induction I3](../../../Transfer/Induction.md#L44-L81) apply. The [input bounds for S](../../T08/02-Separation.md) are independent of the present theorem.
+
+## Applications
+
+* [CorollaryA2, 94–116](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Goldschmidt75/CorollaryA2.lean#L94-L116) calls this theorem only in the branch with trivial intersection. Both marks are in one Sylow and commute.
+* [B1Main, 15–57](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Goldschmidt75/B1Main.lean#L15-L57) has $S$ strongly closed, $L$ the perfect residual of $C_G(S)$, $R=T\cap L$, and assumes $M=S\cap L$ normal. Strong closure of $R$ is supplied by `stronglyClosed_inf_perfRes`. The intersection of $R$ and $S$ is $M$. Containment in both subgroups and in the marked Sylow verifies the quotient hypotheses. Surjectivity transports normal closures. The preimage of the downstairs odd core is the stated bound.
+* [CorollaryB3, 121–141](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Goldschmidt75/CorollaryB3.lean#L121-L141) first uses Theorem B(c) on $S$ to obtain strong closure of $R=C_G(S)'\cap T$. Its containment in $C_G(S)$ gives commutation. The call at 133 is restricted to $R\cap S=1$. Because $O(G)=1$ and $\langle S^G\rangle=G$ at that point, the conclusion puts $R$ in $Z(G)$.
+
+These checks supply Theorem A at each displayed use. The other premises of the surrounding arguments, in particular their assertions of strong closure, are independent inputs to this implication.

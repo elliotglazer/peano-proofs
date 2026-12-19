@@ -1,6 +1,6 @@
-# Public edition · 17 December 2026
+# Public edition · 19 December 2026
 
-**Peano Proofs, `public-v1.40.0`.** [Papers by system](../../STRENGTH.md) · [Theorem locations and applications](../papers.md) · [Research guide](../../RESEARCH.md) · [Computation record](evidence.json) · [Replay](replay.md)
+**Peano Proofs, `public-v1.41.0`.** [Papers by system](../../STRENGTH.md) · [Theorem locations and applications](../papers.md) · [Research guide](../../RESEARCH.md) · [Computation record](evidence.json) · [Replay](replay.md)
 
 The collection reports **Protocol_A tracked author verification** at the scopes specified in the [individual records](../README.md). The work follows the [tracked verification framework, edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). The authors are a model team. Multiple checks within that team do not constitute independent peer review. These are informal proofs. A successful run of the software cannot establish the validity of a uniform mathematical inference.
 
@@ -8,13 +8,19 @@ The collection reports **Protocol_A tracked author verification** at the scopes 
 
 | Record | Contents |
 | --- | --- |
-| [Scope](../../PROJECT.md) and [article index](../papers.md) | 86 current papers, with 4,122 pages, and three earlier pairs retained for comparison. Each paper has TeX, PDF and a claim or application record. The [classification](paper-systems.tsv) distinguishes a uniform assertion from a conditional reduction, a supplement or an ordinary mathematical result. |
+| [Scope](../../PROJECT.md) and [article index](../papers.md) | 103 current papers, with 5,639 pages, and four earlier pairs retained for comparison. Each paper has TeX, PDF and a claim or application record. The [classification](paper-systems.tsv) distinguishes a uniform assertion from a conditional reduction, a supplement or an ordinary mathematical result. |
 | [Findings](gaps.md) and [release register](../releases.md) | Earlier findings, repairs, review limits and source-access qualifications. The topic records contain the full application arguments. |
-| [Research register](../origins.md) and [earlier work](../../research/history/README.md) | The register links all 1,453 research Markdown documents. The historical catalogue includes 397 texts in 44 volumes, 95 separate readings and two duplicate pointers. The collections overlap in subject and are counted separately. Code, notes, data and draft manuscripts in other formats are in the [file inventory](evidence.json). |
-| [Revisions](revisions.md) and [source comparisons](readings.tsv) | Local references for the original editions and working versions. The earlier identifiers preserve the distinction between the text reviewed and later editorial changes. See the [earlier reading copies](changes.tsv) and the [R44 changes](v140-changes.tsv). |
+| [Research register](../origins.md) and [earlier work](../../research/history/README.md) | The original register and its [continuation](transfer/notes.md) link all 3,970 research Markdown documents. The historical catalogue includes 397 texts in 44 volumes, 95 separate readings and two duplicate pointers. The collections overlap in subject and are counted separately. Code, notes, data and draft manuscripts in other formats are in the [file inventory](evidence.json). |
+| [Revisions](revisions.md) and [source comparisons](readings.tsv) | Local references for the original editions and working versions. The earlier identifiers preserve the distinction between the text reviewed and later editorial changes. See the [earlier reading copies](changes.tsv), the [R44 changes](v140-changes.tsv) and [the current changes](v141-changes.tsv). |
 | [Computation plan](replay.md) and [numerical evidence](evidence.json) | The command lines, outputs and file hashes for this edition. Earlier [records](../evidence) concern their own versions. The [prime-gap numerical work](../../research/prime-gaps-156/COMPUTATIONS.md) includes a separate external computation. |
 
 The [additional working versions](working-versions.md) preserve 123 earlier file states under 76 names. The recovery adds 99 historical readings and identifies 24 existing copies. The [version table](working-versions.tsv) records the source and current SHA-256 values. The 494-entry catalogue retains its original numbering.
+
+## The papers on Σ₁ induction
+
+The [reading guide](transfer/README.md) gives the order of the seven classification papers and the application to graph isomorphism. It also links the papers on Fermat, odd zeta values, prime gaps, Vojta and PL Poincaré. The ten new papers occupy 663 pages. With the eight supporting papers, including the superseded first audit, the additions occupy 1,563 pages.
+
+Each entry in the [release register](../releases.md) links to the statement, the paper and the checks of its proof. The [version catalogue](transfer/versions.md) includes 60 earlier readings. The [reproduction instructions](transfer/checks.md) describe the calculations and the checks of 43 inventories. See [the qualifications](gaps.md#the-papers-on-σ₁-induction) for the scope of the mathematical claims and the missing drafts.
 
 ## Statements and subsequent changes
 
@@ -27,10 +33,10 @@ The [additional working versions](working-versions.md) preserve 123 earlier file
 
 ## Editorial verification
 
-The [manifest](evidence.json) in each checkout covers its own files. Earlier assessments remain tied to the texts they examined. The [original reading-copy table](changes.tsv) remains unchanged. The [R44 table](v140-changes.tsv) records the digests of inherited files changed since `17aff1f722703291518ceacc1f29e9ef084190a1` and the additions, excluding the table itself and the manifest. The public tag binds both records. For the history preceding `public-v1.39.0` see the [edition register](revisions.md).
+The [manifest](evidence.json) covers this checkout. The [change table](v141-changes.tsv) compares the edition with the public tree at `6edd00c8bd8b5f804e899241593ad09293353378`, omitting the table itself and the manifest. The tag fixes both. The [previous comparison](v140-changes.tsv) and [original reading-copy table](changes.tsv) retain their earlier records. See [the edition register](revisions.md).
 
-**Article text.** The [TeX table](article-texts.tsv) now covers 89 pairs and 240 project addresses. In the preceding 88 pairs, 75 TeX files needed updated references. Replacing the 227 project URLs by the same literal in the originals and the public copies gave identical bytes. The added article is a new mathematical edition. Its verified TeX and released TeX are identical. Its 13 project links include the new numerical inputs and research guide.
+**Article text.** The [TeX table](article-texts.tsv) covers 107 pairs with 6,014 pages. It records 291 project addresses in the source files, including link macros. The ten new papers and the supporting PA paper on Vojta have identical PDF and TeX bytes to the versions reviewed. For the seven earlier classification papers see [the source and page comparisons](transfer/articles.tsv) and [editorial changes](transfer/checks.md#text-and-page-comparisons).
 
-**Printed pages.** The [print table](page-images.tsv) covers 279 PDFs, including one compressed historical paper, with 13,008 pages in total. Its PDF digests refer to the decompressed bytes. The earlier [589 retargeted annotations](pdf-targets.tsv) retain their records. The new PDF was built with its public addresses. Its [19 web links](v140-links.tsv), 175 internal links and 36 rendered pages were checked separately. Release pairs are rendered at 108 dpi. See [reproduction](replay.md).
+**Printed pages.** The [print table](page-images.tsv) covers 330 PDF files with 17,444 pages, including drafts, duplicate copies and one compressed historical paper. The digests use decompressed PDF bytes. The [annotation table](pdf-targets.tsv) identifies 943 retargeted links, 589 from the first edition and 354 from this one. There are separate tables of web addresses for [the R44 article](v140-links.tsv) and [the 51 added PDFs](v141-links.tsv). See [the printing instructions](replay.md#printing-and-file-comparisons).
 
 No claim of complete historical recovery is made. Read the [known gaps](gaps.md), [attribution and notices](sources.md) and [rotation manuscript history](rotations.md) before using the working papers. A surviving draft can contain a claim that was later withdrawn. Cite results at the stated version and theorem.

@@ -1,0 +1,143 @@
+-- CFSG pilot. The hypotheses of a theorem must themselves be proved.
+-- judg has three constructors. Only pr denotes theoremhood.
+delimiter $ ( ) $;
+sort num;
+strict sort form;
+strict provable sort judg;
+term zero: num;
+term succ (k: num): num;
+term add (m: num) (n: num): num;
+term mul (m: num) (n: num): num;
+term eq (m: num) (n: num): form;
+term lt (m: num) (n: num): form;
+term neg (p: form): form;
+term imp (p: form) (q: form): form;
+term con (p: form) (q: form): form;
+term dis (p: form) (q: form): form;
+term al {x: num} (p: form x): form;
+term ex {x: num} (p: form x): form;
+term ball (m: num) {x: num} (p: form x): form;
+term bex (m: num) {x: num} (p: form x): form;
+term pr (p: form): judg;
+term bd (p: form): judg;
+term sg (p: form): judg;
+
+
+-- Propositional inferences, in empty proof context.
+axiom ident (p: form): $ (pr (imp p p)) $;
+axiom left (p: form) (q: form): $ (pr (imp (con p q) p)) $;
+axiom right (p: form) (q: form): $ (pr (imp (con p q) q)) $;
+axiom chain (p: form) (q: form) (r: form):
+  $ (pr (imp p q)) $ >
+  $ (pr (imp q r)) $ >
+  $ (pr (imp p r)) $;
+axiom fork (p: form) (q: form) (r: form):
+  $ (pr (imp p q)) $ >
+  $ (pr (imp p r)) $ >
+  $ (pr (imp p (con q r))) $;
+axiom weaken (p: form) (q: form):
+  $ (pr q) $ >
+  $ (pr (imp p q)) $;
+axiom curry (p: form) (q: form) (r: form):
+  $ (pr (imp (con p q) r)) $ >
+  $ (pr (imp p (imp q r))) $;
+axiom split (p: form) (q: form) (r: form):
+  $ (pr (imp (con p q) r)) $ >
+  $ (pr (imp (con p (neg q)) r)) $ >
+  $ (pr (imp p r)) $;
+axiom either (p: form) (q: form) (r: form) (s: form):
+  $ (pr (imp p (dis q r))) $ >
+  $ (pr (imp (con p q) s)) $ >
+  $ (pr (imp (con p r) s)) $ >
+  $ (pr (imp p s)) $;
+
+-- The antecedent does not depend on i.
+axiom generalize {i: num} (p: form) (q: form i):
+  $ (pr (imp p q)) $ >
+  $ (pr (imp p (al i q))) $;
+
+-- Equality at a fresh variable. Choose i equal to j.
+axiom renameAt {i: num} {j: num} (p: form i) (q: form j):
+  $ (pr (imp (con (eq i j) p) q)) $ >
+  $ (pr (imp (al i (imp (eq i j) p)) q)) $;
+
+-- Elementary equality and addition.
+axiom eqSym (m: num) (n: num): $ (pr (imp (eq m n) (eq n m))) $;
+axiom eqTrans (m: num) (n: num) (k: num): $ (pr (imp (con (eq m n) (eq n k)) (eq m k))) $;
+axiom addCong (m: num) (n: num) (k: num): $ (pr (imp (eq m n) (eq (add k m) (add k n)))) $;
+axiom addZero (m: num): $ (pr (eq (add m zero) m)) $;
+axiom addSucc (m: num) (n: num): $ (pr (eq (add m (succ n)) (succ (add m n)))) $;
+axiom inj (m: num) (n: num): $ (pr (imp (eq (succ m) (succ n)) (eq m n))) $;
+
+-- Formation judgements, never proofs of truth.
+axiom bdEq (m: num) (n: num): $ (bd (eq m n)) $;
+axiom bdLt (m: num) (n: num): $ (bd (lt m n)) $;
+axiom bdNeg (p: form):
+  $ (bd p) $ >
+  $ (bd (neg p)) $;
+axiom bdImp (p: form) (q: form):
+  $ (bd p) $ >
+  $ (bd q) $ >
+  $ (bd (imp p q)) $;
+axiom bdAnd (p: form) (q: form):
+  $ (bd p) $ >
+  $ (bd q) $ >
+  $ (bd (con p q)) $;
+axiom bdOr (p: form) (q: form):
+  $ (bd p) $ >
+  $ (bd q) $ >
+  $ (bd (dis p q)) $;
+axiom bdAll (m: num) {i: num} (p: form i):
+  $ (bd p) $ >
+  $ (bd (ball m i p)) $;
+axiom bdEx (m: num) {i: num} (p: form i):
+  $ (bd p) $ >
+  $ (bd (bex m i p)) $;
+axiom sigmaZero (p: form):
+  $ (bd p) $ >
+  $ (sg p) $;
+axiom sigmaEx {i: num} (p: form i):
+  $ (sg p) $ >
+  $ (sg (ex i p)) $;
+
+-- The only induction rule. Its first premise is mandatory.
+axiom induct {i: num} {j: num} (p: form i):
+  $ (sg p) $ >
+  $ (pr (al i (imp (eq i zero) p))) $ >
+  $ (pr (imp (al i (imp (eq i j) p)) (al i (imp (eq i (succ j)) p)))) $ >
+  $ (pr (al i p)) $;
+
+-- Universal generalization of a proved open formula.
+axiom close {i: num} (p: form i):
+  $ (pr p) $ >
+  $ (pr (al i p)) $;
+
+-- Modus ponens with a common antecedent.
+axiom applyImp (p: form) (q: form) (r: form):
+  $ (pr (imp p (imp q r))) $ >
+  $ (pr (imp p q)) $ >
+  $ (pr (imp p r)) $;
+
+-- Cancellation of an added summand, without hypotheses.
+theorem cancelRight {i: num} {j: num} (a: num) (d: num): $ (pr (al i (imp (eq (add a i) (add d i)) (eq a d)))) $;
+
+-- Conditional section induction. The matrix and the branch premises are inputs.
+theorem sectionPasses {i: num} {j: num} {t: num} {v: num} (matrix: form i v) (active: form j t) (ab: form j t) (even: form j t) (pre: form j t) (small: form j t) (conn: form j t) (comp: form j t) (charTwo: form j t) (thin: form j t) (three: form j t) (known: form j t) (answer: form j t):
+  $ (bd matrix) $ >
+  $ (pr (al i (imp (eq i zero) (ex v matrix)))) $ >
+  $ (pr (imp (con (al i (imp (eq i j) (ex v matrix))) active) known)) $ >
+  $ (pr (imp (con active (neg ab)) even)) $ >
+  $ (pr (imp (con active ab) answer)) $ >
+  $ (pr (imp (con (con (con active (neg ab)) even) (neg pre)) answer)) $ >
+  $ (pr (imp (con (con (con active (neg ab)) even) small) answer)) $ >
+  $ (pr (imp (con (con (con active (neg ab)) even) pre) conn)) $ >
+  $ (pr (imp (con (con (con active (neg ab)) (neg small)) conn) (dis comp charTwo))) $ >
+  $ (pr (imp (con (con (con (con active (neg ab)) known) (neg small)) comp) answer)) $ >
+  $ (pr (imp (con (con (con (con active (neg ab)) known) charTwo) thin) answer)) $ >
+  $ (pr (imp (con (con (con (con active (neg ab)) known) charTwo) three) answer)) $ >
+  $ (pr (imp (con (con (con (con (con active (neg ab)) known) charTwo) (neg thin)) (neg three)) answer)) $ >
+  $ (pr (imp (al t (imp active answer)) (al i (imp (eq i (succ j)) (ex v matrix))))) $ >
+  $ (pr (al i (ex v matrix))) $;
+
+-- Syntactic boundedness only. The input also contains the ranks for simplicity.
+theorem inputBounded (n: num) (b: num) (c: num) {x: num} {y: num} {z: num} {ix: num} {u: num} {v: num} {w: num} {a: num} {h: num} {r: num} {s: num} {g: num} {d: num} {bpred: num} {prod: num} {qrem: num}: $ (bd (con (con (con (con (con (lt (succ zero) n) (lt zero c)) (ball n x (ball n y (bex n z (con (lt z (succ (mul (succ (add (mul n x) y)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n x) y)) c))) z)))))))) (ball n x (con (con (con (lt x (succ (mul (succ (add (mul n zero) x)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n zero) x)) c))) x)))) (con (lt x (succ (mul (succ (add (mul n x) zero)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n x) zero)) c))) x))))) (bex n ix (con (con (lt zero (succ (mul (succ (add (mul n x) ix)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n x) ix)) c))) zero)))) (con (lt zero (succ (mul (succ (add (mul n ix) x)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n ix) x)) c))) zero))))))))) (ball n x (ball n y (ball n z (bex n u (bex n v (bex n w (con (con (con (con (lt u (succ (mul (succ (add (mul n x) y)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n x) y)) c))) u)))) (con (lt v (succ (mul (succ (add (mul n y) z)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n y) z)) c))) v))))) (con (lt w (succ (mul (succ (add (mul n u) z)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n u) z)) c))) w))))) (con (lt w (succ (mul (succ (add (mul n x) v)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n x) v)) c))) w)))))))))))) (ball n a (imp (lt zero a) (con (con (lt zero (succ (mul (succ (add (mul n n) (add (mul n a) zero))) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n n) (add (mul n a) zero))) c))) zero)))) (ball n h (imp (lt zero h) (bex n bpred (bex n d (bex n g (bex n prod (bex n r (bex n s (con (con (con (con (con (con (lt r (succ (mul (succ (add (mul n n) (add (mul n a) h))) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n n) (add (mul n a) h))) c))) r)))) (con (lt s (succ (mul (succ (add (mul n n) (add (mul n a) bpred))) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n n) (add (mul n a) bpred))) c))) s))))) (lt s r)) (con (lt prod (succ (mul (succ (add (mul n g) d)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n g) d)) c))) prod))))) (con (lt prod (succ (mul (succ (add (mul n a) g)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n a) g)) c))) prod))))) (con (lt h (succ (mul (succ (add (mul n bpred) d)) c))) (bex (succ b) qrem (eq b (add (mul qrem (succ (mul (succ (add (mul n bpred) d)) c))) h)))))))))))))))))) $;

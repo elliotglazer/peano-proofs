@@ -1,0 +1,23 @@
+# Finite groups of odd order in arithmetic
+
+**Private second draft · 18 December 2026**
+[Read the 171-page paper](odd-order.pdf) · [TeX](../../../../../../../../research/cfsg-transfer/OddOrder/odd-order.tex) · [Find a result](RESULTS.md) · [Review record](REVIEW.md) · [History](../../../../../../../../research/cfsg-transfer/OddOrder/RESEARCH.md)
+
+This is a proposed uniform paper proof of Feit–Thompson in first-order $I\Sigma_1$. The target is that an arbitrary group table $G$ of odd order $n$ satisfies $G^{(n)}=1$. The proposed final deduction is Theorem 11.1 on printed page 164, physical page 169 of the PDF. A complete argument has been assembled for review. Its correctness is still being assessed.
+
+## What the paper does
+
+1. [Arithmetic](../../../../../../../../research/cfsg-transfer/OddOrder/01-arithmetic.tex) explains how deductions on lists of finite structures transfer uniformly, including changes of group, unbounded positive witnesses and minimization. [Coprime action](../../../../../../../../research/cfsg-transfer/OddOrder/02-solvable.tex) and [character theory](../../../../../../../../research/cfsg-transfer/OddOrder/03-characters.tex) supply two collections of frequently used results.
+2. [Local uniqueness](../../../../../../../../research/cfsg-transfer/OddOrder/04-uniqueness.tex), [planes and prime sets](../../../../../../../../research/cfsg-transfer/OddOrder/05-planes.tex) and [the reciprocal pair](../../../../../../../../research/cfsg-transfer/OddOrder/06-configuration.tex) study a smallest nonsolvable section. A normal Hall subgroup in each maximal subgroup determines which primes require separate treatment. At most two conjugacy classes of maximal subgroups can fail the ordinary test.
+3. [One nontrivial inner group](../../../../../../../../research/cfsg-transfer/OddOrder/07-one-inner.tex) is excluded by character and counting arguments. With [two inner groups](../../../../../../../../research/cfsg-transfer/OddOrder/08-reduction.tex), a comparison on the linear characters bounds the abelianization of a possibly nonabelian kernel. The [smaller-complement estimate](../../../../../../../../research/cfsg-transfer/OddOrder/08-families.tex) and a character extension on selected orders give the Sylow normalizer condition.
+4. [The ordinary case](../../../../../../../../research/cfsg-transfer/OddOrder/09-ordinary.tex) now forces split Frobenius structure. This cannot account for all maximal subgroups. In the presence of the pair, [a field and character argument](../../../../../../../../research/cfsg-transfer/OddOrder/10-finish.tex) excludes the remaining configuration. [The conclusion](11-conclusion.tex) gives the return to the original table.
+
+## How much is reusable?
+
+The first three chapters occupy 46 numbered pages. They prove the general transfer rules and much of the shared group, field and character theory. Chapters 4–10 occupy a further 117 numbered pages and include both reusable lemmas and the exceptional configurations. A definition or a single argument in a different proof can require a new check of its inputs. The page counts measure this manuscript only.
+
+[Theorem 3.28](../../../../../../../../research/cfsg-transfer/OddOrder/03-packets.tex) on printed pages 45–46 replaces four separate treatments of character extension. It tests one set of local conditions, compares norms and preserves integral virtual characters. The four choices of subgroup and primes are [compared here](../../../../../../../../research/cfsg-transfer/AuditB1/revision/assembly.md). In [Corollary 11.3](11-conclusion.tex#L64) the same local completion theorem used inside the odd-order proof yields a result for arbitrary groups, including the prime two. Its use of odd order comes after Theorem 11.1.
+
+The [review guide](REVIEW.md) links 11 chapter inventories, the [second readings and revision checks](../../../../../../../../research/cfsg-transfer/AuditB1/README.md), the main findings and the limitations. The [source history](../../../../../../../../research/cfsg-transfer/OddOrder/RESEARCH.md) identifies the earlier notes and alternatives retained for inspection, including the older form of the elementary-pair argument. [Building the paper](BUILD.md) describes reproduction and document checks.
+
+The initial [noncoherence experiment](../../../../../../../../research/cfsg-transfer/FT/README.md) and [broader transfer investigation](../../../../../../../../research/cfsg-transfer/Transfer/README.md) remain useful comparisons. The present argument takes a direct route through the possible maximal subgroups. It assumes no classification result. The rest of the classification is outside the verdict of this paper.

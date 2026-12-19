@@ -1,0 +1,260 @@
+\section{Milestones for a full derivation}\label{cf:plan}
+
+The final object should be a closed theorem with no additional
+hypotheses. In the notation of the pilot, a readable view of
+the desired last line is
+\[
+ \Prf\bigl(\mathrm{al}\ n\,
+          (\mathrm{al}\ b\,
+          (\mathrm{al}\ c\,
+          (\mathrm{imp}\ (\In\ n\ b\ c)\
+          (\mathrm{ex}\ z\,(\Out\ n\ b\ c\ z)))))\bigr).
+\]
+Here $\In,\Out$ are the arithmetic abbreviations of
+Sections~\ref{cf:input}--\ref{cf:target}. Their expansions must be
+part of the reviewed specification. Declaring two fresh predicates
+with those names and no definitions would leave the actual question
+unspecified. The five present MM0 results are smaller statements.
+This section is a plan.
+
+\subsection{A first end-to-end test}
+The first useful complete test is row 2, with the real input and
+the actual tag 0 of the output. Use the following intermediate
+statements. Each implication is to be proved for every valid code.
+\begin{enumerate}[label=\textbf{A\arabic*},leftmargin=2.3em]
+\item Establish the arithmetic library and the bounded reading
+laws. Prove the two directions of Theorem~\ref{cf:inputthm},
+including production of ranks after relabelling and rejection
+of illegal table entries. Theorems \texttt{cellUnique} and
+\texttt{simpleMask} already supply uniqueness and the descent
+on the supplied mask. The group-law interpretation, encoding
+of masks and converse are further obligations.
+\item Define $\mathsf{Cyc}(X,p,w)$ by the prime, length, range,
+bijection and product checks of tag 0. Prove that an abelian
+passing input gives $\exists p,w\,\mathsf{Cyc}(X,p,w)$ by the
+power enumeration of Corollary~\ref{cf:reduced}. Prove that
+$\mathsf{Cyc}$ gives an $\Out$ trace by the actual verifier's
+first case. An isolated theorem about a newly defined list
+predicate would not yet meet this milestone.
+\item Check the full implication with antecedent
+$\In(n,b,c)\land\mathsf{Abelian}(T_{n,b,c})$ and the very same
+consequent $\exists z\,\Out(n,b,c,z)$ intended for the final
+line. In particular the target includes the parameter $c$ and
+the unused rank row has no extra condition. Use small examples
+including a corrupted simple-group certificate and an associative
+group with a proper normal subgroup as rejection tests.
+\end{enumerate}
+One can begin A2 before all tags are implemented. Reserve its
+embedding into the final answer check as an explicit outstanding
+obligation. A3 is the first point at which the final statement
+and an entire branch have been exercised together.
+
+\subsection{The shared library and the proof boundary}
+\headrow{M0. Freeze the logic.}
+Use first-order equality, classical propositional and quantifier
+rules, the arithmetic base axioms and \eqref{cf:indrule}. The
+present files cover fragments of the needed quantifier, equality
+and order rules. Complete those rules for the full language and
+implement the base axioms for multiplication, order, zero and
+predecessor. Fix one finite rule inventory in advance. For example implement substitution by recursing on
+syntax, producing equality and quantifier deductions at each
+constructor, freshening binders before descent. Require the
+proof of admissibility in ordinary $\IS$ for every additional
+primitive rule. The intended class of admissible induction
+formulas is checked after expansion, or by formation proofs with
+the same interpretation. Test that capture, an unbounded universal
+matrix and a change from a theorem to an axiom all fail at the
+appropriate check. A change of axiom list must fail comparison
+with the approved specification even if a verifier would accept
+that new specification.
+
+\headrow{M1. Arithmetic and finite data.}
+Prove pairing, remainder, append, projection, bounded counting
+and the existence and uniqueness theorem for each registered
+trace. Implement a compiler by structural recursion on fixed
+primitive recursive definitions. Generate the graph, the two
+totality and uniqueness deductions, and a correctness lemma at
+every node. Prefer relational abbreviations and prove their
+elimination. Even if a function has a total graph in $\IS$,
+a call to it is not thereby an atomic bounded formula of the
+base language. Use the trace construction whenever an induction
+invariant contains such calls. Finish A1.
+
+\headrow{M2. Group and catalogue interfaces.}
+Implement groups, inverses, masks, generated subgroups, cosets,
+quotients, actions, sections, homomorphisms and the tests in
+Theorem~\ref{cf:assembly}. Prove transport of $C$ and the
+map in \eqref{cf:halfsize}. Version the index parser together
+with the fixed relator and coefficient tables. Prepare separate
+proofs for the four tags. For Lie type this includes integral
+contraction before reduction wherever required, the actual
+Steinberg map, the derived subgroup and the final central
+quotient. For a sporadic index it includes the signed convention
+and the direction back from a permutation image.
+Proposition~\ref{cf:once} permits verification of each used
+table once. The \paper{catalogue/words.json}{actual relator lists}
+are available. As a first test of their arithmetic implementation,
+verify the 124 integral combinations of
+Proposition~\ref{cf:pwords}. This detects some sign and indexing
+errors but cannot certify the transcriptions by itself. Check
+the small index omissions on both sides. Finish A2 and A3.
+
+\headrow{M3. Conditional assembly.}
+For a fixed root table $X$, instantiate the matrix of
+\texttt{sectionPasses} by the trace test of the list for
+$A(i)$ in Theorem~\ref{cf:assembly}. Include the validity of
+$X$ as a guard in the invariant and in the activity test,
+using a dummy success when $X$ is invalid, so the premises
+can be proved as open theorems. Prove the initial list, transport,
+graph nonemptiness and collection. In the collection proof the
+remaining invariant is existence of a valid partial list, for
+which the same trace technique applies. Prove the specialization
+to the final position. The result should have the eight residual
+statements of Corollary~\ref{cf:reduced} as its only mathematical
+inputs. It should be possible to verify the inference while those
+inputs remain open, by retaining them as hypotheses of a theorem.
+
+\headrow{M4. The reusable mathematics.}
+Translate the results of Sections~\ref{cf:finite}--\ref{cf:local},
+the finite-certificate operations of Section~\ref{cf:compression}
+and the additional constructions of Part II as needed by actual
+calls. At each use compare the exported conclusion with the
+consumer's full hypotheses. For example the positive score in
+Lemma~\ref{cf:optimum} cannot be assumed for an arbitrary
+upper semicontinuous function. The unipotent and lifting results
+use stated presentations, and Theorem~\ref{cf:e7thm} cannot
+supply its own matrix hypotheses. For the Sylow tower, prefer
+the one-field conjugator after Theorem~\ref{cf:layer} when the
+choice of maximal subgroup is free. When a specific chain has
+already been chosen use the uniform bound of that theorem. In the character calculations,
+distinguish an abstract valuation ring in the source from the
+local calculation needed for the indicated idempotent. A lemma
+is available for reuse only after these transitions are proved.
+
+\subsection{M5. The eight mathematical inputs}
+
+The following list refines the eight inputs. Each item states
+an unfinished obligation. Each output $C$ means a witness of the
+same four-tag predicate. All simple inputs in the list are
+nonabelian.
+
+\begin{enumerate}[label=\textbf{B\arabic*},leftmargin=2.4em]
+\item \textbf{Odd order.} Exclude the simple odd-order group with
+all proper subgroups solvable in Example~\ref{cf:minodd}.
+Maintain the induction within the fixed group or its sections.
+The character and block arguments in Section~\ref{cf:characters}
+cover only particular inputs to this work.
+\item \textbf{Strong embedding.} Under $\SE(G,H)$, prove $C(G)$.
+A source route separates the
+\aline{Assembly/Disconnected}{51-L60}{Bender--Suzuki conclusion}
+from the identification of the resulting models in the catalogue.
+The graph step is Theorem~\ref{cf:graph}.
+\item \textbf{Low 2-rank.} Under even order and $r_2(G)\le2$,
+obtain $C(G)$. The \source{Assembly/LowTwoRank}{source split}
+first excludes rank below two and then treats projective linear
+and unitary models, $A_7$ and $M_{11}$. The cyclic Sylow
+argument alone cannot exclude all 2-groups of rank one.
+\item \textbf{Odd cores.} Establish input O. The
+\source{Assembly/ComponentFreeOddCoresTrivial}{source assembly}
+requires coverage of involutions, preparation of the common
+span, a centralizer containment, fusion control, the four-group
+comparison and the strong embedding alternative. Prove the
+arithmetic implication for each, or a direct elimination. The
+passage to characteristic two type is already a paper consequence
+of Section~\ref{cf:local}.
+\item \textbf{Component type.} With $K_C(G)$,
+$r_2(G)\ge3$ and $\mathsf M(G)$, prove $C(G)$. The
+\source{Assembly/ComponentType}{component branch} invokes the
+local B-property, a reduction to standard or quaternion
+components, and separate recognition statements. Preserve the
+precise subnormal and central-quotient conditions while passing
+between these models.
+\item \textbf{Quasithin.} With $K_C(G),\mathsf T(G)$ and
+$e(G)\le2$, prove $C(G)$. The \source{Assembly/Quasithin}{three
+subcases} involve a unique maximal local subgroup and the empty
+and nonempty alternatives for faithful local data. Among the
+remaining steps are the linear and symplectic exclusions after
+Section~\ref{cf:distance}.
+\item \textbf{Even rank three.} Keep $K_C(G),\mathsf T(G)$ and
+assume $e(G)=3$. The
+\aline{Assembly/RankThreeEven}{2734-L2771}{two model outcomes}
+separate whether some prime $q>3$ attains local rank three.
+Bound the test by $|G|$, prove the two model alternatives,
+exclude the competing local core and transport the surviving
+models to $C(G)$.
+\item \textbf{Larger even rank.} With $K_C(G),\mathsf T(G)$
+and $e(G)\ge4$, the
+\aline{Assembly/LargeEven}{2692-L2727}{source reduction} gives
+a weak-core alternative, a case of type $\mathrm{GF}(2)$
+and a standard-type configuration. Prove the reduction, the
+exclusion of the first alternative and recognition in the other
+two. In particular isolate the automorphism-to-matrix step
+before using the $E_7$ argument.
+\end{enumerate}
+
+Every item must close under the displayed assumptions.
+For instance B2 cannot use the assertion that all simple groups
+with strongly embedded subgroups already occur on the list.
+If a proof uses a smaller classification result, it must come
+from an available hypothesis with the right subgroup and quotient.
+Inspect the dependency graph for circular recognition arguments.
+
+\subsection{M6. Linking and final replay}
+
+Keep a declaration table with a statement, binder dependencies,
+proof source, immediate inputs, arithmetic interpretation and
+version for every reusable result. Cache verified work by its
+full declaration and dependencies. Check the following elementary
+linking principle.
+\begin{quote}
+If the dependencies of the statements form a finite acyclic graph,
+each leaf is an approved rule or has a derivation from those rules,
+and every internal derivation uses only previously derived entries
+with the same declarations, the root is derivable from the
+approved rules.
+\end{quote}
+Indeed an acyclic finite graph has a vertex with no remaining
+predecessor, since following predecessors otherwise produces a
+repeat. Remove such vertices in succession. In that order insert
+the derivations, replacing references by earlier theorems.
+Substitution must respect sorts, binding and freshness. Include
+definitions in the ordering and check any renaming of local
+symbols. This mathematical observation does not verify a linker.
+A module checked under new axioms for imported theorems is still
+conditional until those inputs have been linked.
+
+The \mmref{mm0-c/types.c}{pinned binary format} uses 55 dependency
+bits for bound variables and 32-bit offsets for several tables.
+The \mmref{mm0-c/verifier_types.c}{checker} has additional limits
+on stacks, heap and store. Track these per declaration and track
+whole-file offsets separately. Bundle arguments into proved
+record projections, share syntax, and split long proofs at
+reusable lemmas before approaching these limits. Measure both
+generation and independent replay. Do not assume that one binary
+at the present revision will hold the eventual proof.
+
+The preferred final test is a replay of one linked derivation
+against a separately reviewed specification with no extra
+axioms, local placeholders or undischarged hypotheses at the
+last line. If size forces multiple files, require an independently
+checked composition with exact equality of imports and exports
+up to verified renaming, a common checked base and no cycles.
+A new format or a trusted linking component changes the
+verification boundary and must be reported. Compare the fully
+expanded target with \eqref{cf:goal}, including both directions
+of the catalogue comparison. Verify the replay from a clean
+checkout. Record the checker revision, options and all immutable
+inputs, and require deliberate statement and proof mutations to
+fail.
+
+\subsection{Conclusion}
+The cost of a classification proof cannot be read from the
+finiteness of its answer. A general stabilization principle can
+be too strong even where a single flag and a rank calculation
+suffice. Conversely a list of finite groups can conceal an
+unbounded presentation argument. The comparison of statements,
+the finite replacements and the conditional section induction
+give specific points at which an arithmetic proof can be built
+and tested. The outstanding work includes the eight mathematical
+inputs above, the translation of the needed instances, and the
+closed derivation itself.

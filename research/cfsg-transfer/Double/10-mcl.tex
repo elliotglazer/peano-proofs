@@ -1,0 +1,283 @@
+\chapter{Recovering the group from its action on twenty-two
+dimensions}
+\label{v10}
+
+\section{The two subgroups}\label{v10:s1}
+
+\begin{theorem}\label{v10:mcl}
+A finite nonabelian simple group with involution centralizer \(2.A_8\)
+is isomorphic to the group \(M\) on \(275\) points constructed in
+Section~\ref{v10:s2}. It has a generating pair satisfying all fifteen
+relators at index \(10\).
+\end{theorem}
+
+The argument uses a subgroup of order sixteen to align two copies of
+the involution centralizer and of a second normalizer. On the fixed
+space of the sixteen, the representation of the second normalizer will
+be forced by the common subgroup. On the other fifteen weight spaces,
+each a line, there will only be signs to determine. We solve that
+problem by testing \(2^{11}\) assignments. The construction is
+independent of the upper bound for the presentation, which will occupy
+the next chapter.
+
+\section{A model and a verified cover}\label{v10:s2}
+
+Take the two matrices in the \code{McL} record of
+\code{rank-data.json} as numerical data. Each is a \(21\) by \(21\)
+matrix modulo three. Read its base64 string as a little-endian
+integer, taking successive pairs of bits from the low end in row-major
+order. The two-bit digit three is forbidden and the unused high bits
+must be zero. Starting with the column
+\[
+(0,1,0,0,1,1,0,0,0,0,2,2,1,0,0,0,2,1,0,0,1)^{\rm T},
+\]
+apply the matrices in order, normalizing the first nonzero entry to
+one. Append new points in order of discovery and process them in that
+order. The calculation in \code{small\_images.py}, called from
+\code{mcl\_glue.py}, gives \(275\) distinct points. The dot products
+here are bounded by \(21\cdot 4\) before reduction, within signed
+sixteen-bit arithmetic. Check each induced list of images is a
+permutation, and call the permutations \(a,b\). Put \(M=\langle
+a,b\rangle\), with maps acting on the left, so \(ab\) applies \(b\)
+first.
+
+\begin{proposition}\label{v10:model}
+The pair satisfies the literal list at index \(10\). The group \(M\)
+is simple, of order \(898128000\), with involution centralizer
+\(2.A_8\).
+\end{proposition}
+\begin{proof}
+Evaluate the words from \code{words.json} with letter values
+\(a,a^{-1},b,b^{-1}\), testing the inverses by composition. All
+fifteen values are the identity, and \(a,b,ab\) have orders
+\(2,5,11\), respectively. Close the orbit of \(a\) under left
+conjugation by \(a,b,b^{-1}\), keeping a transporter \(u_y\) from
+\(a\) to each \(y\), the identity for \(a\). On first reaching \(z=h y
+h^{-1}\) from \(y\) put \(u_z=h u_y\). Use breadth-first order with
+letters in the stated order.
+
+Take \(H=C_M(a)\). For every orbit member \(y\) and letter \(h\) form
+\(u_z^{-1}h u_y\), where \(z=h y h^{-1}\). These elements generate
+\(H\), by telescoping along any word carrying \(a\) back to itself.
+Close under right multiplication, inserting a new generator only when
+it lies outside the subgroup obtained so far. The orbit and subgroup
+sizes are \(22275\) and \(40320\). This proves the order assertion.
+
+For the indices below, store permutations by images in point order,
+each image a little-endian pair of bytes. Sort \(H\) lexicographically
+by bytes and start positions at zero. Its elements at
+\[
+268,\ 25090,\ 29357,\ 2967,\ 38330,\ 20121
+\]
+have order three and all pair products of distinct entries have square
+\(a\). Closure gives \(40320\) elements. Modulo \(a\) the presentation
+of Lemma~\ref{v02:common} applies, and equality of orders identifies
+the quotient with \(A_8\). In the abelianization the common square has
+order dividing both two and three. The images of the six generators
+are therefore pairwise inverse, so are all trivial. This identifies
+\(H\) by Theorem~\ref{v02:cover}. In the quotient of \(M\) killing
+\(a\) the image of \(b\) has order dividing both five and eleven. Thus
+Lemma~\ref{v01:simple} applies.
+\end{proof}
+
+Only the cover check and the class enumeration in that cover are used
+for Lemma~\ref{v08:data}. There is no reliance here on a prior
+determination of the order or the characters of an arbitrary group
+satisfying the centralizer hypothesis.
+
+\section{Normalizers of elementary groups of order sixteen}\label{v10:s3}
+
+In either group \(G\) or \(M\) write \(t\) for the involution, \(H\)
+for its centralizer, and choose an elementary abelian group \(E\) of
+order sixteen containing \(t\). Set
+\[
+B=N_H(E),\quad N=N_G(E),\quad C=B/E,\quad D=N/E
+\]
+with \(M\) in place of \(G\) where appropriate. By
+Section~\ref{v04:s2}, \(C_G(E)=E\), \(C\simeq\mathrm{GL}_3(2)\),
+\(|B|=2688\) and \(D\) acts transitively on the fifteen nonzero
+vectors as a subgroup of index eight in \(\mathrm{GL}_4(2)\). The
+image of \(E\) on the eight letters is regular elementary abelian. All
+such translation groups are conjugate by permutations, and all letter
+permutations act on the cover by Theorem~\ref{v02:cover}. In
+particular one choice of \(E\) in the model suffices for calculations
+involving \((H,E)\).
+
+Here are the choices and extra checks in \code{mcl\_glue.py}. Take
+\(E\) generated by \(a\) and positions \(1,72,8236\) in the sorted
+\(H\). Closure gives sixteen elements of square one. Its \(H\)-orbit
+has length fifteen. Positions \(1,10,24,336,504\) normalize \(E\) and
+generate \(2688\) elements. On the orbit they act transitively on the
+remaining fourteen points. Thus \(H\) acts doubly transitively on
+\(H/B\). For \(y\) at position one the element \(w\) given by \(u_y\)
+times position \(180\) on the right normalizes \(E\) and sends \(t\)
+to \(y\) by left conjugation. Closing the orbit of \(t\) under the
+generators of \(H\) and \(w\) gives \(22275\) points. We conclude
+\[
+M=\langle H,N_M(E)\rangle
+\]
+by the order of the stabilizer already present.
+
+In the binary space \(E\) encode a vector by the integer with those
+four bits, first coordinate the low bit. Use the subgroup \(D_0\) with
+matrix columns
+\[
+(2,12,5,3),\qquad (4,10,6,13).
+\]
+Closure gives \(2520\) invertible transformations. As in
+Section~\ref{v04:s2} the full linear group on the eight left cosets
+identifies with \(A_8\) and \(D_0\) with \(A_7\). Every index-eight
+subgroup is conjugate to \(D_0\), since the two actions differ by an
+automorphism of \(A_8\) and these come from \(S_8\) by
+Lemma~\ref{v02:aut}. Moreover \(D\) is determined as a subgroup by
+\(C\). The latter lies in a point stabilizer on eight letters and
+contains an element of order seven. It therefore fixes just one point.
+
+Change basis to make \(D=D_0\) and \(t=1\) in the bit encoding, using
+transitivity for the latter. The subgroup fixing \(1\) is \(C\).
+Enumerating its \(168\) matrices gives the orbit lengths \(1,14\) on
+the nonzero vectors and \(7,8\) on the nonzero dual vectors. The
+latter are distinguished by pairing with \(t\). In the seven-letter
+action of \(D\) on the other cosets of \(D_0\), \(C\) is doubly
+transitive. This is checked by the \(42\) distinct ordered images of a
+pair.
+
+\section{Identification on the cover}\label{v10:s4}
+
+By Theorem~\ref{v09:eight} each group has a unique irreducible
+character \(\chi\) of degree \(22\). All its Galois conjugates are
+therefore equal, so \(\chi\) is rational. It is row two of
+\code{columns.txt}. Work over the complex numbers. The representation
+\(V\) is faithful by simplicity. Its \(t\)-eigenspaces \(V^+,V^-\)
+have dimensions \(14,8\). On restriction to \(E\),
+\[
+\dim W=\dim V^E=(22+15\cdot6)/16=7
+\]
+and each nontrivial weight has multiplicity \((22-6)/16=1\), since all
+involutions are conjugate. The representation is self-dual. Its
+nondegenerate invariant bilinear form is either symmetric or
+alternating by transposition and Schur's lemma. The distinct weight
+spaces are orthogonal and each is nondegenerate. The lines preclude an
+alternating form.
+
+The module \(V^-\) is irreducible already on \(B\), since its eight
+lines are permuted transitively. Write \(\psi\) for its character on
+\(H\), rational since \(\psi(g)=(\chi(g)-\chi(tg))/2\). On a seven
+\(s_7\) it is nontrivial as a representation. Otherwise the kernel
+maps onto \(A_8\) and contains the perfect cover, whereas \(t\) acts
+negatively. Thus each primitive seventh root occurs once and two
+eigenvalues are one. We get \(\psi(s_7)=1\). Since \(\chi(ts_7)=-1\),
+the trace on \(V^+\) at \(s_7\) is zero.
+
+For the odd lifts of types \(3,3^2,(3,5)\) the traces on \(V^-\) are
+\(-4,2,1\), respectively, from the paired columns \(3,6\) and
+\(15,30\). For a five rationality and the degree give \(8,3,-2\) as
+possibilities. Its trace is congruent to one modulo three by cubing a
+commuting fifteen, so it is \(-2\). The contribution to the norm of
+\(\psi\) on odd lifts and their central multiples is
+\[
+\frac{64}{20160}+\frac{16}{180}+\frac4{18}+\frac4{15}+
+ \frac2{15}+\frac2{7}=1 .
+\]
+The denominators are the centralizer orders in \(A_8\), counting both
+split classes at types \((3,5)\) and \(7\). Hence all remaining traces
+vanish, determining the negative module.
+
+We next determine the \(D\)-module \(W\). The only nontrivial
+irreducible of \(A_7\) of degree at most seven is the ordinary deleted
+permutation representation of degree six. For a verification let
+\(\pi_j\) be the permutation character on \(j\)-subsets of the seven
+letters and put
+\[
+\begin{gathered}
+ A=\pi_1-1,\quad B_1=\pi_2-\pi_1,\quad C_1=\pi_3-\pi_2,\quad
+ D_1=\wedge^2 A,\\
+ F=A B_1-A-B_1-C_1-D_1,\quad J=A C_1-B_1-C_1-F.
+\end{gathered}
+\]
+Summing over 2520 elements gives the identity Gram matrix for
+\(1,A,B_1,C_1,D_1,F,J\), with degrees \(1,6,14,14,15,35,21\). The
+positive degrees and integral character combinations prove
+irreducibility. There are nine classes by cycle types, with the sevens
+split. The remaining two degrees have squares summing to 200, giving
+\((2,14)\) or \((10,10)\). Degree two is impossible since determinant
+one forces an involution to be scalar in a faithful two-dimensional
+representation. Now \(W\) cannot be trivial on \(D\). A seven in \(B\)
+acts on \(V^+\) with trace zero as just shown, while \(V^+\) consists
+of \(W\) and the seven nontrivial weight lines with positive sign on
+\(t\). These lines are permuted in a seven-cycle by
+Section~\ref{v10:s3}, since the order-seven element acts nontrivially
+on the dual of the translation group. Thus \(W=1+A\) and on \(C\) its
+two summands remain irreducible and inequivalent by double
+transitivity.
+
+The \(H\)-module \(V^+\) factors through \(A_8\). Each nontrivial
+irreducible constituent must use at least one nonidentity weight of
+\(E\), by simplicity of \(A_8\). There is room for just one such
+constituent since the seven weights are conjugate and have
+multiplicity one. The \(B\)-fixed dimension of \(V^+\) is one by
+\(W|_C\). A trivial \(H\)-constituent would therefore occur exactly
+once and force degree 13, contrary to degree divisibility in \(A_8\).
+Thus \(V^+\) is the unique nontrivial constituent of the action on
+\(H/B\) by Frobenius reciprocity and double transitivity.
+
+\section{Agreement on the normalizer and conclusion}\label{v10:s5}
+
+Identify \(H\) in \(G\) with the reference \(H\) in \(M\), aligning
+their choices of \(E\) by a permutation of the letters. The
+restrictions in Section~\ref{v10:s4} agree. By scaling an intertwiner
+on each of the two inequivalent irreducible summands, identify the two
+spaces preserving the invariant symmetric forms. This needs only
+extraction of square roots of nonzero scalars. We now view both groups
+as matrix groups on the same space, with identical \(H\). Their images
+\(D\) on \(E\) agree by Section~\ref{v10:s3}. No splitting of the
+extension by \(E\) is assumed.
+
+On \(W\), the action of \(D\) is forced. The two actions are
+equivalent by Section~\ref{v10:s4}. An intertwiner centralizes \(C\)
+and so is scalar on each of the two \(C\)-summands. These summands are
+already \(D\)-invariant in each action, so the actions agree. On the
+other fifteen lines each lift of \(d\in D\) induces the permutation on
+dual weights. The two lifts, one from each group, differ by an
+isometry on each line, hence by a sign. Write \(P=\mathbf F_2^{15}\)
+for the sign space, with coordinate \(j\) at dual weight \(j\) for
+\(1\le j\le15\). Elements of \(E\) act by the code
+\[
+T=\{(j\cdot v)_{j\ne0}: v\in E\}\subset P
+\]
+using the binary inner product. The signs of the first lift times the
+inverse of the second give a well-defined \(c(d)\in P/T\). Comparing
+products of lifts shows
+\begin{equation}\label{v10:eq4}
+c(df)=c(d)+d c(f),\qquad c|_C=0.
+\end{equation}
+The second identity uses the common subgroup \(B\).
+
+Here is the complete small test that \eqref{v10:eq4} implies \(c=0\).
+Work with \(D_0\) of Section~\ref{v10:s3}. The value of \(c(d)\)
+depends only on the vector \(d(1)\), by right multiplication by the
+stabilizer \(C\). Write \(w_i\) for this value when \(d(1)=i\). Then
+\(w_1=0\) and all other values are obtained from \(w_2\) by the action
+of \(C\). Its 2048 possible representatives are exactly the sign
+vectors zero at coordinates \(1,2,4,8\). For each such vector \(v\),
+set \(w_i=x_i v\) for \(i\ne1\), choosing any \(x_i\in C\) taking
+\(2\) to \(i\). Use the dual action \(x^{-{\rm T}}\) on the weight
+positions. Test
+\[
+w_{x(i)}+w_{x(1)}+x w_i\in T
+\]
+for all 15 nonzero vectors \(i\), all \(x\in C\) fixing 2, and one
+\(x\in D_0\) taking 1 to 2. These necessary tests leave only zero. In
+\code{mcl\_glue.py} \(D_0\) is listed from identity by appending
+products on the right by the two displayed generators in order,
+skipping repeats. It uses the last eligible \(x_i\) in that list and
+the first eligible element taking 1 to 2.
+
+Thus each lift in one group equals a lift in the other up to an
+element of their common \(E\). The two normalizers coincide. In the
+reference model \(H\) together with a single element of \(N\) already
+has orbit length 22275 at \(t\), as verified in the replay. Its
+stabilizer contains \(H\), so \(\langle H,N\rangle=M\) there. Both
+representations are faithful and both groups have the same order.
+Therefore the other group is this very matrix group too. This proves
+Theorem~\ref{v10:mcl}.

@@ -1,0 +1,45 @@
+# Which automorphism groups and which Sylow subgroups occur in McBride's argument?
+
+This supplements [Completion of signalizers](section.tex), especially “The two minima in McBride's argument”, and [the source note §§4–7](../T02.md). Paths in [CFSG at a41915e](https://github.com/AxiomMath/CFSG/tree/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG) omit `.lean`. Write `F` for `SignalizerFunctorTheorem`, `Bdg` for `F/CatalogBridge`, `M` for `F/McBride`, and `N`, `E`, `D` for `M/Nonsolv`, `M/Near`, `M/Models`.
+
+## The boundary of the catalogue hypothesis
+
+Cyclicity, a bound on the Sylow order, and an exponent bound on the coprime part of the outer group have different scopes. For example let $p=5$, $q=2^{175}$ and $T=\mathrm{PSL}_2(q)$. Then $q\equiv3\bmod5$, so $5\nmid |T|$. The semilinear description gives cyclic outer group of order $175$. A Sylow $5$-subgroup of $\operatorname{Aut}T$ has order $25$, and a field automorphism of order seven has noninner sixth power. Even together, soluble outer group and cyclic Sylow do not imply the near estimates.
+
+The route `Bdg/Public` 13–35, `F/Assembly` 23–27 and 44–70, `M/Final` 28–74, `N/TheoremA` 11–28 takes hypothesis B on the original values. By `Open/SignalizerFunctorDefs` 32–65, `Bdg/KGroup` 12–25 and `Bdg/Final` 43–109 the catalogue input concerns each nonabelian simple image of a subgroup of a value. In `RankThree/PartTwo/Sec14/Item146General` 76–133 these values are contained in the given $3'$-group in an ambient group containing an elementary 27. In `HardMathSupport/Solomon/Coordinator` see `CaseOne` 60–94, `WeakBalance` 274–304 and 326–334, `AlphaEngine` 50–68. The plane values, including the enlarged products in weak balance, have $p'$ order before completion, with $p$ dividing the ambient order. In `LocalAnalysis/UniquenessCase/PartOne/Theorem82E3` see `A10EndUnique` 222–252 and `A10EndStarGammaCore` 91–124. A section in $H/O_{3'}(H)$ lifts by full inverse image to a section of $H<G$. See also [applications](Applications.md). Rank reduction carries B forward on each new join by the preceding line theorem.
+
+In `Bdg/Framework` 83–131 a cyclic Sylow makes all subgroups of order $p$ conjugate, which transports the fixed group even if the specified generators are not conjugate. In `N/Sec5/L513` 18–93 and `N/Sec6/L62b` 30–64 the elementary stabilizer of a factor has cyclic image of order one or $p$. Its fixed group is the projection of the orbit fixed group, by filling in translated coordinates. Solubility of global fixed points passes down by coprime lifting and rules out both trivial action and the nonnear alternative of A. Conversely at `N/Sec5/L514/Fixed` 62–80 and 134–166 a nonsoluble fixed group with nontrivial action rules out the near alternative by `F/NearModels/Main` 54–74.
+
+Two potentially large products merit care. In `N/Sec5/T517/Complete` 54–58 and 253–269 the trivial radical makes conjugation faithful, embedding `thetaSup` in the image of a product of copies of $\theta(B)\le\theta(b)$, $1\ne b\in B$. In `N/Sec8/T81` 73–85 and `N/Sec8/T81/Final` 16–34 one uses copies of $D_0$ contained up to isomorphism in a line value. In either product, on any subgroup mapping onto a nonabelian simple group the kernel of projection onto one factor maps onto that simple group or dies. Repetition gives a section of a single factor. This supplies B without applying Schreier to any larger section. For starting order $m$, automorphisms on a section are tested among at most $m!$ permutations and products indexed by subgroups have at most $m^{2^m}$ tuples.
+
+## Inner actions on the four near models
+
+Apply the all-sections hypothesis of nearness to the entire simple section modulo the identity, as in `D/Defs` 12–33. In the order of the paper the outer orders divide $p,2p,p,6p$ respectively. See `F/NearModels/PSLTwo` 18 ff., `D/PSL2Even/Aut` 67–105, `D/PSL2Three/Aut` 33–57, `D/Suzuki/Aut` 21–29 and `D/UnitaryOut` 66–89. In the unitary case the order is $2p\gcd(3,2^p+1)$. These model calculations suffice even in a minimum taken over arbitrary tables. A group of order dividing $6p$ for odd $p$ is soluble. If even, an involution acts by an odd number of transpositions in the regular action, giving an index-two kernel. The odd part divides $3p$, so the remaining assertion follows from Sylow or prime-power order. Thus perfect images in the outer group vanish and each $p'$-automorphism has inner sixth power. Also $p$-subgroups inject into the outer group and have order at most $p$, since for $p=3$ only Suzuki survives coprimality.
+
+`D/Extra` 90–121 supplies the two assertions separately. In `E/External` 17–43 and `E/Sec5/Thm53AuxA6` 23–44 every component considered in $W/\operatorname{sol}(W)$ inherits nearness by lifting subgroup quotients to the already near $W$. This justifies the perfect-action and order bounds independently of the size of the automorphism group. In `E/Sec6/FinalAux616` 19–76 and 77–136, each element $x$ of the indicated radical-free value already normalizes every factor by Lemma 6.14 and the equality with the starred value. Thus $x^6$ agrees on the factors with a product of inner automorphisms. The difference centralizes the socle and is trivial. This order of inference removes any need to annihilate a permutation of components by sixth powers. Hence $r$-elements for $r>3$ lie in the product, as used in `E/Sec6/SummaryAux4` 87–104.
+
+## The multiplier alternatives and Sylow transfer
+
+In `D/Schur` 55–77 and `E/Sec3/HypA39AuxSchur` 51–140, $1\ne L$ is central elementary abelian of prime exponent $r$ in perfect $K_1$ with $K_1/L$ near and nonabelian $A$-simple at the application. One component gives one of
+\[
+ (r,T)=(2,\mathrm{PSL}_2(3^p)),\quad
+ (2,\mathrm{Sz}(8))\ \text{with }p=3,\quad
+ (3,\mathrm{PSU}_3(2^p)).
+\]
+Here the Suzuki case must be kept until the extra premise at three is used. In `E/Sec3/Thm310Aux2` 96–170 and `Thm310` 85–89, at $p=3$ the projected Fitting subgroups lie in fixed-group Fitting subgroups of order five by `D/ModelFacts` 190–230. Thus fifth powers in $D_1$ land in $D_2$. The weaker condition $\forall x\in D_1\ \exists k\ (x^{5^k}\in D_2)$ descends under the quotient in `E/Sec3/HypA39` 62–79. Since $L\le D_1$ and $L\cap D_2=1$, this excludes $p=3$ for either $r=2$ or $3$.
+
+Transitivity now gives the same remaining pair on every component. Its fixed group already contains a Sylow $r$-subgroup. Indeed $3^p\equiv3\bmod8$ gives 2-part four attained in $A_4$. For $q=2^p$ and $p\ge5$, $v_3(q+1)=1$ and $|\mathrm{PSU}_3(q)|_3=9$, attained in $\mathrm{PSU}_3(2)$ of order 72. Thus the product of the corresponding fixed Fitting subgroup normalizers has index prime to $r$. See `D/ModelFacts` 172–188 and `E/Sec3/HypA39AuxModels` 11–24, `HypA39AuxSylow` 56–105, `HypA39AuxFinal` 90–132.
+
+The preimage $M_1$ in $K_1$ therefore contains a Sylow subgroup $P$ of $K_1$ at $r$. In `HypA39AuxFinal` 145–246 restriction to $M_1D$ is proper since $K_1\cap D\le M_1$ and $M_1/L$ is soluble. It gives $P\le(M_1D)\cap R=BL$ and $B\cap L=1$. Hence $P=L\times(P\cap B)$. One can finish directly. With $\lambda:P\to L$ the projection, use right coset representatives $t$ for $P$ in $K_1$ and put
+\[
+ v(g)=\prod_t\lambda(tg\,\overline{tg}^{-1}).
+\]
+Right multiplication permutes the cosets, so $v$ is a homomorphism. For $z\in L$, centrality gives $v(z)=z^{[K_1:P]}$, nontrivial for $z\ne1$, contradicting perfectness. This takes at most $|K_1|$ terms per entry.
+
+## The other Sylow assertion
+
+`D/Extra` 123–147 and `E/Sec6/SummaryAux3` 23–45, 60–120 and 171–229 transport the chosen prime $r$ across isomorphic components by conjugacy of order-$p$ subgroups, preserving both the fixed Fitting normalizer and the preimage of the center modulo the fixed Fitting subgroup. See the [unitary calculation](Reading.md) for the overgroup condition. Here $r$ divides the model order and avoids that normalizer. The fixed groups have orders $6,12,20,72$ respectively and Suzuki has order prime to three, so $r>3$.
+
+For the abelianness in `D/AutItems` 24–27 take a Sylow lift in the natural linear cover of dimension at most four in characteristic two or three. If the lifted $r$-group were nonabelian its derived group would contain a central element of order $r$ by orbit counting. For coefficient field of size $u$, split this element over the extension of degree $r-1$, since $r\mid u^{r-1}-1$. The field size is at most $(3^{2p})^{m}$ as $r$ divides the component order. Each eigenspace is invariant, and the determinant of the element on it is one since it belongs to the derived group. Each eigenvalue therefore has order dividing a positive dimension at most four, impossible for a nontrivial $r$-th root. Diagonalizability gives the contradiction.
+
+In `E/Sec6/SummaryAux4` 271–301 the distinguished line has trivial fixed group on $V$. The other line fixed groups are products of these abelian Sylows. Any two plane fixed groups commute because the planes meet in a line, and they generate $V$ by coprime action. This gives exactly the abelian group used in `E/Sec6/Summary` 48–67 and `E/Sec7/FinalAuxBridge` 40–46.

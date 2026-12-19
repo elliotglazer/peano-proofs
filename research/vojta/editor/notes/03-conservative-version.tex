@@ -1,0 +1,415 @@
+\section{Arithmetic and the two height scales}\label{v:ed:foundations}
+
+We use first-order Peano arithmetic with definitional extensions for
+functions whose graphs the theory proves total and single valued.
+A tuple, a variable-size table or a polynomial in a varying number
+of variables is a number. For instance store the length, the bit
+lengths and successive binary strings, with self-delimiting headers.
+Exponentiation, indexing, concatenation, sorting and finite recursion
+with a given total step follow by induction on the computation history.
+For any one arithmetic formula, induction gives least witnesses,
+collection on bounded domains and the table of its truth values
+on a coded list. For the last assertion build prefixes by appending
+one digit at a time. This works at arbitrary fixed formula complexity.
+
+To show that \emph{one} sentence is provable we rule out a countable
+model of its negation with the PA axioms. Indeed, absent a proof,
+adjoining the negation preserves consistency by deduction and
+classical logic. In a language extended by countably many fresh
+constants decide each sentence in a fair enumeration so as to
+preserve consistency. Give each accepted existential a fresh
+witness. A contradiction using that witness would, on generalizing
+the unused constant, contradict the existential. Every finite proof
+would occur at a finite stage. Closed terms modulo proved equality
+in the resulting complete theory give the model by induction on each
+ordinary formula, using the witnesses at the existential step. We
+never ask PA to certify its own soundness.
+
+\subsection{Numerical conventions}
+
+Logarithms are natural. Comparisons with real expressions given by
+approximation algorithms are arithmetic formulas. If
+$|q_j-X|\le 2^{-j}$, use $(\forall j)\ q_j\le 2^{-j}$ for $X\le0$.
+Use outward rational intervals. For example scale a positive number
+by powers of two to $1\le t\le2$ and sum
+$2\sum_{i\ge0}u^{2i+1}/(2i+1)$ with $u=(t-1)/(t+1)$, also
+at $t=2$. A remaining geometric series bounds the error. Widen the
+normalization interval to $[1/2,4]$ if an endpoint is undecided.
+The addition formula on overlaps follows by differentiation and
+evaluation at $1$. For lists divide the desired error budget among
+the entries. The analytic rules and algebraic-number representations
+of \cite[\S\S2--3]{ERH} use such finite precision tests.
+\begin{lemma}[Fields and places]\label{v:ed:nf}
+The following operations and identities are available in PA with
+variable number field degrees. Field codes, primitive elements,
+embeddings into common splitting fields, the integer lattice, its
+discriminant, prime ideal factorizations and extensions of a specified
+place are finite data. At $w\mid p$ put $q_w=p^{f_w}$,
+$|a|_w=p^{-\ord_w(a)/e_w}$, where the integer valuation has value
+one on a uniformizer. Give $w$ weight $n_w=e_wf_w/[F:\Q]$.
+At infinity take each embedding with weight $1/[F:\Q]$, or combine
+a conjugate pair by adding its weights. Then
+\[
+ \sum_w n_w\log|a|_w=0\quad (a\ne0),\qquad
+ h([a_i])=\sum_w n_w\log\max_i|a_i|_w
+\]
+give the product formula and a field-independent height. In a tower
+$E/F$, writing $e_{u/w},f_{u/w}$ for relative indices,
+$\sum_{u\mid w}e_{u/w}f_{u/w}=[E:F]$ at a finite place.
+\end{lemma}
+
+\begin{proof}
+We use the elementary arithmetic of \cite[\S\S3.1--3.3]{ERH}.
+Here are the operations and the specific consequences. An irreducible
+polynomial over $\Q$ gives a power basis, with the generator made
+integral by rescaling. A factorization can be tested by clearing
+content and bounding coefficients of monic factors of a monic
+integer polynomial by elementary symmetric functions of roots
+bounded by one plus the maximum coefficient size. For fields given
+by tables, interpolation after splitting the separate generator
+equations realizes the algebra as a product of as many copies of
+the splitting field as the dimension. Indeed imposing the table
+selects the factors on which it holds, and the basis and spanning
+relations remain valid by row reduction. A grid of integer linear
+combinations separates the embeddings, by applying univariate division
+successively to the product of the pairwise differences. Such a
+combination is primitive. The same finite algebra supplies composita,
+traces and norms. Algebraic real and imaginary parts can be isolated
+as in the cited field codes, so signs of real algebraic numbers are
+exact tests.
+The integers are between the integral power basis lattice and its
+trace dual, because products of integral elements have integral
+traces. Test the finitely many cosets by their multiplication
+characteristic polynomials. The trace determinant on the resulting
+basis is the signed discriminant. We use the ideal factorization
+argument of \cite[\S3.2]{ERH} for this full lattice. Its hypotheses are
+met since closure under integrality follows by multiplying module
+generators for the coefficients of a monic relation by bounded powers
+of its root, and applying the characteristic polynomial to the
+resulting stable module. For an integral ideal all divisors can be
+tested in its finite quotient. Clear integer denominators first for
+fractional ideals. In particular all finite sums with entries in the
+field can use the primes dividing the finitely many nonzero arguments.
+
+Localize the upper integer lattice over a lower prime $w$.
+The resulting module is free of rank $[E:F]$ by pivoting on entries
+of smallest valuation in a generator matrix. Its reduction modulo
+$w$ is the product of the quotients by the $u^{e_{u/w}}$, by the
+coprime ideal identity. Their successive residue quotients have size
+$q_w^{f_{u/w}}$. Counting gives the local degree formula and existence
+of a place above $w$. The norm of a principal ideal, computed by the
+determinant of multiplication, is the absolute norm of its generator.
+Taking logarithms gives the displayed product formula. The local
+degree calculation and the embedding count imply the sum of the
+weights above a place is its weight, with the absolute values
+unchanged. This proves height invariance. These operations need only
+number codes, also when the places are chosen separately for every
+member of an internally finite set.
+\end{proof}
+
+Write $h(a)=h([1:a])$. In particular
+\[
+ h(ab)\le h(a)+h(b),\quad h(a+b)\le h(a)+h(b)+\log2,\quad
+ h(1/a)=h(a)\quad(a\ne0).
+\]
+For rational $a$ this is the logarithm of the larger absolute entry
+in a coprime pair. If $z$ is a root of a polynomial of positive
+degree with nonzero leading coefficient, factoring out its largest
+power in the equation at $|z|_w>1$ gives
+$h(z)\le h([\text{coefficients}])+\log(2+\deg)$.
+At a finite place the extra factor can be taken to be one. These
+bounds will be used for arbitrary coded families.
+\subsection{An extension with definable traces}
+
+A list of \emph{$M$-length} in a larger model may have entries
+of unlimited size. Here is how to use induction on certain families
+of such lists.
+
+\begin{lemma}[Definable traces]\label{v:ed:trace}
+Every countable $M\models\PA$ has an elementary end extension
+$N$ with an element $a$ larger than every element of $M$.
+For each fixed arithmetic formula $\phi$ and tuple $b$ in $N$,
+\[
+ \{j\in M^l:N\models\phi(j,b)\}
+\]
+is definable in $M$ with parameters. Every initial segment bounded
+by an element of $M$ is unchanged.
+\end{lemma}
+
+\begin{proof}
+Start with all $t$ in $M$. Given an unbounded definable
+set $A$ of $t$ and a formula $\psi(t,u)$ with $M$ parameters,
+thin $A$ to an unbounded definable set on which the columns
+$\psi(t,u)$, $u\in M$, are eventually constant with definable
+eventual values. Code tuples $u$ by numbers. For $j\in M$
+choose the lexicographically first $j$-bit string which is the truth
+pattern of $(\psi(t,i):i<j)$ on an unbounded part of $A$. It exists
+because a definably finite union of bounded sets is bounded, by
+collection in $M$. Every shorter prefix is the corresponding first
+string, since an unbounded cell has an unbounded subcell at the
+longer length. Select at $j$ the least $t$ in its cell above
+$j$ and all preceding choices. Induction in $M$ proves this recursion
+total. Its range gives the thinning.
+Enumerate the formulas externally and take successive thinnings.
+Every definable predicate of $t$ has its eventual truth decided
+on some thinning and retained on every subsequent one. The
+decisions respect finite Boolean operations, and the true sets have
+unbounded finite intersections. Take $N$ to consist of definable
+total functions of $t$ over $M$ modulo eventual equality in this
+sense, with pointwise arithmetic. Induction on each fixed formula
+gives truth by eventual truth after substitution. For an existential,
+use the least witnessing function where one exists and zero elsewhere.
+Constant functions give the elementary embedding and $a$ is the
+identity function. The thinning for $\phi(j,b(t))$ gives exactly the
+definable trace. Finally, if $b(t)<m\in M$ eventually, thin for the
+family $b(t)=i$. On this thinning the first $m$ answers stabilize
+together beyond the prefix of length $m$. They must single
+out some $i<m$, since there remain unboundedly many $t$ with
+$b(t)<m$. Thus $b=i$ in $N$.
+\end{proof}
+
+Use the notation $\Q_M,\Q_N$ for the two rational fields.
+Write $H>M$ for an integer in $N$ above $M$. For a value $T$ given
+in $N$ the assertions
+\[
+ T=O_M(H)\ \Longleftrightarrow\
+       (\exists m\in M_{>0})\ |T|\le mH,\qquad
+ T=o_M(H)\ \Longleftrightarrow\
+       (\forall m\in M_{>0})\ m|T|< H
+\]
+will be applied also to absolute values and one-sided errors.
+In particular $T\le U+o_M(H)$ means $(T-U)^+=o_M(H)$.
+Use $O_M(1)$ for bounds by elements of $M$. Every $O_M(1)$ term
+is $o_M(H)$. For lists of $M$-length the sum of errors of the
+second kind is still of that kind, since an internal maximum is
+attained at an index in $M$. The same reasoning applies to
+$O_M(H)$. These assertions need not hold for lists of arbitrary
+length in $N$. If the scale is initially a real height, one may
+replace it by an integer within two by approximating and rounding.
+\begin{lemma}[Induction on program outputs]\label{v:ed:program}
+Fix a tuple $b$ of $N$ parameters. Allow data in $N$ produced by
+programs with code in $M$ on input $b$ and arbitrary parameters
+from $M$. Statements formed from a fixed finite collection of
+arithmetic tests in $N$ on these outputs and on $M$ parameters,
+by Boolean operations and number quantification over $M$, are
+definable in $M$ as predicates of the codes and the $M$ parameters.
+The same holds with arithmetic tests in $M$ and the preceding
+order estimates. In particular a nonempty collection of bad ranks
+so specified has a least member. A nonempty family of bad vectors
+of a common length $d\in M$ of nonnegative integer entries in $M$
+has a lexicographically least member.
+\end{lemma}
+
+\begin{proof}
+Use one computation predicate, for example a register machine with
+a coded finite instruction table and a list of configurations ending
+at the first halt. A transition is a bounded table operation and
+induction proves uniqueness when a value exists. Apply
+Lemma~\ref{v:ed:trace} to each fixed test with the computations and
+their outputs existentially bound in $N$, requiring termination.
+Quantification over $M$ then stays inside the arithmetic of $M$.
+The lexicographic assertion follows by extending a feasible prefix
+at each step by the least entry admitting a completion, using
+induction in $M$ on its length. Programs compose by appending code
+and relabeling instructions. A finite search in $N$ from given data
+thus stays in the family when its tests are computable and termination
+has been shown. A parameter selected in $M$ using a trace may be
+included as a constant. An extra arbitrary $N$ parameter cannot be
+adjoined during a minimality argument. In each use we specify how
+the next data are produced. A new application of the lemma can of
+course begin with any fixed input tuple.
+\end{proof}
+
+\subsection{Finite function fields at a rational evaluation}
+\label{v:ed:field-codes}
+
+Here and below an $M$-field of functions is given in $M$ as a finite
+extension of a rational function field $\Q_M(t_1,\dots,t_d)$,
+where $d$ and the extension degree belong to $M$. The following
+details specify the algebra for these codes.
+\paragraph{Finite algebra.}
+All of this paragraph can be carried out in a model of PA. Arithmetic
+in a rational function field uses pairs of polynomials and cross
+multiplication. Products of nonzero polynomials are nonzero by the
+leading monomial in lexicographic order. For a finite extension use
+a multiplication table on a basis, or quotient by a monic irreducible
+polynomial. Over such a field, existence of a proper factor and
+membership in a finite span are number predicates. If a monic
+polynomial has positive degree, choose a monic positive-degree divisor
+of least degree. It is irreducible. The Euclidean algorithm proves
+that its quotient gives a field. Repeating inside a tower and
+flattening the basis gives splittings of any coded list. One can
+recognize the field condition for a given table by testing the
+unit, associativity, commutativity and invertibility of multiplication
+by every nonzero vector, using number quantification over the base.
+These are fixed formulas even as degrees grow. They suffice for
+choices by induction, without requiring a factorization oracle
+in a program of Lemma~\ref{v:ed:program}.
+As in Lemma~\ref{v:ed:nf}, simultaneous separable splitting,
+interpolation and the integer grid give a primitive generator.
+In characteristic zero a nonconstant polynomial has nonzero
+derivative, and a minimal polynomial has no common factor with
+that derivative.
+
+A rational evaluation of a field with specified generators is
+\emph{generic over $M$} if substitution into $\Q_N$ at the generator
+values preserves all polynomial equalities and inequations coded
+in $M$. The assertion includes the nonvanishing of all denominators
+representing nonzero elements. Evaluation of an $M$-list of
+functions is one table operation in $N$. There is also evaluation
+in number fields of $N$. Extend a given generic evaluation across
+a finite separable extension by choosing any root of the evaluated
+primitive polynomial in a splitting field. The inverse identities
+of nonzero elements in the original field ensure injectivity after
+this substitution. They also ensure that all enumerated distinct
+roots remain distinct. This argument uses identities over the old
+field at the point. It makes no claim of irreducibility of the
+specialized polynomial over $\Q_N$.
+\begin{lemma}[A rational germ]\label{v:ed:germ}
+For every tuple $z$ of $\Q_N$ of length in $M$ there is an
+$M$-field $E$ generated by a tuple $Z$ with generic evaluation
+$Z\mapsto z$. Its transcendence basis can be a subtuple.
+We call this data a rational germ. For any subtuple or $M$-list
+of rational functions defined at $z$ the corresponding field is
+the subfield it generates in the presentation. Adjoining another
+tuple gives a compatible extension. If the entries have heights
+$O_M(H)$ then so does every $M$-list of evaluated rational functions.
+\end{lemma}
+
+\begin{proof}
+The predicate on $M$-coded polynomials $P$ that $P(z)=0$ is
+definable in $M$ by Lemma~\ref{v:ed:trace}. Every subtuple specified
+by an $M$-length index list in $N$ with entries bounded in $M$
+already has its index list in $M$, by the end condition and a
+bound on its code. In $M$ choose a longest subtuple $t$ on which
+no nonzero polynomial vanishes. Every remaining $z_i$ satisfies
+a monic equation over $\Q_M(t)$, by maximality and division by
+the evaluated leading coefficient. Choose all equations in $M$
+using the trace. Monomials below these separate degrees span an
+algebra on evaluation. Use the trace again to choose a maximal
+linearly independent sublist over $\Q_M(t)$, and coefficients for
+the products and unit. Here dependence quantifies over lists of
+rational functions coded in $M$. The resulting table in $M$
+is a field. Indeed every asserted failure of a ring identity or
+every pair of nonzero elements with product zero in $M$ would,
+on evaluation in $N$, violate that identity or independence.
+In a finite-dimensional domain multiplication by a nonzero
+element is surjective by elimination.
+
+For a polynomial $P$ of any degree in $M$, reduction to basis
+coordinates in this table evaluates to $P(z)$. One may check
+this by induction in $M$ on the operations, using the definable
+trace for agreement with the $N$ calculation on every prefix.
+Independence now gives both directions of the equality test.
+This also identifies any table for a subfield by substitution.
+The height bound follows by summing the height rules over the
+coded expression, or directly over the monomials. For a circuit
+with reuse, expansion to a formula still has size in $M$.
+\end{proof}
+\paragraph{Transcendence and differentials.}
+For a finite tuple over any of the presented fields, a maximal
+independent subtuple gives a finite extension by adjoining the
+rest using their algebraic relations. Over the independent
+variables differentiation is formal. On adjoining $\alpha$ with
+monic minimal polynomial $P$ each derivation extends uniquely,
+by prescribing
+\[
+                 D\alpha=-(DP)(\alpha)/P'(\alpha),
+\]
+where $DP$ differentiates coefficients. This prescription kills
+the defining equation, so descends to the quotient. Thus the
+differentials of the chosen parameters are a basis, with no
+relations, as witnessed by the coordinate derivations. Extending
+an independent tuple to such a basis shows that the cardinality
+of any maximal choice is the dimension of the same differential
+space. More explicitly, the latter is generated by the
+differentials of any generating list, with product and sum rules.
+Two choices express each list in the other by the formulas above,
+and applying the respective coordinate derivations shows the
+matrices are inverse. The same calculation for a subfield gives
+injection on differentials after scalar extension, and surjection
+by restriction on tangent spaces. It also proves additivity of
+transcendence degrees, by adjoining relative independent variables
+to a transcendence basis below. Derivations, their commutators
+and exterior products are therefore finite matrices and rational
+operations over these codes.
+
+\subsection{Relations with small coefficients}
+
+Call a rational in $\Q_N$ \emph{small} if its logarithmic height
+is $o_M(H)$, and write $k$ for this field. Write $L$ for the
+field of rationals of height $O_M(H)$. We use these names for
+size tests. In particular a polynomial over $k$ in the following
+argument always has degree and number of variables in $M$,
+with its coefficient table in $N$. Its coefficients have
+simultaneously small heights by the end condition. A list
+$x\in L^n$ of $M$-length is \emph{independent at this scale}
+if no such nonzero polynomial vanishes at $x$. The empty list
+is independent. The distinction between this and genericity over
+$M$ is essential. An element of $\Q_N$ above $M$ can still
+have height $o_M(H)$.
+\begin{lemma}[Choice of the two bases]\label{v:ed:bases}
+For any $M$-length $z$ in $L$ one can select a subtuple $x$
+independent at this scale and a list $c$ of small rationals of
+$M$-length such that in the germ of $(z,c)$ the tuple $z$ is
+algebraic over $c,x$. If $u$ is a transcendence basis selected
+among $c$ over $\Q_M$, then $(u,x)$ is a transcendence basis
+of that germ. Independence at this scale is a test of the type
+in Lemma~\ref{v:ed:program}.
+\end{lemma}
+
+\begin{proof}
+Clear denominators, multiplying an $M$ number of small entries.
+For $D\in M$ define $b_D(x)$ in $N$ as the least $b\le H$ for
+which a nonzero integer polynomial of total degree at most $D$
+and coefficients of absolute value at most $2^b$ vanishes at $x$.
+Take $H+1$ if there is none. This is a bounded search. The relation
+test at degree $D$ is exactly $b_D=o_M(H)$. A least table supplies
+one witness for all the precisions. Consequently, using the trace
+and quantification over $D$ in $M$, choose a longest independent
+subtuple $x$. For every omitted entry $z_i$ choose a witnessing
+degree in $M$ for $(x,z_i)$, then take the corresponding least
+coefficient table in $N$. The degree choices form a list in $M$
+by collection for the trace formula. The coefficients together
+give $c$. The equation in $z_i$ has a nonzero leading coefficient
+after substituting $x$, by independence. This proves algebraicity
+in the germ by Lemma~\ref{v:ed:germ}. All rational functions of
+$u$ with $M$ data and nonzero denominator are small. Any relation
+on $(u,x)$ over $\Q_M$ would thus contradict one of the two
+independences, by expanding first in $x$.
+\end{proof}
+\begin{lemma}[A simultaneous choice by finite search]\label{v:ed:fresh}
+Let $x\in L^n$ be independent at this scale. Given a coded list
+of distinct integers in $N$ of cardinality at least
+$2^{\lfloor\eta H\rfloor}$, with $0<\eta\le1$ rational in $M$
+and all their heights bounded by $WH$ for $W\in M$, one can
+select $t$ in the list such that $(x,t)$ is independent at this
+scale. One program on the given data suffices.
+\end{lemma}
+
+\begin{proof}
+For $1\le j\le H$ let $l_j=(j+1)^{n+1}$,
+\[
+       a_j=\min\left(b_j(x)-1,
+                      \left\lfloor\frac{\eta H}{8l_j}\right\rfloor
+                \right).
+\]
+At level $j$ forbid zeros of nonzero integer polynomials on $(x,T)$
+of degree at most $j$ and maximum coefficient at most $2^{a_j}$,
+taking the test empty for $a_j<0$. Compute, for each candidate,
+the longest initial segment of levels passed, up to $H$, and choose
+a candidate maximizing this length. All loops are bounded by
+explicit number operations or the input list.
+
+For every $J\ge1$ in $M$ and $1\le j\le J$, the integer $a_j$
+is at least $H/m$ for some $m\in M_{>0}$, since $b_j$ is not
+$o_M(H)$. A tested polynomial is nonzero after substituting $x$,
+by inspecting its coefficients in $T$. There are at most
+$2^{(a_j+2)l_j}$ tests at level $j$, each excluding at most $j$
+candidates. Their total through $J$ is at most
+$J^2 2^{\eta H/8+2l_J}<2^{\lfloor\eta H\rfloor}$.
+Here $J,l_J$ and $\eta^{-1}$ are bounded in $M$, whereas $H>M$.
+The selected prefix thus includes every level in $M$. Every
+possible small-coefficient relation would be tested at its degree
+or at level one. This proves the claim.
+\end{proof}

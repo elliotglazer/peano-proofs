@@ -1,0 +1,71 @@
+# Even-field factors in an escape over the Sylow subgroup
+
+Use [StrongLine](StrongLine.md), and now assume \(r_3(X)\le3\), as holds when \(e_3(G)\le3\). Let \(N=\prod_{i=1}^m N_i\) be the socle of \(Y_*=X/C\). We use (2) of [VisibleKernel](VisibleKernel.md) on the actual space \(V=\Omega_1 Z(R)\), with \(R=O_2(X)\). Thus we have commuting perfect central lifts \(L_i\) of the \(N_i\) in the image of \(X\) on \(V\). Their central kernels are odd. There is an elementary abelian \(B\le W=T/R\) of rank \(j>0\) with
+\[
+                         d_V(B)\le j .                               \tag{1}
+\]
+This follows from [StrongSolvable (3)](StrongSolvable.md). We do not assume \(j\ge3\), a solvable point stabilizer or a priori control of an outer projection of \(B\).
+
+**Result.** The simple factors cannot be any of the even-field Lie indices of [v2 §23](https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/releases/cfsg-v2.0.0/cfsg.tex#L4103-L4522), with the order-168 row left to the odd projective-line calculation. The binary projective-line case, including \(A_5\), is [StrongLine](StrongLine.md).
+
+## 1. The overgroup test
+
+Write \(S_i=W\cap N_i\), a Sylow 2-subgroup, and let \(W(i)\) stabilize \(N_i\) in \(W\). Two proper \(W(i)\)-stable subgroups of \(N_i\) containing \(S_i\) cannot generate \(N_i\). In fact transport either subgroup to the other factors using \(W\), well defined by stability. Its product with those transports is normalized by \(W\) and contains \(W\cap N\), so adjoining \(W\) gives a proper subgroup of \(Y_*\). Both such subgroups would lie in the unique maximal over \(W\), contradicting \(Y_*=NW\).
+
+The actual pairs of generating overgroups of [EvenActors §§4–5](EvenActors.md) apply. For the higher-dimensional classical groups these are the invariant point and plane stabilizers or the paired flag stabilizers as specified there. The exceptional pairs use characteristic subgroups of the Sylow, unequal flag stabilizers, or invariant parts of the folded diagram. These calculations require neither odd ranks nor a module test. We are left with the Suzuki groups, the projective linear and unitary three-spaces and the symplectic four-space, besides the projective lines.
+
+We record two lift facts. A 2-element projecting to \(N_i\) in the action image belongs to \(L_i\), since each projective 2-element has a unique lift of 2-power order over the odd central kernel. A member acting trivially by conjugation on \(N_i\) centralizes \(L_i\), since the residual change is a homomorphism from a perfect group into its centre. Accordingly the \(W(i)\)-action lifts the indicated automorphisms uniquely. In particular a fixed space for a 2-group centralizing \(L_i\) still affords an \(L_i\)-action with kernel in its centre. This follows by the fixed-space filtration of StrongLine §1, applied to the perfect group \(L_i\). A proper normal subgroup of \(L_i\) is central, since otherwise it would surject onto \(N_i\) with abelian quotient.
+
+## 2. Suzuki groups
+
+Let \(q=2^f,\ f\ge3\) odd. Odd Sylows are cyclic, the outer group is odd, and the inner elementary 2-rank is \(f\) by [B6 Special §§2–4](../../B6/Special.md). Hence the visible odd kernel is trivial by VisibleKernel §3. Each nonidentity involution in one factor inverts a cyclic subgroup of prime order \(r\) with \(\operatorname{ord}_r(2)=4f\). One proof uses the defining four-space, the reciprocal characteristic polynomial determined by its trace, and the product of a central root involution with the reversing matrix in [ExcessRows §2](../three/ExcessRows.md). An interchange inverts a subgroup of order \(r\) inside the exchanged pair by taking \(y^{-1}y^b\) for \(y\) of order \(r\) in the first coordinate.
+
+Use the orbit induction of StrongLine §1. On a transitive \(B\)-orbit of \(t=2^a\) factors, pass to the fixed space of the kernel on those factors. The induced elementary automorphism group has permutation rank \(a\), and its permutation kernel embeds into one inner factor. If that kernel is nontrivial, a nonidentity member acts by a nontrivial involution in every coordinate, inverting \(t\) independent groups of order \(r\). This costs \(2ft>f+a\) dimensions by the independent-weight argument. Otherwise a nonidentity permutation interchanges \(t/2\) pairs simultaneously, costing \(tf>a\) dimensions. Trivial action on a singleton costs zero. The fixed codimensions add successively on passing to the kernels, so (1) is impossible for any \(m\).
+
+## 3. The three- and four-dimensional inputs
+
+Write \(q=2^f,\ f\ge2\). Each of \(\mathrm{PSL}_3(q),\mathrm{PSU}_3(q)\) contains a copy of \(\mathrm{SL}_2(q)\), from a two-space and a complementary line. This is the hyperbolic pair with entries in the ground field in the unitary case. Thus \(m\le2\) by [VisibleKernel §4](VisibleKernel.md), since each factor has an inverted three. In \(\mathrm{Sp}_4(q)\) two commuting copies on orthogonal planes yield two independent inverted threes with independent inverters in every factor. The same argument gives \(2m\le3\), so \(m=1\). These tests use \(r_3(X)\) on the original group, never on an arbitrary quotient.
+
+The following particular calculations in the earlier papers suffice.
+
+* In dimension three, [B6 EvenThree §§1–4](../../B6/EvenThree.md) identifies each \(L_i\) as a quotient of the corresponding special group by the odd central extension calculation. In the linear row \(W(i)\) must contain a graph component, since otherwise the two flag stabilizers supply the test of §1. On the binary module restricted to \(L_i\), the multiset of absolute constituents is thus invariant under duality. Field powers preserve the binary multiset and the remaining linear changes preserve the tensor descriptions. This argument works in one factor at a time. By [ThreeModules §§1–4](../../B6/ThreeModules.md) every inner involution then has displacement at least \(2f\), also in the unitary case where no graph assumption is required.
+* In the linear row the elementary 2-rank in the automorphism group is at most \(2f\) and equality requires one of the two full inner elementary groups in the upper Sylow. For an elementary subgroup projecting outside the inner group the bound is \(f+1\) or \(f/2+2\le f+1\), by EvenThree §3. The outer elementary rank is at most two. In the unitary row the corresponding bounds are \(f+1\) and one.
+* In dimension four [B6 EvenFour §§1–4](../../B6/EvenFour.md) removes the odd central kernel and gives the two full elementary subgroups of rank \(3f\), interchanged by an automorphism forced in \(W\) by §1. It proves inner displacement at least \(3f\) on the actual binary module, using the interchange and the two families of tensor slots. The outer 2-group is cyclic, with outside involutions moving a member of the upper Sylow.
+
+For one factor the exclusion in [EvenThree §§3–4](../../B6/EvenThree.md) and [EvenFour §4](../../B6/EvenFour.md) now applies in full. In particular the groups of rank \(2f\) or \(3f\) are exchanged with a different such subgroup sharing a central involution. Equality in (1) would force every nonidentity element of both elementary groups to have the same fixed space, by the displacement bound and the common involution. Their displacements would land in that space by squaring, forcing commutation. The smaller outside cases are treated there by commutators with the upper Sylow, including two outside directions at \(q=4\).
+
+## 4. Two factors in dimension three
+
+We supply the details since there is no normal subgroup of the point stabilizer available to constrain \(B\). A 2-element acting by nonidentity inner elements in both factors has displacement at least \(4f\). Indeed it is the product of its two 2-power lifts by §1. On the simple tensor factors of the absolute composition series for \(L_1\times L_2\), use the two underlying lists of simple modules, counting a pair of tensor factors once each and retaining repetitions across the series. Both lists contain a nontrivial type by perfectness and faithfulness. Each list has the required Frobenius and, in the linear case, duality invariance by the argument in §3. Thus the same orbit calculation of ThreeModules costs at least \(2f\) in each list, since taking an involutory power cannot increase the rank of displacement.
+
+The tensor rank is at least the sum of the two individual ranks, including for different orders of the two elements. On Jordan blocks of lengths \(c,d\), the fixed dimension of their tensor product is \(\min(c,d)\). Indeed the fixed vectors correspond to maps from the dual of the first block to the second intertwining the cyclic actions. The dual is again a single block of that length, and the possible images of a cyclic generator form the kernel of the \(c\)-th power of the second displacement. Thus the cost is \(cd-\min(c,d)\ge(c-1)+(d-1)\). Summing over block pairs gives the assertion. The elementary tensor decomposition and the passage from composition layers to the whole module are as in [InactiveEven §3](InactiveEven.md).
+
+If \(B\) interchanges factors, then \(j\le 1+2f\) since the index-two subgroup preserving them embeds into either projection. Any nontrivial member of \(B\cap N\) is active on both sides and already costs \(4f\). In its absence the preserving subgroup embeds into a single outer group, so \(j\le3\). For an interchange \(b\) and a nonidentity inner involution \(u\) on one side, \(bb^u\) acts by inner involutions on both sides. Thus \(d_V(b)\ge2f>3\), again impossible.
+
+Now \(B\) preserves the factors. Put \(I=B\cap N\).
+
+### Both inner components
+
+If some member of \(I\) is active on both sides, (1) forces \(j=4f\), the linear row, with \(B\) the full product of the two rank-\(2f\) inner elementary groups. Conjugate \(B\) by a member of \(W(1)\) interchanging the two large elementary groups on the first side. The resulting two products share a simultaneous nonidentity central involution since both contain the centres of both upper Sylows. By the \(4f\) bound they have the same fixed space, also the fixed space of every member active on both sides. Choose such members with noncommuting first components and identical nonidentity central second component, one in each product. They must commute since their displacements land in their common kernel, a contradiction.
+
+### One inner component
+
+Suppose \(I\ne1\) has support only in the first factor, the only remaining possibility with \(I\ne1\) up to order. Let \(h\) be the rank of the projection of \(B\) to the second outer group. The kernel of this projection embeds in the first automorphism group, since a pure inner element on the second side is forbidden. Thus \(j\le h+2f\) in the linear case and \(j\le h+f+1\) in the unitary case.
+
+The space \(C_V(I)\) has codimension at least \(2f\) and still carries a noncentral action of \(L_2\) by §1. On this space \(B\) costs at least \(h\) more dimensions. For \(h=1\) a nontrivial outer action cannot centralize the image of \(L_2\) there. For \(h=2\), a graph component occurs in the second linear factor on this same invariant space. The inner displacement bound \(2f\) therefore holds on it. A member with graph component moves some upper unitriangular element, giving an inner 2-element as commutator. This element belongs to \(L_2\) since the chosen member normalizes \(L_2\). As a product of two conjugates of the given involution it gives cost at least \(f\ge2\).
+
+We get \(d_V(B)\ge2f+h\), ruling out the unitary row. In the linear case equality forces the kernel of the second outer projection to have full rank \(2f\) on the first coordinate, hence to act there by the full inner elementary group. The kernel is then \(I\), since its second component is inner also. But such a subgroup on one coordinate costs strictly more than \(2f\) by the interchange and common fixed-space argument of §3 on that coordinate. This is impossible.
+
+### No inner component
+
+Here \(I=1\), so \(j\le4\), and \(j\le2\) in the unitary case. If a member \(b\) is active on both sides then
+\[
+                             d_V(b)\ge2f .                           \tag{2}
+\]
+On either side choose an element \(u_i\in L_i\) with \(bb^{u_i}\) a nonidentity lifted inner 2-element. For an outer action choose a member of the inner upper Sylow moved by the graph or field operation, as in EvenThree. The lifts in that Sylow are unique by the odd central kernel. For an inner action use conjugacy to the central root involution, then a torus scaling changing its nonzero parameter. The commutator is the product of two commuting root involutions, again a nonidentity 2-element, since the automorphism lifting the inner action is the corresponding inner automorphism on \(L_i\). Taking \(u=u_1u_2\) gives \(d_V(bb^u)\ge4f\) by the tensor argument, proving (2).
+
+If there is no such member, \(B\) is supported on one side. The rank is at most two, and an active member costs at least \(f\) by the single-factor commutator argument. The only equality left is \(f=2,\ j=2\), in the linear row with full field and graph projections. It is excluded by the last argument of EvenThree §3 on that factor.
+
+If (2) holds, only \(f=2,\ j=4\) in the linear row remains. The embedding into the two outer groups must be onto their elementary product. In the Sylow coordinates of EvenThree §3 choose \(c,b\in B\) inducing respectively pure graph and pure field in both outer groups. The graph actions centralize the two Sylow centres, while the field actions move a nonidentity element on each centre. Inner upper unitriangular adjustments have no effect on these centres. Choose the product \(z\) of two such moved elements in the lifted Sylows. Then \(z\) centralizes \(c\) and \(bb^z\) acts by nonidentity inner involutions on both sides, so has cost at least eight. But \(C_V(B)\) and \(C_V(B^z)\) have codimension at most four, with their intersection contained in \(C_V(bb^z)\). Thus they sum to \(V\). Both are fixed by \(c\), contrary to faithfulness.
+
+This covers the full range of \(j\) in (1). In particular a simultaneous outer action on two factors was never replaced by a pair of separately present outer automorphisms. The centre comparison at four uses actual elements of \(B\), whose specified outer components are available precisely because the rank attains four.

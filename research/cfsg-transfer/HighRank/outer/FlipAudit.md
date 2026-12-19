@@ -1,0 +1,23 @@
+# Review of the even-flip action argument
+
+I checked [FlipModules](../lifting/FlipModules.md), SHA-256
+$\mathtt{86C9A2DAF868A02869871FC9CC25EEE79E3C0B7C567C5CF71D3879342BE7E416}$.
+The requested scope was §§2–6. The calculations below use the odd-core, perfect-lift, label and fixed-section hypotheses of §1, including the stipulated commutator kernel in each nonsplit flip group. I found no open implication in these sections.
+
+## Component permutations and the central kernel
+
+In §2 the normal 2-group $C_P(t)$ cannot interchange labels. In the quotient a commutator between a member of the first label and the interchange has prescribed first simple coordinate and some second coordinate. All such commutators belong to one normal 2-group. Taking one more commutator with the first label would give that perfect label in the 2-group. The same argument for $C_{E(X)}(t)$ in §3 would place the whole label in the image of this latter group. This would force its upper lift to stabilize every component since $J$ does. Thus these normalizers hold at exactly the steps claimed. The central-displacement argument in (2) uses injection of the actual 2-group through the odd kernel, so no odd error remains.
+
+For a moved orbit in §3 the elements $x^2$ and $x^{-1}x^t$ are central in the chosen component and fixed by $D$. This gives the square and fixed status of $w$ before projection. A displacement of its support off itself has four nonidentity involution coordinates. Another such displacement on those four coordinates would contradict oddness of $J$ if the first commutator were central modulo $J$. Both averaging arguments are strict at $k=40$. This proves that $Y$ reaches the whole flip preimage via the stated normal-subgroup and commutator-kernel condition.
+
+## Sparse vectors
+
+The image of $Y\cap J$ in $Y_L$ is normal odd. Thus $\bar Y$ surjects onto $Q_L$ and the Frattini linear functionals come from $B_h$. A nonconstant binary vector always admits the single occupied/unoccupied replacement, even at weights two or $h-2$. Its random displacement has probability $2a(h-a)/(h(h-1))$ of distinguishing the two tested values. Each of those two values has the same distribution, so the factor two in (4) is necessary and sufficient. Since simultaneous conjugation of the component images transports all the maps, the four-coordinate support gives the asserted upper bound for each fixed functional. It follows that $k\le8h$ and each dual representative has size at most eight. Two such representatives have sum of weight at most sixteen, strictly smaller than $h-8$, so there is no complementation ambiguity. A uniform vector in this subspace sees each occupied coordinate with probability one half. The union bound of sixteen is therefore valid and $\binom{40}{2}>8\cdot40$. Its stabilizer in $A_h$ has the full subset index by transitivity. The evaluation-line conclusion gives a cyclic $Q_L$, which kills the entire extra commutator kernel and hence has order two. In particular a lift of the constant vector genuinely acts on every member of the orbit.
+
+## Fixed orbits and cancellation
+
+The index-two restrictions in §5 cannot remove any terminal derived factor. An output among the products of spare alternating groups and $R_a$ has trivial odd core, even when its center contains a binary constant. Its preimage therefore kills $D\cap J$ in this action. The commutator comparison with a fixed component or a paired diagonal supplies its entire perfect image inside that orbit, prohibiting a second use of the label. An image onto $R_h$ kills the extra commutator kernel since it maps the lifted flips into abelian flips. The induced automorphism fixes the constant vector.
+
+In §6 two inverse image actions must have equal support because the stipulated product lifts to the central element in a simultaneous Sylow subgroup. The merged case of two moved supports contradicts the semiregular centralizer bound. Even $8n_1\le24n_2<n_2!/2$ holds at $n_2=40$. A singleton and a moved support differ in size, while two singleton actions on the same component would both supply its unique pair permutation factor. Thus every remaining case gives the asserted trivial component actions of all 2-elements over the flips.
+
+I also read §§7–8. In §7 the odd image in a fixed alternating centralizer lies inside the image of the actual fixed group by the 2-index test. In §8 subnormality first in $C$ and then in $C_{E(X)}(t)$ permits using the terminal derived subgroup on the simple coordinate without assuming normality of every separate spare label. These steps agree with the component and fixed-group lemmas used earlier. The size hypothesis of §1 and the realizations producing (1) in actual groups are separate inputs to this review.

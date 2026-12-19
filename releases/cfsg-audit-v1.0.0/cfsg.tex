@@ -1,0 +1,3357 @@
+\documentclass[11pt,letterpaper,oneside]{article}
+\usepackage[letterpaper,textwidth=6.28in,textheight=8.94in,headheight=20pt,headsep=16pt,footskip=28pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx,enumitem}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{deep}{HTML}{183654}
+\definecolor{accent}{HTML}{00655F}
+\definecolor{soft}{HTML}{4B6175}
+\usepackage[unicode,colorlinks,linkcolor=deep,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{bookmarksdepth=2,pdftitle={Finite descriptions in the classification of finite simple groups},pdfauthor={Peano Proofs}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{soft}Finite simple groups and weak induction}
+\fancyhead[R]{\small\color{soft}Peano Proofs}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\parindent}{1.4em}
+\setcounter{tocdepth}{1}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\linespread{1.035}
+\setlength{\parskip}{0.1em plus 0.07em minus 0.03em}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\IS}{\mathsf{I}\Sigma_1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\DeclareMathOperator{\lk}{ker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\core}{core}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\record}[2]{\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.41.0/research/cfsg-isigma1/#1}{#2}}
+\newcommand{\source}[2]{\href{https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/#1.lean}{#2}}
+\newcommand{\catalogue}[2]{\href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/GroupTheory/SpecificGroups/CFSG/#1.lean}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\begingroup
+\centering
+{\large\color{accent}Peano Proofs \quad / \quad Finite group theory\par}
+\vspace{1.45em}
+{\LARGE\bfseries\color{deep} Finite descriptions in the classification\\[4pt]
+of finite simple groups\par}
+\vspace{0.9em}
+{\normalsize A partial audit for $\IS$ \qquad 18 December 2026\par}
+\endgroup
+\begin{abstract}
+\normalsize
+We ask which parts of a proof of the classification can be carried out
+with induction restricted to existential arithmetic formulas.
+For general Zariski closed sets in variable matrix size, even a particular
+primitive recursive descending chain defeats uniform stabilization in
+$\IS$. For explicit constructible subgroups we prove stabilization
+uniformly. We bound the number of strict drops for a specific chain
+of conjugator sets by the dimension of the strictly upper triangular
+matrices. We give finite algorithms for word equations over the integers,
+for certain positive-characteristic isogenies and for testing the Lie
+indices in a specified catalogue. We also bound a critical distance in a
+potentially infinite amalgam. The last induction on group order works
+even with existential certificates of unbounded length. Its branch
+hypotheses remain separate. This paper gives no proof of the full
+classification in $\IS$ and no lower bound on the strength of the
+classification itself.
+\end{abstract}
+\begingroup
+\small
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}
+\makeatother
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{The question and the finite language}\label{cf:intro}
+
+The \source{Statement}{exhaustiveness statement} in the Axiom
+development \cite{Axiom} asks for an isomorphism from every finite
+simple group to some member of a specified list \cite{Tau}. It does
+not also ask for simplicity of every entry or uniqueness of the index.
+Even for exhaustiveness, a finite input table and a finite answer do
+not bound the induction used in a proof.
+
+Consider the \source{LieType/AlgebraicGroups/SeminaireExp3Basic}{Noetherian-space
+instance}, uniform in matrix size. A proof of existence of a
+\source{LieType/AlgebraicGroups/FrobeniusFixedPrimeOrder}{fixed point of
+prime order} uses descending closed sets, including sets of conjugators
+which need not be subgroups. In the
+\source{LieType/AlgebraicGroups/E7RationalFourFixedPrime}{application
+in type $E_7$} the matrix size is 133. Keeping that size fixed changes
+the induction problem. In a different direction, the
+\source{Quasithin/MS93/Amalgam}{critical distance} in pushing-up analysis
+involves a tree whose vertex set can be infinite even for finite vertex
+groups.
+
+A proof in $\IS$ here means a paper argument on number codes with
+an explicit account of the induction. For a geometric object the
+arithmetic assertion concerns its indicated presentation.
+References to the formal development specify definitions and
+applications. The \record{CHECKS.md}{verification inventory} links
+the longer arguments and finite data used here. No efficiency
+assertion is intended.
+
+\subsection{Rules for coding}\label{cf:coding}
+Use fixed primitive recursive functions, obtained by composition and
+primitive recursion from zero, successor and projections. Encode a list
+by binary entries, each prefixed by its length in unary followed by a
+zero, with a leading one for the whole list. Parsing, concatenation
+and checking a finite computation are bounded calculations. Integers,
+rationals, polynomials by coefficient and exponent lists, matrices and
+finite tables are number data. Use division with remainder by testing
+candidates up to the dividend. Rational operations use integer
+numerators and positive denominators. Compute ranks by pivoting,
+retaining the operations and inverses. Verification on a supplied
+column is induction on this history.
+
+For each fixed primitive recursion, $\Sigma_1$ induction proves
+existence of a trace on an initial segment, including the traces for
+earlier subroutines. Determinism gives uniqueness by comparing two
+traces. Hence a fixed primitive recursive predicate and its negation
+have existential definitions. There is no assumption of a primitive
+recursive universal evaluator for this class. Universal invariants
+with primitive recursive matrices admit induction too. If one fails
+at $n$, work backwards by existential induction on $i\le n$ with a
+failure witness at $n-i$.
+
+If an existential property has a true index $n$ but no least one,
+existential induction gives a true index at most $n-i$ at step
+$i\le n$, impossible at the last step. In particular a nonempty
+family of codes with an existential test and numerical score at most
+$B$ has a largest attained score. Minimize $B$ minus the score.
+This need not bound the size of a code attaining it.
+
+\subsection{Field convention and projections}\label{cf:towers}
+Throughout the positive-characteristic arguments $k$ denotes
+$\overline{\F}_p$. Every finite list is in a common finite extension.
+Enlarge a field table by a root of a nonconstant polynomial by taking
+a monic divisor of minimum positive degree and quotienting by it.
+Search the finitely many coefficient lists through the input degree.
+Division proves the field laws using the Euclidean algorithm, and the
+power basis preserves old labels. At most the polynomial degree many
+adjunctions split a polynomial. These procedures compare choices of
+extensions by adjoining roots of their successive defining polynomials.
+Retain chosen embeddings on all previously shared data. For a single
+field of codes one may start with $\F_p$ and at stage $s$ take the
+list of all nonconstant polynomials through degree $s+1$ over the
+current table. Adjoin a root of each. Also adjoin a root of
+$T^q-T-1$ for the current size $q$ before this last enlargement.
+It has no old root since every nonzero element permutes the nonzero
+elements by multiplication, giving $a^{q-1}=1$ by taking products.
+Number a power-basis tuple by its base-$q$ digits with the constant
+term first. Growth and preservation ensure that every desired finite
+list occurs by a stage bounded by its length and largest label. Thus
+the operations are primitive recursive and the algebraic-closure
+property here has a witness procedure.
+
+We repeatedly use the grid test. A nonzero polynomial of degree at most
+$D$ in each variable has a nonzero value on any grid of $D+1$ distinct
+entries per axis. Keep a nonzero coefficient in the remaining variables
+nonzero at each step, using the univariate root bound from division.
+The test applies to a product of a finite list of nonzero polynomials.
+
+\begin{lemma}[Projection]\label{cf:projection}
+For a finite Boolean combination of polynomial equations on $k^r$,
+nonemptiness, projection to a coordinate sublist, and production of
+a point of a nonempty fibre over a specified base point are primitive
+recursive. A witness may enlarge the coefficient field.
+\end{lemma}
+\begin{proof}
+Write a disjunction of conjunctions, combining the inequations of
+each into $B\ne0$. To eliminate a variable $T$, branch on leading
+coefficients, retaining the corresponding conditions on the remaining
+variables. If all equations vanish identically in $T$, test that $B$
+is not the zero polynomial. Otherwise take the monic gcd $P$ of the
+nonzero equations. Require $d=\deg P>0$ and
+\[
+                 \deg\gcd(P,B^d)<d.
+\]
+All multiplicities at the forbidden roots have been removed from
+$P/\gcd(P,B^d)$, so every root of this quotient works. The cases of
+the division algorithm are polynomial tests after clearing nonzero
+denominators. Each division uses at most one more cancellation than
+the dividend degree and each gcd decreases degree. Formal addition
+or multiplication of rational expressions of degree at most $b$
+gives numerator and denominator degrees at most $2b$.
+Keep all branches up to these finite limits. Iterate the one-variable
+procedure on lists of formulas for the input number of eliminations.
+Given a witness, following its evaluations proves the forward tests.
+For a passing test go backwards, adjoining a root or using the grid.
+Both inductions are on lists of finite data.
+\end{proof}
+
+\section{Descending closed sets}\label{cf:chains}
+
+\begin{theorem}\label{cf:obstruction}
+There is a fixed primitive recursive family of descending sequences
+of closed subsets of $\GL_{n+3}(k)$ for $k=\overline{\F}_2$ for
+which $\IS$ does not prove, uniformly in $n$, existence of even one
+equal consecutive pair. The sets can be finite unions of linear
+subgroups in one additive matrix group, all containing the identity.
+For each fixed standard number of coordinates $\IS$
+proves eventual stabilization for each primitive recursive descending
+sequence given by finite polynomial systems, uniformly in its other
+parameters.
+\end{theorem}
+
+\begin{proof}
+We give the external proof of nonprovability separately from the
+finite calculation which would force the contradiction. Put
+\[
+ F_0(x)=x+1,\qquad F_{i+1}(x)=F_i^{\,x+1}(x)
+\]
+with the superscript denoting iteration. In ordinary mathematics
+every primitive recursive function is bounded by $F_i(M)$ for some
+fixed $i$, where $M$ is the maximum of 2 and its inputs. Indeed
+each $F_i$ is increasing and exceeds its argument, and the next
+level strictly dominates it for $M\ge2$. Initial functions satisfy
+the bound at level zero. Taking a common level for constituent
+functions, composition costs at most two iterates. A recursion
+costs one iterate for the initial value and at most $M$ further
+iterates, since the new inputs never exceed the preceding majorant.
+This proves the bound by structural induction. The diagonal
+$F_n(n)$ is consequently not primitive recursive.
+
+Start with $x=n$ and $a=(a_n,\ldots,a_0)=(1,0,\ldots,0)$.
+At a nonzero state take the least subscript $i$ with $a_i>0$.
+Subtract one there. If $i=0$, increase $x$ by one. Otherwise
+set $a_{i-1}=x+1$, previously zero. Freeze at the zero vector.
+At time $t$ the entries are bounded by $n+t+1$ and the state is
+primitive recursive in $(n,t)$. Lexicographic order, read from the
+left, strictly decreases before halting. For each standard $n$ the
+process terminates by ordinary finite lexicographic descent. Its
+output is $F_n(n)$ since
+\[
+ F_n^{a_n}\bigl(F_{n-1}^{a_{n-1}}(\cdots F_0^{a_0}(x)\cdots)\bigr)
+\]
+is invariant, with the evident single-level interpretation for $n=0$.
+
+Use $d=n+1$ and denote the entries from the left by $a[1],\ldots,a[d]$.
+In $\GL_{d+2}$ take matrices differing from the identity only in the
+last $d+1$ entries of the first row, denoted by $(y_1,\ldots,y_d,z)$.
+Multiplication there is addition. Choose distinct $c_h\in k$ by their
+field codes. Put $X(a)$ equal to the origin together with the union,
+over $1\le j\le d$ and $0\le h<a[j]$, of the slices
+\[
+       y_i=c_{a[i]}z\quad(i<j),\qquad y_j=c_hz .
+\]
+These are linear subgroups in the indicated additive coordinates.
+Finite unions have finite equations by taking products of one
+equation from each system.
+
+If $b<a$ lexicographically, a slice for $b$ is contained in a slice
+for $a$. Use the earlier of its specified decrease and the first
+difference of $b,a$, also covering a tie. This argument works at
+$z=0$. At $z=1$ the tuple $y_i=c_{b[i]}$ belongs to $X(a)$ and
+misses $X(b)$. Thus $X(b)\subsetneq X(a)$. All these comparisons
+are bounded checks on indices and entries at a supplied tuple.
+Only this part of the argument, including the state update, must
+be verified in $\IS$ to deduce from an equal consecutive pair that
+the state has halted.
+
+The consequence would be $\forall n\,\exists t\ (a(n,t)=0)$ with
+a primitive recursive matrix. Parsons' theorem in
+\cite[Theorem 1.1]{Ferreira} conserves this consequence over the
+first-order universal presentation of primitive recursive arithmetic.
+Apply \cite[Theorem 2.1(1)]{Ferreira} with $n$ free. It supplies a
+finite list of terms, each primitive recursive, one of which
+succeeds for each $n$. Testing in order gives a primitive recursive
+halting time. Reading $x$ then contradicts the diagonal calculation.
+
+For the second assertion fix the number $r$ of affine coordinates.
+Invertible matrices may be treated on the open where the determinant
+is nonzero by clearing denominators. A finite record of strict drops
+contains increasing times $t_i$, points $x_i\in X_{t_i}\setminus
+X_{t_i+1}$ and equations $f_i$ at time $t_i+1$ nonzero at $x_i$.
+Take a degree-lexicographic order. Cancel the leading monomial of
+$f_i$ by earlier retained polynomials as long as it is divisible by
+one of their leaders. Degree never increases, and there are at most
+$(1+\deg f_i)^r$ possible leading positions. Earlier polynomials
+vanish at $x_i$ by the descending hypothesis and their construction.
+The retained result is nonzero at $x_i$. Its leading exponent
+$\alpha_i$ is therefore not componentwise above any earlier retained
+exponent.
+
+Cover all still possible exponents by regions with each coordinate
+fixed or free, starting with one all-free region. For a new $\alpha$
+take one covering region containing it and replace that region by all
+those obtained by fixing one previously free coordinate $j$ to a
+value less than $\alpha_j$. The future exponents in that region are
+covered. Overlap causes no problem. The vector counting regions
+with $r,r-1,\ldots,0$ free coordinates decreases lexicographically.
+Attainability by a finite record is existential. Choose its least
+vector by $r+1$ successive minimizations, a fixed number. The empty
+record starts the process. No later strict drop can extend a record
+giving this vector. After the last recorded drop, or from time zero
+for an empty record, consecutive sets agree. Induction on time for
+each given point gives stabilization.
+\end{proof}
+
+These conclusions do not bound the last time of change even in
+dimension one. A primitive recursive sequence can stay equal to the
+whole line until a given machine first halts and then become empty.
+A uniform computable bound on the last possible change would decide
+halting by a bounded simulation. This is impossible by the diagonal
+program which halts on its own code just when the proposed decider
+predicts divergence.
+
+\section{A uniform replacement for subgroups}\label{cf:subgroups}
+
+A constructible set is given by a finite Boolean combination of
+polynomial equations. In the following argument all inclusions,
+disjointness tests and multiplicity tests on a finite list are
+decidable by Lemma~\ref{cf:projection}. A constructible map means one
+whose graph has such a description.
+
+\begin{theorem}\label{cf:groupdcc}
+For any fixed primitive recursive family of descending sequences of
+constructible subgroups of $\GL_m(k)$, $\IS$ proves stabilization,
+uniformly in $m$ and the other input parameters. There is a primitive
+recursive bound on the first equal adjacent pair.
+\end{theorem}
+\begin{proof}
+For a set $S$ in $r$ coordinates, let $F S$ be its projection
+deleting one coordinate and $I S$ the base values at which the
+one-dimensional fibre is infinite. An infinite constructible subset
+of a line is cofinite. The test for $I$ is that some conjunction
+has all equations identically zero in that variable and a nonzero
+product of inequations. A finite fibre has at most $M(S)$ elements,
+where $M(S)$ is the sum over disjuncts of the largest equation degree
+in that variable, using zero for a missing equation. Both operators
+preserve finite unions.
+
+For fixed coordinate order, define $\delta(S)$ as the largest
+number of $I$ steps in a sequence of $F,I$ projections ending true
+in zero variables. Give the empty set dimension $-\infty$. Finite
+unions take the maximum. The order is immaterial. To swap two
+successive eliminations, work on a plane fibre. Two $F$ steps test
+nonemptiness. The union of the two tests with a single $I$ checks
+infinitude, since either infinitely many fibres are nonempty or
+some fibre is infinite. Two $I$ steps test for a nonempty principal
+open in the plane. Indeed either a disjunct gives such an open or
+the whole set lies in the zero set of a nonzero polynomial, by
+multiplying a nonzero equation from each viable disjunct. In the
+second case there are at most finitely many infinite vertical or
+horizontal fibres. In the first case cofinitely many fibres are
+cofinite, by the same coefficient test. Since subsequent operations
+preserve unions, swaps preserve the maximum. In particular dimension
+is preserved by a constructible bijection. Project its graph in both
+orders, using the fact that a singleton fibre adds no $I$.
+
+Compute a second integer $D(S)$ from the projection tree. Give the
+empty set value zero and a nonempty set in zero variables value one.
+In positive dimension of the ambient space put
+\begin{equation}\label{cf:mult}
+                   D(S)=M(S)D(F S)+D(I S).
+\end{equation}
+The tree can be expanded a level at a time for $r$ levels, and evaluated
+from the leaves. For any finite list of full-dimensional constructible
+subsets of $S$ with multiplicity at most $e$, the list length is at
+most $eD(S)$. Here full-dimensional means nonempty of dimension
+$\delta(S)$. The zero-variable case is immediate.
+
+Let $d=\delta(S)$ for nonempty $S$. The sets $A$ on the list for
+which $I A$ is nonempty of dimension $d-1$ project under $I$ to
+full-dimensional subsets of $I S$. Their multiplicity is at most
+$e$, since $e+1$ cofinite sets on a line meet. For each other $A$,
+$F A$ has dimension $d$ and so does $F A\setminus I S$, since
+$\delta(I S)<d$. The latter subsets of $F S$ have multiplicity at
+most $e M(S)$, by counting in a finite fibre of $S$. This proves
+the assertion by induction using \eqref{cf:mult}. The universal
+statement about all finite lists and all $e$ is $\Pi_1$.
+
+Suppose $G_s\supseteq G_{s+1}\supseteq\cdots$. A proper inclusion
+without loss of dimension leaves in the difference a full-dimensional
+coset of the smaller group, by translation invariance. Until the
+dimension falls there are at most $D(G_s)$ such drops because the
+differences are disjoint. Starting at 0, iterate
+\[
+                  s\longmapsto s+1+D(G_s)
+\]
+$m^2+1$ times. In the absence of an equal consecutive pair each
+interval would cost at least one dimension, impossible for groups
+containing the identity. For eventual stabilization choose a time of
+least attained dimension and then a longest finite record of later
+proper drops, using the same bound there. The searches are existential.
+A further drop would extend that record.
+\end{proof}
+
+\subsection{Components and products}
+Call a nonempty set irreducible if two entry polynomials each nonzero
+somewhere on it are simultaneously nonzero somewhere. This is a
+$\Pi_1$ condition on finite descriptions by Lemma~\ref{cf:projection}.
+On invertible matrices one can clear powers of the determinant.
+
+\begin{lemma}\label{cf:components}
+A constructible subgroup $G$ is a finite disjoint union of closed
+cosets of an irreducible normal subgroup $H$ of index at most $D(G)$.
+Closed here means cut out inside $\GL_m$ by finitely many equations.
+\end{lemma}
+\begin{proof}
+Choose as many disjoint constructible subsets $A_1,\ldots,A_b$
+of full dimension $d$ as possible, by existential minimization of
+$D(G)-b$. The remainder has smaller dimension. No $A_i$ splits
+into two full-dimensional pieces. Modulo symmetric differences of
+dimension $<d$, translations permute the $A_i$. In fact every
+translate meets exactly one class in full dimension, and neither
+of the two sets has a full-dimensional remainder. The action is
+transitive. The pairs $(g,x)$ with $x\in A_j$ and $g^{-1}x\in A_i$
+are constructibly bijective with $A_j\times A_i$ and have dimension
+$2d$, by projecting one factor first. A fibre over some $g$ therefore
+has dimension $d$. Otherwise eliminating the $x$ variables first
+would permit at most $d-1$ infinite steps there and $d$ further
+ones. So
+\[
+             H=\{g\in G:\delta(gA_1\cap A_1)=d\}
+\]
+is a constructible stabilizer of index $b$. Its cosets all have
+dimension $d$ since they have equal dimension and cover $G$.
+Thus $H$ cannot split into two full-dimensional pieces.
+
+If $P$ is nonzero somewhere on $H$, take a basis among its right
+translates $R_gP(X)=P(Xg)$, $g\in H$. An extra independent vector
+can be found by projection, with length bounded by the number of
+monomials through $\deg P$. At each point of $H$ some translate
+is nonzero, hence so is a basis translate. The translates of
+$H\cap\{P\ne0\}$ thus give a finite cover, so this part has dimension
+$d$. Any two such parts meet.
+
+For an irreducible constructible set $Y$, choose a nonempty disjunct
+$E_j=0,\ P\ne0$ whose equations vanish on all of $Y$. Otherwise
+the product of one offending equation from each nonempty disjunct
+would contradict irreducibility. For a degree bound covering that
+disjunct let $V$ be the space of identities on $Y$ up to that
+degree. It can be computed by taking independent evaluation rows
+until they span all evaluations on $Y$, again by projection.
+The stabilizer of $V$ under $R_g$ is closed by linear equations on
+the action matrix. Each stabilizing $g$ has $R_gP\notin V$.
+Thus some $x\in Y$ satisfies $P(xg)\ne0$ and all $E_j(xg)=0$,
+so $xg\in Y$.
+
+Taking $Y=H$, the stabilizer is precisely $H$. The finite disjoint
+closed cover by cosets now implies normality. Each conjugate of
+$H$ is irreducible, hence lies in the coset through the identity,
+and one can conjugate back.
+\end{proof}
+
+\begin{lemma}[Identity losses]\label{cf:losses}
+If a nested list $Y_0\subseteq\cdots\subseteq Y_l$ of irreducible
+sets in $r$ coordinates loses a polynomial identity at each step,
+then $l\le r$.
+\end{lemma}
+\begin{proof}
+Let $f_i$ vanish on $Y_{i-1}$ and fail on $Y_i$. In a nonzero
+formal polynomial relation on $Y_l$ among their restrictions,
+divide out the greatest common power of the last indeterminate.
+Cancellation after evaluation is valid by irreducibility. Set that
+indeterminate to zero and restrict to $Y_{l-1}$. A nonzero formal
+relation remains. Continuing gives a nonzero constant vanishing on
+$Y_0$. But for $l=r+1$ a relation must exist. For $D$ bounding all
+the degrees take $N=1+(lD+1)^r$. The $(N+1)^l$ products with
+individual powers at most $N$ lie in a space with at most
+$(lDN+1)^r$ monomials, so elimination supplies a dependence.
+It suffices to use the first $r+1$ steps.
+\end{proof}
+
+\begin{proposition}\label{cf:word}
+Given a finite list of irreducible constructible subsets of $\GL_m$
+containing the identity, the subgroup they generate is irreducible,
+closed and a single product of length at most $2m^2$ using the sets
+and their inverses. Its equations and the word can be obtained by
+primitive recursion.
+\end{proposition}
+\begin{proof}
+Word images are constructible by projection. To see irreducibility
+on a product, specialize the second coordinate separately at the
+two witnesses of nonvanishing, obtain a common first coordinate,
+and then a common second coordinate. This iterates by $\Pi_1$
+induction. Multiplication and inversion preserve the test by
+substitution.
+
+Start with $Y=\{1\}$ and form $V$ as in Lemma~\ref{cf:components}.
+If some basis member fails on $YW$ for a letter $W$, append that
+letter to the word for $Y$ and repeat. Lemma~\ref{cf:losses} allows
+at most $m^2$ appends. At the end each member of each letter
+stabilizes $V$ since an invertible action preserving a subspace
+maps it onto itself. The preceding disjunct argument puts the whole
+stabilizer inside $Y^{-1}Y$, proving equality with the generated
+group.
+\end{proof}
+
+The maximal family in Lemma~\ref{cf:components} has a bound on its
+length. That proof gives no bound on its description size.
+For further details see the \record{structure/variable-rank.md}{variable
+rank argument}.
+
+\section{Computing equations before reduction}\label{cf:integral}
+
+In an integral presentation the root map $t\mapsto 1+ptE_{12}$
+has the identities of the full root line. The reduced map in
+characteristic $p$ is constant. This distinction matters for the
+\record{editor/04-integral-closure.md}{toral closure definitions}.
+
+\begin{theorem}\label{cf:hopf}
+For a finite list of maps from additive groups or split tori to
+a finite product of general linear groups over $\Z$ or a finite
+field, given by polynomial or Laurent polynomial entries including
+the reciprocal determinants, one can compute by primitive recursion
+generators of the largest Hopf ideal killed by all the maps. The
+maps are assumed to respect the group laws as polynomial identities.
+The calculation over $\Z$ gives equations that can subsequently be
+reduced at any prime.
+\end{theorem}
+
+We prove the theorem in stages. The first three also give a division
+procedure over the fields in Section~\ref{cf:towers}.
+
+\subsection{A bound from a counting polynomial}\label{cf:count}
+Let $U\subseteq\N^r$ be closed downwards with a fixed primitive
+recursive membership test. Assume we have a rational polynomial $P$
+of degree at most $r$ and $A\in\N$ with
+\[
+            \#\{v\in U:|v|\le t\}=P(t)\qquad(t\ge A),
+            \qquad |v|=\sum_jv_j.
+\]
+We bound the degrees of all minimal excluded vectors by a primitive
+recursive function of $(r,P,A)$.
+
+Start with one cell $\N^r$. At level $k$, initially $r$, maintain
+disjoint cells $b+\N^J$ with free coordinates $J$ of number at most
+$k$. Maintain the formula for the count in their union for
+$t\ge A$ with $\deg P\le k$, updating both $P$ and $A$. For $k>0$
+a full cell with $k$ free coordinates contributes
+$B_b(t)=\binom{t-|b|+k}{k}$ once $t\ge|b|$, by counting the
+increments and a slack coordinate. Choose $T\ge\max(1,A)$ above
+all base sizes and all sign thresholds of the nonzero polynomials
+\[
+                P-\sum_{b\in L}B_b
+\]
+for all sublists $L$ of the $k$-cells, counting each by its label.
+For a threshold take one plus the sum of absolute values of lower
+coefficients divided by the absolute leading coefficient.
+
+Mark each $k$-cell for which $b+T\mathbf1_J\in U$. All its points
+of total degree at most $T$ belong to $U$. At $T$ the difference
+for the marked sublist is thus nonnegative, so its coefficient in
+degree $k$ is nonnegative. If $m$ cells are marked,
+$[t^k]P\ge m/k!$. In an unmarked cell at least one increment of
+a surviving point is less than $T$. Its contribution is at most
+$kT(t+1)^{k-1}$. Each smaller cell contributes at most $(t+1)^{k-1}$.
+If any marked cell misses a point $b+u$, use the same bound there
+with $T$ replaced by $1+\max_j u_j$. The resulting upper polynomial,
+using the full counts for the other marks, has smaller coefficient
+in degree $k$ than $P$. Evaluation past the sign threshold of the
+difference contradicts the bound. Thus every mark is full. Using
+the upper estimate with all marks retained also gives
+$[t^k]P=m/k!$.
+
+Remove the marked cells, subtract their polynomials and raise $A$
+to include their base sizes. Split each unmarked $k$-cell by the
+nonempty set of increments below $T$ and their exact values,
+shifting the other free coordinates up by $T$. No point of $U$ is
+lost. This takes us to $k-1$. At zero test the singletons. For a
+uniform bound branch over all mark choices consistent with the
+coefficient count, including all singleton bases at the end. Take
+$B$ strictly larger than zero and all base coordinates seen. In the
+actual union of accepted cells clipping every coordinate at $B$
+preserves membership, even for fixed coordinates. Hence $rB$ bounds
+the minimal excluded degrees. The tree is expanded by $r+1$
+applications of a finite list operation. The assertions of coverage,
+degree and count on the actual path are universal with primitive
+recursive matrices. No uniform evaluation of membership programs
+is involved.
+
+\subsection{Obtaining the count}\label{cf:hilbert}
+Work over $\Q$, a finite field or $k$. In $r$ polynomial variables
+take a free graded module with basis shifts $s_i\ge0$ and relations
+given by homogeneous columns of degrees $d_j$. Entry $ij$ has
+degree $d_j-s_i$ when nonzero. We compute the cumulative polynomial
+and a valid threshold for the quotient.
+
+Take a largest nonzero minor $\delta=\det C_R$ with selected columns
+$C$ and rows $R$. If the matrix has rank zero use just the free
+counts $\binom{t-s_i+r}{r}$ valid for $t\ge s_i$. Otherwise for
+each column $u$,
+\[
+                 \delta u=C\operatorname{adj}(C_R)u_R .
+\]
+This follows on other rows by the vanishing of bordered minors.
+Thus projection to $R$ preserves the dimensions of the relation
+spaces. Add the free counts on the other rows to the quotient
+count on $R$. This is an equality of counts. On $R$ the adjugate
+shows that $\delta$ kills the quotient. A nonzero constant ends
+the calculation, including for zero variables.
+
+For $e=\deg\delta>0$, homogeneity follows from the shifts.
+Make $\delta$ monic in the last variable by a linear change of
+coordinates and rescaling. Take for the last axis a vector with
+nonzero value, by the grid test. Enlarge a small finite field first,
+which preserves each graded rank by minors. Division by $\delta$
+leaves a free module over one fewer variable on the selected rows
+times $X_r^j$ for $0\le j<e$, with shifts $s_i+j$. Present the
+required quotient by reducing the projected columns times the same
+powers modulo $\delta$. Indeed any multiplier first reduces to such
+powers and degrees are preserved. Add the successive free counts
+and take the maximum of their thresholds. There are at most $r+1$
+passes. For each supplied $t$ above the threshold the calculation
+is checked by ranks in finite coefficient spaces.
+
+\subsection{Division and elimination}\label{cf:division}
+For a homogeneous ideal specified by generators, form the matrix in
+each requested degree from their monomial multiples. In lexicographic
+order the possible leading monomials are exactly the pivot positions.
+Their complement is closed downwards by multiplication, and its
+cumulative count is the quotient count. The preceding two procedures
+therefore bound the degrees of the minimal leaders. Keep homogeneous
+pivot rows through the bound. Every nonzero homogeneous ideal member
+can be reduced to zero by these rows. The number of monomials in
+its degree bounds the successive cancellations. With eliminated
+variables first, rows led by a retained monomial lie in the retained
+variables. These rows generate the elimination ideal, by the same
+division.
+
+For an affine calculation homogenize the given generators with a
+retained $h$. Every supplied ideal expression homogenizes to a
+common degree at least the maximum product degree. Thus some power
+of $h$ times the homogenized result lies in the generated homogeneous
+ideal. Setting $h=1$ after elimination gives precisely the affine
+elimination ideal. For affine division use instead, within each
+homogeneous degree, total degree away from $h$ followed by
+lexicographic order away from $h$. This respects multiplication.
+On setting $h=1$ the leaders are degree-lexicographic and still
+divide the required leaders. Retain all row expressions. Divide any
+input, setting aside terms indivisible by the leaders. The degree
+does not increase. A remainder in the ideal has to be zero, so
+the standard monomials, those divisible by no leader, form a basis
+of the quotient.
+
+For a substitution $X_i\mapsto f_i(z)$ use graph equations and
+$z_jz'_j-1$ for inverted parameters. Eliminate all parameters and
+their inverses. In fact for a kernel polynomial $f$ of degree $d$,
+put $M=\max(1,\max_i\deg f_i)$ after replacing negative powers by
+inverse variables. Replacing one factor at a time expresses the
+difference from the substituted polynomial using products of
+degree at most $Md$. Cancel opposite powers by the inverse relations.
+The final Laurent polynomial is zero. Thus
+$h^{Md-d} f^{\rm hom}$ is already in the homogeneous graph ideal.
+The zero input needs no expression.
+
+\subsection{Integral contraction}\label{cf:lattice}
+For an integral substitution let $J$ be the homogeneous rational
+elimination ideal, retaining $h$. In each degree take
+$L_d=J_d\cap\Z^{N_d}$ in the coefficient lattice. To compute
+it, impose integer linear equations for $J_d$ one at a time.
+On the current basis, reduce a nonzero equation by unimodular
+column operations to one gcd and zeros, then drop that pivot.
+Successive extended Euclidean algorithms suffice. Thus $L_d$ is a
+direct summand with rank $\dim_{\Q}J_d$. The $L_d$ form a graded
+ideal, and its images over all prime fields have precisely the same
+graded dimensions as $J$.
+
+Compute the quotient count for $J$ and the uniform degree bound
+$b$ of Section~\ref{cf:count}. It applies to the leading monomials
+over $\Q$ and over every prime field. The required tests over a
+prime field use degree matrices from $L_d$ reduced modulo the
+prime. No integral generator list is presumed. In degree $t$,
+monomial multiples of the bases through $b$ consequently span
+$L_t$ rationally and modulo every prime. Write the columns in a
+basis of $L_t$. For positive rank the maximal minors have gcd one,
+since a prime dividing that gcd would lower the rank. Each minor
+times any coordinate vector is in the span by the adjugate, so
+B\'ezout gives the whole lattice. Rank zero needs no columns.
+Set $h=1$. The explicit homogenization above applied to an integral
+kernel element yields an integral member of $J$, and every output
+row vanishes integrally since it vanishes rationally. This proves
+the integral kernel calculation. Merely clearing denominators of
+some rational generators would fail even for $x+2y,x-2y$ at two.
+
+\subsection{A defining word}
+\begin{proof}[Proof of Theorem~\ref{cf:hopf}]
+Use $r$ ambient coordinates, the matrix entries and reciprocal
+determinants, retaining the equations of the latter. Start over the
+field, taking $\Q$ for integral data. For a word $Y$ compute the
+substitution kernel in these coordinates. Treat all parameters
+as indeterminates, even over a finite field. Start at the identity
+and append a signed letter in fresh parameters whenever a current
+generator fails on the extended word.
+
+At most $r$ appends are possible. The proof of
+Lemma~\ref{cf:losses} applies verbatim to the matrix coordinates
+and reciprocal determinants, with cancellation in the Laurent
+polynomial ring and restriction by setting the last letter to the
+identity. At termination every identity of $Y$ survives appending
+any letter $g$. Consequently all Laurent coefficients in the
+parameters of $g$ of $f(Xg)$ are themselves identities of $Y$
+whenever $f$ is. Applying this successively from the last letter of
+any supplied word back to the first shows that $f$ vanishes on that
+word. Here one uses that $Y$ specializes to the identity. For
+integral data contract the terminal substitution kernel by
+Section~\ref{cf:lattice}. Rational vanishing of an integral Laurent
+polynomial implies integral vanishing.
+
+The counit and antipode conditions follow from the empty word and
+reversing signed words. For comultiplication write
+\[
+                 f(XX')=\sum_i a_i(X)b_i(X').
+\]
+Take a basis of the span of the $a_i(Y)$, lifting by the same
+linear combinations to $A_j(X)$. Over $\Z$ use the actual image
+lattice. In successive coefficient rows reduce the remaining
+columns by unimodular operations to one gcd and zeros, setting
+aside each nonzero pivot. This supplies a basis with expressions
+in both directions, without saturation. Modulo relations in the
+first block the displayed expression becomes
+$\sum_j A_j(X)B_j(X')$. Its evaluation on two independent copies
+of $Y$ is zero. Comparing coefficients in the second block and
+using independence in the first gives $B_j(Y)=0$. This is the
+required sum of the two extended ideals.
+
+A competing Hopf ideal killed by the letters is killed by each
+word, by expanding the coproduct and using the antipode. This proves
+maximality. In arithmetic compare any given generators with ideal
+and Hopf certificates by induction on word length. More generally
+for fixed existential membership with the same laws, the assertion
+that all members vanish on words through a given length is $\Pi_1$.
+This is a schema for individual presentations.
+\end{proof}
+
+Finiteness of the list matters for the algorithm. A list enumerated
+by a program could give the trivial letter up to a halting time and
+the full root map afterwards. Testing all output equations on the
+latter would decide halting. See the
+\record{structure/review.md}{review of the degree and base changes}.
+
+\section{Finite local bases for a homomorphism}\label{cf:flat}
+
+Here and in the next section take $k=\overline{\F}_p$.
+An affine presentation means a quotient of a polynomial ring
+over $k$ by a displayed finite list. All maps are given on
+coordinates with the defining identities in the presented rings.
+A group has these data for multiplication, unit and inverse,
+including the group identities. Maps out of a product are checked
+using disjoint coordinate blocks with their respective equations.
+In particular, an identity on a nonreduced scheme is an identity
+in its ring, including all nilpotents.
+
+\begin{lemma}\label{cf:zero}
+A proper presented ideal over $k$ has a zero. An element vanishing
+at all zeros has a computable positive power in the ideal.
+\end{lemma}
+\begin{proof}
+Properness is decided by division of 1. Unless all equations are
+zero, make one monic in the last variable of positive degree $e$ by
+a grid change on its top part. Eliminate that variable. The new
+quotient $R$ embeds into the old $U$ and $U$ is generated over $R$
+by $1,T,\ldots,T^{e-1}$. Repeat until the zero ideal or no
+variables, then lift the origin back up.
+
+At a point of $R$ with evaluation kernel $\mathfrak m$ the fibre
+$U/\mathfrak m U$ is nonzero. Otherwise write 1 as a combination
+with coefficients in $\mathfrak m$ and multiply by the $e$ powers,
+reducing by the monic equation. This gives a matrix $C$ over
+$\mathfrak m$ with $1-C$ killing the column of powers. Its
+determinant kills 1 and hence vanishes in $R$, although it evaluates
+to 1. The purported expression is available by division of 1 in
+the fibre, lifting the coefficients and telescoping differences
+from the point. Thus the specialized univariate equations have a
+nonconstant gcd. Adjoin a root. Coefficient extensions preserve
+membership and nonmembership by the same homogeneous matrix pivots.
+There are only as many lifts as variables.
+
+For $c$ vanishing at all zeros add $1-Zc$ to the equations. An
+expression for 1 and clearing the formal inverse by powers of $c$
+gives the second assertion.
+\end{proof}
+
+Write $D(s)$ for the principal open $s\ne0$. A dense image here is
+one meeting every nonempty principal open. The conclusions of the
+following proposition give the finite data for the
+\source{LieType/AlgebraicGroups/IsogenyPointCriterion}{point criterion}
+in this setting.
+
+\begin{proposition}\label{cf:isog}
+Let $X\to Y$ be a homomorphism of presented affine groups with
+$A=k[Y]$ reduced and $B=k[X]$. Suppose the point image is dense
+and the geometric kernel has finitely many points. The map is
+surjective on points, and a primitive recursive procedure gives a
+finite cover of $Y$ by principal opens with bases of $B$ over $A$
+on those opens. They contain 1 and have common rank
+$\ell=\dim_k k[\ker(X\to Y)]>0$. In particular $B$ is finite and
+faithfully flat over $A$.
+\end{proposition}
+
+\begin{proof}
+Present $B$ as $A[Z]/(u_1,\ldots,u_b)$ using graph equations.
+First construct a single nonempty open on which all fibres have
+the same standard monomials. Run the field division-basis
+calculation of Section~\ref{cf:division} on the fibres, starting
+with $s=1$. Keep coefficients as rational expressions in the base
+coordinates. At each zero test use Lemma~\ref{cf:projection} to ask
+if the numerator $a$ is nonzero somewhere on $D(s)$. If so take
+the nonzero branch and replace $s$ by $sa$. Otherwise $sa$
+vanishes everywhere, so $sa=0$ by Lemma~\ref{cf:zero} and
+reducedness of $A$. This is a valid zero in $A_s$. Every denominator
+used is a unit on the resulting open. All points there follow
+the chosen path, and all the recorded row identities hold over
+the localized ring.
+
+For clarity, the number of tests is bounded before any point is
+chosen. The shifts, sizes, selected minor and its degree in
+Section~\ref{cf:hilbert} have finitely many possible next lists,
+with new shifts $s_i+j$ and degrees $d_\nu+j$ for $0\le j<e$.
+Expand this list of possibilities for the original number of
+variables. For each grid use a fixed list of distinct elements of
+$k$ common to every specialization. The resulting finite list of
+polynomials and thresholds bounds the tree of Section~\ref{cf:count}
+and all echelon arrays. Homogenization may pad a smaller degree by
+powers of $h$. Each scalar operation at most doubles the current
+numerator and denominator degree bound, including updates of the
+open. Thus the bounds are primitive recursive. A point of the
+current open is retained at every step.
+
+The monic division rows show that standard monomials span over
+$A_s$. Any finite relation specializes in each fibre \emph{algebra}.
+The resulting coefficients all vanish on the open by the field
+calculation, hence in $A_s$ by reducedness. This proves freeness.
+Density supplies a point with nonzero fibre, so 1 is standard.
+Every fibre on the open is therefore nonzero and has a point by
+Lemma~\ref{cf:zero}. Every translate $yD(s)$ meets the image, and
+$D(s)$ is contained in the image. Taking quotients proves point
+surjectivity.
+
+Fix $u\in D(s)$. Start with this open. For each uncovered point
+$y$ found by projection take $a=yu^{-1}$ and use the translate
+defined by $s_a(v)=s(a^{-1}v)$. A lift of $a$ translates the
+basis, since translations and their inverses give coordinate
+identities. The translates lie in the span of the finitely many
+monomials in $v$ in the expression with symbolic $a$. Their
+evaluations at $u$ and successive uncovered points give a triangular
+matrix with diagonal $s(u)$. Thus their number is bounded by that
+monomial count. Their defining functions generate the unit ideal,
+as do any respective positive powers, by Lemma~\ref{cf:zero}.
+
+Project the kernel to each coordinate. A finite constructible set
+on a line is listed by splitting one nonzero equation per viable
+disjunct and testing its roots. The alternative of a cofinite set
+is decidable. For each coordinate the monic polynomial on its
+possible values has a power in the kernel ideal by
+Lemma~\ref{cf:zero}. These pure leaders bound the basis and give
+$\ell$ by division. Each geometric fibre is isomorphic to this
+kernel by translation by a lift. Hence the common basis on the
+first open has $\ell$ terms. No coordinate can have its first
+$\ell+1$ powers all standard.
+
+The local basis polynomials together generate $B$ as a module.
+For any proposed expression after localization, clear denominators
+by extra powers. Specifically, for $b=c/s^e$ in $B_s$ express
+$s^e b-c$ in the ideal enlarged by $sU-1$ and multiply out the
+formal inverse using an upper bound $M$ on all needed $U$-degrees.
+This gives $s^{M+e}b=s^M c$ in $B$, even for a zero divisor $s$.
+Combine the expressions using the unit identity for these powers.
+For finite generating data it suffices to perform this for 1 and
+the products of each module generator with each algebra generator.
+
+On each open tensoring with $B$ gives a positive direct sum of
+copies, preserving exactness and detecting zero modules.
+Localization respects kernels and images by clearing powers, and
+an element vanishing on the cover is zero by the unit identity.
+This proves the faithful flatness assertion. Its arithmetic use is
+on supplied finite diagrams. For module calculations one can
+adjoin variables for the module generators, the linear relations
+and all products of two such variables, then read degree one.
+\end{proof}
+
+Two consequences will be useful. First $A\to B$ is injective, and
+if $b\otimes 1=1\otimes b$ over $A$, then $b$ comes from $A$.
+In the paired local basis all coefficients except that of 1 have
+to vanish. Clear powers as above. For a product of two such maps
+use products of opens and tensor bases. Second, an injective
+endomorphism on geometric points of a reduced group is surjective
+there. Work in one finite field containing the target point and
+all coefficients and apply finite pigeonhole to that set of points.
+This gives the \source{LieType/AlgebraicGroups/RationalPointEndomorphism}{endomorphism
+step}. The map $t\mapsto t^p$ on the additive group has just one
+kernel point, yet its rank is $p$ by the equation $t^p=0$.
+Conversely the point map from the trivial group to the latter
+kernel is onto but kills a nonzero coordinate on rings. This is why
+reducedness was assumed on the target.
+
+\section{Deciding the domain condition}\label{cf:domain}
+
+We will maximize a numerical invariant over covers of unbounded
+presentation size. Testing that the coordinate algebra has no zero
+divisors by a universal quantifier would cost an extra quantifier
+block. The following result avoids it.
+
+\begin{proposition}\label{cf:prime}
+For an affine presentation $k[X_1,\ldots,X_n]/I$ there is a primitive recursive
+test for being a nonzero domain. Acceptance supplies a ring embedding
+in a finite extension of a rational function field. Rejection gives
+a representation of 1 in $I$ or explicit nonzero classes with zero
+product.
+\end{proposition}
+
+\begin{proof}
+First test 1 by division. Otherwise the zero set $X$ is nonempty.
+
+\smallskip\noindent
+\emph{One independent projection.}
+Choose a largest sublist $t$ of the coordinates having no nonzero
+polynomial identity on $X$. Indeed projection decides this. Either
+a disjunct gives a nonempty principal open in the projected space
+or the product of one nonzero equation per viable disjunct gives
+an identity. Write $x_i$ for the other coordinates. By maximality
+there are nonzero $P_i(t,x_i)$ vanishing on $X$ with
+$b_i=\deg_{x_i}P_i>0$. Put $K=k(T)$ for formal parameters $T$
+corresponding to $t$.
+
+\smallskip\noindent
+\emph{Uniform factor test.}
+A polynomial $P(T,U)$ of positive $U$-degree $m$ and leading
+coefficient $a(T)$ gives the monic polynomial
+$Q=a^{m-1}P(T,U/a)$ after denominators have been cleared from $P$.
+Every monic divisor of $Q$ in $K[U]$ has coefficients polynomial in
+$T$ of degrees at most the total degree $D$ of $Q$. To check this,
+take two complementary monic factors and substitute
+$T=c+\lambda y$, with $c$ avoiding all denominators and $y$
+indeterminates. Over $L=k(y)$ the factors have coefficients in
+$L[\lambda]$ by the univariate primitive polynomial argument below.
+Their $\lambda$-degrees are bounded by $D$ by multiplication.
+Formal division at $\lambda=0$ gives each coefficient of
+$\lambda^j$ as a polynomial in $y$ of degree at most $j$,
+successively dividing by a nonzero constant. Setting $\lambda=1$
+and translating back proves the bound.
+
+Here is the primitive polynomial argument over $L[\lambda]$.
+Remove denominators and coefficient gcds. If a nonconstant $b$
+divides all coefficients of the product of two primitive polynomials,
+reduce modulo $b$. We have $fh=0$ with $h\ne0$. For leading
+coefficient $a$ of $f$, delete its term if $ah=0$, and otherwise
+replace $h$ by $ah$, of lower degree by the leading coefficient
+equation. Every deleted coefficient still annihilates $h$, and the
+sum of degrees drops. This leaves a nonzero $h$ killed by all the
+original coefficients, contrary to their B\'ezout identity. Thus
+the product is primitive. It is a scalar times the monic $Q$,
+with scalar in $L[\lambda]$ by the top coefficient. Hence that
+scalar is a unit, so the monic factors are polynomial as required.
+
+Now solve the coefficient equations for two proper monic factors
+with the displayed degree bound, using Lemma~\ref{cf:projection}.
+Fewer than $m$ successful splits suffice. A negative answer has
+tested the whole algebraic closure of the constants.
+
+\smallskip\noindent
+\emph{A branch visible over an open.}
+Factor the $P_i$ over $K$. Each irreducible factor is
+$B(U^{p^j})$ with $B$ irreducible separable, by stripping powers
+from exponents until the derivative is nonzero. Take $q_0=p^e$
+for the largest $j$, with $e=0$ for an empty list. For each $i$
+take $C_i$ to be the monic least common multiple of the polynomials
+$B$ with coefficients raised to $p^{e-j}$. They are separable by
+raising the coefficients of the derivative B\'ezout identity, and
+the lcm is separable by gcd division. On a principal open in the
+parameters, $P_i=0$ is equivalent on points to
+$C_i(x_i^{q_0})=0$. Here and below exclude the zero sets of finitely many
+denominators and required leading factors by multiplying those
+polynomials into the function defining the open. This includes
+the original projected open and the identities for divisibility,
+inverses and change of basis. At every stage the product remains
+nonzero.
+
+The algebra over $K$ on $Z_i$ with relations $C_i(Z_i)$ has the
+product monomial basis by independent monic division. Write
+$b=\prod_i\deg C_i$. Specialize at one allowed parameter value
+preserving separability. A linear form $V$ in the $Z_i$ with
+coefficients in $k$ separates the $b$ tuples of roots by avoidance
+of finitely many hyperplanes. The first $b$ powers starting at 1
+form a basis there, since the evaluation determinant is the product
+of the pairwise differences by successive subtraction and division.
+Thus the change of basis is invertible over $K$. Write the algebra
+as $K[V]/(R_0)$ and $Z_i=Q_i(V)$. For $b=1$ one may use $V=0$
+with relation $V$.
+
+Factor $R_0$. On each irreducible factor reduce the input equations
+raised to $q_0$ with $t=T$ and $x_i^{q_0}=Q_i(V)$. A nonzero
+remainder is invertible there. Keep the equations proving this
+on the open. At least one factor $R$ passes every zero test, as
+every parameter in the open still has a lift to $X$ and its tuple
+gives a root of some factor. Write $S\ne0$ for the final open
+condition. Every root of the monic $R$ over every such parameter
+now gives a point of $X$ by taking the unique $q_0$-th roots.
+These points form a subset $Y$ on which $t$ stays independent.
+
+\smallskip\noindent
+\emph{Compare ideals.}
+In the field $E=K[V]/(R)$ consider the substitution
+\[
+      c\mapsto c^{q_0}\quad(c\in k),\qquad
+      t_j\mapsto T_j^{q_0},\qquad x_i\mapsto Q_i(V).
+\]
+Its kernel $J$ contains $I$. Compute the kernel with constants
+unchanged by imposing $WS=1$, the monic relation $R$, and the
+displayed variable substitutions, using $W$ to express the
+coefficients in $k[T,1/S]$. Eliminate $T,W,V$. Indeed the
+quotient before elimination embeds into $E$ by monic division.
+Apply inverse $q_0$-power Frobenius to the \emph{constants} of
+the resulting generators to obtain $J$. Its elements vanish
+on $Y$ by specializing the remainder identities. Test all the
+generators against $I$. If they pass, $I=J$ gives the embedding.
+
+Otherwise let $f$ be a failed generator. Over $k(t)$ reduce
+$1,f,\ldots,f^M$ by the individual $P_i$, for $M=\prod_i b_i$.
+There are only $M$ monomials in the resulting box. A dependence
+after clearing denominators, including those in the reductions,
+gives a polynomial identity
+\[
+       \sum_{j=0}^M c_j(t)f^j=\sum_i u_i(t,x)P_i(t,x_i)
+\]
+with some $c_j\ne0$. Thus the left side vanishes on \emph{all}
+of $X$. On $Y$ we have $f=0$, so $c_0=0$. Write the left side
+$f^s g$ with $s$ the first nonzero coefficient index. On $Y$
+the function $g$ equals $c_s$ and is nonzero somewhere. By
+Lemma~\ref{cf:zero} find $m\ge1$ with $(f^s g)^m\in I$.
+For the first $1\le j\le sm$ with $f^jg^m\in I$ the classes of
+$f$ and $f^{j-1}g^m$ have the required properties.
+
+All the searches use projections, products of specified degrees,
+or the previously bounded division steps. Clearing denominators on
+both sides and the coefficient correction are illustrated in the
+\record{lie/domain/README.md}{domain tests}, following the
+\record{lie/components.md}{factor and component construction}.
+\end{proof}
+
+\section{Choosing a central cover}\label{cf:covers}
+
+Consider the \source{LieType/AlgebraicGroups/ReductiveFixedComponentsThree}{maximization of kernel dimension}. We isolate the geometric input
+needed for this step.
+
+\begin{theorem}\label{cf:central}
+Let $D$ be a presented affine group with domain coordinate ring
+$A$. Assume that products of commutators of points separate regular
+functions, meaning that only zero vanishes on all those products.
+Consider all presented homomorphisms $q:S\to D$ such that $k[S]$
+is a domain, the point map is onto with finite kernel and the
+scheme kernel is central. Their degrees $\dim_k k[\ker q]$ have a
+bound primitive recursive in the data of $D$. In $\IS$ there is
+such a cover of largest degree, and every further cover of its
+source satisfying the same conditions is an isomorphism.
+\end{theorem}
+
+\begin{proof}
+The tensor product of two presented domains over $k$ is a domain.
+Use products of standard monomials as a basis, valid by applying
+the two remainder projections in succession. In each nonzero tensor
+take one nonzero second-factor coefficient in its expansion on
+first-factor basis elements. For two tensors specialize the second
+factor away from the zero set of the product of those coefficients
+by Lemma~\ref{cf:zero}. The two images in the first domain are
+nonzero. This argument iterates by universal induction.
+
+\smallskip\noindent
+\emph{One word for the target.}
+Write $w_j:D^{2j}\to D$ for a product of $j$ commutators
+$[x,y]=xyx^{-1}y^{-1}$, with $w_0=1$. Their coordinate kernels
+are computed by elimination and descend by specialization. Among
+$j=0,\ldots,r$, where $r$ counts coordinates of $D$, some two
+consecutive kernels at $j,j+1$ agree. Indeed each strict loss
+gives a separating generator. Lemma~\ref{cf:losses} applies with
+cancellation in the product domain and restriction by specializing
+the last pair. The degree count uses representatives in the $r$
+output coordinates.
+
+If $f$ lies in that common kernel, expand $f(v[x,y])$ in standard
+monomials of the last pair. Every coefficient vanishes at $w_j$
+by equality of kernels. Repeating from right to left shows that
+$f$ vanishes on all longer words too. By separation the coordinate
+map $A\to P=A^{\otimes 2j}$ is injective. In particular separation
+can be tested on the input by this stopping calculation.
+
+\smallskip\noindent
+\emph{One finite test algebra.}
+Put $F=\Frac A$. The algebra $P_F$ is nonzero by clearing
+denominators. Present it over $F$ by equating the word to the
+generic target coordinates. Normal forms in $A$ give the field
+operations by fractions, and grids use constants of $k$.
+We construct a nonzero finite-dimensional quotient $E$ of $P_F$.
+Perform the monic eliminations of Lemma~\ref{cf:zero} down to
+a zero ideal or no variables, then evaluate remaining variables
+at zero. For a reverse step $R\hookrightarrow U$ with monic degree
+$e$, suppose a surjection $R\to E_0=R/I$ with representatives
+has been computed. Use $U/IU$. Divide first by the monic equation
+over $E_0$, then quotient by the $F$-span of the remaining equations
+times the first $e$ powers and a basis of $E_0$. This computes
+the new quotient with representatives. If zero, lifting the
+expression for 1 puts $1\in IU$. The determinant argument of
+Lemma~\ref{cf:zero} gives an element of $1+I$ zero in $R$, which
+is impossible. This works with zero divisors in $E_0$. There is
+no factorization over $F$ in this argument. Put $d=\dim_F E$.
+
+\smallskip\noindent
+\emph{Lifting a commutator.}
+Let $B=k[S]$. Over the fibre product of two copies of $S^2$ over
+$D^2$, the two universal pairs differ by right multiplication by
+kernel elements. Their commutators agree by centrality, an equation
+in the full coordinate algebra. Each commutator coordinate therefore
+descends to $A\otimes_k A$ by Proposition~\ref{cf:isog} and its
+descent consequence. The relations follow by injectivity. This
+gives a lift $D^2\to S$. Multiplying $j$ lifts gives an $A$-map
+$B\to P$ and hence a unital $F$-map $B_F\to E$.
+
+By Proposition~\ref{cf:isog} the dimension of $B_F$ is $\deg q$,
+using a basis on a nonempty open. It is a domain by clearing
+denominators and therefore a field, since nonzero multiplication
+is injective and hence surjective in finite dimension. Thus the
+map to $E$ is injective and $\deg q\le d$.
+
+\smallskip\noindent
+\emph{Composition.}
+The word $w_j$ remains dominant, in the sense of injective pullback,
+on a finite surjective cover with domain coordinate ring $B$,
+even without centrality. Its pullback is injective on $A$ by the
+commuting word diagram and tensoring inclusions over $k$. Each
+nonzero $b\in B$ has a multiple in $A\setminus\{0\}$ by inverting
+in $B_F$ and clearing denominators. Thus its pullback cannot be
+zero.
+
+For $T\to S\to D$ as in the assertion let $z$ be the universal
+element of the composite kernel $K$. Then $[t,z]$ lies in the
+central first kernel. The identity
+\[
+       [t_1t_2,z]=t_1[t_2,z]t_1^{-1}[t_1,z]
+\]
+makes $t\mapsto[t,z]$ a homomorphism with abelian values. It is
+trivial on $w_j$. The composite is finite surjective before any
+centrality assertion, so this word on $T$ has injective pullback.
+Tensoring with $k[K]$ preserves injectivity by comparison in a
+vector-space basis. Thus $[t,z]=1$ in the required ring, including
+nilpotents. The degrees multiply since $B_F$ is the fraction
+field of $B$ and products of bases in the resulting field tower
+form a basis. A cover of degree one has local bases consisting of
+1 alone, hence is an isomorphism by the unit identities.
+
+\smallskip\noindent
+\emph{Maximization.}
+All the conditions on supplied data are primitive recursive.
+Use Proposition~\ref{cf:prime}, projection for surjectivity and
+the finite kernel test, and division of the commutator equations
+on $S\times\ker q$ for centrality. Consequently existence of such
+a presentation of degree $h$ is existential. The identity gives
+degree one. Minimize $d-h$ over the realized degrees. The
+composition argument proves the last assertion.
+\end{proof}
+
+This maximization gives no bound on the presentation size and
+no algorithm for recognizing that a search is finished. The
+separation assumption matters. On the multiplicative group the
+$p^a$-power maps are central covers of unbounded degree.
+The \record{editor/09-covers.md}{degree argument} and its
+\record{structure/flat-review.md}{review} give further boundary
+examples. The review also derives the
+\source{LieType/AlgebraicGroups/UniformCenterBound}{bound on the full
+centre} for finite base centre. Indeed for a finite-dimensional
+$A$-algebra $C$ of dimension $c>0$,
+\[
+             \dim_k(B\otimes_A C)=(\deg q)c.
+\]
+On the residual module split off successively the images of the
+$c$-th powers of multiplication by each defining function of the
+cover. Each image is complementary to the kernel since ranks
+stabilize by $c$, and there that function acts invertibly. The final
+residual is zero by the unit identity. Apply the local bases to
+the summands. Now $Z(S)\subseteq q^{-1}Z(D)$ by pulling back
+the commuting identity along $q$ and using injectivity. Taking
+$C=k[Z(D)]$ gives the bound. The reverse inclusion follows from
+the same argument with $[t,z]$ for the universal element over
+$Z(D)$.
+
+\section{Connected groups in finite coordinates}\label{cf:presentations}
+
+We now prove the separation assumption of Theorem~\ref{cf:central}
+for a semisimple group with a finite presentation over $k$. To
+specify what the arithmetic statement must check, we first compare
+the point and ring descriptions. Write $P=k[x_1,\ldots,x_n]$.
+
+\subsection{Dimension and the ideal of a component}
+For a constructible set $X$, $\delta(X)$ is the largest number
+of independent coordinates in the sense of
+Proposition~\ref{cf:prime}. In a successful word move the ordinary
+projections first. Projecting a nonempty set of infinite fibres
+gives an infinite projected fibre, so success persists. A string
+of just infinite projections tests for a nonempty principal open.
+For a nonzero polynomial, over the open where some nonzero coefficient
+in the last variable is nonzero, its zero set has finite fibres
+and its complement has cofinite fibres. Iterating this observation
+and using the disjunct test proves the assertion. Consequently
+$\delta$ is unchanged by taking a closure whenever the closure is
+given by equations for the identities of the set. If all fibres of
+a constructible map onto $Y$ have the same dimension $h$, then
+\[
+                      \delta(X)=\delta(Y)+h
+\]
+for nonempty $Y$. Eliminate the fibre variables first in the graph.
+The finitely many fibre tests of weight $h$ cover $Y$ and one
+must have full-dimensional support. No higher weight can occur.
+
+\begin{lemma}\label{cf:dense}
+If $X$ is irreducible, a constructible subset $Y\subseteq X$ of
+the same dimension contains a nonempty relative principal open of
+$X$. From a description of $X$ one can compute generators of its
+full ideal of identities.
+\end{lemma}
+\begin{proof}
+Suppose $f$ vanishes on $Y$. Choose coordinates $t$ independent
+on $Y$ in the maximum number, hence maximal on $X$. Use the
+$P_i$ for $X$ as in Proposition~\ref{cf:prime}. Reducing powers
+of $f$ gives a relation $\sum_j c_j(t)f^j=0$ on $X$ with some
+$c_j\ne0$. If $f$ were nonzero somewhere on $X$, one could cancel
+the smallest power by irreducibility. Restriction to $Y$ would
+give a nonzero polynomial identity in $t$. Thus every equation
+on $Y$ holds on $X$. Some viable disjunct of $Y$ has all its
+equations identically true on $X$, by the product argument of
+Lemma~\ref{cf:components}. This gives the open.
+
+In the branch construction of Proposition~\ref{cf:prime}, allow
+inequations in $X$ as well. The inverse and zero reductions on
+each factor decide every atom and hence the Boolean formula.
+The chosen branch is full-dimensional. Its kernel $J$ consists
+exactly of its identities, since a nonzero remainder has an inverse
+after excluding further denominators. This proves the assertion
+for $X$.
+\end{proof}
+
+A constructible group has the finite decomposition of
+Lemma~\ref{cf:components}. Its component through 1 will be denoted
+by a superscript $\circ$. A closed irreducible subgroup in matrix
+coordinates now has a reduced affine presentation with domain
+coordinate ring. Include inverse determinant coordinates when using
+affine closedness. The group and any normality identities hold
+in the rings by Lemma~\ref{cf:zero} and the tensor domain calculation.
+Thus the group operations on points have the required polynomial
+meaning on these presentations.
+
+\subsection{Smoothness and connectedness}\label{cf:smooth}
+Use a section of $P/I^2\to B=P/I$ as the certificate of smoothness.
+Indeed a section gives lifting through a square-zero ideal by
+substituting arbitrary lifts of the variables in its polynomials.
+The converse uses the identity map of $B$ in that lifting problem.
+We require finite presentation throughout.
+
+A section implies reducedness. Lift its coordinate polynomials to
+an endomorphism $\phi$ of $P$ inducing the identity modulo $I$,
+with $\phi(I)\subset I^2$. If $g^p\in I=(f_1,\ldots,f_a)$ choose
+$2^h>a(p-1)$. Then
+\[
+                \phi^h(g)^p\in I^{2^h}
+                \subseteq(f_1^p,\ldots,f_a^p).
+\]
+The last inclusion follows by counting repeated factors. Expand
+each multiplier in the resulting expression uniquely as
+$\sum_{0\le\alpha_i<p} x^\alpha b_\alpha(x)^p$ by residue
+of exponents and perfectness of $k$. The zero residue gives
+$\phi^h(g)\in I$, hence $g\in I$. Iterate for any supplied
+nilpotence exponent.
+
+Conversely a group with domain coordinate ring $B$ has such a
+section. Put $A=B^p$ with generators $u_i=x_i^p$. A presentation
+uses the same equations with coefficients raised to $p$, because
+Frobenius on $B$ is injective and $k$ perfect. Over $F=\Frac A$
+the algebra $B_F$ is a field by finite dimension, computed on
+the $p^n$ monomials with individual exponents below $p$. Reduce
+by $X_i^p-u_i$ and the multiples of the relations by those same
+monomials. Adjoin a coordinate greedily when outside the previous
+field. Its degree is $p$. In fact any monic factor of
+$(T-x_i)^p$ of degree $0<h<p$ would have coefficient $-hx_i$
+in degree $h-1$. Thus the monomials of individual exponents below
+$p$ in the selected coordinates $J$ give a basis. Clear a common
+denominator $s\in A\setminus\{0\}$ for the expansions of all the
+coordinates. Independence over $F$ gives
+\[
+       B_s=A_s[T_i:i\in J]/(T_i^p-u_i:i\in J).
+\]
+This chart lifts through any square-zero ideal. On
+$A_s=(B_s)^p$ send a $p$-th power to the $p$-th power of an
+arbitrary lift of the root's image. This respects addition and
+multiplication and is independent of the lift. Now lift the
+selected coordinates arbitrarily. Their equations hold.
+
+Translate this nonempty chart to a finite cover as in
+Proposition~\ref{cf:isog}. On each chart $D(s_i)$ lift the
+localization map to the localization of $P/I^2$, obtaining
+corrections to the variables in $(I/I^2)_{s_i}$. Taylor expansion
+there has just constant and linear terms. Clearing denominators
+simultaneously gives elements $e_{ij}\in I/I^2$ with
+\[
+       s_i^{N_i}\bar f_h+\sum_j(\partial_j f_h)e_{ij}=0
+       \quad\text{in }I/I^2 \qquad(1\le h\le a).
+\]
+Take $\sum_i c_i s_i^{N_i}=1$ in $B$. The corrections
+$\sum_i c_i e_{ij}$ give the required section.
+
+Every presented affine group embeds in some general linear group
+by finite coordinates. For each coordinate write
+$\Delta x_i=\sum_j a_{ij}\otimes b_{ij}$ with the second list
+linearly independent, by division and elimination. The span of
+the $a_{ij}$ and 1 contains the $x_i$ by the counit.
+Coassociativity, comparing the $b_{ij}$, puts the coproduct of
+that span in the span tensored with $B$. Thus right translation
+on it has a matrix with inverse supplied by the antipode. The
+entries generate $B$ by applying the counit on the first factor.
+This gives equations of a closed embedding by elimination.
+
+For the connectedness test use absence of a nontrivial idempotent.
+An irreducible reduced presentation has a domain ring and remains
+a domain on extension of the algebraically closed constants.
+For a proposed pair of nonzero tensors use two independent
+coefficient lists in the extension and specialize the original
+factor away from the product of one nonzero coefficient of each.
+Conversely a smooth connected group has a reduced ring, and a
+nontrivial finite component decomposition would give an idempotent.
+Use a unit identity separating the disjoint equations of one
+component and its complement. The resulting function taking
+values 0 and 1 is idempotent by reducedness. Thus the group has
+one component, and its ring is a domain. This explains precisely
+the smooth connected presentations used below. Further details
+are in the \record{structure/flat-review.md}{comparison of affine
+presentations}.
+
+\section{Maximal tori by bounded powers}\label{cf:tori}
+
+Work with a closed matrix group $G\le\GL_m(k)$. A torus of points
+here is, after a change of basis, the image of a tuple of nonzero
+parameters under a list of diagonal Laurent monomials. It is
+irreducible and constructible by the grid test and projection, hence
+closed by Lemma~\ref{cf:components}. This description includes the
+trivial group. A cocharacter is a homomorphism given by such a
+one-parameter list in diagonal coordinates. A torus is generated by
+its individual parameter cocharacters.
+
+\begin{lemma}\label{cf:diagonal}
+Let $H$ be the intersection of a conjugate of $G$ with the diagonal
+group. Suppose the equations of $G$ have degrees at most $B\ge1$
+in the entries after clearing reciprocal determinants. There is
+a torus $T_0\subseteq H$ with
+\[
+                   x^{(m!B^m)!}\in T_0\quad(x\in H)
+\]
+which contains every irreducible subset of $H$ through 1.
+\end{lemma}
+\begin{proof}
+On $H$ partition the monomials in the given equations by equality
+of their values as functions. Distinct multiplicative characters
+of a group are linearly independent. In a shortest nontrivial
+relation, translate by an element separating two of them and
+subtract the appropriate scalar multiple, shortening the relation.
+For a supplied relation this takes at most its length many steps.
+Consequently the sums of coefficients in the classes vanish,
+and $H$ is defined by just the binomials equating the monomials
+in each class. All these comparisons use projection.
+
+For the matrix of exponent differences take a largest nonzero
+minor of order $a$ and absolute determinant $d$, using $d=1$
+at rank zero. Thus $d\le m!B^m$. Write the selected rows as
+$(L,R)$ with $L$ square invertible on the selected columns.
+Use the integer columns of
+\[
+                         \binom{-dL^{-1}R}{d\,1_{m-a}}
+\]
+as cocharacters. They satisfy all rows by rank. Their image $T_0$
+contains $x^d$ for $x\in H$, by using the unselected coordinates
+of $x$ as parameters and taking the adjugate combinations of the
+selected equations. Thus $H$ is covered by finitely many translates
+of $T_0$. Indeed $T_0$ has $d$-th roots inside itself by splitting
+the parameter powers, so representatives may be taken from the
+finite diagonal $d$-torsion. These translates are disjoint or
+equal and closed. Irreducibility proves the assertion.
+\end{proof}
+
+A maximal torus exists by maximizing the dimension among realized
+codes for monomial lists and conjugating matrices. Inclusion in
+$G$ and dimension are decidable by projection. Proper inclusion
+between tori strictly increases dimension by Lemma~\ref{cf:dense}.
+These arguments also allow one to choose a maximal torus containing
+a specified torus. In fact these choices admit a primitive
+recursive search. Every torus in a diagonal frame lies in the
+$T_0$ computed there. The displayed construction has at most
+$m$ parameter columns, and Cramer's rule bounds each absolute
+exponent by $m! B^m$. Enumerate those integer arrays and leave
+the frame entries as field variables in the projection tests,
+including containment of the prescribed torus. The dimension
+tests also admit these parameters. See the
+\record{lie/torus-review.md}{bounded search and conjugacy review}.
+
+\begin{proposition}\label{cf:conjugacy}
+In an irreducible $G$ any two tori maximal by inclusion are
+conjugate. For any such $T$, put $C=C_G(T)^\circ$. Conjugates of
+$C$ contain a nonempty relative principal open in $G$.
+\end{proposition}
+
+\begin{proof}
+Use coordinates diagonalizing $T$, grouped in blocks by equality
+of the characters. The full matrix centralizer consists of the
+invertible block-diagonal matrices. Choose $Q$ a power of $p$ at
+least $m$ and put $M=Q(m!B^m)!$. For $x\in C_G(T)$, $x^Q$
+is diagonalizable within each block. To see this, triangularize
+by repeatedly choosing an eigenvector and passing to a quotient.
+The polynomial with one linear factor per distinct eigenvalue
+has strictly upper triangular value, killed by the $Q$-th power.
+Thus $x^Q$ is annihilated by the product of the distinct factors
+with eigenvalues raised to $Q$. The elementary coprime polynomial
+projections give diagonalizability. The simultaneous diagonal
+intersection contains $T$, so its torus of Lemma~\ref{cf:diagonal}
+equals $T$ by maximality. Hence
+\begin{equation}\label{cf:power}
+                      x^M\in T \qquad(x\in C_G(T)).
+\end{equation}
+
+Let $C_*$ consist of $x\in C$ whose $M$-th powers have distinct
+scalars on distinct blocks. This is a nonempty open in $C$ since
+$T\subseteq C$, the block characters are distinct and $T$ has
+$M$-th roots. Its dimension is that of $C$ by
+Lemma~\ref{cf:dense}, applied to the closed complement if nonempty.
+
+Map $(g,x)\in G\times C_*$ to $gxg^{-1}$. For two presentations
+of the same element the relative conjugator permutes the blocks,
+by taking $M$-th powers. Within $G$ all matrices permuting these
+blocks are in finitely many cosets of $C_G(T)$, since the kernel
+of the permutation action fixes the blocks. The first coordinate
+of a fibre determines the second, and the fibre also admits all
+changes by $C$ via simultaneous conjugation. Thus every nonempty
+fibre has dimension $\delta(C)$. The image has dimension
+$\delta(G)$ and contains a relative principal open by
+Lemma~\ref{cf:dense}.
+
+The two opens obtained from two tori meet by irreducibility.
+Conjugate both descriptions to this common element. Its $M$-th
+power has eigenspaces the respective block decompositions.
+Thus the same diagonal-block centralizer in $G$ occurs for both
+tori. Each torus lies in that centralizer, so by
+\eqref{cf:power} and divisibility each lies in the other.
+\end{proof}
+
+In any transitive action of $G$ on an orbit of lines in a
+representation given by regular matrices, the lines fixed by $T$
+form at most one orbit under $N_G(T)$. For $y=gx$ with both lines
+fixed, $T$ and $g^{-1}Tg$ lie in the identity component of the
+stabilizer of $x$. Both are maximal there and hence conjugate in
+it. Multiplying $g$ on the right by a suitable stabilizer element
+gives a normalizer element carrying $x$ to $y$. This is the point
+of proving conjugacy for subgroups too. Compare the
+\source{LieType/AlgebraicGroups/MaximalTorusConjugacy}{maximal
+torus argument} in the classification development.
+
+\section{Why commutators suffice}\label{cf:perfect}
+
+Call a presented affine group over $k$ semisimple here if smooth
+and connected as in Section~\ref{cf:presentations}, with no
+nontrivial smooth connected normal closed subgroup with solvable
+points among the presented subgroups. This is the finite-data
+reading of the \record{structure/flat-review.md}{semisimple
+condition}. In this section $\IS$ can use that condition as
+a hypothesis on the given group. No decision procedure for the
+quantifier over subgroups will be required.
+
+\begin{theorem}\label{cf:perfectthm}
+The points of such a group are products of commutators. In
+particular Theorem~\ref{cf:central} applies. Its maximizing cover
+is semisimple in the same sense and admits no further nonisomorphic
+presented central isogeny from a smooth connected group.
+\end{theorem}
+
+The proof uses the ideas of the
+\source{LieType/AlgebraicGroups/CentralizerUnipotentFixed}{fixed
+vector} and \source{LieType/AlgebraicGroups/NormalizerFixedScalar}{fixed
+cocharacter} arguments. The bounded powers above replace the need
+to derive solvability of an arbitrary group with central maximal
+torus.
+
+\subsection{A closed cone}
+Use a faithful matrix presentation of $G$ as in
+Section~\ref{cf:presentations}. Take a composition flag of the
+natural module, finding invariant spaces by testing bases under all
+points of $G$ by projection. Refine inclusions until there is no
+intermediate invariant space, in at most $m$ steps. On any nonzero
+irreducible factor $W$ the matrices of the action are regular.
+For $v\ne0$ take
+\[
+                  O_v=\{a g v:a\in k^\times,\ g\in G\}.
+\]
+Choose $v$ minimizing $\delta(O_v)$, an existential choice by
+projection. The set $X=O_v\cup\{0\}$ is a closed cone spanning $W$.
+Indeed $O_v$ is an irreducible constructible image. Its full ideal
+is computable by Lemma~\ref{cf:dense}. The zero set of that ideal
+has the same dimension by the independent coordinate test, is
+irreducible by the product test, and is stable under $G$ and
+scalars. Its ideal is homogeneous by varying the scalar. It contains
+zero. By Lemma~\ref{cf:dense} it contains a nonempty relative open
+inside $O_v$. The complement of the open is a proper closed part
+and has smaller dimension. Any other nonzero orbit in the closure
+would lie there, contradicting minimality. Spanning follows from
+irreducibility of the module.
+
+For the maximal torus $T$ the module has a decomposition into
+weight spaces, on which the parameter torus acts by distinct
+Laurent monomials. In fact the natural module has these spaces.
+A parameter value distinguishing all the weights exists by the
+grid test, so invariant subspaces and their quotients inherit
+the decomposition by polynomial projections. Choose integer
+exponents of the parameters giving distinct integer weights on
+the blocks by avoiding finitely many rational hyperplanes. For a
+point of $X$ its nonzero component of least occurring weight lies
+in $X$. Apply the cocharacter, multiply by the inverse of the
+lowest power and set the parameter to zero in the polynomial
+equations. Thus every nonzero $T$-stable subspace meeting $X$
+away from zero contains such a line in $X$. By
+Proposition~\ref{cf:conjugacy} all these $T$-stable lines in $X$
+are conjugate by $N_G(T)$.
+
+\subsection{Two consequences of the orbit calculation}
+Let $U$ be an irreducible constructible subgroup of unipotent
+matrices, centralizing $T$ and normalized by $N_G(T)$. Consider
+\[
+                     L=\sum_{u\in U}(u-1)W .
+\]
+This is a finite span by dimension, found by looking for a new
+independent vector by projection. It is normalizer stable. In
+each nonzero weight space the corresponding displacement span
+is proper. Take finitely many witnesses giving a spanning list
+there, and a common finite field containing their matrices and
+the bases. The generated finite group is a $p$-group. Every
+element is unipotent, hence of $p$-power order. If a prime $\ell$
+divides a finite group order, cyclic rotation on the $\ell$-tuples
+with product 1 shows that the number of solutions of $x^\ell=1$
+is divisible by $\ell$, supplying a nonidentity solution. This
+proves the assertion about the order. On the nonzero dual vectors
+the $p$-group has a fixed point by counting orbits modulo $p$.
+That functional annihilates the displacement span, also after
+extending constants. Since $U$ respects the blocks, the intersection
+of $L$ with each block is exactly its displacement span.
+
+Choose the least block for the separating cocharacter. Since $X$
+spans $W$, some vector of $X$ projects outside $L$ on that block.
+Taking its lowest component gives a $T$-line in $X$ outside $L$.
+Transitivity and the same lowest-component test inside $L$ give
+$X\cap L=\{0\}$.
+
+For each nonzero $y\in X$ the set $X\cap(y+L)$ is finite. Indeed
+write a vector of $L$ as $z$ in a basis. The homogeneous equations
+of $X$ restricted to $z$ have only the common zero 0. By
+Lemma~\ref{cf:zero} each coordinate power of some positive exponent
+is in their ideal. Retain only terms of the requisite degree in
+each representation. Replacing the equations by their values at
+$y+z$ therefore expresses each such power modulo the new equations
+by terms of smaller total degree. Reduction by total degree gives
+a finite spanning list for the quotient. Powers of every coordinate
+satisfy a nonzero univariate equation by dependence, proving
+finiteness. The $U$-orbit of $y$ lies in that set. An irreducible
+image in a finite set is a singleton. Thus $U$ fixes $X$ pointwise
+and acts trivially on $W$.
+
+Secondly, let a cocharacter of $T$ be fixed under conjugation by
+the normalizer. Both the least and greatest of its integer weights
+on $W$ occur on $T$-lines in $X$. To see this take the lowest
+component as before, refining ties by a separating cocharacter.
+Use a sufficiently large multiple of the original exponents plus
+the tie breaker, and likewise for their negatives. The extremes
+coincide by normalizer transitivity and invariance. Equality of
+the integer exponents follows by the Laurent polynomial test.
+Thus this cocharacter acts by scalars on $W$.
+
+\subsection{The centralizer and the normalizer product}
+\begin{proof}[Proof of Theorem~\ref{cf:perfectthm}]
+The kernel of the action on all factors of the flag is a normal
+closed subgroup, conjugate into the unit upper triangular group.
+It is solvable, since commutators of matrices differing from 1 by
+entries at least $i$ and $j$ steps above the diagonal differ
+from 1 by entries at least $i+j$ steps above. This follows by
+multiplication modulo that deeper matrix space. Its identity
+component is therefore trivial by the semisimple hypothesis and
+the presentation comparison of Section~\ref{cf:presentations}.
+The group $U$ above is contained in that component, so is trivial.
+The commutators of a normalizer-fixed cocharacter with $G$ also
+lie in the kernel, by the scalar action on each factor. They
+form an irreducible image through 1, so are trivial. The cocharacter
+is central. Since the connected centre is abelian and normal it
+too is trivial, killing that cocharacter.
+
+Use $T,C,M$ of Proposition~\ref{cf:conjugacy}. Write $\Delta$
+for the list of determinants on the weight blocks of the natural
+module and $K$ for its kernel in $C$. This kernel is normalized by
+$N_G(T)$ since the normalizer permutes the weight blocks.
+For $z\in K$, $z^M$ is a block scalar with every block determinant
+one, hence belongs to a fixed finite set. On $K^\circ$ this power
+is identically 1 by irreducibility. Its elements are unipotent.
+In fact their eigenvalues are $M$-th roots of unity, so their
+characteristic polynomials range over a finite set and equal the
+one at 1. Thus $U=K^\circ$ satisfies the preceding test and is
+trivial. In particular $K$ is finite.
+
+For each $x\in C$ choose $t\in T$ with $t^M=x^M$. Then
+$\Delta(x)\Delta(t)^{-1}$ lies in the finite diagonal $M$-torsion.
+The image $\Delta(T)$ is a closed subgroup by
+Lemma~\ref{cf:components}, so the irreducible $\Delta(C)$ lies
+in its identity coset. Therefore $C=TK$. Irreducibility again
+gives $C=T$.
+
+Take representatives $n$ of the finite action of $N_G(T)$ on
+the blocks, of order $b$. Its kernel is $C_G(T)$. Each parameter
+cocharacter $\mu$ gives a normalizer-fixed cocharacter
+$\prod_n n\mu n^{-1}$, hence the trivial one. The product map is a homomorphism on the abelian $T$,
+so by the parameter generators it is trivial on all of $T$.
+For any $t\in T$ this gives
+\[
+                          t^b=\prod_n [t,n].
+\]
+All factors on the right belong to the abelian $T$. Taking $b$-th
+roots in $T$ and including 1 among the representatives gives
+at most $b-1$ commutators per torus element. This holds also for
+all conjugates. By Proposition~\ref{cf:conjugacy} these
+contain a nonempty open in $G$. Every translate of that open
+meets it, so products of commutators give all of $G$. The argument
+uses finite words, since each element is a quotient of two points
+of this open. Thus $2(m!-1)$ commutators suffice, as also checked
+in the \record{local/closed-orbit.md}{closed orbit review}. Reducedness now gives separation.
+
+Apply Theorem~\ref{cf:central}. For any of its covers $q:S\to G$
+the source is smooth connected by Section~\ref{cf:presentations}.
+If $N$ is a presented smooth connected normal closed subgroup with
+solvable points, $q(N)$ is an irreducible constructible subgroup,
+hence closed. It is normal by point surjectivity and solvable
+as an image. Its reduced presentation is smooth connected, and
+the normality identity holds in the product domain as explained
+above. Thus $q(N)$ is trivial. The points of $N$ lie in the finite
+kernel, so irreducibility and reducedness make $N$ trivial too.
+Finally a finite faithfully flat presented central isogeny onto
+the maximizing source has nonzero finite-dimensional fibres by
+base change to points. Each has a point by Lemma~\ref{cf:zero}
+and only finitely many by dependence of coordinate powers. With
+smooth connected source it is therefore a further cover of the
+class already treated. It must be an isomorphism.
+\end{proof}
+
+The argument uses semisimplicity only for the original group and
+individual exhibited subgroups. The search over covers tests the
+domain condition, surjectivity, kernel finiteness and centrality.
+The semisimple conclusion is proved after the search. No
+quantification over arbitrary Hopf ideals is part of the search.
+
+\section{Rational points in positive characteristic}\label{cf:lang}
+
+The component of a constructible matrix group can be computed by
+primitive recursion. The branch $Y$ of Section~\ref{cf:domain},
+with the extension to Boolean formulas in Lemma~\ref{cf:dense},
+is irreducible since its ideal is prime, and has full dimension.
+Translate it through 1. Proposition~\ref{cf:word} gives the
+irreducible closed subgroup generated by that translate. It has
+full dimension and lies in the identity component, hence equals
+that component. This also gives its full ideal by
+Lemma~\ref{cf:dense}. We need no bound on the complexity of a
+maximal disjoint family from Lemma~\ref{cf:components}.
+
+\begin{lemma}[Lang's equation]\label{cf:langlemma}
+Let $G$ be an irreducible constructible matrix group and $F$ a
+constructible endomorphism such that
+$F^a(h)=A h^{[q]} A^{-1}$ for $a\ge1$, $q>1$ a power of $p$
+and entrywise powering. Then $h\mapsto h^{-1}F(h)$ is surjective.
+\end{lemma}
+\begin{proof}
+For $u\in G$ consider the map $h\mapsto z=h^{-1}uF(h)$. With
+$S(v)=vF(v)\cdots F^{a-1}(v)$, iteration gives
+\[
+                 h^{[q]}=A^{-1}S(u)^{-1}h S(z)A.
+\]
+For fixed $z$ each entry's $q$-th power is thus linear in the
+entries. Reduction decreasing total degree shows that monomials
+of individual degrees below $q$ span the quotient by these
+equations. Each entry satisfies a nonzero univariate equation by
+dependence. Hence every fibre is finite. The image is constructible
+of full dimension by the graph computation of
+Section~\ref{cf:presentations}. It contains a nonempty relative open
+by Lemma~\ref{cf:dense}. Intersect it with the open for $u=1$.
+The resulting equation $b^{-1}uF(b)=c^{-1}F(c)$ gives
+$u=(cb^{-1})^{-1}F(cb^{-1})$. Projection supplies witnesses.
+\end{proof}
+
+Here is a criterion for the
+\source{LieType/AlgebraicGroups/FrobeniusFixedPrimeOrder}{fixed
+prime-order argument}. Write $F$ for entrywise $q$-power Frobenius.
+The field fixed by it is the set of $q$ roots of $X^q-X$, closed
+under field operations and of size $q$ by separability. We denote
+it by $\F_q$.
+
+\begin{proposition}\label{cf:flag}
+Let $Z$ be a constructible subgroup of $\GL_m(k)$ preserved by $F$,
+and $H=Z^\circ$. If for some complete flag $B$ the intersection
+of $H$ with the unitriangular group $N_B$ of that flag has positive
+dimension, then $H$ contains an element of order $p$ over $\F_q$.
+There is a primitive recursive procedure to find one.
+\end{proposition}
+\begin{proof}
+The condition $F(Z)\subseteq Z$ gives equality since each point
+has finite orbit. Frobenius transports equations by raising their
+coefficients, hence preserves components and dimension. Choose $B$
+maximizing the dimension of $H\cap N_B$, writing $U_B$ for its
+identity component. This is a finite calculation by projection,
+since the dimension tests for the fibre keep the flag as parameter.
+Write $U=U_B$. We have $F(U)=U_{F(B)}$.
+
+Choose from each of $U,F(U)$ a list of at most $m^2$ elements
+whose differences from the identity span the corresponding space
+of differences. For both lists take a common finite field $L$
+including flag bases. In the finite group $H\cap\GL_m(L)$ both
+lists generate $p$-groups by triangularity. A conjugator $x$ in
+this finite group puts the first list into a $p$-subgroup containing
+the second. Indeed for a group of order $p^a b$ with $p\nmid b$,
+the number of subsets of size $p^a$ is prime to $p$ by comparing
+coefficients in $(1+X)^{p^a b}=(1+X^{p^a})^b$ modulo $p$. A left
+translation orbit of these subsets of size prime to $p$ has a
+stabilizer of order divisible by $p^a$ and dividing $p^a$ by its
+free action on the subset. Every $p$-subgroup fixes a coset of
+this stabilizer by counting modulo $p$, proving the assertion.
+
+Such a finite $p$-group fixes a flag with trivial action on successive
+quotients. Count its orbits on the nonzero vectors modulo $p$, then
+repeat on the quotient by a fixed line. For the resulting flag $D$
+the conditions $(g-1)D_i\subseteq D_{i-1}$ are linear in $g-1$.
+They therefore hold on all of $xUx^{-1}$ and $F(U)$. Both are in
+$U_D$ by irreducibility, and both equal it by maximal dimension and
+closedness. Take $g\in H$ with $g^{-1}F(g)=x^{-1}$ by
+Lemma~\ref{cf:langlemma}. Then $W=gUg^{-1}$ is $F$-stable,
+irreducible, unitriangular in a suitable basis and of positive
+dimension.
+
+Such a $W$ has a triangularizing flag over $\F_q$. The nonzero
+common fixed space is cut out using a finite basis of differences.
+Its reduced row echelon description is $F$-fixed by uniqueness,
+so take a rational fixed line and continue in the quotient. The
+old triangularizing flag projects to a filtration with trivial
+successive actions, from which repeated spaces can be deleted.
+
+Choose an above-diagonal entry with smallest gap from the diagonal
+nonzero somewhere on $W$. Its value $f$ is additive by matrix
+multiplication and commutes with $F$. Its constructible irreducible
+image is infinite since it has more than one point. Thus it is
+cofinite and equals $k$ since two cofinite translates meet.
+If $(\ker f)^\circ$ has positive dimension, repeat with this
+smaller group. Dimension decreases strictly by Lemma~\ref{cf:dense}.
+After at most $m^2$ passes the kernel $K$ is finite, since all
+its one-coordinate projections then have dimension zero.
+All these operations on presentations are primitive recursive.
+The iteration checks the groups, flag equations, dimension and
+$F$-stability at each step, using the domain test for irreducible
+reduced models.
+
+Keep a nonidentity fixed element in $K$ if one exists. Otherwise
+$a\mapsto aF(a)^{-1}$ is bijective on $K$, since equality at
+$a,b$ makes $b^{-1}a$ fixed. Choose $w$ with $f(w)=1$ and solve
+$aF(a)^{-1}=w^{-1}F(w)$ in $K$. Then $wa$ is fixed and has
+$f(wa)=1$. In either case take the last nonidentity successive
+$p$-power. A $p$-power exponent at least $m$ already gives the
+identity.
+\end{proof}
+
+A nonconstant additive polynomial curve in $Z$ suffices. It lies
+in $H$ by irreducibility. Take the same finite spanning list of
+differences as above. The resulting elementary abelian group is
+unitriangular in some basis, so a flag works for the whole curve.
+A nonconstant entry has infinite image by the polynomial test.
+This is the input used in the
+\record{lie/fixed-prime.md}{first proof}. Section~\ref{cf:tangent} gives
+another way of finding the required flag.
+
+\subsection{What happens to the original descending chain?}
+
+We can also keep the Sylow tower in the
+\source{LieType/AlgebraicGroups/FrobeniusFixedPrimeOrder}{original
+argument}. The ranks of spaces of strictly upper triangular
+matrices control every strict change.
+
+\begin{proposition}\label{cf:sylowchain}
+Take $H=Z^\circ$ for a constructible $F$-stable $Z\le\GL_m(k)$.
+Let $X_0\le X_1\le\cdots$ be finite subgroups exhausting $H$, each
+preserved by $F$. Let $P_i$ be nested Sylow $p$-subgroups of $X_i$.
+Use fixed primitive recursive lists in arithmetic. Put
+\[
+             P=\bigcup_i P_i,\qquad
+             T_i=\{g\in H:g^{-1}F(P_i)g\subseteq P\}.
+\]
+Then $P=H\cap N_B$ for some full flag $B$, so it is already closed.
+The sets $T_i$ have at most $m(m-1)/2$ strict drops and are
+eventually one coset of $N_H(P)$.
+\end{proposition}
+\begin{proof}
+The spaces $L_i$ spanned over $k$ by the matrices $a-1$ for
+$a\in P_i$ increase. Take $s$ realizing the largest attained rank
+by existential maximization with bound $m^2$. The finite $p$-group
+$P_s$ acts trivially on successive quotients of some flag $B$
+by the orbit argument above. Lowering the flag is linear in $a-1$.
+Since $L_i\subseteq L_s$ for all $i$, every $P_i$ lies in $N_B$.
+But $X_i\cap N_B$ is a finite $p$-group, by writing its matrices
+in this basis over a common finite field. It contains $P_i$ and
+therefore equals $P_i$. This proves the first assertion.
+
+For $g\in H$, membership in $T_i$ is just the requirement that
+$g^{-1}(F(a)-1)g$ lower the flag for every $a\in P_i$. Dependences
+are carried to dependences by powering their coefficients. Thus
+a strict drop requires a rank increase. All the spaces lie in
+the flag-lowering space of dimension $m(m-1)/2$, and $T_i=T_s$
+from $s$ on.
+
+Choose $x\in X_s$ with $F(P_s)=xP_sx^{-1}$ by finite Sylow
+conjugacy. Then $x\in T_s$. For any $g\in T_s$ take $j$ with
+$g\in X_j$. For $i\ge\max(j,s)$,
+\[
+           g^{-1}F(P_i)g\subseteq X_i\cap P=P_i .
+\]
+Equal cardinalities give equality, hence $g^{-1}F(P)g=P$.
+This identity also suffices for membership, so $T_s=xN_H(P)$.
+\end{proof}
+
+In the application take $X_i$ fixed by $F^{(i+1)!}$ in $H$,
+and choose the least Sylow mask extending the previous one.
+Every matrix has finite Frobenius orbit. These are primitive
+recursive tables by the field construction. The proof uses no
+computable last-change bound. See the
+\record{editor/11-sylow-tower.md}{comparison with the source}.
+
+\section{Finding a unipotent subgroup by truncated lifting}\label{cf:tangent}
+
+We give a second criterion for Proposition~\ref{cf:flag}. All
+tangent calculations below refer to finite lists of polynomial
+equations. A tangent vector $v$ at $x$ is a solution $x+tv$
+modulo $t^2$. We use the full ideal of point identities unless
+a different ideal is specified. For matrices we keep a reciprocal
+determinant coordinate. Its tangent component is forced by the
+others by differentiating the inverse equation.
+
+\begin{lemma}\label{cf:positive}
+Let $H\le\GL_m(k)$ be an irreducible constructible subgroup which
+is not a torus. For some full flag $B$, $H\cap N_B$ has positive
+dimension.
+\end{lemma}
+\begin{proof}
+Choose a maximal torus $T$ as in Section~\ref{cf:tori}. If
+$C=C_H(T)^\circ$ is larger than $T$, use the kernel $K$ of the
+block determinants in $C$. As in Section~\ref{cf:perfect}, the
+power \eqref{cf:power} gives $C=TK$ and every element of $K^\circ$
+is unipotent. These steps use no semisimplicity. If $K^\circ$ were
+trivial then $C$ would be a finite union of cosets of $T$, contrary
+to irreducibility and proper inclusion. Thus $K^\circ$ has positive
+dimension. Take a finite list spanning its differences from 1.
+In a common finite field these generate a $p$-group by the rotation
+argument of Section~\ref{cf:perfect}. A fixed flag works for the
+whole subgroup by linearity as in Proposition~\ref{cf:flag}.
+
+Suppose now $C=T$. Diagonalize $T$ and choose a parameter
+cocharacter $\lambda$ separating its weight blocks. Conjugation
+multiplies entry $ij$ by the parameter to the integer power
+$w_{ij}=a_i-a_j$, where $\lambda$ has diagonal exponents $a_i$.
+The entries of $g-1$ have the same weights. Give the shifted
+reciprocal determinant weight zero. Some entry of nonzero weight
+is nonzero somewhere on $H$, since otherwise $H=C$.
+
+At least one such entry has nonzero differential at 1. Indeed,
+write the shifted coordinates as $y_i$ using a single index.
+If a coordinate is zero on every tangent vector, its linear form
+is in the row span of the linear parts of the equations, by
+elimination. Hence in the coordinate ring it is a sum of terms
+of degree at least two in the $y_i$. In this equality one can
+keep just the terms of the same weight as the left side, by
+conjugating and comparing Laurent coefficients. Each monomial of
+nonzero weight uses a variable of nonzero weight. If every such
+coordinate had zero differential this would give
+$Y=RY$ for their column $Y$, where every entry of $R$ vanishes
+at 1. The adjugate shows $\det(1-R)Y=0$, impossible in the domain
+since the determinant has value 1 there.
+
+Reverse the cocharacter if needed. Fix a tangent vector with
+a nonzero entry of positive weight. Take $W\ge1$ bounding absolute
+weights, and $D\ge1$ bounding the degrees of generators of the
+full ideal. By smoothness lift the tangent vector to a point
+$A(t)$ modulo $t^{DW+1}$, including the inverse coordinate.
+For $DW=1$ the vector already suffices. Otherwise lift one
+coefficient at a time through square-zero ideals using the section
+of Section~\ref{cf:smooth}. Use representatives of degree at most
+$DW$. Choose
+\[
+     \frac ab=\min_{i:\,w_i>0,\ y_i(A(t))\ne0}
+                   \frac{\operatorname{ord}_t y_i(A(t))}{w_i}
+                     \quad (0<a\le b).
+\]
+In the shifted coordinates substitute $t=s^b$ and conjugate by
+$\lambda(s^{-a})$. All resulting powers are nonnegative. At zero
+every shifted coordinate of nonpositive weight vanishes, and
+at least one positive-weight coordinate survives.
+
+This specialization satisfies the equations of $H$. Each weight
+part of a generator belongs to the full ideal by the same Laurent
+coefficient test. Its value before conjugating vanishes modulo
+$s^{b(DW+1)}$. Conjugation costs at most $aDW$ powers, so the
+constant term still vanishes. Thus we have a nonidentity element
+of $H$, unitriangular in order of decreasing $a_i$. Its conjugates
+by $\lambda$ stay in that unitriangular group and have a nonconstant
+entry, giving positive dimension.
+\end{proof}
+
+\begin{lemma}\label{cf:average}
+Let a finite group $A$ of order prime to $p$ act by conjugation on
+a presented reduced connected matrix group $G$. Every invariant
+tangent vector at 1 belongs to the tangent space of the reduced
+identity component of the fixed point group.
+\end{lemma}
+\begin{proof}
+Starting with $1+tv$ modulo $t^2$, lift through every requested
+finite order, one coefficient at a time. Smoothness gives a lift.
+Above a fixed truncation the allowed highest coefficients form an
+affine solution space by the linear first-order expansion. Average
+the lifts over $A$. The division by $|A|$ is available, and conjugation
+is linear on matrices and fixes the reciprocal determinant.
+This supplies an invariant lift.
+
+Let $Z$ be cut out by the equations of $G$ and the fixed-point
+conditions. If $f$ vanishes on $Z^\circ$, multiply it by a
+polynomial $P$ nonzero at 1 and vanishing on all other components.
+Take one separating equation for each of the finitely many other
+components and multiply. Lemma~\ref{cf:zero} gives an exponent
+$h\ge1$ such that $(Pf)^h$ belongs to the displayed ideal of $Z$.
+Evaluate on an invariant lift modulo $t^{h+1}$. The coefficient of
+$t^h$ is $(P(1)\,df_1(v))^h$, giving $df_1(v)=0$. This applies
+to every generator of the full ideal of $Z^\circ$. The proof
+does not identify the displayed fixed-point ideal with its radical
+without justification.
+\end{proof}
+
+\begin{corollary}\label{cf:onetest}
+Let $Z\le\GL_m(k)$ be constructible and preserved by entrywise
+$q$-power Frobenius, and put $H=Z^\circ$.
+Then $H$ is not a torus if and only if $H$ contains a nonidentity
+point of $p$-power order, and these are equivalent to the existence
+in $H$ of an $\F_q$-rational element of order $p$.
+\end{corollary}
+\begin{proof}
+A torus has no nontrivial point of $p$-power order since
+$X^{p^a}-1=(X-1)^{p^a}$. If $H$ is not a torus,
+Lemma~\ref{cf:positive} gives the input for
+Proposition~\ref{cf:flag}. The rational element supplies the
+point of $p$-power order.
+\end{proof}
+
+Thus in the fixed-prime statement one can weaken the hypothesis
+of an infinite $p$-subgroup in $H$ to a single nontrivial
+$p$-element of $H$. A $p$-element of $Z$ alone would not do.
+A finite group generated by one transvection has trivial identity
+component.
+
+\section{The rational four-group lemma in type E7}\label{cf:e7}
+
+The preceding criteria give a direct proof of the
+\source{LieType/AlgebraicGroups/E7RationalFourFixedPrime}{rational
+four-group lemma}. We specify the model since it differs from
+the 56-dimensional one considered later. The
+\source{LieType/AlgebraicGroups/E7AdjointTangentFixed}{tangent
+calculation} in the source is related. We only need an injection
+into the tangent space.
+
+\begin{theorem}\label{cf:e7thm}
+Let $q$ be a positive power of an odd prime $p$. Take the adjoint group $G$ of
+type $E_7$ over $k=\overline{\F}_p$ generated by the letters of
+the \source{Blueprint/Chevalley}{specified adjoint model}. If two
+commuting involutions of $G$ have entries in $\F_q$, their common
+centralizer in $G$ contains a matrix of order $p$ with entries
+in $\F_q$.
+\end{theorem}
+
+\subsection{Integer matrices}
+Number the nodes from 0 through 6. The Cartan matrix $C$ has
+diagonal 2 and entries $-1$ on edges $02,13,23,34,45,56$ in
+both directions, with zeros elsewhere. The roots are obtained from
+the seven coordinate vectors $\alpha_i$ by reflections
+$v\mapsto v-(Cv)_i\alpha_i$. Use the seven vectors $h_i$ and one
+vector $e_\alpha$ per root as a basis of $V$. Their weights are
+respectively zero and $\alpha$. Write $X_i(t)$ and $Y_i(t)$ for
+the positive and negative simple letters. For sign $s=1,-1$,
+respectively, put $\beta=s\alpha_i$. The letter sends
+\[
+ \begin{split}
+ h_j&\longmapsto h_j+|C_{ji}|t e_\beta,\qquad
+ e_\beta\longmapsto e_\beta,\\
+ e_{-\beta}&\longmapsto e_{-\beta}+t h_i+t^2 e_\beta.
+ \end{split}
+\]
+On another $e_\alpha$ take the sum of
+$\binom{d+j}{j}t^j e_{\alpha+j\beta}$ over $j\ge0$ with that
+label present, where $d$ is the greatest $i'\ge0$ with
+$\alpha-i'\beta$ a root. The finite reflection list bounds this
+scan. By Proposition~\ref{cf:word} the group generated over $k$
+is irreducible and closed, since the letters have polynomial
+entries and inverses and specialize to 1.
+
+We use the following finite integer checks. The
+\record{editor/e7.json}{certificate} lists the roots and 133
+sparse matrices defining a linear map $D:V\to\operatorname{End}(V)$.
+Columns are images of basis vectors. Each triple is row, column,
+coefficient, with indices starting at zero. The
+\record{editor/e7-check.py}{checker} uses the displayed rules
+independently of the \record{editor/e7-build.py}{construction of
+the certificate}. All polynomial identities use full coefficient
+lists over $\Z$.
+
+\begin{enumerate}
+\item The orbit from the simple list closes with 126 roots.
+Every nonsimple positive root can be decreased by a single simple
+root to a positive root. The negative list has the opposite
+property. All roots belong to one of these sign classes.
+The determinant is 2.
+\item Each letter $g(t)$ is $1+tA+t^2B$ with $A^2=2B$, $A^3=0$
+and inverse $g(-t)$. For
+$n_i(t)=X_i(t)Y_i(-t^{-1})X_i(t)$ the product $n_i(t)n_i(-1)$
+is diagonal with entries $t^{(C\alpha)_i}$ on the roots and 1
+on the other seven entries. The matrix $n_i(1)$ preserves the
+zero block and sends each $e_\alpha$ to $\pm e_{s_i\alpha}$,
+where $s_i$ is the indicated simple reflection. These are 882
+signed column tests.
+\item The matrices $D(e_\alpha)$ have support only where row weight
+minus column weight equals $\alpha$, and each has an entry $\pm1$.
+For some $\epsilon_i=\pm1$, the two simple images
+$D(e_{\alpha_i}),D(e_{-\alpha_i})$ are $\epsilon_i X_i'(0)$ and
+$-\epsilon_i Y_i'(0)$. The matrix $D(h_i)$ is diagonal with entries
+$-\epsilon_i(C\alpha)_i$ on roots and zero elsewhere.
+For every one of the fourteen letters and each basis vector $v$
+the 1,862 identities
+\[
+                          g(t)D(v)=D(g(t)v)g(t)
+\]
+hold through degree four, the maximum possible product degree.
+\item For $b\in\{0,1\}^7$ the count of roots with odd $b\cdot\alpha$
+has the following distribution.
+\[
+\begin{array}{c|rrrr}
+\text{count}&0&54&64&70\\ \hline
+\text{number of sign lists}&1&28&63&36
+\end{array}
+\]
+\end{enumerate}
+
+For reproducibility the root check starts at the seven simple
+vectors, adds all reflections and checks both reachability and
+closure. The term for each string is computed by scanning roots
+on its coordinate line. Matrix products multiply and add integer
+coefficients with exponent addition, including negative powers
+in the torus check. The displacement and unit tests need only
+the listed nonzero entries. The last test enumerates all 128 lists.
+The \record{editor/e7-check.txt}{output} includes rejection of
+deliberately altered data. These are finite arithmetic identities,
+so verification can use the same bounded loops in $\IS$.
+
+\subsection{Centralizing two involutions}
+\begin{proof}[Proof of Theorem~\ref{cf:e7thm}]
+The map $D$ is injective in odd characteristic by the distinct
+displacements, unit entries and determinant on the simple-root
+positions of the diagonal matrices. Equivariance extends from
+letters to their products and inverses. Its image lies in the
+tangent space of $G$ at 1. Indeed the simple derivatives are
+tangent by substitution into the point identities. The subspace
+of vectors whose images are tangent is invariant by equivariance
+and conjugation, and contains all positive and negative simple
+vectors. Applying the simple letters and taking coefficients gives
+the $h_i$ and successively every other root vector by the
+predecessor property. For a nonsimple step the first coefficient
+is a unit, since the simply laced string at a step to another
+root has $d=0$. Explicitly the integer quadratic form $v^tCv$
+equals 2 on every root by reflection invariance. If $\alpha+\beta$
+is a root, then $\alpha^t C\beta=-1$, so
+$(\alpha-j\beta)^t C(\alpha-j\beta)>2$ for every $j\ge1$.
+Coefficient extraction here is justified by interpolation over $k$.
+
+The diagonal group $T$ fixing all $h_i$ and acting on $e_\alpha$
+by $a^\alpha$ for $a\in(k^\times)^7$ lies in $G$. Indeed the
+torus words realize the monomial map of matrix $C$, which is onto
+by adjugate exponents and taking square roots. Its centralizer in
+$G$ equals $T$. An element $g$ of the centralizer acts by scalars
+on the distinct root lines. With scalars $a_i,b_i$ on the pair
+of simple lines, equivariance gives
+$g X_i'(0)=a_i X_i'(0)g$. Applying this to $e_{-\alpha_i}$
+gives $g h_i=a_i b_i h_i$. Applying it to $h_i$ gives
+$a_i b_i=1$ since $2\ne0$. The same coefficient comparison along
+the predecessor chains, using $Y_i$ on the negative side, gives
+scalar $a^\alpha$ on every line. This proves maximality of $T$.
+
+Every element of $G$ has the same characteristic polynomial as
+some point of $T$. To see the closed condition involved, for a
+variable monic polynomial $P$ of degree 133 take variables
+$z_1,\ldots,z_{133}$ and work modulo $P(z_i)$ for every $i$.
+The monomials of individual exponents below 133 are a basis.
+Impose equality of the coefficients of $\prod_i(X-z_i)$ with
+those of $P$, and the equations of the diagonal $T$ after
+clearing denominators. Work on the open of nonzero constant
+coefficient, so all candidate $z_i$ are nonzero. The new quotient
+is nonzero precisely when the matrix of these additional relations
+multiplied by all basis monomials has rank below the basis size.
+The entries are polynomial in the coefficients by monic division.
+Hence the condition is relatively closed by minors, and by
+Lemma~\ref{cf:zero} it is equivalent to realizability on $T$.
+On $G$ it contains a nonempty open by Proposition~\ref{cf:conjugacy}
+and $C_G(T)=T$, so holds everywhere.
+
+For an involution the matching diagonal has just signs, hence
+its parameters, read on the simple roots, are signs. By the table
+the negative multiplicity on $V$ is at most 70. For a commuting
+pair $x,y$, simultaneous eigenspaces exist using the projections
+$(1\pm x)/2$ and $(1\pm y)/2$. Each dimension outside the common
+positive space is counted twice among the negative multiplicities
+of $x,y,xy$ (zero for an identity). Thus
+\[
+                       \dim V^{\langle x,y\rangle}
+                       \ \ge\ 133-3\cdot70/2=28 .
+\]
+This count takes place in the integers even at $p=3$.
+
+Let $Z=C_G(x,y)$ and $H=Z^\circ$. Equivariance of $D$ and
+Lemma~\ref{cf:average} give at least 28 independent tangent vectors
+of $H$. If $H$ were a torus, extend it to a maximal one and use
+Proposition~\ref{cf:conjugacy} to place it inside $T$. Its tangent
+space would then have dimension at most seven, since on $T$ the
+simple entries determine all others by Laurent expressions.
+Therefore $H$ is not a torus. Apply Lemma~\ref{cf:positive}.
+Frobenius preserves $G$ by the letter formulas and fixes $x,y$,
+so preserves $Z$. Proposition~\ref{cf:flag} proves the claim.
+\end{proof}
+
+So far the conclusion gives rational matrices in the geometric
+adjoint group. The next step treats generation over the ground
+field.
+
+\section{Descent to the finite generators}\label{cf:ground}
+
+Let $H_q$ be generated by the same simple letters using only
+parameters in $\F_q$, and $G^F$ the fixed matrices in $G$.
+The \source{LocalAnalysis/WeakClosure81/Asc80BExcE7}{weak closure
+application} uses a separate
+\source{HardMathSupport/Malle/SeitzCube/LandingE7}{ground-field
+descent}. We need its odd-characteristic case.
+
+\begin{proposition}\label{cf:odd}
+With the hypotheses of Theorem~\ref{cf:e7thm}, $H_q$ is normal in
+$G^F$ and equals its derived subgroup, of index at most two. In particular
+the element of order $p$ in that theorem belongs to $H_q$.
+\end{proposition}
+\begin{proof}
+Write $D_\alpha=D(e_\alpha)$ and put
+\[
+                 x_\alpha(u)=1+u D_\alpha+u^2D_\alpha^2/2.
+\]
+For simple roots of either sign these are precisely the respective
+letters up to a parameter sign. Write $r_i=n_i(1)$. The signed
+column identities and equivariance imply that $r_i$ conjugates
+$x_\alpha(u)$ to $x_{s_i\alpha}(\pm u)$. By reflection reachability
+all these matrices are additive one-parameter subgroups of $G$,
+and at parameters in $\F_q$ they belong to $H_q$. They are
+normalized by $T$, scaling the parameter by the root character.
+
+For nonopposite roots $\alpha,\beta$ the two subgroups commute
+unless $\alpha+\beta$ is a root, in which case the commutator of
+their elements at $s,t$ belongs to the root subgroup at
+$\alpha+\beta$ with parameter $\pm st$. Here are details to
+avoid a reduction problem at three. Conjugate first so $\alpha$
+is positive simple. By the string formula and equivariance
+\[
+       x_\alpha(s)D_\beta x_\alpha(s)^{-1}
+                =D_\beta\quad\text{or}\quad
+                 D_\beta\pm sD_{\alpha+\beta}.
+\]
+In the second case $\beta$ and $\alpha+\beta$ have no root sum
+by the quadratic form. The first case for such pairs already
+implies that their two $D$ matrices commute, by comparing linear
+coefficients. Each has cube zero, and the sum displayed above
+has cube zero since it is conjugate to $D_\beta$. The exponential
+of $t$ times the sum equals the product of the two exponentials
+over $\Q$, by the binomial formula through degree four. This
+calculation is legitimate over $\Q$ since the verified signed
+matrix, divided power and equivariance identities are integral.
+The resulting equality uses denominators that are powers of two
+only. It therefore holds also in every odd characteristic.
+Multiplying by $x_\beta(-t)$ proves the commutator rule. The case
+$\beta=\alpha$ follows just from additivity.
+
+For a set of positive roots closed under root addition when the
+sum is a root, every word collects into one product, one factor
+per root in any specified order. Indeed modulo factors of height
+at least $j+1$, factors of height $j$ commute with all the others
+by the rule just proved. The subgroups generated by the higher
+roots are normal by that same rule. Starting from height one
+match the product to the desired word one layer at a time.
+Concretely a higher root factor passes across any earlier factor
+by leaving at most one additional higher root factor on its side,
+so moving an entire list past one letter at most doubles its
+length. Each layer needs only the supplied length and the length
+of the target ordered prefix many such passes, grouping factors
+of the current height by adding their parameters. This is bounded
+iteration in the fixed root list. Uniqueness follows by comparing
+matrix entries of successively larger row-minus-column weight
+height. At weight difference $\alpha$ the new linear contribution
+is the parameter times $D_\alpha$. All products of two or more
+positive differences, including the quadratic letter terms, use
+lower heights. The distinct displacements and unit entries prove
+the claim over $k$.
+
+Let $U$ use all positive roots and $B=TU$. With labels in
+decreasing height order, $U$ is upper unitriangular and $T$ is
+diagonal, giving unique factors in $B$. For each permutation $w$
+of the roots generated by the simple reflections choose a product
+$n_w$ of $r_i$ inducing it, choosing 1 for the identity. This
+requires at most the finite permutation group size many extensions
+of a list. The $r_i$ normalize $T$, since they preserve the zero
+block and permute root lines by the lattice reflections. Two
+such words inducing the same root permutation differ by a matrix
+centralizing $T$, hence by a member of $T$.
+
+We claim $G=\bigcup_w B n_w B$. It suffices to multiply on the
+right by $B$ and by the $r_i$, since negative simple subgroups
+are conjugates of the positive ones and $r_i^2\in T$. A simple
+reflection preserves all positive roots except its own, by the
+unchanged other coordinates and the sign test. Collecting with
+that root first gives
+\[
+                 B n_w B r_i B
+                   = B n_w x_{\alpha_i}(k) r_i B.
+\]
+If $w\alpha_i$ is positive this lies in $B n_{ws_i} B$.
+The zero parameter works the same way. If $w\alpha_i$ is negative,
+use $X_i$ with its original parameter sign, and let $s\ne0$.
+By the definition of $n_i$ and $n_i(-s)=n_i(s)^{-1}$,
+\[
+       Y_i(1/s)=X_i(s)n_i(-s)X_i(s),\qquad
+       X_i(s)r_i=Y_i(1/s)X_i(-s)n_i(s)r_i .
+\]
+The last two normalizer factors have product in $T$, since
+$n_i(s)n_i(-1)\in T$, $n_i(-1)=r_i^{-1}$ and $r_i^2\in T$.
+Conjugation by $n_w$ carries $Y_i(1/s)$ into $U$, so this case
+lies in $B n_w B$. This proves the claim by induction on words.
+Membership in the finite union is a projection test.
+
+Write $U_w$ for the factors of $U$ on roots $\alpha>0$ with
+$w^{-1}\alpha<0$. Those roots and their positive complement
+separately satisfy the root addition condition. Collecting with
+$U_w$ first gives
+\[
+                         G=\bigcup_w U_w n_w B .
+\]
+For fixed $w$ this expression has unique $U_w$ and $B$ factors,
+since $n_w^{-1}U_w n_w$ is lower unitriangular. No disjointness
+assertion for different $w$ is needed. If the product is fixed by
+$F$, so are its two factors since $n_w$ is defined over the prime
+field. The unique root parameters and the simple diagonal values
+are then in $\F_q$. Thus $G^F=H_q T^F$. The finite torus normalizes
+$H_q$ by the scaling formula, and every square in $T^F$ belongs
+to $H_q$. Indeed use the adjugate of $C$ on the seven parameters
+in the torus words, now obtaining their squares without extracting
+any roots.
+
+In fact the finite quotient is abelian and every simple letter
+belongs to the derived group. Commute with the rational diagonal
+having simple parameter $-1$ at that node and 1 elsewhere. This
+multiplies the additive parameter by $-2$ in the commutator, which
+is onto in odd characteristic. Thus $(G^F)'=H_q$. On the seven
+square classes of the parameters, one binary coordinate per node,
+the torus words act by $C$ modulo two. Each coordinate has two
+classes by counting the fibres of the squaring map. The kernel
+of $C$ modulo two consists of the multiples of $(0,1,0,0,1,0,1)$
+by its seven rows. The image on the classes therefore has index
+two. Since all squares are already accounted for, the index in
+$G^F$ is at most two, as in the
+\source{LieType/Chevalley/CLSOddE7RationalDerivedIndex}{derived
+index lemma}.
+\end{proof}
+
+Consequently the order-$p$ matrix comes from the finite generator
+group, and still commutes with the two given matrices there by
+entrywise injectivity. This verifies the step of the application
+after two such matrices have been supplied. The preceding reduction
+from abstract automorphisms to that situation has other inputs.
+
+\section{An equivariant cover and two finite tests}\label{cf:lift}
+
+We return to the cover construction to treat the
+\source{LieType/AlgebraicGroups/ReductiveFixedComponentsThree}{equivariance
+requirement}. Here a presented smooth connected affine group is
+reductive when it has no nontrivial presented smooth connected normal
+unipotent subgroup. Unipotence on points is tested in the faithful
+matrix realization. Indeed $p$-power order is equivalent to having
+only eigenvalue 1 in that realization, and implies unipotence in
+every other matrix representation. For semisimplicity the exclusion
+is of solvable subgroups as in Section~\ref{cf:perfect}. We retain
+the distinction between the reduced connected centre and the full
+scheme centre.
+
+\begin{proposition}\label{cf:tests}
+For a presented affine group over $k$, smooth connected reductivity
+and smooth connected semisimplicity in these senses admit primitive
+recursive tests.
+\end{proposition}
+\begin{proof}
+Test the domain condition first. In a composition flag of a faithful
+module as in Section~\ref{cf:perfect} take two subgroups
+\[
+ R=\{g:g\text{ acts trivially on every factor}\},\qquad
+ P=\{g:g\text{ acts by a scalar on each factor}\}.
+\]
+Both are normal and closed. The first is unipotent and the second
+solvable since $P/R$ is abelian. Thus $R^\circ=1$ is necessary for
+reductivity and $P^\circ=1$ necessary for semisimplicity.
+
+For the first converse, a unipotent normal subgroup has a nonzero
+fixed vector on each factor. The proof using finitely many spanning
+differences and a finite $p$-group in Section~\ref{cf:perfect}
+works on vectors as on the dual. The fixed space is invariant by
+normality, hence the full factor. A connected such group is thus
+in $R^\circ$.
+
+For the second converse, a nontrivial connected solvable normal
+subgroup gives a nontrivial irreducible abelian normal subgroup $A$
+by taking the last nontrivial term of the derived series on points.
+Each term is an irreducible closed group by
+Proposition~\ref{cf:word} applied to the commutator image. Each
+proper step lowers dimension by Lemma~\ref{cf:dense}, and equality
+persists. This is a bounded computation, also proving the
+derived-series test for solvability of a connected group.
+
+On each irreducible factor choose a basis for the span of the
+action matrices of $A$ from those matrices. They have a common
+eigenvector, by taking successive nonzero eigenspaces and using
+commutation. There are finitely many possible joint eigenvalue
+lists. On a corresponding joint eigenspace all of $A$ acts by
+scalars. Normality makes the ambient group permute these nonzero
+spaces. Each stabilizer is closed of finite index, so is the whole
+irreducible group. Simplicity of the factor gives scalar action
+on it. Hence $A\subseteq P^\circ$, proving the converse. All
+the components used in the tests are computable by
+Section~\ref{cf:lang}.
+\end{proof}
+
+\begin{theorem}\label{cf:eqcover}
+Let $G$ be presented smooth connected reductive over $k$ and
+$\sigma$ a presented endomorphism with $\sigma^3=1$. There is a
+central isogeny from $Z\times S$ to $G$, where $Z$ is a split torus
+and $S$ semisimple admitting no further nonisomorphic presented
+central isogeny from a semisimple group. There are lifts on these
+two factors whose cubes are the identity and whose product acts
+equivariantly on the isogeny.
+\end{theorem}
+
+\begin{proof}
+Take $Z=Z(G(k))^\circ$ and $D=[G(k),G(k)]$ with their reduced
+presentations. The centre is constructible by projection and $D$
+is irreducible and closed by the word lemma. The argument for
+$C_G(T)^\circ=T$ and centrality of normalizer-fixed cocharacters
+in Section~\ref{cf:perfect} used just $R^\circ=1$. Thus
+$\prod_n ntn^{-1}$ lies in $Z$ for all $t\in T$, first on each
+parameter and then by multiplication. Divisibility and the same
+commutator product give $T\subseteq ZD$. This normal subgroup
+contains an open by Proposition~\ref{cf:conjugacy}, so $G(k)=ZD$.
+
+By eigenspaces, $Z$ acts by scalars on each simple factor, and
+$D$ acts with determinant 1 on each. Thus $Z\cap D$ has finite
+scalar image and kernel contained in the finite $R$. To see that
+$D$ is semisimple, a nontrivial connected solvable normal subgroup
+would give a nontrivial irreducible abelian normal subgroup of $D$
+as in Proposition~\ref{cf:tests}. It is normal in $G$ since
+$G(k)=ZD$. It acts by scalars on each of the same factors, hence
+with finite image on them. It is then finite itself, impossible.
+
+The group $Z$ is a torus. For $Q$ a power of $p$ at least the
+matrix size, the homomorphism $z\mapsto z^Q$ has finite kernel
+since it is injective on the factor scalars and $R$ is finite.
+Its image is a closed subgroup of full dimension by the fibre
+calculation, hence all of $Z$. Thus all elements are diagonalizable.
+They commute, so split the blocks by successive eigenspaces while
+some element acts nonscalarly on a block. Projection finds such
+an element, and each split increases the number of blocks.
+Apply Lemma~\ref{cf:diagonal} to the resulting diagonal group.
+Its coordinate ring really is a Laurent polynomial algebra. Under
+the monomial parametrization the pullback is injective by
+reducedness, and its image is the span of monomials with exponents
+in the lattice generated by the exponent rows, since diagonal
+inverses are regular. A basis of that lattice by integer gcd
+elimination gives independent Laurent generators. Their coproduct
+identities are those of a split torus, also in rank zero.
+
+Use the maximizing cover $q:S\to D$ of
+Theorem~\ref{cf:perfectthm}. For any endomorphism $\alpha$ of $D$,
+take the reduced identity component $X$ of
+\[
+                 \{(x,y)\in S^2:q(y)=\alpha(q(x))\}.
+\]
+The first projection $p_1$ of $X$ has point image of finite
+index in $S$, since the projection from the entire set is onto.
+That image is closed, hence all of $S$. The displayed identity
+holds on $X$ as a ring identity by reducedness. Thus its scheme
+kernel for $p_1$ embeds into $\{1\}\times\ker q$. It is central
+in $X$ with finitely many geometric points. Therefore $p_1$ is
+an isomorphism by maximality of $q$. Write
+$\beta=p_2p_1^{-1}$ using the other projection. This is a
+\source{LieType/AlgebraicGroups/SimplyConnectedLift}{regular
+lift} with $q\beta=\alpha q$. It is unique since the ratio of
+two lifts is an irreducible point image through 1 in a finite
+kernel, and the source is reduced.
+
+The automorphism $\sigma$ preserves $Z$ and $D$ since its inverse
+is $\sigma^2$. Taking $\alpha=\sigma|_D$ gives $\beta^3=1$ by
+uniqueness. The homomorphism
+\[
+             Z\times S\longrightarrow G,\qquad (z,u)\longmapsto zq(u)
+\]
+is equivariant for $(\sigma|_Z,\beta)$, is onto on points and has
+finite geometric kernel by finiteness of $Z\cap D$ and of the
+fibres of $q$. For the universal kernel element, $q(u)=z^{-1}$
+is central in $D$ since centrality of $Z$ is an equation on the
+reduced product. The reverse centre inclusion after
+Theorem~\ref{cf:central} gives centrality of $u$ in $S$ even on
+this possibly nonreduced kernel. Thus the displayed map is a
+central isogeny by Proposition~\ref{cf:isog}.
+\end{proof}
+
+This is the output requested by the indicated application over
+$\overline{\F}_p$. See the \record{structure/semisimple-review.md}{source
+comparison and lifting argument}. No step of this lifting proof
+averages over the order-three action.
+
+\section{The seventeen Lie indices}\label{cf:catalogue}
+
+We next treat the output predicate. Fix the definitions and
+\catalogue{Index}{exclusions} in the catalogue \cite{Tau}. The
+\record{local/classical/README.md}{classical tables},
+\record{editor/05-exceptional.md}{seven fixed-rank tables} and
+\record{lie/half/README.md}{four special tables} give the matrix
+data and comparisons with the individual coordinate formulas.
+These tables and the finite certificates cited below are part of
+the construction.
+
+\begin{theorem}\label{cf:indices}
+For the seventeen Lie indices described below one can compute the
+specified finite candidate table by primitive recursion. If its
+order is $N$, the varying ranks $r$ and field parameters $q$ satisfy
+\[
+                   r\le\max(4,2N),\qquad q\le\max(3,N).
+\]
+Consequently membership up to isomorphism in this part of the list
+is primitive recursive. This includes no simplicity or exhaustiveness
+claim.
+\end{theorem}
+
+We give the construction here and prove the bounds in
+Section~\ref{cf:orders}. Use $q=p^e$, $p$ prime and $e>0$.
+When an iterate of the specified endomorphism is entrywise
+$q^d$-power, its fixed matrices have entries in $\F_{q^d}$.
+Enumerate all such matrices, testing invertibility, the equations
+at the matrix and reciprocal determinant, and the fixed-point
+condition. Write $H$ for this finite group. The output is
+$H'/Z(H')$. Take the subgroup generated by all commutators by
+adjoining products and inverses, allowing at most $|H|$ strict
+enlargements. Use the centre of this subgroup and cosets indexed
+by least representatives. The splitting tables embed as the same
+root set, and all formulas use prime constants.
+
+\subsection{Six classical families}
+Use entrywise $q$-power followed by the graph factor, the identity
+in untwisted cases. Here $d=1$ except that $d=2$ in twisted cases.
+The last column omits the indicated pairs $(r,q)$ from the range
+in the middle.
+\[
+\begin{array}{cll}
+\toprule
+  &\text{Range}&\text{Omitted pairs}\\ \midrule
+ A_r & r\ge1,\ q\ge4\text{ if }r=1 &(1,4),(1,5),(1,9),(2,2),(3,2)\\
+ {}^2A_r & r\ge2,\ q\ge3\text{ if }r=2 &\\
+ B_r & r\ge2 &(2,2),(2,3)\\
+ C_r & r\ge3,\ p\ne2 &\\
+ D_r,\ {}^2D_r & r\ge4 &\\ \bottomrule
+\end{array}
+\]
+For each node use $1+tU_i$ and $1+tU_i^{\mathsf T}$, and one
+torus with diagonal characters $z^{w_a}=\prod_j z_j^{w_a(j)}$.
+All node indices begin at zero. Compute the defining ideal by
+Theorem~\ref{cf:hopf} over $\Z$ before reducing. The entries of
+$U_i$ describe disjoint arrows, so $U_i^2=0$. Here and below
+$E_{ab}$ sends basis vector $b$ to $a$.
+
+For type $A$ use $r+1$ positions and
+$U_i=E_{i,i+1}$, $w_a(j)=[a=j]-[a=j+1]$ with brackets for
+indicators. For $C$ use distinct labels $+a,-a$ for $0\le a<r$,
+with weights $\pm([a=j]-[a=j+1])$. Use
+\[
+ U_i=E_{+i,+(i+1)}-E_{-(i+1),-i}\quad(i<r-1),\qquad
+ U_{r-1}=E_{+(r-1),-(r-1)} .
+\]
+
+The $B,D$ tables have all $2^r$ subsets $S$ of $0,\ldots,r-1$
+as basis labels. Write $b_i=[i\in S]$. An arrow $L_a$ replaces
+$a+1$ by $a$ when the former is present and the latter absent.
+For $B$ take $U_i=L_i$, $w_S(i)=b_i-b_{i+1}$ for $i<r-1$.
+The last node inserts $r-1$ if absent, with weight $2b_{r-1}-1$.
+For $D$ take $U_i=L_{r-1-i}$ for $i>0$ with the corresponding
+difference of bits. Node 0 inserts the last two indices if both
+absent, with weight $b_{r-2}+b_{r-1}-1$. All allowed coefficients
+are 1. In exterior coordinates an insertion or contraction has
+sign $(-1)$ to the number of earlier occupied positions. The two
+signs cancel on an adjacent replacement or on the paired fork
+operation, inserting the final coordinate first. In $B$ the last
+insertion is preceded by the grade sign and the reverse operation
+followed by it, again cancelling.
+
+For $\,{}^2A$ the graph factor on all matrices is
+$g\mapsto J(g^{-1})^{\mathsf T}J^{-1}$ with
+$J_{ij}=(-1)^i[j=r-i]$. It reverses the nodes, since inversion
+and the adjacent signs cancel. Its square is the identity by
+$J^{\mathsf T}=(-1)^rJ$. For $\,{}^2D$ conjugate by
+$P v_S=(-1)^{|S|}v_{S\triangle\{r-1\}}$. This has $P^2=-1$ and
+switches nodes 0 and 1 by toggling the last bit, with signs
+cancelling by parity. In each case the weight formula gives the
+same permutation of torus parameters. These integral automorphisms
+therefore preserve all word identities and act on the entire
+carrier after reduction, including points for which no specialized
+word is given.
+
+\subsection{Seven further families with integral equations}
+Take the matrices with rows $C_i$ in root weight convention
+$\langle\alpha_i,\alpha_j^\vee\rangle$. Use the same $E$ edges
+as in Section~\ref{cf:e7}, truncating or extending the final
+chain. For $D_4$ join 0, 1 and 3 to 2. For $F_4$ take the chain
+with $C_{12}=-2$, $C_{21}=-1$, and for $G_2$ take $C_{01}=-1$,
+$C_{10}=-3$. Other adjacent entries are $-1$, diagonal entries 2.
+The \record{editor/exceptional.py}{table calculation} gives
+\[
+\begin{array}{c|rrrrrrr}
+  &G_2& F_4 & E_6 & E_7 & E_8 & {}^2E_6 & {}^3D_4\\ \hline
+ \text{matrix size}&14&52&27&56&248&54&24\\
+ d&1&1&1&1&1&2&3
+\end{array}
+\]
+Require $q\ge3$ for $G_2$. The other six permit every prime power.
+Again compute the ideal over $\Z$ before reduction. Use diagonal
+weight characters and the two signed operators $N_i^s$, $s=\pm1$,
+via $\sum_{j=0}^{m-1}t^j(N_i^s)^j/j!$ for size $m$. The powers
+terminate by the nonzero weight shift. Compute the divided
+coefficients over the integers.
+
+For the 27, 56 and 24 weight tables, start respectively at the
+unit vector numbered 0, the one numbered 6, or the three numbered
+3, 1, 0. Close under $w\mapsto w-w_i C_i$. For dimension 54
+take the 27 and their negatives. A column for $w$ is zero unless
+$w_i=-s$, when it moves to $w+sC_i$ with coefficient 1, except
+for coefficient $-1$ on the second summand in dimension 54.
+The operator squares to zero. For dimension 24 cycle
+$3\mapsto1\mapsto0\mapsto3$ on weight coordinates. For dimension
+54 interchange 0 with 5 and 2 with 4, taking the transformed
+weight in the opposite summand with sign $(-1)^{w_1+w_2+w_3+w_4}$.
+The exponent parity is invariant under the permutation and changes
+along each arrow because columns 1 through 4 sum to an odd integer
+on each Cartan row. Thus conjugating by the signed permutation
+transports the actual arrows and weights. The permutations have
+the orders recorded for $d$. Conjugation after $q$-power Frobenius
+preserves the defining equations by the same word argument as
+before. In the untwisted cases use just Frobenius.
+
+For $G_2,F_4,E_8$ generate the roots in simple coordinates by
+closing the simple list under $x\mapsto x-(x^t C)_i e_i$.
+The finite tables give 12, 48 and 240 roots. Take zero-weight
+labels $u_j$ per node and one $v_x$ of weight $x^t C$ per root.
+The rules are
+\[
+          N_i^s u_j=|C_{ij}|v_{s e_i},\qquad
+          N_i^s v_{-s e_i}=u_i .
+\]
+On remaining roots move $x$ to $x+s e_i$ if present and to
+zero otherwise. The coefficient on a move is one plus the length
+of the consecutive string behind $x$ in direction $-s e_i$.
+Along a string the successive coefficients give binomial
+coefficients after factorial division. The special two steps
+through $u_i$ have coefficients 1 and 2. This proves integrality
+and the additive law by the binomial identity. The
+\record{editor/exceptional.txt}{checks} include comparison of
+the weight lists and the two permutations. In particular the
+$E_7$ candidate in this table does not use the 133 coordinates
+of Section~\ref{cf:e7}.
+
+\subsection{Four half-Frobenius cases}\label{cf:half}
+Here $q=p^{2a+1}$, and the endomorphism is $\tau^{2a+1}$ with
+$\tau^2$ entrywise $p$-power. Use the numbered letters and
+weights of the \record{lie/half/half-certificate.json}{coefficient
+tables}, in their own node orders. In the table $n$ is the
+matrix size, and the last column gives the exponents on the
+signed simple letters under $\tau$.
+\[
+\begin{array}{lcccl}
+\toprule
+ &p& n & a & (e_i)\\\midrule
+ \text{Suzuki}&2&4&\ge1&(2,1)\\
+ \text{Ree }G_2&3&7&\ge1&(3,1)\\
+ \text{Ree }F_4&2&26&\ge1&(1,1,2,2)\\
+ \text{Tits}&2&26&0&(1,1,2,2)\\\bottomrule
+\end{array}
+\]
+For a signed letter $x_{\pm i}(t)=1+tA+t^2 B$ the
+\record{lie/half/half.py}{coefficient verification} checks over
+$\Z$ that $A^2=2B$ and $AB=BA=B^2=0$. It also checks
+\[
+ w_i(t)w_i(-1)=\operatorname{diag}(t^{\lambda_{ji}})_j,\qquad
+ w_i(t)=x_{+i}(t)x_{-i}(-t^{-1})x_{+i}(t)
+\]
+for the weight columns $\lambda_{ji}$. Thus the full weight torus
+is obtained over $k$ from the letters.
+
+For the two short-root modules in dimensions 7 and 26 take the
+word identities over the prime field as specified. The geometric
+group they define is exactly the group generated by the letters
+over $k$. Indeed the latter group is closed by
+Proposition~\ref{cf:word}. Expand the coefficients of any one of
+its equations on a finite field basis over $\F_p$. On substitution
+of any word we get a polynomial identity by the grid test.
+Comparison in the field basis makes each prime-field coefficient
+polynomial a word identity. Theorem~\ref{cf:hopf} now proves the
+reverse inclusion. This argument would not suffice for an
+integral definition followed by reduction.
+
+The Suzuki model uses the integral $C_2$ charts. All words preserve
+the alternating form with block rows $(0,1)$ and $(-1,0)$, where
+1 represents the two-by-two identity. Conversely the signed
+short-root letters give the elementary shears in
+$\operatorname{diag}(A,A^{-\mathsf T})$ and the long node supplies
+the second-coordinate scalings. These give every invertible $A$
+by row reduction, including a signed swap. Conjugating the long
+letters gives upper and lower block shears with symmetric block
+$S$, since the matrices $vv^{\mathsf T}$ for the two basis vectors
+and their sum span all symmetric matrices. This works in
+characteristic two. Reduce the first column $(u,v)$ by making
+$u\ne0$ with an upper shear if necessary, taking it to the first
+basis vector by the linear block, and killing $v$ by a lower shear
+with prescribed first column. The paired column then has lower
+part $v'$ with first coordinate 1. Kill its upper part by an
+upper shear, solving for a symmetric block on $v'$ with bottom
+right entry zero. A unit upper triangular $A$ with first row
+$(v')^{\mathsf T}$ now fixes the first column and normalizes the
+paired one. The remaining symplectic plane reduces by the long
+letters. This proves generation on the required fibre.
+
+To define $\tau$, let $D(g)$ act on matrices by $A\mapsto gAg^t$
+in dimensions 4 and 7 and by $A\mapsto gAg^{-1}$ in dimension 26.
+The certificate lists pairs $(A_j,v_j)$ giving a basis of the
+graph of a surjection $P$ from a matrix space $U$ of dimension
+5, 14 or 52 onto $k^n$. The pivot entries of the $A_j$ form the
+identity matrix, and every coordinate vector occurs among the
+$v_j$. For each sign, node and basis pair the coefficient checks
+give, with $\bar i$ the reversed node,
+\[
+ D(x_{\pm i}(t))A_j\in U[t],\qquad
+ P(D(x_{\pm i}(t))A_j)=x_{\pm\bar i}(t^{e_i})v_j .
+\]
+Compare with the reconstruction from the pivots, using degree at
+most four on the matrix side and six on the vector side. The
+\record{lie/half/half.txt}{2,024 nonconstant coefficient tests}
+and the \record{lie/half/replay.py}{interpolation calculation}
+verify these identities. It follows by generation that the induced
+action on the quotient gives a homomorphism $\tau$ on all
+geometric points. Since $e_i e_{\bar i}=p$, its square agrees
+with Frobenius on all the generators and therefore everywhere.
+Enumerate fixed matrices over $\F_q$, where the remaining condition
+is $\tau(g)=g^{[p^{a+1}]}$.
+
+For the first two modules the projection gives the prescribed
+two-row minors. Specifically take pairs $(01,03,23,12)$ and
+$(01,02,14,15,25,46,56)$ respectively. Lift by the alternating
+matrix on each pair, project by reading those entries, and in
+dimension seven add the alternating matrix on $24$ to lift number
+3 and subtract entry $06$ from output number 3. Indices start
+at zero. The checks compare these operations on the indicated
+bases. In dimension 26 the
+\record{lie/half/f4-formula.tsv}{projection and lift table}
+instead takes conjugation on the represented quotient. We describe
+this last comparison since it determines which endomorphism
+the calculation tests.
+
+\subsection{The 26-dimensional quotient}
+Use the \record{editor/06-quotient.md}{specified Chevalley
+coordinates}. In the 52-dimensional algebra $L$ in characteristic
+two, let $I$ be the span of the short roots and the last two simple
+coroots. Write $\rho(X)$ for bracket with $X$ restricted to $I$.
+The quotient in the definition is $\rho(L)/\rho(I)$.
+Conjugation on tangent matrices is $A\mapsto gAg^{-1}$, by
+applying it to $1+\epsilon A$ with $\epsilon^2=0$.
+Thus the required graph consists of the pairs
+$(\rho(X),X\bmod I)$ in the specified bases.
+
+For clarity, the signs disappear for a reason that can be checked
+before reduction. In the rational normalization write
+$[x_a,x_{-a}]=h_a$ and use the involution $x_a\mapsto-x_{-a}$.
+For a root sum $c=a+b$ put
+$[x_a,x_b]=N x_c$, $[x_{-a},x_c]=d x_b$. Let $u,v$ count the
+string steps from $b$ in directions $-a,a$, and let $l_a$ be the
+squared length, 2 for long roots and 1 for short. The
+\record{editor/f4-quotient.py}{root-table check} gives
+\[
+ b(h_a)=u-v,\qquad l_c h_c=l_a h_a+l_b h_b,\qquad
+                      (u+1)l_b=v l_c .
+\]
+Along the string put $E=\operatorname{ad}x_a$ and
+$F=\operatorname{ad}x_{-a}$. The difference $EF-FE$ on the
+line at $b+ja$ is $u-v+2j$. The value of $EF$ is zero at the
+bottom and at each next step equals that of $FE$ one step back.
+Hence $Nd=-\sum_{j=-u}^0(u-v+2j)=(u+1)v$. The involution gives
+$[x_a,x_{-c}]=-d x_{-b}$. In the Jacobi expansion of
+$[[x_a,x_b],x_{-c}]$ comparison of the coefficient of $h_b$
+in the independent pair $h_a,h_b$ yields $N l_b/l_c=d$.
+Thus $N^2=(u+1)^2$. Only the parity of $u+1$ is needed.
+
+The arithmetic calculation starts directly with this table.
+The 816 ordered nonopposite root sums give 672 odd coefficients.
+Opposite roots use their coroots, and the Cartan action uses
+the indicated pairings. The short-root basis has zero labels
+12 and 13 for coroots 2 and 3. The quotient labels use coroots
+1 and 0 there. At a nonzero weight $x$ the opposite-length
+partner is $(x_3,x_2,2x_1,2x_0)/l_x$. The reflected table
+agrees with the supplied one on all 48 roots and coroots.
+All 52 bracket matrices preserve $I$, have independent restrictions
+and satisfy the 2,704 bracket identities by matrix multiplication.
+Expanding the 52 certificate matrices on these restrictions gives
+exactly their paired vectors in the last 26 positions. This proves
+equality of the two graphs. An
+\record{lie/domain/f4-review.md}{additional check} starts with
+the source labels and tests the induced coefficients in the other
+direction. Both $F_4$ cases consequently use the required quotient
+on every point.
+
+\section{Bounding the search by the output order}\label{cf:orders}
+
+\begin{proof}[Proof of the bounds in Theorem~\ref{cf:indices}]
+Throughout put $N=|H'/Z(H')|$. The arguments use explicit pairs
+of subgroups surviving passage to this quotient.
+
+\smallskip\noindent
+\emph{Classical chains.}
+The \record{local/classical/order.md}{chain calculation} uses
+\[
+\begin{array}{c|cccc}
+\text{type} & A & {}^2A & B,C,D & {}^2D\\ \hline
+\ell&r&\lfloor(r-1)/2\rfloor&r-1&r-2
+\end{array}
+\]
+For $\ell\ge1$ realize the adjacent transvections and their
+opposites in $\ell+1$ coordinates over $\F_q$ inside $H$.
+For $A$ use the natural matrices. For $C$ use
+$\operatorname{diag}(M,M^{-\mathsf T})$. For $B,D$ and
+$\,{}^2 D$ extend by identity to $r$ coordinates and act on
+all exterior degrees. The entries are the minors with the indicated
+row and column sets. Multiplicativity follows by expanding the
+alternating column products, grouping distinct indices and
+discarding repetitions. Singletons recover the original matrix.
+Adjacent moves are exactly the arrows above, with no index
+between the two positions. In the twisted case all chosen nodes
+have index at least two, hence are fixed. For $\,{}^2 A$ act
+on the first $\ell+1$ coordinates and multiply by the graph image
+on the disjoint opposite block. Each generator gives a pair of
+interchanged charts, so is fixed, and the first block detects
+the original product.
+
+With $x_{ij}(s)=1+sE_{ij}$, distinct indices give
+\[
+                   [x_{ij}(s),x_{jk}(t)]=x_{ik}(st).
+\]
+For $\ell\ge2$ all off-diagonal transvections are obtained by
+successive intervals in either direction and then belong to
+$H'$ by using a third index. Put $x_i(t)=x_{i,i+1}(t)$ and
+$y_i(t)=x_{i+1,i}(t)$. The element $x_i(t)$ commutes with
+$y_j(1)$ for $j\ne i$ and fails to commute with $y_i(1)$ for
+$t\ne0$, by comparing diagonal entries. Thus the identity and
+the $\ell$ elements $x_i(1)$ give distinct central cosets.
+For a fixed $i$ so do the $q$ elements $x_i(t)$. This yields
+$N\ge\ell+1$, $r\le 2N$ and $q\le N$.
+
+If $\ell\le1$ then $r\le4$. For $q>3$ use the available pair on
+two coordinates. The only missing pair is for $\,{}^2 A_2$.
+For it take $c=a-a^q$ with $a\in\F_{q^2}\setminus\F_q$. The
+matrices $1+ctE_{02}$ and $1+c^{-1}tE_{20}$, $t\in\F_q$, are
+commutators of adjacent charts over $\F_{q^2}$. They are fixed
+because the graph factor negates these corner parameters and
+$c^q=-c$. This is a diagonal conjugate of the ordinary pair.
+For any of the pairs $x(t),y(t)$ the product
+$w(s)w(-1)$ with $w(s)=x(s)y(-s^{-1})x(s)$ realizes the scaling
+$\operatorname{diag}(s,s^{-1})$ in the small group. Choose
+$s^2\ne1$, $s\ne0$. Commuting with this element multiplies the
+two parameters by $s^2-1$ and $s^{-2}-1$, respectively.
+Both pairs of parameters are thus attained in $H'$ and again
+$N\ge q$.
+
+\smallskip\noindent
+\emph{The seven integral cases.}
+For $q>3$ the same scaling argument applies on nodes
+$1,0,0,0,0,1,2$ in the order of the seven columns of
+Section~\ref{cf:catalogue}. These are fixed nodes even in the
+twisted cases. The torus parameter at the node scales the signed
+letters on the whole module by $s^{\pm2}$ by the weight shift.
+The \record{editor/07-order.md}{two-column tests}
+give an invariant plane for each pair on which the two letters
+are opposite transvections with parameter $t$ or $-t$. Their
+noncommutation distinguishes the same $q$ central cosets.
+
+\smallskip\noindent
+\emph{Special maps.}
+For each of the three varying families let $l$ be the last node,
+$a$ the index of Section~\ref{cf:half}, $u=e_0p^a$, $v=e_lp^a$,
+so $uv=q$. For each sign take $X,Y$ to be the letters at 0 and
+$l$ respectively in type $F_4$. For the other two conjugate
+these letters by $w_l(1),w_0(1)$ respectively. Write
+$h_i(c)=w_i(c)w_i(-1)$. The
+\record{lie/half/order.md}{coefficient checks} give commuting
+$X,Y$ for each sign. The endomorphism interchanges them with
+powers $u,v$ by the formulas on signed letters. Thus
+\[
+ U_\pm(t)=X_\pm(t)Y_\pm(t^u),\qquad
+ J(c)=h_0(c)h_l(c^u)
+\]
+are fixed for $t\in\F_q$, $c\in\F_q^\times$. The $U_\pm$ are
+additive and $J(c)$ scales their parameters by $\lambda^{\pm1}$,
+where $\lambda$ in the three cases is $c^u,c^{u-1},c^2$.
+For explicit checks the positive weights at the two nodes are
+respectively $((0,1),(2,0))$, $((-1,1),(3,-1))$ and
+$((2,0),(0,2))$. The exponents in $\lambda$ are positive and
+less than $q-1$ for $a\ge1$. Choose $\lambda\ne1$, so again
+both groups lie in $H'$.
+
+Finally for $M=X_+(t)Y_+(z)$ and $V=U_-(1)$ the entry of
+$MV-VM$ at $(1,0),(3,1),(3,3)$ respectively equals $t$.
+This is a polynomial calculation in two variables through
+bidegree $(2,2)$ by the \record{lie/half/order.py}{nine coefficient
+comparisons per type}. Putting $z=t^u$ distinguishes all $q$
+cosets. The Tits index is fixed.
+
+For any table, test valid varying ranks and prime powers through
+the indicated bounds, keeping every fixed type. The primes,
+positive exponents and special indices are bounded by the field
+sizes. Compare tables of equal size by enumerating bijections.
+This proves both directions of the test.
+\end{proof}
+
+The algorithm specifies even the very large tables by finite
+generators and operations. No expansion of all their entries or
+identification with every model appearing in a proof branch is
+asserted.
+
+\section{Two compactness arguments}\label{cf:scores}
+
+The \source{LieType/BorelTits/Kempf}{abstract score lemma}
+allows an upper semicontinuous function. The specific uses in
+\source{LieType/BorelTits/WeightedMatrix}{weighted matrices} and
+\source{LieType/Chevalley/RootWeightOptimalFiltration}{optimal
+filtrations} have more structure.
+
+\begin{lemma}\label{cf:optimum}
+Let $S$ be a finite nonempty list of rational vectors with a
+rational positive definite Gram form. Write
+$m(x)=\min_{s\in S}(s,x)$. If a positive score is possible, a
+rational vector $u$ gives the unique maximizing ray for score
+divided by length. Moreover $m(u)=(u,u)>0$.
+\end{lemma}
+\begin{proof}
+For every nonempty affinely independent sublist $a_0,\dots,a_j$
+project zero to its affine span by solving
+\[
+ u=a_0+\sum_{i=1}^j t_i(a_i-a_0),\qquad
+              (u,a_h-a_0)=0\quad(1\le h\le j).
+\]
+The difference Gram matrix is invertible. Keep projections with
+all barycentric coefficients nonnegative, including $1-\sum t_i$.
+Choose the least squared norm among them. Vertices qualify.
+
+This minimizes squared norm on the whole convex hull. For a given
+combination discard zero coefficients. With an affine dependence
+subtract a multiple of its coefficient vector using the least ratio
+of a current coefficient to a positive dependence coefficient.
+The support drops with the point unchanged. For independent support
+move toward its projection. If a projection coefficient $\mu_i$ is
+negative, stop at the least $\lambda_i/(\lambda_i-\mu_i)$ over
+such indices for current coefficients $\lambda_i$. A coefficient
+becomes zero and squared distance to the projection decreases.
+By orthogonality so does squared norm. There are at most $|S|$
+support drops before a retained projection works.
+
+Now $(s,u)\ge(u,u)$ for all $s$. Otherwise for
+$c=(u,u-s)>0$ the point
+$u+\min(1,c/(s-u,s-u))(s-u)$ has smaller norm. Averaging with
+the coefficients for $u$ gives $m(u)=(u,u)$. For a positive
+score we have
+\[
+            0<m(x)\le(u,x),\qquad m(x)^2\le(u,u)(x,x).
+\]
+The second bound follows by projecting onto $u$, with equality
+only for the positive ray in this case. In particular $u$ cannot
+be zero.
+\end{proof}
+
+In a group frame $g$ take $S_g$ to be the weight differences
+row minus column of nonzero entries of $\rho(g^{-1}ag)-1$ for
+the given group elements $a$, or output minus input for nonzero
+blocks of the conjugated family of maps. The first support is
+nonempty for a nontrivial subgroup in a faithful representation,
+the second for a family containing a nonzero map. Rational
+projections to the subspace fixed by the indicated permutation
+use the difference Gram equations on a rational basis. The input
+form is the prescribed rational form on the root lattice.
+The \record{editor/02-compactness.md}{two applications} give the
+normalizations and the hypotheses used from their callers.
+
+For the finite frame list calculate $D=\max_g(u_g,u_g)$, with zero
+for empty support. Take the positive case supplied at the calls.
+Every vector of squared norm $D$ scoring at least $D$ in a frame
+must be its $u_g$, by the two inequalities. Apply the prescribed
+Weyl isometries to move optimizers into the dominant region.
+Given a factorization $g_1^{-1}g_2=b_1 n(w)b_2$, the two
+optimizing directions $x_1,w x_2$ in the common frame $g_1b_1$
+then coincide. Indeed the Borel inequality preserves the lower
+score bound there for the first, and for the second use
+$(g_1b_1)n(w)=g_2 b_2^{-1}$ and apply that inequality followed
+by weight transport. This proves the normalizer conclusion when
+$g_2$ is obtained by left multiplication by a normalizer element.
+
+For filtered spaces keep the ordered distinct breakpoints
+$(s,u_g)$ of the weights and the subspace sums at and above each
+threshold. In each gap use the upper endpoint, and use zero above
+the list. A shift inclusion need only be tested at source
+breakpoints since increasing to the upper endpoint can only
+shrink the target. Borel preservation of the spaces in both
+directions preserves the lower shift bound. Thus the same
+common-frame equality identifies the filtrations. Transport by a
+semilinear map uses the induced weight permutation, preservation
+of Gram products and the actual maps on blocks and frames. If unit
+directions are requested, divide the direction, breakpoints and
+shift by $\sqrt D$. Signs and one comparison of squares suffice
+for the resulting comparisons. No maximum of zero is claimed for
+the unit sphere when the convex hull contains zero. For instance
+the support $\{-1,1\}$ has maximum $-1$ in one dimension.
+
+This replaces the two optimizations subject to the stated support,
+positivity and transport data. The
+\record{editor/10-flags.md}{flag and Levi calculations} give
+related finite replacements. Existence of the decomposition and
+transport data in each application remains a separate obligation.
+
+\section{An infinite amalgam and a finite distance}\label{cf:distance}
+
+In the \source{Quasithin/MS93/Amalgam}{pushing-up calculation}
+take $T$ a nontrivial 2-subgroup of a finite $M$, $Q=O_2(M)\le T$,
+and $C_M(Q)\le Q$. Here $O_2$ is the largest normal 2-subgroup.
+Assume no nontrivial characteristic subgroup of $T$ is normal in
+$M$. It is unnecessary to assume $T$ Sylow. Conjugation on $Q$
+gives $|M|\le |Q|\cdot |\Aut Q|\le|T|\cdot |T|!$.
+
+Use $A=M$, $B=T\rtimes\Aut T$ and edge group $T$. The universal
+completion is $A*_T B$, with vertices left cosets of $A$ and $B$
+adjacent by common representative. The group can be infinite.
+In each factor use least representatives of the cosets $xT$, with
+1 chosen for $T$. Words reduce to alternating nonidentity
+representatives followed by $t\in T$. When appending a letter,
+include the last representative if it is in that factor, multiply
+the resulting suffix and split it again. Consecutive appends in
+a factor respect its multiplication by uniqueness of this split,
+and both rules agree on $T$. Reduction uses the defining relations,
+and the action on the empty string distinguishes reduced words.
+Thus the factors embed and intersect in $T$. A cycle without
+backtracking would give an alternating product of nonedge
+elements in $T$ by following successive edge representatives.
+This also verifies the tree description on finite paths.
+
+At a vertex of type $A$ take the corresponding conjugate of
+\[
+            Z_0=\langle m\Omega_1(Z(T))m^{-1}:m\in M\rangle,
+\]
+where the inner subgroup consists of central elements of square
+one. It is nontrivial since the noncentral conjugacy classes of
+$T$ have even size, leaving a centre of even size. Also
+$Z(T)\le C_M(Q)\le Q$, so $1\ne Z_0\le Q$. The critical distance
+$d$ is the least distance from such a vertex to one whose unit
+ball is not fixed pointwise by its assigned subgroup.
+
+\begin{proposition}\label{cf:critical}
+Put $c(R)=\bigcap_{\theta\in\Aut T}\theta(R)$ and
+$D_1=Q$, $D_{i+1}=\core_M(c(D_i))$, where the core is the
+intersection of all conjugates. Then
+\[
+       d=2\min\{i\ge1:Z_0\nleq D_{i+1}\},\qquad
+                          2\le d\le2\log_2 |Q|.
+\]
+\end{proposition}
+\begin{proof}
+Let $A_j,B_j$ be the pointwise stabilizers of the two base balls
+of radius $j$. They satisfy
+\[
+ \begin{array}{ll}
+ A_0=A,& A_{j+1}=\core_A(T\cap B_j),\\
+ B_0=B,& B_{j+1}=\core_B(T\cap A_j).
+ \end{array}
+\]
+Indeed the enlarged ball is covered by the balls at neighbours
+and the centre. The neighbours of $A$ are $aB$ with $a\in A$,
+and similarly on the other side. For $A$ the intersection
+with $B_j$ takes place in $T$. The formula follows by conjugating.
+The neighbour lists are finite, so a ball is computed on finite
+words through its radius. This supplies an alternative bounded
+interpretation at each step.
+
+Now $A_1=Q$, $B_1=T$ since the core of $T$ in $A$ is a normal
+2-subgroup containing $Q$ and $T$ is normal in $B$. Also
+$\core_B(R)=c(R)$ for $R\le T$. The recurrences give
+$A_{2i-1}=A_{2i}=D_i$. Any nontrivial $D_i$ decreases strictly
+since equality would make it characteristic in $T$ and normal
+in $M$. Each decrease at least halves the order.
+By transitivity start at $A$. The unit balls about all vertices
+through distance $j$ cover exactly the ball of radius $j+1$.
+Thus the first failure occurs at the least $j$ with
+$Z_0\nleq A_{j+1}$. The assertions follow.
+\end{proof}
+
+The two surrounding inductions hold $G,L$ fixed and vary a subgroup
+of an initial $T$. The \record{local/induction/README.md}{detailed
+reduction} gives the two predicates, preservation of
+$[O_2(M),L]$ in the first descent, and finite module tests in the
+second. One can choose the least order of an eligible subgroup by
+enumerating the masks. The linear and symplectic exclusions used
+at that point still need arithmetic proofs. The distance bound
+alone implies none of these exclusions.
+
+\section{Characters and two block arguments}\label{cf:characters}
+
+A dimension bound alone does not make a search over subspaces of
+a complex vector space finite. We work with group tables, a common
+cyclotomic exponent and rational structure constants. The
+\record{local/finite-characters.md}{character calculation CL-F}
+includes the order on the real subfield and the tests for isometries.
+Here are three places where the choice of representations matters.
+
+\subsection{Recognizing the ordinary list}
+Let $n=|G|$, $N=4n$, $E=\Q[\zeta_N]$. Use the regular modules of $G$
+and any desired subgroups $H$. Over all nonzero finite-dimensional
+commutative unital rational \emph{algebras}, maximize the total number
+of nonempty diagonal blocks in upper triangular flags of these
+representations. A witness gives the multiplication, unit,
+partitions and inverse pairs of change-of-basis matrices. Require in
+addition a splitting of $X^N-1$. This can be achieved by successive
+monic adjunctions, dividing off the new linear factor each time.
+Power bases keep the algebra nonzero. The flag maximum is existential
+with the sum of the dimensions as bound. In a maximizing algebra take
+a proper ideal of maximum dimension, again by existential tests on
+basis lists. The quotient is a field since adjoining any element
+outside the ideal generates the unit ideal. Reduction retains the
+inverse pairs. A proper invariant subspace of a block over any further
+finite extension would refine the original maximum. The extension
+itself qualifies as a rational algebra.
+
+The $N$ distinct roots form a cyclic group. Realize the lcm of their
+orders by multiplying maximal prime-power parts and use the root
+bound. For clarity, the primitive roots all have the same rational
+minimal polynomial. Monic rational factors of a monic integral
+polynomial are integral by clearing contents and reducing primitive
+products modulo primes. For a prime $\ell\nmid N$, if the minimal
+polynomials $f,g$ of $\zeta_N,\zeta_N^\ell$ differed, their product
+would divide $X^N-1$ while $f\mid g(X^\ell)$. Modulo $\ell$ this
+would give a common factor by $g(X^\ell)=g(X)^\ell$, contrary to
+squarefreeness. Iterate on the prime factors of the exponent of a
+primitive power. Division by the factors for proper divisor orders
+therefore gives a primitive recursive presentation of $E$. The bar
+denotes the automorphism inverting $\zeta_N$.
+
+Average projections over $H$ to split the flags. Endomorphisms of a
+simple block are scalar by adjoining one eigenvalue and taking its
+eigenspace. Each simple module is a quotient of the regular module,
+by mapping the identity basis vector to a nonzero vector. The traces
+$\chi$ of the distinct simple blocks are sums of powers of $\zeta_N$
+by diagonalizing each group element. Averaging the action on
+$\operatorname{Hom}(U,V)$ projects to the intertwining maps.
+On matrix units the trace of the summand for $h$ is
+$\chi_U(h^{-1})\chi_V(h)$. This proves orthonormality in the
+normalized sum over $H$. The centre of $E[H]$ has the class sums as
+basis and injects by central scalars into $E^r$, where $r$ is the
+number of distinct blocks. Indeed each scalar is determined by its
+trace and the regular action is faithful. Orthonormality gives the
+opposite dimension inequality, hence the map is onto.
+
+For $1\le d\le |H|$, try as $f$ every class function with values
+sums of $d$ powers of $\zeta_N$, $f(1)=d$. Require norm squared one
+and test whether
+\[
+                   K_C\longmapsto |C|f(c)/d\quad (c\in C)
+\]
+on the class sums gives a unital $E$-algebra map to $E$. This is a
+multiplication table test. The orthogonal coordinate idempotents
+of $E^r$ force this map to be one projection, so $f$ is proportional
+to one irreducible. The norm and degree give equality. The auxiliary
+field has disappeared from the recognition predicate.
+
+There is a further finite step in
+\source{CharacterTheory/BrauerSplittingField}{Brauer splitting}.
+The \record{local/brauer-induction.md}{proof CL-R} induces the delta
+functions on cyclic groups scaled by their orders. This puts $n$
+times the unit character in the span of inductions from elementary
+subgroups over $\Z[\zeta_N]$. Hence the needed maximal ideal can be
+chosen in a finite quotient modulo $n$. CL-R proves integral spanning,
+replaces the sources by linear characters, and realizes the
+representations over the field of roots of order $\exp G$ by
+a grid test on intertwining matrices.
+
+\subsection{The principal two-block}
+Call a subset $S$ of the ordinary irreducibles admissible if
+\[
+   e_S=\frac1n\sum_{g\in G}
+          \left(\sum_{\psi\in S}\psi(1)\psi(g^{-1})\right)g
+\]
+has coefficients in the specified ring $R$. Membership in exactly
+the same admissible subsets is the
+\source{CharacterTheory/TwoRankLowerBound/CoefficientBlocks}{coefficient
+block relation}. For the argument take $R$ in a common field of
+characteristic zero, containing $\Z[\zeta_N]$ with $1\notin 2R$.
+
+\begin{proposition}\label{cf:principal}
+An ordinary irreducible $\chi$ satisfying
+$\chi(g^{-1})=\chi(g)$ for all $g$ and of odd degree $d$ belongs
+to the block of the trivial character $\mathbf1$.
+\end{proposition}
+\begin{proof}
+For any admissible $S$, take $z=e_S e_S^\vee=\sum c_g g$, where
+$\vee$ inverts group elements and leaves scalars alone. This
+anti-involution fixes $z$. Thus $c_g=c_{g^{-1}}\in R$. On a simple
+block with character $\theta$, $e_S$ acts by $[\theta\in S]$ by
+centrality and the trace pairing. The inverted element acts by
+$[\bar\theta\in S]$, since the dual is simple by annihilators.
+The character $\chi$ and $\mathbf1$ are both self-dual. Subtract
+their traces on $z$ with weights $1,-d$ to get
+\[
+      d\bigl([\chi\in S]-[\mathbf1\in S]\bigr)
+               =\sum_g c_g\bigl(\chi(g)-d\bigr)\in 2R .
+\]
+Indeed inverse pairs give twice one term, and a self-inverse
+element has eigenvalues $\pm1$. Distinct membership would give
+$d\in 2R$, impossible since $d$ is odd.
+\end{proof}
+
+The proof needs no action of complex conjugation on a chosen prime.
+It replaces the lattice argument for
+\source{CharacterTheory/Semidihedral/Principal/RealOddPrincipalBlock}{this
+block conclusion}. For the local test in $E$ take the integers
+$O$ in $E$ and a prime $\mathfrak m$ above 2. With $a\in O$, the
+condition $a/n\in O_{\mathfrak m}$ is that $ta\in nO$ for some
+$t\notin\mathfrak m$. Search modulo $2nO$. Indeed adding $2nO$
+changes neither test. The \record{local/principal-block.md}{calculation
+CL-B3--4} enumerates these quotients inside a scaled power lattice
+using the trace determinant, and proves stability of the tests under
+finite extensions with compatible primes. This accounts also for
+fractions using finitely many auxiliary algebraic integers.
+
+\subsection{A local idempotent}
+In the \source{LocalAnalysis/ZStar/BrauerBlockLift}{Brauer projection
+calculation} let $w^2=1$ and restrict coefficients in $\F_2[G]$ to
+$C_G(w)$. On elements invariant under conjugation by $w$ this preserves
+products. For each retained coefficient the contributing pairs
+outside the centralizer cancel in orbits of size two. The same
+pairing preserves augmentation.
+
+Suppose the local idempotent $r$ has zero augmentation and equal
+coefficients at elements conjugate in $G$. Extend by that constant
+on every ambient class meeting the centralizer and by zero elsewhere.
+The extension $a$ is central. In any monoid of size $m$ find
+$1\le i<i+t\le m+1$ with $a^i=a^{i+t}$. Then $j=it\le m^2$ and
+$a^{2j}=a^j$ by periodicity. Apply this with $m=2^n$.
+The central idempotent $a^j$ projects to $r^j=r$ and has zero
+augmentation. Thus the compact-semigroup step here reduces to a
+bounded power. The argument starts with the stated fusion condition.
+
+\section{What the induction on group order needs}\label{cf:last}
+
+\subsection{A certificate for a presented group}
+For a finite group table $T$ write $C(T)$ for isomorphism with
+an entry of the \catalogue{Classification}{indexed catalogue}.
+Prime cyclic groups have their addition tables. Alternating groups
+of degree $m\ge5$ use the even permutations, with sign checked by
+inversions. Swapping adjacent places reverses the sign since only
+the pair changes relative order. Sorting by such swaps proves
+multiplicativity. At size $n$ it suffices to try $m\le n$, since the
+identity and the two orientations of the triples $1,2,j$ for
+$3\le j\le m$ already give $1+2(m-2)\ge m$ distinct elements.
+Theorem~\ref{cf:indices} treats the Lie part.
+
+For each of the twenty-six
+\catalogue{Sporadic/Presentation}{finite presentations}, generation
+and the relator tests alone could identify a proper quotient.
+For example the generator of the cyclic group of order two passes
+the test $x^4=1$. Use signed letters and allow insertions or deletions
+in context of inverse pairs, relators and inverse relators. This is
+the presentation congruence on words. Indeed finite derivations are
+closed under concatenation in context, inverse and reversal of a
+derivation, and every allowed move is forced by the defining laws.
+
+Supply generator images in $T$ satisfying the relations and words
+$u_h$ evaluating to $h$ for all $h\in T$, with $u_1$ empty.
+For each signed letter $a$ and $h$ supply a derivation
+\[
+                  u_h a\equiv u_{h\,\mathrm{ev}(a)} .
+\]
+Appending the derivations one letter at a time gives
+$v\equiv u_{\mathrm{ev}(v)}$ for every word $v$. Evaluation
+respects all moves. Hence the presented group maps bijectively to
+$T$. Conversely an isomorphism gives the images, representatives
+and derivations by the definition of the congruence. Collect
+existential witnesses by induction on the number already listed.
+All checks on the supplied lists are primitive recursive.
+In particular $C(T)$ has an isomorphism-invariant existential
+form. We do not assert a computable size bound for general
+presentation derivations.
+
+\subsection{The outside induction}
+Here is a conditional result with the precise hypotheses of
+\source{Assembly/Reduction}{the assembly step}. Use any fixed
+isomorphism-invariant $C(T)=\exists w\,R(T,w)$ with primitive
+recursive $R$. Put $K(G)$ for $C(K/L)$ for every nonabelian
+simple section with $L\triangleleft K<G$.
+
+Use the \source{Assembly/Defs}{component and graph definitions}
+and \source{Open/LocalVocabulary}{rank definitions} as follows.
+The graph joins distinct commuting involutions. Preconnected means
+that every pair is joined by a path. Connected also requires a
+vertex. Component type asks that for some involution $t$, the
+centralizer of $t$ modulo its odd core have a subnormal perfect
+subgroup with simple central quotient. Characteristic 2 type asks
+that $C_H(O_2(H))\le O_2(H)$ for all 2-local subgroups $H$,
+the normalizers of nontrivial 2-subgroups. Use the usual 2-rank
+of $G$ and, separately, the even rank, the maximum of the
+\emph{odd} prime ranks over its 2-local subgroups, using zero as
+initial value.
+
+These are primitive recursive conditions. For an order $n$ table
+use masks below $2^n$, cosets with least representatives, and
+generated subgroups by at most $n$ strict enlargements. For the
+cores take the join of all corresponding normal subgroups. Delete
+repetitions in subnormal chains and paths. The derived series
+stabilizes after at most $n$ strict decreases. An elementary
+abelian subgroup of order $p^j$ with $j>0$ gives
+$p,j\le p^j\le n$, so an unbounded supremum over primes is
+unnecessary.
+
+\begin{theorem}\label{cf:assembly}
+For each such $C$, $\IS$ proves the implication from the following
+nine table statements to $C(G)$ for every finite simple $G$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item Every group of odd order is solvable.
+\item Every abelian simple group satisfies $C$.
+\end{enumerate}
+In the remaining statements $G$ is nonabelian simple.
+\begin{enumerate}[label=(\arabic*),start=3,leftmargin=2em]
+\item Even order and failure of preconnectedness imply $C(G)$.
+\item Even order and 2-rank at most two imply $C(G)$.
+\item For 2-rank at least three and connected graph, $G$ has
+component type or characteristic 2 type.
+\item $K(G)$, 2-rank at least three and component type imply $C(G)$.
+\item With $K(G)$ and characteristic 2 type, even rank at most two
+implies $C(G)$.
+\item Under the same two hypotheses, even rank three implies $C(G)$.
+\item Under the same two hypotheses, even rank at least four
+implies $C(G)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $A(n)$ assert existence of one list supplying a witness for
+each simple table of each size $1\le j<n$. Enumerate the $j^{j^2}$
+candidate tables in base $j$ with a separate singleton case.
+Use dummy entries at nonsimple tables and invalid operations.
+Checking the list is primitive recursive. Thus $A(n)$ is
+existential, and $A(1)$ holds.
+
+Suppose $A(n)$, and take a simple group of order $n$. Its proper
+subgroup sections have order less than $n$, so the list supplies
+$K(G)$. Apply (2) in the abelian case. Otherwise the derived
+subgroup is nontrivial and normal, hence the whole group. By (1)
+the order is even. Pairing inverses gives an involution. Use
+(3) if preconnectedness fails, then (4) for small 2-rank.
+In the remaining case the graph has a vertex, so (5) applies.
+Use (6) on the component side and (7)--(9) on the other side.
+The alternatives need not be disjoint.
+
+This supplies each required entry of size $n$. A second existential
+induction on the length of the new list collects them, yielding
+$A(n+1)$. The outer induction proves all $A(n)$.
+\end{proof}
+
+For the specified list, (2) follows since every nonidentity element
+generates a simple abelian group and composite order would give a
+proper nontrivial cyclic subgroup. The other branch arguments
+cannot be inferred from the theorem. The
+\record{structure/README.md}{assembly notes} also give a way to
+freeze finitely many existential tests even when both signs are
+needed. For $i<B$ count the indices having a witness at most $s$.
+Maximize this count over $s$ by existential minimization of the
+deficit. At a maximum every true index has appeared, since any
+missing witness would increase the count later. This supplies a
+finite truth table, with no general computable stage bound.
+
+\subsection{Limits of this audit}
+We investigated proof steps suggested by a
+\record{editor/03-survey.md}{lexical survey} of the source. Its
+local import search from the statement reaches 226,259 files.
+This is a search for places to read. It neither computes the
+elaborated dependency graph nor certifies the proof. In particular,
+a match on a compactness or valuation term can occur in an import
+alone. We have not checked the binary certificates.
+
+Theorem~\ref{cf:obstruction} rules out a general route to transferring
+the Noetherian argument. It leaves individual uses open to weaker
+proofs. In the other direction, the finite replacements here require
+their stated presentations and hypotheses. An argument quantifying
+over arbitrary auxiliary groups, fields, subspaces or extensions
+still needs a proof of boundedness, an appropriate induction
+predicate or a different mathematical argument. In particular
+obtaining all the inputs of Theorem~\ref{cf:assembly} for a single
+catalogue is outside the results proved here.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Axiom}
+AxiomMath, \emph{CFSG}, Lean source, revision
+\href{https://github.com/AxiomMath/CFSG/tree/a41915e0ff87cecea74bdae2913db9b498a39c90}{\texttt{a41915e0}}.
+See \source{Statement}{Statement} and
+\source{Assembly/Reduction}{Assembly.Reduction}.
+\bibitem{Ferreira}
+Fernando Ferreira,
+\href{https://doi.org/10.1305/ndjfl/1107220675}{A simple proof of
+Parsons' theorem}, \emph{Notre Dame Journal of Formal Logic}
+\textbf{46} (2005), no.~1, 83--91. Theorems 1.1 and 2.1(1).
+\bibitem{Tau}
+The Tau Ceti contributors, \emph{TauCeti}, Lean source, revision
+\href{https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8}{\texttt{8da081f3}}.
+See \catalogue{Classification}{Classification} and
+\catalogue{Index}{Index}.
+\end{thebibliography}
+\end{document}

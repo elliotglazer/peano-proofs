@@ -1,0 +1,254 @@
+\section{The exhaustiveness sentence}\label{cf:target}
+
+We now fix the output, down to the treatment of the small indices.
+The specification is mathematical. An arithmetic abbreviation below
+has a finite expansion by Lemma~\ref{cf:codes}. Producing and
+auditing all those expansions for MM0 is a separate milestone.
+
+\subsection{The four tags}
+Given a valid group table $X$ of size $n$, read an answer as a
+triple $(f,i,w)$ using the coding of Section~\ref{cf:arithmetic}.
+Reject other formats. Use right-nested pairs for tuples of
+specified arity and the remainder format $(\ell,b,c)$ for
+variable lists, including words. Require the prescribed lengths
+and ranges on decoded entries. Extra numerical representations
+of the same valid list are harmless. Use $f=0,1,2,3$ in this order.
+For the first three tags compute a candidate $Y$ and read $w$ as
+a list of $n$ labels in $Y$. Require $|Y|=n$, all labels distinct,
+and for every $x,y\in[n]$,
+\begin{equation}\label{cf:hom}
+                   w_{xy}=w_xw_y .
+\end{equation}
+Any relabelling used in a construction must be used consistently
+in both factors and the product. One can order finite lists
+lexicographically and take the identity first in all group tables.
+
+\begin{enumerate}[label=\textbf{\arabic*.},start=0,leftmargin=2em]
+\item $i$ is prime and $Y$ is addition modulo $i$. Use $i=n$.
+\item $i\ge5$ and $Y$ consists of even permutations of $[i]$
+under composition, $(uv)(x)=u(v(x))$. Use inversion parity.
+An adjacent interchange flips parity since only the interchanged
+pair changes order. Sorting proves multiplicativity. It suffices
+to test $i\le n$, since the identity and both orientations of
+the triples with the first two letters give $1+2(i-2)\ge i$
+distinct elements.
+\item Use the seventeen rows of the \catalogue{Index}{Lie index},
+numbered from zero in the order
+\[
+ A,\ {}^2A,\ B,\ C,\ D,\ {}^2D,\ E_6,\ E_7,\ E_8,\ F_4,\ G_2,\
+ {}^2E_6,\ {}^3D_4,\ {}^2B_2,\ {}^2G_2,\ {}^2F_4,\ \text{Tits}.
+\]
+Encode $i$ by (row, varying rank or zero, $p,e$), with $p$
+prime, $e>0$ and $q=p^e$. The last four use the characteristic
+and odd exponent $e=2a+1$ in Section~\ref{cf:half}. Precisely,
+take $p=2,3,2$ respectively and $a\ge1$ for the three varying
+families. For Tits take only $(p,e)=(2,1)$. For $G_2$ require $q\ge3$.
+For the first six apply exactly the rank and omission table in
+Section~\ref{cf:catalogue}. In particular the rank-one $A$ entry
+at $q=5$ is omitted. The graph-twisted index uses the small
+parameter $q$, even when the matrices require $q^2$ or $q^3$.
+
+Use the matrix construction in Sections~\ref{cf:catalogue}--\ref{cf:orders}.
+If $H$ is the finite fixed group, the output is
+$Y=H'/Z(H')$, in that order. See the
+\catalogue{Assembly/LieType}{indexed carrier}.
+Use $r\le\max(4,2n)$ for varying ranks and $q\le\max(3,n)$
+by Theorem~\ref{cf:indices}. The finite coefficient tables used
+in that construction are part of this specification.
+\item $i$ is the position starting at zero in the list
+\[
+\begin{gathered}
+ M_{11}, M_{12}, M_{22}, M_{23}, M_{24}, J_1, J_2, J_3, J_4,
+ \mathrm{HS},\mathrm{McL},\mathrm{He},\mathrm{Ru},\\
+ \mathrm{Suz},\mathrm{O'N},\mathrm{Co}_1,\mathrm{Co}_2,\mathrm{Co}_3,
+ \mathrm{Fi}_{22},\mathrm{Fi}_{23},\mathrm{Fi}_{24}',\mathrm{HN},
+ \mathrm{Ly},\mathrm{Th},\mathrm{B},\mathrm{M}.
+\end{gathered}
+\]
+Use the fixed alphabet and relators selected by
+\catalogue{Sporadic/Presentation}{\texttt{SporadicName.presentation}}
+at the revision in \cite{Tau}. These are finite data. The
+\href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/GroupTheory/Presentation/Relator.lean\#L136-L142}{word
+compiler} concatenates from left to right, reverses and changes
+signs for inverses, repeats for natural powers and sends the
+commutator to $uvu^{-1}v^{-1}$. The generator count and the actual
+transcribed list determine the presentation. Ignore the metadata
+count in deciding equality. The \paper{catalogue/words.json}{full
+numeric lists} and the checks of Section~\ref{cf:perfectwords}
+fix the data for replay. Use the following test for $w$.
+\end{enumerate}
+
+\subsection{Certifying the direction that relations miss}
+A presentation with a generator $x$ and one relation $x^4=1$
+maps onto a cyclic group of order two by sending $x$ to the
+nonidentity element. The relation and generation tests both
+succeed. To prove isomorphism one needs another test.
+
+Number the positive and negative letters of generator $j$ by
+$2j,2j+1$. A move inserts or deletes in any context a signed
+inverse pair, a listed relator or its inverse. A derivation is a
+list of words with the indicated endpoints and a valid move at
+each transition. Testing a move is a search over the two finite
+words and the finite move list. Allow the one-word derivation.
+Denote existence of a derivation by $\equiv$.
+
+For tag 3 read $w$ as three lists, in order of the generators,
+the elements of $X$, and the pairs $(h,a)$ of elements and signed
+letters in lexicographic order. Require
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item images of the generators in $X$ such that all relators
+evaluate to $1$, with evaluation denoted by $v\mapsto \bar v$,
+\item words $u_h$ with $\bar u_h=h$ and $u_1$ empty, and
+\item for every $h,a$ a derivation
+\begin{equation}\label{cf:transition}
+                         u_h a\equiv u_{h\bar a}.
+\end{equation}
+\end{enumerate}
+
+\begin{lemma}\label{cf:presented}
+These checks give an isomorphism between the presented group and
+$X$. Conversely such an isomorphism gives a certificate. The
+verification on supplied lists is primitive recursive.
+\end{lemma}
+\begin{proof}
+The moves generate precisely the group presentation congruence.
+Concatenate paths of moves or put them in contexts, and reverse
+and invert at will. The quotient of words is a group satisfying
+the relators, since cancellation is among the moves. Evaluation
+under any relation-preserving assignment is constant along paths.
+This proves the universal property and also identifies the quotient
+with the free group modulo the normal closure of the relators.
+
+For every supplied word $v$, induction on its prefix length builds
+a derivation $v\equiv u_{\bar v}$. Append a letter to every word in
+the current derivation and use \eqref{cf:transition}. Conversely
+equivalent words have the same evaluation by the move test.
+Thus the ordinary quotient maps bijectively to $X$. In the other
+direction, lift each of the finitely many elements under a given
+isomorphism, using the empty lift at 1. Each required equality in
+the quotient gives a finite derivation by the definition of the
+congruence. The arithmetic version uses equality by finite
+derivation throughout. One can collect the positive witnesses by
+induction on the number of positions filled. Letter operations,
+evaluations and checks on all supplied derivations use only finite
+loops. No general solution of the word problem is involved.
+\end{proof}
+
+\subsection{The target in two languages}
+Write $\Hit(X,f,i,w)$ for the four tests, false on all invalid
+data. Include the group law test on $X$ and use 0 for its identity.
+Set $C(X)\equiv\exists f,i,w\,\Hit(X,f,i,w)$. An isomorphism of
+inputs transports a certificate by composing the list in
+\eqref{cf:hom} or by carrying generator images forward and
+reindexing words and transitions. Thus $C$ is invariant. Here is
+the arithmetic sentence we propose to prove.
+\begin{equation}\label{cf:goal}
+\boxed{\displaystyle
+ \targetname:\quad
+ \forall n,b,c\ \bigl(\In(n,b,c)\ \longrightarrow\
+             \exists f,i,w\ \Hit(T_{n,b,c},f,i,w)\bigr).}
+\end{equation}
+Here $T_{n,b,c}$ reads exactly the first $n^2$ cells. It is not
+an extra freely interpreted function symbol. In a pure arithmetic
+version use a number $z$ packing the answer and its accepting
+trace. Write $\Out(n,b,c,z)$ for the bounded relation of
+Lemma~\ref{cf:codes} checking those projections and that trace.
+An equivalent prenex form is
+\[
+ \forall n\,\forall b\,\forall c\,\exists z\
+                  \bigl(\neg\In(n,b,c)\ \lor\ \Out(n,b,c,z)\bigr).
+\]
+The bound on the Lie search is useful for this implementation,
+although the existential form alone could quantify over all
+valid indices. We need no primitive recursive bound on a
+derivation for a varying finite presentation.
+
+\begin{theorem}[Adequacy of the target]\label{cf:adequate}
+In ordinary mathematics \eqref{cf:goal} on the standard integers
+is equivalent to the indexed exhaustiveness assertion in
+\cite{Axiom,Tau}. The arithmetic statement has the indicated
+$\Pi_2$ form. This theorem is a comparison of statements.
+\end{theorem}
+\begin{proof}
+Enumerate a given finite simple group with identity first. Encode
+the resulting group and the ranks by Theorem~\ref{cf:inputthm}.
+A successful answer gives a bijective homomorphism by
+\eqref{cf:hom}, or the inverse of the isomorphism constructed in
+Lemma~\ref{cf:presented}. In the Lie case the comparison with the
+defining equations and the finite fixed group is
+Theorem~\ref{cf:indices} with the source computations specified
+there. Transport back along the enumeration.
+
+Conversely, a passing input defines a finite simple group, so
+indexed exhaustiveness would provide one of the four isomorphisms.
+Every permitted index is retained by the order bounds in the first
+three cases. Record the corresponding list, or apply the converse in
+Lemma~\ref{cf:presented}. Finally the fixed verifier has a trace.
+This proves the comparison without assuming that every presented
+group on the list is finite. The syntactic assertion follows from
+boundedness of the input and the trace test.
+\end{proof}
+
+The statement is tied to the indicated catalogue. If a branch
+constructs another model, its last task includes transport to
+these data. A match on the order or a conventional group name
+alone supplies no such transport.
+
+\subsection{One table per presentation}\label{cf:dictionary}
+
+For a supplied list of finite presentations, allow an auxiliary
+list $D$ with either a blank or one table with a successful
+three-list certificate at each position. Denote the primitive
+recursive test of these requirements by $\mathsf{Good}(D)$,
+with the presentation list understood. Call a use of a nonblank
+entry successful if the new table is isomorphic to its stored table.
+
+\begin{proposition}\label{cf:once}
+In $\IS$ a single good list can serve \emph{all} finite input
+tables at once. For every index and every table $X$, existence
+of a certificate at that index is then equivalent to a successful
+use of the entry for $X$. This holds uniformly in the supplied
+finite list of presentations.
+\end{proposition}
+\begin{proof}
+For each index ask whether there exist a finite group table and
+a successful certificate. Use the finite maximization of
+Section~\ref{cf:arithmetic} to choose one pair at every index
+with an affirmative answer. It remains to justify simultaneous
+use, including in nonstandard models.
+
+Suppose $X$ and $Y$ have certificates for the same presentation.
+Write $u_x,v_y$ for their word lists, and define
+\[
+          F(x)=\overline{u_x}^{\,Y},\qquad
+          G(y)=\overline{v_y}^{\,X}.
+\]
+Each move in a derivation preserves evaluation by the other
+assignment. Thus $F(1)=1$ and $F(x\bar a^X)=F(x)\bar a^Y$
+by \eqref{cf:transition}, and likewise for $G$. For any supplied
+word use induction on prefix length to extend these identities
+to the word. With $u_{x'}$ this gives $F(xx')=F(x)F(x')$.
+With $x=1$ it says that $F$ preserves the value of every word
+under change of assignment, so $F(G(y))=y$ by $v_y$. Likewise
+$G(F(x))=x$. All these inductions use bounded searches in the
+two tables, words and derivations, with traces as in
+Lemma~\ref{cf:codes}. Conversely a table isomorphism transports
+the stored certificate. This proves the assertion without a set
+of equivalence classes of arbitrary words.
+\end{proof}
+
+For the 26 presentations write $C_D(X)$ for the test obtained by
+using the stored tables for tag 3. For tags 0--2 enumerate the
+bounded parameters and all bijections, encoding a successful list
+by Lemma~\ref{cf:codes}. This is a fixed primitive recursive test.
+Consequently $\IS$ proves that \eqref{cf:goal} is equivalent to
+\[
+   \exists D\ \bigl(\mathsf{Good}(D)\ \land\
+    \forall n,b,c\ (\In(n,b,c)\to C_D(T_{n,b,c}))\bigr).
+\]
+The reverse implication works for \emph{any} good list giving
+the indicated coverage. In particular an implementation can
+leave a row blank until it needs that row. The forward direction
+uses existential maximization. It gives no decision procedure
+for which presentations admit a finite table. We retain the
+$\Pi_2$ sentence \eqref{cf:goal} as our target.

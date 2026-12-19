@@ -1,0 +1,226 @@
+-- CFSG pilot. The hypotheses of a theorem must themselves be proved.
+-- judg has five constructors. Only pr denotes theoremhood.
+delimiter $ ( ) $;
+sort num;
+strict sort form;
+strict provable sort judg;
+term zero: num;
+term succ (k: num): num;
+term add (m: num) (n: num): num;
+term mul (m: num) (n: num): num;
+term eq (m: num) (n: num): form;
+term lt (m: num) (n: num): form;
+term neg (p: form): form;
+term imp (p: form) (q: form): form;
+term con (p: form) (q: form): form;
+term dis (p: form) (q: form): form;
+term al {x: num} (p: form x): form;
+term ex {x: num} (p: form x): form;
+term ball (m: num) {x: num} (p: form x): form;
+term bex (m: num) {x: num} (p: form x): form;
+term pr (p: form): judg;
+term bd (p: form): judg;
+term sg (p: form): judg;
+term sn {i: num} (u: num) (x: num i) (y: num): judg;
+term sf {i: num} (u: num) (p: form i) (q: form): judg;
+
+
+-- Propositional inferences, in empty proof context.
+axiom ident (p: form): $ (pr (imp p p)) $;
+axiom left (p: form) (q: form): $ (pr (imp (con p q) p)) $;
+axiom right (p: form) (q: form): $ (pr (imp (con p q) q)) $;
+axiom chain (p: form) (q: form) (r: form):
+  $ (pr (imp p q)) $ >
+  $ (pr (imp q r)) $ >
+  $ (pr (imp p r)) $;
+axiom fork (p: form) (q: form) (r: form):
+  $ (pr (imp p q)) $ >
+  $ (pr (imp p r)) $ >
+  $ (pr (imp p (con q r))) $;
+axiom weaken (p: form) (q: form):
+  $ (pr q) $ >
+  $ (pr (imp p q)) $;
+axiom curry (p: form) (q: form) (r: form):
+  $ (pr (imp (con p q) r)) $ >
+  $ (pr (imp p (imp q r))) $;
+axiom split (p: form) (q: form) (r: form):
+  $ (pr (imp (con p q) r)) $ >
+  $ (pr (imp (con p (neg q)) r)) $ >
+  $ (pr (imp p r)) $;
+axiom either (p: form) (q: form) (r: form) (s: form):
+  $ (pr (imp p (dis q r))) $ >
+  $ (pr (imp (con p q) s)) $ >
+  $ (pr (imp (con p r) s)) $ >
+  $ (pr (imp p s)) $;
+
+-- The antecedent does not depend on i.
+axiom generalize {i: num} (p: form) (q: form i):
+  $ (pr (imp p q)) $ >
+  $ (pr (imp p (al i q))) $;
+
+-- Equality at a fresh variable. Choose i equal to j.
+axiom renameAt {i: num} {j: num} (p: form i) (q: form j):
+  $ (pr (imp (con (eq i j) p) q)) $ >
+  $ (pr (imp (al i (imp (eq i j) p)) q)) $;
+
+-- Elementary equality and addition.
+axiom eqSym (m: num) (n: num): $ (pr (imp (eq m n) (eq n m))) $;
+axiom eqTrans (m: num) (n: num) (k: num): $ (pr (imp (con (eq m n) (eq n k)) (eq m k))) $;
+axiom addCong (m: num) (n: num) (k: num): $ (pr (imp (eq m n) (eq (add k m) (add k n)))) $;
+axiom addZero (m: num): $ (pr (eq (add m zero) m)) $;
+axiom addSucc (m: num) (n: num): $ (pr (eq (add m (succ n)) (succ (add m n)))) $;
+axiom inj (m: num) (n: num): $ (pr (imp (eq (succ m) (succ n)) (eq m n))) $;
+
+-- Formation judgements, never proofs of truth.
+axiom bdEq (m: num) (n: num): $ (bd (eq m n)) $;
+axiom bdLt (m: num) (n: num): $ (bd (lt m n)) $;
+axiom bdNeg (p: form):
+  $ (bd p) $ >
+  $ (bd (neg p)) $;
+axiom bdImp (p: form) (q: form):
+  $ (bd p) $ >
+  $ (bd q) $ >
+  $ (bd (imp p q)) $;
+axiom bdAnd (p: form) (q: form):
+  $ (bd p) $ >
+  $ (bd q) $ >
+  $ (bd (con p q)) $;
+axiom bdOr (p: form) (q: form):
+  $ (bd p) $ >
+  $ (bd q) $ >
+  $ (bd (dis p q)) $;
+axiom bdAll (m: num) {i: num} (p: form i):
+  $ (bd p) $ >
+  $ (bd (ball m i p)) $;
+axiom bdEx (m: num) {i: num} (p: form i):
+  $ (bd p) $ >
+  $ (bd (bex m i p)) $;
+axiom sigmaZero (p: form):
+  $ (bd p) $ >
+  $ (sg p) $;
+axiom sigmaEx {i: num} (p: form i):
+  $ (sg p) $ >
+  $ (sg (ex i p)) $;
+
+-- The induction axiom schema. Only the checked Sigma-1 predicate p is inducted on.
+axiom inductionFormula {i: num} {j: num} (p: form i):
+  $ (sg p) $ >
+  $ (pr (imp (con (al i (imp (eq i zero) p)) (al j (imp (al i (imp (eq i j) p)) (al i (imp (eq i (succ j)) p))))) (al i p))) $;
+
+-- Universal generalization of a proved open formula.
+axiom close {i: num} (p: form i):
+  $ (pr p) $ >
+  $ (pr (al i p)) $;
+
+-- Modus ponens with a common antecedent.
+axiom applyImp (p: form) (q: form) (r: form):
+  $ (pr (imp p (imp q r))) $ >
+  $ (pr (imp p q)) $ >
+  $ (pr (imp p r)) $;
+
+-- sn and sf check capture-free substitution. They prove no truth.
+axiom selfN {i: num} (u: num): $ (sn i u i u) $;
+axiom fixedN {i: num} (u: num) (x: num): $ (sn i u x x) $;
+axiom fixedF {i: num} (u: num) (p: form): $ (sf i u p p) $;
+axiom substSucc {i: num} (u: num) (x: num i) (y: num):
+  $ (sn i u x y) $ >
+  $ (sn i u (succ x) (succ y)) $;
+axiom substAdd {i: num} (u: num) (x: num i) (y: num) (m: num i) (n: num):
+  $ (sn i u x y) $ >
+  $ (sn i u m n) $ >
+  $ (sn i u (add x m) (add y n)) $;
+axiom substMul {i: num} (u: num) (x: num i) (y: num) (m: num i) (n: num):
+  $ (sn i u x y) $ >
+  $ (sn i u m n) $ >
+  $ (sn i u (mul x m) (mul y n)) $;
+axiom substEq {i: num} (u: num) (x: num i) (y: num) (m: num i) (n: num):
+  $ (sn i u x y) $ >
+  $ (sn i u m n) $ >
+  $ (sf i u (eq x m) (eq y n)) $;
+axiom substLt {i: num} (u: num) (x: num i) (y: num) (m: num i) (n: num):
+  $ (sn i u x y) $ >
+  $ (sn i u m n) $ >
+  $ (sf i u (lt x m) (lt y n)) $;
+axiom substImp {i: num} (u: num) (p: form i) (q: form) (r: form i) (s: form):
+  $ (sf i u p q) $ >
+  $ (sf i u r s) $ >
+  $ (sf i u (imp p r) (imp q s)) $;
+axiom substCon {i: num} (u: num) (p: form i) (q: form) (r: form i) (s: form):
+  $ (sf i u p q) $ >
+  $ (sf i u r s) $ >
+  $ (sf i u (con p r) (con q s)) $;
+axiom substBall {i: num} {j: num} (u: num) (x: num i) (y: num) (p: form i j) (q: form j):
+  $ (sn i u x y) $ >
+  $ (sf i u p q) $ >
+  $ (sf i u (ball x j p) (ball y j q)) $;
+axiom substBex {i: num} {j: num} (u: num) (x: num i) (y: num) (p: form i j) (q: form j):
+  $ (sn i u x y) $ >
+  $ (sf i u p q) $ >
+  $ (sf i u (bex x j p) (bex y j q)) $;
+
+-- Equality and quantifier rules with explicit substitution.
+axiom fromAt {i: num} (u: num) (p: form i) (q: form):
+  $ (sf i u p q) $ >
+  $ (pr (imp (al i (imp (eq i u) p)) q)) $;
+axiom toAt {i: num} (u: num) (p: form i) (q: form):
+  $ (sf i u p q) $ >
+  $ (pr (imp q (al i (imp (eq i u) p)))) $;
+axiom spec {i: num} (u: num) (p: form i) (q: form):
+  $ (sf i u p q) $ >
+  $ (pr (imp (al i p) q)) $;
+axiom replace {i: num} (u: num) (p: form i) (q: form):
+  $ (sf i u p q) $ >
+  $ (pr (imp (con (eq i u) q) p)) $;
+axiom boundSpec {i: num} (u: num) (m: num) (p: form i) (q: form):
+  $ (sf i u p q) $ >
+  $ (pr (imp (con (ball m i p) (lt u m)) q)) $;
+axiom boundAll {i: num} {j: num} (m: num) (p: form i) (q: form j) (a: form i):
+  $ (sf i j p q) $ >
+  $ (pr (imp (con a (lt j m)) q)) $ >
+  $ (pr (imp a (ball m i p))) $;
+axiom boundCases {i: num} {j: num} (m: num) (p: form i) (q: form j) (a: form i) (r: form i):
+  $ (sf i j p q) $ >
+  $ (pr (imp (con (con a (lt j m)) q) r)) $ >
+  $ (pr (imp (con a (bex m i p)) r)) $;
+axiom detach (p: form) (q: form):
+  $ (pr p) $ >
+  $ (pr (imp p q)) $ >
+  $ (pr q) $;
+axiom substDis {i: num} (u: num) (p: form i) (q: form) (r: form i) (s: form):
+  $ (sf i u p q) $ >
+  $ (sf i u r s) $ >
+  $ (sf i u (dis p r) (dis q s)) $;
+axiom reflexive (x: num): $ (pr (eq x x)) $;
+axiom orLeft (p: form) (q: form): $ (pr (imp p (dis p q))) $;
+axiom orRight (p: form) (q: form): $ (pr (imp q (dis p q))) $;
+axiom eqTransfer {i: num} (x: num) (y: num) (p: form i) (q: form) (r: form):
+  $ (sf i x p q) $ >
+  $ (sf i y p r) $ >
+  $ (pr (imp (con (eq x y) q) r)) $;
+axiom introBex {i: num} (x: num) (m: num) (p: form i) (q: form):
+  $ (sf i x p q) $ >
+  $ (pr (imp (con (lt x m) q) (bex m i p))) $;
+axiom introEx {i: num} (x: num) (p: form i) (q: form):
+  $ (sf i x p q) $ >
+  $ (pr (imp q (ex i p))) $;
+axiom exCases {i: num} {j: num} (p: form i) (q: form j) (a: form i) (r: form i):
+  $ (sf i j p q) $ >
+  $ (pr (imp (con a q) r)) $ >
+  $ (pr (imp (con a (ex i p)) r)) $;
+axiom substEx {i: num} {j: num} (u: num) (p: form i j) (q: form j):
+  $ (sf i u p q) $ >
+  $ (sf i u (ex j p) (ex j q)) $;
+axiom addEq (x: num) (y: num) (t: num) (u: num):
+  $ (pr (eq x y)) $ >
+  $ (pr (eq t u)) $ >
+  $ (pr (eq (add x t) (add y u))) $;
+axiom mulEq (x: num) (y: num) (t: num) (u: num):
+  $ (pr (eq x y)) $ >
+  $ (pr (eq t u)) $ >
+  $ (pr (eq (mul x t) (mul y u))) $;
+axiom excluded (p: form) (q: form): $ (pr (imp (con p (neg p)) q)) $;
+axiom mulZero (x: num): $ (pr (eq (mul x zero) zero)) $;
+axiom mulSucc (x: num) (y: num): $ (pr (eq (mul x (succ y)) (add (mul x y) x))) $;
+axiom noSuccZero (x: num) (r: form): $ (pr (imp (eq (succ x) zero) r)) $;
+axiom ltFromSum (x: num) (y: num) (d: num): $ (pr (imp (eq (add x (succ d)) y) (lt x y))) $;
+axiom ltToSum (x: num) (y: num) {diff: num}: $ (pr (imp (lt x y) (ex diff (eq (add x (succ diff)) y)))) $;

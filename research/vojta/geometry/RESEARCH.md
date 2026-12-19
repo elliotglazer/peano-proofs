@@ -1,0 +1,20 @@
+# Research guide for the geometry and point-field argument
+
+These files concern the bounded-degree truncated inequality on a smooth proper integral variety. They cover the algebraic comparison before the rational-vector proof and the reduction from that proof to the inequality at a generic point. They do not cover any later theorem about exceptional loci, the unbounded-degree question or a quantitative bound on search time.
+
+The main text is split across [critical.tex](critical.tex), placed before the logarithmic determinant argument, and [geometry.tex](geometry.tex), placed after the short rational vectors theorem. The [application record](VERIFICATION.md) identifies their dependencies, tests, source revisions and limits. The local [digest list](SHA256SUMS) binds these texts and the notes below. The identifiers in the record are TeX labels, since section numbers depend on the assembly.
+
+## Original working notes from 18 December 2026
+
+1. [A common denominator direction](notes/01-ground-field-transfer.md) records the critical-root expansion, the difference between congruences modulo the maximal ideal and modulo the rational prime, two ways to obtain simultaneous proportionality, and the need to descend the ordinary determinant. The final paragraph qualifies the earlier observation about selecting independent vectors in a larger extension. The proof uses the coordinate polynomials to ensure descent.
+2. [The big height](notes/02-big-height.md) replaces a positivity argument on a resolved variety by sections with independent ratios. The norm on a finite linear projection gives a bound for the first exponent of a section. This proves the passage from growth to independent ratios using only truncated expansions.
+3. [Local lifts](notes/03-etale-lifts.md) starts with the easy one-polynomial chart. The general proof works directly with square Jacobian systems. It uses elimination to obtain approximate solutions, then a polynomial correction and a finite selection among exact roots. This keeps all archimedean and excluded-prime bounds independent of the point. The note described an elementary extension as a sufficient setting. The manuscript needs only the initial embedding and lower-sort induction specified in its foundations.
+4. [Local tests and losses](notes/04-local-checks.md) gives explicit failing examples for weakened congruences and a misplaced ramification saving, a ramified critical-root calculation, a nonsplit node and checks of the signs, truncation and scale.
+
+All four files are mathematical notes written during this work. No prior proof or formal checker is needed to read them. Their arguments were developed under the assumption that a rational short-vector theorem with a common prime multiplier would be available. The final reduction applies that exact theorem at label v:br:short. The manuscript's first-order search argument is a separate dependency for obtaining the final output.
+
+## Choice of method and remaining checks
+
+The projective modification is the one already supplied for the heights. Its smoothness is unnecessary. Replacing it by a resolution would require substantially more geometry in the small arithmetic model. The ordinary top form is evaluated on the smooth variety itself. A critical-root comparison makes it possible to work with a finite set of algebraic logarithmic arguments, including all the local branches, with no regularity assumption on a space of conjugate points. No individual branch contributes its own prime charge.
+
+Future revisions should preserve the field of the ordinary top-form evaluation, the normalized valuation with v(p)=1 in the coefficient comparison, and the one common coefficient matrix for all vectors. The two negative examples in the fourth note expose errors in each of these steps. An extension to lower-rank determinants or a bound uniform in the point degree would require additional arguments. The local author checks here apply to the identified module versions and do not constitute an independent review of the assembled theorem.

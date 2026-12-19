@@ -6,6 +6,12 @@ This repository asks which finite or effectively coded mathematical statements a
 
 We use [Protocol A, edition 2 with the 16 December 2026 amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). The designation **Protocol_A tracked author verification** applies only to specified claims of a closed, tagged release. It is an author check. It implies neither independent peer review nor a machine-checked derivation. The repository contains working papers outside each release's claim set. Their mathematical status travels with them, even when they appear in the same Git tree.
 
+## Classification and proofs with Σ₁ induction
+
+The [classification project](verification/public/transfer/README.md#finite-groups) asks whether the existing proof of the classification of finite simple groups goes through in IΣ₁. The argument cites the ordinary finite group theory and treats the steps whose arithmetic strength needs justification, including the uniform production of finite witnesses. The [application index](research/cfsg-transfer/Work/Transfer/APPLICATIONS.md) identifies the passages used. The [graph isomorphism paper](research/graph-isomorphism/EDITION.md) then gives a deterministic algorithm with time bound $n^{O(\log n)}$.
+
+For the [arithmetic and PL papers](verification/public/transfer/README.md#number-theory-and-topology), the object of the proof is the exact finite assertion stated in each paper. Its input conventions, promises, precision parameters and output certificates are part of that assertion. In particular, [the PL statement](research/isigma-transfers/pl/RESEARCH.md) varies the dimension in a single sentence. See [the limits of the verification](verification/public/gaps.md#the-papers-on-σ₁-induction).
+
 ## The integrated density theorem in v1.39.0
 
 The [scope of the density paper](research/polynomial-density-hales-jewett/unified/PROJECT.md) gives the finite quantifiers, the two binary probability spaces, the precise regressive Ramsey bound, and the representation of the projections. The [paper](releases/v1.39.0/density.pdf) replaces the four qualitative density papers and the separate polynomial recurrence article in the current collection. The historical targets below retain the conventions and scope of their respective versions. The [application record](verification/density.md) compares them with the present statements.

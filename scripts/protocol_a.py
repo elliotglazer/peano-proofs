@@ -14,10 +14,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.40.0'
+VERSION = 'public-v1.41.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
+    ('TRANSFERS', ['scripts/check_transfer.py']),
     ('ARCHIVE', ['scripts/check_history.py']),
     ('RECORDS', ['scripts/check_density_history.py']),
     ('ARTICLE', ['scripts/check_density.py']),
@@ -105,6 +106,8 @@ def validate(data):
     require(len(CHECKS) == len(items), 'wrong check count')
     for (name, args), row in zip(CHECKS, items):
         require(row['output'] and row == entry(name, args, row['output']), 'command record ' + name)
+    require('43 inventories and 4210 recorded file digests verified.' in items[1]['output'] and
+            'Eleven altered output controls rejected.' in items[1]['output'], 'incomplete transfer checks')
     require('20 whole half-lines verified' in items[-3]['output'] and
             '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
     require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')

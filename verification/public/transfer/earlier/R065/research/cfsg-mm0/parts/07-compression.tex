@@ -1,0 +1,158 @@
+\section{Short certificates for recurring group computations}\label{cf:compression}
+
+Formalizing a proof of an implication allows a large table to
+remain a variable. For concrete subproblems there is an additional
+saving. One can check maps, orders and even the faithfulness of
+certain presented actions by working with generators. These
+methods address different costs.
+
+\subsection{Columns and straight-line words}
+Let $X$ be an order-$n$ table with generators $S$ and let $Y$ be
+a group. To check that $f:X\to Y$ preserves products it suffices
+to check $f(1)=1$ and
+\[
+                       f(xs)=f(x)f(s)\qquad(x\in X,\ s\in S).
+\]
+Every element is reached by a positive word of length at most
+$n-1$, as in Theorem~\ref{cf:inputthm}. Induction on a reaching
+word for $y$ proves $f(xy)=f(x)f(y)$. A generating list of size
+$d\le\depthd$ can be obtained by the doubling method in
+Theorem~\ref{cf:assembly}. Hence at most $nd$ column equations
+are needed in place of $n^2$ product equations. This counts
+equations after the generator and map data have been supplied.
+Injectivity and coverage are separate tests.
+
+A straight-line computation starts with $1$ and the generators.
+Each new register takes the inverse of an earlier register or
+the product of two earlier registers. The following version of
+the reachability argument of Babai and Szemer\'edi \cite{BS}
+has a shared initial computation.
+
+\begin{lemma}\label{cf:cube}
+For a generated finite group of order $n$, let $d=\depthd$.
+One list of at most $d^2+2d$ new registers suffices so that
+\emph{any} further specified element can be produced with at most
+$2d+2$ additional registers.
+\end{lemma}
+\begin{proof}
+Build $g_1,\ldots,g_j$ such that the $2^j$ ordered products
+\[
+ C_j=\{g_1^{b_1}\cdots g_j^{b_j}: b_i\in\{0,1\}\}
+\]
+are distinct. Start with $C_0=\{1\}$. Put $D_j=C_j^{-1}C_j$.
+If $D_j\ne X$, some $a^{-1}b\in D_j$ and generator $s$ have
+$g=a^{-1}bs\notin D_j$. Otherwise $D_j$ contains 1 and is
+closed under right multiplication by all generators. Now
+$C_j$ and $C_jg$ are disjoint, since $cg=c'$ would give
+$g=c^{-1}c'$. Use $g$ next, at cost at most $2j+3$ registers.
+After at most $d$ extensions no doubling is possible. The sum
+of these costs is at most $d^2+2d$. Every target then has form
+$a^{-1}b$ with $a,b\in C_j$, giving the asserted final cost.
+All searches in this existence proof are bounded by the finite
+table and its subsets. Verification evaluates each register once.
+\end{proof}
+
+\subsection{Stabilizer chains with checked lifts}\label{cf:schreier}
+
+Here is an alternative certificate for two tasks appearing in
+\source{Certificates/SchreierChainOrder}{Schreier order proofs} and
+\source{Certificates/LiftedSchreierSoundness}{lifted relations}.
+We give its soundness proof since just checking the order of a
+permutation image would miss a kernel. We do not assume the
+source's binary format.
+
+Use a right action on $[m]$, with $z^{gh}=(z^g)^h$.
+With function composition from Section~\ref{cf:target}, use
+$z^g=g^{-1}(z)$. Let $S_0$ be a signed list of permutation
+generators for $H$. At level $i=0,\ldots,m-1$ supply the
+following finite data.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item A signed list $S_i$ fixing $[i]$ pointwise, including the
+inverse of each generator. The next list $S_{i+1}$ fixes
+$[i+1]$ and each member is given as a straight-line word in
+$S_i$. Use $S_m$ empty.
+\item A set $D_i\subseteq[m]$ containing $i$, closed under
+$S_i$, with words $r_{i,z}$ in $S_i$ for each $z\in D_i$,
+$i^{r_{i,z}}=z$ and $r_{i,i}=1$ by the empty word.
+\item For every $z\in D_i$ and signed letter $s\in S_i$,
+a straight-line word $w_{i,z,s}$ in $S_{i+1}$ giving the
+permutation identity
+\begin{equation}\label{cf:sch}
+              r_{i,z}s=w_{i,z,s}\,r_{i,z^s}.
+\end{equation}
+\end{enumerate}
+One can keep signed labels even when their images coincide.
+Require correct inverse images and indices throughout.
+
+\begin{proposition}\label{cf:chaincheck}
+These tests prove $|H|=\prod_{i<m}|D_i|$. A certificate exists
+for every supplied list. For $m\ge1$, with
+$d=\lfloor\log_2(m!)\rfloor$ and $s_0=|S_0|$, the number of
+equations \eqref{cf:sch} can be bounded by
+$m s_0+2m(m-1)d$.
+
+Suppose further that $S_0$ comes from a finite presentation,
+that all its relators hold in the permutation action, and that
+\eqref{cf:sch} is also certified by derivations in the presentation
+after expanding every word back to the original letters.
+Use formal inverse words for paired inverse letters.
+Then the map of the presented group onto $H$ is injective.
+Conversely, when this map is injective the additional derivations
+exist.
+\end{proposition}
+\begin{proof}
+Write $H_i=\langle S_i\rangle$. By (ii), $D_i$ is exactly the
+orbit of $i$ under $H_i$. Reading any signed word from left to
+right, (iii) expresses each prefix as $u r_{i,z}$ with $u$ a
+word in $S_{i+1}$ and $z$ the current image of $i$. The start
+uses $r_{i,i}=1$. Appending $s$ replaces $u$ by
+$u w_{i,z,s}$. In particular a word fixing $i$ belongs to
+$H_{i+1}$. Condition (i) gives the reverse inclusion in the
+stabilizer. Orbit counting and $H_m=1$ prove the order identity.
+
+For existence take the successive stabilizers and choose each
+list after the first with at most $d$ generators before adjoining
+inverses, by doubling. Each orbit has at most $m$ points.
+The permutation $r_{i,z}s r_{i,z^s}^{-1}$ fixes $i$,
+so Lemma~\ref{cf:cube} supplies a word for it over the next
+list. The same lemma gives the other required words. Summing
+$|D_i||S_i|$ proves the bound. For $m=0$ the action is trivial.
+For the presentation assertion take $m\ge1$, so a bottom check
+is present even for a trivial action.
+
+For the lifted version, take $S_0$ to contain the original
+generators and their formal inverses, with no additional
+unjustified letters. Use the supplied words in (i) as the lifts
+at higher levels. For a word in the kernel, the prefix procedure
+at level zero ends at the initial point, leaving a word in the
+next list with the same value in the presentation. It still acts
+trivially. Repeat to obtain the empty word. All replacements are
+valid by the derivations in (iii) and free cancellations.
+This proves injectivity. Conversely under injectivity every
+equation valid in the image is valid for its lifts in the group,
+hence has a finite derivation. Collect finitely many as in
+Lemma~\ref{cf:presented}.
+\end{proof}
+
+In arithmetic the induction need never range over all words as
+an inner hypothesis. Fix one input word. If each transition
+outputs a word of length at most $L$ in the next alphabet, its
+length after $j$ passes is at most the initial length times
+$\max(1,L)^j$. A register program with $k$ operations and
+single-letter inputs expands to length at most $2^k$.
+These are primitive recursive bounds. One may instead store
+derivations by a list of equations with earlier row references,
+using reflexivity, symmetry, transitivity, insertion in a context,
+and the generating moves. Induction on this list checks soundness
+and constructs ordinary derivations, duplicating earlier ones
+when necessary. Thus the lifted test can feed the ordinary
+presentation test. It bounds the number of transition
+\emph{obligations}, without bounding the cost of finding their
+proofs.
+
+For instance the permutation image of $\langle x\mid x^4=1\rangle$
+on two letters generated by a transposition has order two. At
+the first level with representatives $1,x$ and empty next list,
+the return transition asks for $x^2\equiv1$. Evaluation in the
+additive group modulo four rules it out. Checking the image
+alone loses precisely this obligation.

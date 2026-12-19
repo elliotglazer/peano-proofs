@@ -1,0 +1,150 @@
+\section{How to divide the work}\label{cf:sharing}
+
+\subsection{The source is a guide to the mathematics}
+We used Axiom revision \pin\ and the dependency revisions of
+\cite{Tau} and the \record{SOURCES.md}{source inventory}. The
+\paper{tests/branches.py}{import calculation} reads every one of the
+228,491 tracked Lean files from the Axiom repository and compares
+its bytes with the Git object at the specified revision. It checks
+the nine names and line positions at the final application, follows
+local imports by a lexical rule and forms the following sets.
+External library imports are outside the count. A file is exclusive
+if the other eight sets miss it. A certificate file in this table
+means a Lean module in the local \texttt{Certificates} namespace.
+
+\begin{chart}
+\begin{tabularx}{\linewidth}{@{}rLrrr@{}}
+\toprule
+ & Entry point & Reached & Exclusive & Certificate files\\\midrule
+1 & \aline{FeitThompson/OddOrderTheorem}{14-L16}{Odd order}
+      & 1,540 & 0 & 0\\
+2 & \aline{Assembly/InCatalog}{12-L20}{Abelian simple}
+      & 10 & 0 & 0\\
+3 & \aline{Assembly/Disconnected}{65-L74}{Disconnected}
+      & 1,076 & 0 & 1\\
+4 & \aline{Assembly/LowTwoRank}{31-L48}{Low 2-rank}
+      & 7,438 & 0 & 185\\
+5 & \aline{Assembly/Dichotomy}{55-L66}{Dichotomy}
+      & 2,415 & 0 & 0\\
+6 & \aline{Assembly/ComponentType}{2678-L2689}{Component type}
+      & 139,832 & 0 & 18,365\\
+7 & \aline{Assembly/Quasithin}{1407-L1416}{Quasithin}
+      & 89,246 & 3,935 & 11,887\\
+8 & \aline{Assembly/RankThreeEven}{2765-L2771}{Even rank three}
+      & 200,519 & 12,653 & 23,073\\
+9 & \aline{Assembly/LargeEven}{2721-L2727}{Large even rank}
+      & 190,131 & 21,413 & 22,899\\
+\bottomrule
+\end{tabularx}
+\end{chart}
+
+The \paper{tests/branches.txt}{pairwise counts} give 632,207
+occurrences and 226,258 distinct files. Of these, 188,257 occur
+under at least two roots. Rows 8 and 9 share 168,327 files.
+The statement file adds one more file. Even the whole set for
+row 6 occurs in the set for row 8. Treating the nine directories
+as nine independent translations would be a poor default.
+
+These counts do not measure theorem dependence or verification
+time. A file can be imported for one declaration or for a notation.
+A keyword can be a section name, as with
+\aline{Quasithin/Vol2/Ch11SecS12N}{17-L22}{\texttt{LSeries}}.
+The \record{editor/03-survey.md}{larger survey} identifies candidates
+for mathematical reading. We have not built Lean or checked the
+development's binary certificates. Source review alone cannot
+rule out unexamined uses of higher induction or of infinitary
+mathematics.
+
+\subsection{A more informative division than file counts}
+For a full project start by pinning the exact toolchain, building
+the source on a case-sensitive filesystem and extracting constants
+in the \emph{types and values} of the nine roots. Keep the
+elaborated instance arguments and the constants on which the
+stated groups depend. Track object-level propositions separately
+from implementations used to compute evidence. The deliverable
+of this pass should be a dependency graph tied to declaration names
+and revisions. Even such a graph would guide the port without
+proving a translation theorem.
+
+For each intended arithmetic lemma record the input representation,
+side conditions, output certificate, induction predicate and uses.
+Check that every imported use can be supplied at that interface.
+One schema for a finite action should handle cosets, conjugacy,
+orbits on subgroups and flag actions. Several Lean declarations can
+then use the same arithmetic lemma. Conversely a single use of an
+algebraically closed field may split into extension data, a
+projection argument and rational descent. Keep separate obligations
+when translations disagree, particularly on quotient conventions
+or the field of definition.
+
+\begin{example}[A source induction which can be reused]\label{cf:minodd}
+In $\IS$ the following three statements are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item All groups of odd order are solvable.
+\item No nonabelian simple group has odd order.
+\item No nonabelian simple group of odd order has all its proper
+subgroups solvable.
+\end{enumerate}
+\end{example}
+\begin{proof}
+The first implies the second by perfectness, and the second implies
+the third. Given (iii), take any odd-order nonsolvable table $X$.
+Among its nonsolvable sections $U/V$, choose one $Y$ of smallest
+order. The list in Theorem~\ref{cf:assembly} contains all sections
+of sections by preimage, also when the subgroup being lifted is
+the whole quotient. Thus every proper subgroup and every quotient
+by a nontrivial normal subgroup of $Y$ is solvable. If
+$1<N<Y$ is normal, say the derived lengths of $Y/N,N$ are $a,b$.
+Then $Y^{(a)}\le N$ because derived subgroups map onto derived
+subgroups, and $Y^{(a+b)}=1$ by monotonicity. Both iterations
+have finite tests and $a,b\le|Y|$. This contradicts nonsolvability.
+Thus $Y$ is nonabelian simple, of odd order by the order formula,
+contradicting (iii). The minimization is a bounded search inside
+$X$ because solvability of a table is a primitive recursive test.
+\end{proof}
+
+The \aline{FeitThompson/OddOrder/MinimalCounterexampleSimple}{58-L77}{source}
+uses strong induction with a quantifier over groups. The same
+finite section list used at the end of the proof suffices here.
+An advantage of proving this reduction early is that consumers
+asking for full odd-order solvability can use a proof of (iii).
+The example establishes none of the three statements in isolation.
+
+\subsection{What to reuse in the arithmetic proof}
+\headrow{One representation of finite data.}
+Use numbers and lists with graph formulas for the decoders. Distinguish
+a zero label from a failed lookup. Prove a table reindexing lemma
+once and use it for every passage from an abstract subgroup to
+a table and for every change of coset representatives. For a
+group produced as an image, require a kernel equation in addition
+to the surjectivity certificate. Sections~\ref{cf:target} and
+\ref{cf:schreier} explain why.
+
+\headrow{One verified test for many data files.}
+A project may use an untrusted search for witnesses. For each family
+of files prove in arithmetic
+\[
+          \mathsf{Valid}(u)\land\mathsf{Check}(u,w)=1
+                        \ \longrightarrow\ \mathsf{Claim}(u).
+\]
+For each use still prove the antecedent, including the check on
+the exact inputs. An external success bit or a file digest cannot
+supply this proof. For long computations use a relation asserting
+a correct transition between two states over an interval, with
+a theorem composing adjacent intervals at equal boundary states.
+Induction on the concatenated trace proves soundness. It permits
+balanced composition and independent production of the pieces.
+The end state must imply the intended conclusion including all
+validity conditions. Otherwise a computation can be entirely
+correct about the wrong object.
+
+\headrow{One arithmetic proof of a parameterized construction.}
+For example, in the $E_7$ calculation prove the integer matrix
+identities once. Pass to any allowed prime by ring homomorphisms,
+preserving the hypotheses on signs and the odd characteristic.
+Keep separate the verification that the model and the input
+involutions of Section~\ref{cf:e7} have actually been obtained.
+A direct proof of the general implication using input variables
+does not construct a table of a huge sporadic group. In the same
+way, one never needs to unroll Theorem~\ref{cf:assembly} through
+the orders of all possible simple groups in an MM0 file.

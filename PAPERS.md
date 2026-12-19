@@ -6,7 +6,13 @@ This repository studies which finite mathematical statements have **one proof in
 
 [Current papers](verification/papers.md#articles) · [Research guide](RESEARCH.md) · [Main results](verification/guide.md) · [Scope](PROJECT.md) · [Verification](verification/README.md) · [Releases](verification/releases.md) · [Computations](verification/computations.md)
 
-The [public collection](verification/public/README.md) has **86 current papers**, including [PG156](#prime-gaps), and [three earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
+The [public collection](verification/public/README.md) has **103 current papers**, including [PG156](#prime-gaps), and [four earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
+
+## Classification, graph isomorphism and Σ₁ induction
+
+The [seven papers on finite simple groups](verification/public/transfer/README.md#finite-groups) occupy 942 pages. The [final paper](releases/cfsg-transfer-v1.0.0/transfer.pdf) gives the transfer argument for the classification. [Graph isomorphism](releases/graph-isomorphism-v1.0.0/graph.pdf) applies it to obtain a deterministic $n^{O(\log n)}$ bound in IΣ₁.
+
+The [number theory and topology papers](verification/public/transfer/README.md#number-theory-and-topology) treat Fermat’s Last Theorem, odd zeta values and π, bounded gaps between primes, Vojta’s inequality and PL Poincaré. [PA and IΣ₁ side by side](README.md#proof-comparison) links the two proofs of each arithmetic assertion. The [proof records](verification/releases.md) give the hypotheses, author checks and findings for each version.
 
 ## Exponential bounds for unit-distance graphs
 

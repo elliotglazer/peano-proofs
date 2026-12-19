@@ -1,0 +1,195 @@
+\section{From a group argument to table induction}\label{cf:finite}
+
+We give worked examples at several levels of the proof. All the
+assertions of this section and Section~\ref{cf:local} concern
+arbitrary coded finite groups, without any appeal to classification.
+The point of the bounds is to justify the induction formulas.
+One can change the algorithms without changing the group statements.
+
+\subsection{The reusable operations}
+Work first in a table of order $n$. Represent subsets by bit masks
+below $2^n$, maps $[s]\to[n]$ by $s$ digits to base $n$ (use the
+constant zero list at $n=1$), and subgroups by masks containing
+the identity and closed under the table operation and inversion.
+Compute $x^{-1}$ by a scan. For conjugation write $x^g=g^{-1}xg$.
+To generate a subgroup start with the input and the identity,
+then adjoin inverses and products for $n$ passes. Every addition
+is forced, and a pass without change gives a subgroup. Normality
+is a test over pairs of labels. The normalizer of $A$ tests $A^g=A$,
+and its centralizer tests $a^g=a$ for every $a\in A$.
+
+For a subgroup $H$, two right cosets $Hx,Hy$ agree precisely
+when $xy^{-1}\in H$, and otherwise are disjoint. Right multiplication
+gives a bijection from $H$ to each coset. Enumerate by least
+representatives. This proves the order formula, with the analogous
+argument on the other side. When $H$ is normal, inserting subgroup
+elements before multiplying representatives changes the product
+only by such an element, giving the quotient table. The same
+partition proves the kernel and image formula for a homomorphism,
+since its fibres are the cosets of the kernel. Counting by one
+coordinate at a time in $U\times V\to UV$ gives
+$|UV|=|U||V|/|U\cap V|$, since all decompositions of $uv$ are
+$u t,t^{-1}v$ with $t\in U\cap V$. If one of $U,V$ normalizes
+the other the product is a subgroup. A group action uses one
+permutation per group element. The map from the group onto an
+orbit has fibres cosets of the stabilizer by the same computation.
+
+In arithmetic, disjoint union counting is an induction on a
+list of finite characteristic vectors. Equality of counts under
+bijections follows by deleting a matched pair at each pass. For
+example, counting the cosets together gives $|G|=[G:H]|H|$
+by induction on their number. All the tests, including the
+check that a proposed list partitions the set, are primitive
+recursive. No set comprehension beyond a loop writing a finite
+list is required.
+
+\begin{lemma}[Sylow operations]\label{cf:sylow}
+Let $p$ be prime, $|G|=p^a b$, $p\nmid b$. A subgroup of order
+$p^a$ exists. Every $p$-subgroup lies in a conjugate of any such
+subgroup. A proper subgroup of a finite $p$-group is strictly
+contained in its normalizer.
+\end{lemma}
+\begin{proof}
+A $p$-group means a group of order a power of $p$. Every orbit
+that is not a singleton under such a group has size divisible
+by $p$. In a nontrivial $p$-group conjugation therefore gives
+a centre of order divisible by $p$. Taking any nonidentity central
+element and its last nonidentity successive $p$-power gives a
+central element of order $p$.
+
+Modulo $p$, $(1+X)^{p^a b}=(1+X^{p^a})^b$ by iteration, since
+$p$ divides $\binom pk$ for $0<k<p$. This divisibility follows
+by counting marked $k$-subsets, $k\binom pk=p\binom{p-1}{k-1}$.
+The coefficient at $p^a$ is nonzero. Under left translation on
+the $p^a$-element subsets an orbit of size prime to $p$ therefore
+exists. Its stabilizer has order divisible by $p^a$, and acts
+freely on the chosen subset, so has exactly that order.
+For any such $P$ the $b$ cosets $gP$ have a fixed coset under
+any $p$-subgroup, proving containment and conjugacy. This proves
+Cauchy's theorem too by the first paragraph.
+
+For $A<S$ a proper subgroup of a $p$-group, let $A$ act on $S/A$
+as a coset set. The number of fixed cosets is positive and
+divisible by $p$. A coset $sA$ is fixed exactly when $s$ normalizes
+$A$. Thus $N_S(A)>A$. All orbits are computed by the action on
+the supplied lists. In the subset proof enumerate at most $2^n$
+masks and truncate the polynomials after degree $n$.
+\end{proof}
+
+Equivalently a finite group is a $p$-group if every element has
+$p$-power order. One direction uses cosets of cyclic subgroups,
+the other Cauchy's theorem. This checks the change between order
+and element tests in local definitions. When a prime factor is
+needed one can take the least divisor greater than 1. Repeated
+division strictly decreases the remaining number, and coprime
+cancellation was proved in Lemma~\ref{cf:codes}.
+
+\subsection{A transfer calculation with its witnesses}
+
+\begin{theorem}[Burnside's normal complement argument]\label{cf:burnside}
+Let $P$ be Sylow at $p$ and $N_G(P)\le C_G(P)$. There is a
+unique normal $p'$-subgroup $K$ of index $|P|$. It is characteristic,
+$KP=G$, $K\cap P=1$, and the quotient map induces an isomorphism
+$P\simeq G/K$. In particular $G/K$ is abelian.
+\end{theorem}
+\begin{proof}
+Since $P\le N_G(P)$, it is abelian. If $x,x^g\in P$, then $P$
+and $P^g$ are Sylow subgroups of $C_G(x^g)$, both having the
+full $p$-part of $|G|$. Choose $c\in C_G(x^g)$ with $P^{gc}=P$.
+The hypothesis gives $x=x^{gc}=x^g$. This is exactly the fusion
+fact needed below.
+
+Let $R$ be the least representatives of $Pr$. For each $r\in R$
+write
+\[
+            rg=k(r,g)\rho_g(r),\qquad
+            k(r,g)\in P,\quad \rho_g(r)\in R .
+\]
+Right multiplication by $g^{-1}$ inverts the permutation $\rho_g$.
+Uniqueness gives
+$k(r,gh)=k(r,g)k(\rho_g(r),h)$.
+Multiplying over $R$ proves that $V(g)=\prod_{r\in R}k(r,g)$
+is a homomorphism into $P$. Reordering uses commutativity in $P$,
+proved before the multiplication.
+
+For $u\in P$ trace one cycle of $\rho_u$, starting at $r$ and
+returning after $\ell$ steps. Multiplication \emph{in cycle order}
+gives $r u^\ell r^{-1}$, since intermediate representatives cancel.
+It is in $P$, hence equals $u^\ell$ by the fusion argument.
+Summing the lengths yields $V(u)=u^{[G:P]}$. This is bijective
+on $P$, with inverse exponent obtained modulo $|P|$ when $|P|>1$.
+The trivial subgroup case is immediate. Thus $K=\ker V$ has
+index $|P|$ and order prime to $p$. Its intersection with $P$
+is trivial, so the order formula proves $KP=G$ and the assertion
+on the quotient. Every $p'$-subgroup maps trivially to $P$ by
+the order formula for homomorphisms. This gives uniqueness and
+then invariance under all automorphisms.
+
+To see the induction explicitly, the cycle calculation has
+invariant
+\[
+ r u^j=\left(\prod_{i<j}k(\rho_u^i(r),u)\right)\rho_u^j(r).
+\]
+It uses at most $[G:P]$ steps per cycle. Mark used representatives,
+always starting next at the least unmarked one. The count of
+unmarked entries decreases. Permutation products can be reordered
+by at most $|R|^2$ adjacent swaps. Even the conjugator $c$ is
+found by a bounded search in its centralizer.
+\end{proof}
+
+This gives the full conclusion of
+\aline{GroupTheory/BurnsideNormalComplement}{71-L79}{the source lemma},
+including uniqueness. A useful special case is
+\source{GroupTheory/CyclicSylowNormalOddComplement}{the cyclic Sylow
+calculation}. If $p$ is the least prime divisor of $|G|$ and
+$P$ is cyclic of order $p^a$, conjugation gives $N_G(P)/C_G(P)$
+an order dividing both $[G:P]$ and $p^{a-1}(p-1)$.
+Indeed an automorphism of $P$ is determined by the image of a
+generator, which can be any of the powers with exponent prime to
+$p$. The two bounds are coprime, so Theorem~\ref{cf:burnside}
+applies. The kernel has odd order for $p=2$. If $|G|$ was already
+odd the Sylow 2-subgroup is trivial and the complement is $G$.
+
+\subsection{Commuting involutions and strong embedding}
+
+Let $\Gamma(G)$ have the involutions as vertices, with edges
+between distinct commuting elements. Preconnected means every
+pair can be joined by a path. Connected also requires a vertex.
+For a finite group put
+\[
+ \SE(G,H)\quad\Longleftrightarrow\quad
+ H<G,\quad 2\mid |H|,\quad
+              \forall g\notin H\quad 2\nmid |H\cap H^g|.
+\]
+
+\begin{theorem}\label{cf:graph}
+Failure of preconnectedness is equivalent to existence of an
+$H$ satisfying $\SE(G,H)$. The stabilizer of every component
+works in the forward direction.
+\end{theorem}
+\begin{proof}
+Let $\Delta$ be a component, take $u\in\Delta$ and a Sylow
+2-subgroup $S$ containing $u$. All involutions of $S$ belong to
+$\Delta$, since they commute with a central involution of $S$.
+Conjugation by $S$ preserves $\Delta$. Thus its stabilizer $H$
+contains $S$. Every involution in $H$ is conjugate \emph{in $H$}
+into $S$, so is in $\Delta$. All involutions of $G$ are conjugate
+into $S$, so $H=G$ would imply preconnectedness. If $g\notin H$,
+the different components $\Delta,\Delta^g$ are disjoint. An
+involution in $H\cap H^g$ would belong to both. Cauchy's theorem
+gives the required odd order.
+
+Conversely an involution $x\in H$ has $C_G(x)\le H$ since if
+$g\notin H$ centralized $x$ we would have $x\in H\cap H^g$.
+Induction along paths traps the component of $x$ in $H$. A
+conjugate $x^g$ for $g\notin H$ is outside $H$. This proves
+the assertion. The empty graph is preconnected and has no
+even subgroup to consider. Paths can be shortened to length at
+most $n-1$ and the stabilizer is a test on $n$ labels.
+\end{proof}
+
+Consequently the \source{Assembly/Disconnected}{disconnected case}
+can be split exactly at the existence of a strongly embedded
+subgroup. The \source{Assembly/Dichotomy}{opposite implication}
+supplies its exclusion in the connected case. Classifying the
+simple groups with such a subgroup is a further theorem.

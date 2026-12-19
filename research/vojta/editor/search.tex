@@ -1,0 +1,291 @@
+\section{One bound and a terminating procedure}\label{v:ed:search}
+
+To turn a height argument into an algorithm it matters what can
+be proved about a \emph{particular} answer. Even a provable
+$\forall u\,\exists b\,\forall x$ assertion with monotonicity
+in $b$ need not give a computable bound. For example a machine
+which ever halts has a bound on its halting time, with any bound
+acceptable if it never halts. Here the induction available in the
+smaller sort gives a stronger conclusion. We spell out the logical
+step, including the algorithm, because it replaces the background
+set theory and reflection used for the search in \cite[\S2]{OAI}.
+
+\begin{theorem}[Finite search from a pair of models]\label{v:ed:searchthm}
+Let $V(u), B(u,w), T(u,w,j)$ be fixed arithmetic formulas.
+Suppose there is no pair as in Section~\ref{v:ed:pair} with
+$u\in M$, $w\in N$ for which
+\begin{equation}\label{v:ed:forbidden}
+ M\models V(u),\qquad N\models B(u,w),\qquad
+ N\models T(u,w,j)\quad\text{for every }j\in M .
+\end{equation}
+Then there is a specified algorithm for which PA proves that on
+$V(u)$ it halts with a number $b$ satisfying
+\begin{equation}\label{v:ed:cert}
+         \neg\exists w\,\big(B(u,w)\wedge
+                     (\forall j\le b)\,T(u,w,j)\big).
+\end{equation}
+No complexity bound is asserted. The algorithm need not decide
+any of the three formulas.
+\end{theorem}
+
+\begin{proof}
+The two sorts, embedding, arithmetic axiom schemes and lower-sort
+induction form a recursive first-order theory. Add constants for
+$u,w$ and the three assertions in \eqref{v:ed:forbidden}, the
+last with one lower-sort universal quantifier. The term-model
+argument at the start of Section~\ref{v:ed:foundations} works
+sort by sort. Hence a finite contradiction exists. Fix the finite
+set $\Gamma$ of \emph{ordinary arithmetic axioms on the upper sort}
+used by one such contradiction. Keeping all other requirements
+and imposing only $\Gamma$ in place of full upper PA still makes
+the configuration impossible.
+This specifies the fixed preprocessing. Enumerate finite first-order
+proofs of contradiction from the displayed theory until the first
+is found, and take its $\Gamma$. One may enumerate finite strings
+by length and then lexicographically, using any fixed coding of the
+usual classical rules with equality, with formulas in induction
+instances written out. A many-sorted presentation can equivalently
+use two unary sort predicates and relativized quantifiers, with
+the closure and nonemptiness axioms. This preprocessing has no
+input. Its actual finite halting trace, whatever the length, is
+verifiable in PA by the individual numeral computations. In the
+following argument $\Gamma$ is fixed externally once and for all.
+
+\paragraph{Finite tests.}
+In the upper language use a constant $a$ for the common witness,
+a numeral name $c_i$ for each integer $i$, and an extra placeholder
+for the input, instantiated by $c_u$. Take the following fixed
+formulas, with $j$ treated as a parameter in the third:
+\[
+                   \Gamma,\quad B(c_u,a),\quad T(c_u,a,j).
+\]
+Put each in prenex form by renaming bound variables and moving
+quantifiers across connectives in which their variables are absent.
+Introduce a fresh function for each existential, with arguments the
+preceding universal variables and the parameters, and substitute
+it for that variable. The resulting universal formulas have
+quantifier-free matrices. One can use $c_u,a$ as fixed constants
+in them. For $T$ use a common set of functions with $j$ as an
+argument. If the original formula is true for particular parameters,
+least choices satisfying the remaining suffix interpret the functions,
+taking zero when no witness exists. Induction along the fixed prefix
+shows all instances of the matrix hold for those parameters.
+Conversely universal validity of the matrix implies the original
+formula by using the function values at the existential steps.
+These are arguments about a fixed finite list of formulas.
+
+Use ground terms, that is, variable-free expressions in this expanded
+language. The following are Boolean tests on atomic sentences.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All ground instances of those matrices, with $j$ replaced
+by $c_i$ for each $i$ in the third family.
+\item Ground equality, equivalence and congruence rules for
+the symbols, including all introduced functions and the order
+relation.
+\item The diagram for the names. Use $0=c_0$, $1=c_1$,
+$c_i+c_j=c_{i+j}$ and $c_i c_j=c_{ij}$, and the correct truth
+values of $c_i=c_j$ and $c_i<c_j$. Include successor in the same
+way if used.
+\item For every term $t$ and index $m$ include
+\begin{equation}\label{v:ed:endclause}
+             (t<c_m)\ \longrightarrow\
+                      \bigvee_{i<m}t=c_i .
+\end{equation}
+The empty disjunction is false.
+\end{enumerate}
+At stage $b$ take all tests whose indices and input term codes
+are at most $b$, including every $i\le b$ for the third family
+in (i). The input name $c_u$ is always available. The restriction
+is on the parameters used to \emph{generate} a test, so all terms
+and atoms of the resulting test are retained even if longer.
+Use binary lists or any primitive recursive term coding with
+bounded parsing. For each stage list the distinct atomic sentences
+and try all Boolean assignments to them. Stop at the first stage
+with no satisfying assignment and output $b$. This is a numerical
+program with finite stage computations.
+
+\paragraph{Why a successful test is sound.}
+Take any $M\models\PA$ and run the program there. If there were
+a witness in $M$ to the negated conclusion \eqref{v:ed:cert},
+use it for $a$. Interpret names by the named elements and functions
+by least choices just described. There are only finitely many fixed
+defining formulas for these functions. By induction in $M$ on
+a term's parsed table every term has an evaluation. Equal subterms
+get the same value by determinism, also for terms of nonstandard
+length. Evaluating atoms supplies an assignment satisfying the
+entire stage. The disjunction in \eqref{v:ed:endclause} is true
+when needed because its appropriate index is the term value itself.
+This contradicts the truth table test.
+\paragraph{Why the tests terminate.}
+Suppose instead $M\models V(u)$ and every stage has an assignment
+in $M$. Work internally in $M$. Order possible atomic sentence
+codes by integer size, padding unused positions by arbitrary bits.
+A finite prefix is viable if arbitrarily large stages have satisfying
+assignments agreeing with that prefix wherever both are specified.
+This is one arithmetic predicate using just the finite tests.
+The empty prefix is viable and a viable prefix has a viable one-bit
+extension, since two bounded sets of stages have bounded union.
+Choose the first viable extension at each step. Induction in $M$
+gives coherent prefixes of every length in $M$ and hence a definable
+bit function. It satisfies every test, since all atoms in that test
+have codes bounded in $M$, and viable prefixes beyond that bound
+are realized at larger stages.
+
+Form an upper structure with domain the $M$-coded ground terms
+modulo the assigned equalities. Congruence makes functions and
+relations well defined. Every element has a term representative,
+so (i) implies $\Gamma$ and the required $B,T$ for the class of
+$a$ and every index in $M$. Even though a particular term may
+have nonstandard length, substitution into a fixed matrix commutes
+with passage to its class, by induction on the ordinary matrix.
+The map $i\mapsto[c_i]$ is an arithmetic embedding by (iii).
+It is initial by (iv). Indeed the internally true disjunction
+supplies an $i<m$ in $M$ with the required equality. Any fixed
+two-sorted formula in this pair translates into an arithmetic
+formula on $M$ by using representatives, the definable assignment,
+and quantification over term codes for upper quantifiers.
+Consequently the entire lower induction scheme holds, with
+parameters. This contradicts the finite obstruction chosen in
+preprocessing.
+
+We have proved termination and correctness in every model of PA.
+Completeness gives the claimed PA proof. There is no uniform
+reflection for PA here. Only the particular fixed $\Gamma$ is
+evaluated in the soundness argument. The syntactic enumeration
+specifies a constant without requiring the expansion of its proof
+or running the search on any mathematical instance.
+\end{proof}
+\subsection{The search for Vojta's exceptional set}
+\label{v:ed:cut}
+
+Here is the sentence about codes, to specify also the order of
+the witnesses. Use $V_*(u)$ for the promises of
+Section~\ref{v:ge:data}, the numerical ranges and the instruction
+to find a positive integer or, only for $n>0$, to use a supplied
+integer. Use $P(u,w)$ for the point and degree test, and $O(u,z,w)$
+for membership in the open output by code $z$. Write $Q(u,z,C)$
+for the assertion that the open is of the indicated form, lies
+off the boundary, is nonempty by a finite-extension witness and
+the integer $C$ follows the instruction. Finally $I(u,w,W,C)$
+asserts that $W$ is a valid list of distinct witnessed contacts
+and that \eqref{v:ed:goal} holds using this list. For the program
+$A_*$ described below the assertion is
+\[
+\begin{split}
+\forall u\ \big[V_*(u)\ \Longrightarrow\ 
+  \exists t,z,C\ \big(&\operatorname{Run}(A_*,u,t,z,C)\land Q(u,z,C)\\
+     &{}\land\forall w\,\big((P(u,w)\land O(u,z,w))
+              \Rightarrow\exists W\,I(u,w,W,C)\big)\big)\big].
+\end{split}
+\]
+Here $t$ codes the halting computation. Restricting $P$ to the
+chosen input chart suffices since the output open lies in it.
+A variable length of a presentation changes the lengths of the
+tables, never the number of formula templates.
+
+In more detail, use fixed list tags for a field element, a polynomial
+as an exponent and coefficient table, a chart, an inclusion of
+principal opens, a substitution or a matrix. Equality on an affine
+piece quantifies over multipliers of its finitely many defining
+relations. Invertibility uses an inverse with such an identity.
+Quantification over all elements of a presented domain, or all
+polynomial relations between ratios, is number quantification over
+these tables. Transcendence degree can be specified by a sublist
+of generators with no relation and monic algebraic equations for
+the other generators over its fraction field. Local lift coverage
+in (iii) can be expressed by the finite monic diagrams of
+Lemma~\ref{v:ge:monic} and their identities. For the support use
+the two power identities of Lemma~\ref{v:ge:support} on a common
+refinement. These are the finite promises in $V_*$. No quantifier
+over schemes or over arbitrary subsets of the integers occurs.
+For $I$ one uses the finite ideal codes in Lemma~\ref{v:ed:nf}
+and the universal precision comparison on the difference of the
+two sides. A model contact has an integral chart tuple, the
+identification on the generic fibre and divisibility of the
+support generators at that prime. For primitive equations one
+may divide the homogeneous coordinates and each nonzero coefficient
+list by an entry of smallest local valuation.
+
+
+\begin{proof}[Proof of Theorem~\ref{v:ed:main}]
+First take $n>0$. Use the following three formulas of
+Theorem~\ref{v:ed:searchthm}. Here $u$ includes the data and the
+chosen integer $C$ of either sign.
+\begin{itemize}
+\item $V(u)$ asserts the arithmetic hypotheses in
+Section~\ref{v:ge:data}, together with $n>0$, $r\ge1$ and
+$\eps\in\Q_{>0}$. It uses existential witnesses for any geometric
+data there that are not supplied to the search.
+\item $B(u,w)$ asserts that $w$ codes the point field $F$ with
+its embedding of $K$ and a point $x\in U(F)$ generating $F$ over
+$K$, of relative degree at most $r$, and that no allowed list
+of witnessed contacts suffices for \eqref{v:ed:goal}. For the
+homogeneous support option the witnesses are the successful
+reductions on $Y$ of the unique lift on this open. Generation
+is tested by taking spans of bounded powers up to the field
+degree. Use the presentations on the supplied inverse chart for
+the two heights, and the arithmetic comparisons of
+Section~\ref{v:ed:foundations}. This is a fixed formula even
+when the point coordinates form a variable-length list.
+\item Test the code $j$ of a polynomial $P_j$ in the affine
+coordinates of $U$ over $K$, accompanied by a finite extension
+of $K$ and a point of $U$ there with $P_j$ nonzero. Put $T(u,w,j)$
+equal to the assertion that if this test succeeds, $P_j(x)\ne0$.
+A malformed code fails the test and so makes $T$ true.
+The test is decidable using the monic
+integer field representation, bounded factor test, field operations
+and affine equations. In particular it need not decide the
+geometric promises in $V$.
+\end{itemize}
+For projective data with no $U$ chosen, enumerate standard affine
+pieces and principal opens in them defined by one equation of
+the boundary support being nonzero. Include the equation $1$
+for the empty boundary when given as such. For a locally specified
+boundary use the supplied finite affine refinements, with the
+corresponding local equations and the inverted elements describing
+each piece. Search for an algebraic point witnessing nonemptiness.
+Such a choice exists by Lemma~\ref{v:ge:affine} applied to the
+nonempty complement in the integral variety. Finite codes can be
+enumerated simultaneously. This termination argument works in PA.
+One may then use this chosen $U$ as part of $u$.
+
+Suppose \eqref{v:ed:forbidden} holds. Every nonzero element of
+the affine coordinate ring has a representing polynomial with
+a passing test in $M$ by Lemma~\ref{v:ge:affine}, adjoining an
+inverse for this polynomial to the equations of the open.
+The test still passes in $N$ by Lemma~\ref{v:ed:trace}.
+All relations on the affine generators in $M$ hold at the point,
+since ideal-membership identities specialize. Therefore $x$ is
+generic over $K$ in precisely the sense of Lemma~\ref{v:ge:scale}.
+That lemma gives $H>M$ and the lower comparison with $h_A$.
+The field and degree tests are those used in
+Proposition~\ref{v:ge:descent}. By Corollary~\ref{v:ge:end}
+a witnessed list in $N$ suffices, contradicting $B$.
+
+For clarity, the descent used the hypotheses on the input in
+$M$. Identities over $K$ pass to $N$ by evaluation of the finite
+tables. Lists of $M$-length use the end condition for indexing.
+The thresholds of Theorem~\ref{v:co:product} are computed by
+halting rational and integer procedures in $M$, so the same traces
+apply in $N$. No assertion that the lower sort is elementary in
+the upper sort is needed.
+Theorem~\ref{v:ed:searchthm} now gives a bound $b$. Return the
+product of $P_j$ for the passing tests $j\le b$, with empty
+product one. Each factor is nonzero in the coordinate domain,
+as its witness shows. Their product is nonzero by induction.
+The zero locus on $U$ together with $X\setminus U$ is closed,
+proper, defined over $K$ and contains $D$. One may return the
+open on which the product is nonzero, including the description
+of $U$, as the code for its closed complement. In the projective
+case clear the denominators as in Section~\ref{v:ge:data}.
+At any point of the open, failure of the required inequality
+would contradict \eqref{v:ed:cert}. This proves the positive
+dimensional conclusion. Take $C=1$ when no constant is prescribed.
+For $n=0$ use the direct finite computation in
+Corollary~\ref{v:ge:end}. To obtain a presentation of the finite
+coordinate field if necessary, enumerate monic dependences for
+the generators with polynomial ideal witnesses. The bounded
+monomials span. One may enumerate an isomorphism to a number field
+table with its inverse and the identities on the generators.
+The finite field argument in that corollary guarantees termination.
+\end{proof}

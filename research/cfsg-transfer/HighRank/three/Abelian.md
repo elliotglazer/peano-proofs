@@ -1,0 +1,60 @@
+# Passing from elementary to abelian Sylow subgroups
+
+Use the hypotheses of [Cyclic](Cyclic.md), with
+$$
+ K=O_{3'}(H),\quad D=H/K,\quad R=O_3(D),\quad
+             \Sigma\in\operatorname{Syl}_2(D).
+$$
+Suppose $\Sigma$ is abelian. We extend [Elementary](Elementary.md).
+
+**Theorem.** The image $D_1=D/C_D(R)$ is solvable and has a normal odd complement to its Sylow 2-subgroup $\Sigma_1$. Its 2-rank is at most three, and at rank three $\Sigma_1$ is elementary abelian.
+
+If $C_D(R)$ is odd, the only possibilities beyond those in Elementary have $\Sigma$ non-elementary abelian of rank two. Then $R$ is Sylow at three. Either $D=R\rtimes\Sigma$, or $\Sigma\cong C_4\times C_2$ and the order-five structure of [Four, §4](Four.md) holds with this larger complement at two. If both cyclic factors of $\Sigma$ have order at least four, then
+$$
+ \begin{gathered}
+               R\cong 3_+^{1+4},\\
+        \Sigma\cong C_4\times C_4\quad\text{or}\quad
+                        C_8\times C_4,                              \tag{1}
+ \end{gathered}
+$$
+where the first symbol means extraspecial of exponent three. On $R/Z(R)$ the two independent nontrivial signs of $\Omega_1\Sigma$ that occur have dimension two each and give perpendicular symplectic planes. Every involution of $\Sigma$ centralizes $Z(R)$.
+
+## 1. The solvable action
+
+For the rank use [Elementary, §1](Elementary.md) on $S=\Omega_1\Sigma_1$ acting faithfully on $R$. If equality holds at three then $A=[R,t]$ there is stable under $\Sigma_1$ since $t\in S$ commutes with $\Sigma_1$. Thus $\Sigma_1$ acts faithfully on $\Omega_1 A$, since $S$ does. Its centralization of the three independent signs places it in their diagonal centralizer in $\operatorname{GL}_3(3)$, which is itself elementary.
+
+For any rank the odd group $N_{D_1}(\Sigma_1)/C_{D_1}(\Sigma_1)$ acts faithfully on $S$. Indeed an odd-order automorphism of an abelian 2-group fixing its involutions fixes its successive layers of elements killed by powers of two, by using the square embeddings, so it is trivial. As in Elementary, an element of order seven on $S$ would give seven weights in the first moved upper central layer, impossible. If the action has order three it permutes a four-subgroup of $S$, so [Four, §1](Four.md) gives $\Omega_1 Z(R)$ of rank three. All threes of $R$ are central and the kernel of $D_1$ on this three-space has odd order by [Intersections, §3](../../B7/Intersections.md). The three signs of the permuted four-subgroup act on distinct lines there. Their centralizer is the diagonal group, forcing the whole $\Sigma_1$ to be elementary also in this case. The solvability proof in Elementary, §2 now applies without change. For trivial normalizer action use transfer to the abelian Sylow subgroup. Finally Elementary, §3 uses just abelianness of the Sylow subgroup and no three-quotient to remove the normalizer action, giving the normal odd complement.
+
+## 2. Other odd primes
+
+If $C_D(R)$ has odd order then $D$ is solvable and has normal odd complement $J$ to $\Sigma$ by §1. We have $C_D(R)\le R$ and $\Sigma\simeq\Sigma_1$. A rank-one Sylow subgroup is excluded by [Quaternion](Quaternion.md). Suppose henceforth that $\Sigma$ is non-elementary, necessarily of rank two.
+
+The action argument of [Four, §4](Four.md) again excludes thirteen. In the case five, the subgroup $S=\Omega_1\Sigma$ has one involution acting by $-I$ and two inverting the order-five image, with multiplier $-1$. Since an involution that is a square in $\Sigma$ has positive multiplier, the only possibility would have just one nontrivial square involution, the matrix $-I$. Take a square root $a\in\Sigma$ of $-I$. Its conjugation on the order-five subgroup has square trivial, so it centralizes or inverts that group. After multiplying by an inverting involution in $\Sigma$ if necessary, $a$ still squares to $-I$ and centralizes the order-five group. Thus $a$ is multiplication by a scalar of order four on the $\mathbf F_{81}$ model of the four-space.
+
+An inverting involution acts on this field by the automorphism raising to the ninth power, since it sends the generator of order five to its inverse. In particular it centralizes the fourth roots of unity. For the precise order bound use the alternating form. Write $V=U/Z(U)$, take a primitive fifth root $\zeta$ and a primitive fourth root $\lambda$ in $\mathbf F_{81}$, and use the four eigenspaces of the order-five element. The scalar $a$ has entries $\lambda,\lambda^3,\lambda^9,\lambda^{27}$ there, and opposite eigenspaces of the order-five element are paired by the alternating form. Their products are $\lambda^{10}$ and $\lambda^{30}$, both $-1$. Hence $a$ has multiplier $-1$, which is permitted. But a scalar of order eight would give a product of order four, impossible for a multiplier in $\mathbf F_3^\times$. Every member of $\Sigma$ acts on the field by an even power of Frobenius under conjugation, since it centralizes the prescribed scalar $a$ of order four. Indeed the field is generated by the element of order five and only even powers of cubing fix a primitive fourth root. Consequently the kernel on the group of order five has index two in $\Sigma$ and consists of scalars of order dividing four. This gives $\Sigma\simeq C_4\times C_2$, as claimed. As in Four the odd complement has $|J:R|=5$ and $R=U C$ with $U$ extraspecial of order $3^5$ and $C$ cyclic central. This leaves the exceptional order-five case open.
+
+## 3. Two independent squares force two nondegenerate planes
+
+Suppose both cyclic factors of $\Sigma$ have order at least four. Thus $D=R\rtimes\Sigma$ by §2 and every member of $S=\Omega_1\Sigma$ is a square. Every nontrivial simultaneous $S$-weight on an elementary abelian $\Sigma$-section of $R$ has even dimension. Indeed $\Sigma$ preserves each weight space and a square root of an element acting negatively gives a square root of $-I$ over the ternary field.
+
+We record the lifting calculation. Suppose $u\in S^\#$ fixes $B=Z_i(R)$ pointwise, and moves $Z_{i+1}(R)/B$. In the subgroup killed by three of this factor take any simultaneous $S$-eigenvector $v$ on which $u$ acts negatively. Such vectors span the negative subgroup killed by three. The lift $x$ obtained by taking the difference of a representative under $u$ has order three for $v\ne0$ and centralizes $B$, as in [Four, §1](Four.md). It is the unique lift inverted by $u$, since another differs by a fixed element of $B$ commuting with $x$. Thus all of $S$ acts on $x$ by its sign on $v$. For $g\in R$, $x^g$ also centralizes $B$ and differs from $x$ by a member of $Z(B)$. Consequently the commutator of two such lifts from this layer is central in $R$. Indeed conjugating changes both entries only by mutually commuting elements of $Z(B)$ centralizing them. The commutator is killed by three by centrality and the orders of the lifts.
+
+Write $Z_1=\Omega_1 Z(R)$. If $S$ acts nontrivially on $Z_1$, the nontrivial weight is one plane, with at most one further fixed dimension. Choose a nonidentity $u$ in the kernel of that weight. It centralizes the whole centre by the odd abelian sign projections and moves some higher central layer by faithfulness. At its first moved layer take the two independent threes lifted from a common nontrivial weight by the preceding paragraph. They centralize $Z_1$. If $Z_1$ has dimension three even one of them gives rank four. Otherwise $Z_1$ has no nontrivial $S$-fixed point and their commutator is trivial since it is in $Z_1$ and $S$-fixed by the common sign. This again gives rank four. Thus $S$ centralizes $Z(R)$.
+
+Now choose the first central layer moved by $S$, a nontrivial sign $\lambda$ there, and two independent lifts $x_1,x_2$ in that sign by the preceding rule. Call the preceding upper central group $B$. Choose $u\ne1$ in the kernel of $\lambda$, and take the first layer moved by $u$, with preceding group $B'\ge B$. From one of its signs $\mu$ negative on $u$ choose two independent lifts $y_1,y_2$. The signs $\lambda,\mu$ are independent. The two pairs commute with each other. In the same layer this follows from the distinct signs acting on the central commutators, since $S$ fixes the centre. For distinct layers the later lifts centralize $B'$, which contains the earlier pair.
+
+One member of each pair together with $Z_1$ gives an elementary subgroup of rank $2+\dim Z_1$. Thus $Z_1$ has order three. Within each pair the commutator must be nontrivial, since otherwise both members and one member of the other pair together with $Z_1$ give rank four. Their join $E$ is therefore the central product of two extraspecial groups of order $27$ and exponent three over their order-three centres. Explicitly the two commuting pairs of generators from distinct signs have independent images modulo $Z_1$, by projection onto the two layers or the two distinct simultaneous weight spaces. All commutators are central and killed by three, giving exponent three by the class-two power formula.
+
+The group $C_R(E)$ is cyclic. Another three there outside $Z_1=Z(E)$ would enlarge a rank-three elementary subgroup of $E$ to rank four. The conjugation differences of the first pair belong to $Z(B)$, and those of the second to $Z(B')$. Both of these groups centralize $E$, since the first pair centralizes $B$ and, if $B'>B$, lies inside $B'$, while the second centralizes $B'$. Therefore each of these four threes changes under conjugation by an element of the cyclic centralizer, necessarily of order dividing three since the centralizer commutes with the original element. It changes by a member of $Z_1$. Thus $E$ is normal in $R$, and $R$ acts trivially on $E/Z_1$. This implies inner action on $E$ by the nondegenerate commutator pairing. Hence
+$$
+                   R=E C_R(E),\qquad C_R(E)=Z(R).
+$$
+The elements killed by three in this product are exactly $E$, so $E$ is characteristic.
+
+If $R>E$ then its nontrivial cyclic quotient $R/E$ gives, modulo cubes, a sign quotient under $\Sigma$. Thus $D$ would have a quotient $C_3$ or $S_3$, impossible by [Three, §1](Three.md) and [Dihedral, §2](Dihedral.md) since every involution of $D$ is a square. Therefore $R=E$.
+
+## 4. The complement orders and checks
+
+On the two sign planes of $R/Z(R)$ the complement preserves the decomposition and has the same determinant on each plane, given by the action on $Z(R)$. The image in the product of the two general linear groups is faithful by the Frattini test. On each plane some element of $\Sigma$ squares to the negative identity, hence has irreducible polynomial $X^2+1$. Its centralizer is the cyclic group of order eight from the field of nine elements. The determinant of such field multiplications is the norm, surjective onto the group of order two. The equal-determinant subgroup of the product of the two cyclic groups thus has order $32$ and exponent eight. As both cyclic factors of $\Sigma$ have order at least four this gives exactly the two possibilities in (1).
+
+The order-five exception in §2 has a genuinely different source from the two independent squares. On the four-space a scalar of order four has multiplier $-1$ and commutes with the inverse-eigenline interchange. Only the order-eight scalar was excluded there. The upper central argument requires the availability of a square root for **every** involution in the complement. It makes no classification claim for $C_{2^a}\times C_2$ acting on an arbitrary $R$. All lifts are inside the chosen finite layers and use only powers, conjugation, and simultaneous sign splitting.

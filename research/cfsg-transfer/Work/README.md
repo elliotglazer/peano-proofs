@@ -1,0 +1,42 @@
+# The classification of finite simple groups in arithmetic
+
+**Internal working papers and research notes · 19 December 2026**
+
+[Project](../README.md) · [Research assignments](../PLAN-30.md) · [Inventory of the thirty contributions](INVENTORY.md) · [Case analysis](T30/Cases.md) · [Assembly checks](NOTES.md) · [Source digests](SHA256SUMS)
+
+**[The classification of finite simple groups with Σ₁ induction](Papers/transfer.pdf)** · [Standalone TeX](Papers/transfer.tex) · [Transfer notes](Transfer/README.md) · [Applications](Transfer/INVENTORY.md) · [Findings](Transfer/FINDINGS.md) · [Full research handoff](Transfer/RESEARCH.md) · [Calculations](Transfer/Checks/README.md)
+
+**[Objective 2 · Transfer audit](Transfer/README.md)** examines the existing argument, cites ordinary finite group theory under the transfer lemmas, and repairs exceptional steps. [Specializing a recognition argument](Transfer/Specialization.md) illustrates the difference at the second rank-three outcome. The papers below supply independent alternatives where needed. The audit does not require completing every alternative.
+
+The question is whether $I\Sigma_1$ proves the indexed classification for every finite simple group given by its multiplication table. At each order we require the specified isomorphism, or generators with words and derivations for a signed presentation. Theorem 36.1 proves this exhaustiveness assertion. The [assembled review](Transfer/CHECKS.md) covers the four deductions and their use in the uniform order induction. [Corollary IV.22.5](../FinalRank/22-catalogue.tex#L426) reduces it to four implications. In particular, one may use classification for the nonabelian simple sections of proper subgroups when proving these implications.
+
+## Manuscripts
+
+| Paper | Scope | Mathematical record |
+| --- | --- | --- |
+| [Finite simple groups with abelian Sylow 2-subgroups](../Abelian/abelian-sylow.pdf) | Part VI, 126 pages. The proof from a single nonsoluble involution centralizer with a Sylow eight ends with the signed witness for the first Janko group or the matrix comparison for a small Ree group. | [Source](../Abelian/abelian-sylow.tex) · [Index](../Abelian/RESULTS.md) · [Readings](../Abelian/REVIEW.md) |
+| [Abelian strongly closed subgroups at two](Papers/strong-closure.pdf) | 53 pages. The case of a simple ambient group and the normal closure in an arbitrary group after division by the odd core. | [Source](T05/strong-closure.tex) · [Ledger](T05/LEDGER.md) · [Findings](T05/FINDINGS.md) |
+| [Five catalogue presentations in projective-line tests](Papers/five-presentations.pdf) | 15 pages. Divisor and rank obstructions at positions 19, 20, 23, 24 and 25. The exact numerical comparisons at 24 and 25 use the specified results of Ivanov. | [Source](T11/T11.tex) · [Checks](T11/Checks.md) · [Scope](T11/README.md) |
+| [The Thompson presentation](Papers/thompson.pdf) | 8 pages. A separate treatment of position 23 from the preceding paper, including the complete list of 39 signed words, a matrix lower bound and a coset upper bound. | [Source](T11/Thompson.tex) · [Proof and data](T11/Thompson.md) · [Coset calculation](T11/th-cosets.mjs) |
+| [A central triple on nine involutions and its collapse on ten](Papers/central-covers.pdf) | 12 pages. The marked diagrams give a central extension, a presentation comparison at position 20 and a rank obstruction. | [Source](T10/paper.tex) · [Calculations](T10/Checks.md) · [Notes](T10/RESEARCH.md) |
+| [Generation by the 2-local subgroups containing a Sylow subgroup](Papers/generation.pdf) | 7 pages. Generation when the odd local rank is at most two, under the stated characteristic, section and embedding hypotheses. | [Source](Generation/generation.tex) · [Notes](Generation/README.md) · [Review](T30/Generation.md) |
+| [Solvable local actions in quasithin groups](Papers/empty.pdf) | 56 pages. Reduces the several-maximal-local case with soluble action on each central span to two configurations. | [Source](Empty/empty.tex) · [Index](Empty/README.md) · [Checks](Empty/REVIEW.md) · [Reading](Empty-review/Result.md) |
+| [From a hexagon of involutions to the triality matrices](Papers/triality.pdf) | 8 pages. Compares the hexagon of order $(2,8)$ with the full fixed group over the field of eight elements. | [Source](Generation/triality.tex) · [Readings](Quasithin-review/Triality.md) · [Matrix calculation](Triality-review/check.py) |
+| [Recognition of the Tits group in arithmetic](Papers/tits.pdf) | 5 pages. A fixed centralizer criterion with a comparison on the 26-dimensional catalogue module. | [Source](Tits/tits.tex) · [Hypotheses and checks](Tits/README.md) |
+| [Quaternion components and projective lines in involution centralizers](Papers/projective-lines.pdf) | 52 pages. Recognition under the maximality and section hypotheses of Section 15. | [Source](T12/projective-lines.tex) · [Review](T12/Review.md) · [Checks](T12/Checks.md) |
+| [Recognition of finite simple groups from a binary 2-local](Papers/binary.pdf) | 248 pages. The large-rank case with a maximal 2-local attaining the largest local 3-rank and having 2-core of symplectic type. | [Source](Binary/Binary.tex) · [Guide](Binary/README.md) · [Checks](Binary/check_article.py) |
+
+These are untagged research drafts. A check of a program addresses the indicated finite calculation. A claim about arbitrary inputs needs the corresponding uniform mathematical argument. The [earlier editions](../../../verification/releases.md) retain their own verification records and tags.
+
+## Independent approaches to the four branches
+
+* **A component in an involution centralizer modulo its odd core.** Follow [the selection argument](T30/Component.md) through [the multiplicity tests](T30/Multiplicities.md) and [the block argument](T30/Blocks.md). The selected simple quotient, the last derived subgroup of its preimage and a quasisimple normal subgroup on the original table are three different objects. For every surviving type the proof must justify each passage it uses and identify the ambient table.
+* **Odd local rank at most two.** The [generation argument](Generation/README.md) supplies starting data for [the local analysis](T30/Quasithin.md). Both possibilities for the existence of a faithful local need to be exhausted. The recognition arguments for the four-element module use specific configurations encountered along the way.
+* **Odd local rank three.** The [local prime arguments](T30/OddRanks.md) must force the [model hypotheses](T24/README.md), or give another proof on all remaining inputs. Rank inside a full normalizer and rank in the whole group enter different tests.
+* **Odd local rank at least four.** [Soluble signalizers](T25/Soluble.md) and the [binary recognition theorem](T27/README.md) have explicit hypotheses. The remaining work includes producing the required balance, resolving the strong embedding alternatives and treating the full range of standard type. See [the conditional implications](T30/OddRanks.md).
+
+## Reading and reproducing the notes
+
+The [inventory](INVENTORY.md) connects each assignment to its question and most useful proof locations. Each directory contains mathematical working notes, including failed routes or corrections where available. The papers and notes were prepared within this project by Codex. The contributions are developments from the [starting revision](https://github.com/elliotglazer/peano-proofs/tree/public-v1.41.0/research/cfsg-transfer), with earlier material traced in the [handoff](../RESEARCH.md). The source files are the project arguments themselves or edited mathematical accounts of them. No claim is made to recover intermediate versions that were never saved.
+
+The [first Part VI assembly](https://github.com/elliotglazer/peano-proofs/tree/public-v1.41.0/research/cfsg-transfer/Abelian) pins the first four contributions with its own [manifest](../Abelian/SHA256SUMS). The work directory [manifest](SHA256SUMS) records the other contributions and this guide at the same revision as each snapshot. Check it from here with `sha256sum -c SHA256SUMS`. Follow the individual guides for earlier inputs and replay commands. Use each guide at its recorded revision. Later proofs can strengthen, replace or qualify an earlier statement. Where an earlier local calculation is corrected, use the correction. In particular the unitary point count in [the earlier note](../HighRank/lifting/UnitaryLines.md#L9) must be read with [the revised calculation](T05/FINDINGS.md#f1-unitary-point-count).

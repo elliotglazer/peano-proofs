@@ -1,0 +1,22 @@
+# Finite simple groups, restricted induction and MM0
+
+**Original project, revision 2.** The starting point is the [first audit](https://github.com/elliotglazer/peano-proofs/tree/public-v1.41.0/research/cfsg-isigma1). Preserve that edition and its evidence. The new manuscript and research history are preserved with this edition. Use [Protocol A, edition 2 as amended](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). Only a closed release may carry the author verdict.
+
+**Question.** How much of the [Axiom classification argument](https://github.com/AxiomMath/CFSG/blob/a41915e0ff87cecea74bdae2913db9b498a39c90/CFSG/Statement.lean#L3709-L3724) can one implement directly in arithmetic with existential induction? What should an MM0 proof actually output? The mathematical objective is to give proofs of specified reductions, with a research plan for the remaining work. The classification itself is a target throughout.
+
+1. Define one arithmetic sentence for [Tau Ceti exhaustiveness](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean#L40-L56). Specify the input including bad codes, output, indices and equality tests. Explain the ordinary interpretation in each direction, the complexity of the formula and its relation to the proof language. Exclude uniqueness of indices and simplicity of all entries from the target.
+2. Incorporate the earlier proofs with their source comparisons and exact limits, including where unbounded stabilization would be false as a uniform proof principle. Separate a specific replacement, a conditional reduction, and an open family of applications.
+3. Give examples in finite group theory with direct relevance to the branches and spell out the induction costs. Prove a smaller assembly scheme using sections of a single input. Separate certification of branch statements from routing between them.
+4. Give a route to an MM0 derivation in first-order $I\Sigma_1$. Make the restriction on induction auditable. Pin a verifier, test a small proof and specify remaining interfaces, milestones, and checks on cost and trust. A successful replay covers exactly the displayed theorem under its declared axioms and hypotheses.
+
+**No classification claim.** This project does not certify the whole Lean development, its binary data, a translation of Lean's foundations, a machine derivation of CFSG, or a paper proof of CFSG in $I\Sigma_1$. The ability to write a finite statement does not give an upper bound for its proof-theoretic strength. The design must not add unrestricted induction, classification or the open branches to the trusted axioms.
+
+## Bound statement and destinations
+
+The target frozen in [§§2–3](parts/03-target.tex) is
+$\forall n,b,c\;(\mathsf{In}(n,b,c)\to\exists z\,\mathsf{Out}(n,b,c,z))$
+over natural numbers. The input is a remainder code for a group law and descending ranks. Invalid input makes the implication vacuous. The answer packs a positive four-tag certificate and a computation trace. The witnesses cover exhaustiveness. All uses of the predicate on other group tables test exactly the same indexed carriers. The comparison with the standard interpretation and the external nonprovability argument are distinct from the internal arithmetic proofs.
+
+For an order-$n$ group input use at most $\min(3^n,n^{2\lfloor\log_2 n\rfloor})$ section pairs and $\lceil\log_2 n\rceil$ passes. The nine-row theorem and its eight-input reduction are conditional, with the exact hypotheses in [§6](parts/06-induction.tex). Intended auxiliary bounds include a rank-change count $m(m-1)/2$, a computable layer for the specified factorial tower with parameters $(m,p,e,b,\delta)$ in [§18.2](parts/18-layer.tex), and the register, lifted-transition and generator bounds in [§7](parts/07-compression.tex). These are separate estimates. None bounds the size of a full MM0 proof.
+
+The review edition **cfsg-v2.0.0** contains the complete [TeX](../../releases/cfsg-v2.0.0/cfsg.tex) and [PDF](../../releases/cfsg-v2.0.0/cfsg.pdf). Keep [two MM0 specifications and binaries](proof/README.md), [catalogue inputs and witnesses](catalogue/README.md), [tests](tests/), [mathematical notes](notes/), verification records and [cumulative handoff](RESEARCH.md) together under research/cfsg-mm0. Preserve the earlier audit, its tag and its evidence. This edition records the scope of the earlier review.

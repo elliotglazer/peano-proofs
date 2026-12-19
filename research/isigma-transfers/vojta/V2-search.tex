@@ -1,0 +1,402 @@
+\section{Uniform search for an exceptional set}\label{V2:extraction}
+
+We now pass from one point in a presented pair to a finite
+calculation on the given equations. The point of restricting the
+upper theory in Section~\ref{V2:pair} is that every term arising in
+a fixed finite part of it can be evaluated by primitive recursion.
+The search of \cite[\S8]{V3:V} used least choices for arbitrary
+arithmetic formulas at this step.
+
+\subsection{A search principle}
+
+\begin{theorem}\label{V2:search}
+Let $V(u)$ have the form $\exists a\,\forall q\,R(u,a,q)$ with
+$R$ primitive recursive. Let $B(u,w)$ and $T(u,w,j)$ be universal
+formulas of $\mathcal L$. Suppose there is no presented pair with
+\begin{equation}\label{V2:no-pair}
+ M\models V(u),\qquad N\models B(u,w),\qquad
+ N\models T(u,w,j)\quad\text{for every }j\in M.
+\end{equation}
+Here $u\in M$ and $w\in N$. There is a specified search with input
+$u$ alone for which $\IS$ proves termination on $V(u)$. Every
+returned bound $b$ satisfies
+\begin{equation}\label{V2:bound}
+ \neg\exists w\bigl(B(u,w)\land(\forall j\le b)\,T(u,w,j)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Add constants $u,w$ and the assertions \eqref{V2:no-pair} to the
+first-order theory of presented pairs. The last assertion has one
+lower universal quantifier in addition to those in $T$. The theory
+is recursively enumerable. By completeness a finite proof of
+contradiction exists. For the fixed preliminary computation enumerate
+finite first-order derivations with equality by length and then
+lexicographically, stopping at the first contradiction. For example
+use the Hilbert calculus with propositional tautologies, universal
+instantiation on free substitutions, the quantifier axiom
+$\forall x(A\to B)\to(A\to\forall x B)$ for $x$ absent free from
+$A$, reflexivity and substitution of equals. The rules are modus
+ponens and universal generalization, with premises taken as closed
+sentences. Use a fixed finite alphabet for the symbols and binary
+indices, with sort tags on variables. Include definitions for
+primitive recursive symbols,
+the induction and comprehension instances in full, and the $\IS$
+derivations justifying the upper universal axioms. Equivalently
+one may encode the finite lists by binary strings with lengths
+prefixed, checking every proof line against earlier lines or its
+axiom justification. Any fixed such coding and complete classical
+calculus will do. Retain the finite upper vocabulary occurring
+anywhere in this proof, including the symbols of the tables and
+of $B,T$, and the finite list $\Gamma$ of upper universal axioms
+used. Include the arithmetic symbols for zero and order.
+
+This is an input-independent computation. Its fixed finite
+halting trace can be checked by the individual numeral calculations
+in $\IS$. For each member of the resulting $\Gamma$ we have its
+actual $\IS$ proof. The use of a fixed proof here requires no
+arithmetical assertion of the soundness of a proof enumeration.
+
+\paragraph{Stages.}
+Use closed upper terms with an additional constant $p$ and names
+$c_i$ for all lower numbers $i$. Use ordinary tagged term trees
+with self-delimiting binary indices. Generate the following
+propositional tests on atomic sentences.
+\begin{enumerate}
+\item Take the ground instances of the quantifier-free matrices of
+$\Gamma$, $B(c_u,p)$ and $T(c_u,p,c_i)$, substituting closed terms
+for all universally quantified upper variables.
+\item Impose reflexivity, symmetry and transitivity of equality,
+and congruence for the functions and relations of the fixed
+vocabulary, on closed terms.
+\item Include the correct truth values of $c_i=c_j$ and $c_i<c_j$
+and, for each retained symbol $f$ of arity $k$, the equations
+\[
+             f(c_{i_1},\ldots,c_{i_k})=c_{f(i_1,\ldots,i_k)} .
+\]
+Use the same rule for retained nullary symbols and the analogous
+truth values for any further relations. The fresh $p$ is free
+of these diagram conditions.
+\item For a closed term $s$ and lower index $m$ include
+\begin{equation}\label{V2:initial}
+             s<c_m\quad\Longrightarrow\quad
+                       \bigvee_{i<m}s=c_i .
+\end{equation}
+Use false for the empty disjunction.
+\end{enumerate}
+At stage $b$ bound all generating indices and input term codes
+by $b$. The name $c_u$ in the fixed formulas is always included.
+Retain every resulting test in full, even if it contains terms
+or atoms with larger codes. Form the list of distinct atoms
+and try all binary assignments to that list. Halt and return
+$b$ at the first stage with no satisfying assignment. Each
+stage is primitive recursive for this fixed vocabulary. The tests
+persist into later stages.
+
+\paragraph{Soundness.}
+Work in $\IS$. If some $w$ violated \eqref{V2:bound} at a
+returning stage, use it for $p$ and interpret $c_i$ by $i$.
+Evaluate the nodes of each term from the leaves upwards, storing
+a list of values. The step consists of a fixed finite choice
+among primitive recursive functions. Parsing, evaluation and
+the agreement of identical subterms follow by primitive recursion
+and bounded checks on the resulting lists, also at nonstandard
+lengths. Taking truth values of atoms gives a satisfying
+assignment. Indeed the fixed universal assertions supply the
+first family of tests, the next two are identities of the
+interpretation, and the value of $s$ itself supplies the required
+index in \eqref{V2:initial} when the antecedent holds. This is a
+contradiction. More explicitly, keep the source and substitution
+terms of every ground test. Given the input, a failed stage and a
+proposed $w$, primitive recursion returns the first failing matrix
+and its evaluated arguments. If the $T$ tests all hold through
+that stage, the failure must occur in an instance of $B$.
+
+\paragraph{Termination.}
+Let the lower sort be a model of $\mathcal T$ satisfying $V(u)$,
+and suppose that every stage there has a satisfying assignment.
+Index the bits of a binary string by atomic sentence codes, with
+unused bits arbitrary. A string of length $l$ is admissible if it
+satisfies each test of stage $l$ all of whose atom codes are below
+$l$. This is a primitive recursive tree by persistence. It has a
+node at every length by the assumed assignments. Take a path in
+the lower set sort. Every test is satisfied. Its atom codes have a
+common upper bound in the lower model and the test persists to
+lengths beyond it.
+
+Take as upper elements the lower codes of closed terms modulo
+the assigned equalities. Congruence makes applications of the
+symbols well defined. The map $\iota(i)=[c_i]$ is an embedding
+by the third family of tests. It is initial by
+\eqref{V2:initial}. The truth of the disjunction is the success
+of a bounded search \emph{in the lower model}, hence supplies an
+$i<m$ there even for nonstandard $m$. Map valid codes to their
+classes by $\pi$, and invalid codes to $[c_0]$. Every required
+table belongs to the lower set sort. To evaluate a fixed atomic
+template on names, assemble its atom code by primitive recursion,
+using $c_i$ for the old values, and read the corresponding path bit.
+Recursive comprehension suffices.
+
+Every upper element has a representative. Substitution in each
+fixed matrix commutes with passage to the quotient by induction on
+its ordinary syntax, regardless of the lengths of the terms
+substituted. Thus the structure satisfies $\Gamma$, $B([c_u],[p])$
+and all the required instances
+of $T$. It satisfies every premise of the finite contradiction,
+including the lower axioms with their actual set parameters.
+Consequently some stage has no satisfying assignment. The
+calculation through that bound has a trace in the lower model by
+primitive recursion, preceded by the fixed preliminary trace.
+This proves termination in every such lower model.
+
+By completeness the termination assertion is provable in
+$\mathcal T$. With $S(u,t,b)$ the primitive recursive check for
+a halting trace, its form is
+\[
+ \forall u,a\,\exists q,t,b\
+               \bigl(\neg R(u,a,q)\lor S(u,t,b)\bigr).
+\]
+Proposition~\ref{V2:conserve} gives the assertion in $\IS$.
+Together with soundness this proves the theorem.
+\end{proof}
+
+\subsection{The point test and the integer constant}\label{V2:point}
+
+\begin{lemma}[Logarithm tests]\label{V2:logs}
+For positive algebraic arguments with the ordered arithmetic,
+root bounds and approximations of Lemma~\ref{V3:number}, the
+natural logarithm has primitive recursive enclosures. Its order
+and product rules, including the rule for a coded finite product,
+hold in $N$.
+\end{lemma}
+
+\begin{proof}
+We use only the algebraic part of that lemma. For $1\le t\le4$
+put $v(t)=(t-1)/(t+1)$ and
+\[
+             P_s(t)=2\sum_{i<s}\frac{v(t)^{2i+1}}{2i+1}.
+\]
+These sums give the usual series for $\log t$. For $t\le2$
+the remaining geometric majorant is
+$2\cdot3^{-2s-1}/(1-1/9)$. Scale a positive argument to
+$2^m t$ with $1\le t<2$ by exact comparisons using root bounds
+also for its reciprocal, and use $mP_s(2)+P_s(t)$.
+In particular $1/2<\log 2<1$ by the first term and the geometric
+majorant. Positivity above one follows in the same manner.
+
+Here is a finite check of the product rule. For $1\le x\le y\le4$,
+write $\rho=3/5$. Factoring differences of powers gives
+\[
+ \frac{y-x}{y}(1-\rho^{2s})\ \le\
+       P_s(y)-P_s(x)\ \le\ \frac{y-x}{x}.
+\]
+Indeed for $k=2i+1$ the bounds on $(v(y)^k-v(x)^k)/k$ are
+$v(y)-v(x)$ times $v(x)^{2i}$ and $v(y)^{2i}$. Sum and use
+$v(y)-v(x)=2(y-x)/((1+y)(1+x))$ and
+$1-v(x)^2=4x/(1+x)^2$. For $a,b\in[1,2]$ subdivide $[1,a]$
+into $l\ge1$ equal intervals. On any such interval $[x,y]$
+the increments of $P_s(t)$ and $P_s(bt)$ lie between the
+same two bounds. Their difference in absolute value is at
+most $(y-x)^2+(y-x)\rho^{2s}$. Telescoping gives
+\[
+        |P_s(ab)-P_s(b)-P_s(a)|\le 1/l+\rho^{2s}.
+\]
+If $ab\ge2$, apply this once more to $2,ab/2$.
+Thus the scaled sums have product defect at most
+$2(1/l+\rho^{2s})$ for arbitrary positive inputs. For a list
+of length $d$ the accumulated defect is at most $d$ times
+this bound by addition on the list of partial products.
+The tail for a scaled input is at most $(|m|+1)9^{-s}$.
+Sum this bound over the factors and the product. All errors
+can be made smaller than any assigned positive rational by
+primitive recursive choices, using $\rho^2<1/2$.
+These checks use bounded induction on exact algebraic comparisons.
+The product rule and positivity give the order rule.
+\end{proof}
+
+Fix the data of Theorem~\ref{thm:vojta}. On an affine chart $U$
+as in Section~\ref{V3:presentations}, let $w$ give a field $F$,
+an inclusion of $K$, and the coordinates of a point $x$ of $U$
+generating $F$ over $K$, with $[F:K]\le r$. Denote this test by
+$P$. The field and inclusion are checked by
+Lemma~\ref{V3:number}. Test the equations in the chart, including
+the inversions. To check generation one can start with the span
+of the image of $K$ over $\mathbb Q$ and repeatedly enlarge by
+multiplication by the coordinates. As soon as the span stabilizes
+it is the generated algebra, a field since multiplication by a
+nonzero element of this finite dimensional domain is injective
+and hence surjective. At most $[F:\mathbb Q]$ enlargements suffice.
+All these are primitive recursive tests.
+
+Write $L=K_X+D$. For an allowed list $W$ of distinct witnessed
+contacts in $F$ put
+\[
+ \Delta_C=h_L(x)-\frac{\log|\operatorname{Disc} F|}{[F:\mathbb Q]}
+      -\frac{\sum_{\mathfrak p\in W}\log\#\kappa(\mathfrak p)}
+                   {[F:\mathbb Q]}-\epsilon h_A(x)-C .
+\]
+The list check tests distinct prime ideals, the exclusions and
+each individual witness. For a model use the integral coordinates
+at that prime on the stated affine chart, its equations, the
+generic identification with $x$ and the vanishing of the support
+generators on reduction. In the homogeneous case use the inverse
+image on the supplied chart. Divide the coordinate list and each
+nonzero equation's coefficient list separately by an entry of
+least valuation, and test all the reductions. These are primitive
+recursive operations by Lemma~\ref{V3:number}. No negative test
+for existence of a lift is used.
+
+For valid inputs take primitive recursive rational approximations
+$q_j(C)$ to $\Delta_C$ with error at most $2^{-j}$, subtracting
+$C$ exactly in the last step. In detail the height presentations
+and the place computations of Lemma~\ref{V3:number} give a finite
+rational linear combination of logarithms of positive algebraic
+numbers. Scale each to $2^m t$ with $1\le t<2$, using root bounds
+for the number and its reciprocal and exact comparisons. Include
+$m\log 2$ in the list. Approximate each algebraic sum $P_s$
+of Lemma~\ref{V2:logs} within $2^{-s}$. Taking
+$2^s\ge 4\cdot 2^j(1+\sum|\lambda_i|)$, where the $\lambda_i$
+are the expanded rational coefficients, suffices. Use the bit
+length of an integer upper bound to choose $s$. These estimates
+also give $|q_j(C)-q_k(C)|\le 2^{-j}+2^{-k}$, a universal
+assertion. Use harmless default values on invalid codes.
+
+Use the following sufficient test $J$ for the conclusion on a list,
+\begin{equation}\label{V2:sufficient}
+        W\text{ is valid}\qquad\text{and}\qquad q_2(C)\le-1/4 .
+\end{equation}
+It implies $q_j(C)\le 2^{-j}$ at every precision, the arithmetic
+meaning of $\Delta_C\le0$. On the other hand $\Delta_{C-1}\le0$
+gives $q_2(C)\le-3/4$. This works for every sign of $C$.
+If another system of outward approximations $\widetilde q_j$
+is used for the same expression, the estimate
+$|\widetilde q_j-q_2|\le 2^{-j}+1/4$ yields the same conclusion
+directly.
+
+\subsection{The program on presentations}\label{V2:program}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vojta}]
+Use input $u$ with the numerical ranges and the promises in
+Section~\ref{V3:presentations}. It includes the instruction to
+return a positive integer, or in positive dimension to use a
+specified signed integer. Search in increasing code order for an
+extension point on the supplied nonempty inverse chart. In the
+projective identity case without a chosen chart, search jointly
+for a permitted chart and a point. Take a standard affine piece
+with the prescribed principal refinements and invert a local
+equation vanishing on the support, using $1$ for a declared empty
+boundary. For homogeneous equations take a dehomogenized
+generator. For a model use a pulled-back support generator on a
+supplied principal refinement of the generic identification,
+retaining every inverted factor. On a nonempty common piece
+the identity $h^a=\sum c_iq_i$ ensures some generator is nonzero,
+and $q_i^{a_i}=b_i h$ shows that inverting it excludes the
+boundary. The search itself need not know the Cartier equation
+$h$ or these identities. The given covering and the point
+existence assertion of Section~\ref{V3:presentations} guarantee
+success. Restricting the diagrams to a principal open merely
+adjoins an inverse and its defining equation. Use the given
+dimension, or recover it if needed from the rank of the
+gradients of the supplied equations at the chosen point.
+The promised differential bases justify the latter calculation.
+
+In dimension zero return this whole chart, with polynomial $1$.
+Use Section~\ref{V3:zerodim} to evaluate $h_L-\epsilon h_A$
+within $1/4$ at the chosen point. If the answer is $q$, take
+$C=\max(1,\lceil q\rceil+2)$. The value of this height difference
+is the same for all the points under consideration. The absolute
+discriminant is at least one, so the empty list passes
+\eqref{V2:sufficient}.
+
+In positive dimension take the prescribed $C$, or $C=1$ by
+default. Let $v$ consist of $u$ with the selected chart and
+point, dimension and $C$. In Theorem~\ref{V2:search} use the
+promises on these data, including positive dimension and the
+rules just given, as $V(v)$. These have the required
+$\exists a\,\forall q$ form by Section~\ref{V3:presentations}.
+The witness $a$ is used only in the proof. Take
+\[
+              B(v,w)=P(v,w)\ \land\
+                       \forall W\,\neg J(v,w,W,C).
+\]
+For $j$ test whether it gives a polynomial $P_j$ over $K$ in
+the coordinates of $U$, an extension field of $K$ and a point of
+$U$ there on which $P_j$ is nonzero. Write $G(v,j)$ for this
+primitive recursive test. There is no degree restriction on the
+extension used in $G$. Take
+\[
+                T(v,w,j)=\bigl(G(v,j)\ \Rightarrow\
+                                          P_j(x)\ne0\bigr).
+\]
+Malformed codes fail $G$ and impose no restriction.
+
+Suppose \eqref{V2:no-pair} held. Every nonzero class in the old
+affine coordinate domain has a polynomial representative with a
+passing old test by the extension point assertion of
+Section~\ref{V3:presentations}, applied after inverting the
+representative. Its test passes in $N$ by preservation of the
+primitive recursive bit. All old polynomial identities in the
+domain hold at $x$, since the ideal membership identities
+specialize. Thus evaluation at $x$ is injective on the old
+coordinate domain. This is precisely the genericity required in
+Section~\ref{V3:geometry}. The field, exclusion and height data
+are the ones in the point test. Apply the generic estimate there
+to the old integer $C-1$. It gives an upper list satisfying
+\eqref{V2:sufficient}, contradicting $B(v,w)$.
+
+Run the search of Theorem~\ref{V2:search} on $v$ and let $b$ be
+its answer. Return the principal open of $U$ defined by
+\[
+                    \prod_{\substack{j\le b\\G(v,j)}}P_j\ne0 ,
+\]
+with the empty product equal to one. Each factor is nonzero
+in the domain by its test point. Their product is nonzero by
+induction on the partial products, since the zero test is
+primitive recursive by Section~\ref{V3:presentations}. The same
+section gives an extension point in the resulting open. Its
+complement is a proper closed subset defined over $K$ and
+containing $D$. In projective coordinates one may clear the
+denominators and homogenize, including the factors inverted to
+define the affine piece. Every point in the returned open passes
+all the tests $T$ through $b$. Formula \eqref{V2:bound} therefore
+supplies a list satisfying \eqref{V2:sufficient}. Indeed for a
+point passing $P$, the failed matrix in the soundness argument
+must have $\neg J$ false, and its evaluated argument gives the
+list. This construction is primitive recursive given the failed
+stage, the augmented input and the point.
+
+We give the final first-order passage explicitly. Write the
+original promise as $\exists a\,\forall q\,R_*(u,a,q)$.
+Let $S_*(u,t,z,C)$ check the complete deterministic run, with
+$z$ giving the selected chart and the polynomial for the open.
+Let $E(u,z,C,s)$ check the permitted chart, the form of the
+open, the integer instruction and an extension point $s$ in
+the open. Disjointness from the boundary follows from the
+promised inverse chart or the recorded nonvanishing equation.
+Explicitly, any finite extension point on the boundary in the
+chosen piece would make every defining equation vanish. This
+contradicts the inverted equation, or the prescribed covering
+identities for the supplied chart. The universal assertion on
+such point codes also transfers under the promise by moving a
+counterexample to $R_*$ into an existential block.
+Let $P_*(u,z,w)$ require the point and degree tests on this
+chart and nonvanishing of the output polynomial. Write
+$J_*(u,z,w,W,C)$ for \eqref{V2:sufficient} on that chart.
+These are primitive recursive checks. The preceding proof gives
+in $\mathcal T$ the two sentences
+\[
+ \begin{split}
+ \forall u,a\,\exists q,t,z,C,s\quad
+     &\neg R_*(u,a,q)\ \lor\
+             \bigl(S_*(u,t,z,C)\land E(u,z,C,s)\bigr),\\
+ \forall u,a,t,z,C,w\,\exists q,W\quad
+     &\neg R_*(u,a,q)\ \lor\ \neg S_*(u,t,z,C)\\
+     &{}\lor\ \neg P_*(u,z,w)\ \lor\ J_*(u,z,w,W,C).
+ \end{split}
+\]
+Proposition~\ref{V2:conserve} applies to each sentence. In $\IS$,
+given the promise, take a witnessing $a$, obtain one run and
+apply the second sentence to this run and arbitrary $w$.
+The sufficient test implies the full precision assertion.
+All searches and output instructions depend only on $u$.
+\end{proof}

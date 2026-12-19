@@ -1,0 +1,19 @@
+# Audit of the direct twelve-letter argument
+
+Reviewed 2026-12-18. The following SHA-256 values identify the inputs.
+
+| File | SHA-256 |
+|---|---|
+| [Twelve](../balance/Twelve.md) | 52AD7219EFDC4D185952E86DFC4A63C870BEC6D9CC1310F0849AAECA578837B9 |
+| [twelve.py](../balance/twelve.py) | FBEEA0A8813563286E1F442B45D7BC413EED6193219578C3867808D7A0F45D82 |
+| [23](23-even.md) | C9E4843003647A01C01C62214797DED7E5E7BBACD3628143B397E10A94E8C2AF |
+| [24](24-sylow.md) | B8EC87E975A7576DC0DCDFE366B3BF7BA362A14182C927546DF24BA3D2FBFBDE |
+| [25](25-central.md) | 525AF51F86A0AC46B42B3B774F86A0709F20B520FE4F823C9E383B9CF415C7BC |
+| [26](26-balance.md) | 769F7F9D07728F90B3125C52B4AFAB0081BDA7217F229563BE9772B3073F5E93 |
+| [27](27-twelve.md) | CF71CC2D06D4EF5D5C3790799AACA5E713CCA1B7C386E7B4D04CBFE63B6FC222 |
+
+**Conclusion.** Theorem TD passes this read. It gives a direct replacement for the published identification in 27. Inputs from 27 are its §1 and the fixed presentation checks recorded in §3. As in 27, the checks of the signed relations, simplicity of the comparison image and upper bound for the presentation are separate inputs from SmallImages and SmallOrders.
+
+* **Simultaneous isomorphisms.** The elements \(t,d,td\) and their translates by \(z\) have the class required in 24 §5. In the extraspecial subgroup the commutator form pairs \(i,d\) and \(h,t\), so all errors in the four chosen lifts can be corrected by one inner automorphism. The discrepancy of the two involutory actions after the order-three actions have been matched is fixed by that order-three action, hence trivial. The final correction by \(Q\) still preserves \(P\). For the other normalizer the order-three matrices satisfying the interchange equation have \((a,u)=(0,\pm1),(-1,\pm1)\bmod4\). Inversion and conjugation by the displayed matrix suffice. The central twist of \(X\) is an automorphism since \(z\) is central and has trivial sign in the quotient. It fixes \(Q\) and gives exactly the required change \(b,c\mapsto bz,cz\).
+* **Transfer of the counts.** Any order-four or order-eight representative in \(P\) with involution power different from \(z\) lies in \(B\). Moving that power to \(z\) through \(Y\) keeps the root in \(B\). Thus the \(X\)-classes really control the class matching for elements of \(Y\). In \(H\) all fifteen double transpositions have conjugate root lists, the roots at \(z\) being visible in \(C_P(t)\). This avoids needing a simultaneous match on all three subgroups. Since an even element centralizes its assigned involution and all its centralizer does too, partitioning by that involution counts each class once. The ordered mixed products give \(192\cdot195+240\cdot240=95040\). The possible orders \(36,54\) of the three-centralizers follow after the five and eleven calculations. For generation the proper indices 15 and 11 give respectively seven and five transpositions with precisely one fixed coset. Both violate perfectness.
+* **Integer checks and rigidity.** I replayed the script without changes. The local tables, assigned pairs, sections and class sizes passed. I checked the generator order convention, orbit removal, square assignments, inclusive trace ranges, the two cyclic averages, the denominators \(8640,17280\), and the norm and degree tests. The output has 18 unoriented rows with multiplicities \(4,1,1,1,5,2,1,1,1,1\) in increasing degree. The nonreal pair is forced. After the symmetric-square test every surviving degree multiset contains both degree-eleven rows. The dimensions for \(P,X,Y\) are \(6,4,3\), in that order. The three mutation controls passed. Matching \(c\) via the \(X\)-classes and then the square at eight is legitimate because both degree-eleven orientations occur in both groups. The two intertwining spaces therefore meet nontrivially in the same six-dimensional space. Their common nonzero map is invertible by generation and irreducibility, yielding the group isomorphism by faithfulness.

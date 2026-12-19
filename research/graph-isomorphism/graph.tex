@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,enumitem}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\IS}{I\Sigma_1}
+\AtBeginDocument{\renewcommand{\mathbf}{\symbfup}\renewcommand{\mathsf}{\symsfup}\renewcommand{\setminus}{\mathbin{\backslash}}}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newcommand{\GIfile}[2]{\href{https://github.com/mahdi-jfri/GraphIsomorphismLog2/blob/e8619b6f6d1ec3be87b79aa1de09359e856e51aa/Workspace/#1.lean}{\textup{\small\nolinkurl{#1}, #2}}}
+\newcommand{\MAfile}[2]{\href{https://github.com/mahdi-jfri/MarotiOrdersOfPrimitiveGroups/blob/024b9e6b063e6f74f60025cf52f70a0578f1eca0/Maroti/#1.lean}{\textup{\small\nolinkurl{#1}, #2}}}
+\urlstyle{same}
+\renewcommand{\textsc}[1]{\text{\normalfont\scshape #1}}
+\hypersetup{bookmarksdepth=2,pdftitle={Graph isomorphism with Sigma-one induction}}
+\title{Graph isomorphism with $\Sigma_1$ induction}
+\author{}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a proof in $I\Sigma_1$ that a single deterministic
+multitape machine solves graph isomorphism in time $n^{O(\log n)}$.
+For isomorphic graphs it also returns an isomorphism and a
+generating set for the automorphism group of the first graph.
+We follow the algorithm of Hajiaghayi and JafariRaviz for general
+graphs.  We use the classification of finite simple groups on
+multiplication tables, give integral estimates for the inherited
+decompositions and prove a polynomial bound for the affine
+transporter problem when the linear image is soluble.
+\end{abstract}
+\begingroup
+\small
+\tableofcontents
+\endgroup
+
+\section{The time bound}
+
+For $n\ge0$ set
+\[
+       L(n)=\min\{j\in\mathbb N:n+2\le 2^j\},
+       \qquad E_c(n)=2^{cL(n)^2}.
+\]
+Graphs are simple, undirected and labelled by $[n]=\{0,\dots,n-1\}$.
+Use the two row-major adjacency matrices, in order, as a binary input.
+A negative answer is a single zero.  A positive answer begins with
+one, gives an isomorphism from the first graph to the second,
+then a list of generators of the automorphism group of the first.
+For each generator write one followed by the permutation.
+End the list by zero.  In a permutation write the images in order,
+each with its binary digits starting at the low end, each digit
+preceded by one, with a final zero ending the integer.
+The integer zero has no digits before its terminator.  This is the
+convention of \GIfile{Statement/Turing}{55--94}.
+
+\begin{theorem}\label{thm:graph}
+There are a fixed deterministic multitape Turing machine $P$ and
+a positive integer $c$ for which $\IS$ proves the following.
+For every $n$ and every pair of graphs on $[n]$, $P$ gives a correct
+answer in the indicated format within $E_c(n)$ steps.  It uses
+at most $n^4$ generators in any positive answer.
+\end{theorem}
+
+This is the unrestricted bound of Hajiaghayi and
+JafariRaviz \cite{HR}, Corollary 1.2, with its arithmetic
+justification.  We use the general algorithm, including the
+constructions in \cite{GI}.  We make no assertion here about the
+running time as a function of the maximum degree.  The group
+theory uses the classification theorem of \cite{Classification}
+in its finite-table form.  In particular the choice of a model for
+a simple group is made in the proof of correctness.  No such search
+is charged to the algorithm.
+
+\subsection{The assertion in arithmetic}
+
+For clarity, a configuration consists of a state and, for each
+tape, the head position and the symbols in the visited interval
+together with the input portion, with blanks elsewhere.  Extend
+an interval by a blank on the first visit outside it.  A legal
+computation is a list starting with the input configuration,
+respecting the fixed finite transition table at every step, and
+ending at a halting state.  At time $t$ each interval has size at
+most $2n^2+2t+3$.  The trace relation through time $E_c(n)$ is
+therefore a bounded numerical test, using powers to code the
+rows.  One can also totalize the transition after a halt and
+test the first halt within the bound.
+
+The correctness test permits enumeration of all permutations for
+each input.  To test a generating set, start with the identity
+and close under multiplication by the list and its inverses,
+until stationary, in at most $n!$ strict increases.  Compare with
+the permutations preserving the first graph.  In the negative
+case test every permutation as a possible isomorphism.  Thus both
+the relation being decided and the output guarantee have primitive
+recursive definitions before any complexity assertion is made.
+The proof below constructs $P$ without these exhaustive tests.
+
+We work in the definitional extension of $\IS$ by primitive
+recursive functions.  Here are the induction conventions used
+throughout.  Input and output lists are length-delimited, and a
+finite table on $a$ entries with values below $b$ can be coded
+using base $b+1$.  For an algorithm specified by primitive recursion,
+the assertion that a list of computations for the first $j$ steps
+exists is existential with a bounded local check, including traces
+for previously defined functions.  Appending one entry proves
+existence by $\Sigma_1$ induction.  Uniqueness follows by comparison
+up to the first disagreement.  This justifies the extension, one
+fixed definition at a time.  Bounded tests using these functions
+can be decided by primitive recursion, and both truth values have
+existential computation records.  In particular we may use
+induction for these bounded tests.  A finite sequence of choices
+with unbounded positive witnesses is obtained by the analogous
+existential induction on the length of a list of witnesses.
+When the choices depend on an earlier list, existence of the next
+choice must hold for the list actually constructed.
+
+For example, every group of permutations of a fixed domain is a
+subset of a bounded list.  Subgroups, normal subgroups, quotients,
+actions on sections and orbits are given by finite tables, choosing
+least representatives in fixed orders.  Homomorphisms, kernels,
+normal series and their comparison maps can be checked on these
+tables.  The chain condition used for the soluble radical follows
+by taking the derived series, which decreases strictly until it
+stabilizes.  A soluble normal subgroup of maximum order contains
+all the others, since the product of two soluble normal subgroups
+is soluble by taking the quotient by the first.  For finite vector
+spaces, Gaussian elimination with a first available pivot gives
+ranks, solutions, complements and change of basis matrices.  These
+are all bounded constructions with dimension as input.
+
+A well-founded induction for unrestricted formulas would not be
+justified by this convention.  In Sections~\ref{sec:g1} and
+\ref{sec:g2} we use the finite scopes of the family estimates.
+In Sections~\ref{sec:g3}--\ref{sec:g5} we construct the list of
+solutions at each smaller rank for the legal keys of a fixed
+input.  Its local entries retain the actual representatives,
+subdivisions and choices made on that run.  Termination, the
+arithmetic complexity of the induction and the bound on the
+charged steps are three separate requirements.
+
+\subsection{Proof references}
+
+References of the form \GIfile{Assembly/Main}{1--16} designate
+mathematical arguments or definitions in the general graph
+construction \cite{GI}.  Those of the form \MAfile{Interface}{87--117}
+refer to the auxiliary study \cite{Maroti} of primitive groups.
+We incorporate the specified arguments with their finite
+constructions, substitutions and bounds.  No inference here uses
+acceptance by a proof assistant.  In particular an existence
+statement describing a subroutine is used only with a construction
+of that subroutine.  Section~\ref{sec:primitive} supplies the
+integral and affine algorithms.  Section~\ref{sec:g5} proves the
+remaining elementary permutation and implementation results.
+Our numerical tests specify the branches of the algorithm even
+at ties.
+
+\input{Sections/G1}
+\input{Sections/G2}
+\input{Sections/Primitives}
+\input{Sections/G3}
+\input{Sections/G4}
+\input{Sections/G5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+Use the program in Lemma~\ref{g5:cost}.  For $n=0,1$ we may return
+the identity and the empty generator list directly.  For all larger
+$n$ the chosen transformations of the ordered pairs are exactly
+the diagonal permutations.  Testing equality of the pair colours
+under one of them tests preservation of every adjacency entry.
+Proposition~\ref{g3:exact} gives the whole coset of successful
+permutations, including the empty case.  Projection to the diagonal
+and the compression in Lemma~\ref{g5:primitives} give the asserted
+answer with at most $(n^2)^2$ generators.
+
+By Proposition~\ref{g4:total} and Lemmas~\ref{g5:cost}
+and~\ref{g5:simulation} the number of steps, including setup and
+output, is bounded by $A(n+2+E_a(n))^h$ for some fixed positive
+integers $A,a,h$.  Since $n+2\le 2^{L(n)}\le E_a(n)$, take
+$c=ah+h+\lceil\log_2 A\rceil$, increasing $A$ first for the two
+direct answers.  All comparisons are on integers and are valid
+also for $L(n)=1$.  Finally $L(n)\le3\log_2 n$ for $n\ge2$,
+so this is $n^{O(\log n)}$.  The instruction list, tape alphabet,
+number of tapes and constants have all been chosen before $n$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Classification} Peano Proofs,
+\emph{The classification of finite simple groups with $\Sigma_1$ induction},
+2026, especially \S\S1--3, 12, 13, 15 and 36.
+\bibitem{HR} M.~Hajiaghayi and M.~JafariRaviz,
+\href{https://arxiv.org/abs/2611.01399v2}{\emph{Deterministic
+$n^{O(\log n)}$ graph isomorphism algorithm via inherited decompositions}},
+arXiv:2611.01399v2, 2026.
+\bibitem{GI} \href{https://github.com/mahdi-jfri/GraphIsomorphismLog2/tree/e8619b6f6d1ec3be87b79aa1de09359e856e51aa}{\emph{Graph isomorphism in quasipolynomial time, in Lean}},
+revision \texttt{e8619b6}, 2026.
+\bibitem{Maroti} \href{https://github.com/mahdi-jfri/MarotiOrdersOfPrimitiveGroups/tree/024b9e6b063e6f74f60025cf52f70a0578f1eca0}{\emph{MarotiOrdersOfPrimitiveGroups}},
+revision \texttt{024b9e6}, 2026.
+\bibitem{M02} A.~Mar\'oti,
+\href{https://www.sciencedirect.com/science/article/pii/S0021869302006464}{\emph{On the orders of primitive groups}},
+J.~Algebra \textbf{258} (2002), 631--640.
+\end{thebibliography}
+\end{document}

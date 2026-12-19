@@ -6,6 +6,17 @@ This guide follows the arguments across editions. Earlier dates and version numb
 
 The [additional working versions](verification/public/working-versions.md) trace 123 earlier file states. In particular, the early revisions cited in the sums and products, Euclidean Ramsey, chromatic Smith, Curtis and polynomial recurrence reviews now have local readings. See the [file-by-file comparison](verification/public/working-versions.tsv).
 
+## Finite simple groups, algorithms and arithmetic
+
+The [second part of the research register](verification/public/transfer/notes.md) indexes 2,517 further documents. Each paper has a guide to the argument, the unsuccessful approaches and the changes made during review.
+
+* [Finite simple groups](research/cfsg-transfer/Work/Transfer/RESEARCH.md) traces the passage from the [earlier classification papers](research/cfsg-transfer/RESEARCH.md) to the [576 source applications](research/cfsg-transfer/Work/Transfer/APPLICATIONS.md).
+* [Graph isomorphism](research/graph-isomorphism/RESEARCH.md) identifies the group-theoretic inputs and the steps in the time and output bounds.
+* [Number theory](research/isigma-transfers/RESEARCH.md) covers Fermat, odd zeta values, prime gaps and Vojta. The [PA proof of the Vojta inequality](research/vojta/RESEARCH.md) has its own record.
+* [PL Poincaré](research/isigma-transfers/pl/RESEARCH.md) gives the common encoding, the results by dimension and the comparisons needed to combine them.
+
+See the [earlier readings](verification/public/transfer/versions.md) for 60 cited versions and the [historical gaps](verification/public/gaps.md#the-papers-on-σ₁-induction) for missing or reconstructed texts.
+
 ## Additional series and later notes
 
 * [Exponential unit-distance bounds](research/hn-exponential/RESEARCH.md), from the first polynomial loss to symmetric quantiles and the revised Bessel estimate. The [reports and addenda](research/hn-exponential/review/README.md) cover the two readings. [The generator and replay](research/hn-exponential/README.md) use the data of the new edition.

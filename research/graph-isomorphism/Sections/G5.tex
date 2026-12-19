@@ -1,0 +1,607 @@
+\section{A single machine on pairs of graphs}\label{sec:g5}
+
+We use the unrestricted program of \cite{GI}, with a different construction
+of the coordinates in its primitive group subroutine.  The proof below
+uses the finite lists of instructions and the local proofs about them.
+It also gives a direct simulation, so that the bounded degree reduction
+and its implementation can be omitted.
+
+\subsection{Permutation algorithms}
+
+A permutation of \(b\) points is a list of \(b\) images.  We multiply as
+functions.  A group input includes the identity before the given generators,
+so its length is at least \(b\), even for an empty generating list.  We
+omit this extra entry when indexing the original generators.
+
+\begin{lemma}\label{g5:primitives}
+The following tasks in \GIfile{Assembly/FinalContracts}{37--42} have
+deterministic polynomial time algorithms whose correctness and running time
+are provable in \(\IS\).
+\begin{enumerate}
+\item Membership, constructive membership, order, pointwise stabilizer
+and preimage of a subgroup of the image.
+\item Intersection with a normalized subgroup, factorization in a
+normalized product, normal closure, derived subgroup and a block system
+with primitive quotient.
+\item Johnson identification in the promised range and joint coherent
+refinement at each of the arities \(2,64\).
+\end{enumerate}
+Here the time is polynomial in the number of input cells, with every
+integer in a cell processed in binary.
+\end{lemma}
+
+\begin{proof}
+We give the details which control space, iteration and the promises on the
+inputs.  The permutation tasks are specified in
+\GIfile{Cited/AlgoPermGroups}{62--208} and
+\GIfile{Cited/AlgoPermGroups}{224--280}.
+
+Order the points as \(a_0,\ldots,a_{b-1}\).
+Maintain inverse-closed lists for groups \(H_0\ge\cdots\ge H_b=1\)
+where \(H_i\) fixes the first \(i\) points.  Initially only \(H_0\)
+has generators, those of the input and their inverses.  At level \(i\)
+find by breadth first search representatives \(u_{i,x}\) carrying
+\(a_i\) to \(x\) in its \(H_i\)-orbit, with \(u_{i,a_i}=1\).
+To sift \(z\) starting at level \(i\), replace it successively by
+\(u_{j,z(a_j)}^{-1}z\) for \(j=i,\ldots,b-1\), stopping if the required
+representative is missing.
+
+For each generator \(s\) at level \(i\) and orbit point \(x\), sift
+\(u_{i,sx}^{-1}s u_{i,x}\) from level \(i+1\).  Upon failure at \(j\)
+adjoin the residue and its inverse at every level from \(i+1\) through
+\(j\) and restart.  The residue belongs to \(H_i\) and fixes the first
+\(j\) points, so nesting persists.  The \(j\)-th orbit grows strictly
+and no orbit shrinks.  Thus there are at most \(b^2\) restarts.  Each
+pass is polynomial since each list acquires at most two entries per
+restart.  At the end each displayed element belongs to \(H_{i+1}\).
+Inserting the representatives and their inverses after each letter of
+a word fixing \(a_i\) shows that these elements generate its stabilizer
+in \(H_i\).  For the arithmetic argument each element of \(H_i\) has
+a word of length at most \(b!\) by deleting repeated partial products.
+This last bound is used only to prove the equality of subgroups.
+
+It follows that a successful sift characterizes membership, orbit sizes
+multiply to the order, and beginning the base with the prescribed distinct
+points gives their pointwise stabilizer.  Record each multiplication
+and inversion by indices of earlier results.  The factors of a successful
+sift, in order, give the requested straight-line program
+(\GIfile{Cited/AlgoTerminal}{178--243}).  The empty program suffices for
+the identity.  Other identity references may be replaced by a generator
+times its inverse.  No word expansion occurs.  The number of instructions
+is polynomial in the input cell count \(s\), hence at most \(s^D\) for
+a fixed \(D\), since \(s\ge2\).  Reduce every subgroup output by retaining
+successive generators only when they enlarge the generated group.
+There are at most \(b^2\) of these since each at least doubles the order
+and \(b!\le 2^{b^2}\).  For a group preserving two parts, lift the
+given generators in the second projection by straight-line programs,
+adjoin the pointwise stabilizer of that part and project onto the first.
+The image hypothesis ensures the lifts exist.
+
+When \(G\) normalizes \(N\), the paired generators \((g,g),(1,h)\)
+for \(G,N\), respectively, generate precisely
+\(\{(a,az):a\in G,\ z\in N\}\).  Fix the second part pointwise to
+obtain \(G\cap N\) on the first.  Lifting \(x\in GN\) from the second
+projection gives \((a,x)\) and the factors \(a,a^{-1}x\)
+(\GIfile{Cited/AlgoPermGroups}{314--347}).  For normal closure, test
+conjugates of the current generators by the given generators and insert
+any new element until closure, again in at most \(b^2\) enlargements.
+Inclusions under conjugation suffice by finiteness.  Apply this to the
+pairwise commutators to obtain the derived subgroup.  For blocks start
+with equality and merge two classes, closing under equivalence and the
+generators.  Accept a merge only if the closure is proper.  If every pair
+fails, every strictly coarser invariant equivalence is indiscrete.
+The number of accepted merges is below \(b\) and each closure can be
+computed by filling a \(b\)-by-\(b\) table.  This is used for transitive
+groups with \(b\ge2\).
+
+For Johnson identification suppose \(m\ge5\), \(k\ge1\) and
+\((k+1)^2<m+2\), as in \GIfile{Cited/AlgoJohnson}{45--74}.
+Then \(m\ge k^2+2k\).  The orbitals on ordered pairs of \(k\)-sets
+are indexed by \(j=|A\setminus B|\).  The parity of a bijection of
+pairs can be adjusted on two unused letters.  The valencies are
+\[
+ v_j=\binom{k}{j}\binom{m-k}{j},\qquad
+ \frac{v_{j+1}}{v_j}=\frac{(k-j)(m-k-j)}{(j+1)^2}>1
+ \quad(0\le j<k),
+\]
+since \(m-2k+1>k^2\).  Thus the least non-diagonal orbital gives the
+Johnson graph, whose distance is \(j\) by successive single exchanges.
+Disjointness is distance \(k\).  For each ordered edge \(A,B\) form the
+family of all \(R\) meeting every \(k\)-set disjoint from \(B\) and
+meeting \(A\).  It is exactly the star of the letter of
+\(A\setminus B\).  Indeed if \(R\) misses the letter, complete that
+letter to a \(k\)-set outside \(R\cup B\), possible since \(m\ge3k\).
+The distinct stars identify the letters up to permutation.  Number
+them in a fixed order and list the stars through each vertex in that
+order.  All computations use the given vertices, even when \(k\) varies.
+
+For refinement, use a single list of signatures on both structures.
+Include the old colour, equality pattern, colours under all coordinate
+maps and the multiset, as \(z\) runs through the points, of the vector
+of colours obtained by replacing each coordinate in turn by the same
+\(z\).  Give distinct signatures distinct consecutive numbers starting
+at zero, in sorted order.  With arity \(a\) there are \(2b^a\) tuples
+and every strict refinement increases the number of classes.  At
+stability equal colours determine all coordinate substitutions and all
+the required multiplicities.  Every isomorphism or automorphism preserves
+the signatures at every stage.  This proves the joint requirements of
+\GIfile{Cited/AlgoRefinement}{63--95}, including cross-comparison.
+The empty universe gives two empty tables.  The \(a^a\) substitutions
+are a constant here.
+
+All loops just used have fixed polynomial bounds on passes and table
+sizes.  Points, pointers and counts have polynomial bit length.  The
+order products are bounded by \(b!\) and have at most \(b^2+1\) bits.
+The stated input formats supply \(b\le s\).  Input colours in the
+refinement task are at most \(b^a\), and \(m,k\) for Johnson
+identification are at most \(b\).  All assertions about tables can be checked by
+primitive recursive tests, including generation by finite closure.
+This proves the induction claims independently of the time spent in
+those tests.
+\end{proof}
+
+\subsection{Recovering the product coordinates}
+
+The next construction replaces the search through normal subgroups in
+\GIfile{Impl/CamFinal}{11--19}.  The primitive group acts on \(d\)
+points.  The order test in the lemma uses Mar\'oti's threshold.  The
+recursion calls this procedure only after the larger test of
+Lemma~\ref{g2:dispatch} fails.
+
+\begin{lemma}\label{g5:cameron}
+For a primitive group of degree \(d\ge25\), one can obtain a valid
+answer to \GIfile{Cited/AlgoCameron}{93--102} in polynomial time in
+\(\IS\), with an explicit coordinate map whenever the second
+alternative is returned.
+\end{lemma}
+
+\begin{proof}
+If \(|G|<d^{1+\lfloor\log_2 d\rfloor}\), return the first answer.
+Otherwise Proposition~\ref{g2:maroti} gives a product action on
+\(r\) copies of the \(k\)-subsets of \(m\) letters, with independent
+alternating groups below and the full wreath product above.  We may
+take \(m\ge5\), \(1\le k<m/2\) and \(d=\binom{m}{k}^r\).
+
+Suppose there is a description with \((k+1)^2<m+2\).
+The coordinate action is transitive, since agreement on a proper
+nonempty orbit of coordinates would define a nontrivial invariant
+equivalence.  In the pair action of the alternating base group the
+orbitals correspond to vectors of Johnson distances and have valencies
+\(\prod_i v_{j_i}\).  The larger group fuses them according to its
+coordinate action.  A distance vector of support size \(s>0\) has
+at least \(r/s\) translates, since the supports cover all coordinates.
+With \(u=k(m-k)\ge4\), an orbital of support size \(s\ge2\) therefore
+has valency at least \((r/s)u^s>ru\).  For \(s=1\), strict increase
+of \(v_j\) shows that the unique least off-diagonal orbital is adjacency
+in the Cartesian product of \(r\) Johnson graphs.
+
+Compute this orbital by searches on ordered pairs.  Identify two
+undirected edges when they lie in a triangle or are opposite edges
+of a four-cycle, and take the equivalence generated by these rules.
+The resulting classes are exactly the directions.  Each triangle
+uses one direction.  A simple four-cycle changing two coordinates must
+alternate them, since each changed coordinate has to be restored.
+Conversely the neighbours in a fixed direction at one vertex are
+indexed by a removed and an inserted letter.  Those sharing either
+letter are adjacent, so triangles connect all incident edges in that
+direction.  Any edge can be translated along a path in the other
+coordinates by opposite edges of squares.  Connectedness of the factors
+now proves the assertion.
+
+Delete one direction at a time.  The connected components are its
+individual coordinate values, and the deleted edges induce the Johnson
+graph on these components.  Take its diameter as \(k\) and reconstruct
+letters by the stars in the preceding proof.  The number of stars gives
+\(m\), and the number of directions gives \(r\).  This inspection of
+the original \(d\) points recovers the desired product up to permutations
+of coordinates and of their letters.
+
+Check the proposed answer before returning it.  Require a unique
+symmetric least orbital, nonempty directions, consistent dimensions,
+\(m\ge5\), \(1\le k\le m/2\), \((k+1)^2<m+2\) and
+\(\binom{m}{k}^{r}=d\).  Check all tuple entries and injectivity, which
+now gives surjectivity.  Each generator must permute directions and
+carry the stars of a coordinate to the stars of the image coordinate.
+Read its letter permutations from these bijections and check the
+coordinate formula on all \(d\) points.  For the convention of
+\GIfile{Cited/AlgoCameron}{70--78}, output coordinate \(i\) reads
+from the inverse image of \(i\) under the direction permutation.
+Finally test membership of every single-coordinate \(3\)-cycle.
+This certifies both inclusions, since \(3\)-cycles generate the
+alternating group.  These tests require only polynomial time.  Reject
+malformed data as soon as a test or graph construction fails, in
+particular if \(m>d\) or \(r>d\).  No search over permutations of
+the coordinates is needed.
+
+Success supplies the map of the second alternative.  On failure the
+preceding recovery argument excludes every description in its range.
+Thus a product description furnished by Mar\'oti satisfies
+\(m+2\le(\min(k,m-k)+1)^2\), precisely the third answer.  This supplies
+the procedure called in \GIfile{Impl/GenCase}{100--106}.
+\end{proof}
+
+\subsection{From one step to an execution}
+
+A number \(z\) occupies the two cells \(0,z\).  A list occupies three
+header cells \(1,t,s\) followed by \(s\) cells encoding its \(t\) entries.
+Write \(|v|\) for the cell count and \(\operatorname{wt}(v)\) for
+the sum, over cells \(z\), of one plus the binary length of \(z\).
+Use length zero for zero.  These are the representations of
+\GIfile{Lang/Val}{25--76}.  The language of
+\GIfile{Lang/Syntax}{43--68} evaluates expressions from left to right,
+evaluating only the selected branch of a test.  Besides the costs of
+its children every expression returning \(v\) pays \(1+\operatorname{wt}(v)\).
+A primitive on \(u\) pays an extra \(c(|u|+2)^j\) from its own polynomial
+bound.  The constants may differ between the fixed, finitely many
+primitives.
+
+The use of arbitrary postconditions in
+\GIfile{Lang/Syntax}{144--196} has a first-order interpretation.
+Choose a fixed implementation of each primitive.  At every call use
+its actual output and the proof that it satisfies the indicated relation.
+The rule for a variable is a lookup.  An arithmetic or list operation
+combines records of its operands.  A binding appends the recorded value
+to the environment, a user call starts the indicated body in the
+one-entry environment, and a branch uses its actual test record.
+These are concatenations of finite records with the indicated final
+operation.  In particular a proof applying to every permitted output
+of a primitive specializes to the one computed.  This interpretation
+avoids quantification over predicates on a space of computations.
+For a list iteration the invariant is the prefix of completed
+records with its accumulated charge.
+
+The solver uses the three modes \textsc{Solve}, \textsc{Continue}
+and \textsc{GiantStep}.  In the notation of
+\GIfile{Assembly/Encoding}{61--101}, a state stores the ambient size,
+generators, active domain, two strings, hierarchy, possible row
+record, floor bit, counter and phase size.  A nonempty answer stores
+a left coset \(x\langle U\rangle\) with \(|U|\le b^2\) on \(b\)
+positions.  The empty list represents the empty set
+(\GIfile{Impl/Canon}{272--289}).  Giant calls also store the
+label action on generators, the selected interval and the block data.
+The labels carried by an actual value are unique.  On the listed
+generators the images are given, so they agree on every product.
+The block data and the interval are read in the given enumeration
+(\GIfile{Impl/Weights}{190--199}, \GIfile{Impl/Weights}{254--290}).
+
+We record how to use the implemented one-step reductions.  The three
+selectors and eight cases are in \GIfile{Impl/Cases}{128--161}.
+The fixed list in \GIfile{Impl/LayoutAsm}{278--311} installs the
+selectors, direct enumeration, the fresh restriction and lift, threshold,
+orbit and floor steps.  Use the integer \(N_0\) of Lemma~\ref{g4:base}
+both in the selector literal \(N_0+1\) (\GIfile{Impl/Size}{169--191})
+and in the enumeration bound \(N_0!\) and its charge
+(\GIfile{Impl/LayoutAsm}{92--99}, \GIfile{Impl/Direct}{99--111}).
+These two constants can also be computed once at initialization.
+The remaining three entries are installed by
+\GIfile{Impl/GenSpecLayout}{163--185},
+\GIfile{Impl/RowReq}{120--151} and
+\GIfile{Impl/AggSpecBody}{54--86}.  In these local arguments a recursive
+call consumes an input and returns an exact canonical answer.  It is
+permitted to charge that call only once.  The following details explain
+the interpretation of the three entries.
+
+\paragraph{Exposure.}
+Transitivity, class numbering and the integer order test use explicit
+lists.  The primitive calls satisfy the promises of
+Lemmas~\ref{g5:primitives} and~\ref{g5:cameron}.  The branches sift,
+lift and combine the answers in the recorded order.  The witnesses of
+the ratio subdivisions in \ref{g3:split} travel with the run.
+Renumbering the quotient leaves its three hierarchy lists unchanged
+(\GIfile{Impl/GenExposeCand}{307--360},
+\GIfile{Impl/GenExposeMath}{112--139}).  The enumeration and normalization
+constructors use the actual children with those lists
+(\GIfile{Impl/GenEnum}{343--372},
+\GIfile{Impl/GenNormTail}{116--138}).  In the row case the column
+constructor uses the chosen switch and resulting child
+(\GIfile{Impl/ColStep}{56--165}, \GIfile{Impl/ColBrSpec}{552--569}).
+Thus the quantitative argument applies to these witnesses even if
+an abstract specification of a run permits other hierarchies.
+
+\paragraph{The terminal row.}
+The object subroutine for cosets \(Lh,Lh'\) calls for
+\(G(h'^{-1}h)\cap h^{-1}Lh\), where \(h^{-1}Lh\) normalizes \(G\)
+(\GIfile{Impl/TermRecProgTest}{157--163},
+\GIfile{Impl/TermRecProgTest}{247--281}).
+In general, if \(H\) normalizes \(G\), test \(x^{-1}\in HG\).
+For \(x^{-1}=u g\), \(u\in H\), \(g\in G\), the answer to
+\(Gx\cap H\) is \((G\cap H)u^{-1}\).  Failure gives the empty set.
+This uses Lemma~\ref{g5:primitives}.  The name of the entry in the
+program refers to soluble groups, but its definition uses precisely
+this normalizer hypothesis (\GIfile{Impl/NormCosetInt}{407--429}).
+There are two further uses, both with \(x=1\).  A point stabilizer
+normalizes any relative derived term of the acting group
+(\GIfile{Impl/TermRecProgY}{280--298}).  In the affine kernel
+calculation each successive intersection \(K\) lies between
+\([A,A]\) and \(A\).  The next subgroup lies in \(A\), so also
+normalizes \(K\) (\GIfile{Impl/LinObjectKernel}{53--73},
+\GIfile{Impl/LinObjectKernelStep}{48--56}).
+
+Here a change of ambient groups needs care.  For the relative derived
+series recursion fix the degree \(b\), the bound \(M\) on each of the
+two lists and the remaining length \(h\le b^2+5\).  Objects have
+colour below \(2M\), and lists for their subgroups have length at most
+\(b^2\).  Equal colours have equal subgroups
+(\GIfile{Impl/TermRecSpec}{36--65}).  Initially the object stabilizers
+need only normalize the acting group \(H\).  Take profiles for the
+normal subgroup fixing every object.  Each part then consists of
+copies of one object, and the profile records its multiplicity and
+its transporters within \(H\).  This preserves the transporter set
+and gives stabilizers inside \(H\)
+(\GIfile{Impl/TermRecStep}{843--868}).
+
+There is a second such change, from \(H\) to \(H_x\) in a pair
+comparison for a normal layer \(A\).  Write \(N\) for the kernel
+fixing the objects, so that \([A,A]\le N\le A\).
+After translating the first part, the two lists lie in \(x^A\).
+The ambient stabilizer of any member is thus an \(A\)-conjugate
+of \(H_x\), contained in \(A H_x\).  The kernel \(A\cap H_x\)
+is normal in \(A H_x\) since it contains \(N\) and is normalized by
+\(H_x\).  It fixes all of \(x^A\).
+Reject unequal multiplicities or incompatible colours before
+comparing constant parts.  Adjoin \(x\) on both sides in one
+colour and put the two objects to compare in a second colour.  The
+first colour forces the transporter in \(A H_x\) into \(H_x\).
+This gives the required comparison by the affine step
+(\GIfile{Impl/TermRecReb}{436--535}).  Forming the profiles
+with this table now puts their stabilizers inside \(H_x\).
+In particular the next recursive call has the stronger inclusion
+it needs.  For the ordinary profile call,
+\GIfile{Impl/TermRecProgMath}{229--267} gives the five transporter
+and stabilizer conditions of \GIfile{Impl/TermGlue}{244--267} with
+the profile coset written \(B\tau\).  The resulting affine calculation
+uses the routines of Section~\ref{sec:primitive} and
+Lemma~\ref{g5:primitives}, as in
+\GIfile{Impl/LinObjectGlueUniform}{21--47}.
+
+Consequently induction on \(h\) has a finite list of possible inputs
+for fixed \(b,M\).  At zero the acting group fixes each listed object, so compare
+the multisets (\GIfile{Impl/TermRecBase}{45--57}).  At a successor there are at most \(4M^3\) pair calls and
+one profile call at the previous level.  With a common polynomial
+\(P(b,M)\) for the base and own cost, the bound
+\[
+ \bigl(5(M+1)^3+1\bigr)^hP(b,M)
+\]
+follows by addition (\GIfile{Impl/TermRecInd}{92--178}).
+The passage from \(h\) to the required running time is in
+\ref{g4:work}.
+
+\paragraph{Queries and aggregation.}
+A script can be read as its finite sequence of queries along exact
+answers.  Before execution, the length bound for a row terminal is
+\(5q^2\), and for an aggregation it is
+\[
+ 2\binom q{64}s\,64!+4q^{128}s+3q^{65}
+\]
+with \(s\) active points (\GIfile{Paper/ScriptCalls}{172--229}).
+These bounds count the respective tables and loops, independent of
+having a terminating evaluation of the solver.  The program state
+returns either a finished value or a mode, a canonical argument of
+strictly smaller rank and a saved continuation.  On resumption the
+next state is the saved continuation paired with the answer.  The
+invariant in \GIfile{Impl/ScriptRun}{65--97} applies to precisely this
+pair, since the smaller call returns the exact set.  If a step and
+its state cost at most \(B\) in time and weight, respectively, the
+driver adds at most \(40(t+1)(B+1)\) besides the charges of its \(t\)
+child calls (\GIfile{Impl/ScriptRun}{198--209},
+\GIfile{Impl/ScriptRun}{311--322}).  Apply induction on processed
+queries.  This counts entire steps.  Inside a step the certificate
+loop can make passes without a query.  Each such pass decreases its
+integer measure and restricts the compatible choices.  For an initial
+measure \(m\) at most \(m+1\) passes occur, including the final one.
+Their costs are included in \(B\) (\GIfile{Impl/AggCertLoop}{62--83}).
+
+In particular the three phases of an aggregation must refer to a common round.
+The choices in \ref{g3:choices} start with the supplied labels and
+selected interval.  Fix the order and representatives used by the
+certificate phase, then keep them while extending by the comparison
+order and choices.  The cache equates choices on repeated cosets
+(\GIfile{Impl/AggCertHand}{36--58}, \GIfile{Impl/AggCmpPick}{73--111}).
+Finally take the items of a completion respecting both earlier phases.
+The sets of candidate rounds in \GIfile{Impl/AggSpecDefs}{90--111}
+can thus be replaced by the recorded finite choices and a compatible
+completion.  Along both earlier lists each next query and its answer
+are unchanged.  Concatenate their executions with the items, adding
+the costs as in \GIfile{Impl/AggSpecBody}{128--167}.  A lift used by
+the program need only lie in the specified coset.  At each list
+index use its actual representative and child record, which gives the
+inclusions and cost sum of \GIfile{Impl/AggItemRun}{104--143}.
+This preserves the annotations of the smaller runs.
+
+\begin{lemma}\label{g5:cost}
+Fix the graph input \(G,H\) of order \(n\), and let \(v\) be the
+value of its initial pair state.  There is one deterministic program
+for which \(\IS\) proves existence of a completed evaluation at \(v\)
+with a generated run \(R\), including the subdivision data of
+\ref{g3:split}.  It returns a canonical answer for \(R\).  If \(T\)
+is the total integer work charged to \(R\) in \ref{g4:work}, its
+language cost is at most
+\[
+ K\bigl(T+\operatorname{wt}(v)+1\bigr)^e
+\]
+for fixed positive integers \(K,e\).
+\end{lemma}
+
+\begin{proof}
+The remaining two lists of instructions, for the first rectangle and
+the object comparison, are fixed before the input in
+\GIfile{Assembly/FinalGlue}{78--105} and \GIfile{Assembly/Main}{30--57}.
+The composition of the reductions is that of
+\GIfile{Assembly/Stage2}{159--173}.  One takes the programs just
+described for the required primitives, with their particular
+polynomial bounds.  Constants chosen from polynomial estimates can be
+replaced throughout by the coefficients and degrees of dominating
+monomials.  For instance, the choice in
+\GIfile{Impl/AggItemCiSojEnvelope}{11--20} is only an upper estimate.
+A primitive code at a fixed position is independent of the number of
+procedures in the implementation of that primitive.
+
+Here is the precise restriction of the induction on calls.
+Use numbered positions and colour codes.  Include the initial
+\textsc{Solve} argument separately.  All other calls have canonical
+state values with \(b\le N\le n^2\) and the validity conditions of
+\GIfile{Algorithm/Existence}{405--422}.  Canonical states have
+colours below \(2b\), only nontrivial intervals, \(\rho\le N\),
+at most \(N\) intervals and ratios, caps, origins and row sizes
+at most \(N\), as in Lemma~\ref{g3:keys}.  The state and additional label
+values have weight at most
+\[
+  10^4(N+2)^6,\qquad 2000(b+1)^4+2N+100
+\]
+respectively (\GIfile{Impl/Canon}{85--97},
+\GIfile{Impl/SmallInv}{48--64}, \GIfile{Impl/Weights}{103--125}
+and \GIfile{Impl/Weights}{190--199}).
+In particular \textsc{Solve} below a phase threshold keeps its
+possibly smaller domain inside the old ambient set.  It receives
+the old canonical argument (\GIfile{Impl/Threshold}{52--64}).
+The other new \textsc{Solve} arguments are row or ordered-pair
+inputs with the whole new set active and with size at most \(N\)
+(\GIfile{Assembly/ReqChildren}{20--54}).
+A fresh phase sets \(N\) to the active size.  Other successors
+within a phase retain \(N\).
+
+Thus there is a primitive recursive enumeration of possible call
+keys, including the exact input lists.  For a weight bound \(W\)
+it suffices to enumerate at most \(W\) cells below \(2^W\).
+Relabel colours by the actual stored colours, keeping equality on
+the union of both strings.  Homomorphisms and the structural data
+needed to check validity are tables on finite sets.  In testing an
+alternating section of degree \(a\ge5\) inside a group of order at
+most \(b!\), the inequality \(a!/2\le b!\) bounds \(a\).
+Hence even the section restrictions on a key are decidable by
+primitive recursion.  This enumeration is only used in the proof.
+
+Use the decreasing ranks of \ref{g4:terminate}, or simply order the
+distinct rank tuples of the enumerated keys lexicographically.  The
+induction assertion is that a single coded list supplies, for every
+valid key below the current rank, a trace, its value and cost and
+an annotated run satisfying the local output and charge equations.
+The prefix, the input keys and the entries of that list are bounded
+in the verification.  All run checks are finite, using the choices
+of \ref{g3:choices} and the integer bounds of \ref{g4:work}.
+Existence of the list is therefore \(\Sigma_1\), even without a
+prior bound on the trace lengths.
+
+In the successor step evaluate the appropriate selector and case.
+At each recursive request use the earlier record for its actual key,
+copying it anew at every occurrence.  Correctness of that record
+warrants each continuation used above.  Loops use the stated length
+bounds, and a second prefix induction concatenates the completed
+records for the finitely many keys of this rank.  The program itself
+makes the calls, with no table of mathematical witnesses supplied
+to it.  This is the needed instance of the well-founded argument
+of \GIfile{Impl/Skeleton}{210--236}.
+
+For clarity, the additive bookkeeping is as follows.  A
+\textsc{Solve} entry has setup charge
+\(p(v)=K_0(\operatorname{wt}(v)+1)^{e_0}\) for a fixed \(e_0\ge1\).
+Its own work is zero and its children, if any, are continuation
+calls.  At other nodes charge the selector, the case excluding
+recursive work, the cost of passing values, and for each immediate
+\textsc{Solve} child the bound for \(p\) using its canonical
+state weight.  The selector has at most four cases.  Its comparisons,
+input copies and result copies are covered by three times the input
+weight bound plus eleven times the answer weight bound plus \(300\)
+(\GIfile{Impl/Dispatch}{178--220}).  These are the charges of
+\GIfile{Impl/Skeleton}{155--186} with the integer majorants already
+obtained.  Adding the costs of the children gives at most the
+subtree sum plus \(p(v)\) at a \textsc{Solve} entry, and the
+subtree sum alone otherwise.  Each child setup occurs exactly once
+in this inequality.  At the root this gives the claimed bound with
+\(K=K_0+1\) and \(e=e_0\).
+\end{proof}
+
+\subsection{Bit cost and output}
+
+\begin{lemma}\label{g5:simulation}
+A completed evaluation of the fixed solver of language cost \(C\)
+on \(v\) is simulated by one deterministic multitape machine in
+time polynomial in \(C+\operatorname{wt}(v)+1\).  The simulation
+and its time bound are provable in \(\IS\).
+\end{lemma}
+
+\begin{proof}
+Use a stack of expression positions and environments, with one tape
+for values in prefix form.  A binary integer is delimited by writing
+each digit as a pair with a leading one, followed by a single zero
+after its last digit.  Concatenation represents a value in at most
+twice its weight in bits.  Each subevaluation pays at least one, so
+there are at most \(C\) visited expression nodes, and each return
+value has weight at most \(C\).  Since program syntax is fixed, a
+frame holds boundedly many such values and there are at most
+\(C+1\) frames.  Scans, copying, list access and ordinary binary
+arithmetic on these tapes are polynomial in
+\(U=C+\operatorname{wt}(v)+1\).  Subtraction is truncated.  A
+zero divisor gives quotient zero and remainder the dividend, as
+in \GIfile{Statement/Machine}{27--39} and
+\href{https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Data/Nat/Div/Basic.lean\#L164-L166}{\texttt{Nat.mod\_zero}}.
+
+For a primitive specified by a log-cost RAM use a fresh dictionary
+with the input at address zero, default value zero and the argument
+zero in the call to its first procedure.  This is the base-zero
+instance of \GIfile{Cited/Algorithm}{42--57}.  The cost bound is
+already paid in the language.  During a run of cost \(t\) there are
+at most \(t\) statement visits, including recursive entries and loop
+tests.  The bit length of the result of a RAM expression is at most
+its cost.  For a binary operation its result length is at most one
+plus the two operand lengths, and for a load the read value is
+charged (\GIfile{Statement/Machine}{88--105}).  The number of stored
+address records is at most the input cell count plus \(t\).
+Each address or value has \(O(U)\) bits, including the return
+address.  Only a fixed number of registers per frame are mentioned
+by the program.  Use a stack for the saving and restoration of
+registers and a single shared dictionary across the calls of this
+primitive, as in \GIfile{Statement/Machine}{121--171}.
+
+Thus a primitive uses \(O(U^2)\) tape cells for these records.  A
+linear search with binary comparisons, school multiplication or long
+division, and rewriting a list of records all take polynomial time.
+Decode the returned value by its header, looking up one address at
+a time.  Even when many cells are zero, the returned weight is
+charged separately in \GIfile{Lang/Syntax}{140--142}.  There are
+therefore at most \(C\) cells to decode.  A directly implemented
+polynomial time primitive may instead write its value on the
+auxiliary tape.  There are at most \(C\) primitive calls.
+
+The simulation invariant reads the stack, the latest stored value
+at each represented address and the next instruction.  All other
+addresses denote zero.  A call pushes its return position, and a
+return restores this position with the result.  Induction on the
+recorded visits verifies this invariant, using binary division with
+remainder for a nonzero divisor.  A fuel parameter is unnecessary.
+All comparisons can be bounded by the codes of the records or the
+polynomial length bound on the simulated tapes.  Thus existence of
+a simulation of each prefix with its time bound uses only
+\(\Sigma_1\) induction.
+\end{proof}
+
+The machine reads two consecutive row-major adjacency matrices.
+Determine \(n\) from the length \(2n^2\) by bounded search.  One
+may reject malformed lengths, asymmetric matrices and nonzero
+diagonals in polynomial time.  The initial value on \(n^2\) points
+uses the diagonal action on pairs, the whole domain, colours
+\(2[i=j]+[i\sim j]\), empty hierarchy and row record, floor bit
+zero and counter two (\GIfile{Assembly/Build}{196--211}).
+Listing the simultaneous transpositions on pairs and both strings
+takes polynomial time.  The initial weight is polynomial in \(n+1\).
+
+An empty answer gives the bit zero.  Otherwise
+\(x\langle U\rangle\) is the set of diagonal lifts of the
+isomorphisms, so \(x\) projects to an isomorphism and multiplying
+the answer on the left by \(x^{-1}\) shows that \(\langle U\rangle\)
+is the diagonal lift of \(\operatorname{Aut}(G)\).  Read each permutation on \((i,i)\)
+to recover its values on vertices.  This is the conversion in
+\GIfile{Assembly/Convert}{370--398}.  Write one, then the images
+of the isomorphism in vertex order, then for each projected generator
+one followed by its images, and terminate by zero.  For integers use
+the digit pairs above, least significant digit first, with zero
+encoded by the single zero.  This gives exactly
+\GIfile{Statement/Turing}{58--94}.  The empty graph on zero vertices
+uses the empty list of generators.  The generator bound is \(n^4\)
+before any redundant identity is added.
+
+By \ref{g4:total}, the run of Lemma~\ref{g5:cost} has
+\(T\le E_{4c}(n)\) for a fixed \(c\).  Including input and output and
+applying Lemma~\ref{g5:simulation} gives a fixed polynomial in
+\(n+2+E_{4c}(n)\).  All procedure choices and all exponents precede
+the input quantifier.

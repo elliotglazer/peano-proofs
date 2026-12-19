@@ -1,0 +1,106 @@
+# Exclusion at the full split four-space
+
+Continue [§10.3–4](10-affine.md), in particular (40)–(44). We prove that this last solvable case with $U$ nonabelian is impossible. Throughout,
+$$
+ \begin{gathered}
+       C=H,\quad Q=P,\quad B=T,\quad D=N=S,\quad M=A,\\
+       |P|=32\cdot 2^j,\quad |T|=8|P|,\quad
+       \dim\mathcal L=j\in\{0,1,2\},\quad
+       C/P=\mathrm O_4^+(2).
+ \end{gathered}
+$$
+Here $D=N$ follows from $B=T$; $S=N$ by (3), and $M=A$ by index three. The letters $p,q$ below stand for the two nonzero singular vectors in $\mathcal K$, with $h=p+q$ the nonsingular one. Write $\tau$ for their interchange fixing $h$.
+
+## 1. Two elementary quotients
+
+Keep $R=WX E_1$. Write $R_0=WX$ and $T_*=PX=UR$. Then
+$$
+ R\triangleleft M,\qquad
+ |R|=64\cdot2^j,\qquad |N:R|=|T:T_*|=2,\qquad
+ T_*\cap N=R .                                           \tag{45}
+$$
+In fact $R_0=I\cap N$ and $I$ normalizes $E_1$ by (15). Also $N$ normalizes each of $W,X,E_1$, and $M=IN$. The remaining statements follow from the indices and $|XP/P|=4$.
+
+The action on $R/V=\mathcal K^2\oplus\mathcal L$ is as follows. The factor $I/R_0=S_3$ applies the two shears to the first two coordinates, fixing the third, as in (40). The other generator of $M/R$ applies $\tau$ to every coordinate by §10.3 and equivariance of the pairing defining $\mathcal L$. These give the full direct product $S_3\times C_2$ by order and the displayed actions. The $S_3$ acts on $V$ by the same binary two-coordinate operations and the last factor acts trivially there. In particular the involutions of $T_*\setminus R$ lie in $P$. Indeed $T_*=R\langle a\rangle$ with $a$ an involution of $U\setminus W$, using a singular vector not perpendicular to $u$ in $F$. For $ar$ to square to one the second coordinate of $rV$ must vanish by the first shear.
+
+We will use two further facts about the action on $F=U/Z$.
+* Every element of $T\setminus T_*$ which is an involution acts as a transvection on $F$. Indeed $T/P$ consists of the independent signs on the two anisotropic planes $F_1,F_2$ fixing the two components of $u$, and their products with a coordinate exchange. The kernel on $\mathcal K$ has order four, consisting of the simultaneous signs and an exchange preserving each of the two singular graph planes through $u$, with their products. For clarity identify $F_1,F_2$ by one of those graph isometries. Pure exchange preserves both graph planes since both isometries then have square one. The involutions outside the kernel are the signs in a single plane; multiplying either by exchange gives an element of order four. A sign in one plane fixes a hyperplane and has nonsingular displacement line.
+* Every nonidentity element of $XP/P$ has rank two of displacement on $F$. For $x\in X\setminus V$, commuting with $a$ gives a nonzero displacement modulo $V$ by the shear, and commuting with $W$ gives a nonzero displacement in $V/Z$ by (40). A square-zero displacement on a four-space has rank at most two.
+
+All involutions of $U$ are fused in $G$ to $z$, since the nine singular points form one $C$-orbit, $U$ exchanges the two lifts of each, and $c$ moves $z$ into $V\setminus Z$. In particular every involution in $R_0$ is also fused to $z$. Its first two coordinates are dependent by (40): they have equal square and if both are nonsingular they coincide, whereas two independent singular vectors pair to one. A shear or interchange in $I$ then puts the second coordinate at zero, giving a member of $W$.
+
+## 2. A possible order-four lift
+
+The normal group $N$ contains an element $g$ of $N\setminus R$ centralizing $c$. Indeed $c$ acts on this coset of 2-power size, with all nontrivial orbits of length three. Its fixed subgroup on $R/V$ is just $\mathcal L$, since the 3-cycle has no fixed vectors on the two copies of $\mathcal K$ together. It follows that
+$$
+              C_R(c)=C_{E_1}(c)\simeq\mathcal L ,
+$$
+as $c$ fixes nothing nontrivial on $V$ and has a unique fixed lift in $E_1$ of each member of $\mathcal L$. Conjugation by $g$ induces $\tau$ on this elementary group. Its square is fixed there. If $j=0$ we already have $g^2=1$. If $j=2$, adjust $g$ by a member of $C_R(c)$ to make $g^2=1$, since the fixed line of $\tau$ is its displacement space. For $j=1$ the only possible obstruction is
+$$
+               g^2=\rho,\qquad
+      1\ne \rho\in C_{E_1}(c),\quad \rho V=(0,0,h).
+                                                               \tag{46}
+$$
+
+We first prove for $j=1$, whether (46) occurs or not, that
+$$
+       |C_G(\rho)|_2=128,\qquad
+       E_1\setminus V\text{ is one }R\text{-orbit}.          \tag{47}
+$$
+By (41) the centralizer of $\rho$ in $R$ is the full inverse image $D_*$ of the three-space with $w,x,l\in\langle h\rangle$. This is abelian of order 32 by polarization. Its index four proves the orbit assertion, since $[R,\rho]\le V$. Adjust a member of $U\setminus W$ by $W$ to centralize $\rho$, using the first pairing in (41), and call it $a_*$. Then $C_T(\rho)$ is generated by $D_*,a_*,g$, by the quotient $T/R$. Its order is $128$. Its derived group is in $U$ since $D_*$ is abelian, $[g,D_*]\le V$ and $T$ normalizes $U$. The derived group contains $z$ by $[a_*,V]=Z$. A central involution of this derived group which is central in $C_T(\rho)$ must centralize $V$, hence lie in $W$, and centralize $\rho$, hence lie over $w\in\langle h\rangle$. Since a nonzero such $w$ has nonsingular square, it lies in $V$, then in $Z$ by $a_*$. Thus
+$$
+                Z(C_T(\rho))\cap C_T(\rho)'
+       \text{ has just one involution, }z .                \tag{48}
+$$
+The group $C_T(\rho)$ is Sylow in $C_C(\rho)$. Indeed $P=UJ_z$ with $J_z$ cyclic of order four and central in $P$. In $P/Z=(U/Z)\perp(J_z/Z)$ the vector of $\rho$ has a nonzero second coordinate and a nonsingular first coordinate. The six nonsingular vectors of $U/Z$ form one orbit of $C/P$, since they are the nonzero vectors on the individual anisotropic planes. The two lifts are conjugate under $P$. Hence $|C_C(\rho)|=64\cdot72/12=384$. Now (48) puts the full normalizer of $C_T(\rho)$ in $C$. By the 2-group normalizer condition this proves (47).
+
+Suppose (46) holds. The group $U X=I\cap T$ has order $128$ and is normal in $T$. The quotient by it is cyclic of order four, since $\rho$ does not belong to it and $g^2=\rho$. Hence every involution of $T$ lies in $T_*$. On the other hand every square in $T_*$ lies in $W$, by (41) and the shear action of $a$ on $R/V$. An order-four element of $T_*$ has square conjugate to $z$. Thus $g$ has no conjugate in $T_*$ by (47). Transfer to $T/T_*$ is nonidentity on $g$: on right cosets of $T$, cycles of length four contribute one and cycles of length two contribute images of conjugates of $g^2$, which are involutions in $T_*$. The odd number of fixed cosets all give the same nontrivial contribution. This contradicts perfectness. We can therefore use an involution $f=g\in T\setminus T_*$ in all three cases.
+
+## 3. A Sylow subgroup of the centralizer of $f$
+
+Let $J_f$ be Sylow at two in $C_C(f)$, and let $P_f=C_P(f)$. We prove
+$$
+            |C_G(f)|_2=|J_f|\le64,\qquad
+        \Omega_1\big(Z(J_f)\cap J_f'\big)=Z.              \tag{49}
+$$
+
+First, the transvection action in §1 gives $|C_U(f)|=8$, and $C_U(f)$ is extraspecial with center $Z$, exactly by the argument of (26) in [§6.2](06-four.md#2-no-symmetric-extension). Explicitly the displacement line in $F$ is nonsingular, and the functional of the action on the lifts of its perpendicular is nonzero on that line by inversion of $[y,f]$ outside the perpendicular. Thus the plane of fixed lifts modulo $Z$ is complementary to the radical of that hyperplane.
+
+The image of $P_f$ on $P/U$ has size at most two, since $f$ acts by $\tau$ on $\mathcal L$. Therefore $|P_f|\le16$. In $C/P$ the centralizer of a sign in one plane is $C_2\times S_3$, the first factor generated by that sign. It follows that $|J_f|\le4|P_f|\le64$ and that $J_f$ is generated by $P_f$, the central $f$, and at most one additional generator. Moreover $J_f'\le U$. In fact the action on $P/U$ of the entire $C$ is by isometries of $J_z/Z$ through its canonical identification with $P/U$. Those isometries fix the fixed subspace of $\tau$ pointwise, since in rank two this is the unique nonsingular line of the split plane, and in rank one the assertion is automatic. Hence $[P_f,J_f]\le U$, proving the claim on the derived group. Now $C_U(f)'\!=Z$ and any member of $Z(J_f)\cap J_f'$ must lie in $C_U(f)$ and centralize it. This gives the second assertion of (49). As before, the normalizer lies in $C$, proving the first assertion by the normalizer condition.
+
+## 4. Centralizers of the candidate conjugates
+
+Transfer to $T/T_*$ gives a conjugate $y$ of the involution $f$ in $T_*$. We may exclude all involutions of $P$ as possible $G$-conjugates. For $j=0$ they are conjugate to $z$, and for $j=1$ those outside $U$ form the class of $\rho$ by the twelve-lift calculation in (47). These have too large a centralizer. For $j=2$ the group $P$ is extraspecial of order $128$. Its noncentral involutions have centralizer in $P$ of order $64$ with derived group $Z$, by taking the perpendicular hyperplane in the six-space. If any were fused to $f$, this centralizer would be Sylow in its full centralizer by (49). A conjugation matching the two Sylow subgroups and the two involutions would preserve $z$ by the characteristic test in (49). Such a conjugation is in $C$ and cannot take $f$ into $P$.
+
+Thus by §1 we need only consider $y\in R$, and may exclude every vector whose first two coordinates are dependent, since the action of $I$ then puts $y$ in $W_1\le P$. This already finishes $j=0$.
+
+For $j=1$ we need only treat $l=h$, by §1. In (41) the form $q_0(w)+\beta(h,w)$ takes value one on each nonzero vector. Hence all independent pairs occur, and the shear action of $I$ lets us put
+$$
+                            yV=(p,q,h).
+$$
+Polarizing (41) gives
+$$
+     C_R(y)/V=
+       \langle(q,0,0),\ (0,p,0),\ (p,q,h)\rangle .
+$$
+Indeed substitution gives zero pairing with $y$ on these three independent vectors, and the two values on single-coordinate tests span $V$ (equivalently writing $w=w_p p+w_q q$, $x=x_p p+x_q q$, $l=k h$, the two equations are $x_q+k=0$ and $w_p+k=0$). Thus $[y,R]=V$ and $|C_R(y)|=32$.
+
+The operation interchanging the two coordinates and simultaneously applying $\tau$ fixes $yV$. It has an element above it in $M$ centralizing $y$, since multiplying by a member of $R$ can correct any error in $V$. Call this element $t_0$. The group $J_y=\langle C_R(y),t_0\rangle$ has order $64$, since $t_0^2\in C_R(y)$. Its derived group modulo $V$ is generated by the sum of the first two displayed basis vectors of $C_R(y)/V$, because $t_0$ exchanges those vectors and fixes the third. This sum has square $zz'$ by (41). A central element of $J_y$ must be in $C_R(y)$, since $t_0$ moves $V$. Within $C_R(y)/V$ the first and second basis lifts have nontrivial commutator $zz'$, so the image of the center lies in the span of $yV$. It follows that
+$$
+                     \Omega_1(Z(J_y)\cap J_y')=\langle zz'\rangle .
+$$
+In detail the intersection lies in $V$ by the two disjoint image lines, and $t_0$ fixes just the displayed line there, which is in the derived group by the commutator.
+
+If $y$ is conjugate to $f$, $J_y$ is Sylow at two in $C_G(y)$ by (49), and we may arrange the conjugation to send $zz'$ to $z$. An element of $I$ can first send $zz'$ to $z$, keeping the first two coordinates of $y$ independent. The transported $y$ then induces a rank-two displacement on $U/Z$ by §1, since in $R$ its second coordinate is nonzero. The remaining conjugation is in $C$, and cannot change this rank to one. This contradiction finishes $j=1$.
+
+For $j=2$ rewrite $R/V$ as the sum of three copies of $\mathcal K$ by
+$$
+            (w,x,l)=(a_1+a_3,\ a_2+a_3,\ a_1+a_2+a_3).
+$$
+This is invertible, since $a_3=l+w+x$. The three summands are mutually orthogonal for the $V$-valued polar form, by (41). On them the squares are respectively $q_0(a_1)z,q_0(a_2)z',q_0(a_3)(z+z')$ in additive notation. Thus the three $q_0$ values agree for an involution. The $S_3$ of §1 permutes the three summands and the additional $\tau$ acts simultaneously on them, as follows by substitution in the two shear formulas. If two coordinates coincide the original first two are dependent. Therefore all are distinct and singular, necessarily $0,p,q$ in some order. The commutator of $y$ with $R$ then fills $V$, by testing the two nonzero coordinates, so $|C_R(y)|=64$. The operation interchanging the two nonzero positions and applying $\tau$ fixes this triple. Lift it and correct by a member of $R$ as for $t_0$. We obtain a 2-subgroup of order $128$ in $C_G(y)$, contradicting (49) once more.
+
+This proves the exclusion of the last case of [§10](10-affine.md). Together the two notes prove that a **minimal escaping subgroup with nonabelian orbit group cannot be solvable**.
+
+## 5. Arithmetic scope
+
+All operations use the subgroup and map tests in [§1.6](01-four.md#6-arithmetic-and-provenance) and explicit calculations on binary spaces of dimension at most six. In choosing a matching conjugation of Sylows we first take a conjugation of involutions and then apply Sylow conjugacy inside the target centralizer. The transfer products used in §§2–4 use right coset factors as in [§6.5](06-four.md#5-arithmetic-and-remaining-use), including the cycles of length two for an element of order four. No classification of fusion systems, Sylow groups or completions of amalgams is used.

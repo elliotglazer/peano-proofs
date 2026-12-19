@@ -1,0 +1,180 @@
+--- d0.tex
++++ r3.tex
+@@ -9,7 +9,7 @@
+ \definecolor{accent}{HTML}{00655F}
+ \definecolor{soft}{HTML}{4B6175}
+ \usepackage[unicode,colorlinks,linkcolor=deep,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+-\hypersetup{bookmarksdepth=2,pdftitle={The truncated Vojta inequality in first-order arithmetic},pdfauthor={Peano Proofs}}
++\hypersetup{bookmarksdepth=2,pdftitle={The truncated Vojta inequality in Peano arithmetic},pdfauthor={Peano Proofs}}
+ \pagestyle{fancy}
+ \fancyhf{}
+ \fancyhead[L]{\small\color{soft}The truncated Vojta inequality}
+@@ -73,6 +73,7 @@
+ 
+ % ==== editor/opening.tex ====
+ \begin{document}
++\thispagestyle{plain}
+ \begingroup
+ \centering
+ {\large\color{accent}Peano Proofs \quad / \quad Arithmetic geometry\par}
+@@ -154,8 +155,10 @@
+ 
+ Give a proper model with a closed subscheme of generic support
+ $D$ outside a specified $S_0\supset S$ of finite size. Omit all
+-places over $S_0$. Alternatively, in the projective case, use
+-homogeneous equations for the support. At every remaining place
++places over $S_0$. Alternatively, give homogeneous equations
++on $Y$ for the support of $f^{-1}D$ and test the lift $y=f^{-1}x$
++on the inverse chart. This includes testing $D$ on projective
++$X$ itself. At every remaining place
+ use locally primitive point coordinates and a separately primitive
+ coefficient vector for each nonzero equation. The point is on
+ the support if all equations reduce to zero.
+@@ -169,8 +172,8 @@
+ sum for \emph{some} finite list of distinct such places. For a
+ proper model this is equivalent to the full sum by
+ Lemma~\ref{v:ge:support}. Section~\ref{v:ge:data} gives the
+-arithmetic hypotheses on the presentations. They are promises,
+-not decision problems for the algorithm. In particular the proof
++arithmetic hypotheses on the presentations. The algorithm assumes these
++promises. In particular the proof
+ uses a finite chart and line bundle diagram with the stated
+ identities, and needs no universal test for properness of arbitrary
+ schemes. Quantification over witnesses for that diagram is
+@@ -420,7 +423,9 @@
+ induction proves uniqueness when a value exists. Apply
+ Lemma~\ref{v:ed:trace} to each fixed test with the computations and
+ their outputs existentially bound in $N$, requiring termination.
+-Quantification over $M$ then stays inside the arithmetic of $M$.
++Quantifying further over the lower sort gives another formula
++of the two-sorted language, still eligible for induction on $M$.
++This need not give an arithmetic definition in the reduct.
+ The lexicographic assertion follows by extending a feasible prefix
+ at each step by the least entry admitting a completion, using
+ induction in $M$ on its length. Programs compose by appending code
+@@ -3209,8 +3214,9 @@
+ \end{equation}
+ Indeed mark infinity and all finite zeros and poles on each line.
+ A nonconstant entry has at least one finite zero or pole. Take
+-the corresponding squarefree $F_i$ and clear denominators.
+-Then $F_i f'_i/f_i$ is a polynomial of degree at most $d_i-2$
++the corresponding monic squarefree $F_i$, clearing denominators
++only for the primitive support test. Then $F_i f'_i/f_i$
++is a polynomial of degree at most $d_i-2$
+ because logarithmic derivatives have only simple poles and tend
+ to zero at infinity. Factoring into linear factors proves both
+ assertions. Rational polynomial operations give small coefficient
+@@ -3222,10 +3228,19 @@
+ of positive log coefficient norms with the logs of the numbers of
+ terms added at infinity. The $c_v$ sum to $o_M(H)$.
+ The product formula and Lemma~\ref{v:ed:marks} give
+-$\sum_v U_v\le R+o_M(H)$. Outside $S$, integrality gives
+-$U_p\ge0$ and $U_p\ge\log p$ whenever there is a contact, since
+-the coordinate is integral. Subtract these terms to obtain
+-\eqref{v:ed:switch}.
++$\sum_v U_v\le R+o_M(H)$. For $p$ outside $S$ put
++$C_{ip}=\max(1,\max_c|c|_p)$ for the coefficients $c$ of $F_i$.
++The locally primitive form has been divided by a coefficient
++of norm $C_{ip}$. Since $x_i$ is integral, the factor at infinity
++is a unit in this chart. Thus
++\[
++       U_p+\sum_i\log C_{ip}\ge
++                   \mathbf 1_{\{\text{a contact at }p\}}\log p.
++\]
++Indeed each normalized value is integral and one has positive
++order in case of contact. The sum of the $\log C_{ip}$ is at most
++the sum of the coefficient heights, hence $o_M(H)$. Subtract the
++contributions from outside $S$ to obtain \eqref{v:ed:switch}.
+ 
+ \subsection{Which coordinate changes can be used?}
+ 
+@@ -5903,7 +5918,9 @@
+ \item $B(u,w)$ asserts that $w$ codes the point field $F$ with
+ its embedding of $K$ and a point $x\in U(F)$ generating $F$ over
+ $K$, of relative degree at most $r$, and that no allowed list
+-of witnessed contacts suffices for \eqref{v:ed:goal}. Generation
++of witnessed contacts suffices for \eqref{v:ed:goal}. For the
++homogeneous support option the witnesses are the successful
++reductions on $Y$ of the unique lift on this open. Generation
+ is tested by taking spans of bounded powers up to the field
+ degree. Use the presentations on the supplied inverse chart for
+ the two heights, and the arithmetic comparisons of
+@@ -5913,7 +5930,8 @@
+ coordinates of $U$ over $K$, accompanied by a finite extension
+ of $K$ and a point of $U$ there with $P_j$ nonzero. Put $T(u,w,j)$
+ equal to the assertion that if this test succeeds, $P_j(x)\ne0$.
+-Reject malformed codes. The test is decidable using the monic
++A malformed code fails the test and so makes $T$ true.
++The test is decidable using the monic
+ integer field representation, bounded factor test, field operations
+ and affine equations. In particular it need not decide the
+ geometric promises in $V$.
+@@ -5984,7 +6002,11 @@
+ may depend on these choices. One may also use any field of definition
+ of relative degree at most $r$ for both the discriminant and the
+ count. Replacing the truncated count by the count with multiplicities
+-gives the untruncated inequality.
++gives the untruncated inequality. In terms of proximity this is
++\begin{equation}\label{v:ed:proximity}
++        h_{K_X}(x)+m_S(D,x)
++              \le d(F)+\eps h_A(x)+O(1).
++\end{equation}
+ \end{corollary}
+ 
+ \begin{proof}
+@@ -6034,15 +6056,19 @@
+ representative of its height class, up to bounded functions.
+ The class is normalized by projective height, pullback and
+ addition. To see the independence on the chosen modification,
+-take the closure of the common graph in the product of two
+-projective sources. It is projective and maps onto each source
+-by properness and density. The two maps to $X$ agree since
+-$X$ is separated. Pull both presentations to this graph and
+-use Lemma~\ref{v:ge:height}. A lift exists over a finite extension
+-at every geometric point, by Lemma~\ref{v:ge:affine} on a fibre
+-chart, and the comparison is uniform in that extension. This
+-also lets one evaluate the height by a lift where an inverse
+-chart was not initially specified. For the count, the reductions
++use the reduced fibre product of the two projective sources over
++$X$. It is closed in their product by separatedness of $X$ and
++is thus projective. For two prescribed lifts of a point use the
++point of this fibre product given by that pair, over a common finite
++extension. Pull both presentations back there. The local frame
++comparison in Lemma~\ref{v:ge:height} applies directly on the
++fibre product, since the unit-ideal argument for two generating
++lists uses no integrality assumption. Their pullbacks present the
++same bundle. This proves the bounded comparison uniformly in the
++extension, even for two lifts on different components of an
++exceptional fibre. Lifts exist because the maps are closed with
++dense image, and a nonempty fibre chart has a point over a finite
++extension by Lemma~\ref{v:ge:affine}. For the count, the reductions
+ of the two support tests agree away from finitely many fixed
+ primes by the identities in Lemma~\ref{v:ge:support}. At an
+ omitted rational prime the absolute normalized weight is at most
+@@ -6058,7 +6084,25 @@
+ bounded below off this set. Thus increasing the tolerance costs
+ only a bounded error. This choice is independent of all further
+ changes of height representatives and finite exclusions.
+-Multiplicities can only increase a count of effective contacts.
++Here is the local convention for \eqref{v:ed:proximity}.
++Present $\mathcal O(D)$ on the same source. Take its pulled-back
++canonical section $s_D$, with local coefficient the pullback of $h$,
++and put $\lambda_w=\rho_w(s_D(y))$, in the notation of
++Lemma~\ref{v:ge:height}. Define $m_S$ to be the sum of $n_w\lambda_w$
++over $w$ above $S$, and $N_S$ the sum over the remaining places.
++Thus $m_S+N_S=h_D$ for this presentation. Changes of presentation
++cost bounded errors also in the partial sums, by the local frame
++comparison. Outside fixed bad primes, at a selected frame,
++\[
++        n_w\lambda_w=\ord_w(h(x))\,\frac{\log q_w}{[F:\Q]} ,
++\]
++with nonnegative order. At the remaining finite places the
++regular section bound gives $\lambda_w\ge-\log C_w$ uniformly.
++Therefore $N_S\ge N^{(1)}_S-O(1)$ for each fixed $S$.
++Substitute $h_{K_X+D}=h_{K_X}+h_D+O(1)$ and subtract $N_S$.
++This proves \eqref{v:ed:proximity} without bounding the order of
++an omitted contact.
++
+ Finally let $J/F$ have degree $l$. We claim that
+ \[
+              d(J)+N^{(1)}_{S,J}(D,x)

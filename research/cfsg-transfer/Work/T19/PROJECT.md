@@ -1,0 +1,7 @@
+# T19 · Greatest local acting on a four-group
+
+The target is the T19 implication of [PLAN-30](../../PLAN-30.md) over $I\Sigma_1$. Use a finite nonabelian simple group table $G$ with the proper-subgroup section hypothesis $K_C(G)$, 2-rank at least three, connected commuting-involution graph, no strongly embedded subgroup at two, and every entire 2-local of characteristic two and odd elementary ranks at most two. Take $T\in{\rm Syl}_2(G)$, $Z=\Omega_1 Z(T)$ and $C=C_G(Z)$. There are at least two maximal 2-locals containing $T$. There is no faithful witness in the sense of [Empty-soluble](../../HighRank/quasithin/Empty-soluble.md).
+
+T17 supplies the branch in which there is a unique maximal local over $C$ and a greatest maximal 2-local $M$ over $T$ for the order $H\le_T M$ defined by $H=(H\cap M)C_H(V_H)$ with $V_H=\langle Z^H\rangle$. Assume $V=V_M$ has order four and $M$ induces the full $\mathrm{GL}_2(2)$ there. Prove $C(G)$ on the original table with an accepting indexed witness, or explicitly delimit the residual recognition required. T17 and T30 consume the result. No external classification, effective soundness principle or assumption that every completion of an amalgam is a named model is allowed.
+
+This working directory will retain the argument, checks and unresolved inputs. The baseline is revision `a353e318d13a88a08780c78c7e65853d8389bec6`. No separate upload, tag or release is planned for this row.

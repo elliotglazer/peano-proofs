@@ -1,0 +1,145 @@
+\section{What the induction on group order needs}\label{cf:last}
+
+\subsection{A certificate for a presented group}
+For a finite group table $T$ write $C(T)$ for isomorphism with
+an entry of the \catalogue{Classification}{indexed catalogue}.
+Prime cyclic groups have their addition tables. Alternating groups
+of degree $m\ge5$ use the even permutations, with sign checked by
+inversions. Swapping adjacent places reverses the sign since only
+the pair changes relative order. Sorting by such swaps proves
+multiplicativity. At size $n$ it suffices to try $m\le n$, since the
+identity and the two orientations of the triples $1,2,j$ for
+$3\le j\le m$ already give $1+2(m-2)\ge m$ distinct elements.
+Theorem~\ref{cf:indices} treats the Lie part.
+
+For each of the twenty-six
+\catalogue{Sporadic/Presentation}{finite presentations}, generation
+and the relator tests alone could identify a proper quotient.
+For example the generator of the cyclic group of order two passes
+the test $x^4=1$. Use signed letters and allow insertions or deletions
+in context of inverse pairs, relators and inverse relators. This is
+the presentation congruence on words. Indeed finite derivations are
+closed under concatenation in context, inverse and reversal of a
+derivation, and every allowed move is forced by the defining laws.
+
+Supply generator images in $T$ satisfying the relations and words
+$u_h$ evaluating to $h$ for all $h\in T$, with $u_1$ empty.
+For each signed letter $a$ and $h$ supply a derivation
+\[
+                  u_h a\equiv u_{h\,\mathrm{ev}(a)} .
+\]
+Appending the derivations one letter at a time gives
+$v\equiv u_{\mathrm{ev}(v)}$ for every word $v$. Evaluation
+respects all moves. Hence the presented group maps bijectively to
+$T$. Conversely an isomorphism gives the images, representatives
+and derivations by the definition of the congruence. Collect
+existential witnesses by induction on the number already listed.
+All checks on the supplied lists are primitive recursive.
+In particular $C(T)$ has an isomorphism-invariant existential
+form. We do not assert a computable size bound for general
+presentation derivations.
+
+\subsection{The outside induction}
+Here is a conditional result with the precise hypotheses of
+\source{Assembly/Reduction}{the assembly step}. Use any fixed
+isomorphism-invariant $C(T)=\exists w\,R(T,w)$ with primitive
+recursive $R$. Put $K(G)$ for $C(K/L)$ for every nonabelian
+simple section with $L\triangleleft K<G$.
+
+Use the \source{Assembly/Defs}{component and graph definitions}
+and \source{Open/LocalVocabulary}{rank definitions} as follows.
+The graph joins distinct commuting involutions. Preconnected means
+that every pair is joined by a path. Connected also requires a
+vertex. Component type asks that for some involution $t$, the
+centralizer of $t$ modulo its odd core have a subnormal perfect
+subgroup with simple central quotient. Characteristic 2 type asks
+that $C_H(O_2(H))\le O_2(H)$ for all 2-local subgroups $H$,
+the normalizers of nontrivial 2-subgroups. Use the usual 2-rank
+of $G$ and, separately, the even rank, the maximum of the
+\emph{odd} prime ranks over its 2-local subgroups, using zero as
+initial value.
+
+These are primitive recursive conditions. For an order $n$ table
+use masks below $2^n$, cosets with least representatives, and
+generated subgroups by at most $n$ strict enlargements. For the
+cores take the join of all corresponding normal subgroups. Delete
+repetitions in subnormal chains and paths. The derived series
+stabilizes after at most $n$ strict decreases. An elementary
+abelian subgroup of order $p^j$ with $j>0$ gives
+$p,j\le p^j\le n$, so an unbounded supremum over primes is
+unnecessary.
+
+\begin{theorem}\label{cf:assembly}
+For each such $C$, $\IS$ proves the implication from the following
+nine table statements to $C(G)$ for every finite simple $G$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item Every group of odd order is solvable.
+\item Every abelian simple group satisfies $C$.
+\end{enumerate}
+In the remaining statements $G$ is nonabelian simple.
+\begin{enumerate}[label=(\arabic*),start=3,leftmargin=2em]
+\item Even order and failure of preconnectedness imply $C(G)$.
+\item Even order and 2-rank at most two imply $C(G)$.
+\item For 2-rank at least three and connected graph, $G$ has
+component type or characteristic 2 type.
+\item $K(G)$, 2-rank at least three and component type imply $C(G)$.
+\item With $K(G)$ and characteristic 2 type, even rank at most two
+implies $C(G)$.
+\item Under the same two hypotheses, even rank three implies $C(G)$.
+\item Under the same two hypotheses, even rank at least four
+implies $C(G)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $A(n)$ assert existence of one list supplying a witness for
+each simple table of each size $1\le j<n$. Enumerate the $j^{j^2}$
+candidate tables in base $j$ with a separate singleton case.
+Use dummy entries at nonsimple tables and invalid operations.
+Checking the list is primitive recursive. Thus $A(n)$ is
+existential, and $A(1)$ holds.
+
+Suppose $A(n)$, and take a simple group of order $n$. Its proper
+subgroup sections have order less than $n$, so the list supplies
+$K(G)$. Apply (2) in the abelian case. Otherwise the derived
+subgroup is nontrivial and normal, hence the whole group. By (1)
+the order is even. Pairing inverses gives an involution. Use
+(3) if preconnectedness fails, then (4) for small 2-rank.
+In the remaining case the graph has a vertex, so (5) applies.
+Use (6) on the component side and (7)--(9) on the other side.
+The alternatives need not be disjoint.
+
+This supplies each required entry of size $n$. A second existential
+induction on the length of the new list collects them, yielding
+$A(n+1)$. The outer induction proves all $A(n)$.
+\end{proof}
+
+For the specified list, (2) follows since every nonidentity element
+generates a simple abelian group and composite order would give a
+proper nontrivial cyclic subgroup. The other branch arguments
+cannot be inferred from the theorem. The
+\record{structure/README.md}{assembly notes} also give a way to
+freeze finitely many existential tests even when both signs are
+needed. For $i<B$ count the indices having a witness at most $s$.
+Maximize this count over $s$ by existential minimization of the
+deficit. At a maximum every true index has appeared, since any
+missing witness would increase the count later. This supplies a
+finite truth table, with no general computable stage bound.
+
+\subsection{Limits of this audit}
+We investigated proof steps suggested by a
+\record{editor/03-survey.md}{lexical survey} of the source. Its
+local import search from the statement reaches 226,259 files.
+This is a search for places to read. It neither computes the
+elaborated dependency graph nor certifies the proof. In particular,
+a match on a compactness or valuation term can occur in an import
+alone. We have not checked the binary certificates.
+
+Theorem~\ref{cf:obstruction} rules out a general route to transferring
+the Noetherian argument. It leaves individual uses open to weaker
+proofs. In the other direction, the finite replacements here require
+their stated presentations and hypotheses. An argument quantifying
+over arbitrary auxiliary groups, fields, subspaces or extensions
+still needs a proof of boundedness, an appropriate induction
+predicate or a different mathematical argument. In particular
+obtaining all the inputs of Theorem~\ref{cf:assembly} for a single
+catalogue is outside the results proved here.

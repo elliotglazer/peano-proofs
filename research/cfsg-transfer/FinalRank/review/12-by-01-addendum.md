@@ -1,0 +1,7 @@
+# 2026-12-18 supplementary check of IV.12
+
+The first read covered [Chapter 12](../12-distinct.tex) at SHA-256 **B47706D2EDF0FE39A66AD003A9ED94DD67BCE7C81DAA1CA1127ACFD333D48166**. I compared the shortened version, SHA-256 **9FD65AEA1E433DDD3B175A06EEDE6C67B9C2F292DD93A2C50544ED28BBBC4F1B**, with the text read then. The [main review](12-by-01.md) gives line references for the shorter version.
+
+The substantive change replaces the determinant-normalized intertwiner proof with the corollary at [IV.2](../02-projections.tex), lines 512–560, SHA-256 **0C227286ED2D16418BD52BE95ACE8C41CEF1616FC026655042360DA0C3FE71B0**. The argument calls the corollary with an \(H\)-invariant irreducible of the odd normal \(O\), full quotient \(H/O=Y\), a central involution \(i\), and another involution \(j\). Each is available. The group of intertwiner pairs modulo the graph of \(O\) has central kernel of order \(n_\lambda |O|\), odd. Splitting this extension of \(Y\) gives an ordinary extension to \(H\). The determinant kills \(i\in H'\), so \(i\) acts trivially by the odd degree. Twisting by the outside sign gives exactly the positive extension at \(j\). The full quotient supplies all multipliers at nine. The subsequent fiber, Fourier and dimension arguments use only these conclusions.
+
+The new arithmetic paragraph preserves the finite central extension bound and uses the common-field construction of IV.2. The selection and induction computations and the statements used downstream are unchanged. **No unresolved objection.**
