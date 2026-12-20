@@ -6,7 +6,7 @@ This repository studies which finite mathematical statements have **one proof in
 
 [Current papers](verification/papers.md#articles) · [Research guide](RESEARCH.md) · [Main results](verification/guide.md) · [Scope](PROJECT.md) · [Verification](verification/README.md) · [Releases](verification/releases.md) · [Computations](verification/computations.md)
 
-The [public collection](verification/public/README.md) has **104 current papers**, including [PG156](#prime-gaps), and [four earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
+The [public collection](verification/public/README.md) has **105 current papers**, including [PG156](#prime-gaps), and [four earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
 
 <a id="cfsg-series"></a>
 
@@ -16,7 +16,7 @@ The [eight papers on finite simple groups](verification/public/transfer/README.m
 
 The 174-page [classification paper](releases/cfsg-transfer-v1.0.0/transfer.pdf) gives the transfer argument for the classification. [Graph isomorphism](releases/graph-isomorphism-v1.0.0/graph.pdf) applies it to obtain a deterministic $n^{O(\log n)}$ bound in IΣ₁.
 
-The [number theory and topology papers](verification/public/transfer/README.md#number-theory-and-topology) treat Fermat’s Last Theorem, odd zeta values and π, bounded gaps between primes, Vojta’s inequality and PL Poincaré. [PA and IΣ₁ side by side](README.md#proof-comparison) links corresponding papers, including the different ranges of exponents in the two abc estimates. The [proof records](verification/releases.md) give the hypotheses, author checks and findings for each version.
+The [number theory and topology papers](verification/public/transfer/README.md#number-theory-and-topology) treat rational abc, Fermat’s Last Theorem, odd zeta values and π, bounded gaps between primes, Vojta’s inequality and PL Poincaré. [PA and IΣ₁ side by side](README.md#proof-comparison) links the corresponding proofs. The [proof records](verification/releases.md) give the hypotheses, author checks and findings for each version.
 
 ## Exponential bounds for unit-distance graphs
 
@@ -37,7 +37,7 @@ The 561-page paper treats all finite degrees. A letter is assigned to each order
 
 The [original bound paper](research/history/editions/regressive.pdf) and the earlier density and recurrence papers are preserved as reading copies in the [research archive](research/polynomial-density-hales-jewett/unified/RESEARCH.md). The sharp counting and phase estimates below remain separate.
 
-The [abc research handoff](research/abc-three/followup) is a separately tagged supplement. It distinguishes the four-level bound claimed in the paper from the proposed three-level improvement.
+The [uniform IΣ₁ paper](releases/abc-isigma1-v1.0.0/abc.pdf) on rational abc uses the explicit scales from the [PA paper](releases/v1.28.0/abc4.pdf). It extends the [argument at $N=3$](releases/flt-isigma1-v1.0.0/flt.pdf) to all $N\ge2$. See the [working notes and drafts](research/abc-isigma1/RESEARCH.md). The [three-exponential problem](research/abc-three/followup/README.md) remains open.
 
 ## New in v1.35.0
 
@@ -72,7 +72,7 @@ For which dimensions does every complex passing the finite sphere tests admit bi
 | Question | Papers and scope | Record |
 | --- | --- | --- |
 | Can one bound the size of a six-chromatic graph in the plane? | [Six colours in the plane](releases/v1.28.0/double.pdf) retains the bound $2^{2^{2^{92}}}$. [Corollary 18](releases/v1.28.0/double.pdf#page=22) in this edition uses only the dimension. For every $d\ge2$ it constructs a finite induced unit-distance graph in $\mathbb R^d$ of chromatic number exactly $2d+2$. A [separate argument](releases/v1.28.0/nine.pdf) gives nine colours in dimension three. | [Earlier proof](verification/dimension.md) · [Later exponential bound](verification/exponential.md) |
-| What is the current abc bound? | [Four exponentiations](releases/v1.28.0/abc4.pdf) starting at $168N+590$ for $N\ge2$ suffice for the uniform PA inequality with exponent $N/(N-1)$. The reduction to three exponentiations remains open. | [Bounds and hypotheses](verification/four-level.md) |
+| What is the current abc bound? | For $N\ge2$ let $K(N)$ be obtained from $168N+590$ by applying $x\mapsto2^x$ four times. The [IΣ₁ proof](releases/abc-isigma1-v1.0.0/abc.pdf) gives $c^{100N-99}\le\operatorname{rad}(abc)^{100N}$ for $c>K(N)$. The exponent $N/(N-1)$ already holds above $K(N-\lfloor N/100\rfloor)$. | [Proof and scope](research/abc-isigma1/VERIFICATION.md) · [Earlier PA argument](verification/four-level.md) |
 | How small can a nonzero polynomial in $\pi$ and odd zeta values be? | [A PA bound](releases/v1.28.0/oddzeta.pdf), [dependence on coefficient length](releases/v1.28.0/coefficients.pdf) and [a fixed-height tower](releases/v1.28.0/tower.pdf) give explicit uniform inequalities for nonzero integer polynomials. | [Exact parameters and reciprocal bounds](verification/odd-values.md) |
 | Which argument repairs the PA Schanuel proof? | The [revised article](releases/v1.28.0/schanuel.pdf) and [Maxwell supplement](releases/v1.28.0/maxwell-pa.pdf) supply the passage from localized states to a minimizer in the completed space. Use both in place of the unamended argument in the earlier §9. | [Correction and consumers](verification/maxwell.md) |
 | How far can induction be weakened? | [Dedekind ERH](releases/v1.28.0/erh-isigma1.pdf) and [Primitive Recursive Schanuel](releases/v1.28.0/schanuel-isigma1.pdf) present proposed first-order proofs with $\Sigma_1$ induction. The [original review questions](research/isigma1/REVIEW.md) are answered in the linked records. | [Shared argument and qualifications](verification/induction.md) |

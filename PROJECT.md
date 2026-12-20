@@ -115,6 +115,8 @@ The [PS record](verification/schanuel.md) distinguishes the mathematical target 
 
 ## Rational abc
 
+**AI1–AI5** ask for a single $I\Sigma_1$ argument for all $N\ge2$ with the four-exponential cutoff, including its consequences for the attainable best constant at rational loss. See the [exact scope](research/abc-isigma1/PROJECT.md), [paper](releases/abc-isigma1-v1.0.0/abc.pdf) and [application inventory](research/abc-isigma1/VERIFICATION.md).
+
 **ABC** asks for a single first-order PA proof for all coprime positive $a,b$ and every positive rational loss in the abc inequality. The [agreement](research/abc/PROJECT.md) distinguishes the target, the first working bound and a sharper comparison problem. The [article](releases/v1.25.0/abc.tex) gives an explicit five-step threshold in Theorem 1.1, an attained optimum represented by a rational power in Corollary 13.1 and two special height bounds in Corollary 13.2. See the [author checks](verification/abc.md) for the precise scope. The final corollary alone leaves a finite range for a possible Fermat counterexample.
 
 ## Dedekind zeta functions

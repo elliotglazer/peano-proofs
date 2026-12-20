@@ -10,6 +10,7 @@ The [additional working versions](verification/public/working-versions.md) trace
 
 The [second part of the research register](verification/public/transfer/notes.md) indexes 2,517 further documents. Each paper has a guide to the argument, the unsuccessful approaches and the changes made during review.
 
+* [Rational abc in IΣ₁](research/abc-isigma1/RESEARCH.md) follows the [argument at $N=3$](research/isigma-transfers/flt/F-notes.md) to a proof with variable $N$. The [new register](verification/origins.md#uniform-abc) includes the five working notes. The [draft record](research/abc-isigma1/CHECKS.md) recovers the two earlier TeX manuscripts.
 * [Abelian Sylow 2-subgroups](research/cfsg-abelian/RESEARCH.md) follows Part VI from the [first sixteen chapters](research/cfsg-abelian/history/README.md) to the [two recognition proofs](research/cfsg-abelian/REVIEW.md). The [Part VI register](verification/origins.md#part-vi) lists the 51 additional documents, including 30 reports and four closing readings.
 * [Finite simple groups](research/cfsg-transfer/Work/Transfer/RESEARCH.md) traces the passage from the [earlier classification papers](research/cfsg-transfer/RESEARCH.md) to the [576 source applications](research/cfsg-transfer/Work/Transfer/APPLICATIONS.md).
 * [Graph isomorphism](research/graph-isomorphism/RESEARCH.md) identifies the group-theoretic inputs and the steps in the time and output bounds.

@@ -1,0 +1,21 @@
+# Closing mathematical review
+
+20 December 2026 · [abc-isigma1-v1.0.0](../../releases/abc-isigma1-v1.0.0/abc.pdf) · [Inventory](VERIFICATION.md) · [Findings](FINDINGS.md)
+
+This is the model author's review of the assembled argument. The reviewed TeX has SHA-256 `31ad7644fc7077aa2f772cf627dbc6e8988ce14aa3e50567d789f32b29654a4e`. Earlier readings of the source papers concerned the editions linked from the [history](RESEARCH.md). They give no independent verdict on this paper.
+
+## Statement and proof
+
+* The title and abstract concern a single proof in $I\Sigma_1$ with $N$ free to vary. AI1 is the stronger inequality. For a supposed failure both inequalities are strict in the needed direction. The parameters in §§4–5 need only $N\ge2$. The inequality $X^3<2^{2^{168N+590}}$ has integer endpoints. Its spare step absorbs $\log 2$ in passing to $\log c$. The obstruction is applied at $(C+1)\log c$.
+* In §4 the coefficient of the error term in the normalized count is $4+3(0.174)6=7.132$. The gap $0.00864-7.132/\tau$ is positive at the smallest length and increases thereafter. The surplus supplies simultaneous contact. The two reductions distinguish the localized monic relation from the finite matrix on the original generators. The final power is large enough to pass from $J_0$ to $J'$ and force a repeated generator. After projection only the original derivatives need coefficients in the prime field. The output bounds apply to their multipliers as required by §5.
+* In §5 the contribution $6D/s$ is bounded by $2\tau/(5N)$ using $60N^2\le s$. At the new power the remaining gain pays for $2.68\tau+\tau/200$. The short rows use the old third, independently of $N$. When all derivatives vanish at the target the nonzero homogeneous form is detected by the row span. The binomial truncation and the two independent increment lists give the full rectangular matrix required at the helpers, and the indicated restricted identity at the target.
+* In §§6–7 the channel count is fixed before the auxiliary prime, including all allowable deletions. The bounds on $q$ and $b'$ allow all three truncations even at $s=256$. The rank losses refer respectively to an intersection of input kernels and the rank at a single label. Interchanging these two bounds would be insufficient. The proof keeps the stronger kernel estimate for the common part.
+* In §§8–9 the comparison theorem is applied over the rational numbers. The one product gives a price at the same prime for four fixed arrays. The two prime-dependent dimensions use the separate power-of-$p$ estimate. The direct sum is taken at a nonempty set of sites. The $m-1$ array only occurs after deleting one position with its address. The errors in lifting the final sum and difference are both included. The strict gap survives without a passage to an infinite sequence of primes.
+* In §§2 and 10 the induction formula for a long recurrence asserts existence of a verified initial computation, including the certificates for earlier steps. The real order decisions are made on fixed finite tables. The numerical counterexample contains $N$ and the completed outputs. The tree construction keeps the first-order domain of the cut. Conservation thus applies to the actual claimed sentence, with no dependence on a new constant in the language.
+* AI2 uses $100\lceil99N/100\rceil\ge99N$. The best-constant result AI3 uses only positive integer powers and comparisons. It includes ties at the cutoff and excludes ties beyond it. Its output is an algorithm with a mathematical bound on the search. No enumeration at these sizes has been performed.
+
+## Scope of the verdict
+
+The checks above include the consumers of the revisions in [AF1–AF7](FINDINGS.md). The internal input from the induction paper is a proof about prices. The arguments attributed to the other project manuscripts and preprints are supplied or linked in the [applications](VERIFICATION.md). No unverified external conjecture is an assumption of the result. The [computational record](CHECKS.md) concerns arithmetic and document checks only.
+
+**Protocol_A tracked author verification.** The paper presents an informal proof. No independent review or formal certification of the new argument is claimed. This edition does not settle the question of a bound with three exponentiations.

@@ -2,7 +2,7 @@
 
 [Edition guide](README.md) · [Original register](../../origins.md) · [Earlier readings](versions.md) · [Review limits](../gaps.md)
 
-Edition 1.41 added 2,517 Markdown documents to the existing register of 1,453. The [Part VI register](../../origins.md#part-vi) in 1.42 adds 51 more, bringing the total to 4,021. The [handoff](../../../research/cfsg-abelian/RESEARCH.md) links the drafts, mathematical reports and alternative proofs. Start with a paper’s research guide for the history of the argument, failed approaches and reasons for the changes. The smaller catalogues list each working document once, in the order of its source path. The [file inventory](../evidence.json) includes associated TeX, programs, data, recorded runs and earlier versions.
+Edition 1.41 added 2,517 Markdown documents to the existing register of 1,453. The [Part VI register](../../origins.md#part-vi) in 1.42 adds 51 more, bringing the total to 4,021. Edition 1.43 adds the [12 documents on rational abc](../../origins.md#uniform-abc), giving 4,033 overall. The [handoff](../../../research/cfsg-abelian/RESEARCH.md) links the drafts, mathematical reports and alternative proofs. Start with a paper’s research guide for the history of the argument, failed approaches and reasons for the changes. The smaller catalogues list each working document once, in the order of its source path. The [file inventory](../evidence.json) includes associated TeX, programs, data, recorded runs and earlier versions.
 
 | Subject | Files | Research guide and checks | Catalogues |
 | --- | ---: | --- | --- |

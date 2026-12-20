@@ -2,7 +2,7 @@
 
 [Edition and review scope](README.md) · [Evidence](evidence.json) · [Original checks](../computations.md) · [Open questions and omissions](gaps.md)
 
-Use a clean checkout of `public-v1.42.0`, with the distributed file bytes, CPython 3.11 or later, and assertions enabled. Run the commands from the root of the collection. The default replay uses the Python standard library. It can take a considerable time, especially for the harmonic certificates. The script names the check in progress. To see the mathematical groups individually, use the separate commands below.
+Use a clean checkout of `public-v1.43.0`, with the distributed file bytes, CPython 3.11 or later, and assertions enabled. Run the commands from the root of the collection. The default replay uses the Python standard library. It can take a considerable time, especially for the harmonic certificates. The script names the check in progress. To see the mathematical groups individually, use the separate commands below.
 
 ~~~sh
 python -E -B -X utf8 scripts/protocol_a.py --hashes
@@ -10,13 +10,14 @@ python -E -B -X utf8 scripts/protocol_a.py --quick
 python -E -B -X utf8 scripts/protocol_a.py
 ~~~
 
-The first command checks file names, SHA-256 values, command records and output digests. It treats the evidence file itself as the reference. The Git tag fixes that file. The second adds the first ten checks in the table. The third includes all eleven and checks the inventory again at the end. The driver ignores Git administration and Python bytecode cache directories. Build products and unrelated files should be kept outside the checkout. Each program runs from a fixed list of arguments. No command is taken from a historical record.
+The first command checks file names, SHA-256 values, command records and output digests. It treats the evidence file itself as the reference. The Git tag fixes that file. The second adds the first eleven checks in the table. The third includes all twelve and checks the inventory again at the end. The driver ignores Git administration and Python bytecode cache directories. Build products and unrelated files should be kept outside the checkout. Each program runs from a fixed list of arguments. No command is taken from a historical record.
 
 | Program | What is checked |
 | --- | --- |
-| [check_coverage.py](../../scripts/check_coverage.py) | All 108 pairs, scope rows, note register, reading copies, digests of distributed PDFs, local Markdown references and recorded PDF destinations. Negative cases include bad locations and incomplete tables. The program uses the recorded PDF annotation and rendering tables. |
+| [check_coverage.py](../../scripts/check_coverage.py) | All 109 pairs, scope rows, note register, reading copies, digests of distributed PDFs, local Markdown references and recorded PDF destinations. Negative cases include bad locations and incomplete tables. The program uses the recorded PDF annotation and rendering tables. |
 | [check_transfer.py](../../scripts/check_transfer.py) | The ten papers of public edition 1.41, 60 earlier readings, 4,210 inventory entries, eleven output comparisons and the classification manuscript assembly. See [the detailed instructions](transfer/checks.md). |
 | [Part VI](../../research/cfsg-abelian/check.py) | Release inventories, chapter expansion, 112 statement locations, closing readings, preserved calculation outputs and the altered-output control. For numerical and image reproduction see below. |
+| [Uniform abc](../../research/abc-isigma1/check.py) | Input and release digests, exact rational margins, nine altered numerical inputs, two TeX revisions and a rejected change to a stored revision. |
 | [check_history.py](../../scripts/check_history.py) | 494 archive entries, byte ranges, paths, contents and aliases. Use `--show N060` for a single text. |
 | [check_density_history.py](../../scripts/check_density_history.py) | Integrity of 4,477 earlier command outputs in 43 records, including the 192 results before consolidation. Earlier inventories concern different input files. The historical commands are not executed. The [stored-output check](../../scripts/check_saved_math.py) also compares every public calculation with its expected digest. |
 | [check_density.py](../../scripts/check_density.py) | Assembly of eight drafts and the combined paper, ordered-source passages and link records. See [the R43 comparison](../r43/README.md) for the original and public digests. |
@@ -27,6 +28,8 @@ The first command checks file names, SHA-256 values, command records and output 
 | [math_replay.py](../../scripts/math_replay.py) | The 175 groups below, including the unit-distance calculations and the checks of the induction arguments. The command output lists the groups. All [432 detailed results](calculations.json) are included. |
 
 The [result file](calculations.json) is keyed by the identifiers in `python -E -B -X utf8 scripts/math_replay.py --list`. The `comparison` values identify the outputs printed with `--show`. A group can have several such outputs. The table stores the precise string used for each comparison, after the normalization described below. For example, the two estimates of the three-dimensional spectral integral can be inspected in `R32-DIMENSION`. The test checks all 432 digests before running the longer calculations.
+
+The [abc rendering check](../../research/abc-isigma1/CHECKS.md) is separate. Run `python -E -B -X utf8 research/abc-isigma1/check.py --pdf` with the listed renderer versions.
 
 The Part VI numerical and rendering checks are separate from the standard-library commands. [Dependencies and intermediate outputs](../../research/cfsg-abelian/COMPUTATIONS.md) include the exact environment, nine mathematical runs, row five of the coset enumeration and the additional polynomial tests.
 

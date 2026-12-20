@@ -10,6 +10,12 @@ Counts in earlier entries refer to their named editions. An unversioned article 
 
 [Scope](../PROJECT.md) · [Inventory](README.md) · [Assembly and findings](assembly.md) · [Evidence](computations.md) · [Labor](labor.md)
 
+## public-v1.43.0 · 20 December 2026 UTC
+
+**abc-isigma1-v1.0.0.** [An explicit $abc$ inequality with $\Sigma_1$ induction](../releases/abc-isigma1-v1.0.0/abc.pdf) · [TeX](../releases/abc-isigma1-v1.0.0/abc.tex) · 34 pages. For coprime positive $a+b=c$ and $N\ge2$ the paper proves $c^{100N-99}\le\operatorname{rad}(abc)^{100N}$ above the four-exponential threshold of the [PA paper](../releases/v1.28.0/abc4.pdf). It gives a uniform first-order proof of the old bound and a primitive recursive search for every maximizer at rational loss. The three-exponential question remains open.
+
+**Protocol_A tracked author verification.** [Claims and applications AI1–AI5](../research/abc-isigma1/VERIFICATION.md) · [Findings AF1–AF7](../research/abc-isigma1/FINDINGS.md) · [Calculations and checks AC1–AC3](../research/abc-isigma1/CHECKS.md) · [Final reading](../research/abc-isigma1/REVIEW.md) · [Cumulative research](../research/abc-isigma1/RESEARCH.md) · [Release files](../research/abc-isigma1/SHA256SUMS). No independent review or formal proof of the new manuscript is claimed. The public edition now has 105 current papers, 5,799 current pages and 4,033 research documents. The [change register](public/v143-changes.tsv) preserves the previous digests.
+
 ## public-v1.42.0 · 19 December 2026 UTC
 
 **`abelian-sylow-v1.0.0` · Protocol_A tracked author verification.** [Part VI](../releases/abelian-sylow-v1.0.0/abelian-sylow.pdf) · [TeX](../releases/abelian-sylow-v1.0.0/abelian-sylow.tex) · [A1 and A2](../research/cfsg-abelian/PROJECT.md) · [Author review](../research/cfsg-abelian/REVIEW.md) · [Applications](../research/cfsg-abelian/INPUTS.md) · [Findings](../research/cfsg-abelian/FINDINGS.md) · [Research handoff](../research/cfsg-abelian/RESEARCH.md) · [Calculations](../research/cfsg-abelian/COMPUTATIONS.md) · [Hashes](../releases/abelian-sylow-v1.0.0/SHA256SUMS).

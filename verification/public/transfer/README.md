@@ -1,10 +1,10 @@
 # Finite groups, graph isomorphism, number theory and PL topology in IΣ₁
 
-**Peano Proofs · 19 December 2026 · `public-v1.41.0` and `public-v1.42.0`**
+**Peano Proofs · 20 December 2026 · `public-v1.41.0` through `public-v1.43.0`**
 
 [Statements and qualifications](../../../STRENGTH.md) · [Release register](../../releases.md) · [Research notes](notes.md) · [Earlier readings](versions.md) · [Reproduction](checks.md)
 
-PA is strictly stronger than IΣ₁. For each result the question is whether one proof works with only Σ₁ induction as the numerical parameters vary. The ten papers of 1.41 comprise the classification transfer, graph isomorphism and the eight papers on number theory and PL topology below. Together they occupy **663 pages**. The eight supporting papers document their mathematical inputs and the history of the arguments. Edition 1.42 adds the [classification with abelian Sylow 2-subgroups](../../../research/cfsg-abelian/README.md).
+PA is strictly stronger than IΣ₁. For each result the question is whether one proof works with only Σ₁ induction as the numerical parameters vary. The ten papers of 1.41 comprise the classification transfer, graph isomorphism and the eight papers on number theory and PL topology below. Together they occupy **663 pages**. The eight supporting papers document their mathematical inputs and the history of the arguments. Edition 1.42 adds the [classification with abelian Sylow 2-subgroups](../../../research/cfsg-abelian/README.md). Edition 1.43 adds the [uniform abc bound](../../../research/abc-isigma1/README.md) in IΣ₁.
 
 ## Finite groups
 
@@ -40,6 +40,7 @@ Theorem 1.1 gives one deterministic multitape machine running in $n^{O(\log n)}$
 | Paper | Pages | Verification, sources and research |
 | --- | ---: | --- |
 | [Fermat’s Last Theorem](../../../releases/flt-isigma1-v1.0.0/flt.pdf) | 32 | [F-T1–F-T3](../../../research/isigma-transfers/flt/EDITION.md) · [TeX](../../../releases/flt-isigma1-v1.0.0/flt.tex) · [Notes](../../../research/isigma-transfers/flt/RESEARCH.md) |
+| [Rational abc](../../../releases/abc-isigma1-v1.0.0/abc.pdf) | 34 | [AI1–AI5](../../../research/abc-isigma1/VERIFICATION.md) · [TeX](../../../releases/abc-isigma1-v1.0.0/abc.tex) · [Notes](../../../research/abc-isigma1/RESEARCH.md) |
 | [Algebraic independence of the odd zeta values and π](../../../releases/odd-zeta-isigma1-v1.0.0/odd-zeta.pdf) | 23 | [Z-M, Z-T](../../../research/isigma-transfers/odd-zeta/EDITION.md) · [TeX](../../../releases/odd-zeta-isigma1-v1.0.0/odd-zeta.tex) · [Notes](../../../research/isigma-transfers/odd-zeta/RESEARCH.md) |
 | [Prime gaps at most 156](../../../releases/gaps156-isigma1-v1.0.0/prime-gaps.pdf) | 72 | [G1, G2](../../../research/isigma-transfers/prime-gaps/EDITION.md) · [TeX](../../../releases/gaps156-isigma1-v1.0.0/prime-gaps.tex) · [Notes](../../../research/isigma-transfers/prime-gaps/RESEARCH.md) |
 | [The truncated Vojta inequality](../../../releases/vojta-isigma1-v1.0.0/vojta.pdf) | 63 | [VE1](../../../research/isigma-transfers/vojta/EDITION.md) · [TeX](../../../releases/vojta-isigma1-v1.0.0/vojta.tex) · [Notes](../../../research/isigma-transfers/vojta/RESEARCH.md) |

@@ -2,7 +2,7 @@
 
 **Public edition · IΣ₁, R44, R43 and PG156.** [By proof system](../STRENGTH.md) · [Current claims and their limits](guide.md) · [Research guide](../RESEARCH.md) · [Public evidence](public/evidence.json)
 
-The 104 current papers have 5,765 pages, including the 143-page prime-gap paper. Four earlier editions retained for comparison bring the total to 108 pairs and 6,140 pages. See the [new papers on Σ₁ induction](public/transfer/README.md). The [36-page unit-distance paper](exponential.md) extends the two earlier planar editions. One [density paper](density.md) replaces five article entries. The [original bound paper](../research/history/editions/regressive.pdf) was issued on a separate tag. Its result is included in Theorem 86.1.
+The 105 current papers have 5,799 pages, including the 143-page prime-gap paper. Four earlier editions retained for comparison bring the total to 109 pairs and 6,174 pages. See the [new papers on Σ₁ induction](public/transfer/README.md). The [36-page unit-distance paper](exponential.md) extends the two earlier planar editions. One [density paper](density.md) replaces five article entries. The [original bound paper](../research/history/editions/regressive.pdf) was issued on a separate tag. Its result is included in Theorem 86.1.
 
 ## Articles
 
@@ -14,6 +14,7 @@ The 104 current papers have 5,765 pages, including the 143-page prime-gap paper.
 | [Bistellar moves on three-dimensional homotopy spheres with $\Sigma_1$ induction](../releases/pl-three-isigma1-v1.0.0/pl-three.pdf) | [TeX](../releases/pl-three-isigma1-v1.0.0/pl-three.tex) | 93 | [B:transfer](../research/isigma-transfers/pl/three-EDITION.md), Thm 14.2 |
 | [A four-dimensional obstruction to bistellar equivalence with $\Sigma_1$ induction](../releases/pl-four-isigma1-v1.0.0/pl-four.pdf) | [TeX](../releases/pl-four-isigma1-v1.0.0/pl-four.tex) | 86 | [C:negative](../research/isigma-transfers/pl/four-EDITION.md), Thm 5.3, Cor 7.1 |
 | [Bistellar moves and handle cancellation with $\Sigma_1$ induction](../releases/pl-high-isigma1-v1.0.0/pl-high.pdf) | [TeX](../releases/pl-high-isigma1-v1.0.0/pl-high.tex) | 66 | [H:high, E:conclusion](../research/isigma-transfers/pl/high-EDITION.md), Thms 5.2 and 11.3 |
+| [An explicit $abc$ inequality with $\Sigma_1$ induction](../releases/abc-isigma1-v1.0.0/abc.pdf) | [TeX](../releases/abc-isigma1-v1.0.0/abc.tex) | 34 | [AI1–AI5](../research/abc-isigma1/VERIFICATION.md), Thm 1.1, Cors 1.2–1.3 |
 | [Fermat's Last Theorem with $\Sigma_1$ induction](../releases/flt-isigma1-v1.0.0/flt.pdf) | [TeX](../releases/flt-isigma1-v1.0.0/flt.tex) | 32 | [F-T1–F-T3](../research/isigma-transfers/flt/EDITION.md), Thms 1.1 and 1.2, Prop 3.1 |
 | [Algebraic independence of the odd zeta values and $\pi$ with $\Sigma_1$ induction](../releases/odd-zeta-isigma1-v1.0.0/odd-zeta.pdf) | [TeX](../releases/odd-zeta-isigma1-v1.0.0/odd-zeta.tex) | 23 | [Z-M, Z-T](../research/isigma-transfers/odd-zeta/EDITION.md), Thms 1.1 and 1.2 |
 | [Gaps of at most 156 between primes with $\Sigma_1$ induction](../releases/gaps156-isigma1-v1.0.0/prime-gaps.pdf) | [TeX](../releases/gaps156-isigma1-v1.0.0/prime-gaps.tex) | 72 | [G1, G2](../research/isigma-transfers/prime-gaps/EDITION.md), Thm 1.1 |

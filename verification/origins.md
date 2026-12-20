@@ -2,9 +2,9 @@
 
 [Research guide](../RESEARCH.md) · [Articles and statements](papers.md) · [Archived arguments](../research/history/catalogue.md) · [Calculations](computations.md)
 
-The register covers **4,021 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
+The register covers **4,033 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
 
-The [Part VI register](#part-vi) adds 51 documents on abelian Sylow 2-subgroups.
+The [Part VI register](#part-vi) adds 51 documents on abelian Sylow 2-subgroups. The [uniform abc register](#uniform-abc) adds 12 on the four-exponential bound in IΣ₁.
 
 The first tables cover the original 1,453 files, including two catalogue guides. The first 1,394 entries are the R43 register. The next 35 include the other series and supplements. The last 24 are the HN-44 handoff and reviews. The [file manifest](public/evidence.json) also covers proofs, programs, data, drafts and calculations in other formats. The first link identifies the material as it survives, the second gives the article where the question is treated, and the third gives the verification record. The [application table](applications.md) gives more detail on the first unit-distance drafts. The links trace the development of a question. A paper can dispose of a proposed step by a counterexample, by using different hypotheses, or by replacing it in the argument. Earlier numerical estimates and proposed extensions retain their status as working material.
 
@@ -1608,3 +1608,22 @@ The 51 entries cover the author records, review material and the earlier sixteen
 | [`Review/30`](../research/cfsg-abelian/Review/30.md) | Part VI.30. Companion results and the indexed output | Mathematical review |
 | [`Review/31-final`](../research/cfsg-abelian/Review/31-final.md) | Closing review of the marked comparison in Chapters 27, 28 and 31 | Closing reading |
 | [`REVIEW`](../research/cfsg-abelian/REVIEW.md) | Part VI. Author review of the assembled proof | Edition record |
+
+## Uniform abc
+
+The [guide to the paper](../research/abc-isigma1/RESEARCH.md) covers `abc-isigma1-v1.0.0`. The [reproduction record](../research/abc-isigma1/CHECKS.md) gives the two earlier TeX manuscripts and the exact numerical checks.
+
+| File | Subject | Provenance |
+| --- | --- | --- |
+| [`CHECKS`](../research/abc-isigma1/CHECKS.md) | Reproducing the checks | Edition record |
+| [`FINDINGS`](../research/abc-isigma1/FINDINGS.md) | Findings on the variable exponent | Edition record |
+| [`notes/01-parameters`](../research/abc-isigma1/notes/01-parameters.md) | The two occurrences of a third | Original mathematical working note |
+| [`notes/02-saving`](../research/abc-isigma1/notes/02-saving.md) | Spending the numerical margin | Original mathematical working note |
+| [`notes/03-elimination`](../research/abc-isigma1/notes/03-elimination.md) | Bounds for the two eliminations at variable length | Original mathematical working note |
+| [`notes/04-prime`](../research/abc-isigma1/notes/04-prime.md) | Selecting one prime when the format varies | Original mathematical working note |
+| [`notes/05-order`](../research/abc-isigma1/notes/05-order.md) | Order of choices and the arithmetic conclusion | Original mathematical working note |
+| [`PROJECT`](../research/abc-isigma1/PROJECT.md) | Rational abc with Σ₁ induction | Edition record |
+| [`README`](../research/abc-isigma1/README.md) | An explicit abc inequality with Σ₁ induction | Edition record |
+| [`RESEARCH`](../research/abc-isigma1/RESEARCH.md) | Research history of the uniform abc argument | Edition record |
+| [`REVIEW`](../research/abc-isigma1/REVIEW.md) | Closing mathematical review | Edition record |
+| [`VERIFICATION`](../research/abc-isigma1/VERIFICATION.md) | Claim and application inventory for abc in IΣ₁ | Edition record |

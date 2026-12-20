@@ -6,9 +6,11 @@
 
 ## Current edition
 
-Cite the paper, theorem and public tag `public-v1.42.0`. The [public evidence](evidence.json) applies to this checkout. The [current comparison](v142-changes.tsv) starts from `public-v1.41.0` at `8d639615314060a002a65a4cfd8031417f69b042`. It adds [Part VI](../../research/cfsg-abelian/EDITION.md), its [history](../../research/cfsg-abelian/history/README.md) and [review material](../../research/cfsg-abelian/REVIEW.md). The [opening table](../../README.md#start-with-the-arithmetic-system) highlights IΣ₁ results when both proofs are available. The PA editions remain in the comparison and article registers.
+Cite the paper, theorem and public tag `public-v1.43.0`. The [public evidence](evidence.json) applies to this checkout. The [current comparison](v143-changes.tsv) starts from `public-v1.42.0` at `c14ceae7bf61d1821e9f8345e06855e878e6fa06`. The new [abc paper](../../releases/abc-isigma1-v1.0.0/abc.pdf) and [research handoff](../../research/abc-isigma1/RESEARCH.md) are also tagged `abc-isigma1-v1.0.0`. The [opening table](../../README.md#start-with-the-arithmetic-system) lists the new uniform result under IΣ₁. The PA papers remain available in the comparison and article registers.
 
-Version 1.42 updates the digest of the [release register](../releases.md) in [the T30 input list](../../research/cfsg-transfer/Work/T30/Inputs.sha256) and the digest of that list in [the work inventory](../../research/cfsg-transfer/Work/SHA256SUMS). The earlier editions and the previous paper texts are unchanged. The T30 input comparison applies to this checkout. Historical readings retain their original scope.
+Version 1.43 updates the digest of the [release register](../releases.md) in [the T30 input list](../../research/cfsg-transfer/Work/T30/Inputs.sha256) and the digest of that list in [the work inventory](../../research/cfsg-transfer/Work/SHA256SUMS). The earlier editions and the previous paper texts are unchanged. The T30 input comparison applies to this checkout. Historical readings retain their original scope.
+
+The [1.42 comparison](v142-changes.tsv) starts from `public-v1.41.0` at `8d639615314060a002a65a4cfd8031417f69b042`. It adds [Part VI](../../research/cfsg-abelian/EDITION.md), its [history](../../research/cfsg-abelian/history/README.md) and [review material](../../research/cfsg-abelian/REVIEW.md). The change to the T30 digests in 1.42 is recorded in that comparison.
 
 The [1.41 comparison](v141-changes.tsv) starts from `6edd00c8bd8b5f804e899241593ad09293353378`, after `public-v1.40.0`. See [the paper comparisons](transfer/articles.tsv) and [the 60 earlier readings](transfer/versions.md). Paper identifiers refer to the mathematical versions described there. The public tag identifies their distributed files.
 

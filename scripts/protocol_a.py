@@ -14,12 +14,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.42.0'
+VERSION = 'public-v1.43.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
     ('TRANSFERS', ['scripts/check_transfer.py']),
     ('ABELIAN', ['research/cfsg-abelian/check.py']),
+    ('ABC', ['research/abc-isigma1/check.py']),
     ('ARCHIVE', ['scripts/check_history.py']),
     ('RECORDS', ['scripts/check_density_history.py']),
     ('ARTICLE', ['scripts/check_density.py']),
@@ -111,6 +112,10 @@ def validate(data):
             'Eleven altered output controls rejected.' in items[1]['output'], 'incomplete transfer checks')
     require('31 chapters, 112 headings, 30 reports and four closing readings.' in items[2]['output'] and
             'Altered output rejected.' in items[2]['output'], 'incomplete Part VI checks')
+    require('21 release files, 22 inputs, 2 drafts, 12 mathematical records.' in items[3]['output'] and
+            'reserve 1/2500.' in items[3]['output'] and
+            'Rejected 9 altered inputs.' in items[3]['output'] and
+            'Rejected a corrupted TeX revision.' in items[3]['output'], 'incomplete abc checks')
     require('20 whole half-lines verified' in items[-3]['output'] and
             '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
     require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')
