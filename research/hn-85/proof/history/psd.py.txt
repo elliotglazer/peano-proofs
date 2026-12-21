@@ -1,0 +1,112 @@
+from global_lp import *
+from scipy.sparse import coo_matrix,csr_matrix,vstack
+from itertools import combinations_with_replacement
+
+def setup(n=84,m=451,K=8,R=4.,order=5):
+    u=np.unique(np.r_[np.linspace(.02,1.414,K),1])
+    d=np.r_[u,np.sqrt(4-u[::-1]**2),2]
+    a=len(d);w=len(u)
+    d=np.r_[d,np.linspace(2.001,R,int(K*(R-2)/2))]
+    l=len(d);i1=np.argmin(abs(d-1))
+    i,j,k=np.array(list(combinations_with_replacement(range(l),3))).T
+    ok=(d[i]+d[j]>=d[k]-1.e-7)&(((i==i1)*1+(j==i1)+(k==i1))<=1)
+    i=i[ok];j=j[ok];k=k[ok]
+    T=len(i);L=l+a+w;N=L+T
+    C=np.r_[np.zeros(l),np.ones(a),2*np.ones(w)]
+    A=np.zeros((l,L))
+    A[:,:l]=np.eye(l)
+    A[:a,l:l+a]=np.eye(a)
+    A[:w,l+a:]=np.eye(w)*.5
+    A[w:2*w,l+a:]=np.eye(w)[::-1]*.5
+    F=(d>2).astype(float)@A
+    U=A[i1]
+    # Encode triangles with two or three unit sides using pair variables
+    P=A*C;P[i1]/=3
+    i=np.r_[i,np.full(a,i1)];j=np.r_[j,np.full(a,i1)];k=np.r_[k,np.arange(a)]
+    tr=np.arange(T+a)
+    E=coo_matrix((np.ones(3*len(i)),(np.r_[i,j,k],np.tile(tr,3))),shape=(l,T+a)).tocsr()
+    def coeff(M):
+        M=csr_matrix(M)
+        x=M[:,T:]@P[:a,:]
+        return csr_matrix((M[:,:T].data,M[:,:T].indices+L,M[:,:T].indptr),shape=(M.shape[0],N))+csr_matrix(np.pad(x,((0,0),(0,T))))
+    def lead(M):
+        return csr_matrix(np.pad(np.atleast_2d(M),((0,0),(0,T))))
+    def vector(Y):
+        return np.pad(Y,(0,T))
+    B=coeff(E)-(n-2)*lead(A)
+    eq=vstack((B,lead(np.ones(L)),lead(U)),format='csr')
+    eqv=np.r_[np.zeros(l),n*(n-1)/2,m]
+    ua=[];ub=[];names=[]
+    def add(v,r,name):
+        if len(v)==L:v=vector(v)
+        ua.append(v)
+        ub.append(r)
+        names.append(name)
+    add(-C, m-2*m*m/n,'degree')
+    ang=np.arccos(np.clip(1-d**2/2,-1,1))
+    for z in range(1,31):
+        add(-np.cos(z*ang)@(A*C),m,('angular',z))
+    for t in np.arange(.2,15,.2):
+        g=j0(t*d)
+        add(-(g@A),n/2,('cov',t))
+        phi=(1-g)/(1-j0(t))
+        for z in (5,6,6.5,7,8,10,12,13,14,15,16,17,18):
+            V=phi@A
+            add(V*C-2*C-z*z/n*V,2*m*(1-z),('lap',t,z))
+    # Symmetric products M_{r,s}=sum_{x} U_{x,r} conjugate U_{x,s}.
+    x=np.r_[i,j,k];y=np.r_[j,k,i];z=np.r_[k,i,j]
+    co=(d[x]**2+d[y]**2-d[z]**2)/(2*d[x]*d[y])
+    if np.max(abs(co))>1.0001:
+        print('arg',np.max(abs(co)))
+    co=np.arccos(np.clip(co,-1,1))
+    mats=[]
+    diag=np.zeros((l*l,L))
+    diag[np.arange(l)*(l+1)]=2*A
+    diag=lead(diag)
+    for h in range(order+1):
+        y0=np.cos(h*co)
+        M=coo_matrix((np.tile(y0,2),(np.r_[x*l+y,y*l+x],np.tile(tr,6))),shape=(l*l,T+a))
+        mats.append(coeff(M)+diag)
+    return locals()
+
+def run(n=84,m=451,K=7,R=4.,order=6,iters=12,lim=4,verbose=True,proj=0,test=False,save=None):
+    o=setup(n,m,K,R,order)
+    d=o['d'];A=o['A'];C=o['C'];F=o['F'];add=o['add'];mats=o['mats']
+    l=len(d);L=len(C);T=o['T'];vector=o['vector']
+    if proj:
+        knots=np.linspace(0,R,proj)
+        B=np.maximum(1-abs(d[:,None]-knots)/(R/(proj-1)),0)
+        U=np.zeros(l);U[o['i1']]=1
+        B=np.c_[B,U]
+    else:B=np.eye(l)
+    if verbose:print('SIZES',l,L,T,B.shape[1],flush=True)
+    cap=n*(n-1)-4*(37*m-155*(n-2))/9
+    obj=vector(C+2*F)
+    start=monotonic();keep=[]
+    for t in range(iters+1):
+        ans=linprog(obj,A_ub=csr_matrix(np.stack(o['ua'])),b_ub=o['ub'],A_eq=o['eq'],b_eq=o['eqv'],method='highs-ds')
+        if not ans.success:print('fail',t,ans.message,flush=True);break
+        v=ans.x
+        info=[]
+        for h,M in enumerate(mats):
+            W=(M@v).reshape(l,l)
+            cent=2*A@v[:L]/n
+            if h==0:W-=n*np.outer(cent,cent)
+            eig,U=np.linalg.eigh(B.T@W@B)
+            info.append(round(float(eig[0]),2))
+            for j in range(min(lim,len(eig))):
+                if eig[j]>-1.e-6:break
+                b=B@U[:,j]
+                q=-(np.outer(b,b).flatten()@M)
+                rhs=0
+                if h==0:
+                    z=cent@b
+                    q[:L]+=4*z*(b@A)
+                    rhs=n*z*z
+                add(q,rhs,('gram',h,b))
+        if verbose or t==iters:
+            print(t,round(ans.fun,2),round(ans.fun-cap,2),'S',round(C@v[:L],1),'elapsed',round(monotonic()-start,2),info,flush=True)
+    return o,ans
+
+if __name__=='__main__':
+    run()

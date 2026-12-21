@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.45.0'
+VERSION = 'public-v1.46.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
@@ -23,6 +23,7 @@ CHECKS = [
     ('ABC', ['research/abc-isigma1/check.py']),
     ('SIX', ['research/hn-bounds/replay.py']),
     ('BSD', ['research/bsd-rank/check.py']),
+    ('H85', ['research/hn-85/replay.py']),
     ('ARCHIVE', ['scripts/check_history.py']),
     ('RECORDS', ['scripts/check_density_history.py']),
     ('ARTICLE', ['scripts/check_density.py']),
@@ -125,6 +126,12 @@ def validate(data):
             'PASS  all listed exact finite checks' in items[5]['output'] and
             'Rejected a repeated row, a reversed determinant sign and an omitted permutation.'
             in items[5]['output'], 'incomplete rank checks')
+    require('Both rational area bounds require 458 unit pairs.' in items[6]['output'] and
+            '307 cases, 228572 assignments and 397028 boxes agreed.' in items[6]['output'] and
+            '35219 triangle boxes and 30870 pair intervals agreed.' in items[6]['output'] and
+            '210 coefficients, 1024 graphs and 193 rational substitutions' in items[6]['output'] and
+            'Rejected a missing case, a duplicated case and a missing far interval.' in items[6]['output'],
+            'incomplete 85-vertex checks')
     require('20 whole half-lines verified' in items[-3]['output'] and
             '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
     require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')

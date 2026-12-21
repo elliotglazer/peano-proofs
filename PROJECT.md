@@ -1,6 +1,6 @@
 # Peano proofs • Project agreement
 
-The [six-colour bounds](research/hn-bounds/PROJECT.md) concern the order of an induced unit-distance graph in the plane. The upper bound is a finite construction. The lower bound applies to all finite point sets.
+The [six-colour bounds](research/hn-85/README.md) concern the order of an induced unit-distance graph in the plane. The upper bound is a finite construction. The lower bound applies to all finite point sets.
 
 The public edition of `elliotglazer/peano-proofs` consists of the [articles and their application records](verification/papers.md), [mathematical working notes](verification/origins.md), [earlier texts](research/history/catalogue.md) and [computational evidence](verification/public/README.md). Its scope is inherited from the identified editions. The [system index](STRENGTH.md) distinguishes PA, restricted induction, second-order arguments, explicit implications and other mathematical results. The [prime-gap project](research/prime-gaps-156/PROJECT.md) is included as a separate series. The [three-exponential abc question](research/abc-three/followup/PROJECT.md) and the [Smith–Toda follow-up](verification/public/smith-toda.md) are research records. See the [coverage limitations](verification/public/gaps.md).
 

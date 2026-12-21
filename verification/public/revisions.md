@@ -6,7 +6,9 @@
 
 ## Current edition
 
-Cite the paper, theorem and public tag `public-v1.45.0`. The [current comparison](v145-changes.tsv) starts from `public-v1.44.0` at `7dd6b6548d0dd711cee3740431a8ae97fb3fb1fb`. See the [rank manuscripts and revisions](../../research/bsd-rank/RESEARCH.md) for `bsd-rank-v1.0.0`.
+Cite the paper, theorem and public tag `public-v1.46.0`. The [current comparison](v146-changes.tsv) starts from `public-v1.45.0` at `5409cb500fb799c4cde7221d4a2931ec33024d25`. The [new lower bound and its companion](../../research/hn-85/README.md) have tag `hn-bounds-v1.1.0`.
+
+The [comparison for 1.45](v145-changes.tsv) starts from `public-v1.44.0` at `7dd6b6548d0dd711cee3740431a8ae97fb3fb1fb`. See the [rank manuscripts and revisions](../../research/bsd-rank/RESEARCH.md) for `bsd-rank-v1.0.0`.
 
 The [comparison for 1.44](v144-changes.tsv) starts from `public-v1.43.0` at `e945f985cb5703a533e0c36dc94038e7cdee061b`. The [two papers on the six-colour problem](../../research/hn-bounds/README.md) share the tag `hn-bounds-v1.0.0`.
 

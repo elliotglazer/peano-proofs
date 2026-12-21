@@ -1,0 +1,118 @@
+from global_lp import *
+from scipy.sparse import coo_matrix
+from collections import defaultdict
+N=84;M=451
+T=np.array([.7,3.8])
+L0=np.array([6.5,16.,0,0,0,0])
+A=np.array([.95,.91])
+B=np.array([.12,.68,.015,.025])
+W=np.r_[A/N,B/np.array([N-1,N/2,N-1,N/2])]
+def phi(r):
+    return (1-j0(T*r))/(1-j0(T))
+def cheb(x):
+    return np.array([2*x*x-1,4*x**3-3*x,8*x**4-8*x*x+1,16*x**5-20*x**3+5*x])
+def hv(r,s):
+    if r<=1.e-9:
+        return np.zeros(6)
+    return W*np.r_[1+phi(r)-phi(s),cheb((1+r*r-s*s)/(2*r))]
+
+def solve(K=12,S=1,h=.5,special=True,dist=6,verbose=True,filename=None):
+    # Independent values on the two sides of 2, plus the exact unit value.
+    D=2*K+1
+    E=D+((dist-2)*K)//2+1
+    one=E if special else K
+    m=E+int(special)
+    nr=12*m+3
+    gamma,beta,eta=nr-3,nr-2,nr-1
+    def v(i,k):return i*6+k
+    def z(i,k):return (i+m)*6+k
+    I=[];J=[];V=[];rhs=[]
+    def row(coeff,r=0):
+        for k,w in coeff:
+            if w:
+                I.append(len(rhs));J.append(k);V.append(-w)
+        rhs.append(-r)
+    def loc(r,region=None):
+        if region=='unit':return [(one,1)]
+        if region=='far' or r>2:
+            u=D+(r-2)*K/2
+        else:u=K*r
+        i=int(u+1.e-10)
+        if abs(u-i)<1.e-9:return [(i,1.)]
+        return [(i,1-u+i),(i+1,u-i)]
+    def edge(r,s,region=None):
+        return [(v(i,k),p*c) for i,p in loc(r,region) for k,c in enumerate(hv(r,s))]
+    def unit(r):return edge(r,1)+edge(1,r,'unit')
+    def pc(r,c,region=None):
+        base=c+(2 if region=='far' else 0)
+        if c:base+=c*(A@(phi(r)-2)-B@cheb(1-r*r/2))
+        terms=[(beta,-1)]
+        if region=='unit':terms.append((eta,-1))
+        if region=='unit':
+            if c:
+                terms.append((gamma,-c))
+                terms.extend((i,2*c*t) for i,t in edge(1.,1.,'unit'))
+        elif c:
+            terms.append((gamma,-2*c))
+            terms.extend((i,2*c*t) for i,t in unit(r))
+        w=W*np.r_[phi(r),np.ones(4)]
+        for i,p in loc(r,region):
+            for k,y in enumerate(w):
+                terms.append((z(i,k),-p*y))
+        return terms,base
+    def pair(r,c,region=None):
+        term,base=pc(r,c,region)
+        if c==2:
+            s=np.sqrt(max(0,4-r*r))
+            extra,cost=pc(s,c,'unit' if region=='complement' else None)
+            term+=extra
+            base+=cost
+        row(term,-base)
+    for i in range(m):
+        for k,start in enumerate(L0):
+            for t in np.arange(-8,8.01,h):
+                row([(z(i,k),1),(v(i,k),-2*(start+t))],start**2-t*t+h*h/4)
+    for j in range(2*S*K+1):
+        r=j/(K*S)
+        for c in (0,1,2):
+            if c==2 and r>1.415:continue
+            pair(r,c)
+    for j in range((dist-2)*S*K+1):
+        pair(2+j/(S*K),0,'far')
+    pair(1,0,'unit')
+    pair(1,1,'unit')
+    pair(np.sqrt(3),2,'complement')
+    grid=[(j/(S*K),None) for j in range(2*S*K+1)]
+    grid+=[(2+j/(S*K),'far') for j in range((dist-2)*S*K+1)]
+    for i,(r,typ) in enumerate(grid):
+        for s,zone in grid[i:]:
+            if s-r>1.0000001:break
+            if r+s<.9999999:continue
+            row(edge(r,s,typ)+edge(s,r,zone)+[(gamma,-1)])
+    bounds=[(-8,8)]*(6*m)+[(0,None)]*(6*m)+[(None,None)]*3
+    for i in range(2):
+        for k in range(2,6):
+            bounds[v(i,k)]=(0,0)
+    C=np.zeros(nr)
+    C[beta]=N*(N-1)/2
+    C[eta]=M
+    C[gamma]=M*(N-2)
+    for i,t in edge(1,0,'unit'):
+        C[i]+=2*M*t
+    R=coo_matrix((V,(I,J)),shape=(len(rhs),nr)).tocsr()
+    if verbose:print(R.shape,R.nnz,flush=True)
+    start=monotonic()
+    p=linprog(-C,A_ub=R,b_ub=np.array(rhs),bounds=bounds,method='highs-ipm')
+    if not p.success:print(p.message);return
+    mass=M*(2*A@(L0[:2]-1)-sum(B))
+    bound=-p.fun+mass
+    cap=N*(N-1)-4*(37*M-155*(N-2))/9
+    print('K S h',K,S,h,'bound',bound,'excess',bound-cap,'values',p.x[-3:],'time',round(monotonic()-start,2),flush=True)
+    y=p.x[:m*6].reshape(m,6)
+    if filename:
+        np.savetxt(filename,np.r_[p.x[-3:],p.x[:m*6]],fmt='%.10f')
+    return y,p.x[-3:],p
+
+if __name__=='__main__':
+    for K in (8,12,16):
+        solve(K,1,.5,filename='scratch/co'+str(K)+'.txt')

@@ -1,0 +1,76 @@
+from psd import *
+import clarabel as cl
+from scipy.sparse import eye, kron, csc_matrix
+
+def psd_run(n=84,m=451,K=8,R=4,order=6,bands=4,base=0,extra=False,verbose=False,full=False,
+            tol=1.e-7,basis=None):
+    st=monotonic()
+    o=setup(n,m,K,R,order)
+    d=o['d'];A=o['A'];C=o['C'];F=o['F'];mats=o['mats']
+    l=len(d);L=len(C);T=o['T'];vector=o['vector'];N=L+T
+    obj=vector(C+2*F)
+    cap=n*(n-1)-4*(37*m-155*(n-2))/9
+    eq=o['eq'];m0=eq.shape[0]
+    am=[eq,-eye(N,format='csr')];bs=[o['eqv'],np.zeros(N)]
+    co=[cl.ZeroConeT(m0),cl.NonnegativeConeT(N)]
+    if extra:
+        which=[i for i,g in enumerate(o['names']) if g[0] in ('angular','lap','cov') and
+            (g[0]=='angular' and g[1]>order or g[0]=='lap' and (abs(g[1]-.8)<.001 or abs(g[1]-3.8)<.001)
+                and g[2] in (6,7,15,16) or g[0]=='cov' and g[1]<10 and abs(g[1]*2-round(g[1]*2))<1.e-4)]
+        am.append(csr_matrix(np.stack(o['ua'])[which]))
+        bs.append(np.array(o['ub'])[which])
+        co.append(cl.NonnegativeConeT(len(which)))
+    info=[]
+    U=(d==1).astype(float)
+    for k,M in enumerate(mats):
+        if basis is not None:B=basis(d,k,U)
+        elif full:B=np.eye(l)
+        elif base==0:
+            knots=np.linspace(0,R,bands+1)
+            B=np.maximum(1-abs(d[:,None]-knots)/(R/bands),0)
+            if k:B=B[:,1:]
+            B=np.c_[B,U]
+        elif base==1:
+            B=np.c_[np.array([d**(k+2*j) for j in range(bands)]).T,U]
+            B=np.linalg.qr(B)[0]
+        elif base==2:
+            B=np.c_[np.array([d**j for j in range(int(k>0),bands)]).T,U]
+            B=np.linalg.qr(B)[0]
+        elif base==3:
+            knots=np.r_[np.linspace(0,2,bands+1),np.linspace(2,R,3)[1:]]
+            B=np.stack([np.interp(d,knots,b) for b in np.eye(len(knots))]).T
+            if k:B=B[:,1:]
+            B=np.c_[B,U]
+        if k==0:B=B[:,1:]
+        q=B.shape[1]
+        W=kron(csr_matrix(B.T),csr_matrix(B.T),format='csr')@M
+        if k==0:
+            g=o['lead'](2*B.T@A)
+            rows=[csr_matrix((1,N)),g]
+            for i in range(q):rows.extend([g[i],W[i*q:(i+1)*q]])
+            W=vstack(rows,format='csr');q+=1
+        ii,jj=np.tril_indices(q)
+        s=np.where(ii==jj,1.,np.sqrt(2))
+        A1=-W[ii*q+jj].multiply(s[:,None])
+        b1=np.zeros(len(ii))
+        if k==0:b1[0]=n
+        co.append(cl.PSDTriangleConeT(q))
+        am.append(A1);bs.append(b1)
+        info.append((B,q,ii,jj,s))
+    P=csc_matrix((N,N))
+    ar=vstack(am,format='csc')
+    b=np.concatenate(bs)
+    settings=cl.DefaultSettings()
+    settings.max_threads=1
+    settings.verbose=verbose
+    settings.tol_gap_rel=tol
+    settings.tol_feas=tol
+    if verbose:print('sizes',ar.shape,ar.nnz,flush=True)
+    solver=cl.DefaultSolver(P,obj,ar,b,co,settings)
+    sol=solver.solve()
+    print(n,m,K,R,order,bands,base,sol.status,round(sol.obj_val,3),round(sol.obj_val-cap,3),round(monotonic()-st,2),flush=True)
+    return locals()
+
+if __name__=='__main__':
+    for k in (4,6,8):
+        psd_run(K=7,R=4,order=k,bands=4)

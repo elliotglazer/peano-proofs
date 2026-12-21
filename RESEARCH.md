@@ -6,7 +6,7 @@ This guide follows the arguments across editions. Earlier dates and version numb
 
 **Rank of elliptic curves.** The [research guide](research/bsd-rank/RESEARCH.md) covers the two rank inequalities, modularity, successive measurements, the basis bound and [changes to the proofs](research/bsd-rank/FINDINGS.md).
 
-**Six colours in the plane.** The [research handoff](research/hn-bounds/RESEARCH.md) includes earlier proofs of the lower bound, the remaining obstacles to smaller constructions and the use of powers of five in the [new upper bound](releases/v1.44.0/double.pdf).
+**Six colours in the plane.** The [new lower bound](research/hn-85/proof/RESEARCH.md) gives 85 vertices and 458 unit pairs. The [construction notes](research/hn-bounds/RESEARCH.md) discuss powers of five, the [upper bound](releases/v1.46.0/double.pdf) and obstacles to smaller constructions. See the [two papers and their review](research/hn-85/README.md).
 
 The [additional working versions](verification/public/working-versions.md) trace 123 earlier file states. In particular, the early revisions cited in the sums and products, Euclidean Ramsey, chromatic Smith, Curtis and polynomial recurrence reviews now have local readings. See the [file-by-file comparison](verification/public/working-versions.tsv).
 

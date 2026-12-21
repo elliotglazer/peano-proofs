@@ -1,6 +1,6 @@
 # Verification inventory
 
-**Six colours in the plane.** [HN-U and HN-L](../research/hn-bounds/VERIFICATION.md) give the application and computation records for the two papers in version 1.44.
+**Six colours in the plane.** [HN85-U and HN85-L](../research/hn-85/README.md) cover the current proof and computation records. The [previous two papers](../research/hn-bounds/VERIFICATION.md) retain their own checks.
 
 **Public edition.** Read the [system index](../STRENGTH.md), [editorial record](public/README.md), [replay instructions](public/replay.md) and [qualification list](public/gaps.md) with this inventory. The [prime-gap argument](../research/prime-gaps-156/CHECKS.md) has a distinct application record. The [Smith–Toda follow-up](public/smith-toda.md) concerns individual steps. The [three-level abc question](three-handoff.md) remains open.
 

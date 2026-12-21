@@ -2,7 +2,7 @@
 
 [Research guide](../RESEARCH.md) · [Articles and statements](papers.md) · [Archived arguments](../research/history/catalogue.md) · [Calculations](computations.md)
 
-The register covers **4,720 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
+The register covers **4,729 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
 
 The [Part VI register](#part-vi) adds 51 documents on abelian Sylow 2-subgroups. The [uniform abc register](#uniform-abc) adds 12 on the four-exponential bound in IΣ₁.
 
@@ -1632,6 +1632,15 @@ The [guide to the paper](../research/abc-isigma1/RESEARCH.md) covers `abc-isigma
 
 | Working paper or record | Main papers | Verification |
 | --- | --- | --- |
+| [HN85 · proof/CHECKS](../research/hn-85/proof/CHECKS.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
+| [HN85 · proof/history/H84-NOTES](../research/hn-85/proof/history/H84-NOTES.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
+| [HN85 · proof/history/H85-NOTES](../research/hn-85/proof/history/H85-NOTES.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
+| [HN85 · proof/history/PINS](../research/hn-85/proof/history/PINS.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
+| [HN85 · proof/INVENTORY](../research/hn-85/proof/INVENTORY.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
+| [HN85 · proof/NOTES](../research/hn-85/proof/NOTES.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
+| [HN85 · proof/PROJECT](../research/hn-85/proof/PROJECT.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
+| [HN85 · proof/RESEARCH](../research/hn-85/proof/RESEARCH.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
+| [HN85 · README](../research/hn-85/README.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
 | [directions · hn-hyperbola · INVENTORY](../research/hn-bounds/directions/hn-hyperbola/INVENTORY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
 | [directions · hn-hyperbola · NOTES](../research/hn-bounds/directions/hn-hyperbola/NOTES.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
 | [directions · hn-hyperbola · PROJECT](../research/hn-bounds/directions/hn-hyperbola/PROJECT.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |

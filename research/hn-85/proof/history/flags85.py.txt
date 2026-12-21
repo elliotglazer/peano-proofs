@@ -1,0 +1,235 @@
+from global_lp import *
+from scipy.special import jv
+from scipy.sparse import coo_matrix, csr_matrix, vstack, hstack
+
+def solve(n=83,m=451,K=20,far=8,tf=(.7,1.,1.2,3.6,3.8,5.2),iters=8,flag=True,harmonic=True,degree=True,verbose=True,
+          bands=None,Cmax=260,fmin=0,reg=False,grid=False,light=False,odd=True,pars=(.7,1.7,2.7,3.8,5.2),H=6):
+    D=2*m/n
+    u=np.linspace(0,1.414,K)
+    u[0]=.00001
+    u=np.unique(np.r_[u,1.])
+    d=np.r_[u,np.sqrt(4-u[::-1]**2),2]
+    a=len(d)
+    w=len(u)
+    d=np.r_[d,np.linspace(2.001,far,int(K*(far-2)/3))]
+    r=len(d)
+    i1=np.argmin(abs(d-1))
+    ii,jj=np.triu_indices(r)
+    okay=(abs(d[ii]-d[jj])<=1.00001)&(d[ii]+d[jj]>=.999999)&(ii!=i1)&(jj!=i1)
+    ii=ii[okay];jj=jj[okay]
+    flags=len(ii)
+    L=r+a+w
+    R=L+flags
+    C=np.r_[np.zeros(r),np.ones(a),2*np.ones(w)]
+    A=np.zeros((r,L))
+    A[:,:r]=np.eye(r)
+    A[:a,r:r+a]=np.eye(a)
+    A[:w,r+a:]=np.eye(w)*.5
+    A[w:2*w,r+a:]=np.eye(w)[::-1]*.5
+    N=n*(n-1)/2
+    F=(d>2).astype(float)@A
+    U=A[i1]
+    M1=A*C*2
+    M=np.zeros((r,R))
+    M[:,:L]=M1
+    M[i1,:L]=M1.sum(axis=0)
+    for t,(i,j) in enumerate(zip(ii,jj)):
+        M[i,L+t]+=1
+        M[j,L+t]+=1
+    ell=np.cos(np.arange(1,16)[:,None]*np.arccos(np.clip(1-d*d/2,-1,1)))@(A*C)
+    eq=np.zeros((3,R));eq[0,:L]=1;eq[1,:L]=U;eq[2]=M.sum(axis=0)
+    beq=[N,m,2*m*(n-2)]
+    if verbose:print('shape',m,n,K,L,R,flush=True)
+    rows=[]
+    names=[]
+    def add(x,b,name):
+        rows.append((np.pad(x,(0,R-len(x))),b))
+        names.append(name)
+    add(-C,-D*(D-1)*n/2,'degs')
+    add(F,Cmax,'fmax')
+    add(-F,-fmin,'fmin')
+    if bands:
+        for point in bands:
+            near=(d>=point).astype(float)
+            for k in range(12,20):
+                coeff=max( (t-k)/(t-D)**2/(t+1) for t in range(k+1,42) )*Cmax
+                z=near@M
+                z[:L]-=2*k*(near@A)+2*coeff*C
+                add(z,-coeff*D*(D-1)*n,('remote',point,k))
+            if reg:
+                z=near@M
+                z[:L]-=23*(near@A)
+                add(z,0,('regular',point))
+    M1x=M.copy()
+    for k,obj in enumerate(ell):
+        add(-obj,m,('ang',k+1))
+    def mapped(fun):
+        T=np.zeros((r,R))
+        T[:,:L]=M1*fun(d,1)[:,None]
+        T[i1,:L]=fun(1,d)@M1
+        for t,(i,j) in enumerate(zip(ii,jj)):
+            T[i,L+t]+=fun(d[i],d[j])
+            T[j,L+t]+=fun(d[j],d[i])
+        return csr_matrix(T)
+    def mapping(f):
+        x=np.pad((f(d,1)@M1)+f(1,d)@M1,(0,flags))
+        x[L:]=f(d[ii],d[jj])+f(d[jj],d[ii])
+        return x
+    E=np.zeros(r);E[i1]=2*m
+    P=csr_matrix(A)
+    cuts=[]
+    for t in tf:
+        g=j0(t*d)
+        add(-(g@A),n/2,('cov',t))
+        phi=(1-g)/(1-j0(t))
+        V=phi@A
+        for l in ([6.5,7.,7.5,8.] if t<2 else [15,16,17]):
+            q=(V*C-2*C-l*l/n*V)
+            add(q,2*m*(1-l),('lap',t,l))
+        if flag and t<4:
+            W=M.copy()
+            W[:,:L]=M1*phi[:,None]
+            W[i1,:L]=(2-phi)@M1
+            W[ii,L+np.arange(flags)]=1+phi[ii]-phi[jj]
+            W[jj,L+np.arange(flags)]=1+phi[jj]-phi[ii]
+            W[ii[ii==jj],L+np.arange(flags)[ii==jj]]*=2
+            cuts.append(('lap',t,csr_matrix(W),phi,2*E))
+            if bands:
+                for point in bands:
+                    for l in (6.5,7.5):
+                        for c in (1.,3.,5.):
+                            y=-(d>=point).astype(float)*c
+                            row=y@W
+                            row[:L]+=n*((phi@A)*C-2*C)-((phi*(y+l)**2)@A)
+                            add(row,2*m*n*(1-l)-y@(2*E),('projection',t,l,c,point))
+    if harmonic:
+        for k in range(1,7):
+            W=mapped(lambda x,y:np.cos(k*np.arccos(np.clip((x*x+1-y*y)/(2*x),-1,1))))
+            cuts.append(('ang',k,W,np.ones(r),E))
+    if degree:
+        cuts.append(('dg',0,csr_matrix(M),np.ones(r),E))
+        for k in (5,42):
+            idx=(k<10)
+            for i in range(r):
+                if k in (5,42):
+                    h=np.zeros(R);h[:L]=2*k*A[i]
+                    if k==5:add(h-M[i],E[i],('deg_min',i))
+                    else:add(M[i]-h,-E[i],('deg_max',i))
+    obj=np.zeros(R);obj[:L]=C+2*F
+    if grid:
+        regular=R
+        active=[t for t in cuts if t[0]=='dg' or t[0]=='ang' and t[1] in (1,2,3,4,5)
+                or t[0]=='lap' and t[1] in (.7,1.,3.6,3.8)]
+        if light:active=[t for t in active if t[0]=='ang' and t[1] in (2,3,4,5) or t[0]=='lap' and t[1] in (.7,3.8)]
+        R+=len(active)*r
+        eq=np.pad(eq,((0,0),(0,len(active)*r)))
+        obj=np.pad(obj,(0,len(active)*r))
+        rows=[(np.pad(x,(0,len(active)*r)),b) for x,b in rows]
+        for z,(kind,k,W,alpha,Ea) in enumerate(active):
+            pos=regular+z*r
+            v=np.zeros(R);v[pos:pos+r]=1
+            if kind=='lap':
+                l=6.5 if k==.7 else 7.5 if k==1. else 16
+                v[:L]+=n*((alpha@A)*C-2*C)-l*l*(alpha@A)
+                add(v,2*m*n*(1-l),('LP',k))
+                radii=(-8,-6,-4,-3,-2,-1,-.5,.5,1,2,3,4,6,8)
+            elif kind=='ang':
+                factor=n/2 if odd and k%2 else n-1
+                v[:L]-=factor*ell[k-1]
+                add(v,factor*m,('ANG',k))
+                radii=(-10,-6,-3,-1.5,-.5,.5,1.5,3,6,10)
+            else:
+                v[:L]-=2*(n-1)*C
+                add(v,2*(n-1)*m,('DG',))
+                radii=(5,7,8,9,10,11,12,13,14,15,17,20,24,28)
+            for i,g in enumerate(W.toarray()):
+                for t in radii:
+                    q=np.zeros(R)
+                    q[pos+i]=-1
+                    q[:regular]=t*g
+                    q[:L]-=t*t*alpha[i]*A[i]
+                    rhs=-t*Ea[i]
+                    if kind=='lap': q[:L]-=2*l*t*alpha[i]*A[i]
+                    elif kind=='dg':
+                        q*=2;q[pos+i]=-1;rhs*=2
+                    add(q,rhs,(kind,k,i,t))
+        cuts=[]
+    cap=n*(n-1)-4*(37*m-155*(n-2))/9
+    def transform(t,vec):
+        kind,k,W,alpha,Ea=t
+        px=vec[:L]
+        a=A@px
+        if kind=='lap':
+            l=m*n/(a@alpha)
+            actual=(W@vec+Ea)-2*l*alpha*a
+            y=actual/(2*alpha*a+1.e-10)
+            y=np.clip(y,-8,8)
+            q=y@W
+            q[:L]+=n*((alpha@A)*C-2*C)-((alpha*(y+l)**2)@A)
+            return q, 2*m*n*(1-l)-y@Ea,(kind,k,l,y)
+        if kind=='ang':
+            y=(W@vec+Ea)/(2*a+1.e-10)
+            y=np.clip(y,-20,20)
+            q=y@W
+            factor=n/2 if odd and k%2 else n-1
+            q[:L]-=factor*ell[k-1]+y**2@A
+            return q,factor*m-y@Ea,(kind,k,y)
+        if kind=='dg':
+            y=(W@vec+Ea)/(2*a+1.e-10)
+            y=np.where(a>1.e-6,np.clip(y,0,20),D)
+            q=2*y@W
+            q[:L]-=2*((n-1)*C+y**2@A)
+            return q,2*(n-1)*m-2*y@Ea,(kind,k,y)
+
+    waves=[]
+    if pars:
+        for t in pars:
+            C0=2*j0(t*d)@A
+            Y=[]
+            for k in range(H+1):
+                if k==0:W=csr_matrix(M)
+                else:W=mapped(lambda x,y:np.cos(k*np.arccos(np.clip((x*x+1-y*y)/(2*x),-1,1))))
+                line=jv(k,t*d)@W
+                Y.append(np.pad(line,(0,R-len(line))))
+            Y=np.stack(Y)
+            z0=2*m*jv(np.arange(H+1),t)
+            z0[0]+=2*m
+            waves.append((t,C0,Y,z0))
+    def wave_cut(data,vec):
+        t,C0,Y,z0=data
+        x=vec[:L]
+        mu=n+C0@x
+        v=Y@vec+z0
+        var=2*m+2*C@x-n*D*D
+        d0=np.clip((v[0]-mu*D)/max(1.e-5,var),-20,20)
+        b=mu/n-d0*D
+        norm=2*m+2*ell[:H]@x
+        a=np.clip(v[1:]/np.maximum(norm,1.e-5),-20,20)
+        row=2*d0*Y[0]+4*a@Y[1:]
+        row[:L]+=(2*b-n)*C0-2*d0*d0*C-4*(a*a)@ell[:H]
+        v0=2*d0*z0[0]+4*a@z0[1:]+(2*b-n)*n-n*b*b-4*m*d0*b-2*m*d0*d0-4*m*a@a
+        return row,-v0,('wave',t,d0,b,a)
+
+    start=monotonic()
+    for it in range(iters+1):
+        B=np.stack([x for x,v in rows])
+        b=np.array([v for x,v in rows])
+        ans=linprog(obj,A_ub=csr_matrix(B),b_ub=b,A_eq=csr_matrix(eq),b_eq=beq,method='highs-ipm')
+        if not ans.success:print(it,ans.message);return
+        px=ans.x[:L]
+        if verbose or it==iters:
+            print(it,round(ans.fun,3),round(ans.fun-cap,3),round(C@px,3),round(F@px,3),round(monotonic()-start,2),flush=True)
+        if it==iters:break
+        for t in waves:
+            row,bval,name=wave_cut(t,ans.x)
+            if row@ans.x>bval+1.e-7:add(row,bval,name)
+        for t in cuts:
+            row,bval,name=transform(t,ans.x)
+            if row@ans.x>bval+1.e-7:
+                add(row,bval,name)
+    if verbose:
+        print('points',[(round(float(d[i]),3),round(float(z),1)) for i,z in enumerate(A@px) if z>1.e-4])
+    return (d,C,A,M,ans,names)
+
+if __name__=='__main__':
+    solve()
