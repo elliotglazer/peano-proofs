@@ -2,7 +2,7 @@
 
 [Research guide](../RESEARCH.md) · [Articles and statements](papers.md) · [Archived arguments](../research/history/catalogue.md) · [Calculations](computations.md)
 
-The register covers **4,729 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
+The register covers **4,749 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
 
 The [Part VI register](#part-vi) adds 51 documents on abelian Sylow 2-subgroups. The [uniform abc register](#uniform-abc) adds 12 on the four-exponential bound in IΣ₁.
 
@@ -1632,6 +1632,26 @@ The [guide to the paper](../research/abc-isigma1/RESEARCH.md) covers `abc-isigma
 
 | Working paper or record | Main papers | Verification |
 | --- | --- | --- |
+| [HN459 · CHECKS](../research/hn-459/CHECKS.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/continuation/NOTES](../research/hn-459/lower/continuation/NOTES.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/continuation/PROJECT](../research/hn-459/lower/continuation/PROJECT.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/eighty-six/INVENTORY](../research/hn-459/lower/eighty-six/INVENTORY.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/eighty-six/NOTES](../research/hn-459/lower/eighty-six/NOTES.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/eighty-six/PROJECT](../research/hn-459/lower/eighty-six/PROJECT.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/eighty-six/RESEARCH](../research/hn-459/lower/eighty-six/RESEARCH.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/INVENTORY](../research/hn-459/lower/INVENTORY.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/moment/INVENTORY](../research/hn-459/lower/moment/INVENTORY.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/moment/NOTES](../research/hn-459/lower/moment/NOTES.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/moment/PROJECT](../research/hn-459/lower/moment/PROJECT.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/moment/RESEARCH](../research/hn-459/lower/moment/RESEARCH.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/NOTES](../research/hn-459/lower/NOTES.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/PROJECT](../research/hn-459/lower/PROJECT.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · lower/RESEARCH](../research/hn-459/lower/RESEARCH.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · PROJECT](../research/hn-459/PROJECT.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · README](../research/hn-459/README.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · RESEARCH](../research/hn-459/RESEARCH.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · single/review42/REVIEW](../research/hn-459/single/review42/REVIEW.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
+| [HN459 · single/review46/REVIEW](../research/hn-459/single/review46/REVIEW.md) | [Lower bound](../releases/v1.47.0/lower.pdf) · [Construction](../releases/v1.47.0/double.pdf) | [Records](../research/hn-459/README.md) |
 | [HN85 · proof/CHECKS](../research/hn-85/proof/CHECKS.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
 | [HN85 · proof/history/H84-NOTES](../research/hn-85/proof/history/H84-NOTES.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |
 | [HN85 · proof/history/H85-NOTES](../research/hn-85/proof/history/H85-NOTES.md) | [Lower bound](../releases/v1.46.0/lower.pdf) · [Construction](../releases/v1.46.0/double.pdf) | [Records](../research/hn-85/README.md) |

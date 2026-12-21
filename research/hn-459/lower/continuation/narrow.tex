@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A necessary configuration for six colours on eighty-five planar points}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+If a planar set of 85 points requires six or more colours at distance one,
+it determines between 459 and 464 unit pairs. For more than $40\%$
+of the placements of the four-colour hexagonal pattern of \cite{L},
+there are precisely five monochromatic unit pairs, all within cells.
+In particular, to prove a lower bound of 86 by excluding configurations
+it would suffice to consider this one type of exception.
+\end{abstract}
+
+\begin{theorem}
+Let $P$ consist of 85 points of the real plane, with
+$\chi(G(P))\ge6$, where $G(P)$ joins every pair at distance one.
+Then its number $m$ of unordered unit pairs satisfies
+\[
+                    459\le m\le 464.
+\]
+Use the regular hexagonal pattern of width $w=143/145$ in
+\cite[\S3]{L}. Apply a uniform random rotation to $P$ and an independent
+uniform translation modulo the colour periods. With probability
+greater than $0.4088$ there are exactly five monochromatic unit pairs,
+each of them within one cell.
+\end{theorem}
+\begin{proof}
+By \cite[Theorem~1]{L} we have $m\ge459$ and every proper
+subset of $P$ admits five colours. In particular every degree is at
+least five. Write $S$ for the number of paths of length two with
+unordered endpoints, and $F$ for the number of unordered pairs
+at distance greater than two. The circle construction and the
+linear crossing inequality of \cite[\S7]{L} give
+\begin{equation}\label{cross}
+        \frac{7140-S-2F}4\ge \frac{37m-155\cdot83}9.
+\end{equation}
+The left hand side is at least $4118/9$, so $S+2F\le7140-4\cdot4118/9$.
+The weaker conference inequality there would give the same argument
+with $4118/9$ replaced by $(73\cdot459-305\cdot83)/18$.
+If the diameter were greater than six, the neighbourhood argument
+of the same section would give $F\ge 6(85-6)$. Also
+$S\ge20m-55\cdot85$, since $\binom d2\ge10d-55$ for integer $d$.
+These imply $S+2F\ge5453$, a contradiction with either upper bound.
+
+We now apply the \emph{certificate} of \cite[\S\S5--6]{L} at
+$N=n=85$. The stated proposition there has range $83\le n\le84$.
+We give the change needed in the proof.
+Put $R_j=A_j/84$, $U_k=B_k/D_k$, using the original weights and
+denominators of \cite[\S5]{L}. For the new application set
+\[
+ D'_k=\begin{cases}84&k\text{ even},\\85/2&k\text{ odd},\end{cases}
+ \quad \tau=\frac{9893}{10000},\qquad
+ (u_1,u_2)=\frac1{10000}(64690,159215).
+\]
+Replace the parameters of the two quadratic inequalities by
+\begin{align*}
+ A'_j&=85\tau R_j,& a'_j&=a_j/\tau,&\lambda'_j&=u_j/\tau,\\
+ B'_k&=D'_k\tau U_k,& b'_k&=b_k/\tau .
+\end{align*}
+The kernels $H$ and $K$ are unchanged. The pair potential becomes
+\begin{align*}
+ P'_c(r)&=c+2{\bf1}_{r>2}
+ +\sum_j R_j\left[85\tau c(\phi_j(r)-2)
+              - \frac{(u_j+a_j(r))^2}{\tau}\phi_j(r)\right]\\
+ &\quad -\sum_k U_k\left[D'_k\tau c T_k(1-r^2/2)
+                                  +\frac{b_k(r)^2}{\tau}\right].
+\end{align*}
+Retain $\gamma=1197/10^5$ and put $\eta=-346/10000$,
+$\beta=-1757/500$. Define
+\[
+ W'_c(r)=P'_c(r)+c(2-{\bf1}_{r=1})(K(r,1)-\gamma)-\eta{\bf1}_{r=1}.
+\]
+As before a zero coefficient of $K$ omits that term.
+For $c=0$ on $[0,6]$ and $c=1$ on $[0,2]$ we have $W'_c(r)\ge\beta$.
+For $0\le r\le2$ we have
+\[
+                   W'_2(r)+W'_2(\sqrt{4-r^2})\ge2\beta.
+\]
+
+Here are the details of the finite check of these assertions.
+Use the enclosures of \cite[\S6]{L}, with the same grid of
+step $2^{-20}$ for $r$, rational bounds with denominator $10^9$
+for the two radial functions, and special rows at distance one.
+For a radial term use the lower bound on $\phi_j$ in its first
+summand and the upper bound in the second. Bound the two squared
+expressions above by the larger value at the endpoints of the
+coefficient interval. Use the upper bound on the Chebyshev polynomial
+in the negative term. The enclosures for $K$ do not change.
+For complementary diagonals use the shorter diagonal as variable,
+starting on
+$[0,2^{-20}(1+\lfloor 2^{20}\sqrt2\rfloor)]$.
+This suffices by symmetry and avoids a singular derivative of the
+reflection map at two. Enclose the other diagonal by outward rounding.
+The special pair $(1,\sqrt3)$ is checked separately.
+The program \texttt{cert.py}, using \texttt{dual85.py} of \cite{V},
+gives the following counts of closed terminal intervals, with the
+ordinary rows continued from the indicated side.
+\[
+\begin{array}{lrr}
+\text{range and test}&\text{intervals}&\text{maximum depth}\\
+{[0,2]},\ c=0&483&14\\
+{[0,2]},\ c=1&10524&15\\
+\text{shorter diagonal},\ c=2&17334&16\\
+{[2,6]},\ c=0,\ \text{right extension}&1062&15
+\end{array}
+\]
+Every interval was accepted. The exact program for the unchanged
+triangle inequality gives 26184 terminal polygons as before.
+
+The summation of \cite[\S5]{L} now gives
+\begin{align*}
+ S+2F&\ge3570\beta+mD,\\
+ D&=\eta+2H(1,0)+83\gamma+
+   170\sum_j R_j(u_j-\tau)-\tau\sum_k D'_k U_k\\
+     &
+      =\frac{3804238486867}{99600000000}.
+\end{align*}
+At $m=465$ the right hand side is
+$34632725892877/6640000000>46900/9$,
+whereas \eqref{cross} gives $S+2F\le46900/9$.
+The lower estimate is increasing and the upper estimate decreasing.
+Thus $m\le464$. This step uses the journal crossing inequality.
+The conference bound alone would give $m\le465$.
+
+For the assertion about a random placement, write $A,B$ for the
+numbers of monochromatic unit pairs in one cell and between two
+cells, respectively. The weighted inequality of \cite[\S3]{L}
+gives $A+\tfrac32 B\ge5$. The integer $A+2B$ is therefore
+at least five and equals five exactly when $(A,B)=(5,0)$.
+Put $s=24/145$, $t=2\arctan(1/12)$, $\rho=\sqrt3$.
+In the notation of \cite[\S4]{L}, the contribution of the first
+angular interval before multiplication by $3/2$ is
+\[
+ I_B=\int_0^t(\cos\theta-w)(\cos\theta-\rho\sin\theta)\,d\theta
+       =\frac12(t-ws-\rho(1-w)^2).
+\]
+Thus a unit pair's contribution to $\mathbb E(A+2B)$ is at most
+$4(I+I_B/2)/(\pi w^2)$, where
+\[
+ I=\tfrac74ws+(\tfrac14-2w^2)t+
+ (2w^2+\tfrac12)\tfrac{\pi}6-\rho(\tfrac54w^2-\tfrac32w+1).
+\]
+The resulting upper bound is strictly less than $241/20000$.
+For example use the alternating arctangent expansions with four and
+five terms for $t$, ten and eleven for each arctangent of Machin's
+formula for $\pi$, and $\rho>17320508/10^7$.
+Use the lower bound on $t$ in $I$ and the upper bound in $I_B$.
+The other signs are explicit. The rational comparison is included
+in \texttt{cert.py}. Consequently
+\[
+ \Pr((A,B)=(5,0))\ \ge\ 6-\mathbb E(A+2B)
+ >6-464\cdot\frac{241}{20000}=\frac{511}{1250}.
+\]
+\end{proof}
+
+The last averaging argument also gives the following reduction.
+Suppose that in every non-five-colourable finite set, the pattern
+$(A,B)=(5,0)$ is impossible away from cell boundaries.
+Then $A+2B\ge6$ almost surely and hence
+$m>120000/241>497$ for any such set. This would exclude order
+85 by the theorem. The required exclusion of five pairs remains open.
+
+\section*{Restrictions on the five pairs}
+Let $x,y$ be a unit pair in a single cell. The angle subtended by
+$x,y$ at the centre is strictly greater than $120^\circ$. Indeed,
+the centre is not an endpoint since the cell has radius $w/\sqrt3<1$.
+At an angle of at most $120^\circ$ the squared distance is at most
+$3(w/\sqrt3)^2=w^2<1$, by the cosine rule.
+Furthermore no bad edge belongs to a triangle on endpoints of
+bad edges, by \cite[\S3]{L}. In particular, a nonbipartite graph
+of the five bad edges would have to be a single cycle of length
+five in one cell.
+
+Suppose the graph of the five bad edges is bipartite.
+Form a Boolean variable for each connected component with an edge.
+Its two values select the two parts of the bipartition in turn.
+For each unit edge between two components forbid selecting both
+parts containing its ends. Any satisfying assignment gives an
+independent set meeting every bad edge. Indeed, edges within a
+component are monochromatic since the entire component is in one
+cell. Giving colour five to the selected vertices would yield a
+proper colouring. Thus in the bipartite case the indicated Boolean formula must be
+unsatisfiable. The statement is a necessary condition only.
+
+\begin{thebibliography}{9}
+\bibitem{L}
+\emph{Five-colourings of planar point sets with few unit distances},
+companion manuscript, version with 459 unit pairs.
+\bibitem{V}
+\emph{Five-colourings of planar point sets with few unit distances},
+Peano Proofs version 1.46.0,
+\href{https://github.com/elliotglazer/peano-proofs/tree/public-v1.46.0/research/hn-85/proof}{source and verification programs}.
+\end{thebibliography}
+\end{document}

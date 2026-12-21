@@ -6,7 +6,7 @@ This repository studies which finite mathematical statements have **one proof in
 
 [Current papers](verification/papers.md#articles) · [Research guide](RESEARCH.md) · [Main results](verification/guide.md) · [Scope](PROJECT.md) · [Verification](verification/README.md) · [Releases](verification/releases.md) · [Computations](verification/computations.md)
 
-The [public collection](verification/public/README.md) has **134 current papers**, including [PG156](#prime-gaps), and [seven earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
+The [public collection](verification/public/README.md) has **134 current papers**, including [PG156](#prime-gaps), and [nine earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
 
 <a id="cfsg-series"></a>
 
@@ -26,7 +26,7 @@ The [number theory and topology papers](verification/public/transfer/README.md#n
 
 ## Exponential bounds for unit-distance graphs
 
-In the [new paper](releases/v1.46.0/double.pdf), Corollary 18 gives a finite rational graph of chromatic number greater than $2^{d-9}$ on fewer than $2^{2^{7d^2}}$ vertices for $d\ge16$. [Theorem 25](releases/v1.46.0/double.pdf#page=33) treats twenty specific lower bounds. See the [construction and its development](#hadwigernelson), [proof record](verification/exponential.md) and [model reviews](research/hn-exponential/review/README.md).
+In the [new paper](releases/v1.47.0/double.pdf), Corollary 18 gives a finite rational graph of chromatic number greater than $2^{d-9}$ on fewer than $2^{2^{7d^2}}$ vertices for $d\ge16$. [Theorem 25](releases/v1.47.0/double.pdf#page=39) treats twenty specific lower bounds. See the [construction and its development](#hadwigernelson), [proof record](verification/exponential.md) and [model reviews](research/hn-exponential/review/README.md).
 
 ## Polynomial density Hales–Jewett
 
@@ -77,7 +77,7 @@ For which dimensions does every complex passing the finite sphere tests admit bi
 
 | Question | Papers and scope | Record |
 | --- | --- | --- |
-| How many vertices are needed for six colours in the plane? | [At least 85](releases/v1.46.0/lower.pdf), with at least 458 unit pairs on the point set. The [upper bound](releases/v1.46.0/double.pdf#page=2) is strictly less than $2^{2^{2^{63}}}$. |
+| How many vertices are needed for six colours in the plane? | [At least 85](releases/v1.47.0/lower.pdf), with at least 459 unit pairs on the point set. The [upper bound](releases/v1.47.0/double.pdf#page=2) is strictly less than $2^{2^{2^{42}}}$. |
 | What is the current abc bound? | For $N\ge2$ let $K(N)$ be obtained from $168N+590$ by applying $x\mapsto2^x$ four times. The [IΣ₁ proof](releases/abc-isigma1-v1.0.0/abc.pdf) gives $c^{100N-99}\le\operatorname{rad}(abc)^{100N}$ for $c>K(N)$. The exponent $N/(N-1)$ already holds above $K(N-\lfloor N/100\rfloor)$. | [Proof and scope](research/abc-isigma1/VERIFICATION.md) · [Earlier PA argument](verification/four-level.md) |
 | How small can a nonzero polynomial in $\pi$ and odd zeta values be? | [A PA bound](releases/v1.28.0/oddzeta.pdf), [dependence on coefficient length](releases/v1.28.0/coefficients.pdf) and [a fixed-height tower](releases/v1.28.0/tower.pdf) give explicit uniform inequalities for nonzero integer polynomials. | [Exact parameters and reciprocal bounds](verification/odd-values.md) |
 | Which argument repairs the PA Schanuel proof? | The [revised article](releases/v1.28.0/schanuel.pdf) and [Maxwell supplement](releases/v1.28.0/maxwell-pa.pdf) supply the passage from localized states to a minimizer in the completed space. Use both in place of the unamended argument in the earlier §9. | [Correction and consumers](verification/maxwell.md) |
@@ -150,27 +150,27 @@ The [model spectrum article](releases/v1.22.0/spectra.pdf) proves effective pres
 
 ## Hadwiger–Nelson
 
-Benjamin Przybocki’s *A finite construction of a six-chromatic unit-distance graph* (unpublished manuscript, 2026, Theorem 1) gives a finite algebraic construction in the plane with fewer than $T_{48}$ vertices. Here $T_1=2$ and $T_{j+1}=2^{T_j}$. Our transfer papers adapt his finite translation and rotation averages. The planar papers develop his geometric argument at simultaneous scales. The [revised construction](releases/v1.46.0/double.pdf) gives an order bound below $2^{2^{2^{63}}}$. It uses two valuations above five to control the number of distinct square roots. The [lower bound](releases/v1.46.0/lower.pdf) combines a recolouring argument with an estimate on triples of points. See the [proofs, checks and notes](research/hn-85/README.md).
+Benjamin Przybocki’s *A finite construction of a six-chromatic unit-distance graph* (unpublished manuscript, 2026, Theorem 1) gives a finite algebraic construction in the plane with fewer than $T_{48}$ vertices. Here $T_1=2$ and $T_{j+1}=2^{T_j}$. Our transfer papers adapt his finite translation and rotation averages. The planar papers develop his geometric argument at simultaneous scales. The [revised construction](releases/v1.47.0/double.pdf) gives an order bound below $2^{2^{2^{42}}}$. It uses two valuations above five to control the number of distinct square roots. The [lower bound](releases/v1.47.0/lower.pdf) combines a recolouring argument with an estimate on triples of points. See the [proofs, checks and notes](research/hn-459/README.md).
 
 ### Six colours in the plane
 
-[The order of six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](releases/v1.46.0/double.pdf) · [TeX](releases/v1.46.0/double.tex) · [Lower bound](releases/v1.46.0/lower.pdf) · [Proof record](research/hn-85/README.md) · [Planar generator](scripts/hn_six.py)
+[The order of six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](releases/v1.47.0/double.pdf) · [TeX](releases/v1.47.0/double.tex) · [Lower bound](releases/v1.47.0/lower.pdf) · [Proof record](research/hn-459/README.md) · [Planar generator](research/hn-459/generate.py)
 
-**The smallest order of a six-chromatic unit-distance graph in the plane is at least 85 and less than $2^{2^{2^{63}}}$.** The construction uses the [five-colour integral bound](releases/v1.16.0/bands.pdf) and a nested list of rational rotations. The [companion paper](releases/v1.46.0/lower.pdf) also proves that the vertices determine at least 458 unit pairs.
+**The smallest order of a six-chromatic unit-distance graph in the plane is at least 85 and less than $2^{2^{2^{42}}}$.** The construction uses the [five-colour integral bound](releases/v1.16.0/bands.pdf) and a nested list of rational rotations. The [companion paper](releases/v1.47.0/lower.pdf) also proves that the vertices determine at least 459 unit pairs. If there are exactly 85 vertices, [Theorem 11](releases/v1.47.0/lower.pdf#page=19) bounds the number of unit pairs by 464.
 
-For $1\le k\le5$ suppose periodic grid colourings with $k$ labels have agreement at least $2^{-e}$ at a random unit step. Put $m=\max(2^{19},3e+1184)$ and $J=2^{62}+2^{43}\lceil\log_2 m\rceil$. Theorem 1 gives fewer than $2^{2^{J+1400m+4}}$ vertices in a common multiquadratic field of degree at most $2^J$. For larger palettes [the previous construction](releases/v1.40.0/double.pdf) supplies the corresponding row in Corollary 17.
+For $1\le k\le5$ suppose periodic grid colourings with $k$ labels have agreement at least $2^{-e}$ at a random unit step. Put $m=\max(2^{21},3e+1184)$, $h=\lceil\log_2 m\rceil$ and $J=127\cdot2^{35}+2^{33}(h-21)$. Theorem 1 gives fewer than $2^{2^{J+1400m+4}}$ vertices in a common multiquadratic field of degree at most $2^J$. For larger palettes [the previous construction](releases/v1.40.0/double.pdf) supplies the corresponding row in Corollary 17.
 
-Corollary 15 gives a Cartesian square of sums of square roots containing the witness. The following command emits 31 exact coordinates and the 961 vertices of their Cartesian square, including the unit edges to earlier vertices. The [earlier checks](verification/computations.md#the-planar-order-bound) count 902 edges and 48 triangles in this prefix. The conclusion about six colours concerns the full construction. Its order is far beyond practical enumeration.
+Corollary 15 gives a Cartesian square of sums of square roots containing the witness. The following command emits 31 exact coordinates and the 961 vertices of their Cartesian square, including the unit edges to earlier vertices. The [exact checks](research/hn-459/CHECKS.md) count 902 edges and 48 triangles in this prefix. The conclusion about six colours concerns the full construction. Its order is far beyond practical enumeration.
 
 ~~~sh
-python -B -X utf8 scripts/hn_six.py --gap-bits 259025 --count 961
+python -B -X utf8 research/hn-459/generate.py --gap-bits 259025 --count 961
 ~~~
 
 ### Exponential lower bounds
 
-For $d\ge16$ put $D=4\lfloor d/4\rfloor$. [Corollary 18](releases/v1.46.0/double.pdf#page=26) gives a rational induced unit-distance graph of chromatic number exactly $2^{D-6}+1$ with fewer than $2^{2^{7d^2}}$ vertices. The same bound applies to the absolute numerators and a common denominator. The proof estimates a symmetric product with prescribed Bessel zeros and then applies [the lattice theorem](releases/v1.17.0/lattice.pdf). [Section 10.7](releases/v1.46.0/double.pdf#page=38) retains the earlier $2d+2$ result for all $d\ge2$.
+For $d\ge16$ put $D=4\lfloor d/4\rfloor$. [Corollary 18](releases/v1.47.0/double.pdf#page=32) gives a rational induced unit-distance graph of chromatic number exactly $2^{D-6}+1$ with fewer than $2^{2^{7d^2}}$ vertices. The same bound applies to the absolute numerators and a common denominator. The proof estimates a symmetric product with prescribed Bessel zeros and then applies [the lattice theorem](releases/v1.17.0/lattice.pdf). [Section 10.7](releases/v1.47.0/double.pdf#page=44) retains the earlier $2d+2$ result for all $d\ge2$.
 
-[Table 1](releases/v1.46.0/double.pdf#page=34) includes $110$ colours in dimension seven, $1\,501$ in dimension eleven and $10\,515\,016$ in dimension twenty-four. [Proposition 26](releases/v1.46.0/double.pdf#page=35) gives an explicit transfer from a derivative and cut certificate. The [research notes](research/hn-exponential/RESEARCH.md), [eight model reviews](research/hn-exponential/review/README.md) and [replay](research/hn-exponential/README.md#reproduction) describe both the analytic and the numerical arguments. The generator prints the full box and a finite deletion rule. Its size precludes direct enumeration.
+[Table 1](releases/v1.47.0/double.pdf#page=39) includes $110$ colours in dimension seven, $1\,501$ in dimension eleven and $10\,515\,016$ in dimension twenty-four. [Proposition 26](releases/v1.47.0/double.pdf#page=40) gives an explicit transfer from a derivative and cut certificate. The [research notes](research/hn-exponential/RESEARCH.md), [eight model reviews](research/hn-exponential/review/README.md) and [replay](research/hn-exponential/README.md#reproduction) describe both the analytic and the numerical arguments. The generator prints the full box and a finite deletion rule. Its size precludes direct enumeration.
 
 ### Three-dimensional estimates and explicit searches
 

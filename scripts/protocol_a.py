@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.46.0'
+VERSION = 'public-v1.47.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
@@ -24,6 +24,7 @@ CHECKS = [
     ('SIX', ['research/hn-bounds/replay.py']),
     ('BSD', ['research/bsd-rank/check.py']),
     ('H85', ['research/hn-85/replay.py']),
+    ('H459', ['research/hn-459/replay.py']),
     ('ARCHIVE', ['scripts/check_history.py']),
     ('RECORDS', ['scripts/check_density_history.py']),
     ('ARTICLE', ['scripts/check_density.py']),
@@ -132,6 +133,13 @@ def validate(data):
             '210 coefficients, 1024 graphs and 193 rational substitutions' in items[6]['output'] and
             'Rejected a missing case, a duplicated case and a missing far interval.' in items[6]['output'],
             'incomplete 85-vertex checks')
+    require('152 source and result hashes agreed.' in items[7]['output'] and
+            'Inner exponent 4366622785540 < 2^42.' in items[7]['output'] and
+            '307 cases, 228572 placements and 396398 boxes agreed.' in items[7]['output'] and
+            'At order 85 the upper endpoint is 464.' in items[7]['output'] and
+            '961 vertices, 902 edges and 48 triangles in the prefix.' in items[7]['output'] and
+            'Rejected two altered case lists and an omitted neighbour.' in items[7]['output'],
+            'incomplete planar checks')
     require('20 whole half-lines verified' in items[-3]['output'] and
             '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
     require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')

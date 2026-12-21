@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A lower bound of 459 unit distances\\for point sets requiring six colours}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We sharpen the lower bound of 458 in \cite{L} to 459.
+We enlarge the range of directions for which both equilateral
+completions of a monochromatic unit segment can be discarded
+in the hexagonal colouring argument. A finer subdivision of the
+configuration spaces and a rational lower sum for the resulting
+integral give the improvement.
+\end{abstract}
+
+\begin{theorem}
+If the unit-distance graph of a finite set $P\subset\mathbb R^2$
+admits no proper five-colouring, $P$ determines at least 459
+unordered unit pairs.
+\end{theorem}
+We count all unit pairs, including any that might have been omitted
+in a prescribed subgraph. The bound of 85 vertices in \cite{L}
+continues to apply. We do not improve the vertex count here.
+
+\section{An angular cutoff}
+We use the recolouring and four-edge tests of
+\cite[Sections 2, 3 and 8]{L}. Set $w=143/145$ and $\rho=\sqrt3$.
+For the triangular lattice of nearest-neighbour separation $w$,
+colour the regular hexagonal Voronoi cells according to the four
+classes of lattice points modulo twice the lattice. Let $A$ count
+monochromatic unit pairs in a single cell and $B$ those in
+different cells. Write $S=8192$.
+
+For a pair counted by $B$ put the two centres at $(0,0),(2w,0)$
+and, reflecting if necessary, write the segment vector
+$(c,s)=(\cos\theta,\sin\theta)$ with $0\le\theta\le\arccos w$.
+Write its midpoint as $(w+\delta,Y/\rho)$ and set
+\[
+     h=c-w,\quad L=\rho s,\quad a=w-L/2.
+\]
+The cell conditions of \cite[Section 3]{L} are
+\[
+ |\delta|\le h/2,\qquad |Y-\delta|\le(c-L)/2,\qquad
+ |Y+\delta|\le(c+L)/2.
+\]
+Let $Q$ count the pairs of type $B$ with
+\begin{equation}\label{cut}
+\begin{aligned}
+ 2h S&\ge24w,\qquad L>2(1-w)+3h,\\
+ 3(a\pm\delta)^2+\big(w/2+|Y\pm3h/2|\big)^2&<3
+                                      \quad\text{for both signs}.
+\end{aligned}
+\end{equation}
+The change from \cite{L} is $S=8192$ in place of $4096$.
+The proof there that neither equilateral completion of such a
+segment is incident with any monochromatic unit pair uses only
+the last three inequalities of \eqref{cut}. In particular the
+bound on each facet projection uses
+$X_\pm\le(w-L+h)/2$ and $X_\pm+|Y\pm3h/2|\le w+3h-L$,
+where $X_\pm=w/2-L/2\pm\delta$. It is unchanged.
+
+We claim that for a set requiring six colours
+\begin{equation}\label{weight}
+                 A+\tfrac32 B-\tfrac12 Q\ge5.
+\end{equation}
+By \cite[Section 2]{L}, $A+B\ge4$. It suffices to rule out
+$A+B=4$ with $B-Q\le1$. When $B\le1$ this has already been
+done in \cite[Section 8]{L} since the inequality $B-Q\le1$
+holds for either definition of $Q$.
+
+For $B=2,3,4$ the same finite test applies with mesh $1/S$.
+We give the details of the change. In the three projection
+coordinates used there let $d$ be the difference of the endpoints
+and $M$ the sum of the endpoints minus the sum of the two
+centres. Let $r$ be the axis on which the centre difference has
+absolute value four, and $j,k$ the remaining axes. Put
+$e=|d_j-d_k|$ and $v=|M_j-M_k|$. A necessary condition for
+membership in $Q$ is
+\begin{equation}\label{necessary}
+ |d_r|\ge2+24/S,\qquad 3\max(0,4-e)^2+(2+v)^2<48/w^2 .
+\end{equation}
+Indeed $|d_r|=2+2h/w$, $e=2L/w$ and $v=4|Y|/w$. The second
+inequality follows by averaging the two signs and applying
+convexity to $(w/2+|z|)^2$. Hence with interval endpoints
+in units of $1/S$ one still compares the absolute coordinate
+to $2S+24$, in both the test and the narrowing step. The other
+inequality and all the remaining enclosures in \cite{L} are
+invariant under the change of mesh with outward rounding.
+
+As before, a forced edge means a monochromatic edge in a triangle
+of vertices incident to monochromatic edges. These are type $B$
+and cannot be in $Q$. If their number is $f$ it is at most one.
+At most $1-f$ of the other type $B$ edges can fail
+\eqref{necessary}. All the combinatorial cases, coverings by
+two independent sets, and assignments to centres and colours are
+therefore those of \cite[Section 8]{L}. For each assignment apply
+the enclosures, required common neighbour tests and bisections of
+that section using $S=8192$ throughout. The attached calculation
+\texttt{refine.py} gives the following complete exclusion counts.
+\[
+\begin{array}{c|rrrr}
+ B&\text{cases}&\text{assignments}&\text{boxes tested}&
+            \text{maximum depth}\\ \hline
+ 2&110&20916&98642&27\\
+ 3&105&75178&141034&35\\
+ 4&42&129434&24924&2\\ \hline
+ \text{total}&257&225528&264600&35
+\end{array}
+\]
+Here the counts of recursive boxes start after the initial
+narrowing and midpoint tests. Each assignment is excluded
+and no terminal box remains undecided. This proves \eqref{weight}.
+
+\section{Integration}
+Rotate $P$ uniformly and translate uniformly modulo twice the
+lattice. For one unit pair denote the three event probabilities
+by $p_A,p_B,p_Q$. By \cite[Section 4]{L},
+\[
+ p=p_A+\tfrac32p_B-\tfrac12p_Q
+ \le\frac{4(I-J/2)}{\pi w^2},
+\]
+where, with $u=24/145$ and $t=2\arctan(1/12)$,
+\[
+ I=\tfrac74wu+(\tfrac14-2w^2)t+(2w^2+\tfrac12)\pi/6
+           -\rho(\tfrac54w^2-\tfrac32w+1).
+\]
+Here $J$ is the volume in $(\theta,\delta,Y)$ subject to the
+cell conditions and \eqref{cut}. Use $z=\tan(\theta/2)$ and
+$\delta=h\chi$. Restrict to $0\le z\le1/12$ and
+$0\le\chi\le1/2$, with multiplicity two by reflection.
+The Jacobian is $2h/(1+z^2)$. At each point the admissible
+$Y$ lie in the intersection of the four intervals of centres
+and half-lengths
+\[
+  (\delta,(c-L)/2),\quad(-\delta,(c+L)/2),\quad
+  \big(\mp3h/2,\sqrt{3(1-(a\pm\delta)^2)}-w/2\big).
+\]
+A nonpositive length contributes zero.
+
+Take $2048$ equal subdivisions in $z$ and $64$ in $\chi$.
+Use the lower sum of \cite[Section 4]{L}, substituting
+$S=8192$ in the first cutoff. Thus the two upper limits on
+$Y$ from the cell conditions have opposite displacement signs.
+For the radical intervals use lower bounds for the half-lengths
+and intersect over the ranges of centres on the rectangle.
+Round square roots and nonnegative integrands down to multiples
+of $10^{-12}$. The calculation \texttt{area.py} finds $93588$
+positive contributions and gives
+\[
+      J\ge\frac{195079346632099}{524288000000000000},
+       \qquad p<\frac{5}{458}.
+\]
+The strict comparison uses the rational bounds on $\rho$,
+$\arctan(1/12)$ and $\pi$ of the cited section.
+If $m$ is the number of unordered unit pairs, taking expectations
+in \eqref{weight} gives $5\le mp$, whence $m\ge459$.
+
+\begin{thebibliography}{9}
+\bibitem{L}
+\emph{Five-colourings of planar point sets with few unit distances},
+Peano Proofs, release 1.46.0,
+\href{https://github.com/elliotglazer/peano-proofs/blob/main/releases/v1.46.0/lower.tex}
+{source} and
+\href{https://github.com/elliotglazer/peano-proofs/tree/main/research/hn-85/proof}
+{verification programs}.
+\end{thebibliography}
+\end{document}
