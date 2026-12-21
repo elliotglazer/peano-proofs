@@ -1,0 +1,1863 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,array,booktabs,longtable}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Local consistency and simultaneous witnesses in weak arithmetic}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{claim}[theorem]{Claim}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\renewcommand{\mathbf}{\symbfup}\renewcommand{\mathsf}{\symsfup}\renewcommand{\setminus}{\mathbin{\backslash}}}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\title{Local consistency and simultaneous witnesses in weak arithmetic}
+\author{}
+\date{Working draft of 20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a selection theorem for an increasing family of
+partial functions. Prescribing the values on a list consumes
+one unit of a finite resource. We require a numerical test
+for the possibility of making simultaneous positive
+prescriptions with a specified amount left over. By retaining
+an interval of possible amounts we can choose the function
+and a single array of witnesses for all successful instances
+of an existential assertion followed by a family of tests.
+The family ranges over a cut of a model of
+$\mathrm I\Sigma_1$. The truth of the resulting assertions
+is coded on every bounded interval of a suitably chosen cut.
+We treat rational linear problems and countable systems of
+closed affine inequalities. One application is to simultaneous
+lower bounds for maximized payoffs in the rank comparison
+for elliptic curves. We specify the restriction on numerical
+witnesses in the countable case. We also show how to
+select numerical indices of near optimizers in succession,
+allowing the list of affine forms for a later optimization
+to depend on earlier indices.
+\end{abstract}
+\tableofcontents
+
+\section{Simultaneous choices}\label{rs:intro}
+Suppose that the value of a query can be prescribed in such
+a way that every short list of constraints still has a
+solution. We may also have a selection rule for optimization
+problems. An optimization problem can have many more competitors
+than the length of a list on which we can jointly prescribe
+values. It suffices that the comparisons with the chosen
+competitor can be imposed, one per constraint.
+
+There is a further issue when such a selection rule is used
+in arithmetic. For example, let $j\le s$ and consider the
+assertion that some flag has the required limiting costs at
+the first $j$ positions. With an external function giving
+the values of queries, even induction up to $s$ for this
+assertion requires justification. Separate choices of
+representatives at each $j$ also need not give a single
+array on which one can do calculations.
+
+We prove a version of Theorem~14.5 of~\cite{V2} which permits
+this induction with a weaker conclusion about unbounded
+sets of indices. The main argument concerns the following
+three levels of quantifiers.
+\begin{enumerate}
+\item A single test has a witness using a specified list of
+query values. The tests with a witness are recorded by one
+string, long enough to cover the cut.
+\item There is a choice working for all tests on the cut.
+The successful choices for \emph{all} indices on the cut can
+be recorded in a single array. For this assertion one more
+application of the first step suffices. We keep the whole
+string of successes, including its usable entries beyond
+the cut.
+\item The set of indices at which such a choice exists has
+an indicator on every bounded interval of the cut. We obtain
+this by choosing the cut in advance. Projection on an
+unbounded interval is a different operation.
+\end{enumerate}
+The basic result is Theorem~\ref{rs:main}. In the linear
+application, numerical existence in the second step will
+be unrestricted for certain rational tests and bounded
+for the closed real tests. The formulation keeps track
+of the distinction.
+
+\section{An intermediate cut}\label{rs:cut}
+Work in a countable model $K$ of $\mathrm I\Sigma_1$.
+Use the usual primitive recursive codings of finite
+sequences and pairs. A cut is a nonempty initial segment
+closed under successor. Write $v>J$ if $v$ exceeds every
+element of the cut $J$. For $a,b\in K$ write $a\ll b$
+in this section if $F(a)<b$ for every fixed unary primitive
+recursive function $F$. The list of functions here is
+the ordinary external list. Parameters bounded by $a$ are
+allowed by taking a primitive recursive maximum. For each
+fixed function the defining computations and their totality
+are available in $\mathrm I\Sigma_1$.
+
+A trace on $J$ is the restriction to $J$ of the bits
+of one number in $K$. Write $\mathcal T_J$ for these
+traces. We use pairing to record relations. For a number
+$a\in J$, the string of the first $a$ bits of any such
+number belongs to $J$ as soon as $J$ is closed under
+exponentiation.
+
+\begin{lemma}[Separation on bounded intervals]\label{rs:cutlemma}
+Suppose $u\ll v$. After passing if necessary to a countable
+elementary extension with the named parameters, there is
+a cut $J$ of $K$, closed under primitive recursive functions,
+with $u\in J$ and $v>J$, having the following property.
+For every $a\in J$ and every array $(h_i)_{i<a}$ coded in
+$K$ there are $b\in J$ and $c>J$ such that
+\begin{equation}\label{rs:sep}
+        i<a\quad\Longrightarrow\quad
+                       h_i\le b\quad\text{or}\quad h_i\ge c .
+\end{equation}
+In particular the indices of the entries above $J$ have
+a bit code in $J$. We can do this simultaneously in a
+prescribed countable collection of such gaps.
+\end{lemma}
+\begin{proof}
+Use a countable elementary extension in which, for all
+parameters $l\ll r$, $a\le l$, and every array of length
+$a$, one can find
+\[
+                 l< l'\ll r'<r
+\]
+with no entry in $(l',r')$. Here is the construction of
+the extension. For fixed parameters the requested type
+is finitely satisfiable. Given a finite list of functions,
+start at $l+1$. From an endpoint $x$ take the next
+endpoint larger than $x$ and all the listed values at $x$,
+then start a new interval one unit farther on. Form $a+1$
+intervals in this way. Their endpoints are bounded by a
+fixed primitive recursive function of $l$, hence lie below
+$r$. One interval works by the finite pigeonhole principle
+in the number model. Realize these types for all eligible
+parameters in the countable model by compactness and a
+countable elementary extension. Repeat in an elementary
+chain of length $\omega$. Every parameter tuple of the
+union appears at some stage. Eligibility is preserved in
+both directions by elementarity for each fixed function.
+This procedure works in any countable expansion, for
+instance with the blocks and cuts of Theorem~3.2 of~\cite{IB}
+named.
+
+In the resulting countable model start with $l_0=u$,
+$r_0=v$. Run through every pair consisting of a number $a$
+and a coded array of length $a$, repeating each pair
+infinitely often. If $a\le l_n$, apply the preceding
+property with that array. Otherwise apply it with an
+empty array. Set $l_{n+1}=l'$, $r_{n+1}=r'$ and put
+\[
+                         J=\bigcup_{n<\omega}[0,l_n].
+\]
+The upper endpoints stay outside $J$. For primitive
+recursive closure we also require at step $n$ that
+$l_{n+1}$ exceed the first $n$ primitive recursive
+functions at $l_n$. This can be included in the types
+above, starting the intervals beyond those finitely
+many values. Equivalently, first increase $l_n$ by this
+fixed primitive recursive bound, which preserves
+$l_n\ll r_n$, and then apply the property. Use increasing
+majorants in the enumeration. Each relevant pair is
+eventually processed with $a\le l_n$. The two resulting
+endpoints prove \eqref{rs:sep}. The construction after
+taking the elementary extension is external, and can be
+made separately for all named gaps.
+\end{proof}
+
+\begin{proposition}\label{rs:wklcut}
+The cut in Lemma~\ref{rs:cutlemma} satisfies
+$(J,\mathcal T_J)\models\mathsf{WKL}_0$.
+If $D(i,t)$ is a trace then
+\[
+                       \{i\in J:\ \forall t\in J\ D(i,t)\}
+\]
+has a code on every interval $i<a$ with $a\in J$.
+\end{proposition}
+\begin{proof}
+Bounded formulas with traces agree on the cut with the
+same bounded tests in $K$ on the bit codes. They have
+traces by evaluation on a segment above the cut.
+For such a formula $A(i,t)$ search for the first witness
+$t<v$ in $K$, using $v$ as a default. Apply
+\eqref{rs:sep} to the list of results on $i<a$.
+For those indices, existence on the cut is equivalent
+to existence through $b$. Elements beyond $J$ cannot
+affect that test. This gives the assertion about $D$ by
+complementation. It also gives $\Sigma^0_1$ induction
+with traces. Indeed for any proposed endpoint take the
+indicator through that endpoint and use bounded induction.
+
+For a tree given by a trace with nodes at every height of
+$J$, search in $K$ up to $v$ for a longest binary string
+with all its prefixes in the coded relation. There is
+a string at each height in $J$, by initiality and closure
+under exponentiation. The maximum height therefore
+exceeds $J$. The bits of the string give a path. For
+$\Delta^0_1$ comprehension use the tree of binary strings
+respecting all positive and negative witnesses through
+their length, for indices below their length. There is
+a string of each length in $J$ by bounded calculation.
+A path makes the required decisions. The remaining
+elementary axioms hold by initiality and closure.
+\end{proof}
+
+One may take $u$ and $v$ to be two successive entries
+in a block of Theorem~3.2 of~\cite{IB}. In this case
+$J$ contains the entire lower cut and is contained in
+the next one. Alternatively, for a countable model $M$
+of $\mathrm I\Sigma_1$, take a countable elementary
+extension with $u>M$ and $u\ll v$ by compactness.
+For the use of a $\Pi_2$ conclusion, a witness in $K$
+for a bounded matrix on inputs from $M$ transfers to
+$M$ by elementarity. No elementarity of $J$ in $K$
+has been used.
+
+\section{Choosing the graph}\label{rs:forcing}
+
+\subsection{Presentations and tests}
+Here $K$ is countable, $J$ is any proper cut closed under
+primitive recursive functions and $H>J$. Separation as
+in \eqref{rs:sep} is needed only for an assertion about
+induction. All numerical lengths, indices, strings and
+arrays are in $K$ unless a different range is specified.
+
+A presentation $p$ makes certain prescriptions of the
+form $A(u)=w$. Extensions preserve these prescriptions,
+and a feasible presentation is single valued. There is
+a preorder of extension, denoted by $q\ge p$, and a
+predicate $F(p,k)$, decreasing in $k\le H$. We call $k$
+the reserve. In applications this means that any list
+of at most $\rho_k$ constraints has a common solution,
+where $\rho_k$ is increasing. The collection of possible
+queries and the data used for the tests below are
+externally countable. Answers may be real numbers.
+Assume the following.
+\begin{enumerate}
+\item $F(p_0,H)$ for an initial presentation.
+\item There are countably many persistent requirements.
+Given $F(p,k+1)$ one can meet any one of them by an
+extension $q$ with $F(q,k)$. The requirements include
+prescribing every single query and, separately, all
+the queries in any one admitted list. All lists used
+for an individual test are admitted.
+\end{enumerate}
+For real answers the prescription refers to the value,
+independently of the choice of name. An additional
+requirement may impose comparisons which become operative
+as soon as the answers involved are prescribed.
+
+A positive test $\Phi(i,t,x)$ has numerical parameters
+$i,t,x$, and may have further fixed parameters. It asks
+for evidence $z$ of a condition independent of $A$
+together with agreement of a specified list of answers
+with $A$. We allow jointly named answers with conditions
+on their values, including extra witnesses such as
+coordinates of a point in a box. Thus the same list of
+queries may have several possible vectors of answers in
+the definition of the test. The list in a successful
+instance must occur in the list requirements above.
+A presentation witnesses the test if it prescribes the
+specified values with the required evidence. This
+property persists. All numerical parameters of the
+tests are allowed to vary in $K$.
+
+We will use two requests made to a \emph{single}
+presentation.
+\begin{enumerate}
+\item[(a)] At index $t$, with $i,x$ fixed, witness
+$\Phi(i,t,x)$.
+\item[(b)] At index $\langle i,m\rangle$, give a
+number $x$ and a single array witnessing
+$\Phi(i,t,x)$ for every $t<m$.
+\end{enumerate}
+Joint evidence in (b) means literal evidence at every
+entry in the array. We require the usual operations of
+restriction, appending an entry, adjoining a default
+entry and looking up entries at a coded list of indices.
+For numerical data these are primitive recursive
+operations on arrays. For arrays of names these are the
+corresponding operations on joint tables. A request of
+type (b) need not itself be a single admitted query list.
+
+\begin{definition}\label{rs:pattern}
+For a fixed family of requests $R$ of either type and a
+fixed $p$, let
+\begin{equation}\label{rs:poss}
+ P_R(p,k,\epsilon)
+ \quad\Longleftrightarrow\quad
+ \begin{gathered}
+ \text{some }q\ge p\text{ with }F(q,k)
+ \text{ meets all requests }R(j)\\
+ \text{with }\epsilon_j=1\text{ in a single array of evidence}.
+ \end{gathered}
+\end{equation}
+Here $\epsilon$ is a numerical binary string. We require
+that the truth of \eqref{rs:poss}, as a predicate of
+$k,\epsilon$, have a bit code on every coded finite
+list of arguments in $K$. We call this the
+\emph{pattern hypothesis}. It is enough to have this
+property for the presentations under consideration.
+\end{definition}
+
+Only the truth of possibility needs a code. The witnesses
+will be chosen for one question at a time. For example,
+a $\Sigma_1$ predicate has the required codes. In
+$\mathrm I\Sigma_1$ one can choose the largest number
+of positive entries that can be demonstrated together on
+a given finite list, by the $\Sigma_1$ maximum principle
+on the bounded range of counts. Any further positive
+entry could be appended, so the chosen demonstration
+gives all the bits. Equivalently use bounded collection
+of positive witnesses as in Lemma~3.1 of~\cite{IB}. The
+same proof works relative to sets with $\Sigma^0_1$
+induction. Complementation, bounded number quantification
+and the operations of Lemma~6.1 of~\cite{IB} preserve
+the property.
+
+\subsection{The reserve interval}
+\begin{lemma}\label{rs:step}
+Suppose $0\le b<c\le H$, $c-b>J$ and $F(p,c)$.
+For a family $R$ satisfying the pattern hypothesis there
+exist $b\le b'<c'\le c$, $c'-b'>J$, $q\ge p$ with
+$F(q,c')$, and a binary string $\epsilon$ of length
+$h>J$ with these properties.
+\begin{enumerate}
+\item The presentation $q$ realizes the requests at
+all the ones of $\epsilon$ with one array of evidence.
+\item No extension $q'\ge q$ with $F(q',b')$ can
+realize even one request at a zero of $\epsilon$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take the largest $h$ with $2^{2h}\le c-b$. Then
+$h>J$, since $c-b>J$ and $J$ is closed under
+exponentiation. Write $w=2^h$. At the $w+1$ levels
+\[
+                    b+jw,\qquad 0\le j\le w ,
+\]
+take the largest binary integer represented by a string
+of length $h$ satisfying \eqref{rs:poss}. The string of
+zeroes is always possible. The table of possibilities
+exists by hypothesis, so these maxima form a numerical
+list in $K$. The list is nonincreasing and takes values
+in $[0,w)$. There must be adjacent equal entries. Let
+their levels be $b',c'$ and their common string be
+$\epsilon$. Take a realizer at $c'$. A later realization
+at $b'$ of any missed request could be appended to its
+array, strictly increasing the binary integer at $b'$.
+This is impossible. The new width $w$ exceeds $J$.
+\end{proof}
+
+\begin{theorem}[Simultaneous witnesses]\label{rs:main}
+Assume the presentation and list hypotheses and the
+pattern hypothesis for (a) and (b) for each test under
+consideration. One can choose a total function $A$
+meeting every requirement with the following properties.
+\begin{enumerate}
+\item For fixed $i,x\in K$ the truth of $\Phi(i,t,x)$
+on $t\in J$ is a trace. There is one array of witnesses
+for all its true instances, committed by a single
+presentation in the construction.
+\item For every $i\in J$, if for each $m\in J$ there
+exists an $x\in K$ which works at all $t<m$, then there
+is a single $x\in K$ working at all $t\in J$. The
+conclusion also applies to a fixed external parameter
+$i\in K$ by including it among the fixed parameters.
+\item Put
+\[
+              D=\{i\in J:\ \exists x\in K\
+                         \forall t\in J\ \Phi(i,t,x)\}.
+\]
+There is a single numerical array $(x_i)$ defined on a
+segment longer than $J$ which works on all of $D$.
+The associated evidence for all $i\in D$, $t\in J$
+can be taken from one joint array committed by a single
+presentation. Moreover $D$ is $\Pi^0_1$ over
+$(J,\mathcal T_J)$, uniformly from one trace.
+\item With \eqref{rs:sep}, $D$ has an indicator on
+every interval $i<a$ for $a\in J$. One may induct on this
+assertion on $J$, also after bounded Boolean combinations
+and bounded quantification over indices in $J$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Start with $(p_0,0,H)$. Construct an increasing chain of
+presentations with nested intervals $[b,c]$ of width
+above $J$, maintaining $F(p,c)$. Each ordinary requirement
+uses one unit from the upper endpoint. For each request
+family with its fixed parameters use
+Lemma~\ref{rs:step}. These steps are interleaved so as
+to handle each demand on the countable list. The union
+of the prescriptions defines $A$.
+
+For any processed family, a one in its string has evidence
+at its stage. A zero cannot subsequently be witnessed,
+since the lower endpoint is never reduced. Nor was it
+witnessed sooner, by persistence. Thus the string decides
+throughout its length which requests are witnessed at
+some stage. For (a) this is precisely truth in the final
+graph. Indeed, given evidence of truth, its individual
+list is prescribed at one stage by the list requirement.
+The prescribed values must then be the specified values
+by single valuedness. This proves part 1.
+
+Process (b) with the two indices paired, and let
+$\epsilon$ be its string. For $i,m\in J$ we have
+\begin{equation}\label{rs:prefix}
+ \epsilon_{\langle i,m\rangle}=1
+        \quad\Longleftrightarrow\quad
+        \exists x\in K\ \forall t<m\ \Phi(i,t,x).
+\end{equation}
+From left to right use the evidence at that stage.
+In the other direction take the particular $i,x$ and
+use part 1. The witnesses through $m$ can be restricted
+from its single array. The resulting request of type
+(b) was therefore witnessed at some stage. This
+argument does not require any particular order of the
+two steps.
+
+Choose $a>J$ such that all pairs $i,m<a$ have codes
+below the length of $\epsilon$. One can search for a
+largest such $a$ bounded by that length, since every
+$a\in J$ works. For each $i<a$ take the largest
+$m<a$ marked one at $(i,m)$, allowing a default for an
+empty row. Read out the corresponding $x_i$ and the
+evidence from the committed array of step (b). If all
+$m\in J$ work for $i\in J$, that maximum exceeds $J$.
+The evidence is valid \emph{also at the selected marked
+positions above the cut}, by the first conclusion of
+Lemma~\ref{rs:step}. This proves parts 2 and 3, with
+\[
+                  i\in D\quad\Longleftrightarrow\quad
+                  \forall m\in J\
+                           \epsilon_{\langle i,m\rangle}=1 .
+\]
+Applying Proposition~\ref{rs:wklcut} gives the indicators
+in part 4. To use several such indicators in a bounded
+formula up to an endpoint, first bound its arguments by
+a number in $J$ and take the indicators on that interval.
+Bounded induction now applies.
+\end{proof}
+
+The distinction between a witness at one stage and an
+arbitrary conjunction of tests in the final graph is
+essential. We pass from the latter to the former only in
+\eqref{rs:prefix}, with $m$ in the cut and the parameter
+$x$ fixed. We use no induction in $K$ with the predicate
+$A$. The prefix sum example in Remark~15.8 of~\cite{V2}
+precludes that argument even for finite rational data.
+
+\section{Affine constraints}\label{rs:linear}
+
+\subsection{The two systems}
+We use the selection theorem of \cite{V2} in the following
+form. A bundle consists of weak rational affine inequalities.
+There is a permanent background and there are additional
+bundles. A presentation is feasible through $r$ if the
+background together with any list of at most $r$ bundles
+has a common point. Consider either of these settings.
+\begin{enumerate}
+\item The system, bundles and dimension are finite in
+$K$. All queries are rational affine forms, all prescribed
+answers are rational and feasibility is rational feasibility.
+\item Use a countable model $(K,\mathcal S)$ of
+$\mathsf{WKL}_0$. Such a set part can be added to the
+number model by Lemma~15.3 of~\cite{V2}. The box is
+$[-1,1]^K$, with jointly named points. Background and
+bundles have joint enumerations of rational finite rows,
+with bundles indexed by numbers. A query has a joint
+sequence of rational affine approximants and a specified
+rate of uniform approximation on the box. All tables
+and names are in the model.
+\end{enumerate}
+For the second setting, numerical predicates and functions
+of a fixed tuple of tables below may use $\Delta^0_1$
+calculations. An enumeration can be padded by tautologies.
+All enumerations, including the rows introduced in a
+variable numerical test, are given by total joint rules
+on the specified domains. This avoids a test for totality
+of arbitrary programs. New real coordinates will always
+come with specified rational bounded intervals. We count
+an entire prescribed vector of answers as one bundle
+when using the ordinary list requirement.
+
+Take $L\ge2$, $B\ge2$ and $0<\eta<1$, with $L$ integral
+and $B,\eta$ rational. Define
+\begin{align*}
+ a&=\lceil4/\eta\rceil\lceil\log_2(6B)\rceil,\\
+ b_*&=\left\lceil
+  \frac{6L^3}{(\eta/(24BL))^2(\eta/(600B))^2}\right\rceil,\\
+ \Psi(r)&=\left(8(r+L)(a+1)
+                  \big((r+L)Lb_*\big)^a\right)^2,\\
+ \rho_0&=L+3,\qquad \rho_{j+1}=\Psi(\rho_j).
+\end{align*}
+Here a ceiling of a logarithm is an integer comparison
+with powers of two. Use feasibility through $\rho_k$ for
+$F(p,k)$. Suppose the initial presentation is feasible
+through $\rho_H$ for some $H>J$.
+
+\begin{proposition}\label{rs:lists}
+In either system the ordinary requirements of
+Theorem~\ref{rs:main} may include every jointly named list
+of at most $L$ queries and every optimization table of at
+most $L$ rows with nonempty internally finite sets of
+competitors. The resulting graph has both properties below.
+\begin{enumerate}
+\item For any jointly specified list of queries and
+original bundles of combined length at most $L$ there
+is a common point satisfying the background and the
+listed bundles and attaining those answers.
+\item Write $c_{ij}$ for the answer at the cost query of
+entry $j$ in row $i$. If all these values belong to $[1,B]$,
+there is a single numerical list of choices $j_i$ with
+\[
+                        c_{i j_i}\le (1+\eta)c_{ij}
+                        \quad\text{for all competitors }j .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Proposition~15.5 of~\cite{V2}, using
+Theorem~15.1 of~\cite{V2}, gives exactly the required
+one-step implications. A list of length $k\le L$
+costs at most $(k+1)r\le\Psi(r)$ at output feasibility
+$r$. An optimization request either prescribes a value
+outside $[1,B]$ or adds the comparisons for a chosen
+array as separate bundles, at the stated cost $\Psi(r)$.
+Retain these comparisons and all earlier bundles.
+Feasibility through $\rho_0$ gives the first conclusion
+by using the list bundle and the given old bundles. For
+any particular comparison use that bundle and the two
+answer prescriptions together at a sufficiently late
+stage. This also gives consistency of prescriptions,
+including two names of the same query function. All
+later steps in Lemma~\ref{rs:step} preserve these conclusions.
+\end{proof}
+
+\subsection{Checking the pattern hypothesis}
+In the rational setting we can allow a numerical
+$\Sigma_1$ test of the data and proposed rational
+answers on the list, including unbounded searches for
+numerical witnesses. When asking for a prefix of tests
+we require the numerical evidence in one array. In the
+box setting we give a different sufficient condition.
+
+\begin{definition}\label{rs:closed}
+A closed test has the following form. Its numerical
+part chooses indices for the candidate, auxiliary
+witnesses and a query list of length at most $L$.
+The numerical validity conditions have codes on finite
+lists, independently of the answers. With the numerical
+choices fixed, the conditions on the answers and
+auxiliary real variables are jointly enumerated weak
+rational affine inequalities. The list and all its
+approximants are given from the numerical choices and
+the fixed tables.
+
+For request (a) the search for the remaining numerical
+choices after fixing $i,t,x$ is bounded. For request
+(b) the search for $x$ and for all remaining numerical
+choices through $m$ is bounded with $i,m$ given.
+Bounds and coding operations must themselves give
+numerical arrays on finite lists. For example the
+bounds may be primitive recursive in the inputs and the
+fixed tables. The pattern calculation is always made
+with these bounded predicates, including on intermediate
+presentations. To transfer the conclusions to wider searches
+on the final graph one needs the appropriate equivalence.
+For a fixed $x$ use equivalence of its individual tests.
+For simultaneous success one can instead use equivalence
+at the prefixes in \eqref{rs:prefix}, with preservation of
+witnesses as in Lemma~\ref{b26rs:bounded}.
+\end{definition}
+
+One simple sufficient convention is to give a nonempty
+finite numerical domain for $x$ at each $i$, with a
+uniform bound on the additional codes at each $(i,t,x)$.
+The list of candidates at one $i$ need not have length
+at most $L$.
+
+\begin{theorem}\label{rs:affine}
+Theorem~\ref{rs:main} applies simultaneously with
+Proposition~\ref{rs:lists} to the rational tests above
+and, in the box setting, to the closed tests of
+Definition~\ref{rs:closed}.
+\end{theorem}
+\begin{proof}
+In the rational case a possible extension and a joint
+array of evidence can be quantified by a single number.
+The extension keeps the existing finite system, appends
+the new bundles and retains the indicated prescriptions.
+Checking feasibility amounts to a finite loop over
+sublists and rational elimination. One elimination step
+compares every lower bound on a variable with every
+upper bound and keeps all rows with coefficient zero on
+that variable. The resulting rows lift by taking a
+suitable extreme bound, or zero for a free variable.
+This is a primitive recursive calculation in the finite
+list of variables and the data. One may include all
+$\Sigma_1$ evidence in the witness. Thus
+\eqref{rs:poss} is $\Sigma_1$.
+
+For the box setting we give the details of the projection,
+as the number of quantifiers matters. Use
+Lemma~15.4 of~\cite{V2}. An enumeration of rational
+closed rows on the box is feasible precisely when each
+finite prefix is rationally feasible on its coordinates.
+For prescribed queries with answer variables $y_j$,
+adjoin for every approximation $q_{j,n}$ with uniform
+error $\delta_{j,n}$ the rows
+\[
+                         |y_j-q_{j,n}|\le\delta_{j,n}.
+\]
+Bound $y_j$ by the norm bound from the first form and
+its error. Eliminate the box coordinates in every
+finite prefix. The resulting enumeration in the $y_j$
+describes exactly the attainable vectors. In one
+direction this follows by elimination. For the other,
+intersect with shrinking closed rational boxes around
+the specified $y_j$. Every finite part has a rational
+solution, by projection and lifting on a covering prefix.
+Weak K\"onig's lemma applied to the binary digits of the
+normalized coordinates gives the required point.
+
+Fix the current presentation $p$ and a numerical pattern
+of requests. First fix all the proposed numerical choices.
+Use one answer variable for each occurrence of a query.
+For every list of at most $\rho_k$ old bundles and new
+singleton prescriptions together, impose the projected
+rows for the old bundles on the answer variables of
+the listed singletons. Retain the background throughout.
+Adjoin all the tests on these answers and their auxiliary
+variables. This is one enumerated system on a bounded
+box, uniformly in the fixed choices, even when the
+number of different possible old bundles is unbounded.
+Finite lists of their indices are numbers.
+
+Feasibility of this system suffices. Adjoin all the
+singleton prescriptions for the resulting answer
+coordinates as separate bundles. Projection gives just
+the required local consistency. Conversely, in any
+realizing extension there are prescriptions for the
+requested occurrences. We include in the joint evidence
+their locations in its bundles. Replacing each new
+singleton in a short list by its containing bundle in
+the realizing extension uses at most as many bundles.
+The prescribed values therefore satisfy every projected
+row. In this argument agreement in value is sufficient.
+A list prescribed by the ordinary requirement has the
+locations of all its occurrences in one numerical array.
+Consequently the extra recording convention does not
+lose any true test in part 1 of Theorem~\ref{rs:main}.
+All simultaneous arrays used in the converse carry these
+locations. The projection eliminates the need to bound
+or search for the old locations in a proposed extension.
+
+For each fixed numerical choice the resulting feasibility
+test is $\Pi^0_1$ relative to the tables of the current
+presentation and the fixed data. Indeed a failed finite
+prefix has a rational elimination certificate. The
+bounded numerical choices, including the choices for the
+whole pattern, have one finite list of possibilities by
+Definition~\ref{rs:closed}. Evaluate the indicators on
+that list by relative $\Sigma^0_1$ induction and take
+the bounded disjunction after imposing numerical
+validity. This works on every finite array of patterns
+and levels, as required. Only after choosing a successful
+pattern do we use a path for the new coordinates. All
+tables so obtained are in the same countable set part.
+\end{proof}
+
+Allowing an arbitrary unbounded numerical search in the
+last paragraph would introduce an existential quantifier
+before the feasibility test on all finite prefixes. The
+proof does not give the coding assertion for that
+quantifier. The rational proof and the closed proof
+use different information here.
+
+\section{Payoffs at a large scale}\label{rs:pay}
+
+\subsection{Amount of initial feasibility}
+We check the resource estimates for the parameters of
+\cite{R}, equation \textup{(u:selection:range)} in the
+source, and Proposition~14.6 of~\cite{V2}. Use the following
+integer sufficient conditions. Let $d>J$, $q=\lfloor
+\log_2 d\rfloor$ and $T=2^{\lceil q^{91/100}\rceil}$.
+Suppose
+\begin{equation}\label{rs:scales}
+ d\le L,\quad \log_2 L\le d^{58/100000},\quad
+ \eta^{-1},\log_2 B\le T,\quad
+ \log_2 S\ge d^{69/100000}.
+\end{equation}
+For rational powers the rounding and all sufficient
+inequalities below can be checked by raising to fixed
+integer powers.
+
+\begin{lemma}\label{rs:budget}
+Under \eqref{rs:scales} one may take
+$H=\lfloor q^{1/25}\rfloor$. Thus feasibility through
+$S$ is sufficient for Theorem~\ref{rs:affine}.
+\end{lemma}
+\begin{proof}
+We have $q>J$ by closure under exponentiation, hence
+$H>J$. Taking binary lengths in the formula for $\Psi$
+gives, for an absolute $C$ and $r\ge L$,
+\[
+ \log_2\Psi(r)\le
+        C T^2(\log_2(2r)+\log_2(2L)+T).
+\]
+Indeed $a\le C_1 T^2$ and $\log_2 b_*$ is at most
+$C_2(\log_2(2L)+T)$ by its formula.
+By induction on the numerical recursion, with an enlarged
+absolute $C'$,
+\[
+        \log_2\rho_H
+       \le (C'T^2)^{H+1}(\log_2(2L)+T).
+\]
+The binary logarithm of the first factor is bounded by
+an absolute constant times $q^{95/100}$, hence is less
+than $q/20000$. The second factor is at most
+$3d^{58/100000}$. The product is less than
+$d^{69/100000}$, as asserted. These estimates use only
+upper integer bounds for the indicated binary lengths
+and the fact that $q$ exceeds every fixed integer.
+\end{proof}
+
+For instance take
+\begin{gather*}
+ L=2^{2\lceil d^{57/100000}\rceil},\qquad
+ S=2^{\lfloor d^{7/10000}\rfloor},\\
+ A_*=2^{2\lceil(q+2)^{9/10}\rceil},\qquad
+ B=2^{2A_*},\qquad \eta=1/A_* .
+\end{gather*}
+Then \eqref{rs:scales} holds. These choices permit an
+increase of the task count and an improvement of the
+comparison accuracy relative to the source, while the
+required initial feasibility is smaller. No hypothesis
+on the number of competitors in an individual task
+enters the estimate.
+
+\subsection{Residues and simultaneous lower bounds}
+Let $U,R,A_*$ be positive integers with $U>J$ and
+\[
+                 U^j<R,\qquad R^j<A_*\qquad(j\in J),
+                 \qquad B\ge2^{A_*}.
+\]
+Use $\eta=1/A_*$. At scale $J<Y\le U$ call a scalar
+moderate if bounded in absolute value by $Y^j$ for some
+$j\in J$. Two moderate scalars have the same residue
+if their difference is at most $Y^{-j}$ in absolute
+value for all $j\in J$. Allow a negative nonmoderate
+quantity to have value $-\infty$. In comparisons at
+ordinary precision use $2^{-j}$ for all $j\in J$ in
+place of $Y^{-j}$ and assume bounds in $J$ when a
+finite ordinary value is needed.
+
+A basic payoff is given by a jointly named list of queries
+on a numerical domain. Its answers are bounded above by
+one power $Y^j$ and in absolute value by $2^{R^k}$ for
+some $j,k\in J$. The length of this list can exceed $L$.
+A reward is the maximum of a basic payoff over each
+nonempty finite numerical fiber of a jointly given family.
+For several operations at once we take an allowed range
+of sizes below $L$, closed under addition and multiplication
+of any two of its bounds. The range can, for example,
+consist of the sizes at most $U^j$ with $j\in J$, if all
+these powers are below $L$. We require the lists actually
+used for locality, including the aggregate query, to have
+length at most $L$.
+
+\begin{proposition}\label{rs:reward}
+Under the hypotheses of Theorem~\ref{rs:affine} the
+following rules hold.
+\begin{enumerate}
+\item The maxima exist. For an allowed number of
+fibers the maximizers can be taken from a single
+numerical array, and their answers have joint
+representatives. Further maximization over a nonempty
+finite fiber is allowed.
+\item The pullback, patching, sum, positive multiplication,
+average and change of scale rules of
+Proposition~15.9 of~\cite{V2} hold with exponents in $J$
+and the same joint presentation and size restrictions.
+\item Suppose we are given a jointly specified family of
+lower bounds on rewards with a common unknown $x$ in a
+nonempty internal finite domain. Indices of bounds and
+precision indices range over $J$. Require that the
+single precision tests with their auxiliary options
+be among the tests of Theorem~\ref{rs:affine}, with
+admissible query lists and named representatives of
+the finite targets. For targets that can take the value
+$-\infty$ use the additional alternative in
+Lemma~\ref{b26rs:infinite}. If every $J$-bounded prefix is simultaneously
+satisfiable then all the bounds hold at a common $x$.
+This applies also to ordinary bounds and to equality when
+both signs have such presentations. With an additional
+index $i\in J$, a single array works at all successful
+indices. The property of success admits induction in $J$
+when \eqref{rs:sep} holds.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $M_0$ be a common upper bound $Y^j$ for the basic
+answers $z$. Apply Proposition~\ref{rs:lists} to the
+costs $1+M_0-z$. These are queries with the indicated
+answers by locality and have values in $[1,B]$ by the
+power gaps. For each competing value $z'$ the selected
+value $z_*$ satisfies
+\[
+             z_*\ge z'-(1+M_0-z')/A_* .
+\]
+For moderate $z'$ the error is at most $Y^{-h}$ for
+each $h\in J$ by the power gaps. If there is no
+moderate option all options have the same extended
+value. This gives part 1, since another maximization
+just combines the two option indices.
+
+For clarity, on a jointly named internal finite list,
+pointwise moderate entries have a common power bound.
+Take an entry largest in absolute value to within one
+by a rational approximation of the list. For positive
+residues the reciprocal bound follows by minimizing a
+rational approximation with error $Y^{-d}$, where
+$d>J$. The same argument with a maximum gives a uniform
+negligible upper bound on a list of negligible positive
+parts. Thus an internally represented readable family
+with the requisite upper bound can be given by constant
+queries after truncating below at $-R$. The truncation
+preserves all readings. Conversely an allowed list of
+maxima has internal representatives by part 1.
+
+Pullback and patching use the joint data directly. For a
+sum use a single option encoding all summand choices
+and the affine sum of the queries. Locality gives the
+sum of the answers for each such option. A list of
+maximizing choices is available by part 1. When its
+entries are finite the positive parts of any competitor's
+improvements are jointly negligible by the preceding
+argument. Their sum is negligible for a moderate number
+of terms, as is their average against nonnegative
+internal weights of sum one for any allowed count.
+A summand of value $-\infty$ dominates the moderate
+total of the positive parts for the sum. The averaging
+rule here is for finite readings. Multiplication by
+jointly named positive moderate scalars with moderate
+reciprocals preserves the order and the estimates.
+For a change to a smaller scale $Y'$ with
+$(Y')^j<Y$ for $j\in J$, a global maximizing option
+gives a common upper bound at the smaller scale if
+the new readings exist everywhere. Indeed, a moderate
+maximizing representative plus one bounds every
+competitor at the old scale, and a negative nonmoderate
+maximum allows the upper bound zero. A representative
+negative and nonmoderate at the smaller scale also
+allows the upper bound one. The order of the readable
+values is preserved. This proves part 2.
+
+For part 3 with finite targets, for each bound at scale $Y$ and each
+$h\in J$ ask for one basic option of payoff at least
+$z-Y^{-h}$ for the specified target $z$. With exact
+representatives this is equivalent, for all $h$, to
+the residue bound by attainment. If a weak affine test
+uses approximations of the target, take them within
+one quarter of the specified tolerance and enlarge
+the tolerance by that amount. Passing to $h+2$ absorbs
+the errors. For ordinary precision do the same with
+$2^{-h}$. Pair the bound and precision indices and
+use Theorem~\ref{rs:main}. At a fixed $x$ each
+condition uses an individual list. The simultaneous
+witness argument works even when a concatenation of
+the lists for many tests would exceed $L$.
+\end{proof}
+
+This establishes the named version of the fifth reward
+rule in \cite{R} under the stated presentation conditions.
+It does not assert saturation for arbitrary externally
+enumerated families. A $J$-bounded prefix may include
+a nonstandard number of requirements. In applying the
+result to an optimization problem one has to prove that
+such prefixes can actually be met.
+
+\section{Extrema and induction}\label{rs:infima}
+We give two ways to obtain the numerical names needed for
+an infimum. Write $o_C(1)$ for a quantity bounded in absolute
+value by $2^{-n}$ for every $n$ in a cut $C$. An ordinary
+reading relative to $C$ of a real bounded in $C$ is its
+class modulo this relation. To name such a reading one
+may give rational approximations with error at most
+$2^{-n}$, jointly coded on $n\in C$. An upper array of
+bounded real representatives gives such names by dyadic
+rounding. Indeed approximate each named representative at
+the required precision, then round to a dyadic with
+denominator $2^{n+2}$. All indices and the necessary
+numerators on the cut belong to it. The table of these
+values is the trace of a number by coding a sufficiently
+long initial segment in $K$. For variable bounds one
+may use a coded list of bounds and include the index in
+the argument of the table.
+
+Consider nonempty domains $X_i$ for $i$ in the index
+range under discussion. A candidate $x$ is numerical
+and $x\in X_i$ may mean that a specified family of
+positive tests holds for $(i,x)$ at every $t\in J$.
+Let $c_i(x)$ be a real reading on a representative,
+with $|c_i(x)|\le M$. Assume that for dyadic prices $z$
+the assertion
+\begin{equation}\label{rs:ask}
+           x\in X_i,\qquad c_i(x)\le z+o_J(1)
+\end{equation}
+is of the same form, with the dyadic code as an extra
+parameter. For instance the cost can be the negative of
+a reward in Proposition~\ref{rs:reward}. We require
+the pattern hypotheses throughout.
+
+\begin{theorem}[Prices on a smaller cut]\label{rs:lower}
+Suppose $I\subsetneq J$ is a cut closed under primitive
+recursive functions, $i\in I$, $M\in I$ and
+\eqref{rs:sep} holds for $J$. There are joint names on
+$I$ for the infima of the ordinary readings relative
+to $I$ of $c_i(x)$ over $X_i$. One upper array gives
+minimizers for all these readings. Its entries lie in
+the domains defined with all the tests in $J$.
+\end{theorem}
+\begin{proof}
+Choose $n\in J$ above $I$. Use all $i<n$ and all prices
+\[
+                 z=p2^{-n},\qquad |p|\le(M+1)2^n .
+\]
+The combined indices have a numerical bound in $J$.
+Theorem~\ref{rs:main} gives a bit table on this bounded
+interval for existence in \eqref{rs:ask} and one array
+for all successes. Take the smallest successful price
+$z_i$ in each nonempty row. For $i\in I$ the row is
+nonempty and the bottom price fails. Thus the selected
+$x_i$ belongs to $X_i$ and
+\[
+ c_i(x_i)\le z_i+o_J(1),\qquad
+ c_i(y)> z_i-2^{-n}\quad(y\in X_i).
+\]
+For the second assertion a value at most $z_i-2^{-n}$
+would already give success one step lower. Both errors
+are $o_I(1)$. Rounding the $z_i$ gives the names.
+\end{proof}
+
+For prices on $J$ itself, the single finite grid just
+used would require precision above $J$. We record a
+sufficient condition for that case.
+
+\begin{proposition}[Finite decisions with slack]\label{rs:same}
+Take $i\in J$ and $M\in J$. Suppose the domain and the
+tests at a named price are as in \eqref{rs:ask}, also for
+jointly named sequences of prices. For $n\in J$, let
+$h=2^{-n-4}$. Suppose there is a positive \emph{single}
+test $T(i,n,z)$, with the pattern hypothesis for request
+(a) on the combined indices, such that
+\begin{equation}\label{rs:slack}
+ \begin{split}
+ \exists x\in X_i\quad c_i(x)\le z
+             &\ \Longrightarrow\ T(i,n,z),\\
+ T(i,n,z)&\ \Longrightarrow\
+              \exists x\in X_i\quad c_i(x)\le z+h .
+ \end{split}
+\end{equation}
+Then the ordinary infima relative to $J$ have joint names
+on $J$ and are attained by one upper array.
+\end{proposition}
+\begin{proof}
+The truth of $T$ is a trace by part 1 of
+Theorem~\ref{rs:main}. On the grid of mesh $h$ from
+$-M-1$ to $M+1$ take the first success $z_{i,n}$. These
+choices are a trace by bounded search, since the grid
+size is bounded in $J$ at each input. For each $i,n$
+some feasible value is at most $z_{i,n}+h$, and every
+feasible value exceeds $z_{i,n}-h$. Hence these dyadics
+are jointly fast approximations, by comparing the two
+inequalities at any two precisions.
+
+For fixed $i$ require membership in $X_i$ and the upper
+bounds $c_i(x)\le z_{i,n}+3h+o_J(1)$ for every $n$.
+Each $J$-bounded prefix holds at one $x$. Indeed use a
+successful choice at the largest precision in that
+prefix. Its value is within two mesh widths at that
+precision of every lower estimate for the infimum, and
+in particular is at most $z_{i,n}+3h$ at each earlier
+precision. The names of the dyadics can be used as
+numerical parameters by taking their upper bit code and
+totalizing the bounded decoding outside the cut.
+Theorem~\ref{rs:main} now supplies a joint array. Letting
+$n$ increase gives minimality in the ordinary readings.
+\end{proof}
+
+For example \eqref{rs:slack} follows if membership in
+the domain already has a single positive test and the
+cost is minus a maximum of jointly given basic payoffs
+with no other limiting restrictions. In that case ask
+for a candidate, its domain evidence, and one option
+witnessing the desired price with half the slack. Cover
+both lists by the admitted length and use the numerical
+bound of Definition~\ref{rs:closed} in the box case.
+This argument by itself cannot replace a requirement
+that the candidate have zero ordinary distance from a
+given flag. The existence of a common
+representative at all precisions follows from success
+at every precision. Finding a single tolerance that
+decides the price to a prescribed accuracy is a further
+question about uniform numerical bounds.
+One needs a quantitative comparison, a different way
+of supplying prices, or the separation of ranges in
+Theorem~\ref{rs:lower}.
+
+\begin{corollary}[Induction for recovery]\label{rs:recover}
+Take $s\in J$ and the separating cut of
+Lemma~\ref{rs:cutlemma}. Suppose $D(j)$ asserts the
+existence of one representative satisfying a jointly
+presented family of positive tests at all precisions in
+$J$, including the first $j$ upper bounds on costs.
+Assume the hypotheses of Theorem~\ref{rs:main} for this
+family, with the cost targets already named. If $D(0)$
+holds and there is an implication $D(j)\Rightarrow D(j+1)$
+for each $j<s$, then $D(s)$ holds. Representatives
+for every $j\le s$ can be taken from one upper array.
+\end{corollary}
+\begin{proof}
+Pair the cost index and precision, declaring tests outside
+the indicated prefix vacuous. Part 4 of
+Theorem~\ref{rs:main} gives an indicator through $s$,
+so bounded induction applies. Part 3 gives the array.
+\end{proof}
+
+The corollary concerns precisely the induction in the
+proof of Proposition~223.12 of~\cite{V15}. The geometric
+implication there, the supply of prices, and the actual
+query presentations are separate hypotheses. In
+particular the list and optimization arguments here
+start from a common feasible family of constraints.
+The construction of that family in
+the results~80.4 of~\cite{V6} and~80.5 of~\cite{V6} uses stronger
+arithmetic. To use the present results in the two
+comparisons of \cite{RC}, one still needs the relevant
+family and the geometric operations on the same data.
+
+\subsection{Why there is a restriction on the indices}
+Even the test which makes no queries and ignores the
+witness $x$ can ask for the bit $D(i,t)$ of an arbitrary
+numerical code. The resulting successful domain is
+$\{i\in J:\forall t\in J\ D(i,t)\}$. If every such
+domain had a single trace on all of $J$, the class
+$\mathcal T_J$ would be closed under unrestricted number
+projection, by complementation. Since it already has the
+bounded operations and pairing, induction on the syntax
+of any fixed arithmetic formula would give arithmetic
+comprehension. The local assertion needed in
+Corollary~\ref{rs:recover} avoids this demand.
+
+\section{Nested choices on the same system}\label{rs:grid}
+
+The endpoint argument of Theorem~6.3 of~\cite{IV} and
+Corollary~6.4 of~\cite{IV} takes place in a saturated
+ambient structure. The countable construction of the
+graph above has no such saturation hypothesis. We give
+a version using a single numerical list. This also
+explains how the strike can depend on a previously
+chosen query value.
+
+We use the notation of \cite{IV}. On a space $W$ put
+$f_s(X)=d(X)-s r(X)$ for a supermodular degree $d$
+and a rank $r$ in fixed units. Write $M(s)$ for the
+supremum and call $M(s)-f_s(X)$ the deficit. All
+ranks and all strike endpoints below are bounded in
+absolute value by a number of $J$. For a list
+$\mathcal E$ of cells on $W\otimes Q$ write
+\[
+ b_{\mathcal E}(Z)
+   = r(Z)-r\left(\sum_{E\in\mathcal E}(Z\cap E)\right).
+\]
+Suppose given $s_0\in J$ ordered disjoint nondegenerate
+closed rational intervals, with positive reciprocal
+lengths bounded in $J$. There are at most $j\in J$
+extensions by fresh factors $Q$ and a list of at most
+$G\in J$ cells on each extension, with $r(Q)\le D\in J$.
+Assume the estimates in Proposition~6.2 of~\cite{IV} for
+the ordinary objective on the intervals, with $\omega$
+and $\sigma$ both $o_J(1)$. It suffices that these estimates
+hold on the grids of orders in $J$ below. We mean the
+bounds of that proposition on the defects of the data,
+on the two cylinder comparisons and on the error term in
+Theorem~2.1 of~\cite{IV}. In particular the upper bound on
+the extended maximum is a hypothesis.
+
+\begin{definition}\label{rs:tables}
+For some $c>J$, use every order $1\le n\le c$.
+In each interval take $n$ equal parts and use the
+endpoints and midpoint of each part. Suppose the
+following numerical tables are available.
+\begin{enumerate}
+\item There is one table of rational estimates of all
+these $M$ values, within $o_J(1)$ uniformly. We have
+in one table a candidate at each midpoint with
+deficit $o_J(1)$ uniformly.
+\item We can select one midpoint per interval and order
+$n$, using the first table, and sort the candidates at
+the selected midpoints of each order into a nested flag
+by sum and intersection. For these flags we have jointly
+coded rational estimates of the deficits at the selected
+midpoints and the defects on every extension, all within
+$o_J(1)$ uniformly. For objectives involving the external
+graph require also estimates with this accuracy for the
+operands and outputs of each adjacent comparison in
+the sort, or the inequality for the sum of the objectives
+over the whole sort.
+\end{enumerate}
+Here the flags themselves have numerical codes.
+Estimates in this definition concern the same objectives
+and measured cells before and after sorting.
+\end{definition}
+
+\begin{theorem}\label{rs:flag}
+Under these hypotheses one can choose one strike in
+each interval and a single nested flag having deficits
+and defects $o_J(1)$ at all these strikes and on all
+the listed extensions. The conclusion holds in the
+countable model carrying the graph.
+\end{theorem}
+\begin{proof}
+For each order and interval use the midpoint $z$
+minimizing the observed second difference
+\[
+                 M(z-a)+M(z+a)-2M(z)
+\]
+with the estimated values in the table. Here $a$ is
+half the length of a part in that interval. Break ties
+by the earlier position. Sort the selected subspaces
+by insertion, using sum on the left and intersection
+on the right at each adjacent comparison. The sum of
+the deficits cannot increase. In fact for strikes
+$s\le t$ and operands $X,Y$ the gain in the sum of the
+objectives is at least
+$(t-s)(r(Y)-r(X\cap Y))\ge0$, by supermodularity.
+The initial segment after each insertion is nested by
+monotonicity of sum and intersection. For numerical data this is a finite
+calculation. When using estimates for an external
+objective, take differences of the sums of the estimated
+values, copying estimates for unchanged operands. There are at most
+$s_0^2$ comparisons, so adding the errors still costs
+$o_J(1)$. This is sufficient throughout the proof.
+
+Consider now $n\in J$. The new deficits are $o_J(1)$
+since there are $s_0$ entries. By
+Corollary~2.2 of~\cite{IV} the true second difference
+at the selected midpoint is at most
+\[
+                    a r(W)/n+8\xi
+\]
+when the error of the first table is at most $\xi$.
+To see this without induction on external comparisons,
+write $V_0,\ldots,V_{2n}$ for the estimated values and
+$\delta_j=V_j-V_{j-1}$. The slope and convexity
+bounds on $M$ give $\delta_1\ge-ar(W)-2\xi$,
+$\delta_{2n}\le2\xi$ and
+$\delta_{2j+1}-\delta_{2j}\ge-4\xi$ for $1\le j<n$.
+These are inequalities on one rational list. Hence
+\[
+ \sum_{j=0}^{n-1}(\delta_{2j+2}-\delta_{2j+1})
+       \le ar(W)+4n\xi .
+\]
+Take the minimum and allow a further $4\xi$ for the
+selected triple. The proof of
+Proposition~6.2 of~\cite{IV}, with the extra term
+$8D\xi/a$, gives for every sorted member $Z$ at the
+chosen midpoint
+\[
+                b_{\mathcal E}(Z\otimes Q)
+                  \le G D r(W)/n+o_J(1) .
+\]
+Indeed $1/a$ is bounded in $J$ for this $n$. It is
+important here that the selected second difference
+works for \emph{every} near maximizer, including the
+ones obtained by sorting. A direct estimate of the
+defects of a sum from the defects of its operands
+is not needed.
+
+For each positive $h\in J$, choose $n\in J$ larger than
+$4h(G D r(W)+1)$. At that order all recorded deficits
+and defects after sorting are at most $1/h$.
+In the finite numerical tables choose the largest
+$1\le h\le c$ for which some order $1\le n\le c$ has
+this property. The maximum exceeds $J$. Read the
+corresponding flag and strikes. Since the recorded
+values on the whole table are accurate to $o_J(1)$,
+the true errors have that size. There is no use of
+the second difference estimate divided by $a$ at this
+last order, where the reciprocal of $a$ could exceed
+the cut.
+\end{proof}
+
+\begin{corollary}\label{rs:gridlists}
+The table hypotheses of Theorem~\ref{rs:flag}
+follow in either of the following cases.
+\begin{enumerate}
+\item The indicated finite lists of ordinary evaluations
+and near optimizers are uniform numerical calculations
+in $K$ at arbitrary accuracy, with sum and intersection
+and the evaluation of defects available on the outputs.
+\item On the indicated grids the objective is an attained
+maximum of basic payoffs as in
+Proposition~\ref{rs:reward}, with a nonempty finite
+family of options, including the candidate subspace
+and its auxiliary data. With a candidate fixed, the
+objective value again has such a presentation on the
+required lists. All maximal values used are moderate,
+and the payoffs give the desired values within
+$o_J(1)$. Ranks, sums, intersections and the defects are
+numerical or have uniformly accurate joint evaluations.
+The comparison inequalities hold for the true values.
+The number of individual query values required per
+chosen entry and per comparison is bounded in $J$,
+and the prescribed grids and sorts have joint tables
+of query names. We may take $L>J$ for the list and
+task bound, with the power gaps of
+Proposition~\ref{rs:reward}.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In the first case use accuracy $1/v$ for $v>J$.
+All grids and sorts are numerical lists, and all
+comparisons can be made on their enclosures.
+In the second case take $c=\lfloor L^{1/4}\rfloor$,
+decreasing it if the grids have a smaller prescribed
+cap above $J$. The total number of grid entries,
+sorted terms, comparisons and listed defects is
+at most $C(c+1)^2$ for some $C\in J$. It is less than
+$L$ even after multiplying by any of the stated
+bounds in $J$. Indeed $C<L^{1/4}$ by closure of the
+cut. Use first the choice of maximizers on all the
+grids by Proposition~\ref{rs:lists}, then prescribe
+the selected values on a joint list. The comparison
+error on moderate maximizing values is negligible
+by the proof of Proposition~\ref{rs:reward}. For a
+maximum at an endpoint use the same operation as at
+a midpoint. Use rational approximations with error
+$1/v$ for $v>J$. The choices of midpoints and all
+the sorts are now numerical operations on the recorded
+data. Repeat the choice and list operations on the
+outputs and the intermediate pairs, with the candidates
+fixed. The graph on which these operations are performed
+is the same in both cases. Any single rounded list of
+real values has a numerical code by relative induction
+in $(K,\mathcal S)$. This gives the required estimates.
+\end{proof}
+
+The ordinary case of this argument applies in particular
+to the subdivision in Theorem~7.2 of~\cite{IB} whenever
+the indicated uniform numerical evaluations are available.
+One may use the cut of Lemma~\ref{rs:cutlemma} between
+the positions $m$ and $p$ of that theorem. In fact
+$m\ll p$ by the spacing of the block. All the earlier
+parameters of the intervening base cut are then in $J$.
+Keep the smallness and controlled tail assumptions of
+that theorem with respect to this $J$. Its finite
+selection of the original letter uses the same comparison
+of two triples of positions. For the later subdivision,
+apply Theorem~\ref{rs:flag} to the disjoint intervals
+there. Their number and the reciprocal of their width
+are bounded in $J$. The band and replacement arguments
+use the resulting deficits, the defects and closure of
+$J$ under primitive recursive functions. The energy
+comparison and the pair identity are consequently
+unchanged. This gives a way to perform the subdivision
+without appealing to saturation of an expansion by
+query values. It does not construct the two original
+cylinder comparisons or prove admissibility of the
+replacements.
+\section{Numerical choices in the affine construction}
+\label{b26rs:section}
+\begingroup
+\newcommand{\rszk}{\mathcal K}
+\newcommand{\rszI}{\mathrm I\Sigma_1}
+
+In the notation of Sections~\ref{rs:cut}--\ref{rs:linear}
+we strengthen the choice of graph by retaining numerical
+indices of optimizers. The objective of a competitor
+can be an affine query involving a different collection of
+variables for every competitor. No joint evaluation of
+the whole table of objectives is needed. This gives both
+signs of an optimized value at a specified price, even
+when the optimization problem depends on a numerical
+candidate found by the construction. We also give the
+additional hypothesis that suffices to realize a large
+list of these comparisons at a single point.
+
+\subsection{Two conventions about positive tests}
+
+Use the internally finite domains of
+Proposition~15.9 of~\cite{V2} in the change of scale
+in Proposition~\ref{rs:reward}. In particular the
+auxiliary maximum over the whole option domain is
+legitimate. The direct tests for its lower-bound rule
+use finite targets. If a target is $-\infty$, one can
+omit its test, with a specified numerical indicator
+when making the omission in a list. Indeed the singleton payoff $-R^2$ and
+target $-R$ both read $-\infty$ at $Y$, but the former
+is below the latter by more than one. The test with
+small additive slack cannot use an arbitrary representative
+of this target. With finite targets bounded on the
+appropriate scale the proof applies directly.
+
+\begin{lemma}[Extended lower targets]\label{b26rs:infinite}
+If the named target $z$ can have negative nonmoderate
+representatives, no indicator is needed. It suffices
+that at each precision
+$h$ one can use a positive presentation of
+\[
+ z\le-Y^h\qquad\text{or}\qquad
+          \exists a\quad z_a\ge z-Y^{-h}.
+\]
+In the ordinary version use $2$ for $Y$.
+\end{lemma}
+\begin{proof}
+For a negative nonmoderate target the first test
+always works. For a moderate target and all sufficiently
+large $h$ in the cut only the second can work. Hence
+success for all $h$ gives the intended inequality, by
+attainment and cofinality. The converse follows by
+attainment as well. With target approximations of
+error at most $Y^{-h}/4$, enlarge both comparisons by
+this amount. The first comparison still fails eventually
+at any finite target and passing to precision $h+2$
+absorbs all errors in the second. When the target
+is a named affine query, the two branches use one
+additional numerical bit, with the same bound on list
+length as in the second branch. Theorem~\ref{rs:main}
+applies to the resulting tests.
+\end{proof}
+
+In the box case we use approximants of uniform error at most
+$2^{-h-4}$. By reindexing using the supplied rate this
+gives successive differences bounded in affine norm by
+$\tau_h-\tau_{h+1}$ for $\tau_h=2^{-h-2}$, as required
+in Proposition~15.5 of~\cite{V2}. For a rational affine
+form on a box of unit radii the norm is exactly its
+supremum in absolute value, by a choice of vertex.
+
+Here is a precise use of the equivalent bounded searches
+in Definition~\ref{rs:closed}. It matters which quantifiers
+are bounded \emph{before} testing the possibility of a
+pattern in an arbitrary presentation.
+
+\begin{lemma}[Bounding the requests]\label{b26rs:bounded}
+Use a syntactically bounded version $\Psi(i,t,x)$ of
+the single request, including a bound on all its numerical
+options except the fixed $x$. Use for the double request
+\[
+        x\le E(i,m),\qquad
+        \text{one array witnessing }\Psi(i,t,x)
+                       \quad (t<m).
+\]
+These definitions are total on the number model and
+the pattern hypothesis is imposed on these versions.
+Suppose that on the final graph, for $i,t,m\in J$,
+\begin{enumerate}
+\item $\Psi(i,t,x)$ implies the intended assertion
+$\Phi(i,t,x)$ for every $x$, with the same evidence
+or evidence obtained by a fixed operation on joint
+arrays preserving commitment,
+\item existence of an $x$ satisfying $\Phi$ through
+$t<m$ implies existence of an $x\le E(i,m)$ satisfying
+$\Psi$ there.
+\end{enumerate}
+Then parts 2--4 of Theorem~\ref{rs:main} hold for
+$\Phi$ at these indices, with witnesses from the
+bounded tests. Part 1 holds for $\Psi$, and for $\Phi$
+itself if the single tests are equivalent for each fixed
+$x$. Additional fixed parameters are allowed as there.
+\end{lemma}
+\begin{proof}
+Construct the strings for the bounded requests, without
+assuming either implication outside the stated range.
+The single string for the particular bounded witness $x$
+gives the simultaneous evidence on $t<m$ by restriction,
+so the double string records precisely the intended
+prefix existence for $i,m\in J$. On extracting a
+marked $m>J$ the literal $\Psi$ certificates at all
+$t<m$ are available. For $t\in J$ the first implication
+therefore suffices. The proof by the indicator of
+\eqref{rs:prefix} is unchanged. This argument also allows
+a bound $E$ independent of $m$. It does not deduce a
+pattern code for an unbounded request at all presentations
+from its equivalence on the eventual graph.
+\end{proof}
+
+For real prescriptions, keep the locations of the
+individual prescriptions in one numerical table, as in
+Theorem~\ref{rs:affine}. An extension retains each old
+bundle with a numerical embedding of its index set.
+For example one can keep the original enumeration,
+then use a second column for an internally finite list of
+new bundles. Every bundle there may still have an infinite
+row enumeration. In an evidence array include the locations
+in the witnessing presentation, updating them by the
+embedding on extension. They are bookkeeping, outside the
+bounds on the test's options. They need not be guessed in
+the projection determining feasibility. This distinguishes
+the array of prescriptions in a presentation from a list
+of pointwise existential choices of their locations.
+
+\subsection{Retaining numerical decisions}
+
+Let a key be a number $u$ specifying an operation. A
+reply $a$ has an a priori numerical bound $N(u)$.
+For each permitted pair $(u,a)$ there is an internally
+finite list of additional bundles $\rszk(u,a)$, with
+a joint enumeration of their rows in the box case.
+Require total joint bundle enumerations on the bounded
+label ranges, allowing defaults at invalid labels.
+All rules for their construction and for permitted
+labels are as in Definition~\ref{rs:closed}, independently
+of the answer graph, and with fixed parameters. In
+particular numerical bounds and label validity have
+codes on coded finite lists. Use a fixed joint rule
+for keys, with a numerical tag if necessary. Equal
+numbers specify literally the same operation. A presentation
+may now also prescribe $D(u)=a$, retaining the bundles
+$\rszk(u,a)$. The prescribed keys and labels form one
+internally finite partial function in each presentation.
+Assume that for each new key we have
+\begin{equation}\label{b26rs:extension}
+ F(p,k+1)\quad\Longrightarrow\quad
+ \exists a\quad F(p+\rszk(u,a),k)
+\end{equation}
+with an admissible label. Here $F$ has exactly the
+reserves in Section~\ref{rs:linear}. A key already
+present keeps its reply.
+
+An adaptive procedure takes a fixed numerical input and
+requests a key determined by the input and the previous
+numerical replies. Use a numerical length bound $D_0$,
+padding after termination by a dummy operation. All steps
+and their numerical bounds are total, including on
+spurious branches. For the box case require also bounds on
+codes of entire lists of steps and replies, giving numerical
+arrays on finite lists of inputs. Fixed primitive recursive
+rules and bounds suffice, by maximizing over all earlier
+bounded replies before going to the next step. This also
+works for total computations relative to the fixed tables
+using numerical bounds obtained on those tables. Here and
+below the procedures used are a prescribed countable
+collection with arbitrary numerical parameters.
+
+\begin{theorem}[Successive numerical choices]\label{b26rs:keys}
+Take $1\le D_0\le H$ with $\lfloor H/D_0\rfloor>J$,
+for instance $D_0=\lfloor\sqrt H\rfloor$. One can
+choose a graph in Theorem~\ref{rs:affine}, together
+with a total function $D$ on the keys, satisfying the
+following.
+\begin{enumerate}
+\item Every prescribed adaptive procedure of length at
+most $D_0$ has one numerical record of its run, using the
+actual $D$, committed by a single presentation.
+\item Positive tests may use such a run as well as the
+usual single list of queries. The list can depend on
+the numerical run. In the box case the bounds and
+numerical validity of the other choices must still meet
+Definition~\ref{rs:closed}, with closed affine tests on
+the remaining real variables. The conclusions of
+Theorem~\ref{rs:main} and Lemma~\ref{b26rs:bounded}
+continue to hold.
+\item For each key, every individual bundle for its
+chosen reply is locally consistent with the eventual
+graph as in Proposition~\ref{rs:lists}, counting it
+as one bundle.
+\end{enumerate}
+The length restriction concerns a single run. The runs
+recorded in one successful pattern may together have
+greater length.
+\end{theorem}
+\begin{proof}
+First consider possibility of an extension committing
+any specified pattern. In the rational case add the
+keys to the numerical data of the finite system. In
+the box case fix the numerical choices including all
+lists of requested keys and their replies. Test legal
+transitions and agreement on repetitions and on previously
+committed keys. Include all bundles for the new pairs in
+the system \emph{before} projecting its short sublists.
+For the real values in the tests use the singleton
+prescriptions and projection of Theorem~\ref{rs:affine}
+on this enlarged system, with the same length bound
+$\rho_k$ on combined sublists. Thus the predicate after
+the numerical choices have been fixed uses numerical
+validity and a $\Pi^0_1$ feasibility test. In particular
+one need not decide whether some joint vector of real
+answers belongs to an arbitrarily given set of optima.
+A solution gives an extension retaining the old keys and
+adding the requested pairs. Conversely each required
+pair in a realizing extension is accompanied by its
+literal bundles, with known indices. The same replacement
+by containing bundles as for the prescriptions proves all
+the projected conditions. Existentially quantifying the
+bounded numerical choices preserves the finite tables
+of truth values. In the rational case one may instead
+use the $\Sigma_1$ proof when all numerical tests are
+$\Sigma_1$. These arguments apply also to committing
+just a numerical run with no real prescriptions.
+
+We show that each run can be required as one ordinary
+demand, at cost at most $D_0$ levels. Fix the current
+presentation $p$ at level $c\ge D_0$. Form the table
+over $0\le j\le D_0$ recording whether an extension can
+commit the first $j$ steps at level $c-j$, with a
+single numerical list of its replies. This is exactly
+the preceding calculation without any answer variables.
+At zero it holds. A witnessing presentation at $j<D_0$
+determines the next key by its numerical list. If
+already present, take its label. Otherwise apply
+\eqref{b26rs:extension}. Appending gives the next
+entry. Induction on the bit table proves the last one.
+There is no induction with the function $D$. This also
+works when a run uses the same key at several steps.
+
+In Lemma~\ref{rs:step} maintain
+$\lfloor(c-b)/D_0\rfloor>J$. An ordinary demand costing
+at most $D_0$ preserves this condition. For a pattern
+step choose the greatest $h$ with
+$D_0 2^{2h}\le c-b$. Put $w=2^h$ and use the $w+1$
+levels $b+jD_0w$ for $0\le j\le w$. The adjacent equal
+maxima now leave width $D_0w$ with $w>J$. The same
+append argument works, since all earlier keys and
+prescriptions persist. This proves the two assertions
+about spending the reserve with the original $H$.
+
+Interleave all the demands, including the runs for
+every possible input, the ordinary query lists, the
+single keys and the patterns. Any numerical record of
+a run agreeing with the final function must coincide
+with the record at its demand. Indeed two different
+coded records would have a first difference, where
+identical preceding replies give the same key. This
+uses bounded arithmetic on two numbers and single
+valuedness at that one key. For a true single test take
+the later of the stages prescribing its numerical run
+and its list of real answers. Both parts of the evidence
+are then simultaneous. This is exactly the implication
+needed at the single-request step. The proof for double
+requests by restriction now applies. Finally every
+individual new bundle persists, so feasibility through
+$\rho_0$ at a common stage proves the local assertion.
+For an internally finite list of new bundles use this
+last argument when their keys are committed at a common
+stage, as for the bundles of one run.
+\end{proof}
+
+\begin{remark}\label{b26rs:keyscope}
+If a run bound is only known on the cut, impose the
+syntactic bound $D_0$ everywhere and return a failure
+indicator when the computation would exceed it. The
+proof of equivalence on the intended inputs must show
+that the cap is adequate there. The result obtains
+bounded initial segments of a procedure on the external
+function. In particular it cannot use $D_0$ decisions
+to induct through an arbitrary longer list of queries.
+\end{remark}
+
+\begin{lemma}[An index list above the cut]\label{b26rs:long}
+Suppose $U>J$ and
+\[
+                 D_0 (U+2)^s<H
+                  \quad\text{for every fixed integer }s .
+\]
+For example take $D_0=\lfloor\sqrt H\rfloor$ and
+$U=2^{\lfloor\sqrt{\lfloor\log_2 H\rfloor}\rfloor}$.
+For a given test one may require the common numerical
+array of successful witnesses in Theorem~\ref{rs:main}
+also for all $i<U$, using all precisions $t\in J$.
+The presentation, validity and bounded-search assumptions
+are required for these indices. No indicator of the
+successful domain on this longer list is asserted.
+\end{lemma}
+\begin{proof}
+In the reserve argument put $V=\lfloor(c-b)/D_0\rfloor$
+and maintain $V>(U+2)^s$ for every fixed integer $s$.
+An ordinary step preserves this invariant. In the
+pattern step use $h=\lfloor\sqrt V\rfloor-2$ and levels
+$b+jD_0 h$ for $0\le j\le h+1$. At each level take the
+largest \emph{count} of ones in an attainable mask of
+length $h$. These $h+2$ integers are nonincreasing in
+$[0,h]$, so two consecutive values are equal. Take any
+maximizing mask and its realizer at the upper level.
+Realizing an additional missed request at the lower
+one would increase the count, which is impossible.
+The new normalized width is $h$ and still exceeds all
+fixed powers of $U+2$. The table of possibilities can
+use all $2^h$ masks. The number of levels needed for
+this argument depends only on the range of counts.
+
+For the double requests use indices $Um+i$ for $i<U$.
+On the chosen mask every $i<U$ and $m<U$ is covered.
+The single-request argument with each $i,x$ fixed
+works for $t\in J$, so the equivalence of prefix success
+holds for $i<U$, $m\in J$. For each $i<U$ take the
+largest $m<U$ marked on that row, with a default.
+The evidence on a successful row covers all of $J$.
+This operation is bounded arithmetic on the mask and
+its joint witnesses. Separation is still used only on
+lists of length in $J$. The indicated example has the
+required growth since $\lfloor\log_2 H\rfloor>J$ and
+any fixed multiple of its square root is smaller
+than a third of it.
+\end{proof}
+
+\begin{proposition}[Two kinds of keys]\label{b26rs:examples}
+The following keys satisfy \eqref{b26rs:extension}.
+\begin{enumerate}
+\item A list of at most $L$ affine queries with rational
+absolute bounds on their whole possible domains and a
+positive rational mesh $\lambda$. Return a list of
+integer multiples of $\lambda$ with errors at most
+$\lambda$ on the final answers.
+\item A cost table with at most $L$ rows of nonempty
+finite sets, with the joint data of Proposition~\ref{rs:lists}.
+Return an entry and side with cost $\le1$ or $\ge B$,
+or a choice in each row satisfying all the comparisons
+of that proposition. In particular, if every final cost
+is strictly between $1$ and $B$, the choice is obtained.
+There is no further bound on the numbers of competitors.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first case prescribe the whole answer list
+by Proposition~15.5 of~\cite{V2}. Approximate those values
+to $\lambda/4$ and round the approximants to the closest
+grid values. The new bundle imposes all the closed
+error inequalities on the queries. It can replace the
+prescription in any sublist, since the prescription
+implies these inequalities. The grid integers are
+bounded by $2+\lceil C/\lambda\rceil$ for bound $C$.
+In the second case use the same proposition for the
+whole table. A prescribed outlying entry can be
+replaced by its weak inequality in one bundle. In
+the other outcome take one bundle per comparison.
+The label can use the row and entry numbers and a
+sign, or an array of indices with row bounds supplied
+by the table. Every asserted inequality follows for
+the eventual answers by using its bundle and at most
+two answer prescriptions together. In particular the
+closed exceptional alternatives cause no problem in
+the stated open range.
+\end{proof}
+
+For a concrete precision calculation consider a maximum
+of affine payoffs $z_a$ with known $-Z\le z_a\le M$
+on the final graph, $M,Z\ge0$. Use costs $2+M-z_a$ and
+require $2+M+Z<B$. Locality on two queries identifies
+each cost with that expression. If $a_*$ is the chosen
+entry then
+\begin{equation}\label{b26rs:priceloss}
+      z_{a_*}\ \ge\
+               z_a-\eta(2+M-z_a) \qquad\text{for every }a .
+\end{equation}
+Thus if $z_0\ge-W$ for one specified entry,
+$W\ge0$, then $z_{a_*}+\eta(2+M+W)$ bounds
+\emph{every} value from above. For entries worse
+than $z_0$ use the comparison at $z_0$. Under the power gaps of
+Section~\ref{rs:pay}, when $M,W$ are moderate this error is
+negligible. Without a moderate lower bound one still
+has the reward conclusion for finite targets by
+comparison with each moderate rival. A second key
+can round all the chosen values, giving two-sided
+enclosures of width $2\lambda+\eta(2+M+W)$ in the
+bounded case. If $d$ such values are used with signed
+numerical weights $w_i$, the absolute error using their
+rounded values is at most
+\[
+     \sum_{i=1}^d |w_i|
+                 \big(\lambda_i+\eta(2+M_i+W_i)\big).
+\]
+This needs only the arrays of decisions. In particular
+it gives single positive tests with slack for upper as
+well as lower bounds on a maximum. For an exact weak
+comparison of moderate residues, take margins tending
+to zero at the specified scale, allowing the displayed
+errors, and apply Theorem~\ref{b26rs:keys} to all
+precisions. Each implication follows by checking at
+each precision and then shrinking the margin. No list
+of the answers at all losing entries is used.
+
+\begin{remark}\label{b26rs:power}
+When the uniform absolute bound $Z$ is too large
+for the cost range, it suffices to discard options by
+a \emph{numerical} upper bound below one guaranteed
+option. A graph-dependent
+truncation of an affine payoff need not itself be
+affine. Rounding actual values is a
+permitted numerical decision after their queries have
+been specified. This distinction permits rational
+branching with explicitly allocated slack. It does
+not turn a test of the exact rank of a matrix of
+unknown reals into a finite-precision test.
+\end{remark}
+
+\subsection{Simultaneous realization and transfer}
+
+\begin{lemma}[Small common coordinates]\label{b26rs:common}
+Take an internally finite family of bundles retained
+in a single presentation feasible through $r$. Fix a
+second list of $b$ bundles in that presentation to
+retain, in addition to
+the background. Suppose each member of the family
+tests closed affine rows on the same $k$ query values,
+on the background and the fixed list, with joint
+numerical descriptions as in Section~\ref{rs:linear}.
+It is enough that equivalent projected tests on these
+values are known, with both directions valid on that
+restricted domain. If $k+1+b\le r$, one point satisfies
+the entire family, background and fixed list.
+\end{lemma}
+\begin{proof}
+Project the background and fixed list to the $k$
+values by Lemma~15.4 of~\cite{V2} or finite rational
+elimination. In dimension $k$, add all the indicated
+rows describing family members. Every collection of
+at most $k+1$ rows is attainable, by including the
+original bundles for the family rows in it, together
+with the fixed list. For clarity, any infeasible finite
+prefix of rational inequalities $a_i y\le c_i$ gives
+nonnegative rational multipliers with
+$\sum_i\lambda_i(a_i,c_i)=(0,-1)$ by tracking the
+combinations in elimination. If more than $k+1$
+multipliers are positive, find a linear dependence
+of their vectors. Orient it to have some positive
+coefficient, and subtract the largest multiple keeping
+all multipliers nonnegative. This eliminates a positive
+term. Iterate at most the number of rows. All steps
+are primitive recursive rational operations. We would
+obtain an infeasible set of at most $k+1$ rows. Thus
+every prefix is feasible, and the same compactness or
+finite elimination gives a vector of the $k$ values.
+It lifts by the stated projection. Both directions of
+the equivalence for family members now apply.
+\end{proof}
+
+For example, all the comparisons in a numerical
+run can be imposed at a single point if every
+score is a numerical affine expression in the same
+$k$ displayed coordinates with $k+1+b\le \rho_0$.
+Include the answer prescriptions in the family if
+the point must also give the final values of those
+coordinates. For $k\le L$ use the ordinary list
+demand, taking a common later stage. In particular
+with $k+1\le L$ one can also see directly from
+locality that every query given on the background by
+an affine function of these coordinates has exactly
+that value on the final graph. This holds individually
+even for a very large list of such functions. Their
+values are jointly named by evaluation on the common
+point. For a run not already in the construction
+one needs its commitments at a common stage before
+using the lemma. Mere pointwise satisfaction of
+individual comparisons in the graph is insufficient.
+
+\begin{proposition}[The numerical conclusion]\label{b26rs:transfer}
+Let $M$ be the original countable model of $\rszI$,
+and $K$ the countable elementary extension with the
+specified gaps. Suppose a numerical calculation on
+one committed array, with any further numerical data
+in $K$, yields an output $z\in K$ satisfying a bounded
+arithmetic matrix $P(e,z)$ in $K$, for input $e\in M$.
+Then $M\models\exists z\,P(e,z)$. The same conclusion
+holds when $z\in J$ and the bounded test on $e,z$
+has been performed in $J\supset M$. It applies also
+to a $\Sigma_1$ verification with the evidence appended.
+If this holds for every input of every such $M$ it gives the corresponding
+$\Pi_2$ conclusion of $\rszI$ by completeness.
+\end{proposition}
+\begin{proof}
+The trace-set construction of Proposition~\ref{rs:wklcut}
+is on the initial segment $J$, whereas the box
+construction of Lemma~15.3 of~\cite{V2} is applied to
+$K$ after the elementary extensions. The latter
+changes no numbers. Numerical arrays in the theorem
+are numbers in $K$, including when produced by a
+bounded computation on a set of the box model. Indeed
+relative $\Sigma^0_1$ induction collects a list of
+terminating calculations and their numerical outputs
+on any given bounded numerical list. An output checked
+on $J$ satisfies the same bounded arithmetic matrix
+in $K$ by initiality and primitive recursive closure.
+The desired existential sentence with parameter $e$
+transfers by elementarity of $M$ in $K$.
+\end{proof}
+
+For the last bounded test there is a useful
+precision distinction. If $z$ is a signed rational
+with denominator at most $V\in J$ and
+$z\ge-o_J(1)$, then $z\ge0$ as an arithmetic
+inequality. Indeed $z<0$ would force $z\le-1/V$.
+The same applies on a bounded list with a uniform
+such bound, for example by multiplying denominators
+in $J$. With arbitrary denominators one can instead
+retain a strict margin $\gamma>0$ with
+$1/\gamma$ bounded in $J$. A conclusion
+$z\ge\gamma-o_J(1)$ implies $z>\gamma/2$.
+Without one of these mechanisms even a rational
+entry $-1/v$ for $v>J$ is strictly negative in
+$K$ and zero at ordinary precision. In particular
+when a generic dimension is divided by a scale
+above $J$, a vanishing normalized dimension need
+not be an exact kernel equality. The finite
+rank inequalities for integer matrices can instead
+be tested by exact elimination prior to division by
+the large scale.
+
+If using Theorem~3.2 of~\cite{IB}, one may retain its
+countable expansion with the block sequences and all
+constants bounding the cuts before applying
+Lemma~\ref{rs:cutlemma}. The union of intervals through
+the constants of each block again gives the same
+conclusions as in that theorem, by its first-order
+schemes. Two successive entries used for separation
+therefore enclose an intermediate cut containing the
+lower cut and contained in the upper one. This uses
+neither a countably saturated \emph{countable} model
+nor elementarity of the new cut. Homogeneity with
+arbitrary new tables as extra predicates does not
+follow. Similarly Proposition~\ref{b26rs:transfer}
+does not transfer the external choice function, an
+unbounded assertion about its answers, or a conclusion
+retaining new parameters absent from $M$.
+
+\endgroup
+\begin{thebibliography}{AXVIII}
+\bibitem[IB]{IB} \emph{Finite Ramsey bounds and simultaneous measurements in arithmetic}, working draft, 20 December 2026.
+
+\bibitem[IV]{IV} \emph{Approximate decompositions and the degrees of subquotients}, working draft, 20 December 2026.
+
+\bibitem[R]{R}OpenAI,
+\href{https://github.com/openai/math/blob/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over $\mathbb Q$}},
+preprint, 19 December 2026, \href{https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture}{alphaXiv version 1}.
+
+\bibitem[RC]{RC} \emph{Two arithmetic comparisons for the rank of an elliptic curve}, working draft, 20 December 2026.
+
+\bibitem[AII]{V2} \emph{Arithmetic limits and simultaneous choices}, Arithmetic of the Birch and Swinnerton-Dyer rank conjecture, II, working draft, 20 December 2026.
+
+\bibitem[AVI]{V6} \emph{Pressure and the choice of common tests}, Arithmetic of the Birch and Swinnerton-Dyer rank conjecture, VI, working draft, 20 December 2026.
+
+\bibitem[AXV]{V15} \emph{Costs of sections and an upper bound for rank}, Arithmetic of the Birch and Swinnerton-Dyer rank conjecture, XV, working draft, 20 December 2026.
+
+\end{thebibliography}
+\end{document}

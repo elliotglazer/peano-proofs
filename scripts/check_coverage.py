@@ -18,6 +18,39 @@ RAW = 'https://raw.githubusercontent.com/elliotglazer/peano-proofs'
 TRANSFER = 'public-v1.41.0'
 PART_VI = 'public-v1.42.0'
 ABC_TAG = 'public-v1.43.0'
+SIX_TAG = 'public-v1.44.0'
+RANK_BASE = '7dd6b6548d0dd711cee3740431a8ae97fb3fb1fb'
+RANK = 'releases/bsd-rank-v1.0.0/rank-equality.pdf'
+RANK_PAPERS = {
+    'releases/bsd-rank-v1.0.0/axes.pdf': 14,
+    'releases/bsd-rank-v1.0.0/census.pdf': 27,
+    'releases/bsd-rank-v1.0.0/modularity.pdf': 8,
+    'releases/bsd-rank-v1.0.0/point-rows.pdf': 30,
+    'releases/bsd-rank-v1.0.0/rank-arithmetic.pdf': 2,
+    'releases/bsd-rank-v1.0.0/rank-comparison.pdf': 17,
+    'releases/bsd-rank-v1.0.0/rank-equality.pdf': 29,
+    'releases/bsd-rank-v1.0.0/rectangles.pdf': 5,
+    'releases/bsd-rank-v1.0.0/returns.pdf': 22,
+    'releases/bsd-rank-v1.0.0/signed.pdf': 7,
+    'releases/bsd-rank-v1.0.0/trace-zero.pdf': 2,
+    'releases/bsd-rank-v1.0.0/upper.pdf': 19,
+    'releases/bsd-rank-v1.0.0/vol01.pdf': 27,
+    'releases/bsd-rank-v1.0.0/vol02.pdf': 25,
+    'releases/bsd-rank-v1.0.0/vol03.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol04.pdf': 17,
+    'releases/bsd-rank-v1.0.0/vol05.pdf': 21,
+    'releases/bsd-rank-v1.0.0/vol06.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol07.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol08.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol09.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol10.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol11.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol12.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol13.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol14.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol15.pdf': 14,
+    'releases/bsd-rank-v1.0.0/vol16.pdf': 14,
+}
 SIX_BASE = 'e945f985cb5703a533e0c36dc94038e7cdee061b'
 SIX_PAPERS = {'releases/v1.44.0/double.pdf': 24, 'releases/v1.44.0/lower.pdf': 4}
 ABC_BASE = 'c14ceae7bf61d1821e9f8345e06855e878e6fa06'
@@ -84,19 +117,21 @@ def target(doc, uri, paths, pages):
     if uri in (GIT, GIT+'/', GIT+'/tree/'+PREVIOUS, GIT+'/tree/'+HN_VERSION,
                GIT+'/tree/'+BASE, GIT+'/tree/'+TRANSFER, GIT+'/tree/'+PART_VI,
                GIT+'/tree/'+ABC_BASE, GIT+'/tree/'+ABC_TAG,
-               GIT+'/tree/'+SIX_BASE, GIT+'/tree/'+VERSION):
+               GIT+'/tree/'+SIX_BASE, GIT+'/tree/'+SIX_TAG, GIT+'/tree/'+RANK_BASE, GIT+'/tree/'+VERSION):
         return True
     if uri.startswith((GIT+'/', RAW+'/')):
         for prefix in [GIT+'/tree/', GIT+'/blob/', RAW+'/']:
             if uri.startswith(prefix):
                 tag, sep, uri = uri[len(prefix):].partition('/')
-                require(sep and tag in {PREVIOUS, HN_VERSION, BASE, TRANSFER, PART_VI, ABC_BASE, ABC_TAG, SIX_BASE, VERSION}, 'wrong edition')
+                require(sep and tag in {PREVIOUS, HN_VERSION, BASE, TRANSFER, PART_VI, ABC_BASE, ABC_TAG, SIX_BASE, SIX_TAG, RANK_BASE, VERSION}, 'wrong edition')
                 if tag != VERSION:
                     original_path = posixpath.normpath(unquote(uri).partition('#')[0])
-                    require(original_path not in six_paths(), 'new file on old tag')
-                    if tag not in {ABC_TAG, SIX_BASE}:
+                    require(original_path not in rank_paths(), 'new file on old tag')
+                    if tag not in {SIX_TAG, RANK_BASE}:
+                        require(original_path not in six_paths(), 'new file on old tag')
+                    if tag not in {ABC_TAG, SIX_BASE, SIX_TAG, RANK_BASE}:
                         require(original_path not in abc_paths(), 'new file on old tag')
-                    if tag not in {PART_VI, ABC_BASE, ABC_TAG, SIX_BASE}:
+                    if tag not in {PART_VI, ABC_BASE, ABC_TAG, SIX_BASE, SIX_TAG, RANK_BASE}:
                         require(original_path not in latest_paths(), 'new file on old tag')
                         if tag != TRANSFER:
                             require(original_path not in new_paths(), 'new file on old tag')
@@ -127,9 +162,9 @@ def target(doc, uri, paths, pages):
 
 def system_table(keys, rows, pages):
     counts = Counter(row['primary'] for row in rows if row['edition'] == 'current')
-    require(counts == {'IΣ₁': 21, 'PA': 37, 'PA supplement': 4, 'ACA₀': 25, 'Other': 19}, 'scope totals')
-    require(sum(int(r['pages']) for r in rows if r['edition'] == 'current') == 5817, 'pages in use')
-    require(len(rows) == 111 and {r['path'] for r in rows} == keys, 'paper keys')
+    require(counts == {'IΣ₁': 22, 'PA': 39, 'PA supplement': 29, 'ACA₀': 25, 'Other': 19}, 'scope totals')
+    require(sum(int(r['pages']) for r in rows if r['edition'] == 'current') == 12176, 'pages in use')
+    require(len(rows) == 139 and {r['path'] for r in rows} == keys, 'paper keys')
     guide = text('STRENGTH.md')
     index = text('verification/papers.md')
     articles = re.findall(r'^\| \[(.*?)\]\(\.\./(releases/[^)]+\.pdf)\) \| \[TeX\]\(\.\./([^)]+)\) \| (\d+) \| (.*) \|$', index, re.M)
@@ -147,6 +182,7 @@ def system_table(keys, rows, pages):
             {HN, 'releases/v1.21.0/double.pdf','releases/v1.23.0/schanuel.pdf',
              'releases/v1.28.0/double.pdf', 'releases/cfsg-audit-v1.0.0/cfsg.pdf'}, 'earlier editions')
     induction = {
+        'releases/bsd-rank-v1.0.0/trace-zero.pdf',
         ABELIAN,
         ABC,
         'releases/v1.28.0/erh-isigma1.pdf',
@@ -180,7 +216,7 @@ def featured(intro, rows):
                 'flt-isigma1-v1.0.0/flt.pdf', 'gaps156-isigma1-v1.0.0/prime-gaps.pdf',
                 'vojta-isigma1-v1.0.0/vojta.pdf', 'cfsg-transfer-v1.0.0/transfer.pdf',
                 'graph-isomorphism-v1.0.0/graph.pdf', 'abc-isigma1-v1.0.0/abc.pdf'},
-        'PA': {'v1.26.0/artin.pdf', 'v1.39.0/density.pdf'},
+        'PA': {'bsd-rank-v1.0.0/rank-equality.pdf', 'v1.26.0/artin.pdf', 'v1.39.0/density.pdf'},
     }
     for system, papers in expected.items():
         lines = [x for x in intro.splitlines() if x.startswith('| **' + system + '** |')]
@@ -193,7 +229,7 @@ def featured(intro, rows):
 
 
 def catalogue(keys, rows):
-    require(len(rows) == len(set(rows)) == len(keys) == 4067, 'research count')
+    require(len(rows) == len(set(rows)) == len(keys) == 4720, 'research count')
     require(keys == set(rows), 'research documents')
 
 
@@ -217,8 +253,8 @@ def paper_sources(keys, paths, pages):
                 uri = uri[:-2]
             require(target(k, uri.decode('ascii'), paths, pages), 'article target ' + k)
         links += len(found)
-    require(links == 318, 'source addresses')
-    print('111 TeX digests, 111 digests masking project URLs and 318 source destinations agreed.')
+    require(links == 535, 'source addresses')
+    print('139 TeX digests, 139 digests masking project URLs and 535 source destinations agreed.')
 
 
 def paths_and_pages(names):
@@ -231,7 +267,7 @@ def paths_and_pages(names):
             paths.add(key)
     rows = table('page-images')
     pages = {r['path']: int(r['pages']) for r in rows}
-    require(len(rows) == len(pages) == 334 and sum(pages.values()) == 17658, 'print inventory')
+    require(len(rows) == len(pages) == 362 and sum(pages.values()) == 24017, 'print inventory')
     require(set(pages) == {k for k in names if k.endswith(('.pdf', '.pdf.gz'))}, 'PDF files')
     for r in rows:
         k = r['path']
@@ -311,6 +347,17 @@ def paths_and_pages(names):
                 'six-colour web location')
         internal += target(k,r['target'],paths,pages)
     require(internal == 17, 'six-colour project links')
+    rank = table('v145-links')
+    require(Counter(r['paper'] for r in rank) == RANK_PAPERS, 'rank paper addresses')
+    require({r['path']: int(r['web']) for r in rows if r['path'] in RANK_PAPERS} ==
+            RANK_PAPERS, 'rank address inventory')
+    internal = 0
+    for r in rank:
+        k = r['paper']
+        require(1 <= int(r['page']) <= pages[k] and r['target'].startswith('https://'),
+                'rank web location')
+        internal += target(k, r['target'], paths, pages)
+    require(internal == 235, 'rank paper project links')
     return paths, pages
 
 
@@ -378,10 +425,17 @@ def six_paths():
             {LOC+'v144-changes.tsv'})
 
 
+@lru_cache(maxsize=1)
+def rank_paths():
+    return ({r['path'] for r in table('v145-changes') if not r['prior_sha256']} |
+            {LOC+'v145-changes.tsv'})
+
+
 def inherited(names):
-    # Recover the five preceding public inventories from successive change tables.
+    # Recover the six preceding public inventories from successive change tables.
     items = {k: digest((ROOT/k).read_bytes()) for k in names if k != MANIFEST}
     for name, size, expected in [
+            ('v145-changes', 12009, '80d03b24bb03e511720c06b1f4cc6434720e533cfbb1e1bd7edd7e2cac83b336'),
             ('v144-changes', 11908, '3f6d3f3ea851a98eee152116b1626199394e8178eec4d8f7eb4a81a161674f07'),
             ('v143-changes', 11884, '3bb5e2951cd80c3d1cf82451c5f69ea2596bee624600c2a40fbb88925a6ff675'),
             ('v142-changes', 11776, '1cd0c730616f99140bc345a50ce421aa0e681ffb498a075708c9deed87820e3a'),
@@ -414,7 +468,7 @@ def main():
     keys = {k for k in pages if k.startswith('releases/')}
     require({k for k in names if k.startswith('releases/') and k.endswith('.tex')} ==
             {k[:-3]+'tex' for k in keys}, 'TeX files')
-    require(sum(pages[k] for k in keys) == 6228, 'total pages')
+    require(sum(pages[k] for k in keys) == 12587, 'total pages')
     rows = table('paper-systems')
     system_table(keys, rows, pages)
     paper_sources(keys, paths, pages)
@@ -426,7 +480,7 @@ def main():
     reject('pages in use', system_table, keys, [dict(rows[0], pages='0')]+rows[1:], pages)
     reject('paper keys', system_table, keys, rows[:-1] + [dict(rows[-1], path=rows[-2]['path'])], pages)
     reject('application', system_table, keys, [dict(rows[0], entry='absent')]+rows[1:], pages)
-    print('106 current papers with 5817 pages. Five earlier editions. 111 PDF and TeX pairs, 6228 pages.')
+    print("134 current papers with 12176 pages. Five earlier editions. 139 PDF and TeX pairs, 12587 pages.")
     notes = {k for k in names if k.startswith('research/') and k.endswith('.md')}
     origin_text = text('verification/origins.md')
     links_in_register = re.findall(r'^\| \[[^\]]+\]\(\.\./(research/[^#)]+\.md)\) \|',
@@ -439,7 +493,7 @@ def main():
     require(len(set(contributions)) == len(contributions) == 32, 'Smith-Toda contributions')
     catalogue(notes, links_in_register)
     reject('research documents', catalogue, (notes-{links_in_register[0]}) | {'research/nonexistent.md'}, links_in_register)
-    print('4067 research notes and guides. 334 PDFs, 17658 pages including working and historical papers.')
+    print("4720 research notes and guides. 362 PDFs, 24017 pages including working and historical papers.")
     copies(table('readings'), names)
     versions = table('working-versions')
     require(len(versions) == len({r['source_sha256'] for r in versions}) == 123
@@ -456,6 +510,7 @@ def main():
                      ('#no-such-heading', 'anchor README.md#no-such-heading'),
                      ('releases/v1.39.0/density.pdf#page=562', 'page range releases/v1.39.0/density.pdf'),
                      ('releases/v1.39.0/density.tex#L0', 'line range releases/v1.39.0/density.tex'),
+                     (GIT+'/blob/'+SIX_TAG+'/'+RANK, 'new file on old tag'),
                      (GIT+'/blob/'+ABC_TAG+'/releases/v1.44.0/lower.pdf', 'new file on old tag'),
                      (GIT+'/blob/'+PART_VI+'/'+ABC, 'new file on old tag'),
                      (GIT+'/blob/'+ABC_BASE+'/'+ABC, 'new file on old tag'),

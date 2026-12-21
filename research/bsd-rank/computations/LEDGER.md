@@ -1,0 +1,74 @@
+# Exact finite calculations for the arithmetic rank comparison
+
+## Result and reproduction
+
+The fixed calculations listed below pass. The central numerical evidence on the PA route is the family of small algebra and trace calculations in ML, especially the two exceptional levels, the five residue matrices and the switch at three. EQ and RA also use symbolic identities and rational bounds. The rest of the comparison uses parametric arguments whose inputs vary with the curve or the measurement. A test of finitely many examples has no force for those quantifiers.
+
+Run from this directory with Python 3.10 or later.
+
+~~~text
+python -I -B -X utf8 replay.py
+~~~
+
+The isolated run used CPython 3.12.16. The [program](replay.py) uses integer arithmetic and fractions. It embeds the displayed constants, congruences, equations and expected coefficients, generates its own tables, performs its own elimination and reads no files. It uses no third-party libraries, random choices, subprocesses or network access. It refuses optimized execution because the comparisons use assertions. A successful run exits zero with the final line `PASS  all listed exact finite checks`. The [complete output](EXPECTED.txt) is reproducible up to line endings. No evidence file or hash is read by the program.
+
+The [source register](PINS.tsv) gives one-based line counts and SHA-256 of UTF-8 bytes after CRLF to LF conversion, preserving the presence or absence of a final newline. Paths start at the arithmetic rank project directory. The sources checked agree with EQ v14 and ML v6. Volume numbers refer to `draft/general/vol01.tex` through `vol16.tex`. W denotes the matched-witness assertion in PROJECT.md, proved on the route through XIV, LW and EQ. OU denotes `ordinary.tex`. The register includes the optional two-position supplement to LW.
+
+## Fixed calculations on the PA route
+
+Line numbers in this ledger refer to the assembled TeX sources. Expected values are checked inside the program. The mathematical interpretation of each finite table still uses the cited argument.
+
+| Source and routine | Replay and use |
+| --- | --- |
+| RA 390–465, 477–610, `rank_bounds` | Compares the telescoping majorants by integer powers. At the lower bound $D=96$ it obtains $N=709$. The base $(13/12)^{16}/(4/3)^5$ is below one and its 704th power is below $800^{-16}$. It also evaluates the exact tail at 709. The square-prime savings, truncation margins and final $257/1000-4/800>1/4$ are rational comparisons. The argument with variable $N$ uses the binomial theorem in RA. The 4,899 monomial coefficient controls for degrees 1 through 23 are supplementary. The large cutoff $2^{256}$ occurs in inequalities, with no termwise summation to that cutoff. |
+| EQ 5273–5291, `duplication` | Alternating subset expansion of both Sylvester determinants over $\mathbb Z[A,B]$ gives $4A^3+27B^2$ and $256(4A^3+27B^2)^2$. Checks the bound by $2^{90}X^{30}$ including both curves. This covers all coefficients in the determinant identities. Reduction to primitive coordinates and the height proof use EQ. |
+| ML 23261–23315 and 23373, `permutation_columns` | Generates the full ordered-pair matrices. A cross ratio in the permitted set is detected by $t=s\bar t$ for a nonzero numerator $t$ in the quadratic algebra. The determinants have residues $1$ at size 12 modulo 3 and $4$ at size 30 modulo 5. |
+| ML 31074–31144, 40287–40305, `additive_cocycles` | All symmetry and three-variable relations, including those with a term beyond the truncation. For $p=3,5$ and $2\le n\le 2p^2-2$ the corank is one precisely through $p^2$. The displayed binomial generators survive and solve every equation there. Totals of 56 and 552 pivots are sums over degrees. |
+| ML 32870–32880, 33024–33092, `projective_five` | Enumerates the 120 projective maps and 60 determinant-square maps, 15 involutions and 24 elements of order five. Checks the two transported columns, their independence from the transporting map, the two Gram matrices $150I-30J$, $30I-6J$, the vanishing cross term, all 900 entries of the cubic operator identity and the printed column at $(0,1)$. |
+| ML 3331–3346, 6986–7008, 18488, 50245–50266, 51925–51944, 52493–52501, 52717–52727, `local_tables` | Primary unit residues, trace-zero matrices and generating ranks, all 20 smooth short models at five, four traces and discriminant orders, the 24 displayed local equations, two lists of six unit classes and the four last valuations. The interpretation of the local actions and lifting across arbitrary powers is mathematical. |
+| ML 6007–6077, 6116–6155, 6219–6236, 6284–6357, `restricted_lines` | Four auxiliary counts at seven and eleven, six rational rows, the second rational parameter list and four rows in $\mathbb Q(\sqrt5)$ with both reductions at 19. Recovers the six invariants. The exhaustiveness of the rational parameters uses the descent and torsion arguments in ML. |
+| ML 15620–15636, `delta_series` | Forms $(E_4^3-E_6^2)/1728$ through degree 15 from the two divisor sums and checks the initial and geometric tail margins. |
+| ML 6420–6474, 54017–54196, 54321–54379, 61923–61964, `klein` | Exact identities for both transformations of the binary forms, the Hessian and the degree-six factorization. Expands the change along $(F_U,-F_T)$, checks $T^2=H^3-1728F^5$, all 19 and 51 nonzero coefficients, divisibility by $27^k$ and zero remainders. Checks the four original unique minima and the later minima including ties. The 12 allowed residue pairs each give **two polynomial** reductions, $81\bmod243$ and $729\bmod2187$, with both higher digits indeterminate. |
+
+## Exceptional equations in ML
+
+ML 61727–61769 uses ML 60870–61524 for the six non-CM exceptions. The cases $0,1728$ use ML's own CM construction. This distinction determines which calculations are required.
+
+1. `exceptional_curves` takes the six displayed equations and twists from ML 60887–60897. It checks the invariants and discriminant supports, valuations in ML 61501–61505, the level divisibility for those inputs, the two factorizations and discriminant square classes at 61220–61235 and the four roots with ordinate squares at 61334–61341.
+2. `symbols` follows ML 60930–61045. It constructs every primitive bottom-row orbit modulo the level, lifts it to a determinant-one matrix and imposes both additive edge equations. The Hecke rows use Euclidean divisions with signed bottom rows and subtraction at the two endpoints. Rational elimination gives successive dimensions $(90,15,2)$ at 50 and $(546,91,6,2)$ at 338. The last dimensions use all rows for the specified initial eigenvalue equations. The checks of $\lambda_2,\lambda_3,\lambda_\ell$ and all 18 printed good-prime entries use both basis vectors at every row. The 56 good-prime point counts are direct character sums.
+3. The level-50 divisor-sum comparison is checked through index 30 on its support. For level 338, the primes up to 2184 outside $2,3,13$ with $p\equiv2\bmod3$ or $p^6\not\equiv1\bmod13$ give $(246,237843,0)$ for their number, sum of squared eigenvalues and sum of squared residues modulo three. For these further eigenvalues the program checks both solutions on their chosen nonzero rows. The justification for using a scalar at the other rows is ML 60991–61017, followed by multiplicativity and the prime-power recurrence at 61077–61102. The scalar-action theorem and the coefficient cutoff remain necessary.
+4. `cubic_coordinates` checks the small norms and prime splitting in ML 61161–61216, the character tests at 43 and 61 in 61258–61265, and the five residue matrices in 61295–61325 and 61398–61488. The arithmetic uses the smaller nontrivial cube root in the split case and the basis $1,\zeta$ with $\zeta^2+\zeta+1=0$ in the quadratic case. All 16 rows agree with the printed strings and the ranks modulo three are $3,1,2,6,4$. The program does not infer a Galois action or prove the induction on the trace modulus.
+
+## Further checks and scope of use
+
+| Passage | What was checked and what remains in the proof |
+| --- | --- |
+| SG 1.2 and 8.2, SR sections 2–5, CE 1405–1424, 5412–5521 | `comparison_constants` verifies rational margins including $247/256<31/32$, $1003/1024<127/128$, restoration of short weights, the coefficient budget and the constant and slope in the support-diameter bound. Checks of the radius estimate for successive multiples of 16 through 1024 are supplementary. The proof for general indices, the actual signed prime sums, both signs at one resolution and the partition into rectangles remain in SG, SR and CE. |
+| VII 94.1, VIII 112.8, IX 128.4, EQ 11435–11450 and 19159–19207 | `comparison_constants` computes the trace of the two adjugates and checks $399/400$ and $399/484>3/4$. For the two sharp examples it computes the second differences on each of the two independent error coefficients. It does not produce the measurements. |
+| XI 153.9, UC 619–677 | `matching` verifies the optional compressed certificate in UC. It generates all 384 signed matchings and resolves the first crossing in descending order of crossing count. All 28 totals agree. The 14,753 nonzero reductions have absolute weight 102,402 and the terminal coefficients vanish. It also checks the coarser error allowance from XI, which suffices independently of the compressed certificate. Both arguments require the local relations and the summed product comparison. |
+| XII 1356–1357, 6798, 8207, XIII 3186, 184.1 and 191.17, XIV, EQ 22504–22542 | `comparison_constants` checks the exponent $100+4000000-2\cdot4000500=-4000900$, strict separation of the vertical and horizontal depths, and both spanning inequalities at $t=10^{-300}$ with twenty auxiliary labels and $3/t^2$ further labels. It checks the arithmetic of their fractions without materializing the labels. |
+| W via LW 7.6, EQ 4.6–4.8, 5194–5247 and 7340–7394 | `return_constants` verifies the two-position numerical margins and the lower and upper frame margins. The optional finite-tolerance calculation in `teams/25/release/repairs.tex` uses $N/36\le d\le N/16$ and a normalized loss $12/10^6+792\cdot676/10^{11}<2/10^5$. With $c=(8/9)(1-2/256)-24/(5\cdot256)-2/10^5$ one has $4\cdot36<169c$. No point is chosen by the replay. The actual supply, the ordinary height comparison and independence of a variable tuple use XIV, LW, CE, AX and EQ. |
+| ML 2924–2992 | `eleven_example` is an independent, optional illustration. It evaluates the digit products modulo $q^{55}$ and $Z^{11}-1$, the 30 coefficients, Fricke and Hecke tests through index six, four point counts and both the cubic and differential identities through degree 54. |
+
+## Coverage of the remaining sources
+
+* In I 120–162 the central coefficient normalization agrees with RA. The alternative nonvanishing argument in I and the prime estimates there are analytical proofs. The replay covers the RA numerical argument used for the precision-four witness.
+* In II–VI the arithmetic interpretation, simultaneous choice, conditional ranks, local families, evaluation and pressure are parametric. In VII–XIV the specific checks above supplement the proofs of the slope, period, calibration, matching and return comparisons. In XV–XVI the moving section and signed upper bounds require the general arguments. I found no further fixed input table on this route by reviewing the computation register and searching the assembled volumes for calculation, enumeration and external-data references.
+* RC, PU, AX and OU use quantified constructions and estimates. CE, LW, UC and EQ also have such arguments beyond the fixed checks above. In particular a finite run cannot witness the required common arithmetic measurements, verify every lift of a local action, choose a simultaneous reference, or transfer a limit inequality. Those deductions require their individual mathematical reviews.
+
+## Relation to the computation register
+
+The run is self-contained. The source survey used CHECKS.md, PROJECT.md, VERIFICATION.md, the assembled papers and selected mathematical routines in `check.py`, `working/rank-equality-check.py`, `teams/02/exceptional-check.py`, `teams/05/switch3-check.py` and the switch and field audit scripts of team 04. These scripts are unnecessary for reproduction. No historical driver, generated verifier or external binary was invoked by the replay.
+
+| Entries of CHECKS.md | Treatment |
+| --- | --- |
+| C1, C7–C9 | The RA coefficient and numerical arguments are covered above. Trace-zero examples, historical collections of bounded tests, graph and order examples, article structure and typesetting reports are excluded. |
+| C2–C6 | The JSON maps for the separate CM paper, congruent-twist and prime-rank tables, derivative and fixed low-rank examples belong to other assertions. In particular the CM certificate in C2 does not supply the two special invariants in ML 61740–61760. |
+| C10–C20 | Includes tests on alternative weak-arithmetic constructions and diagnostic families for the general comparisons. The checks above address the particular SG, SR, CE, UC and LW constants. The remaining example families, structural reports and arithmetic for separate papers are excluded. |
+| C21, C23, C27, C30, C33, C35, C39, C43, C46, C48, C50, C52, C55, C56 | Earlier EQ checks include specializations of the duplication matrix, examples of periodicity, kernels, choices, waves and height bounds. The determinant computation here is symbolic. The listed EQ numerical comparisons use the v14 text. Earlier editions, random or bounded samples and reference scans are excluded. |
+| C49, C53 | The switch, local and exceptional calculations needed for ML's concluding route are detailed above. ML 40669–41460 gives a second proof using theta series and formal parametrizations. ML 61762–61768 expressly invokes the finite trace argument instead. The theta coefficient and slash tables of C53, and separate nodal examples in ML 45346–45375, are outside this replay. |
+| Other entries through C56 | Tests for related modules, including the separate weak growth and search arguments, are outside the arithmetic release route considered here. No claim of reproducing the entire historical test collection is made. |
+
+## Interpretation
+
+For a fixed integer calculation a reader may expand the indicated recursions into finitely many additions, multiplications, divisions with remainder, exact comparisons and elimination steps. All rational divisions in elimination use nonzero pivots, and finite-field inversions use nonzero residues. Polynomial equality is checked by coefficients. Equalities for homogeneous binary forms are checked at the second variable equal to one, which retains every coefficient in a fixed degree. These are finite arithmetic verifications. Passing the replay supplies no formal proof of PA provability, no automatic check of the surrounding arguments and no bound for a search of arbitrary height or precision.

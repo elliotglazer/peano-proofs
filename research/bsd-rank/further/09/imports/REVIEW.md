@@ -1,0 +1,15 @@
+# Protocol A review of unpublished inputs to the PA rank comparison
+
+**Finding.** I found no step in the checked PA rank deductions whose only proof is an assertion of OpenAI I, II or R. I found no unrepairable dependency on those papers. This is a targeted dependency review of the 28 sources pinned in [CORPUS.tsv](CORPUS.tsv). It does not certify every hypothesis of every internal comparison, the full rank theorem, or any stronger leading-term assertion.
+
+The numbers V1 through V16 here mean volumes of the arithmetic series. In those volumes I, II and R denote the OpenAI preprints on elliptic RH, finiteness of Tate–Shafarevich groups and rank, respectively. The bibliographies point to the 19 December 2026 papers at revision 82134501e62799757b9ca899d24403885c3dd1bf. In EQ, a bare Roman numeral such as I in “I 9.20” instead denotes the project's volume. I checked the target using its statement and the invoked bounds. I gave no theorem credit to the three preprints.
+
+## Decisions affecting use
+
+* **Use the finite-release RA.** The superseded root rank-arithmetic.tex, lines 1129–1133 and 1236–1239, invokes R and Low in connection with a rank-zero and rank-one leading-term claim. This would be a real attribution and proof problem if retained without independent qualification. Its LF hash is 461d02bc754d98af4ad418dbc88875d2806245e37406609e4737592c92d8f505. The pinned RA, lines 1530–1568 and 1619–1627, makes the stronger estimate conditional. EQ needs no such assertion. No source edit required in the selected RA.
+* **Keep the hypotheses on one system.** In particular RA 1055–1059, 1181–1183, 1250–1258 and 1593–1618 require common rows, fixed coordinates and simultaneous slope bounds. V2 1622–1652 allows specified presentations in a fixed ordinary finite tower. It does not allow arbitrary induction on the new predicates. V2 23008–23034 gives a possibly smaller height, with equality at zero. Global old-height equality would require the additional maximality criterion. The checked EQ inequalities use the weaker conclusion.
+* **Make two potentially misleading references explicit when editing.** V12 1714 calls the quotient comparison “an input from R, (13.6)”. On the actual smaller packets use V12 20665–20723 with its stated tail and twist tests. V1 9184–9186 reports a normalizer assertion about the source CM system. It can be phrased conditionally on that system lying in the normalizer. Lines 9187–9192 separate this remark from the estimates used. Neither passage licenses an extra arithmetic theorem.
+
+## Checks and limits
+
+I scanned TeX before the bibliography with comment tails removed. The manifest records the 53 source citation start lines and 1,192 additional candidate lines, counted within each paper. The latter include internal volume references and incidental notation. I checked the direct citations and traced the high-risk ordinary-language references against local derivations, recording the relevant passages in [NOTES.md](NOTES.md). File paths are relative to work/bsd-rank. Hashes use UTF-8 text with LF newlines. Later revisions need a fresh check. This review used source reading and text comparisons only.

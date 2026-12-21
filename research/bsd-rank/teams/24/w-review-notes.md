@@ -1,0 +1,50 @@
+# Working notes on the two selections and the point calculation
+
+These notes concern the transfer to the point comparison on an already specified arithmetic system. The proof (`teams/24/w-review-proof.tex`) gives standalone statements for the new comparisons. The audit (`teams/24/w-review.md`) records inputs and their locations.
+
+## Three meanings of support
+
+A receiving intersection has an upper price bound. A cell in a distribution has positive mass. A packet on a horizontal cut has a point index. These data live at three different steps.
+
+For the receiving intersection I first considered recomputing the price on the images of a pair of finite joins. This loses degree information. For a quick model take the Boolean lattice of subsets of the positive integers with masses \(2^{-n}\), and degree zero except degree \(-1\) on sets containing a given atom. On an atom of very small mass this already defeats any modulus depending only on the total upper bound. A single upper semicontinuous example with no local lower bound is the modular degree
+\[
+                     D(A)=-\sum_{n\in A}1
+\]
+with value \(-\infty\) allowed. The singletons converge to the empty cut in rank and their degrees stay \(-1\). For an upper semicontinuous degree, the cut itself can be priced by the infimum of the pressures penalized by \(m\Delta\), with \(m\) fixed while replacing a reference by a rank approximation. It is the old priced intersection which must be entered. The finite joins only recognize its rank name. A separate danger appears at a place. In \(\mathbb Z_p^2\), the directions \((1,0),(1,p)\) meet trivially before reduction, while their reductions span one common line.
+
+For distributional support, let \(E\) be a prescribed event of \(Z_{ca}Y_a\). Make two lists of \(m\) active leaves with the **same** blank \(c\). Let \(D\) be the difference of the two empirical frequencies. The off-diagonal terms cancel because the two-leaf law on the common blank is the same in all placements. Thus \(\mathbb E D^2\le 2/m\). Against any commuting event of the new unary label the difference in integrals is at most \(\sqrt{2/m}\). Without the two-leaf hypothesis, equal marginal laws would allow two fair bits to agree in one placement and be opposite in another. Positive joint cells would then have no common support. Once the common cells have been chosen, repetitions in the product use distinct copies of the entire conditioned pair. The two-leaf test does not authorize multiplying the probabilities of overlapping events.
+
+The point calculation has a different logical order. Fix the detector signs and choose one lower prefix \(T_n\) on the final horizontal word. The bracket comparison is for every admissible pair, so the upper factor may vary with the comparison prime. Success on a packet descends by exact normalized incidence to the same horizontal lattice. The loss to transport is at most \((1+\zeta)a+e+f\) for a change \(a\) in the tested cut, \(e\) in the packet and additive error \(f\). Two distinct successes would put at least \((1-2\zeta)|T_n|\) minus the two losses inside the intersection of the distinct packets. The packet overlap bound is \(\tau n\). The comparison works separately on each axis.
+
+## A tied optimization
+
+I tried to infer the same packet just from the same pressure function and rank. This fails already on two equal zero-slope summands. The cuts on the two separate coordinate lines both optimize at strike zero, and their packet indices are different. Even knowing the entire transform does not specify a selected line at the atom. The proof needs the already named lower cut or a common extremal choice.
+
+For a possible extremal choice put \(J(X)=D(X)+\mathrm{charges}-s|X|\). Move a lower test to \(s+u\) with \(u>0\), and let its optimizer deficit be \(\eta\). Supermodularity against a maximizer \(V\) of \(J\) gives \(J(V\cap Y)\ge J(Y)\). Therefore \(u d(Y,V)\le\eta\), and we need a lower bound on \(|Y|\). The next forward secant gives exactly that bound. The reverse comparison uses the join and the preceding backward secant. An error in the old maximizer contributes twice its deficit divided by \(u\). This is why the finite tests check arbitrary approximate competitors as well as exact extremes.
+
+## Which quaternion entries are forced
+
+Averaging over the right units forces a standard model for the projected rows. Positivity and \(H\preceq 8\bar H\) make the residuals of the projected rows small on the actual table. This recovers the real part of \(H(u_\alpha,u_\beta)\) and all within-axis products. It leaves three possible imaginary coefficients between different axes. With \(H(u_1,u_2)=i/2\) and unit diagonals the norm squared of \(u_1+i u_2\) is three. Right averaging gives two. No test with a common real direction or with only one axis detects this discrepancy.
+
+I next imposed exact invariance of *all* unlifted real entries. The issue is that the old real span may be smaller than the real space generated by its left quaternion multiples. In the homogeneous irreducible rank case this distinction can disappear. To keep it present, use eight independent left quaternion generators, with the old real coordinates forming two quaternion blocks. The right action on each block is the ordinary real four-dimensional action. Perturb the Gram by a pure imaginary coefficient times a real skew matrix. A useful skew block is
+\[
+              S_a(p,q)=\Re(a p i\bar q).
+\]
+Its transpose is \(-S_{\bar a}\) and it averages to zero. For one pair of central directions a perturbation supported between two blocks suffices, but then a different maximal minor inside one block could escape the example. Placing \(S_1\) on both diagonal blocks and \(S_{1+2i},S_{1-2i}\) off the diagonal remedies this. Use the quaternion multiple \((i+j+k)/16\) of this block matrix. The norm estimate \(4\sqrt3/16<1/2\) gives a uniform positive floor. The projection of a generator onto the central real subspace has norm \(1/2\). Every normalized projected candidate is one of the eight rows \(v_{\alpha,t}\), up to sign. In these coordinates the imaginary entry is
+\[
+     \tfrac1{16}\Re(\bar t (i+j+k) s a_{\alpha\beta})\,i.
+\]
+At \(t\ne s\) its leading integer is odd. For different blocks and \(t=s\) it is \(2\) or \(-2\). Consequently every maximal pair fails, including every tie convention. This is a counterexample to the maximal-minor rule applied after weakening the invariance hypothesis. It does not disprove the existence of another pair of linear combinations on this example. It is also excluded by simultaneous translation of both **linked** generators, as required in the actual comparison.
+
+The repair can be small. For \(b=i,j,k\), read the real entry between \(u_\alpha\) and the row for \(b u_\beta\), then simultaneously translate the two linked entries by a signed unit anticommuting with \(b\). Take \(j,i,i\) respectively. The model entries are opposites, so half the measured discrepancy plus the residual error bounds the missing coordinate. Conjugate symmetry treats the reverse order. This needs three comparisons per unordered axis pair on an initial orbit, all before the induction on grades. The target point theorem uses only same-axis entries, repeated real directions and the real first directions at the final tensor. The stronger tests protect the full simultaneous quaternionic assertion.
+
+## Occurrences, rank units and arithmetic limits
+
+Let the first reference be \(R\) and present the second as \(B^+/B^-\) inside \(A R\) at the earlier realization. For a later pair of intervals, take both second-reference preimages in their own \(P_i A R\). Extend only by the missing ordinary factors. In the resulting \(P_1P_2 A R\) the upper term is the meet of the two upper cylinders. The lower term is the sum of the two lower faces with \(P_1P_2B^-\) included. Using the same reference twice as independent factors would change the rank of the intersection of a repeated fair event from \(1/2\) to \(1/4\). The product rank law for selected cuts is a separate input. At an intervening limit the calculation runs on the prescribed joint preimages for that step. The formula does not assert existence of one numerical stage simultaneously realizing every future cut.
+
+One accounting distinction matters in the original comparisons. On \(q\) disjoint initially successful groups the mass is \(\pi^q\), \(\pi\ge p/4\). The later reference-tree tests have extra normalization costs. The original proof pays them by targeting whole score error \(\nu\pi^Q\omega\). Only then may the separate placement cells \(C,E\) be chosen, for which \(q\) independent copies cost at most \((G_0G_1)^q\). If the alternate grouped construction in `teams/24/states.tex` is used, stay on it throughout. No identity of its chosen support with the first construction is needed.
+
+At fixed outer index \(i\) the new clear restriction on the blank and every vertical preimage are independent of the displacement \(j\). Inner tolerances can now absorb reciprocal masses, finite counts and powers specified at \(i\). This does not make a vertical error small after multiplication by a growing power at its own limit. The sequence \(2^{ai-i^2}\) demonstrates the distinction. Likewise, \(1_{z=i}\) disappears for every fixed \(z\), while the largest error on the current menu stays one. The uniform assertion needs all arithmetic moving selectors. Once a fixed arithmetic trace formula is available, the least failing numbered request gives that uniformization. A compact band requires the separate penalty and dense-test argument before the mesh is fixed.
+
+The mixed endpoint subtraction is equally sensitive to order. Retain the true rank \(u_s\) in the coefficient \(u_s c'_s\) until the shift cancels exactly. If \(u_s=1+1/s,\ c'_s=s\), premature substitution of the limiting rank on one side loses one. Both signs must use the actual translated diagrams on the same preimages. The neutral replacements supply rank comparisons only.
+

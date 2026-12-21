@@ -1,0 +1,23 @@
+# Changing the shape at three in the five-torsion switch
+
+## Motivation and local freedom
+
+The three-primary congruence in the original switch would keep every normalized discriminant order fixed. At good ramification index twelve the image at three on five-torsion is already absolutely irreducible of order twelve. Thus the entire image comes from the subgroup of inertia with five-power quotient. Its normalized lift is rigid up to three smooth framing coordinates in 13, additive.tex (`teams/13/additive.tex`). The common residual action is sufficient at this place. This frees the parameter at three without changing the level support.
+
+For a prescribed ball about an integral \(q_0\), first choose the numerator \(M\) by the Chinese remainder theorem. The specialization proof for \(J(M/s)\) uses a determinant over a short interval of an arithmetic progression. Keep its numerator \(M\) and take \(s\equiv1\) on a progression with spacing \(3^wM\). Only the bound for differences of the interpolation nodes changes. The matching of all five-torsion points over two still supplies a linear map realizing the six projective labels, and the global sign correction can absorb a factor of three. The final invariant stays \(J(q)\).
+
+## Extracting the ternary ball
+
+Normalize the Klein column \(V\) using the two binary forms of degrees twenty and thirty. The derivative of its invariant in direction \(K\) becomes \(-60h^2t/\Delta\) for \(h=c_4,t=c_6\). Rather than invert the projective parameter at a local point of the modular curve, I expanded both forms on the full line \(V+zK\). Each coefficient is a sum of integral multiples of \(\Delta^k h^u t^e\), with the factors \(27^k\) dividing the integer coefficients. The fixed recurrence in `teams/05/switch3.tex` evaluates these numbers by successively cancelling their lowest powers at \((X,1)\).
+
+For \(d=1\) and \(d=5\) with \(v_3(A)\ge3\), the choice \(v_3(z)=-1\) gives unique minimum terms in both forms. This brings the invariant to order four. For \(d=3\), a minimum-term calculation fails because multiple terms tie. The correct parameter is \(z=x/(3B)\) with \(x\) close to one. Divide the weight-twenty expression by nine and clear the denominators \(B^{12},B^{20}\). They cancel in the invariant. The two resulting polynomials have respective orders four and six. The proof uses all twelve admissible low-digit pairs for \(A/3\bmod3,B\bmod9\). Higher digits are indeterminates, and reduction is coefficientwise through the first nonzero digits. This covers the nonunit \(B\) cases by the same calculation. The resulting order of the invariant is one, selecting the very ramified ordinary line after a twist at three.
+
+## What no five-congruent switch can change
+
+The order-twelve inertia group permutes the three reduced two-torsion abscissas through \(S_3\). The kernel is precisely the projective kernel on five-torsion. Thus the totally ramified cubic field over unramified constants is intrinsic up to conjugacy. The Eisenstein equations obtained by translation, reciprocal scaling or reversal have discriminant order three in the rows now sent to \(v_3(j)=1\) and order five in the rows initially sent to \(v_3(j)=4\). This rules out moving the latter into the former by a different five-congruent pencil.
+
+## Prescribing the higher linear order on the conductor-243 row
+
+The local test 04, b04:tfe (`teams/04/level243-local.tex`) requires \(v_3(A')\ge3\). At invariant order four one can simply put \(q=-3jx\). Then \(f\equiv1\) and \(g/h\equiv1-x\bmod3\). The unique unit root lifts, and stopping after any prescribed number of digits forces \(v_3(A')\) to any chosen value at least three. This argument already suffices following a first switch to order four. In that approach both moduli exclude three and the second preserves only the original fixed primes. The point identifications compose, so no modularity comparison at the intermediate equation would be needed.
+
+The proof uses a direct prescription instead, with only one switch. Write \(H=v_3(h)\). At discriminant order five set \(z=3^{b-4}x\) with \(b=\min(H,a_*+1)\) for desired order \(a_*\). The normalized numerator has a linear reduction with unit slope. At discriminant order one take \(z=3^{-r}x\) with \(r=\min(a_*-1,2H-2)\). The denominator has one minimum term. The numerator has a degree-nineteen minimum and can tie only with its degree-twenty term, exactly at \(r=2H-2\). Thus the reduced polynomial on units again gives either a unit immediately or a simple unit root that admits any prescribed number of lifts. In both constructions \(q\) is integral at three and a single progression with ternary precision suffices.

@@ -6,9 +6,15 @@ This repository studies which finite mathematical statements have **one proof in
 
 [Current papers](verification/papers.md#articles) · [Research guide](RESEARCH.md) · [Main results](verification/guide.md) · [Scope](PROJECT.md) · [Verification](verification/README.md) · [Releases](verification/releases.md) · [Computations](verification/computations.md)
 
-The [public collection](verification/public/README.md) has **106 current papers**, including [PG156](#prime-gaps), and [five earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
+The [public collection](verification/public/README.md) has **134 current papers**, including [PG156](#prime-gaps), and [five earlier editions](verification/papers.md#earlier-editions-retained-for-comparison) retained for comparison. **Protocol_A tracked author verification** covers the claims and conditions in the [release register](verification/releases.md), under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). These are proposed informal arguments. The model author team conducted the recorded checks. They have no independent referee report or machine-checked derivation. The [working notes](verification/origins.md) and [historical catalogue](research/history/catalogue.md) include unsuccessful and superseded arguments.
 
 <a id="cfsg-series"></a>
+
+## Rank of elliptic curves over the rationals
+
+[The Birch and Swinnerton-Dyer rank comparison in Peano arithmetic](releases/bsd-rank-v1.0.0/rank-equality.pdf) · [TeX](releases/bsd-rank-v1.0.0/rank-equality.tex) · [Supporting papers](research/bsd-rank/README.md) · [Author verification](research/bsd-rank/VERIFICATION.md)
+
+Theorem 1.1 compares the rank of $E(\mathbb Q)$ with the order at one. Theorem 1.2 gives a finite search for a basis modulo torsion. For $y^2=x^3+Ax+B$, put $D_*=2^{2^{24}}(1+|A|+|B|)^{30}$. Five successive applications of $x\mapsto 2^x$ to $D_*^{3000001}$ bound the maximum of the absolute numerator and the denominator of the abscissas. The [proof of the bound](releases/bsd-rank-v1.0.0/rank-equality.pdf#page=60) separates the search for rational points from the analytic precision required to detect the first nonzero coefficient. The uniform proof of the rank statement uses PA. The leading coefficient formula is outside its scope.
 
 ## Classification, graph isomorphism and Σ₁ induction
 

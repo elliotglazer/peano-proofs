@@ -1,0 +1,51 @@
+# The Birch and Swinnerton-Dyer rank comparison
+
+[Main paper](../../releases/bsd-rank-v1.0.0/rank-equality.pdf) · [Statements](../../releases/bsd-rank-v1.0.0/rank-equality.pdf#page=3) · [Final deduction](../../releases/bsd-rank-v1.0.0/rank-equality.pdf#page=60) · [TeX](../../releases/bsd-rank-v1.0.0/rank-equality.tex)
+
+For every elliptic curve over the rationals, the algebraic rank equals the order of vanishing of its Hasse–Weil function at one. The paper gives an informal proof in Peano arithmetic of the [uniform numerical formulation](PROJECT.md) and an elementary height bound for a basis modulo torsion. It concerns the rank. The leading coefficient formula and the general rank comparison with $\Sigma_1$ induction are outside the result.
+
+The [315-page synthesis](../../releases/bsd-rank-v1.0.0/rank-equality.pdf) uses eleven companion papers and sixteen volumes of arithmetic comparisons. For the upper bound begin with §2, for the lower bound with §§3–4, and for the search for generators with §§5 and 8. The supporting arguments in §§6–27 may be read as needed. The [source guide](SOURCES.md) identifies the original OpenAI papers and changes in the comparison arguments.
+
+**Protocol_A tracked author verification** · 21 December 2026 · `bsd-rank-v1.0.0` and `public-v1.45.0`. [Applications](VERIFICATION.md) · [Research notes](RESEARCH.md) · [Findings](FINDINGS.md) · [Finite calculations](computations/LEDGER.md) · [Hashes and sizes](inventory/papers.tsv)
+
+## The papers
+
+| Paper | Pages | Principal use |
+|---|---:|---|
+| [EQ · The Birch and Swinnerton-Dyer rank comparison in Peano arithmetic](../../releases/bsd-rank-v1.0.0/rank-equality.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/rank-equality.tex) | 315 | Theorems 1.1 and 1.2. Proofs in §5. Rank equals order of vanishing for elliptic curves over the rationals. The search for a basis modulo torsion admits an elementary height bound. |
+| [RA · Finite tests for the Birch and Swinnerton-Dyer rank equality](../../releases/bsd-rank-v1.0.0/rank-arithmetic.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/rank-arithmetic.tex) | 21 | Theorem 1.1 and Proposition 4.3. The point and analytic tests are primitive recursive. The success at precision four need not detect the first nonzero coefficient. |
+| [RC · Two arithmetic comparisons for the rank of an elliptic curve](../../releases/bsd-rank-v1.0.0/rank-comparison.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/rank-comparison.tex) | 21 | Lemma 1.1 and Theorem 1.2. A least witnessed index suffices for the lower comparison. The upper exclusion treats every witness. |
+| [TZ · A finite construction of primes of trace zero for elliptic curves over the rationals](../../releases/bsd-rank-v1.0.0/trace-zero.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/trace-zero.tex) | 33 | Theorem 1.1 and Lemma 1.29. Construction of a good prime of trace zero above a given bound. The rank proof uses the degree law and auxiliary curve calculations. |
+| [ML · A finite lifting argument for elliptic curves over the rationals](../../releases/bsd-rank-v1.0.0/modularity.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/modularity.tex) | 674 | Theorem 1.1 and §57. The incomplete series belongs to a space of weight-two cusp forms. The level and coefficient growth estimates are uniform in the input equation. |
+| [PU · Point sections and the upper rank inequality](../../releases/bsd-rank-v1.0.0/point-rows.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/point-rows.tex) | 77 | Theorem 1.1 and the point calculation. Point sections and the trace estimate on one choice of intervals. The geometric hypotheses are essential. |
+| [UC · A signed comparison on one family of point sections](../../releases/bsd-rank-v1.0.0/upper.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/upper.tex) | 127 | Theorem 1.1 and §9. Eight evaluations of the same interval list and the degree bound on the mixed kernel. |
+| [CE · Heights and the first nonzero coefficient in the rank problem](../../releases/bsd-rank-v1.0.0/census.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/census.tex) | 62 | Theorems 1.1, 2.1 and 5.1. A bound on point heights gives the basis calculation. A uniform bound on analytic precision has a separate criterion. |
+| [LW · Rational supports and the lower rank inequality](../../releases/bsd-rank-v1.0.0/returns.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/returns.tex) | 80 | Theorem 1.1 and §7. Rational supports and simultaneous recovery of independent points under the stated degree comparisons. |
+| [AX · Simultaneous degree comparisons and independent rational points](../../releases/bsd-rank-v1.0.0/axes.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/axes.tex) | 34 | Theorem 3.8. The list of measurements is fixed before the individual returns. One compares the points on a single family. |
+| [SG · A single signed test for the upper rank inequality](../../releases/bsd-rank-v1.0.0/signed.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/signed.tex) | 18 | Theorem 1.1 and Corollary 1.2. Given a successful coefficient and a growth bound, a signed sum excludes the specified point estimates. |
+| [SR · Prime-power sums from pairs of short intervals](../../releases/bsd-rank-v1.0.0/rectangles.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/rectangles.tex) | 7 | Theorem 1.1. The given growth and interval hypotheses suffice for the scalar and elliptic wave calculations. |
+
+## Arithmetic of the rank conjecture
+
+The volumes have continuous section numbering. Each PDF contains a table of the series.
+
+| Volume | Pages | Principal use |
+|---|---:|---|
+| [I. Central coefficients and Frobenius sums](../../releases/bsd-rank-v1.0.0/vol01.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol01.tex) | 238 | Sections 1–13. Central coefficients and interval responses. The prime estimate uses the modular transformation law in addition to growth. |
+| [II. Arithmetic limits and simultaneous choices](../../releases/bsd-rank-v1.0.0/vol02.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol02.tex) | 285 | Sections 14–24. Conservation for a fixed number of arithmetic extensions with lists of arbitrary internal length. See Theorem 14.22. |
+| [III. Comparison tensors and conditional ranks](../../releases/bsd-rank-v1.0.0/vol03.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol03.tex) | 302 | Sections 25–34. Passage from numerical arrays to common tests. The two lower estimates in §28 truncate before taking a common depth. |
+| [IV. Elliptic labels and local arithmetic](../../releases/bsd-rank-v1.0.0/vol04.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol04.tex) | 355 | Sections 35–44. Elliptic labels, changes of coordinates and compatible reductions. The interpolation tolerances are kept in Corollary 38.4. |
+| [V. Simultaneous evaluation on arithmetic families](../../releases/bsd-rank-v1.0.0/vol05.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol05.tex) | 290 | Sections 45–65. Realization of actions on coefficient intervals. Endpoint data alone do not determine the induced maps. |
+| [VI. Pressure and the choice of common tests](../../releases/bsd-rank-v1.0.0/vol06.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol06.tex) | 314 | Sections 66–86. Simultaneous extremal choices on one field with prescribed histories and test constraints. |
+| [VII. Arithmetic volumes and changes of slope](../../releases/bsd-rank-v1.0.0/vol07.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol07.tex) | 387 | Sections 87–98. Variation of degree and local lengths under restriction and motion of subspaces. |
+| [VIII. Translation of restrictions and variation of degrees](../../releases/bsd-rank-v1.0.0/vol08.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol08.tex) | 373 | Sections 99–114. Translation of restrictions and the cost of subdivision. Section 112 gives the order of the recovery arguments. |
+| [IX. Periods and restrictions on the original coefficients](../../releases/bsd-rank-v1.0.0/vol09.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol09.tex) | 290 | Sections 115–131. Original coefficient spaces and the bandwidth calculation for several intervals on one family. |
+| [X. References and the calibration of sections](../../releases/bsd-rank-v1.0.0/vol10.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol10.tex) | 344 | Sections 132–143. Two successive references and the retention of mixed measurements on the original family. |
+| [XI. Quaternion actions and mixed degrees](../../releases/bsd-rank-v1.0.0/vol11.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol11.tex) | 344 | Sections 144–160. Quaternion actions and mixed degrees. Lemma 153.1 uses coefficientwise exactness from Theorem 45.2. |
+| [XII. The two return primes and separating subspaces](../../releases/bsd-rank-v1.0.0/vol12.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol12.tex) | 284 | Sections 161–181. Two return operations at distinct primes and the subspaces separating competing measurements. |
+| [XIII. Frames and alignment at a simultaneous choice](../../releases/bsd-rank-v1.0.0/vol13.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol13.tex) | 239 | Sections 182–197. Alignment of real and quaternionic directions with two successive references. |
+| [XIV. Recovery of independent rational points](../../releases/bsd-rank-v1.0.0/vol14.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol14.tex) | 245 | Sections 198–212. Recovery of one code for an entire tuple of points from compatible arithmetic data. |
+| [XV. Costs of sections and an upper bound for rank](../../releases/bsd-rank-v1.0.0/vol15.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol15.tex) | 302 | Sections 213–224. The upper comparison for a weighted prime sum from given independent points and a lower-index success. |
+| [XVI. Moving point sections and the upper comparison](../../releases/bsd-rank-v1.0.0/vol16.pdf) · [TeX](../../releases/bsd-rank-v1.0.0/vol16.tex) | 298 | Sections 225–244. Moving point sections, two losses of the pencil and a common layout. Section 241 uses the retained tail estimate. |
+
+The 28 papers total 6,359 pages. Numerical investigations before publication are in the [earlier logbook](history/GUIDE.md). The [author reviews](review/GUIDE.md) apply to the texts specified by their source registers. The [additional checks](further/SHA256.tsv) include the latest revision comparison and the disposition of objections. No independent referee report or formal verification is claimed.

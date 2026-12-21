@@ -1,0 +1,44 @@
+# Research notes on signed kernel degree
+
+## What can go wrong
+
+The earlier pressure audit needed the degree of the cut *in the joint rank quotient*. Comparing only the degrees of a chosen family of representatives gives the opposite inequality. In an admissible parent the defining formula is
+\[
+ d([K_s])=\inf_p\lim_s C_p(K_s),\qquad
+ C_p(K_s)=\sup_Y\left(d(Y)-p\Delta(Y,K_s)\right).
+\]
+In particular, the zero competitor can have a large advantage over a bad representative of a small rank.
+
+I wanted a counterexample involving an actual arrow, since an arbitrary long primitive column might be excluded by the input rules on the arrows. Take the difference rows \(v_{i+1}-2^n v_i\) on a standard lattice with \(n\) basis vectors. Divide all ranks by \(n\), all logarithmic slopes by \(n\), and contract the target norm by \(2^n+1\). The map is contractive, its integral image is the entire target, and even the graph in the Euclidean direct sum loses at most \((\log 2)/(2n)\) in degree. The target slopes stay bounded. The kernel has rank \(1/n\) and degree tending to \(-\log 2\). Thus an incoming zero map would make the middle rank defect negligible and still leave a positive error of \(\log 2\). The outgoing limit is a generic isomorphism of unequal degrees. This identifies exactly which strictness test would rule the example out.
+
+For the finite check, if \(a=2^n\), the determinant of \(B B^t\) for the difference matrix satisfies the continuant recursion with diagonal \(1+a^2\), off-diagonal \(-a\). It equals \(\sum_{i=0}^{n-1}a^{2i}\). Adding \((a+1)^2\) to the diagonal checks the squared graph covolume after division by \((a+1)^{2(n-1)}\). No approximate logarithm is required.
+
+## Finding an upper bound
+
+A kernel is protected on its positive-complement side by the outgoing arrow. The other tail is on its own quotients and is controlled by a preceding arrow. This distinction is useful when the arrows are far from strict at the individual indices. With regular graphs and exact generic middle, projecting the incoming graph modulo the preimage of any subcut gives the entire incoming quotient estimate with the *same* graph degree error. The outgoing graph restricted over a cut containing the kernel gives the complementary estimate. This gives an explicit finite price ceiling with errors \(e(a)+e(b)\).
+
+I also considered using an arbitrary relation representative of each adjacent arrow as though it were a graph. There are two different extra terms, the missing domain and the vertical part. In the incoming estimate, when we restrict the output to a subcut of its image, the original domain can lose at most the codimension of that subcut. Its initial missing rank still counts. The vertical part carries a positive ambient call. For the outgoing estimate the join has first factor equal to the sum of the trial cut and the actual domain. A put on the ambient controls its excess over the whole degree. This gives four tails and price times the sum of the two rank defects in b16:kdrel. The rank defect cannot simply be set to zero, as the finite tests also show.
+
+In that argument the incoming projection and outgoing zero-output cut must agree as subspaces at the index. The difference-matrix example shows that even vanishing rank distance between them is insufficient. I did not use this extra requirement in passing through old relations. Instead, for a single relation \(R_s\) write \(I_s\) for its output and \(K_s\) for its zero-output cut. The price of \(I_s\) plus the price of \(K_s\), less \(d(R_s)\), is nonnegative and bounds both price errors. Its common decreasing infimum after the passage is exactly the limiting defect if the graph recovers. Proving strictness in that limit is enough. This is useful even when incoming arrows have no negative offsets on the original coefficient list.
+
+## Where each argument applies
+
+For W there are three relevant passages.
+
+1. The old active and blank events are joined on the two actual placements. The old trace bound is available on regular low columns, with a fixed trace threshold determined by the successful real minor, the row, the multiplier and the power. Component gains are bounded by trace gains on restricted positive tests. The visible comparison uses the older uncharged energy and path inequality. The old active event has to be treated first. Commutation and splitting on the limiting graph then allow the additional blank event by the two upper bounds and supermodularity. Preserving full common preimages is necessary for right translation. Individual moving tests use only restricted columns.
+2. A finite rational substitution at fixed \(m\) is just a request on the \(n\) exhaustion. At this point the old links have strict complete grids, genuine preceding and outgoing signed matrices, and measured mixed line degrees. Both adjacent objects have bounded slopes for this output list, even if ranks or norms of intermediate generating sums are unbounded with \(m\). This gives the upper price ceiling before taking the last limit. Independently, the split rectangle fixes the sum of the two degrees, so neither can gain if both representative values are already measured.
+3. To compare with the actual earlier raw solution, the inner horizontal degrees are taken after middle truncation. At a fixed price I can compare the two optimizations directly. Project a trial cut onto the middle grade to pay the two discarded calls, or lift it to pay the bottom degree and the price times the discarded rank. An additional discrepancy in the reference costs the price times its rank distance. A product of fixed length retains this estimate since omitted rectangles are charged to their omitted factors. In particular the equivalence of the unrestricted ordered limits is used before trimming the names.
+
+It would be wrong to require a uniform threshold across the old division frequencies. At every fixed level \(N\), perform the section pullbacks on the old widths \(N^2 W\), multiply the entire measurement by \(N^{-2}\) on the common translate, and only then increase the level. The mesh error on an individual fixed width is bounded by a constant times the matrix entry sum of \(W\). The identical-copy estimate needs \(n h_n\to0\). All normalization costs of small event masses belong to the old indices at that fixed \(n\).
+
+For U there is no need to add a preceding negative offset to the representative list. The physical row is strict because its ambient row followed by the saturated quotient is strict. Filtering the critical evaluation at the middle gives a defect at most the sum of the middle evaluation losses. Subtracting the physical kernel term and the final evaluation loss gives the outgoing defect. The incoming defect follows by the affine degree difference. If only the affine defect were available, two equal positive losses could persist.
+
+This uses the chosen terminal fraction on every tested span. Scaling by \(k^2\) affects the full span and both depth numerators. The cap support lower bound is fixed before reducing the logarithmic length, the auxiliary grid precedes the depths, and the contact exclusions precede the doubling exponent. The physical thickness is chosen after the large multiple. The pole divides the two jet calculations. Translation to the origin preserves the centered pole calculation and does not erase the height carried by the ordinary one.
+
+## Signs and rank checks
+
+For W the normalization \(r_y,d_y\) is for the single horizontal copy. The signed kernel of the row on \(x+\epsilon y\) followed by the containing column on \(x-\epsilon y\) has degree \(d_y-2r_y N(x+\epsilon y)\). The opposite matrix at \(-4x^2-4y^2\) covers that same kernel. The period relation has two-step difference \(4a+4b\) for axis increments \(a,b\) measured in the steps \(2x^2,2y^2\).
+
+For U the real coefficient rank is one. The ordered probes use both offsets with marker widths \(8,8\) and opposite brackets. Each horizontal factor has rank sixteen, each kernel fourteen, the summed kernel twenty-eight and the full horizontal source sixty-four. The two even bracket terms contribute \(-2h_i\). Differentiating the probe coefficient, then taking the odd difference, gives \(-4h_i\operatorname{Re}(e_\alpha z_q)\). With \(\chi=-\varepsilon\), the degree term is \(-8\varepsilon h_i\operatorname{Re}(e_\alpha z_q)\). This is the imaginary coordinate of the conjugated center in the specified convention. The formula leaves each individual one-bracket term unrestricted.
+
+For the last numerical choice, a bad argument at growing price is also bad at every fixed smaller price. This yields the upper contradiction at the compact limit on the selected argument. A lower failure uses one finite price as witness and the separately proved recovery. Both choices are on the arithmetic numerical lists. No step exchanges the price infimum with an outer supremum over arbitrary cuts.

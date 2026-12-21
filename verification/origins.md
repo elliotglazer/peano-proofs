@@ -2,7 +2,7 @@
 
 [Research guide](../RESEARCH.md) · [Articles and statements](papers.md) · [Archived arguments](../research/history/catalogue.md) · [Calculations](computations.md)
 
-The register covers **4,067 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
+The register covers **4,720 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
 
 The [Part VI register](#part-vi) adds 51 documents on abelian Sylow 2-subgroups. The [uniform abc register](#uniform-abc) adds 12 on the four-exponential bound in IΣ₁.
 
@@ -1666,3 +1666,663 @@ The [guide to the paper](../research/abc-isigma1/RESEARCH.md) covers `abc-isigma
 | [upper · bands-review](../research/hn-bounds/upper/bands-review.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
 | [upper · full · AUTHOR_REVIEW](../research/hn-bounds/upper/full/AUTHOR_REVIEW.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
 | [VERIFICATION](../research/hn-bounds/VERIFICATION.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+
+## Rank of elliptic curves
+
+The [guide](../research/bsd-rank/RESEARCH.md) distinguishes the published proof, earlier versions, corrections and investigations of weaker induction. The third column links to the associated register.
+
+| Document | Edition | Record |
+| --- | --- | --- |
+| [FINDINGS](../research/bsd-rank/FINDINGS.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/VERIFICATION.md) |
+| [PROJECT](../research/bsd-rank/PROJECT.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/VERIFICATION.md) |
+| [README](../research/bsd-rank/README.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/VERIFICATION.md) |
+| [RESEARCH](../research/bsd-rank/RESEARCH.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/VERIFICATION.md) |
+| [REVISIONS](../research/bsd-rank/REVISIONS.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/VERIFICATION.md) |
+| [SOURCES](../research/bsd-rank/SOURCES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/VERIFICATION.md) |
+| [VERIFICATION](../research/bsd-rank/VERIFICATION.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/VERIFICATION.md) |
+| [computations · LEDGER](../research/bsd-rank/computations/LEDGER.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/computations/LEDGER.md) |
+| [further · 04 · finite · NOTES](../research/bsd-rank/further/04/finite/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 04 · finite · REVIEW](../research/bsd-rank/further/04/finite/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 08 · height-release · NOTES](../research/bsd-rank/further/08/height-release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 08 · height-release · REVIEW](../research/bsd-rank/further/08/height-release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 09 · imports · NOTES](../research/bsd-rank/further/09/imports/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 09 · imports · REVIEW](../research/bsd-rank/further/09/imports/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 10 · editions · REVIEW](../research/bsd-rank/further/10/editions/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 11 · exceptions · NOTES](../research/bsd-rank/further/11/exceptions/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 11 · exceptions · REVIEW](../research/bsd-rank/further/11/exceptions/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 11 · trace-release · NOTES](../research/bsd-rank/further/11/trace-release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 11 · trace-release · REVIEW](../research/bsd-rank/further/11/trace-release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 12 · order · NOTES](../research/bsd-rank/further/12/order/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 12 · order · REVIEW](../research/bsd-rank/further/12/order/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 21 · editorial · CHECK](../research/bsd-rank/further/21/editorial/CHECK.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 21 · editorial · EDIT](../research/bsd-rank/further/21/editorial/EDIT.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 28 · finite · notes](../research/bsd-rank/further/28/finite/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 28 · finite · review](../research/bsd-rank/further/28/finite/review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 29 · finite · NOTES](../research/bsd-rank/further/29/finite/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [further · 29 · finite · REVIEW](../research/bsd-rank/further/29/finite/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/further/SHA256.tsv) |
+| [history · CHECKS](../research/bsd-rank/history/CHECKS.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/history/GUIDE.md) |
+| [history · FINDINGS](../research/bsd-rank/history/FINDINGS.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/history/GUIDE.md) |
+| [history · GUIDE](../research/bsd-rank/history/GUIDE.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/history/GUIDE.md) |
+| [history · RESEARCH](../research/bsd-rank/history/RESEARCH.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/history/GUIDE.md) |
+| [history · REVIEW](../research/bsd-rank/history/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/history/GUIDE.md) |
+| [history · SOURCES](../research/bsd-rank/history/SOURCES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/history/GUIDE.md) |
+| [history · VERIFICATION](../research/bsd-rank/history/VERIFICATION.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/history/GUIDE.md) |
+| [history · VERSIONS](../research/bsd-rank/history/VERSIONS.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/history/GUIDE.md) |
+| [review · 04 · corrected · NOTES](../research/bsd-rank/review/04/corrected/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 04 · corrected · REVIEW](../research/bsd-rank/review/04/corrected/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 04 · release · NOTES](../research/bsd-rank/review/04/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 04 · release · REVIEW](../research/bsd-rank/review/04/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 06 · corrected · NOTES](../research/bsd-rank/review/06/corrected/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 06 · corrected · REVIEW](../research/bsd-rank/review/06/corrected/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 06 · release · NOTES](../research/bsd-rank/review/06/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 06 · release · REVIEW](../research/bsd-rank/review/06/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 08 · corrected · CORRECTION-III](../research/bsd-rank/review/08/corrected/CORRECTION-III.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 08 · corrected · CORRECTION](../research/bsd-rank/review/08/corrected/CORRECTION.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 08 · release · NOTES](../research/bsd-rank/review/08/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 08 · release · REVIEW](../research/bsd-rank/review/08/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 09 · corrected · CORRECTIONS](../research/bsd-rank/review/09/corrected/CORRECTIONS.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 09 · release · NOTES](../research/bsd-rank/review/09/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 09 · release · REVIEW](../research/bsd-rank/review/09/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 10 · corrected · CHECKS](../research/bsd-rank/review/10/corrected/CHECKS.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 10 · release · NOTES](../research/bsd-rank/review/10/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 10 · release · REVIEW](../research/bsd-rank/review/10/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 11 · corrected · REVIEW](../research/bsd-rank/review/11/corrected/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 11 · finite-release · NOTES](../research/bsd-rank/review/11/finite-release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 11 · finite-release · REVIEW](../research/bsd-rank/review/11/finite-release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 11 · release · NOTES](../research/bsd-rank/review/11/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 11 · release · REVIEW](../research/bsd-rank/review/11/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 12 · corrected · CHANGES](../research/bsd-rank/review/12/corrected/CHANGES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 12 · release · NOTES](../research/bsd-rank/review/12/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 12 · release · REVIEW](../research/bsd-rank/review/12/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 16 · analytic-release · NOTES](../research/bsd-rank/review/16/analytic-release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 16 · analytic-release · REVIEW](../research/bsd-rank/review/16/analytic-release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 16 · release · NOTES](../research/bsd-rank/review/16/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 16 · release · REVIEW](../research/bsd-rank/review/16/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 21 · corrected · CORRECTION](../research/bsd-rank/review/21/corrected/CORRECTION.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 21 · release · NOTES](../research/bsd-rank/review/21/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 21 · release · REVIEW](../research/bsd-rank/review/21/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 24 · release · NOTES](../research/bsd-rank/review/24/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 24 · release · REVIEW](../research/bsd-rank/review/24/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 25 · release · NOTES](../research/bsd-rank/review/25/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 25 · release · REVIEW](../research/bsd-rank/review/25/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 26 · release · NOTES](../research/bsd-rank/review/26/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 26 · release · REVIEW](../research/bsd-rank/review/26/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 27 · corrected · NOTES](../research/bsd-rank/review/27/corrected/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 27 · corrected · REVIEW](../research/bsd-rank/review/27/corrected/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 27 · release · NOTES](../research/bsd-rank/review/27/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 27 · release · REVIEW](../research/bsd-rank/review/27/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 28 · release · NOTES](../research/bsd-rank/review/28/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 28 · release · REVIEW](../research/bsd-rank/review/28/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 29 · release · NOTES](../research/bsd-rank/review/29/release/NOTES.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · 29 · release · REVIEW](../research/bsd-rank/review/29/release/REVIEW.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [review · GUIDE](../research/bsd-rank/review/GUIDE.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/review/GUIDE.md) |
+| [teams · 01 · field-notes](../research/bsd-rank/teams/01/field-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · gate-notes](../research/bsd-rank/teams/01/gate-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · growth-notes](../research/bsd-rank/teams/01/growth-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · i-notes](../research/bsd-rank/teams/01/i-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · moving-notes](../research/bsd-rank/teams/01/moving-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · notes](../research/bsd-rank/teams/01/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · packet-notes](../research/bsd-rank/teams/01/packet-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · review-next](../research/bsd-rank/teams/01/review-next.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · strong-notes](../research/bsd-rank/teams/01/strong-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · tensor-notes](../research/bsd-rank/teams/01/tensor-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · w-notes](../research/bsd-rank/teams/01/w-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 01 · weak-selection-notes](../research/bsd-rank/teams/01/weak-selection-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · artin-end-notes](../research/bsd-rank/teams/02/artin-end-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · elkies-lattice-notes](../research/bsd-rank/teams/02/elkies-lattice-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · exceptional-notes](../research/bsd-rank/teams/02/exceptional-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · isigma-notes](../research/bsd-rank/teams/02/isigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · modularity-notes](../research/bsd-rank/teams/02/modularity-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · notes](../research/bsd-rank/teams/02/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · rank-notes](../research/bsd-rank/teams/02/rank-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · w-input-notes](../research/bsd-rank/teams/02/w-input-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · w-interface](../research/bsd-rank/teams/02/w-interface.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 02 · wild-notes](../research/bsd-rank/teams/02/wild-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · derivative-jets-notes](../research/bsd-rank/teams/03/derivative-jets-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · derivative-price-notes](../research/bsd-rank/teams/03/derivative-price-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · derivative-short-notes](../research/bsd-rank/teams/03/derivative-short-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · derivative-size-notes](../research/bsd-rank/teams/03/derivative-size-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · elkies-series-notes](../research/bsd-rank/teams/03/elkies-series-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · fricke-higher-notes](../research/bsd-rank/teams/03/fricke-higher-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · level243-application-notes](../research/bsd-rank/teams/03/level243-application-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · level243-separator-notes](../research/bsd-rank/teams/03/level243-separator-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · notes](../research/bsd-rank/teams/03/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 03 · review-next](../research/bsd-rank/teams/03/review-next.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · alternative-notes](../research/bsd-rank/teams/04/alternative-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · approx-notes](../research/bsd-rank/teams/04/approx-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · artin-notes](../research/bsd-rank/teams/04/artin-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · charged-notes](../research/bsd-rank/teams/04/charged-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · closed-audit-notes](../research/bsd-rank/teams/04/closed-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · direct-notes](../research/bsd-rank/teams/04/direct-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · drop-notes](../research/bsd-rank/teams/04/drop-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · field-audit-notes](../research/bsd-rank/teams/04/field-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · full-audit-notes](../research/bsd-rank/teams/04/full-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · integral-audit-notes](../research/bsd-rank/teams/04/integral-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · isigma-notes](../research/bsd-rank/teams/04/isigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · isigma-status](../research/bsd-rank/teams/04/isigma-status.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · level243-notes](../research/bsd-rank/teams/04/level243-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · lifting-notes](../research/bsd-rank/teams/04/lifting-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · mark-notes](../research/bsd-rank/teams/04/mark-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · notes](../research/bsd-rank/teams/04/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · odd-notes](../research/bsd-rank/teams/04/odd-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · oriented-notes](../research/bsd-rank/teams/04/oriented-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · packet-notes](../research/bsd-rank/teams/04/packet-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · perturb-notes](../research/bsd-rank/teams/04/perturb-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · prefix-notes](../research/bsd-rank/teams/04/prefix-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · quartic-line-notes](../research/bsd-rank/teams/04/quartic-line-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · quartic-notes](../research/bsd-rank/teams/04/quartic-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · receiver-notes](../research/bsd-rank/teams/04/receiver-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · reserve-notes](../research/bsd-rank/teams/04/reserve-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · residue-audit-notes](../research/bsd-rank/teams/04/residue-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · signed-notes](../research/bsd-rank/teams/04/signed-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · switch-audit-notes](../research/bsd-rank/teams/04/switch-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · vector-audit-notes](../research/bsd-rank/teams/04/vector-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · very-notes](../research/bsd-rank/teams/04/very-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · wild-notes](../research/bsd-rank/teams/04/wild-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 04 · window-notes](../research/bsd-rank/teams/04/window-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · fivequartic-notes](../research/bsd-rank/teams/05/fivequartic-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · good-reduction-note](../research/bsd-rank/teams/05/good-reduction-note.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · isigma-notes](../research/bsd-rank/teams/05/isigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · ledger](../research/bsd-rank/teams/05/ledger.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · nodewild-notes](../research/bsd-rank/teams/05/nodewild-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · notes](../research/bsd-rank/teams/05/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · switch-notes](../research/bsd-rank/teams/05/switch-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · switch3-notes](../research/bsd-rank/teams/05/switch3-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · synthesis-notes](../research/bsd-rank/teams/05/synthesis-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · uniform-notes](../research/bsd-rank/teams/05/uniform-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 05 · wild27-notes](../research/bsd-rank/teams/05/wild27-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · bandwidth-notes](../research/bsd-rank/teams/06/bandwidth-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · codes-notes](../research/bsd-rank/teams/06/codes-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · domains-notes](../research/bsd-rank/teams/06/domains-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · incidence-notes](../research/bsd-rank/teams/06/incidence-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · marked-notes](../research/bsd-rank/teams/06/marked-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · modthree-notes](../research/bsd-rank/teams/06/modthree-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · notes](../research/bsd-rank/teams/06/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · onepoint-notes](../research/bsd-rank/teams/06/onepoint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · ordinary-notes](../research/bsd-rank/teams/06/ordinary-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · physical-notes](../research/bsd-rank/teams/06/physical-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · profiles-notes](../research/bsd-rank/teams/06/profiles-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · residual-notes](../research/bsd-rank/teams/06/residual-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · short-notes](../research/bsd-rank/teams/06/short-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · supported-notes](../research/bsd-rank/teams/06/supported-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · tapes-notes](../research/bsd-rank/teams/06/tapes-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · threshold-notes](../research/bsd-rank/teams/06/threshold-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · upper-notes](../research/bsd-rank/teams/06/upper-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · vertical-notes](../research/bsd-rank/teams/06/vertical-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · walls-notes](../research/bsd-rank/teams/06/walls-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 06 · weak-tape-notes](../research/bsd-rank/teams/06/weak-tape-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · actions-notes](../research/bsd-rank/teams/07/actions-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · angular-notes](../research/bsd-rank/teams/07/angular-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · artin-notes](../research/bsd-rank/teams/07/artin-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · bands-notes](../research/bsd-rank/teams/07/bands-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · calls-notes](../research/bsd-rank/teams/07/calls-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · geometry-notes](../research/bsd-rank/teams/07/geometry-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · joint-probes-notes](../research/bsd-rank/teams/07/joint-probes-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · notes](../research/bsd-rank/teams/07/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · phase-notes](../research/bsd-rank/teams/07/phase-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · prices-notes](../research/bsd-rank/teams/07/prices-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · probes-notes](../research/bsd-rank/teams/07/probes-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · upper-weak-notes](../research/bsd-rank/teams/07/upper-weak-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 07 · vertical-notes](../research/bsd-rank/teams/07/vertical-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · compact-audit-notes](../research/bsd-rank/teams/08/compact-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · edge-notes](../research/bsd-rank/teams/08/edge-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · firstcharts-notes](../research/bsd-rank/teams/08/firstcharts-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · height-audit-notes](../research/bsd-rank/teams/08/height-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · horizons-notes](../research/bsd-rank/teams/08/horizons-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · late-notes](../research/bsd-rank/teams/08/late-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-analytic-rc](../research/bsd-rank/teams/08/notes-analytic-rc.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-centering](../research/bsd-rank/teams/08/notes-centering.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-coefficients](../research/bsd-rank/teams/08/notes-coefficients.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-continuation](../research/bsd-rank/teams/08/notes-continuation.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-diagonal](../research/bsd-rank/teams/08/notes-diagonal.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-early-height](../research/bsd-rank/teams/08/notes-early-height.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-finite-order](../research/bsd-rank/teams/08/notes-finite-order.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-interval-audit](../research/bsd-rank/teams/08/notes-interval-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-lift](../research/bsd-rank/teams/08/notes-lift.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-ordinary-returns](../research/bsd-rank/teams/08/notes-ordinary-returns.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-packets](../research/bsd-rank/teams/08/notes-packets.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-periods](../research/bsd-rank/teams/08/notes-periods.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-phase-recovery](../research/bsd-rank/teams/08/notes-phase-recovery.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-ramsey-return](../research/bsd-rank/teams/08/notes-ramsey-return.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-realization](../research/bsd-rank/teams/08/notes-realization.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-restriction](../research/bsd-rank/teams/08/notes-restriction.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-uniform-phase](../research/bsd-rank/teams/08/notes-uniform-phase.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-upper](../research/bsd-rank/teams/08/notes-upper.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes-widths](../research/bsd-rank/teams/08/notes-widths.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · notes](../research/bsd-rank/teams/08/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · prefix-notes](../research/bsd-rank/teams/08/prefix-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · residual-notes](../research/bsd-rank/teams/08/residual-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · spectator-notes](../research/bsd-rank/teams/08/spectator-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 08 · weighted-audit-notes](../research/bsd-rank/teams/08/weighted-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · block-logic-notes](../research/bsd-rank/teams/09/block-logic-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · calibration-notes](../research/bsd-rank/teams/09/calibration-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · default-notes](../research/bsd-rank/teams/09/default-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · extension-notes](../research/bsd-rank/teams/09/extension-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · feasibility-notes](../research/bsd-rank/teams/09/feasibility-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · joint-notes](../research/bsd-rank/teams/09/joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · jointprice-notes](../research/bsd-rank/teams/09/jointprice-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · layout-notes](../research/bsd-rank/teams/09/layout-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · leak-notes](../research/bsd-rank/teams/09/leak-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · marks-joint-notes](../research/bsd-rank/teams/09/marks-joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · marks-notes](../research/bsd-rank/teams/09/marks-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · measured-notes](../research/bsd-rank/teams/09/measured-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · notes](../research/bsd-rank/teams/09/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · order-notes](../research/bsd-rank/teams/09/order-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · original-notes](../research/bsd-rank/teams/09/original-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · placement-notes](../research/bsd-rank/teams/09/placement-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · protected-audit](../research/bsd-rank/teams/09/protected-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · protected-notes](../research/bsd-rank/teams/09/protected-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · source-window-notes](../research/bsd-rank/teams/09/source-window-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · strata-notes](../research/bsd-rank/teams/09/strata-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · strategy-notes](../research/bsd-rank/teams/09/strategy-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · velocity-notes](../research/bsd-rank/teams/09/velocity-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · weak-logic-notes](../research/bsd-rank/teams/09/weak-logic-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 09 · window-notes](../research/bsd-rank/teams/09/window-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · analytic-notes](../research/bsd-rank/teams/10/analytic-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · cut-return](../research/bsd-rank/teams/10/cut-return.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · cut-wave](../research/bsd-rank/teams/10/cut-wave.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · cylinder-notes](../research/bsd-rank/teams/10/cylinder-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · eligible-notes](../research/bsd-rank/teams/10/eligible-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · grammar-notes](../research/bsd-rank/teams/10/grammar-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · interaction-notes](../research/bsd-rank/teams/10/interaction-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · joint-notes](../research/bsd-rank/teams/10/joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · mixed-notes](../research/bsd-rank/teams/10/mixed-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · notes](../research/bsd-rank/teams/10/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · null-notes](../research/bsd-rank/teams/10/null-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · optimize-notes](../research/bsd-rank/teams/10/optimize-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · quantile-notes](../research/bsd-rank/teams/10/quantile-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · scalar-constant](../research/bsd-rank/teams/10/scalar-constant.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · separation-notes](../research/bsd-rank/teams/10/separation-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · signed-audit](../research/bsd-rank/teams/10/signed-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · source-audit](../research/bsd-rank/teams/10/source-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · star-notes](../research/bsd-rank/teams/10/star-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · terminal-audit](../research/bsd-rank/teams/10/terminal-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · thin-notes](../research/bsd-rank/teams/10/thin-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · weak-dilation-notes](../research/bsd-rank/teams/10/weak-dilation-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · weak-slots-notes](../research/bsd-rank/teams/10/weak-slots-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · weak-w-notes](../research/bsd-rank/teams/10/weak-w-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 10 · width-notes](../research/bsd-rank/teams/10/width-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · action-notes](../research/bsd-rank/teams/11/action-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · assembly-notes](../research/bsd-rank/teams/11/assembly-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · blank-audit-edits](../research/bsd-rank/teams/11/blank-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · blank-audit-notes](../research/bsd-rank/teams/11/blank-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · coherence-notes](../research/bsd-rank/teams/11/coherence-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · domain-audit-edits](../research/bsd-rank/teams/11/domain-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · domain-audit-notes](../research/bsd-rank/teams/11/domain-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · grids-audit-edits](../research/bsd-rank/teams/11/grids-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · grids-audit-notes](../research/bsd-rank/teams/11/grids-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · high-notes](../research/bsd-rank/teams/11/high-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · hull-audit-notes](../research/bsd-rank/teams/11/hull-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · incidence-notes](../research/bsd-rank/teams/11/incidence-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · initial-notes](../research/bsd-rank/teams/11/initial-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · input-audit-edits](../research/bsd-rank/teams/11/input-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · input-audit-notes](../research/bsd-rank/teams/11/input-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · kernel-audit-edits](../research/bsd-rank/teams/11/kernel-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · kernel-audit-notes](../research/bsd-rank/teams/11/kernel-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · landing-audit-edits](../research/bsd-rank/teams/11/landing-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · landing-audit-notes](../research/bsd-rank/teams/11/landing-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · neutral-audit-edits](../research/bsd-rank/teams/11/neutral-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · neutral-audit-notes](../research/bsd-rank/teams/11/neutral-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · notes](../research/bsd-rank/teams/11/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · oldrows-audit-edits](../research/bsd-rank/teams/11/oldrows-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · oldrows-audit-notes](../research/bsd-rank/teams/11/oldrows-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · order-notes](../research/bsd-rank/teams/11/order-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · ordinary-notes](../research/bsd-rank/teams/11/ordinary-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · placement-notes](../research/bsd-rank/teams/11/placement-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · pressure-notes](../research/bsd-rank/teams/11/pressure-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · price-audit-edits](../research/bsd-rank/teams/11/price-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · price-audit-notes](../research/bsd-rank/teams/11/price-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · price-extraction-edits](../research/bsd-rank/teams/11/price-extraction-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · price-extraction-notes](../research/bsd-rank/teams/11/price-extraction-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · realization-notes](../research/bsd-rank/teams/11/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · return-audit-edits](../research/bsd-rank/teams/11/return-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · return-audit-notes](../research/bsd-rank/teams/11/return-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · selections-audit-edits](../research/bsd-rank/teams/11/selections-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · selections-audit-notes](../research/bsd-rank/teams/11/selections-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · tower-audit-notes](../research/bsd-rank/teams/11/tower-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · upper-audit-notes](../research/bsd-rank/teams/11/upper-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · wave-audit-edits](../research/bsd-rank/teams/11/wave-audit-edits.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · wave-audit-notes](../research/bsd-rank/teams/11/wave-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 11 · weak-notes](../research/bsd-rank/teams/11/weak-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · census-notes](../research/bsd-rank/teams/12/census-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · exits-notes](../research/bsd-rank/teams/12/exits-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · family-notes](../research/bsd-rank/teams/12/family-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · finite-contact-notes](../research/bsd-rank/teams/12/finite-contact-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · finite-descent-notes](../research/bsd-rank/teams/12/finite-descent-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · increment-notes](../research/bsd-rank/teams/12/increment-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · init-notes](../research/bsd-rank/teams/12/init-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · joint-supply-notes](../research/bsd-rank/teams/12/joint-supply-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · notes](../research/bsd-rank/teams/12/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · point-descent-notes](../research/bsd-rank/teams/12/point-descent-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · pool-notes](../research/bsd-rank/teams/12/pool-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · predicate-route-notes](../research/bsd-rank/teams/12/predicate-route-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · priced-notes](../research/bsd-rank/teams/12/priced-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · ray-completion](../research/bsd-rank/teams/12/ray-completion.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · ray-review](../research/bsd-rank/teams/12/ray-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · rays-notes](../research/bsd-rank/teams/12/rays-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · real-program-notes](../research/bsd-rank/teams/12/real-program-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · realize-notes](../research/bsd-rank/teams/12/realize-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · receiver-notes](../research/bsd-rank/teams/12/receiver-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · rectangle-notes](../research/bsd-rank/teams/12/rectangle-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · response-notes](../research/bsd-rank/teams/12/response-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 12 · search-audit-notes](../research/bsd-rank/teams/12/search-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · additive-notes](../research/bsd-rank/teams/13/additive-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · all-away-review](../research/bsd-rank/teams/13/all-away-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · height-notes](../research/bsd-rank/teams/13/height-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · isigma-notes](../research/bsd-rank/teams/13/isigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · level243-notes](../research/bsd-rank/teams/13/level243-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · notes](../research/bsd-rank/teams/13/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · quartic-away-notes](../research/bsd-rank/teams/13/quartic-away-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · realization-notes](../research/bsd-rank/teams/13/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · review-next](../research/bsd-rank/teams/13/review-next.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 13 · w-pressure-notes](../research/bsd-rank/teams/13/w-pressure-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 14 · degree-notes](../research/bsd-rank/teams/14/degree-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 14 · gains-notes](../research/bsd-rank/teams/14/gains-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 14 · notes](../research/bsd-rank/teams/14/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 14 · pencils-notes](../research/bsd-rank/teams/14/pencils-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 14 · realization-notes](../research/bsd-rank/teams/14/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 14 · sweep-notes](../research/bsd-rank/teams/14/sweep-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · artin-audit-notes](../research/bsd-rank/teams/15/artin-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · level243-audit](../research/bsd-rank/teams/15/level243-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · level243-isigma-notes](../research/bsd-rank/teams/15/level243-isigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · level243-notes](../research/bsd-rank/teams/15/level243-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · level81-isigma-notes](../research/bsd-rank/teams/15/level81-isigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · notes](../research/bsd-rank/teams/15/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · point-mixed-notes](../research/bsd-rank/teams/15/point-mixed-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · small-images-notes](../research/bsd-rank/teams/15/small-images-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 15 · switch-notes](../research/bsd-rank/teams/15/switch-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · ambient-audit-notes](../research/bsd-rank/teams/16/ambient-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · avoid-notes](../research/bsd-rank/teams/16/avoid-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · bands-notes](../research/bsd-rank/teams/16/bands-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · calculus-notes](../research/bsd-rank/teams/16/calculus-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · common-point-notes](../research/bsd-rank/teams/16/common-point-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · cross-notes](../research/bsd-rank/teams/16/cross-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · cubic-notes](../research/bsd-rank/teams/16/cubic-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · finite-scaled-notes](../research/bsd-rank/teams/16/finite-scaled-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · frobenius-audit-notes](../research/bsd-rank/teams/16/frobenius-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · graphaudit-notes](../research/bsd-rank/teams/16/graphaudit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · kernel-degree-notes](../research/bsd-rank/teams/16/kernel-degree-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · lift81-notes](../research/bsd-rank/teams/16/lift81-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · local-audit-notes](../research/bsd-rank/teams/16/local-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · mixed-section-notes](../research/bsd-rank/teams/16/mixed-section-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · motion-notes](../research/bsd-rank/teams/16/motion-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · notes](../research/bsd-rank/teams/16/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · ordinary-sections-notes](../research/bsd-rank/teams/16/ordinary-sections-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · pa-receiver-notes](../research/bsd-rank/teams/16/pa-receiver-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · pa-unfilled-notes](../research/bsd-rank/teams/16/pa-unfilled-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · quantifier-notes](../research/bsd-rank/teams/16/quantifier-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · realization-notes](../research/bsd-rank/teams/16/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · sigma-receiver-notes](../research/bsd-rank/teams/16/sigma-receiver-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · sign-notes](../research/bsd-rank/teams/16/sign-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · strict-path-notes](../research/bsd-rank/teams/16/strict-path-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · supply-audit-notes](../research/bsd-rank/teams/16/supply-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · switch-notes](../research/bsd-rank/teams/16/switch-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · terminal-audit-notes](../research/bsd-rank/teams/16/terminal-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 16 · transport-notes](../research/bsd-rank/teams/16/transport-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · affine-notes](../research/bsd-rank/teams/17/affine-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · calibration-notes](../research/bsd-rank/teams/17/calibration-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · horizontal-notes](../research/bsd-rank/teams/17/horizontal-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · notes](../research/bsd-rank/teams/17/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · pointfibers-notes](../research/bsd-rank/teams/17/pointfibers-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · realization-notes](../research/bsd-rank/teams/17/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · retained-notes](../research/bsd-rank/teams/17/retained-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · sections-notes](../research/bsd-rank/teams/17/sections-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · station-notes](../research/bsd-rank/teams/17/station-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 17 · translations-notes](../research/bsd-rank/teams/17/translations-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 18 · aggregate-notes](../research/bsd-rank/teams/18/aggregate-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 18 · calibration-review](../research/bsd-rank/teams/18/calibration-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 18 · exclusion-notes](../research/bsd-rank/teams/18/exclusion-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 18 · notes](../research/bsd-rank/teams/18/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 18 · realization-notes](../research/bsd-rank/teams/18/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 18 · source-notes](../research/bsd-rank/teams/18/source-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 18 · twisted-notes](../research/bsd-rank/teams/18/twisted-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 19 · excess-notes](../research/bsd-rank/teams/19/excess-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 19 · extension-notes](../research/bsd-rank/teams/19/extension-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 19 · grids-notes](../research/bsd-rank/teams/19/grids-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 19 · mixed-notes](../research/bsd-rank/teams/19/mixed-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 19 · motion-notes](../research/bsd-rank/teams/19/motion-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 19 · notes](../research/bsd-rank/teams/19/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 19 · realization-notes](../research/bsd-rank/teams/19/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · bridge-notes](../research/bsd-rank/teams/20/bridge-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · budget-notes](../research/bsd-rank/teams/20/budget-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · lattice-review](../research/bsd-rank/teams/20/lattice-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · notes](../research/bsd-rank/teams/20/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · point-motion-notes](../research/bsd-rank/teams/20/point-motion-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · realization-notes](../research/bsd-rank/teams/20/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · selection-notes](../research/bsd-rank/teams/20/selection-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · short-chart-notes](../research/bsd-rank/teams/20/short-chart-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 20 · tilted-notes](../research/bsd-rank/teams/20/tilted-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · actions-audit-notes](../research/bsd-rank/teams/21/actions-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · adelic-audit-notes](../research/bsd-rank/teams/21/adelic-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · auxiliary-action-notes](../research/bsd-rank/teams/21/auxiliary-action-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · chart-notes](../research/bsd-rank/teams/21/chart-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · compact-notes](../research/bsd-rank/teams/21/compact-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · descent-audit-notes](../research/bsd-rank/teams/21/descent-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · growth-notes](../research/bsd-rank/teams/21/growth-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · interval-notes](../research/bsd-rank/teams/21/interval-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · lifting-notes](../research/bsd-rank/teams/21/lifting-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · mi-audit](../research/bsd-rank/teams/21/mi-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · mi-galois-audit](../research/bsd-rank/teams/21/mi-galois-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · mi-ordinary-audit](../research/bsd-rank/teams/21/mi-ordinary-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · mi-ray-audit](../research/bsd-rank/teams/21/mi-ray-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · mi-ray-notes](../research/bsd-rank/teams/21/mi-ray-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · notes](../research/bsd-rank/teams/21/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · optimal-audit-notes](../research/bsd-rank/teams/21/optimal-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · ordinary-bridge-notes](../research/bsd-rank/teams/21/ordinary-bridge-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · ordinary-lower-notes](../research/bsd-rank/teams/21/ordinary-lower-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · point-pencil-notes](../research/bsd-rank/teams/21/point-pencil-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · pole-audit-notes](../research/bsd-rank/teams/21/pole-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · probe-audit-notes](../research/bsd-rank/teams/21/probe-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · quartic-notes](../research/bsd-rank/teams/21/quartic-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · realization-notes](../research/bsd-rank/teams/21/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · residue-audit-notes](../research/bsd-rank/teams/21/residue-audit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · residue-audit2-notes](../research/bsd-rank/teams/21/residue-audit2-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · sign-to-weak-notes](../research/bsd-rank/teams/21/sign-to-weak-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 21 · signinputs-notes](../research/bsd-rank/teams/21/signinputs-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 22 · notes](../research/bsd-rank/teams/22/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 22 · point-shifts-notes](../research/bsd-rank/teams/22/point-shifts-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 23 · descent-notes](../research/bsd-rank/teams/23/descent-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 23 · extraction-notes](../research/bsd-rank/teams/23/extraction-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 23 · notes](../research/bsd-rank/teams/23/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 23 · separate-notes](../research/bsd-rank/teams/23/separate-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · carriers-notes](../research/bsd-rank/teams/24/carriers-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · charged-reserve-notes](../research/bsd-rank/teams/24/charged-reserve-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · covariance-notes](../research/bsd-rank/teams/24/covariance-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · duality-notes](../research/bsd-rank/teams/24/duality-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · feasible-notes](../research/bsd-rank/teams/24/feasible-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · folded-notes](../research/bsd-rank/teams/24/folded-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · grids-notes](../research/bsd-rank/teams/24/grids-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · horizontal-notes](../research/bsd-rank/teams/24/horizontal-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · joint-notes](../research/bsd-rank/teams/24/joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · leakage-notes](../research/bsd-rank/teams/24/leakage-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · notes](../research/bsd-rank/teams/24/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · pa-assembly-notes](../research/bsd-rank/teams/24/pa-assembly-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · ramsey-notes](../research/bsd-rank/teams/24/ramsey-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · realization-notes](../research/bsd-rank/teams/24/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · recoding-notes](../research/bsd-rank/teams/24/recoding-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · scalar-notes](../research/bsd-rank/teams/24/scalar-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · stability-notes](../research/bsd-rank/teams/24/stability-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · stability-suffix-notes](../research/bsd-rank/teams/24/stability-suffix-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · states-notes](../research/bsd-rank/teams/24/states-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · unsplit-notes](../research/bsd-rank/teams/24/unsplit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · vertical-notes](../research/bsd-rank/teams/24/vertical-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · w-review-notes](../research/bsd-rank/teams/24/w-review-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 24 · weak-w-notes](../research/bsd-rank/teams/24/weak-w-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · activate-notes](../research/bsd-rank/teams/25/activate-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · angular-notes](../research/bsd-rank/teams/25/angular-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · axes-notes](../research/bsd-rank/teams/25/axes-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · mi-audit](../research/bsd-rank/teams/25/mi-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · mi-domains](../research/bsd-rank/teams/25/mi-domains.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · mi-transfer](../research/bsd-rank/teams/25/mi-transfer.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-binary](../research/bsd-rank/teams/25/notes-binary.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-first-residual](../research/bsd-rank/teams/25/notes-first-residual.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-joint](../research/bsd-rank/teams/25/notes-joint.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-lift](../research/bsd-rank/teams/25/notes-lift.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-point](../research/bsd-rank/teams/25/notes-point.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-separation](../research/bsd-rank/teams/25/notes-separation.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-source-powers](../research/bsd-rank/teams/25/notes-source-powers.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-w](../research/bsd-rank/teams/25/notes-w.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-wave](../research/bsd-rank/teams/25/notes-wave.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes-weak-return](../research/bsd-rank/teams/25/notes-weak-return.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · notes](../research/bsd-rank/teams/25/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · pa-exit-notes](../research/bsd-rank/teams/25/pa-exit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · pa-joint-notes](../research/bsd-rank/teams/25/pa-joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · pa-supply-notes](../research/bsd-rank/teams/25/pa-supply-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · physical-notes](../research/bsd-rank/teams/25/physical-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · tower-audit](../research/bsd-rank/teams/25/tower-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 25 · weak-supply-notes](../research/bsd-rank/teams/25/weak-supply-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · angular-audit](../research/bsd-rank/teams/26/angular-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · angular-notes](../research/bsd-rank/teams/26/angular-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · arrow-audit](../research/bsd-rank/teams/26/arrow-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · arrow-notes](../research/bsd-rank/teams/26/arrow-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · dilation-finite-audit](../research/bsd-rank/teams/26/dilation-finite-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · dilation-finite-notes](../research/bsd-rank/teams/26/dilation-finite-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · ellfive-notes](../research/bsd-rank/teams/26/ellfive-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · elliptic-mask-notes](../research/bsd-rank/teams/26/elliptic-mask-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · empirical-audit](../research/bsd-rank/teams/26/empirical-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · empirical-notes](../research/bsd-rank/teams/26/empirical-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · integration-audit](../research/bsd-rank/teams/26/integration-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · integration-notes](../research/bsd-rank/teams/26/integration-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · itall-notes](../research/bsd-rank/teams/26/itall-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · level243-notes](../research/bsd-rank/teams/26/level243-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · lowering-notes](../research/bsd-rank/teams/26/lowering-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · modularity-base-notes](../research/bsd-rank/teams/26/modularity-base-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · notes](../research/bsd-rank/teams/26/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · one-notes](../research/bsd-rank/teams/26/one-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · pa-return-notes](../research/bsd-rank/teams/26/pa-return-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · pa-simultaneous-notes](../research/bsd-rank/teams/26/pa-simultaneous-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · ray-sigma-notes](../research/bsd-rank/teams/26/ray-sigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · realization-notes](../research/bsd-rank/teams/26/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · reduction-review](../research/bsd-rank/teams/26/reduction-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · reserve-audit](../research/bsd-rank/teams/26/reserve-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · reserve-notes](../research/bsd-rank/teams/26/reserve-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · review-next](../research/bsd-rank/teams/26/review-next.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · second-weak-notes](../research/bsd-rank/teams/26/second-weak-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · signed-stations-notes](../research/bsd-rank/teams/26/signed-stations-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · switch-isigma-notes](../research/bsd-rank/teams/26/switch-isigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · twocopy-notes](../research/bsd-rank/teams/26/twocopy-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · wave-pairs-audit](../research/bsd-rank/teams/26/wave-pairs-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · wave-pairs-notes](../research/bsd-rank/teams/26/wave-pairs-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · wave-weak-audit](../research/bsd-rank/teams/26/wave-weak-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · wave-weak-notes](../research/bsd-rank/teams/26/wave-weak-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · weighted-audit](../research/bsd-rank/teams/26/weighted-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · weighted-notes](../research/bsd-rank/teams/26/weighted-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · wild-growth-notes](../research/bsd-rank/teams/26/wild-growth-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 26 · wild-three-notes](../research/bsd-rank/teams/26/wild-three-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · activation-notes](../research/bsd-rank/teams/27/activation-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · columns-notes](../research/bsd-rank/teams/27/columns-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · discrepancy-notes](../research/bsd-rank/teams/27/discrepancy-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · entry-notes](../research/bsd-rank/teams/27/entry-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · extension-notes](../research/bsd-rank/teams/27/extension-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · frames-notes](../research/bsd-rank/teams/27/frames-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · graph-notes](../research/bsd-rank/teams/27/graph-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · incidence-notes](../research/bsd-rank/teams/27/incidence-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · induced-notes](../research/bsd-rank/teams/27/induced-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · inside-notes](../research/bsd-rank/teams/27/inside-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · joint-audit](../research/bsd-rank/teams/27/joint-audit.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · mixed-upper-notes](../research/bsd-rank/teams/27/mixed-upper-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · notes](../research/bsd-rank/teams/27/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · packet-notes](../research/bsd-rank/teams/27/packet-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · period-lifts-notes](../research/bsd-rank/teams/27/period-lifts-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · point-common-notes](../research/bsd-rank/teams/27/point-common-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · point-finite-notes](../research/bsd-rank/teams/27/point-finite-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · point-joint-notes](../research/bsd-rank/teams/27/point-joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · point-profile-notes](../research/bsd-rank/teams/27/point-profile-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · probe-notes](../research/bsd-rank/teams/27/probe-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · realization-notes](../research/bsd-rank/teams/27/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · record-notes](../research/bsd-rank/teams/27/record-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · shifted-notes](../research/bsd-rank/teams/27/shifted-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · signed-projection-notes](../research/bsd-rank/teams/27/signed-projection-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · station-prices-notes](../research/bsd-rank/teams/27/station-prices-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 27 · uc-joint-notes](../research/bsd-rank/teams/27/uc-joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · compatible-notes](../research/bsd-rank/teams/28/compatible-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · continuation-notes](../research/bsd-rank/teams/28/continuation-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · covariance-notes](../research/bsd-rank/teams/28/covariance-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · direct-notes](../research/bsd-rank/teams/28/direct-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · direct-tuples-notes](../research/bsd-rank/teams/28/direct-tuples-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · direct-weak-notes](../research/bsd-rank/teams/28/direct-weak-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · notes](../research/bsd-rank/teams/28/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · physicalwall-notes](../research/bsd-rank/teams/28/physicalwall-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · placement-notes](../research/bsd-rank/teams/28/placement-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · projection-notes](../research/bsd-rank/teams/28/projection-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · q-notes](../research/bsd-rank/teams/28/q-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · realization-notes](../research/bsd-rank/teams/28/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · reserve-flags-notes](../research/bsd-rank/teams/28/reserve-flags-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · reserve-transfer-notes](../research/bsd-rank/teams/28/reserve-transfer-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · signed-joint-notes](../research/bsd-rank/teams/28/signed-joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · transport-notes](../research/bsd-rank/teams/28/transport-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · u-notes](../research/bsd-rank/teams/28/u-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · unmarked-notes](../research/bsd-rank/teams/28/unmarked-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · wall-notes](../research/bsd-rank/teams/28/wall-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 28 · weak-masks-notes](../research/bsd-rank/teams/28/weak-masks-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · blocks-notes](../research/bsd-rank/teams/29/blocks-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · center-notes](../research/bsd-rank/teams/29/center-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · double-notes](../research/bsd-rank/teams/29/double-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · elkies-algebra-notes](../research/bsd-rank/teams/29/elkies-algebra-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · leaf-notes](../research/bsd-rank/teams/29/leaf-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · notes](../research/bsd-rank/teams/29/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · ordinary-notes](../research/bsd-rank/teams/29/ordinary-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · realization-notes](../research/bsd-rank/teams/29/realization-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · realprice-notes](../research/bsd-rank/teams/29/realprice-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · review-next](../research/bsd-rank/teams/29/review-next.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · sigma-notes](../research/bsd-rank/teams/29/sigma-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · single-notes](../research/bsd-rank/teams/29/single-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · transport-notes](../research/bsd-rank/teams/29/transport-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · twocolumn-notes](../research/bsd-rank/teams/29/twocolumn-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · u-notes](../research/bsd-rank/teams/29/u-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · volume-notes](../research/bsd-rank/teams/29/volume-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · w-library-notes](../research/bsd-rank/teams/29/w-library-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · w-main-notes](../research/bsd-rank/teams/29/w-main-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · w-metric-notes](../research/bsd-rank/teams/29/w-metric-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · w-prices-notes](../research/bsd-rank/teams/29/w-prices-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · w-spectators-notes](../research/bsd-rank/teams/29/w-spectators-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 29 · w-status](../research/bsd-rank/teams/29/w-status.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · four-bit-review](../research/bsd-rank/teams/30/four-bit-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · gaussian-review](../research/bsd-rank/teams/30/gaussian-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · general-notes](../research/bsd-rank/teams/30/general-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · notes](../research/bsd-rank/teams/30/notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · odd-notes](../research/bsd-rank/teams/30/odd-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · period-review](../research/bsd-rank/teams/30/period-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · symbols-notes](../research/bsd-rank/teams/30/symbols-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · third-review](../research/bsd-rank/teams/30/third-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · transfer-review](../research/bsd-rank/teams/30/transfer-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · w-joint-review](../research/bsd-rank/teams/30/w-joint-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [teams · 30 · walsh-review](../research/bsd-rank/teams/30/walsh-review.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · actions-notes](../research/bsd-rank/working/actions-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · adaptive-notes](../research/bsd-rank/working/adaptive-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · adelic-notes](../research/bsd-rank/working/adelic-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · axes-notes](../research/bsd-rank/working/axes-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · blocks-notes](../research/bsd-rank/working/blocks-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · calibration-notes](../research/bsd-rank/working/calibration-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · census-notes](../research/bsd-rank/working/census-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · closed-choices-notes](../research/bsd-rank/working/closed-choices-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · coeff-notes](../research/bsd-rank/working/coeff-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · compact-notes](../research/bsd-rank/working/compact-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · comparison-notes](../research/bsd-rank/working/comparison-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · descent-notes](../research/bsd-rank/working/descent-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · discrepancy-notes](../research/bsd-rank/working/discrepancy-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · estimates-notes](../research/bsd-rank/working/estimates-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · fricke-notes](../research/bsd-rank/working/fricke-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · games-notes](../research/bsd-rank/working/games-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · growth-bridge](../research/bsd-rank/working/growth-bridge.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · growth-notes](../research/bsd-rank/working/growth-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · horizons-notes](../research/bsd-rank/working/horizons-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · invariant-notes](../research/bsd-rank/working/invariant-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · joint-notes](../research/bsd-rank/working/joint-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · mi-local-notes](../research/bsd-rank/working/mi-local-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · mod-correction](../research/bsd-rank/working/mod-correction.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · orbit-notes](../research/bsd-rank/working/orbit-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · orders-notes](../research/bsd-rank/working/orders-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · ordinary-notes](../research/bsd-rank/working/ordinary-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · periods-notes](../research/bsd-rank/working/periods-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · pressure-notes](../research/bsd-rank/working/pressure-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · propagation-notes](../research/bsd-rank/working/propagation-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · rank-equality-notes](../research/bsd-rank/working/rank-equality-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · reserve-notes](../research/bsd-rank/working/reserve-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · residue-notes](../research/bsd-rank/working/residue-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · scalar-field-notes](../research/bsd-rank/working/scalar-field-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · search-notes](../research/bsd-rank/working/search-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · signed-notes](../research/bsd-rank/working/signed-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · supersingular-ideas](../research/bsd-rank/working/supersingular-ideas.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · upper-notes](../research/bsd-rank/working/upper-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |
+| [working · vector-notes](../research/bsd-rank/working/vector-notes.md) | [Rank](../releases/bsd-rank-v1.0.0/rank-equality.pdf) | [Register](../research/bsd-rank/SHA256.tsv) |

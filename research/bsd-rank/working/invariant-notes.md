@@ -1,0 +1,31 @@
+# Approximate decompositions and degrees
+
+Paper (`invariant.pdf`) · Source (`working/invariant.tex`) · Test (`working/invariant-check.py`) · Results (`invariant-checks.txt`) · Locator table (`invariant-links.tsv`)
+
+## Why a finite replacement is needed
+
+On an ideal neutral word a grid is represented by commuting projections. In the numerical search of [Part X, Theorem 137.8](../../../releases/bsd-rank-v1.0.0/vol10.pdf#page=189), the trial uses cuts with approximate join, mass and degree requirements. Identifying these two descriptions too soon would give a spurious proof of promotion. Replacing a basis on a set of small relative rank alone does not control its arithmetic degree.
+
+The proof filters a candidate by the increasing sums of the actual cells. On each grade retain all coordinates from a lift, including the kernel of the sum map. Thus the sum of the new ranks is the rank in the covered part plus the entire rank of the relations. Removing the relations only after adding the degree inequalities recovers the right signs. A second difference in the strike bounds the rank distance of the original and new candidates. The same finite estimate covers nonnegative intersection weights. The transformed terms need not themselves give admissible subspaces for an extraneous constraint. This is why the theorem takes a whole-space optimum or works inside its actual interval.
+
+There are two distinct operations on the chosen candidate. The flag gives an auxiliary competitor for Theorem 2.1. The cells on a new letter in Proposition 3.1 are intersections with the original candidate, mapped to the quotient. Confusing the two would identify ranks on unrelated bases at a later refinement. The codimension-one hyperplane in the coordinate example shows why summing individual losses can depend on the number of cells. That factor is allowed in the intermediate range of precisions in IB (`working/blocks.tex`).
+
+## Tensor bounds
+
+One can carry the proof through products without assuming that a tensor product of preferred optimizers is preferred at some new strike. Upper products are intersections of cylinders. Lower subspaces are sums of strips. Rank defects on intersections have an extra error bounded by the kernel of the sum map. The proof of Lemma 4.1 uses a map into the quotient of this kernel, which also accounts for overlaps in the two families of labels. The cylinder identity in Proposition 5.1 is exact on images of preimages. Estimates for the induced shapes only use the degree upper and lower tails on the indicated spaces.
+
+Choosing a common tolerance for every quantity creates an avoidable circularity. For a decreasing tail function tending slowly to zero, making the strike times that tail small need not be possible. Corollary 5.4 pays the tail with a coefficient fixed in advance. The subsequently chosen strike multiplies only rank errors, for which it is possible to choose a separate precision.
+
+On the raw matrices the unweighted product estimates are those of [Part II, Theorem 23.33](../../../releases/bsd-rank-v1.0.0/vol02.pdf#page=242). A tilted instance needs its own proof of the cylinder upper estimate. [Theorem 23.34](../../../releases/bsd-rank-v1.0.0/vol02.pdf#page=243) has explicit size and prime hypotheses. They are not replaced by the availability of a zero-strike witness. The geometry supplying the original angular labels, and all naturality against marked arrows, remains outside IV.
+
+## Author checks and limitations
+
+The test uses the 16 subspaces of the three-dimensional vector space over the field with two elements. Degrees are supermodular combinations of rank, the square of rank and fixed intersection ranks. The test enumerates all ordered lists through length three, samples longer lists with fixed seed 0x20261220, and samples endpoints and tilt parameters. It compares all returned intermediate subspaces on the resulting intervals. The increase in overlap after passing to an interval and strict decreases of the trial objective both occur. Separate tests use tensor spaces of dimension nine and fixed insertion-sort comparisons. These tests concern the finite inequalities. No inference about ordinary adelic realizability follows from them.
+
+For integration into IB use Theorems 2.1, 6.3, 7.1, Corollary 6.4 and Lemma 6.1. The elementarity of an intermediate cut is never used. The countably saturated model permits the choice of a single internal flag with prescribed tiny errors for all members of one countably cofinal range. This step requires uniform numerical upper controls and common near-witness searches on every requested rational grid. An internally long iteration of the argument for successive arbitrary objectives needs quantitative bounds or a separate collection proof.
+
+## Second version
+
+The [independent check](../teams/09/protected-audit.md) found a necessary hypothesis in the proof of Theorem 7.1. The frame dimension must be in the precision cut to bound the number of boxes. The statement now includes this assumption. Section 8 incorporates the example with no dimension bound (`teams/09/protected.tex#L2477-L2685`) with the introduction and concluding paragraph adapted to this manuscript. The original has normalized LF SHA-256 52182f4d883ff33e7fbec521dc9bb124ee4cb39ecf29f083c54687b4b61e49cc.
+
+I checked the rounding tolerances against the ordered grid in the selection proof (`teams/23/selection.tex#L946-L988`), the two signs in the rotations, the half-open box at zero, both orientations, the hyperplane section on each slice and the normalization after substitution. The fixed nonzero entries are more than 1/100 from a level-three boundary. For the unequal-column relative labels the smallest relevant off-diagonal term exceeds $h^2/10$, whereas the two perturbations cost at most $12h^2/10^4$. The unexpanded axes have normalized loss at most $(2N-2)/N^2$. The combined labels in the three-letter word isolate an individual coordinate on every slice, so the sum-zero equation kills it. The ordinary covolume is the norm $N$ of the primitive normal. I reran the test of all 199 slices (`teams/09/protected_checks.py#L327-L399`), the IV test suite (`working/invariant-check.py`) and the checks of IB (`working/blocks-check.py`). See F22 (`FINDINGS.md#f22`) for the application.

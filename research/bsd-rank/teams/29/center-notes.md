@@ -1,0 +1,78 @@
+# Working notes on small centers and two genuine angular leaves
+
+## The question
+
+On each leaf take a hard angular kernel \(K_i\) of positive remaining rank \(t_i\), with \(q(P_i)\ne0\) allowed on both. A raw mask \(D_i\) on the same leaf is an additional predicate. The two directed weights will move after the representation is fixed. The target in `center-payoffs.tex` is
+\[
+ V(s,p_1,p_2)=\sup_{U\le K_1\otimes K_2}
+    \{d(U)+s|U|-p_1|U:D_1^*|-p_2|U:D_2^*|\}.
+\]
+This includes the difficult range where \(s-\nu(P_1)-\nu(P_2)\) is arbitrarily small. The earlier energy calculation against two flags loses the square of each nonzero moment. The deleted corner calculation needs a separation between the scores. Neither is adequate when a new active grade can start in the middle of the range.
+
+I tried displacing only the center and estimating the two lifts of the chosen term. There is a useful result this way, but it does not determine the value of the original mixed call. A successful comparison of values starts with **two coordinates on the same single-leaf winner**. They are its rank inside the raw mask and its loss to that mask. The useful geometric data beyond this are one-leaf measurements of the values of their support problem.
+
+## Why the same graph can carry intermediate weights
+
+Let \(x=|U\cap D|\), \(y=|U:D|\). Both are isotone, even though \(y\) is the difference of two isotone functions. It is the rank of the projection modulo the mask. On a hard domain with nonnegative price \(f\), measure
+\[
+ H(u,v)=\sup_U\{ux+vy-f(U)\},\qquad u\ge v .
+\]
+The two coordinates add to rank and the coefficient of the intersection is \(u-v\). Thus all these objectives are supermodular. Given a rectangle inside the cone, evaluate the two crossed objectives at their winners, the northeast at their join and the southwest at their meet. This proves the nonnegative mixed difference for \(H\).
+
+For a full neutral register with \(n\)-Lipschitz price, only \(0\le u\le n\), \(-n\le v\le0\) matters. Outside it one can add the mask or intersect with it at a saving. The conjugate on this rectangle is submodular in the two rank coordinates. Given maximizing pairs at two concordant points, move the largest first coefficient and the smallest second coefficient to the crossed point with largest first rank and smallest second rank. The linear parts can only improve and the sum of the two support values can only decrease. This two-variable argument is important. Taking an inverse Hessian with three increasing-difference parameters need not yield the analogous sign pattern.
+
+In this neutral case \(C(0,y)=C(x,b)=0\), where \(b\) is the complementary rank. On a rank mesh \(1/M\), a directed edge from position \(X_i\) to \(Y_j\) with coefficient
+\[
+ M(C_{i,j-1}+C_{i-1,j}-C_{ij}-C_{i-1,j-1})
+\]
+contributes its capacity exactly when the first position is included and the second is excluded. Thus the sum on two prefixes telescopes to the desired \(C_{ij}\). Put expensive edges to predecessors within each list. They force prefixes for subset maxima even at unknown prices because rearranging at fixed counts leaves the linear rewards alone. The total capacities on each side are the increments of the two actual relative price functions. This preserves both interval laws and the cost of the mask. For a nested list of winners at a later weight, their two ranks and their costs still determine prefixes on the same graph. Differences of prefix costs against decreasing ranks telescope without multiplying the error by the length of the list.
+
+## The triangular domain was the main obstacle
+
+On a hard angular domain the nonsaturated part of the whole call can enter at \(0<v<u\). The positive range is triangular. The rearrangement above can send a test outside this triangle. Simply dropping the outside tests from the conjugate loses the proof of submodularity. Extending by zero above the diagonal can spoil even the values on the triangle. For example if \(H(u,v)=u+v\) throughout the positive triangle, a zero extension at \((0,B)\) assigns cost at least \(B\) to the actual free pair \((1,1)\).
+
+Instead keep the adjacent steps through \(((k+1)h,kh)\) along the diagonal. Write \(A_k,B_k\) for the two successive gains along the horizontal then vertical step. Above the diagonal set \(T_{ij}=H_{ii}+\sum_{i\le k<j} B_k\). All the previously missing mixed differences are zero, including those on the diagonal. Submodularity of the resulting conjugate now follows. A separate support issue remains. Artificial entries might raise the price at the pair needed for a lower witness.
+
+The repair is a single crossing argument. At each intermediate point take a winner \((x_k,y_k)\). These two rank sequences increase. At a desired vertex use a winner just southeast of it, shifting its arguments by \(+\gamma,-\gamma\). With these shifted arguments the winner \((x,y)\) cannot have both \(x<x_k\) and \(y>y_k\). For comparable arguments this follows by ordinary inclusion. For crossed arguments add the two optimality inequalities. Both signs would be wrong. Therefore in each missing interval \([i,j)\) we can switch at a point \(p\) from \(x_k\le x\) on the left to \(y_k\ge y\) on the right. The new table entry is bounded below by testing \((x,y)\) at the diagonal \(p\), using \(A_k\le hx_k\), \(B_k\ge hy_k\). This proves exact recovery of every tested value. The quantitative proof uses only near witnesses, with error
+\[
+ 2\gamma R+(1+m(3+2h/\gamma))\epsilon .
+\]
+No derivative or choice of a unique maximizer is made in that argument.
+
+When \(v<0\), either meet the raw cheap mask with its explicit price error or use the enlarged strip. The latter really needs both possible edge directions. A negative unary coefficient on \(Y_j\) is paid for by reversing some capacity originally going from \(Y_j\) to \(X_i\). The bit identity is \(y(1-x)-x(1-y)=y-x\). There is enough outgoing capacity at \(Y_j\) by monotonicity of \(C(0,y)\), and enough unary cost at \(X_i\) by monotonicity in the first variable. Reversing all the internal edges at a negative row makes a useful acyclic orientation. Convexity of \(C(a,y)\) keeps the reversed rows in an initial segment. A check of 880 hard graphs exercised 37 instances requiring reversals.
+
+## Recovering the pressure against an unrestricted mixed term
+
+A scalar graph with a unary reward at each position admits a decomposition by successive largest average profits. Inside a selected group solve the finite flow problem which brings every position to that average. The necessary cut inequalities are the maximum-average inequalities. All outgoing edges are full, all incoming edges empty. The complement is assigned those incoming amounts and the next average cannot increase. Removing cycles resolves ties. For rational data the group mean denominator divides the original common denominator times \(N!\), so even a unit augmentation proof has primitive recursive bounds.
+
+This supplies the upper comparison on actual mixed subspaces. An edge \(i\to j\) used in the flow goes forward in its ordering. Its price dominates the earlier rank increment minus the later one. Sort coefficient witnesses by join and meet and repeat a best witness inside each tied block. This gives the lower value and realizes every edge cost at equality. The retained coefficient can have arbitrarily many old generic intersection rewards. The two replaced sides can instead be represented together by an ordinary array.
+
+A stronger observation holds on the acyclic variant. The price of edge \(i\to j\) dominates the **directed loss of the earlier grade to the later grade**. The projection of the mixed term at \(i\) contains the earlier grade and the simultaneous diagonal intersection lies also in the later grade. Hence taking successive grades improves the whole score even with arbitrary additional coordinate losses. After grading the first side the edge costs between rows are directed losses, which also improve under grading along the opposite factor. I use this to permit joint coordinate penalties on the representation. It does not identify all of them with their original geometric values.
+
+## Values and incidences in the original geometry
+
+The original comparison uses the original tilted product rule with a separate zero partner for each flag. The law is the convolution of the two individual marked laws. Each individual value is the rank infimum of the genuine thin tests in I, (10.11). One must split every mass into many small pieces and then choose a placement sufficiently close to its own infimum. I do not use an arbitrary placement for an upper estimate. One table replacing leaf one has error at most its individual uniform error times the mass of leaf two. A second replacement has the symmetric error with the new first mass. The proof remains valid when the physical shifts are removed first, by the one-leaf slope floor. This lets the comparison mesh use the residual width, although the input measurements still have physical centers.
+
+There is also a genuinely joint geometric identity. On the hard domain let \(A,B\) be the two cylinder masks. Paying \(c\) on each of \(A\cap B\) and \(A+B\) realizes the pairing of the two flags of scores \(0,-c\). The same two flags paired separately against zero give the identical optimum by original tilted convolution, even with additional separate weights. At a separate near winner the nonnegative gain of the paired score is \(c\) times its failure of splitting over the two masks. This bounds the failure directly. On the ordinary array all maximizing subsets have the bit identity, with the upper bound on arbitrary mixed terms supplied by the acyclic grading.
+
+The extra data obtained by varying a penalty need not be estimated by a central derivative. From \((s,p)\) go to \((s+h,p+h)\) and then to \((s+h,p)\). The two increments increase only \(x\) and only \(y\) respectively. The intermediate largest maximizing cut lies between the endpoint cuts. Hence a uniform error \(\theta\) on calls gives interleaving of each marked rank function at spacing \(h\), at cost \(2\theta/h\), even at zero initial penalty. Integrating twice gives interleaving of all four types of marked product rank at spacing \(2h\). The original identification uses the actual product filtration on the two tilted flags. In the graph the same formula follows by computing the costs by columns and by rows on the set where the two entry thresholds sum to at most the desired center.
+
+The selection of the center uses only graph data. On a list of \(k\) centers, choose among \(n\) adjacent bands of length \(4h\) the one minimizing the sum of graph rank increments across the list. Shift by its midpoint. The total cell error is at most \(kR/n+8kE/h\), where \(E\) is the sum of the two individual call errors multiplied by opposite mass bounds. This yields actual near winners and marked ranks, including at ties. A discontinuity would obstruct the same conclusion for a prescribed unshifted optimizer. Increasing the center by at least the sum of all positive penalty changes makes the selected lists nested even when the two weights move. The full rational equation calculus then survives by the predecessor calculation for two masks splitting each prefix. The price comparison uses the shifted center and the two directed losses. This gives substantially more than an estimate of the maximum alone.
+
+## Why a two-lift assumption can be removed
+
+For two charged winners at adjacent centers compare a lift with a displaced winner on the other reading. On a common ambient the full degree is the same function. There is no need to bound either winner's cost or that of a mixed candidate by a small absolute number. The join and meet comparison multiplied by the center displacement controls one directed loss. The two reading-value differences, including the old prices, cancel after adding the opposite comparisons. A comparison against the neighboring winner within each reading supplies the remaining directed terms. Rank increments telescope. This yields an index chosen by the earlier ranks themselves before later questions arrive.
+
+The comparison on each weighted cell is more delicate. A hyperplane of codimension one can miss every coordinate line, so summing losses after many restrictions may multiply the error by the number of cells. The first bound in `b29cn:pieces` pays the sum of the weights. The second has no such factor but uses the actual splitting errors. I do not infer splitting from a single rank-distance estimate.
+
+For a family of auxiliary blocks whose full extension keeps ranks and can only improve scores, start at zero for every displaced test. Offer all needed terms and accept one strict improvement whenever possible. Each acceptance doubles the common block, with all entries retained there. The score sum has a finite bound, so a specified finite depth suffices. In the terminal chart the old table scores upper bound every offered alternative to the prescribed tolerance, while the lifts themselves furnish lower witnesses. The opposite corner operations in the proof of supermodularity are among the offers. This permits construction of the graph directly from the earlier scores. No list of exact call maxima is required. The continuation theorem of the games article permits the same selection before a later question if its complete round hypotheses hold. That application needs the bound on the sum of the changes of the other entries, or equivalently the stated successor cost inequality.
+
+## Why scaling must preserve the pair
+
+Averaging the two individual slope laws separately before taking their product is unsafe when the two positions share a scale. At one scale let both unit losses be zero and at the other both one. At center one the correct mean is one half, while independent resampling gives one quarter. I take the direct sum of entire measured arrays with common experiment index and extend the edge hyperplanes by the other summands. Successive grading gives the exact mean on all competitors. The horizons sampling theorem can use the vector of actual paired readings at the prescribed grid as its test feature. Its dimension penalty is paid on the finite chart, and the graph remains fixed on the interpolated box.
+
+The two separate search payoff bounds suffice for an increasing hinge of the conditionally independent pair. At each experiment first fix one coordinate and apply the estimate to a translated hinge, then apply it in the other coordinate. The two introduced errors add. A coarser upper bound on the expected positive part follows from the fixed-table minimax estimate on each side. There is no deduction of a simultaneous good scale for a test chosen after that scale. This distinction is essential when using an actual chart of angular experiments.
+
+## Remaining scope
+
+There are three levels of input. A finite arithmetic comparison can use an explicit one-leaf value table, the maintained earlier scores and offers, or rational approximations to measured original calls. Only the last of these, or an independent identification of the other readings with those original calls, gives the original-volume conclusion. The ordinary realized pressure is exact on its own register. It need not agree with an unrelated preexisting price on the same generic ranks. The new terms also do not produce translated local contacts or an unrestricted tensor theorem for two arbitrary predicates on each factor. The crossing rank calculation handles any desired single flag of selected optimizers with its two masks. It leaves joint equations between nonnested flags from different directions open.

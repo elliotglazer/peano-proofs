@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.44.0'
+VERSION = 'public-v1.45.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
@@ -22,6 +22,7 @@ CHECKS = [
     ('ABELIAN', ['research/cfsg-abelian/check.py']),
     ('ABC', ['research/abc-isigma1/check.py']),
     ('SIX', ['research/hn-bounds/replay.py']),
+    ('BSD', ['research/bsd-rank/check.py']),
     ('ARCHIVE', ['scripts/check_history.py']),
     ('RECORDS', ['scripts/check_density_history.py']),
     ('ARTICLE', ['scripts/check_density.py']),
@@ -120,6 +121,10 @@ def validate(data):
     require('168998 boxes reproduced' in items[4]['output'] and
             '24366 pair intervals and 210 coefficients' in items[4]['output'] and
             'Five altered inputs rejected.' in items[4]['output'], 'incomplete six-colour checks')
+    require('28 papers and 6359 pages' in items[5]['output'] and
+            'PASS  all listed exact finite checks' in items[5]['output'] and
+            'Rejected a repeated row, a reversed determinant sign and an omitted permutation.'
+            in items[5]['output'], 'incomplete rank checks')
     require('20 whole half-lines verified' in items[-3]['output'] and
             '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
     require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')

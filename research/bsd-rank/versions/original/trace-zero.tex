@@ -1,0 +1,2703 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,array,booktabs,longtable}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A finite construction of primes of trace zero}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{claim}[theorem]{Claim}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\renewcommand{\mathbf}{\symbfup}\renewcommand{\mathsf}{\symsfup}\renewcommand{\setminus}{\mathbin{\backslash}}}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\title{A finite construction of primes of trace zero\\ for elliptic curves over the rationals}
+\author{}
+\date{Working draft of 20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nonsingular integral short Weierstrass equation and a given
+integer $N$, we study the construction of a good prime $p>N$ with
+$p+1$ points on the reduced curve. We give a variant of Elkies's
+argument designed for arithmetic with $\Sigma_1$ induction.
+A signed norm supplies the auxiliary prime. The squarefree part
+of a diagonal modular polynomial has the required sign by
+conjugate pairing along two vertical intervals. At a root of odd
+multiplicity the duality of cyclic quotients gives the endomorphism
+needed for the reduction step. We describe primitive recursive
+bounds for the choices. This paper treats one prime selection
+argument in the study of the Birch and Swinnerton-Dyer rank equality.
+\end{abstract}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\section{A prime of trace zero above a given bound}\label{belk:section}
+\begingroup
+\newcommand{\epQ}{\mathbb Q}
+\newcommand{\epZ}{\mathbb Z}
+\newcommand{\epF}{\mathbb F}
+\newcommand{\epI}{\mathrm I\Sigma_1}
+\newcommand{\epD}{\mathcal D}
+
+An input to the Frobenius sum is a prime of trace zero chosen
+after a finite exceptional set and a lower threshold have been
+specified. We give a version of the argument of
+\href{https://doi.org/10.1007/BF01388985}{Elkies} which uses
+one diagonal polynomial and a signed norm. The effective bounds in
+\href{https://arxiv.org/abs/1712.04214}{Frey, \S2} are relevant to
+the same prime selection problem. We seek a proof uniform in the
+coefficients of the curve and the threshold.
+
+\begin{theorem}\label{belk:trace}
+Let $E$ be a nonsingular equation $y^2=x^3+Ax+B$ with integral
+coefficients. Given $N\ge1$, there is a prime $p>N$, $p>3$, of
+good reduction for this equation with $\#E(\epF_p)=p+1$.
+The construction uses primitive recursive bounds.
+\end{theorem}
+
+We first choose an auxiliary prime. This part is independent of the curve.
+
+\subsection{A simultaneous quadratic residue condition}
+
+\begin{lemma}\label{belk:res}
+For every integer $B_0\ge5$ there is a prime $\ell>B_0$,
+$\ell\equiv3\bmod4$, for which every prime at most $B_0$ is a
+quadratic residue. This holds in $\epI$ with a primitive recursive
+bound on $\ell$.
+\end{lemma}
+\begin{proof}
+List the small primes as $p_0,\ldots,p_{s-1}$, put
+$W=4B_0$, $d=2^s$ and take the $d$ numbers
+\[
+ \theta_\sigma=\sum_{i<s}\sigma_i W^i\sqrt{p_i},\qquad
+ \sigma_i\in\{1,-1\}.
+\]
+At the last position $j$ of disagreement the difference has
+absolute value at least
+$2W^j\sqrt2-2\sqrt{B_0}\sum_{i<j}W^i>2$.
+The monic polynomial $F(X)=\prod_\sigma(X-\theta_\sigma)$ has
+integer coefficients. Expand first in formal variables $Z_i$
+and use the independent symmetries $Z_i\mapsto-Z_i$ before
+substituting $Z_i^2=p_i$. Its discriminant is a nonzero integer.
+
+Set $M=8B_0!|\operatorname{disc}F|$ and
+\[
+ h=\left\lfloor\sum_{i<s} W^i
+       \frac{\lfloor 4W^s\sqrt{p_i}\rfloor}{4W^s}\right\rfloor .
+\]
+This approximates the largest root $\theta_+$ from below. Thus $0\le\theta_+-h<3/2$. Set $v=Mh-1$.
+The integer
+\[
+ U=M^d F(v/M)=\prod_\sigma (v-M\theta_\sigma)
+\]
+is negative, since exactly one factor is negative. Moreover
+$U\equiv(-1)^d=1\bmod M$. Hence $-U$ has a prime divisor
+$\ell\equiv3\bmod4$, coprime to $M$. In particular $\ell>B_0$,
+and $F$ has a root in $\epF_\ell$ with no multiple roots over any
+extension. In $\epF_{\ell^2}$ its roots are the displayed sums with
+one square root of each $p_i$ chosen and all signs used. Frobenius
+permutes the tuples by changing a fixed subset of signs. Since the
+sums are distinct and one is fixed, that subset is empty.
+
+All comparisons with square roots admit rational intervals.
+For example, the separation bound exceeds $5/2$, and the floors
+before summation introduce an error $<1/(4(W-1))$. The products
+and norms can be expanded in the algebra with basis the squarefree
+monomials in the $Z_i$. The bounds
+\[
+ |\operatorname{disc}F|\le(2W^{s+1})^{d(d-1)},\qquad
+ \ell\le |U|\le(3MW^{s+1})^d
+\]
+suffice. These estimates, the search for a prime divisor and the
+finite field of degree two all require only bounded searches after
+primitive recursive definitions.
+\end{proof}
+
+\subsection{The two descriptions of the diagonal polynomial}
+Fix a prime $\ell\ge5$. We index quotients by their kernels.
+For an elliptic curve of invariant $X$ in characteristic zero put
+\[
+ Q_\ell(X,Y)=\prod_{|C|=\ell}(Y-j(E/C)),\qquad
+ \epD_\ell(X)=-Q_\ell(X,X).
+\]
+We need three facts. The diagonal has rational coefficients,
+its roots of odd multiplicity away from the two special invariants
+give an endomorphism squaring to $[-\ell]$, and the diagonal can
+also be evaluated by a product of convergent series.
+
+\subsection{Cyclic quotients and the odd part of the diagonal}
+\label{belka:section}
+\begingroup
+\newcommand{\ealgQ}{\mathbb Q}
+\newcommand{\ealgZ}{\mathbb Z}
+\newcommand{\ealgI}{\mathrm I\Sigma_1}
+\newcommand{\ealgD}{\partial}
+\newcommand{\ealgord}{\operatorname{ord}}
+\newcommand{\ealgx}{\mathcal X}
+\newcommand{\ealgy}{\mathcal Y}
+\newcommand{\ealgS}{\mathcal S}
+
+We give the algebraic part of a diagonal modular polynomial
+argument. Throughout this subsection $\ell$ is an odd prime and
+the ground fields have characteristic zero. For
+$E=E_{A,B}:y^2=f(x)=x^3+Ax+B$ put
+\[
+ j(E)=1728\,\frac{4A^3}{4A^3+27B^2}.
+\]
+The denominator is assumed nonzero. The point at infinity is $O$.
+Write $\ealgS_c(x,y)=(c^2 x,c^3y)$, an isomorphism to the curve
+of coefficients $c^4 A,c^6 B$ for $c\ne0$.
+
+\begin{theorem}\label{belka:main}
+There is a primitive recursive construction of
+$Q(X,Y)\in\ealgQ[X,Y]$, monic of degree $\ell+1$ in $Y$,
+such that
+\[
+ Q(j(E),Y)=\prod_{\substack{C\subset E[\ell]\\ |C|=\ell}}
+             \big(Y-j(E/C)\big).
+\]
+Here $C$ ranges over subgroups, one factor for each subgroup
+including coincidences of their quotient invariants.
+This formula holds also at $j(E)=0,1728$. Put $D(X)=-Q(X,X)$.
+If $\alpha\notin\{0,1728\}$ is a root of $D$ of finite odd
+multiplicity, any short curve of invariant $\alpha$ has, over
+a finite extension, an endomorphism $\phi$ of degree $\ell$
+with $\phi^2=[-\ell]$.
+\end{theorem}
+
+The arithmetic assertion is in $\ealgI$ for coded algebraic
+inputs, uniformly in the prime, field and multiplicity. The
+polynomial identities also give the usual characteristic-zero
+interpretation. The theorem requires neither a determination of
+the diagonal leading coefficient nor an analytic parametrization.
+We prove it in steps.
+
+\paragraph{Elementary facts on the curve.}
+We spell out some details to fix the algebraic input. Use the
+chord and tangent law with $-(x,y)=(x,-y)$. One short check
+of the group law works in the domain of polynomials
+$a(x)+y b(x)$, with multiplicative norm $a^2-fb^2$.
+Let $I_P=(x-u,y-v)$ for $P=(u,v)$, and $I_O=(1)$.
+The identity $I_P I_{-P}=(x-u)$ follows by subtraction if
+$v\ne0$. For $v=0$ use $(x-u)^2$ and
+$f(x)=(x-u)^2(x+2u)+f'(u)(x-u)$.
+For a nonvertical chord or tangent with equation $h=y-l(x)=0$
+and intersections $P,Q,R$, including multiplicities,
+$J=I_P I_Q I_R\subseteq(h)$ by replacing the ordinate
+generators by $h$ and using $f-l^2$. Also
+$J\overline J=(h\overline h)\subseteq J(\overline h)$, by
+the vertical identities. Cancel the nonzero $\overline h$ to
+obtain equality $J=(h)$. Thus products of point ideals correspond
+to chord addition up to multiplication on the two sides by
+nonzero principal factors. No $I_P$ for finite $P$ is principal.
+A generator would divide $x-u$, whose norm has degree two,
+and be nonconstant, so would be a scalar multiple of $x-u$
+by the parity of the degrees in the norm. This contradicts
+divisibility of $y-v$. Equivalence to $(1)$ likewise implies
+principality by scalar cancellation. Hence equivalent point
+ideals represent the same point by multiplying by the opposite
+point ideal, which proves associativity. Only finite generator
+identities are involved.
+
+Use $x-u$ as local parameter at $P$ if $v\ne0$, and $y$ if
+$v=0$. At $O$ take $t=-x/y$. Then
+$x=t^{-2}+O(t^2)$ and $y=-x/t$, by
+$1=t^2(x+A/x+B/x^2)$. Local expansions are found recursively
+with unit linear coefficient. A rational point of the curve
+over a one-variable function field specializes along such a
+parameter to a finite point if its coordinates have no poles,
+and to $O$ otherwise. Indeed in the pole case the orders of
+$x,y$ are $-2r,-3r$ for some $r>0$, and $t$ has order $r$.
+The group law commutes with this specialization. For addition
+by a fixed finite point $(u,v)$ the only exceptional finite
+charts are handled by the slope
+$(x^2+xu+u^2+A)/(y+v)$ at equality with $v\ne0$, and by the
+reciprocal slope at a vertical line. At coincident two-torsion
+use $(y+v)/(x^2+xu+u^2+A)$ for the latter. A vanishing
+reciprocal slope gives a pole of the output abscissa, hence
+$O$. At $O$ the slope for addition by $(u,v)$ is
+$-t^{-1}-ut-vt^2+O(t^3)$ and the sum is
+$(u+2vt+O(t^2),v+O(t))$. These formulas work as well for two
+varying finite inputs using the same denominators where
+invertible. If either residue is $O$, first translate the two
+inputs by opposite fixed points avoiding the finitely many
+exceptional residues, so that both become finite. This is
+possible by taking distinct abscissas and adjoining square
+roots. The calculation with a fixed point then gives the
+assertion by associativity.
+
+Homomorphisms here are given by rational maps. For a nonconstant
+homomorphism $u$ use its rational map
+$x\circ u=R_u(x)$ on the abscissa line. It is rational in $x$
+since it is even. Its degree is the degree of the coprime
+homogeneous pair for $R_u$. This agrees with the function field
+degree. Indeed $[k(x):k(R_u(x))]=\deg R_u$ by irreducibility of
+$a(T)-Zb(T)$ over $k(Z)$ for a reduced fraction $a/b$.
+The polynomial is linear in $Z$ and a factor independent of
+$Z$ would divide both coefficients. Its content in $k[Z]$
+is a unit since otherwise $a,b$ would be proportional.
+Clearing denominators thus preserves irreducibility by
+reduction of primitive products modulo irreducibles in $k[Z]$.
+The two ordinate extensions
+have degree two, so these factors cancel. Constant abscissas
+are assigned degree zero.
+
+\begin{lemma}\label{belka:degree}
+For endomorphisms $u,v$ one has
+\[
+ \deg(u+v)+\deg(u-v)=2\deg u+2\deg v,\qquad
+ \deg[n]=n^2.
+\]
+Degrees multiply under composition.
+\end{lemma}
+\begin{proof}
+For the two input abscissa pairs $(X,Z),(W,V)$ the following
+triple gives the product, mixed term and denominator of the
+abscissas of the sum and difference, up to common scale,
+\[
+ \begin{split}
+ b_0&=(XW-AZV)^2-4BZV(XV+WZ),\\
+ b_1&=2\big((XW+AZV)(XV+WZ)+2BZ^2V^2\big),\\
+ b_2&=(XV-WZ)^2.
+ \end{split}
+\]
+For unequal finite abscissas expand the two chord formulas.
+For equal abscissas the first two entries are the duplication
+pair
+\[
+ X^4-2AX^2Z^2-8BXZ^3+A^2Z^4,\qquad
+ 4Z(X^3+AXZ^2+BZ^3)
+\]
+up to scale. They cannot vanish together, since at a finite
+root of $f$ the first entry is $f'(x)^2$ in the affine frame.
+An input at infinity gives the square of the other pair.
+In particular the triple has no common zero. Upon substituting
+coprime pairs for $u,v$, its degree is $2\deg u+2\deg v$.
+The triple from the product of the two output linear forms has
+no common zero either, since a product of two nonzero linear
+forms is nonzero. Proportional coprime homogeneous triples have
+the same degree. This proves the first equality, and the second
+follows by induction from degrees $0,1$ using $v=[1]$.
+Substitution of coprime homogeneous pairs preserves absence
+of common zeros, proving multiplicativity.
+\end{proof}
+
+\paragraph{Torsion and the invariant derivative.}
+Put $\ealgD x=2y$ and $\ealgD y=f'(x)$. This derivation
+preserves the equation and is nonzero on the chosen parameter
+at each point. At $O$,
+\[
+ \ealgD t=\frac{x^3-Ax-2B}{f(x)}=1+O(t^4).
+\]
+For a varying point with coordinates $(u,v)$ call $c$ its
+speed if $\ealgD u=2vc$ and $\ealgD v=f'(u)c$.
+A fixed point has speed zero. Speeds add under the chord law.
+Indeed for the sum with a fixed finite point $(w,z)$ the
+slope $\lambda=(y-z)/(x-w)$ has
+$\ealgD\lambda=x-x_3$, where $x_3$ is the output abscissa.
+This follows by differentiating the cubic minus the square
+of the line at $x$. Differentiating
+$x_3=\lambda^2-x-w$ gives $\ealgD x_3=2y_3$, and the second
+coordinate follows by differentiation of the equation, or
+directly of the line. Applying this calculation to each input
+proves additivity at distinct abscissas. For doubling use
+$\ealgD(f'/2y)=6x-2(f'/2y)^2=2(x-x_3)$.
+Negatives have opposite speeds. These formulas give speed
+$n$ for $[n]P$ at the variable point $P$.
+
+Write $R_n(x)$ for the abscissa of $[n]P$ for $n>0$. At any
+point sent to $O$, the pulled-back parameter has simple zero
+since its derivative there is $n$. At $O$ this parameter
+is $nt+O(t^5)$ by the displayed derivative, so
+\[
+ R_n(x)=x/n^2+O(1/x)\quad\text{at infinity}.
+\]
+For use under specialization we give a polynomial pair
+$F_n,G_n$ for $R_n$. Start with $x,1$ and apply the duplication
+pair at even indices to the pair of half the index. For
+$n=2m+1\ge3$ put $(U,V)=(F_m,G_m)$,
+$(U',V')=(F_{m+1},G_{m+1})$, and take
+\[
+ G_n=(UV'-U'V)^2,\qquad
+ F_n=2(UV'+U'V)(UU'+A VV')+4B V^2V'^2-xG_n.
+\]
+The formula for $b_1/b_2$ above applies because the difference
+has abscissa $x$. The leading terms are $x^{n^2}$ and
+$n^2 x^{n^2-1}$ by induction, using
+$2(m^2+(m+1)^2)=n^2+1$ in the odd step.
+Lemma~\ref{belka:degree} excludes any cancellation on smooth
+specialization.
+
+No nonzero two-torsion point is killed by $\ell$. At any
+finite pole of $R_\ell$ the abscissa is therefore a parameter
+up to translation, so the pole has order two by the simple
+zero proved above. Thus
+\begin{equation}\label{belka:torsion}
+ G_\ell=\ell^2 g^2,\qquad
+ g\text{ monic squarefree of degree }r=(\ell^2-1)/2 .
+\end{equation}
+The roots give the pairs $\{P,-P\}$ of nonzero $\ell$-torsion.
+The torsion has $\ell^2$ elements, all its nonzero cyclic
+subgroups have order $\ell$, and there are $\ell+1$ of them.
+One obtains $g$ by taking the monic square root from the
+highest coefficients down, dividing at each step by two.
+In particular these coefficients are polynomials in $A,B$
+over $\ealgQ$.
+
+\paragraph{Normalized quotients.}
+Let $H$ be either a subgroup of order $\ell$ or all of
+$E[\ell]$, and set
+\[
+ \ealgx_H(P)=x(P)+\sum_{T\in H\setminus\{O\}}
+                      \big(x(P+T)-x(T)\big),\qquad
+ \ealgy_H(P)=\sum_{T\in H} y(P+T).
+\]
+Both functions are invariant by translations in $H$. The
+abscissa depends only on $x$. If $u$ ranges once over the
+distinct abscissas of the points of $H$ other than $O$,
+including $u=0$ when it occurs, then
+\begin{equation}\label{belka:velu}
+ \ealgx_H(x)=x+\sum_u\left(\frac{2f'(u)}{x-u}
+                         +\frac{4f(u)}{(x-u)^2}\right),
+ \qquad \ealgy_H=y\,\ealgx_H'(x).
+\end{equation}
+The first formula follows by adding the two chords for opposite
+points with abscissa $u$, and the second by the speed formula.
+Write $\ealgx_H=x+c_1/x+c_2/x^2+O(x^{-3})$. Thus
+\[
+ c_1=\sum_u 2f'(u),\qquad
+ c_2=\sum_u\big(2u f'(u)+4f(u)\big).
+\]
+
+\begin{lemma}\label{belka:quotient}
+The pair $V_H=(\ealgx_H,\ealgy_H)$ is a geometrically surjective
+homomorphism of kernel $H$, of degree $|H|$, to the smooth curve
+\[
+ E_H=E_{A_H,B_H},\qquad A_H=A-5c_1,\quad B_H=B-7c_2.
+\]
+Every target point has a preimage after a finite extension of
+its field of definition. Over a field $k$ containing the
+coordinates of $H$, the pullback identifies $k(E_H)$ with
+$k(E)^H$. The formulas are equivariant under $\ealgS_c$ on
+source and target.
+\end{lemma}
+\begin{proof}
+The expansion at infinity in \eqref{belka:velu} gives
+$\ealgy_H^2-\ealgx_H^3-A_H\ealgx_H-B_H=O(1/x)$.
+Indeed $f(x)(\ealgx_H')^2$ starts with
+$x^3+(A-2c_1)x+B-4c_2$, and $\ealgx_H^3$ starts with
+$x^3+3c_1x+3c_2$. Every possible pole of this difference is
+in $H$, and translation by $H$ reduces all of them to the
+calculation at $O$. The difference is rational in $x$,
+regular everywhere and zero at infinity, hence identically zero.
+
+The abscissa has a double pole at each displayed $u$ because
+$f(u)\ne0$, and grows as $x$ at infinity. Its degree is $|H|$.
+If the output cubic had a multiple root $z$, take a finite
+preimage of $z$ under $\ealgx_H$ by solving its numerator
+minus $z$ times its denominator. At either point over this
+abscissa let $\ealgx_H-z$ have order $m\ge1$. Then
+$\ealgy_H=\ealgD\ealgx_H/2$ has order $m-1$, whereas the cubic
+in $\ealgx_H$ has order at least $2m$. This contradicts the
+cubic identity. Thus the target is smooth. All finite output
+points have preimages after a finite extension, by the same
+abscissa equation and the two choices of sign. Precisely $H$
+maps to $O$.
+
+To see additivity fix $T\notin H$. The points $V_H(P+T)$
+and $V_H(P)$ have speed one and generically different abscissas,
+as seen at $P=O$. Thus their difference has speed zero, hence
+is constant. Indeed in the rational function field of a smooth
+short cubic, $\ealgD(a(x)+y b(x))=0$ implies $a'=0$ and
+$(f b^2)'=0$ for rational $a,b$. A reduced fraction of
+derivative zero has denominator dividing its own derivative,
+so is constant in characteristic zero. The simple zeros of $f$ then
+force $b=0$ and $a$ is constant. At $P=O$ the constant
+difference is $V_H(T)$. The identity specializes everywhere
+by the group law, and for $T\in H$ it is translation invariance.
+The same calculation with $T$ generic gives the rational identity.
+
+Write $K=k(E)$ and $L=k(\ealgx_H,\ealgy_H)$.
+The degree calculation gives $[K:L]=|H|$. Translations by
+$H$ fix $L$, and the $|H|$ functions $x(P+T)$ have distinct
+poles at $-T$. A polynomial over $L$ vanishing on $x$ must
+vanish on all these functions, so $1,x,\ldots,x^{|H|-1}$
+are a basis over $L$. For an invariant $z$ write $z=p(x)$
+in this basis. The polynomial $p(Z)-z$ over $K$ has all
+$|H|$ translates as roots and degree less than $|H|$, hence
+vanishes identically. Thus $z\in L$, proving the assertion
+about the invariant field.
+
+Finally \eqref{belka:velu} gives
+$\ealgx_{\ealgS_c H}(c^2x)=c^2\ealgx_H(x)$ for the scaled
+curve, with the corresponding cube relation for the ordinate.
+\end{proof}
+
+\begin{lemma}\label{belka:twostep}
+For $|C|=\ell$ let $C'=V_C(E[\ell])\subset E_C[\ell]$.
+It has order $\ell$, and
+\[
+ V_{C'}\circ V_C= V_{E[\ell]}=\ealgS_\ell\circ[\ell],
+ \qquad (E_C)_{C'}=E_{\ell^4 A,\ell^6 B}.
+\]
+\end{lemma}
+\begin{proof}
+The order follows by the kernel calculation. For the composite
+abscissa choose a representative of every coset of $C$ in
+$E[\ell]$, choosing $O$ for $C$. Summing $\ealgx_C(P+T)$ over
+these representatives uses every element of $E[\ell]$ once.
+Subtracting $\ealgx_C(T)$ at the nonidentity cosets leaves
+the constant $-\sum_{T\in E[\ell]\setminus\{O\}}x(T)$.
+This is the full torsion sum. Its difference from $\ell^2R_\ell$
+is regular and zero at infinity by the two expansions above.
+It is invariant by all $\ell$-torsion translations and has no
+other possible poles. Hence the difference vanishes. Apply
+$\ealgD/2$ to get the ordinate equality, using speed one for
+the two quotient maps and speed $\ell$ for multiplication.
+The cubic identity with a nonconstant abscissa determines both
+output coefficients.
+\end{proof}
+
+\paragraph{A product over the torsion algebra.}
+Put $m=(\ell-1)/2$. At first treat $A,B$ as indeterminates,
+and use the free algebra of rank $r$ with basis
+$1,U,\ldots,U^{r-1}$ given by $g(U)=0$ in
+\eqref{belka:torsion}. On it put
+\[
+ u_i=R_i(U)\quad(1\le i\le m).
+\]
+All denominators are invertible on every smooth fibre, since
+$[i]$ does not kill a nonzero $\ell$-torsion point for these
+$i$. An inverse is computed by the adjugate of the multiplication
+matrix divided by its determinant. Thus the base coefficients
+in the calculation are rational in $A,B$ with denominators
+nonvanishing on smooth fibres. Use $u_1,\ldots,u_m$ as the
+list in \eqref{belka:velu} to obtain $A_C,B_C$, and let
+$J(U)=j(E_C)$. The denominator in this last step is again a
+unit by Lemma~\ref{belka:quotient}. Form the monic polynomial
+\[
+ W_{A,B}(Y)=\det(YI-\operatorname{mult}_{J(U)}).
+\]
+Over a splitting field it is the product over the $r$ roots
+of $g$, since these are distinct. Each order-$\ell$ subgroup
+occurs $m$ times. Hence it is the $m$-th power of the desired
+monic polynomial of degree $\ell+1$. Recover the latter,
+denoted by $Q_{A,B}(Y)$, by computing successive coefficients
+from the leading end. Each step divides by the positive
+integer $m$. This also shows that $Q_{A,B}$ specializes correctly
+on every smooth fibre, even when some quotient invariants
+coincide.
+
+Here and in the next paragraphs identities with indeterminate
+coefficients admit the following elementary verification. After
+clearing the displayed denominators, a polynomial identity in
+$A,B$ valid at all smooth rational pairs follows by rectangular
+interpolation. Multiply a proposed difference by $4A^3+27B^2$
+first, to include singular pairs on the grid. In each variable
+take one more evaluation than its resulting degree. The same
+rule works coefficientwise in a finite free algebra defined by
+successive monic polynomials. On each smooth characteristic-zero
+fibre used here these algebras split into products of fields after
+a finite extension. An identity at each split coordinate thus
+gives equality of the reduced coefficients. This argument also
+justifies the polynomial identities over truncated local rings
+used below, where reduction to points alone would be insufficient.
+
+Set
+\[
+ t=\frac{X}{1728-X},\qquad E^*(X)=E_{3t,2t},\qquad
+ Q(X,Y)=Q_{3t,2t}(Y).
+\]
+This gives $j(E^*(X))=X$ and initially $Q\in\ealgQ(X)[Y]$.
+For smooth curves of equal invariant outside $0,1728$, the
+change between coefficients $(A,B)$ and $(A',B')$ has the form
+$A'=d^2A,B'=d^3 B$ with $d=B'A/(BA')$. After adjoining
+$c$ with $c^2=d$ one can use $\ealgS_c$.
+Consequently $Q_{A,B}(Y)=Q(j(E),Y)$ as a rational identity
+at nonexceptional invariants. The formula for changing the
+abscissa alone uses just $d$.
+
+\begin{lemma}\label{belka:poly}
+The polynomial $Q$ belongs to $\ealgQ[X,Y]$ and has the product
+interpretation also at the exceptional invariants.
+\end{lemma}
+\begin{proof}
+At each algebraic $\alpha\ne0,1728$ use
+$E^*(\alpha+s)$. The formulas in the free algebra have unit
+denominators at $s=0$, proving regularity there. At $0$ use
+$E_{s,1}$, and at $1728$ use $E_{1,s}$. The corresponding
+invariants are
+\[
+ J_0(s)=1728\frac{4s^3}{4s^3+27},\qquad
+ J_1(s)=1728\frac4{4+27s^2}.
+\]
+The rational identities $Q(J_0(s),Y)=Q_{s,1}(Y)$ and
+$Q(J_1(s),Y)=Q_{1,s}(Y)$ follow from scaling at generic
+$s$, equivalently by interpolation away from the exceptional
+values. The right sides are regular at $s=0$. A pole on the
+left in the original variable would become a pole of three
+or two times its order, respectively. Thus no coefficient of
+$Q$ has any finite pole. A nonconstant reduced denominator
+would have an algebraic root, so each coefficient is a
+polynomial. Specializing these identities gives the product
+formula at the two special curves. All other smooth curves
+of these invariants are obtained by scaling, using a sixth
+or fourth root, respectively.
+\end{proof}
+
+\paragraph{Simple lifts, including a second cyclic subgroup.}
+For any smooth family of coefficients in $R=k[s]/s^N$ with
+$k$ a finite extension containing the specialized torsion
+abscissas, every root $u$ of the residual $g$ lifts uniquely.
+At each stage the coefficient of the new digit is $g'(u)\ne0$.
+The lifts have unit pairwise differences, so the torsion
+algebra is the product of their copies of $R$ by linear
+division or the Chinese remainder theorem. The ordinates
+also lift after adjoining their residual square roots since
+they are nonzero. This works for the exceptional families
+as well. The $u_i=R_i(U)$ lift the whole subgroup, and
+changing the generator only permutes this list. Indeed
+$g(R_i(U))=0$ in the torsion algebra by the fibrewise
+identity and interpolation. Uniqueness of the lifts proves
+the permutation assertion. The determinant construction
+therefore gives the product over the lifted cyclic subgroups
+in $R[Y]$, by uniqueness of the monic $m$-th root.
+
+We will need a two-step statement in this truncated ring.
+Take lifts $U,V$ of the abscissas of two independent torsion
+points, let $C$ be the subgroup for $U$, and put
+$V'=\ealgx_C(V)$. Then
+\begin{equation}\label{belka:lift}
+ g_{A_C,B_C}(V')=0,\qquad
+ (A_{C,C'},B_{C,C'})=(\ell^4 A,\ell^6 B)
+\end{equation}
+where $C'$ is the subgroup defined on the first quotient by
+$V'$, and the subscript on $g$ records the curve.
+To prove this without a smoothness assertion about a moduli
+space, use a second free algebra. Over the algebra of $U$
+adjoin $V$ subject to the monic equation
+\[
+ g(V)\big/\prod_{i=1}^m(V-u_i)=0 .
+\]
+Here the quotient is polynomial division, with zero remainder
+by the simple-root identities and their distinctness on
+smooth fibres. Its specialized roots are precisely the
+abscissas outside $C$, so all the factors $V-u_i$ are units
+in this second algebra. The first equality in
+\eqref{belka:lift} is an identity in the two-generator
+algebra by Lemma~\ref{belka:twostep} at its split coordinates,
+followed by interpolation of the reduced coefficients. This
+justifies the next divisions to compute the second quotient.
+The same argument gives the two coefficient identities in
+\eqref{belka:lift}. They may now be evaluated at the chosen
+lifts. This reasoning needs no choice of an embedding of a
+field of formal series.
+
+\paragraph{The diagonal involution.}
+Fix a nonexceptional root $\alpha$ of finite multiplicity
+$n>0$, put $E=E^*(\alpha)$ and call a cyclic subgroup $C$
+returning if $j(E_C)=\alpha$. For such $C$ take a scaling
+$\ealgS_c:E_C\to E$ and set
+\[
+ \phi_C=\ealgS_c V_C,\qquad
+ C^\dagger=\phi_C(E[\ell]).
+\]
+This subgroup is independent of the choice of $c$, since both
+coefficients are nonzero and the two possible scalings differ
+by a sign. Write $C'=V_C(E[\ell])$. By
+Lemma~\ref{belka:twostep} and scaling equivariance,
+\[
+ \psi=\ealgS_{1/\ell}\,V_{C'}\,\ealgS_c^{-1}
+     =\ealgS_{1/(\ell c)} V_{C^\dagger},
+ \qquad \psi\phi_C=[\ell].
+\]
+Thus $C^\dagger$ is returning. Geometric surjectivity of $\phi_C$ gives
+$\phi_C\psi=[\ell]$ as well. The image $\psi(E[\ell])$
+is contained in $C$ and has order $\ell$, hence equals
+$C$. This proves that dagger is an involution on the returning
+subgroups.
+
+\begin{lemma}\label{belka:inverse}
+In $k[s]/s^{n+1}$ consider $E^*(\alpha+s)$, enlarging the
+coefficient field to split the torsion at the special fibre.
+For returning $C$ put $F_C(s)=j(E^*(\alpha+s)/C_s)-\alpha$,
+where $C_s$ denotes its unique lift in the abscissa calculation.
+Then
+\[
+ F_{C^\dagger}(F_C(s))=s.
+\]
+\end{lemma}
+\begin{proof}
+Take the second abscissa outside $C$ and its image $V'$ as in
+\eqref{belka:lift}. The first quotient has both coefficients
+units. Scale it on the abscissa to the model
+$E^*(\alpha+F_C(s))$ by the ratio
+$d=B'A/(BA')$ for these two curves. This formula is valid in
+the truncated ring by the equality of the invariants and the
+unit conditions. Its constant term is $c^2$.
+The scaled abscissa $dV'$ is a torsion root on that model,
+by the scaling formulas for $R_i,g$ and the quotient. For
+$g$ this follows also by scaling all its roots on smooth
+fibres and interpolating. Modulo $s$, the abscissa $dV'$
+generates $C^\dagger$. The unique lift with this residue
+is the substitution of $F_C(s)$ into the lift on the
+standard family. This substitution is defined since $F_C(0)=0$.
+By \eqref{belka:lift} the next quotient has invariant
+$\alpha+s$, proving the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{belka:main}]
+The product formula in the truncated ring gives
+\[
+ n=\sum_{C\ {\rm returning}}\ealgord_s(s-F_C(s)).
+\]
+Indeed, assigning the zero residue order $n+1$, the order of
+a product is the minimum of $n+1$ and the sum of the orders,
+by multiplication of the leading coefficients. Every other
+factor is a unit, and the coefficient of
+$s^n$ in $D(\alpha+s)$ is nonzero. Thus no displayed factor
+vanishes modulo $s^{n+1}$. By Lemma~\ref{belka:inverse} the
+linear term of $F_C$ is a unit. Substitution of $F_C$ into
+$s-F_{C^\dagger}(s)$ therefore preserves order and gives
+$F_C(s)-s$. Each two-element orbit contributes an even integer,
+even when many subgroups have the same quotient invariant.
+If $n$ is odd there is a fixed $C$. In that case
+$\psi=\pm\phi_C$ by the scaling formula and the two nonzero
+coefficients, so $\phi_C^2=[\ell]$ or $[-\ell]$.
+
+In the positive case set $d_\pm=\deg(1\pm\phi_C)$.
+Lemma~\ref{belka:degree} gives $d_++d_-=2+2\ell$ and
+$d_+d_-=(\ell-1)^2$. This gives
+$(d_+-d_-)^2=16\ell$, impossible for a prime.
+Hence $\phi_C^2=[-\ell]$. Conjugating by a scaling gives the
+same assertion on any prescribed curve of invariant $\alpha$.
+\end{proof}
+
+\paragraph{Bounds for the arithmetic interpretation.}
+Each field operation above can be carried out on rational
+structure constants. For clarity, to adjoin a root of a
+polynomial over a number field $k=\ealgQ[\theta]$, pass to
+its monic squarefree part $p$ and use the finite rational
+algebra $k[T]/p$ of dimension $D_0$. There is an integer
+$0\le c\le\binom{D_0}{2}$ for which $\theta+cT$ has its
+first $D_0$ powers, starting with $1$, a basis. Indeed, their
+determinant has degree at most $\sum_{i<D_0}i$ in $c$.
+Evaluation in split coordinates is a basis change by
+successive Vandermonde matrices. In those coordinates the
+determinant is the Vandermonde product for $\theta+cT$.
+The factors comparing roots over the same conjugate of
+$\theta$ have unit linear coefficient and zero constant.
+The other factors have unit constant term, so the lowest
+coefficient of the product is nonzero. A splitting ring
+for this test can be built by successive monic adjunctions
+and divisions, first for $\theta$ and next for each conjugate
+polynomial. These free extensions preserve nonzero rational
+scalars, and the derivative Bezout identities make the
+differences of distinct roots units.
+
+Multiply the generator by a positive common denominator
+of its multiplication matrix and take the resulting integral
+monic characteristic polynomial. It annihilates the rescaled
+matrix $M$ by comparing coefficients in
+$(ZI-M)\operatorname{adj}(ZI-M)=\det(ZI-M)I$ and summing
+after left multiplication by the corresponding powers of $M$.
+The power basis therefore identifies the algebra with the
+quotient by this polynomial. Choose a monic factor of
+least positive degree. This is a bounded calculation. For
+a monic integer polynomial of degree $d$ choose $d+1$ nonroots
+among $0,\ldots,2d$, enumerate signed divisors of its evaluations
+there and interpolate candidate factors. Rational monic factors
+are integral by reduction of primitive products modulo primes.
+The selected field quotient retains $k$ since $1$ survives
+and nonzero scalars retain their inverses.
+This supplies the finite adjunctions used for pole tests,
+torsion splitting and scaling, also for the function field
+identities checked by interpolation. The procedure for
+splitting a polynomial uses at most its degree in single-root
+adjunctions. The auxiliary splitting ring of the determinant
+test uses only free monic extensions. The single-root operation
+thus needs only the indicated rational polynomial factor search.
+
+For any nonzero function $(a(x)+yb(x))/c(x)$
+written with polynomials, finite orders in absolute value
+are bounded by $\deg(a^2-fb^2)+2\deg c$, by the norm and
+the two finite parameter charts. At a branch point the two
+conjugate orders agree, while $x-u$ has order two, so the
+order of the numerator is exactly the order of its norm
+in $x-u$. At infinity use the pole
+orders $2\deg a,2\deg b+3,2\deg c$, ignoring zero terms.
+This bounds the required local computations. For multiplication
+maps store the list of successive generic points, retaining
+the symbol $O$ and the coprime abscissa pairs. For specialization
+fix the field and the point first and check compatibility at
+each addition in that list. A second generic point uses only
+a second cubic over the first function field, with ordinate
+equation still irreducible by parity of degree. This gives
+prefix inductions on polynomial identities without inducting
+on assertions about all field extensions.
+
+All matrices, products of polynomials, precision lists and
+interpolation grids are obtained by fixed primitive recursions.
+In the branch argument the required precision is
+only one more than the order computed by polynomial division
+of $D$ at the given root. Existence of the calculation lists
+uses $\Sigma_1$ induction on their lengths. All equality,
+order and coefficient tests within a list are bounded in
+these primitives. No simultaneous choice of infinitely many
+lifts is used.
+\endgroup
+\subsection{The lattice expansions and bounds for the modular invariant}
+\label{belks:section}
+\begingroup
+
+We use the lattice and parameter
+\[
+ \Lambda_\tau=2\pi i(\mathbb Z+\mathbb Z\tau),\qquad
+ \tau=x+iy,\quad y>0,\qquad q=e^{2\pi i\tau}.
+\]
+Here $x,y$ may first be taken rational. All assertions admit proofs
+in $\mathrm I\Sigma_1$, uniformly in these rationals and the
+precision. In this subsection $|z|$ is the Euclidean modulus.
+Positive square roots of rationals can be enclosed by bounded
+dyadic search. We use real and complex quantities given by
+primitive recursive rational approximations with errors at most
+$2^{-b}$ at precision $b$. Closed inequalities mean the
+corresponding rational inequalities with errors at every precision.
+
+For clarity, a sum or product of $n$ entries bounded by $M\ge1$,
+each with error $\eta\le1$, costs at most $n(M+1)^n\eta$ by
+telescoping. Inversion at modulus at least $g>0$ costs at most
+$2\eta/g^2$ if $\eta\le g/2$. These rules apply also to the
+Euclidean modulus by the triangle inequality, with an additional
+rounding allowance for computing square roots. A finite list
+can use the maximum of the input precisions. Tail bounds below
+apply first to arbitrary finite extensions. Thus all limiting
+identities follow by rational separation, since any asserted
+positive discrepancy would exceed the errors at a sufficiently
+fine explicit precision. The finite polynomial and error
+calculations are primitive recursions. Their computation records
+exist by $\Sigma_1$ induction. Closed inequalities on the names
+are $\Pi_1$ and admit induction by reversing an alleged finite
+counterexample interval and applying $\Sigma_1$ induction to
+failure.
+
+\paragraph{Elementary trigonometry.}
+For integer $B\ge1$ and $|z|\le B$ use $\exp z=\sum z^n/n!$.
+The tail from $n\ge k$ costs at most $2^{-k}4^{2B}$, by using
+the absolute sum at $2B$ and the multinomial bound from
+$\sum 1/n!\le3$. The addition law follows by the same finite
+binomial calculation. Define sine and cosine by the exponentials.
+
+\begin{lemma}\label{belks:trig}
+With $\pi=4\sum_{j\ge0}(-1)^j/(2j+1)$ one has
+$25/8<\pi<4$, $e^{i\pi/2}=i$ and $e^{2\pi i}=1$.
+For $|a|\le 1/2$ and $b$ real,
+\[
+ |\sin(\pi(a+ib))|^2
+ =\sin^2(\pi a)+\sinh^2(\pi b)\ge a^2+b^2 .
+\]
+In particular $e^{2\pi i m/N}$ has order $N$ for $m$ coprime
+to the positive integer $N$.
+\end{lemma}
+
+\begin{proof}
+For $0\le v\le1$ put
+$S(v)=\sum_{j\ge0}(-1)^jv^{2j+1}/(2j+1)$. The alternating
+error after $k$ terms is at most $1/(2k+1)$. The sum of the
+first 64 terms at one, multiplied by four, exceeds $25/8$ by
+rational addition. The first three terms give the strict upper
+bound. For $v<1$ the formal series for $Y=\exp(2iS(v))$ and
+$(1+iv)/(1-iv)$ have constant term one and satisfy
+$(1+v^2)Y'=2iY$. These identities determine each finite section
+by forward recursion. To evaluate the composition at a rational
+$v<1$, take $r=(1+v)/2$. The absolute weighted sums of the
+sections of $S$ at $r$ are bounded by $r/(1-r^2)$, so the
+composed sections are bounded there by
+$4^{\lceil2r/(1-r^2)\rceil}$. Tails from degree $k$ at $v$
+gain the factor $(v/r)^k$. This proves evaluation by finite
+products and the exponential tail bound. A rational ratio $u<1$
+in $[0,1)$ has $u^{\lceil1/(1-u)\rceil}\le1/2$ by the binomial
+theorem when $u>0$, giving a primitive recursive cutoff.
+At $v=1$ use
+$|S(1)-S(v)|\le2/(2k+1)+k(1-v)$ and the exponential series
+bound on differences of powers. This gives $e^{i\pi/2}=i$.
+
+For $0\le t\le2$ the alternating sine series gives
+$t\ge\sin t\ge t-t^3/6\ge t/3$. Also $|\sinh t|\ge |t|$
+for every real $t$. Expanding the exponentials proves the stated
+identity and inequality. Reducing a rational fraction modulo one
+to $[-1/2,1/2]$ now proves the order assertion, since
+$|e^{2\pi i a}-1|=2|\sin(\pi a)|$ for real $a$.
+\end{proof}
+
+\paragraph{Absolute lattice sums.}
+For integer $k\ge3$ write
+\[
+ G_k(\tau)=\sum_{\lambda\in\Lambda_\tau\setminus\{0\}}\lambda^{-k},
+ \qquad C=1+\frac{1+|x|}{y}.
+\]
+\begin{lemma}\label{belks:lattice}
+For $\lambda=2\pi i(m+n\tau)$ one has
+$|\lambda|\ge6\max(|m|,|n|)/C$. The absolute tail in $G_k$
+over $\max(|m|,|n|)>B$, for $B\ge1$ integral, is at most
+$8C^k/B$. For integers $a,b,c,d$ with $ad-bc=1$,
+\[
+ G_k\left(\frac{a\tau+b}{c\tau+d}\right)=(c\tau+d)^k G_k(\tau).
+\]
+\end{lemma}
+
+\begin{proof}
+Writing $z=m+n\tau$ gives $|n|\le |z|/y$ and
+$|m|\le |z|+|n||x|$. There are $8v$ pairs of maximum $v>0$.
+Use $v^{1-k}\le v^{-2}$ and telescope after $B$.
+The basis change sends $(m,n)$ to $(dm+bn,cm+an)$, an
+integral bijection with integral inverse. The box of radius $B$
+maps into the box of radius $(|a|+|b|+|c|+|d|)B$, and so
+does the inverse map. These inclusions and the tail estimate
+justify reindexing.
+\end{proof}
+
+\paragraph{A finite cosecant calculation.}
+Define
+\[
+ f(z)=\frac{e^z}{(1-e^z)^2}
+     =-\frac1{4\sin^2(z/(2i))}.
+\]
+We shall take only the coefficients of degrees two and four in a
+formal increment. This permits explicit control of differentiation
+before summing over the lattice.
+
+\begin{lemma}\label{belks:cosecant}
+For $r=2,4$ and rational complex $v$ with $\Im v>0$,
+\[
+ (r+1)\sum_{m\in\mathbb Z}
+       (2\pi i(m+v))^{-r-2}
+   =[w^r]f(2\pi i v+w)
+   =\frac1{r!}\sum_{l\ge1}l^{r+1}e^{2\pi i lv}.
+\]
+For $v=0$ omit $m=0$ and take the Laurent coefficient in
+the middle expression. Its values are $1/240$ and $-1/6048$,
+respectively.
+\end{lemma}
+
+\begin{proof}
+For odd $L=2M+1$ and $\zeta=e^{2\pi i/L}$ one has the finite
+identity
+\[
+ \sum_{m=-M}^M\frac1{1-X\zeta^m}=\frac{L}{1-X^L}.
+\]
+Multiply by $1-X^L$ and use a finite geometric sum and
+Lemma~\ref{belks:trig}. In this calculation $1-\zeta^a$ for
+$L\nmid a$ has modulus at least $2/L$, by reducing $a/L$ to
+$[-1/2,1/2]$. Apply $X\,d/dX$ and substitute
+$X=\exp((2\pi i v+w)/L)$. This yields the finite cosecant
+identity
+\begin{equation}\label{belks:finite}
+ f(2\pi i v+w)
+ =L^{-2}\sum_{m=-M}^M
+ f\left(\frac{2\pi i(m+v)+w}{L}\right).
+\end{equation}
+For $\Im v>0$ the constant of $1-X^L$ has modulus at least
+$6\Im v/(1+6\Im v)$. At zero use Laurent series, clearing
+the denominators first.
+The term $m=0$ on the right at $v=0$ contributes
+$L^{-r-2}[w^r]f(w)$. Direct division of exponential sections
+gives
+\[
+ f(w)=w^{-2}-1/12+w^2/240-w^4/6048+O(w^6).
+\]
+Here the displayed coefficients can be checked by multiplying
+by $e^w-2+e^{-w}$ through degree six.
+
+By periodicity and a shift of the row index suppose
+$|\Re v|\le1/2$. Take $L\ge\max(1,\Im v)$.
+Write $u=2\pi i(m+v)$ and $X=e^{u/L}$. Apart from the
+removed pole, the coefficient of degree $r$ of a summand on
+the right of \eqref{belks:finite}, including the prefactor, is
+\begin{equation}\label{belks:summand}
+ \frac{P_r(X)}{r!\,[L(1-X)]^{r+2}},
+ \quad P_0=X,\qquad
+ P_{j+1}=X\big((1-X)P_j'+(j+2)P_j\big).
+\end{equation}
+This is repeated formal differentiation. In particular
+$P_2=X+4X^2+X^3$ and
+$P_4=X+26X^2+66X^3+26X^4+X^5$, with
+$P_r(1)=(r+1)!$. Since $|\Re(m+v)|\le L/2$,
+\[
+ |X|\le1,\qquad
+ L|1-X|=2L e^{-\pi\Im v/L}|\sin(\pi(m+v)/L)|
+       \ge |m+v|/128 .
+\]
+We used $e^\pi<4^4$. Thus for any integer $B\ge1$ both the
+tail of \eqref{belks:summand} over $|m|>B$ and the corresponding
+tail of $(r+1)u^{-r-2}$ cost at most
+$2(r+1)256^{r+2}/B$ each.
+
+Here is an explicit comparison on the remaining finite interval.
+Let $g=\min(1,\Im v)$ for $\Im v>0$, and $g=1$ for the
+punctured row at zero. Set $U=8(B+1+\lceil\Im v\rceil)$ and
+take $L\ge U$ with $M\ge B$. For $|m|\le B$ the exponential
+series gives
+\[
+ |X-1|\le4U/L,\qquad |L(1-X)+u|\le4U^2/L.
+\]
+Both inverse denominators $1/[L(1-X)]$ and $1/u$ are bounded
+in modulus by $128/g$. By differences of powers, the difference
+between \eqref{belks:summand} and $(r+1)u^{-r-2}$ is at most
+\[
+ \frac{4(r+1)}{L}
+ \left((r+1)U(128/g)^{r+2}
+              +(r+2)U^2(128/g)^{r+3}\right).
+\]
+The exponent $r+2$ is even. First choosing $B$ for the tails,
+then $L$ for $2B+1$ times this error and the removed pole term,
+proves the row formula. To shift an unreduced real part back,
+enlarge the compared intervals by the size of the integer shift.
+
+Finally, for $|X|<1$ the series for $X/(1-X)^2$ gives
+$\sum_{l\ge1}lX^l$. Its formal derivatives at the indicated
+point give the last expression of the lemma. For a rational
+$0\le b<1$ and $b<s=(1+b)/2$, the absolute tail satisfies
+\begin{equation}\label{belks:tail}
+ \sum_{n\ge k} n^a b^n
+ \le (b/s)^k\,\frac{a!s}{(1-s)^{a+1}}
+ \qquad(k\ge1,\ a\ge1).
+\end{equation}
+Use $n^a\le a!\binom{n+a-1}{a}$ and multiply geometric
+sums. Here $b=1/(1+6\Im v)$ majorizes $|e^{2\pi i v}|$.
+This proves the comparison with the differentiated geometric
+series using arbitrary finite endpoints.
+\end{proof}
+
+\paragraph{The two series and the pole.}
+Let $\sigma_a(n)=\sum_{l\mid n}l^a$, and put
+\[
+ E_4=1+240\sum_{n\ge1}\sigma_3(n)q^n,\qquad
+ E_6=1-504\sum_{n\ge1}\sigma_5(n)q^n.
+\]
+\begin{proposition}\label{belks:series}
+One has $E_4=720G_4$, $E_6=-30240G_6$. In particular
+\[
+ E_k\left(\frac{a\tau+b}{c\tau+d}\right)
+  =(c\tau+d)^k E_k(\tau)\qquad (k=4,6,\ ad-bc=1).
+\]
+\end{proposition}
+\begin{proof}
+For $r=2,4$ pair the rows $n,-n$ of $G_{r+2}$. By
+Lemmas~\ref{belks:lattice} and~\ref{belks:cosecant},
+\[
+ (r+1)G_{r+2}
+ =[w^r]f(w)+\frac2{r!}\sum_{n,l\ge1}l^{r+1}q^{nl}.
+\]
+Indeed one may first cut the row index off at $B$, the absolute
+sum over the lattice outside these rows being bounded by the
+box tail. For a fixed $B$ use the row proof at every
+$1\le n\le B$, allocating error $\eta/(2B)$ to each row
+for combined error $\eta$ including its opposite. Take the
+maximum of the finitely computed precisions.
+On the series side, grouping by $nl$ costs at most
+the tail of $\sum_{m\ge1}m^{r+2}|q|^m$ after $B$ for all
+omitted rows together. This is covered by \eqref{belks:tail}.
+Putting in the two Laurent coefficients gives the asserted
+normalizations. The substitution law now follows by the basis
+change.
+\end{proof}
+
+\begin{lemma}\label{belks:pole}
+For $0<|w|\le1/(2C)$ the function
+\[
+ X(w)=w^{-2}+\sum_{\lambda\in\Lambda_\tau\setminus\{0\}}
+       \big((w-\lambda)^{-2}-\lambda^{-2}\big)
+\]
+has expansion
+\[
+ X(w)=w^{-2}+\frac{E_4}{240}w^2-\frac{E_6}{6048}w^4
+        +\mathcal R(w),\qquad
+ |\mathcal R(w)|\le256 C^8 |w|^6 .
+\]
+Moreover $|\mathcal R'(w)|\le1856 C^8|w|^5$.
+\end{lemma}
+
+\begin{proof}
+For $|w/\lambda|\le1/2$ the regular summand expands as
+$\sum_{k\ge1}(k+1)w^k\lambda^{-k-2}$ and is bounded by
+$6|w|\,|\lambda|^{-3}$. Pair opposite vectors to cancel
+odd powers. The coefficients of degrees two and four are
+$3G_4$ and $5G_6$. The remaining terms per vector cost at
+most $16|w|^6|\lambda|^{-8}$ by summing
+$\sum_{j\ge0}(j+7)2^{-j}$. The box count gives
+$\sum|\lambda|^{-8}\le16C^8$. These estimates justify the
+finite regroupings. For the leading inverse power at a named
+nonzero $w$ use a supplied positive lower bound for $|w|$.
+
+Differentiation of the regular part is justified by expanding
+each term at $w$ in an increment $h$ with $|h|\le1/(2C)$.
+The remainder after the linear term is bounded by
+$8|h|^2|w-\lambda|^{-4}\le128|h|^2|\lambda|^{-4}$
+for each nonzero vector. The linear coefficients are bounded
+by $16|\lambda|^{-3}$ and are absolutely summable as well.
+In the differentiated expansion at zero the remaining powers
+from $k=6$ onward cost at most $116|w|^5|\lambda|^{-8}$
+per vector since $\sum_{j\ge0}(j+6)(j+7)2^{-j}=116$.
+This proves the derivative bound.
+\end{proof}
+
+For the normalization $Y=X'/2$, if $Y^2=X^3+AX+B$, comparison
+at degrees $-2,0$ gives
+\[
+ A=-E_4/48,\qquad B=E_6/864 .
+\]
+Indeed the two coefficients of $Y^2-X^3$ are $-5$ and $-7$
+times the respective regular coefficients of $X$. This comparison
+uses the formal Laurent expansion only.
+
+\paragraph{Integral coefficients and explicit bounds.}
+Define
+\[
+ \Delta=\frac{E_4^3-E_6^2}{1728},\qquad j=\frac{E_4^3}{\Delta}.
+\]
+Thus the above cubic has $4A^3+27B^2=-\Delta/16$ and invariant
+$j$ wherever $\Delta\ne0$. For a series $P=\sum P_n q^n$
+the notation $\|P\|_r\le B$ means
+$\sum_{n<N}|P_n|r^n\le B$ for every $N$. Products satisfy
+the product bound by finite convolution.
+
+\begin{lemma}\label{belks:qdisc}
+The series $\Delta/q$ and $qj$ have integral coefficients and
+constant term one. One has
+\[
+ \|\Delta\|_{1/40}\le2,\qquad
+ \|\Delta/q-1\|_{1/160}<1/4,\qquad
+ \|qj\|_{1/160}\le36 .
+\]
+In particular, on $0<|q|\le1/200$,
+$|\Delta|\ge3|q|/4$. For $0<|q|\le1/2000$,
+$|j|\ge1/(2|q|)$, and at such real $q$ the sign of $j$
+is the sign of $q$.
+\end{lemma}
+
+\begin{proof}
+Put $U=\sum_{n\ge1}\sigma_3(n)q^n$ and
+$V=\sum_{n\ge1}\sigma_5(n)q^n$. Then
+\[
+ \Delta=(5U+7V)/12+100U^2+8000U^3-147V^2 .
+\]
+Every divisor $d$ contributes $d^3(5+7d^2)$ to the numerator
+of the first term. This is divisible by three and by four
+separately. For either modulus, if $d$ is prime to the modulus
+then $d^2\equiv1$, and otherwise $d^3$ supplies the divisor.
+The initial coefficients by finite multiplication are
+\[
+ \Delta/q=1-24q+252q^2-1472q^3+4830q^4+\cdots .
+\]
+Thus formal inversion at the constant term one gives integral
+$qj$, beginning $1+744q+196884q^2$.
+
+For rational $0<r<1$ majorize $\sigma_a(n)$ by $n^{a+1}$.
+The two sums needed are
+\begin{align*}
+ \sum_{n\ge1}n^4r^n
+  &=r(1+11r+11r^2+r^3)/(1-r)^5,\\
+ \sum_{n\ge1}n^6r^n
+  &=r(1+57r+302r^2+302r^3+57r^4+r^5)/(1-r)^7.
+\end{align*}
+These follow by iterating $r\,d/dr$ on the geometric series
+with \eqref{belks:tail} for the tails. Substitution at $1/40$
+gives $\|E_4\|_{1/40}<10$ and $\|E_6\|_{1/40}<41$.
+Since $(10^3+41^2)/1728<2$, this proves the first norm bound.
+For $r=1/160$ the first five coefficients and the remaining
+tail give
+\[
+ \|\Delta/q-1\|_r\le
+ 24r+252r^2+1472r^3+4830r^4+80(40r)^5<1/4.
+\]
+All strict bounds here have a common rational margin on the
+finite sections. The sum for $n^4$ gives $\|E_4\|_r<3$.
+The geometric series in $1-\Delta/q$ gives inverse norm at
+most $4/3$, proving the estimate on $qj$. Each coefficient
+requires only finitely many powers, and the error after $m$
+powers is at most $(4/3)4^{-m}$. At radius $1/2000$ the
+same sum gives $\|E_4-1\|_{1/2000}<1/8$. Thus
+\[
+ |qj|\ge(7/8)^3/(5/4)>1/2.
+\]
+On the real interval both $E_4$ and $\Delta/q$ are positive
+there, as required.
+\end{proof}
+
+In particular, writing $qj=\sum_{n\ge0}c_n q^n$, for
+$0<|q|\le1/200$ and every positive integer $N$ we have
+\[
+ \left|j(q)-\sum_{n<N}c_n q^{n-1}\right|
+ \le36\cdot160^N |q|^{N-1}.
+\]
+This follows by applying the norm bound to the remaining terms.
+
+\paragraph{Reduction and the real locus.}
+
+\begin{theorem}\label{belks:fundamental}
+For rational complex $\tau=x+iy$ with $y>0$,
+\[
+ |\Delta(\tau)|\ge
+ \frac34\,4^{-8\lceil\max(y,1/y)\rceil}.
+\]
+The function $\Delta$ transforms with weight twelve and $j$
+is invariant under integral substitutions of determinant one.
+In particular
+\[
+ j(i)=j((1+i)/2)=1728.
+\]
+\end{theorem}
+
+\begin{proof}
+Minimize $|c\tau+d|^2$ over nonzero integral pairs $(c,d)$.
+The minimum is at most one, so it is found by the finite search
+$|c|\le1/y$, $|d|\le1+|x|/y$, using rational squared distances.
+A minimizing pair is primitive. By the Euclidean algorithm
+complete it to $ad-bc=1$, and add a multiple of the bottom row
+to the top so that
+$\tau'=(a\tau+b)/(c\tau+d)$ satisfies $|\Re\tau'|\le1/2$.
+Minimality gives $|\tau'|\ge1$. Hence
+\[
+ \sqrt3/2\le y'=\Im\tau'=\frac y{|c\tau+d|^2}
+ \le\max(y,1/y).
+\]
+For the upper bound use $|c\tau+d|\ge y$ if $c\ne0$ and
+$|d|\ge1$ otherwise. Now
+$2\pi y'\ge\pi\sqrt3>75/14$, since $\sqrt3>12/7$.
+The terms through degree nine in the exponential at $75/14$
+sum to more than $200$, so $|q'|\le1/200$.
+By Lemma~\ref{belks:qdisc} and the substitution law,
+\[
+ |\Delta(\tau)|
+ =|\Delta(\tau')|/|c\tau+d|^{12}
+ \ge (3/4)e^{-2\pi y'} .
+\]
+This gives the displayed lower bound since $\pi<4$ and $e<4$.
+Both transformation assertions follow from the weights of
+$E_4,E_6$. At $\tau=i$ the substitution $-1/\tau$ forces
+$E_6(i)=i^6E_6(i)=0$. Since $\Delta(i)\ne0$ this gives
+$j(i)=1728$. Finally $i/(1+i)=(1+i)/2$.
+\end{proof}
+
+\begin{proposition}\label{belks:lipschitz}
+On a circle in the $q$ variable with $|q|=|q'|=r\le1/200$,
+$r>0$, one has
+\[
+ |j(q)-j(q')|\le180 r^{-2}|q-q'|.
+\]
+Here $j(q)$ denotes the Laurent series. In the upper half-plane
+fix rational $0<h\le H$ and put
+\[
+ A_0=1+504\cdot 7!(1+1/(6h))^8,\qquad
+ d_0=(3/4)4^{-8\lceil\max(H,1/h)\rceil},\qquad
+ L=64 A_0^6/d_0^2 .
+\]
+For $h\le\Im\tau,\Im\tau'\le H$ one has
+\[
+ |j(\tau)|\le A_0^3/d_0,\qquad
+ |j(\tau)-j(\tau')|\le L|\tau-\tau'|.
+\]
+On these inputs one also has
+$|j(\tau)-j(\tau')|\le (L/16)|q-q'|$.
+In particular $j$ on each of the vertical lines $x=0,1/2$
+is real and $L$-Lipschitz in $y$ there. On the unit arc
+$\tau=x+i\sqrt{1-x^2}$ with $|x|\le1/2$, it is real and
+$2L$-Lipschitz in $x$ with $h=1/2$, $H=1$.
+\end{proposition}
+
+\begin{proof}
+Write $J(q)=qj(q)$. Since
+$n(4/5)^{n-1}\le\sum_{i<n}(4/5)^i\le5$, differences of powers
+and Lemma~\ref{belks:qdisc} give on the disc of radius $1/200$
+\[
+ |J(q)-J(q')|\le160\cdot5\cdot36\,|q-q'|.
+\]
+Dividing on a circle costs the additional term
+$36r^{-2}|q-q'|$, giving the first assertion.
+
+In the strip $|q|\le b=1/(1+6h)$. For $a\le7$, $a\ge1$,
+$\sum_{n\ge1} n^a b^{n-1}\le a!/(1-b)^{a+1}$. Thus $A_0$
+bounds both Eisenstein series and their Lipschitz constants in
+$q$, including the factor $n$ from differences of powers. Hence
+$E_4^3$ has Lipschitz bound $3A_0^3$ and $\Delta$ has bound
+$(3A_0^3+2A_0^2)/1728\le A_0^3$. The denominator is at least
+$d_0$ by Theorem~\ref{belks:fundamental}. Therefore the quotient
+has Lipschitz bound $4 A_0^6/d_0^2$ in $q$ on the stated inputs.
+For the remaining change of variable use
+\[
+ |q-q'|\le 2\pi(|x-x'|+|y-y'|)\le16|\tau-\tau'|.
+\]
+This follows from $|\sin t|\le |t|$ and
+$0\le1-e^{-t}\le t$ for $t\ge0$, by the elementary series for
+small arguments and the trivial bounds otherwise.
+
+These estimates extend the formulas to named parameters in the
+strip by rational approximation, clipping the heights to $[h,H]$.
+In particular the lower bound does not require deciding a tie
+between two shortest vectors for such a parameter. The substitution
+identities extend whenever the arguments have the given positive
+height bounds and the denominator has a stated positive lower
+bound. On the two vertical lines $q$ is real. On the indicated arc,
+$-1/\tau=-\overline\tau$, so invariance and the real coefficients
+give reality. The change of the ordinate there is at most
+$|x-x'|$ by the difference of squares, proving the last assertion.
+\end{proof}
+
+For instance, on $1/2\le y\le H$ and for any positive integer
+$l$, all the functions $j(l\tau)$ and $j((\tau+k)/l)$, $k$
+integral, have a common Lipschitz bound $lL$ using $1/(2l)$
+and $lH$ as strip endpoints. On the arc at
+$\rho=(1+i\sqrt3)/2$ the substitution $1-1/\tau$ fixes
+$\rho$, so $E_4(\rho)=\rho^4 E_4(\rho)=0$, since
+$\rho^4=-\rho$. Thus $j(\rho)=0$.
+
+\begin{corollary}\label{belks:interval}
+Given a rational $X$ with $|X|\le H$, $H\ge1$ integral, and
+a precision $b$, one can by primitive recursion find
+$\tau=iy$, $1\le y\le H+3$, or $\tau=1/2+iy$,
+$1/2\le y\le H+3$, with $y$ rational and
+$|j(\tau)-X|\le2^{-b}$.
+\end{corollary}
+
+\begin{proof}
+Both lower endpoints give $1728$. At the upper endpoints
+$e^{2\pi(H+3)}>2000$ and $e^{2\pi(H+3)}>4H$ by the positive
+exponential series. Consequently the first line ends above $H$,
+the second below $-H$, by Lemma~\ref{belks:qdisc}. Choose the
+first for $X\ge1728$, the second otherwise. Use a rational mesh
+of spacing at most $2^{-b-2}/L$ with the strip bounds for
+$h=1/2$, upper height $H+3$. Compute real approximations to
+$j$ on it of error at most $2^{-b-2}$. If an approximation lies
+within $2^{-b-1}$ of $X$, use that point. Otherwise the two
+endpoint comparisons have opposite signs, forcing consecutive
+approximations on opposite sides with difference greater than
+$2^{-b}$. Their difference is at most $3\cdot2^{-b-2}$,
+a contradiction.
+\end{proof}
+\endgroup
+\subsection{Evaluating the quotient polynomial on a lattice}
+\label{belkl:section}
+\begingroup
+\newcommand{\elkI}{\mathrm I\Sigma_1}
+\newcommand{\elkQ}{\mathbb Q}
+\newcommand{\elkZ}{\mathbb Z}
+\newcommand{\elkD}{\mathcal D}
+\newcommand{\elkY}{\mathcal Y}
+\newcommand{\elkN}{\mathcal N}
+
+\begin{theorem}\label{belkl:main}
+Let $\ell$ be an odd prime and $\tau\in\elkQ(i)$ have positive
+imaginary part. For the polynomial of Theorem~\ref{belka:main},
+\begin{equation}\label{belkl:product}
+ Q(j(\tau),Y)=
+ \big(Y-j(\ell\tau)\big)
+ \prod_{a=0}^{\ell-1}\big(Y-j((\tau+a)/\ell)\big).
+\end{equation}
+This is an equality of coefficient names in $\elkI$, uniformly
+in the prime, the two rational coordinates and the precision.
+\end{theorem}
+
+We use the pole expansion in Lemma~\ref{belks:pole}, the discriminant
+bound in Theorem~\ref{belks:fundamental} and the trigonometric identities
+in Lemma~\ref{belks:trig}. An issue in specializing the algebraic
+calculation is that equality of arbitrary complex names is not a
+decidable field operation. We shall exhibit the roots of its
+torsion polynomial with quantitative separation, and bound every
+denominator used in the specialization.
+
+\paragraph{Coordinates and power series bounds.}
+Write $L_\sigma=\elkZ+\elkZ\sigma$, $\lambda=2\pi i$. Use rational
+coordinates $z$ on the plane with actual argument $w=\lambda z$.
+For $L=c L_\sigma$ with $c>0$ rational and
+$\sigma\in\elkQ(i)$ of positive imaginary part put
+\[
+ X_L(z)=\lambda^{-2}\left(
+ z^{-2}+\sum_{\omega\in L\setminus\{0\}}
+       \big((z-\omega)^{-2}-\omega^{-2}\big)\right).
+\]
+Write $\elkD=\lambda^{-1}d/dz$ and $\elkY_L=\tfrac12\elkD X_L$.
+Then $X_L(z)=c^{-2}X_{L_\sigma}(z/c)$, and at zero
+\begin{align}
+ X_L(z)&=w^{-2}+\alpha_L w^2+\beta_L w^4+O(w^6),\notag\\
+ \alpha_L&=c^{-4}E_4(\sigma)/240,\qquad
+ \beta_L=-c^{-6}E_6(\sigma)/6048 .\label{belkl:coeff}
+\end{align}
+The Laurent remainder comes from a convergent power series with
+the bounds specified below. Set
+\begin{align}
+ A_L&=-5\alpha_L,\qquad B_L=-7\beta_L,\qquad
+ f_L(x)=x^3+A_L x+B_L,\notag\\
+ \elkN_L&=4A_L^3+27B_L^2=-c^{-12}\Delta(\sigma)/16,\qquad
+ 1728\cdot4A_L^3/\elkN_L=j(\sigma).\label{belkl:disc}
+\end{align}
+In particular, for $y=\operatorname{Im}\sigma$ a lower bound
+for $|\elkN_L|$ is
+\[
+ d_L=\frac{3c^{-12}}{64}\,4^{-8\lceil\max(y,1/y)\rceil}.
+\]
+
+Use the Euclidean complex modulus, evaluated by rational square root
+intervals. It is bounded by the sum of the absolute coordinates, so
+componentwise rational error bounds suffice. For a Laurent series in
+$h$ with finitely many negative powers, a norm bound at radius $s$
+means a bound on every finite sum of $|a_j|s^j$. Products use the
+product of the bounds. At radius $s/2$ the nonnegative tail from
+index $k$ has size at most $2^{-k}$ times the bound. Translation of
+a power series to a center $h_0$ with new radius $s'$ uses the
+binomial expansion and the same bound if $|h_0|+s'\le s$.
+For coefficients and tails under translation one can always use
+$|h_0|+s'<s$ in the applications.
+
+Here are explicit bounds for the series, also away from zero.
+Choose a positive integer $U$ at least
+\[
+ c^{-1}\left(1+\frac{1+|\operatorname{Re}\sigma|}
+                         {\operatorname{Im}\sigma}\right).
+\]
+Then $|\omega|\ge \max(|p|,|q|)/U$ for $\omega=c(p+q\sigma)$.
+Fix a rational center $z_0$ with $|z_0|\le R$, $R\ge1$, and
+$0<s\le1/4$ such that each lattice point is either $z_0$ or
+at least $4s$ from $z_0$. Consider $\elkD^k X_L(z_0+h)$ for
+$0\le k\le4$. Outside the square $\max(|p|,|q|)\le M$,
+$M\ge\lceil2U(R+1)\rceil$, the sum of the norms at radius $s$
+is at most
+\begin{equation}\label{belkl:tail}
+ \frac{8U^3}{M}\left(8(R+1)+2^{k+2}(k+1)!\right).
+\end{equation}
+Indeed for $k=0$ expand in $(z_0+h)/\omega$. The constant term
+in that variable is subtracted, and
+$\sum_{j\ge1}(j+1)t^j\le 8t$ for $0\le t\le1/2$. For $k\ge1$
+use $(k+1)!(|\omega|-R-s)^{-k-2}$. The shell with index $b$
+has $8b$ points and $\sum_{b>M}b^{-2}\le1/M$, also for every
+finite endpoint. We used $|\lambda|>1$.
+The inner square contributes at most
+\[
+ (2M+1)^2\big(U^2+(k+1)!\,s^{-k-2}\big).
+\]
+At a pole the term with that center contributes only its principal
+part and possibly the subtracted constant. These bounds justify
+termwise differentiation and rearrangement by passing from finite
+partial sums to any requested coefficient or smaller disc.
+Evenness follows by reflection. For periodicity, translate the
+summation square by a fixed integer index pair. The subtracted
+constants cancel in the difference of the two values. For index
+shift of maximum size $b$ the unmatched points lie between the
+squares of radii $M-b$ and $M+b$. For $M>2b+4U(R+1)$ their
+contribution is at most
+\[
+ \big((2M+2b+1)^2-(2M-2b+1)^2\big)\,16U^2/M^2 .
+\]
+This tends to zero with a primitive recursive modulus. Thus $X_L$
+is $L$-periodic, including equality of the translated Laurent
+expansions.
+
+All pole cancellations below concern finite sums and products of
+such functions and derivatives, with rational translates. Their
+periods include $L_\tau$ and their possible poles lie in
+$\ell^{-1}L_\tau$. Choose one $U$ working for all constituent
+lattices and $L_\tau$. Put $\rho=1/(64U\ell)$. Distinct possible
+poles are at least $64\rho$ apart. If the principal parts cancel,
+the resulting function $F$ has at every rational center a power
+series with a common bound $B$ at radius $\rho$, computed as follows.
+Reduce the center into the unit parallelogram of $L_\tau$ by
+rational floors. Use $R=4+|\operatorname{Re}\tau|+
+\operatorname{Im}\tau$ increased by an upper bound for the moduli
+of the translates. At distance at least $8\rho$ from every possible
+pole use the preceding bounds at $s=\rho$. Otherwise use Laurent
+bounds at the nearby possible pole with $s=16\rho$, then translate
+the resulting regular series to the center. The cancellation will
+always be an algebraic identity, so no test of a coefficient name
+for vanishing is needed. The sum of displacement
+and new radius is at most $9\rho$. The distance checks involve only
+a finite square of rational lattice points by the bound on $U$.
+Taking the larger of the two bounds after applying addition and
+multiplication gives $B\ge1$, enlarged to an integer. The series agree
+on overlaps by absolute expansion away from the removed points,
+and there by the regular expansions. Equality of power series here
+can be checked by evaluating at small nonzero rational increments,
+subtracting successive constant terms and dividing by the increment.
+The remaining tail has the explicit geometric bound just given.
+
+\begin{lemma}\label{belkl:circle}
+For a specified primitive recursive family with these global
+power series bounds, each function is constant on rational
+centers. The conclusion is uniform in $B,\rho$.
+\end{lemma}
+\begin{proof}
+Use the ordinary derivative in $z$ and put $C=2B/\rho^2$.
+For $|h|\le\rho/2$ we have
+\[
+ |F(z+h)-F(z)-hF'(z)|\le C|h|^2,\qquad
+ |F'(z+h)-F'(z)|\le 4B|h|/\rho^2 .
+\]
+These follow by summing the series, including its derivative.
+They and $|F'|\le B/\rho$ allow evaluation of $F,F'$ at the
+finite lists of named complex arguments below by rational
+approximations. In particular a rational input error $e\le\rho/8$
+costs at most $2Be/\rho$ for $F$ and $4Be/\rho^2$ for $F'$.
+The Taylor inequality extends to these names for $|h|\le\rho/4$
+by using finer tables.
+
+Fix a rational center $z$ and an integer $R\ge1$. Take
+$N=m^2$ with $m\ge4$ and $m\ge16R/\rho$. Put
+$\zeta=\exp(2\pi i/N)$, $u_k=\zeta^k$, $0\le k<N$. We have
+$\zeta^N=1$, $|\zeta|=1$, and
+\[
+ 2/N\le|\zeta-1|=2|\sin(\pi/N)|\le16/N\le4/m .
+\]
+The upper bound also follows from the exponential series at
+$2\pi/N\le1/2$. Thus $\sum_k\overline{u_k}=0$. For $0\le r\le R$
+form the two finite means
+\[
+ M(r)=N^{-1}\sum_k F(z+r u_k)\overline{u_k},\qquad
+ A(r)=N^{-1}\sum_k F'(z+r u_k).
+\]
+The difference from one vertex to the next has increment
+$r(\zeta-1)u_k$. Multiply its Taylor formula by $\overline{u_k}$
+and average. On the left, cyclic reindexing gives
+$(\zeta-1)M(r)$. Division using the displayed lower bound yields
+\[
+ |M(r)-r A(r)|\le C r^2|\zeta-1|.
+\]
+In the radial direction put $h=R/N$. The Taylor error for
+$M(r+h)-M(r)-h A(r)$ is at most $Ch^2$. For $r=jh$,
+$1\le j<N$, this gives
+\[
+ \left|\frac{M(r+h)}{r+h}-\frac{M(r)}r\right|
+ \le Ch\big(|\zeta-1|+1/(j+1)\big).
+\]
+At the first radius $|M(h)/h-F'(z)|\le Ch$. Sum the estimates
+using $\sum_{j=1}^{m^2}1/j\le2m$ by splitting at $m$. We obtain
+\[
+ |F'(z)|\le B/R+7CR/m .
+\]
+For any positive rational tolerance take first $R$ and then $m$
+so that each term is below half the tolerance. Thus $F'(z)=0$.
+Dividing any rational segment into $n$ equal pieces of length
+at most $\rho/2$ bounds the total change by $C$ times the squared
+segment length divided by $n$. This proves constancy.
+\end{proof}
+
+\paragraph{Equations on the grid.}
+Now put $L=L_\tau$ and omit this subscript. Identify the grid
+$\ell^{-1}L/L$ with the pairs of residues $(a,b)$ by
+$v=(a+b\tau)/\ell$. In expressions at grid points a nonzero
+argument always means nonzero modulo $L$.
+
+\begin{lemma}\label{belkl:law}
+With $X=X_L$ and $\elkY=\elkY_L$,
+\begin{equation}\label{belkl:ode}
+ \elkD^2 X=6X^2+2A,\qquad \elkY^2=X^3+AX+B .
+\end{equation}
+For a nonzero grid point $v$ put $u=X(v)$ and $b=\elkY(v)$.
+Then
+\begin{equation}\label{belkl:chord}
+ (X(z)-u)^2\big(X(z+v)+X(z)+u\big)=(\elkY(z)-b)^2
+\end{equation}
+away from the indicated poles, and
+\begin{equation}\label{belkl:tangent}
+ 4b^2\big(X(2v)+2u\big)=f'(u)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{belkl:ode} each difference has zero principal part and
+zero constant term at zero by \eqref{belkl:coeff}. Indeed
+$\elkD^2X-6X^2$ starts with $-10\alpha_L$ and
+$\elkY^2-X^3$ starts with $-5\alpha_L w^{-2}-7\beta_L$.
+Periodicity and Lemma~\ref{belkl:circle} prove both identities.
+
+For \eqref{belkl:chord} subtract the right side. At $z=-v$
+the factor $X(z)-u$ vanishes and the value after cancellation
+is $(-2b)^2-(-2b)^2=0$, by evenness of $X$ and oddness of
+$\elkY$. At zero the difference can be written
+\begin{align*}
+ &X(z)^2\big(X(z+v)-u\big)-2u X(z) X(z+v)+u^2X(z+v)\\
+ &\hspace{2em}{}-(u^2+A)X(z)+2b\elkY(z)+u^3-B-b^2 .
+\end{align*}
+The expansion of $X(z+v)$ in $w=\lambda z$ through degree three is
+$u+2bw+(3u^2+A)w^2+4ubw^3$ by \eqref{belkl:ode}.
+Consequently the coefficients at degrees $-3,-2,-1$ of the
+difference are respectively
+$2b-2b$, $(3u^2+A)-2u^2-(u^2+A)$ and $4ub-4ub$.
+These are all possible negative degrees. Apply
+Lemma~\ref{belkl:circle} again. Since $\ell$ is odd, $2v$ is
+nonzero. The coefficient of $(\lambda(z-v))^2$ at $z=v$ in
+\eqref{belkl:chord} gives \eqref{belkl:tangent}, using
+$\elkD\elkY(v)=f'(u)$. No division by $b$ has been made.
+\end{proof}
+
+\begin{lemma}\label{belkl:separation}
+There is a primitive recursive rational $\eta$ with $0<\eta\le1$
+such that for all nonzero grid points $v,t$,
+\[
+ |\elkY(v)|\ge\eta,\qquad
+ |X(v)-X(t)|\ge\eta\quad\text{if }v\ne\pm t .
+\]
+\end{lemma}
+\begin{proof}
+Take an integer $H\ge1$ bounding the moduli of $u=X(v)$,
+$b=\elkY(v)$ and of $6Au^2-9Bu+4A^2$, $18Au-27B$ throughout
+the nonzero grid. This uses only a finite list of names evaluated
+to error at most one and enlarged by one. By \eqref{belkl:tangent},
+$|f'(u)|\le4H|b|$, and $|f(u)|\le H|b|$. The identity
+\[
+ (6Au^2-9Bu+4A^2)f'(u)-(18Au-27B)f(u)=4A^3+27B^2
+\]
+therefore gives $|b|\ge d_L/(5H^2)$ by \eqref{belkl:disc}.
+For $v\ne\pm t$, applying \eqref{belkl:chord} with the two
+choices of sign of $t$ gives
+$|\elkY(v)\pm\elkY(t)|\le2H |X(v)-X(t)|$.
+Adding the two bounds gives the result with
+$\eta=\min(1,d_L/(10H^3))$.
+\end{proof}
+
+\paragraph{The quotient coefficients.}
+For a line $C$ in the grid, let $L_C$ be its preimage in
+$\ell^{-1}L$. The line generated by $1/\ell$ gives
+$L_C=\ell^{-1}L_{\ell\tau}$. The lines generated by
+$(\tau+a)/\ell$ give $L_C=L_{(\tau+a)/\ell}$ for $0\le a<\ell$.
+These exhaust the lines, since the second coordinate of a
+nonhorizontal direction can be made one by modular inversion.
+
+\begin{lemma}\label{belkl:quotient}
+For each such $C$,
+\begin{equation}\label{belkl:sum}
+ X_{L_C}(z)=X(z)+\sum_{v\in C\setminus\{0\}}
+                       \big(X(z+v)-X(v)\big).
+\end{equation}
+The coefficients $A_{L_C},B_{L_C}$ are the coefficients in
+Lemma~\ref{belka:quotient} computed with the list of $X(v)$ for
+one $v$ from each pair $\{v,-v\}$ in $C\setminus\{0\}$.
+\end{lemma}
+\begin{proof}
+The two sides of \eqref{belkl:sum} have the same principal part
+at every point of $L_C$, since exactly one translated summand
+has a pole there. Their difference is $L$-periodic with zero
+constant term at zero. Lemma~\ref{belkl:circle} proves the identity.
+For a pair $\{v,-v\}$, with $u=X(v)$, the contributions to the
+coefficients of $w^2,w^4$ on the right are
+\[
+ \elkD^2X(v)=2f'(u),\qquad
+ \frac{\elkD^4X(v)}{12}
+    =(\elkD X(v))^2+X(v)\elkD^2X(v)=4f(u)+2u f'(u),
+\]
+by differentiating \eqref{belkl:ode}. Thus the two coefficient
+changes are exactly $c_1,c_2$ in \eqref{belka:velu} and its
+expansion at infinity. Multiplying by $-5,-7$ respectively proves
+the assertion. In particular the quotient discriminant denominator
+has modulus at least $d_{L_C}$ from \eqref{belkl:disc}.
+\end{proof}
+
+\paragraph{Specialization of the polynomial.}
+We use the pairs $F_n,G_n$ in the proof of \eqref{belka:torsion}.
+Only their polynomial recurrences are needed. Set $b_1=1$ and
+$b_n=\eta^2 b_{n-1}^4$ for $n>1$. For each nonzero grid point $v$,
+at $x=X(v)$ one has
+\begin{equation}\label{belkl:mult}
+ |G_n(x)|\ge b_n,\qquad F_n(x)=X(nv)G_n(x)
+                 \qquad (1\le n<\ell).
+\end{equation}
+Indeed the assertion at one is immediate. For $n=2k$ the
+duplication pair on $(F_k,G_k)$ has second coordinate
+$4G_k^4 f(X(kv))$, of modulus at least $4b_k^4\eta^2$.
+The first coordinate follows from \eqref{belkl:tangent} and
+$f'(u)^2-8uf(u)=u^4-2Au^2-8Bu+A^2$.
+For $n=2k+1\ge3$ put $u=X(kv)$ and $t=X((k+1)v)$.
+If $n<\ell$ the two arguments are distinct even up to sign.
+The second coordinate is
+$(G_kG_{k+1})^2(u-t)^2$, giving the bound since the $b_n$ decrease.
+Adding the two cleared chord identities at these arguments with
+opposite sign choices gives
+\[
+ (u-t)^2\big(X(nv)+X(v)\big)=2(u+t)(ut+A)+4B .
+\]
+This is precisely the odd first-coordinate recurrence after
+multiplication by $(G_kG_{k+1})^2$. At $n=\ell$ the two arguments
+are negatives, so the second coordinate alone gives $G_\ell(x)=0$.
+
+\begin{proof}[Proof of Theorem~\ref{belkl:main}]
+Put $r=(\ell^2-1)/2$, $m=(\ell-1)/2$. By
+\eqref{belka:torsion}, $G_\ell=\ell^2 g^2$ with $g$ monic of
+degree $r$. This polynomial identity and $G_\ell(X(v))=0$ give
+$g(X(v))=0$, using the modulus squared. The $r$ values for
+nonzero grid points up to sign are separated by
+Lemma~\ref{belkl:separation}. Evaluation at them on the basis
+$1,U,\ldots,U^{r-1}$ of the algebra modulo $g(U)$ is an invertible
+matrix. Its Vandermonde determinant has modulus at least
+$\eta^{r(r-1)/2}$. Indeed, replacing the monomials by the monic
+polynomials vanishing on the successive initial segments of the
+list is a triangular change with diagonal one, after which evaluation
+is triangular with diagonal products of the pairwise differences.
+These statements are identities of finite
+tables of complex names with inverses computed by adjugates.
+
+Recall the determinant $W_{A,B}$ in Theorem~\ref{belka:main}.
+For its calculation one inverts the multiplication matrices of
+$G_i(U)$ for $1\le i\le m$, forms $u_i=F_i(U)/G_i(U)$,
+computes the two quotient coefficients by \eqref{belka:velu}
+and inverts the corresponding discriminant denominator to form
+the quotient invariant $J(U)$. In evaluation coordinates all
+these matrices are diagonal. The first determinants have moduli
+at least $b_i^r$ by \eqref{belkl:mult}, and the $u_i$ evaluate
+at $X(v)$ to the abscissas of the multiples $iv$ in the grid.
+These are one representative per opposite
+pair of the line generated by $v$. Lemma~\ref{belkl:quotient}
+therefore bounds the last determinant from below by
+$(\min_C d_{L_C})^r$ in modulus. All inverses thus have explicit
+separation before specialization is used.
+
+The identity
+\[
+ Q\big(1728\cdot4A^3/(4A^3+27B^2),Y\big)^m
+      =W_{A,B}(Y)=\det(YI-\operatorname{mult}_{J(U)})
+\]
+may now be evaluated at $A=A_L,B=B_L$. More explicitly, clear
+the expression denominators just listed and $4A^3+27B^2$.
+The resulting polynomial identity follows from the smooth rational
+fibres of Theorem~\ref{belka:main} by rectangular interpolation,
+multiplying the difference by $4A^3+27B^2$ first. It thus holds
+on substitution of names, and the indicated lower bounds allow
+cancellation. This avoids any test for $j(\tau)=0$ or $1728$.
+
+The diagonal entries of $\operatorname{mult}_{J(U)}$ in evaluation
+coordinates are the invariants of $L_C$ from \eqref{belkl:disc},
+each line occurring $m$ times. This gives the $m$-th power of
+\eqref{belkl:product}. In two monic polynomials of equal degree
+with equal $m$-th powers, the next coefficient from the leading end
+is determined by dividing by $m$ after subtraction of products of
+earlier coefficients. This proves \eqref{belkl:product} without
+any distinctness requirement on the quotient invariants.
+\end{proof}
+
+\begin{corollary}\label{belkl:strip}
+The product formula holds also for a complex name $\tau$ with
+supplied rational bounds $0<h\le\operatorname{Im}\tau\le H$.
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{belks:lipschitz} on the enlarged strip of
+heights $[h/\ell,\ell H]$. Take $M\ge1$ bounding $1+|j|$ there
+and $L'$ its Lipschitz bound for $j$. Put $d=\deg_X Q$ and let
+$P$ be the sum of the absolute coefficients of $Q$. For a change
+of size $e$ in $\tau$ within the original strip, the changes on
+the two sides of \eqref{belkl:product}, coefficientwise, are
+bounded respectively by
+\[
+ d P M^d L'e,\qquad
+ \ell(\ell+1)M^\ell L'e .
+\]
+Use differences of powers on the left and telescope the factors
+on the right, with the sum of absolute coefficients as polynomial
+norm. Rational approximations to $\tau$ can be clipped to the
+strip. Theorem~\ref{belkl:main} at those arguments and these two
+bounds prove the comparison at every precision.
+\end{proof}
+
+\paragraph{Arithmetic of the calculation.}
+For prescribed error $2^{-t}$ in the coefficient of degree $j$,
+choose $M$ so the bound \eqref{belkl:tail} multiplied by $s^{-j}$
+is at most $2^{-t-1}$. Use the remaining allowance for the finite sum.
+The norm bounds
+give geometric truncations for smaller discs. For a finite arithmetic
+table, propagate modulus bounds by addition and multiplication.
+For input errors at most $e$ and moduli bounded by $B_1,B_2$
+on both tables, product errors are at most $(B_1+B_2)e$.
+For inversion at modulus at least $d>0$ take $e\le d/2$, with
+output error at most $2e/d^2$. These rules, applied backwards
+through the table, prescribe simultaneous input precisions.
+Square roots for moduli use rational intervals with squared input
+error tolerance. The grid, shift lists, matrix operations and all
+truncation bounds are primitive recursive. Closed inequalities and
+equalities of names are $\Pi_1$ assertions, so induction in
+\eqref{belkl:mult} and in the comparison of monic powers is
+available in $\elkI$ by reversing a finite interval of failure.
+Alternatively the estimates can be checked on finer rational tables
+against any putative positive rational violation. The only branching
+on the analytic arguments in the pole calculations used rational
+coordinates and rational squared distances.
+\endgroup
+
+\subsection{Integrality and reduction at the auxiliary prime}\label{belk:form}
+
+Write $J(q)=q^{-1}+\sum_{n\ge0}c_n q^n$ for the series
+$E_4^3/\Delta_{\mathrm{mod}}$, where
+$\Delta_{\mathrm{mod}}=(E_4^3-E_6^2)/1728$.
+Here $j(\tau)=J(e^{2\pi i\tau})$. If $\zeta$ is a primitive
+$\ell$-th root of unity and $t^\ell=q$, then
+\begin{equation}\label{belk:prod}
+ \epD_\ell(J(q))=
+ -(J(q)-J(q^\ell))
+ \prod_{a=0}^{\ell-1}\big(J(q)-J(\zeta^a t)\big).
+\end{equation}
+For $\tau=i\ell m$ with $m$ a positive integer and
+$t=\exp(-2\pi m)$ this is the quotient identity above. We
+justify its use coefficient by coefficient.
+
+\begin{lemma}\label{belk:cong}
+The polynomial $\epD_\ell$ is monic in $\epZ[X]$ of degree $2\ell$,
+and
+\[
+ \epD_\ell(X)\equiv(X^\ell-X)^2\pmod\ell .
+\]
+Its coefficients are given by a primitive recursive calculation.
+\end{lemma}
+\begin{proof}
+First truncate each $J$ at an arbitrary finite order. The product
+over $a$ is the determinant of multiplication by
+$J(t^\ell)-J(Tt)$ in the free algebra with $T^\ell=1$, with
+truncations understood and $T^{-1}=T^{\ell-1}$. This holds by
+diagonalization at the distinct roots of $T^\ell-1$. Its coefficients
+are integers, and only multiples of $\ell$ occur as powers of $t$,
+by invariance under $t\mapsto\zeta t$. Any one coefficient stabilizes
+after a bounded truncation, since the principal parts are finite.
+Thus both sides are rational Laurent series in $q$, the right
+side integral. Its leading term is $q^{-2\ell}$.
+
+Clear the denominators on the left by $d_0\ge1$
+and multiply the difference by $d_0t^u$ with
+$u=\ell\max(2\ell,\deg\epD_\ell)$, allowing degree zero for the
+zero polynomial. At $r=1/2000$ the sum of absolute coefficients
+weighted by $r^n$ of $zJ(z)$ is bounded by an integer $C$,
+uniformly for substitution $z=\xi t^e$, $|\xi|=1$, $e\ge1$.
+Indeed use the absolute coefficient majorants for $E_4$ and the
+geometric series for the inverse of $\Delta_{\mathrm{mod}}/z$.
+For the numerator of the difference one can therefore take the bound
+\[
+ L=d_0\left((2C)^{\ell+1}
+       +\sum_i |[X^i]\epD_\ell|C^i\right).
+\]
+If the first nonzero coefficient through order $v$ is at $w\le v$,
+its modulus is at least one. For $0<t<r^{v+1}/(2(L+1))$ the tail
+after division by $t^w$ is bounded by $Lt/r^{w+1}<1/2$.
+Taking $m$ with $2^{-m}$ below this threshold contradicts
+\eqref{belk:prod}. This argument uses only finitely many coefficients
+at any specified order. The upper bound on $m$ and the precision
+required to exhibit any such strict discrepancy are primitive
+recursive. One may use $2^{-16m}<t<2^{-m}$.
+
+Comparing leading terms now gives the degree and leading
+coefficient. Subtract successive integral multiples of $J^i$
+in descending order, comparing the coefficient of $q^{-i}$.
+This gives all coefficients down to the constant term and proves
+integrality. For the computation one need only form the products
+after extracting their leading terms in $t$ and truncate the
+remaining power series through degree $2\ell^2$.
+
+Modulo $\ell$ the determinant algebra has $(T-1)^\ell=0$.
+Hence the product in \eqref{belk:prod} reduces to
+$(J(q)-J(t))^\ell=J(q)^\ell-J(q)$. The first factor,
+including its minus sign, gives the same expression. Substitution
+$X=J(q)$ is injective on polynomials over $\epF_\ell$ by the
+leading term. This proves the congruence.
+\end{proof}
+
+\subsection{The sign of the squarefree part}\label{belk:signsec}
+
+Use monic polynomials $P,R$ with integer coefficients such that
+$\epD_\ell=PR^2$ and $P$ is squarefree over $\epQ$. In particular
+$P$ is the product of the irreducible factors of odd multiplicity,
+taken once. These operations are effective even by direct search.
+At a step of degree $d$ take $d+1$ integer nonroots among
+$0,\ldots,2d$ and interpolate possible monic divisors from their
+integer values dividing the given values. Gauss's lemma follows by
+reduction of primitive polynomials modulo each possible common
+prime. Repeated division, or gcd with derivatives, then suffices.
+The degree of $P$ is even, and $P$ is a square modulo $\ell$ by
+Lemma~\ref{belk:cong} and unique factorization in $\epF_\ell[X]$.
+
+\begin{proposition}\label{belk:sign}
+If $H\ge1$ is an integer and $\ell>16(H+3)^2$, then
+$P(X)<0$ at every rational $X$ with $|X|<H$.
+\end{proposition}
+\begin{proof}
+We first show that $\epD_\ell(X)\le0$ on the indicated rationals.
+Choose $\tau$ as in Corollary~\ref{belks:interval}, to a precision
+giving $|j(\tau)|\le H+1$. In Theorem~\ref{belkl:main} all but
+two of the factors at $Y=j(\tau)$ occur in conjugate pairs.
+
+If $\tau=iy$ the pairing on the finite indices is $a\mapsto-a$
+modulo $\ell$. The remaining two quotient values are
+\[
+ j(i\ell y),\qquad j(iy/\ell)=j(i\ell/y).
+\]
+Both exceed $H+1$, by Lemma~\ref{belks:qdisc}, since the heights
+on the right exceed $H+3$.
+If $\tau=1/2+iy$ the pairing is $a\mapsto-1-a$,
+with fixed index $(\ell-1)/2$. The two quotient values are
+\[
+ j(1/2+i\ell y),\qquad
+ j(1/2+iy/\ell)=j(1/2+i\ell/(4y)).
+\]
+For the last equality apply $z\mapsto(z-1)/(2z-1)$.
+Both values are below $-H-1$, by the same height estimate.
+In either case the minus sign in $\epD_\ell$ gives
+$\epD_\ell(j(\tau))\le0$. This inequality allows vanishing
+conjugate pairs. It uses only closed comparisons of the real
+and imaginary parts of the quotient series.
+
+On $[-H-1,H+1]$ the polynomial has Lipschitz bound
+$\sum_{i>0}i|[X^i]\epD_\ell|(H+1)^{i-1}$. If $\epD_\ell(X)>0$,
+one can choose the approximation error times this bound smaller
+than the given positive rational, a contradiction.
+
+Finally write $\epD_\ell(X+z)=z^m(c+zS(z))$ at the proposed
+rational argument $X$, with $c\ne0$. At opposite rational increments
+with $0<|z|<\min(1,H-|X|)$ and
+$|z|(1+\sum|[z^i]S|)<|c|$, both values are nonpositive. Therefore
+$m$ is even and $c<0$. This gives $P(X)<0$, also when $R(X)=0$.
+\end{proof}
+
+\subsection{Reduction of a square root of a negative prime}
+\label{belkr:section}
+\begingroup
+\newcommand{\elkI}{\mathrm I\Sigma_1}
+\newcommand{\elkZ}{\mathbb Z}
+\newcommand{\elkQ}{\mathbb Q}
+\newcommand{\elkF}{\mathbb F}
+\newcommand{\elkO}{\mathcal O}
+\newcommand{\elkP}{\mathfrak p}
+\newcommand{\elkR}{\mathcal R}
+\newcommand{\elkred}{\operatorname{red}}
+\newcommand{\elkTr}{\operatorname{Tr}}
+
+We prove the reduction step using one point of exact order $p^2$
+and one lift of this point. All residue field enlargements below
+are finite. We use a number field with a specified prime above $p$
+when speaking of the residue of an algebraic number. For an odd
+prime $p$ the notation $(a/p)$ denotes the Legendre symbol.
+
+\begin{theorem}\label{belkr:main}
+Let $p\ge5$ and $\ell$ be primes, and let $E/\elkF_p$ be a
+nonsingular elliptic curve. Suppose an elliptic curve $C$ over
+a number field has an endomorphism $\phi$ over a finite extension
+with $\phi^2=[-\ell]$. Suppose also that $\alpha=j(C)$ is integral
+at a prime above $p$ and reduces there to $j(E)$. Then
+\[
+   \left(p=\ell\quad\text{or}\quad
+   \left(\frac{-\ell}{p}\right)=-1\right)
+   \qquad\Longrightarrow\qquad
+   p+1-\#E(\elkF_p)=0.
+\]
+For an algebraic integer $\alpha$ it suffices that its monic
+minimal polynomial vanish at $j(E)$ modulo $p$.
+These implications are provable in $\elkI$ for coded fields,
+curves and maps. In particular the first alternative includes
+ramification at the degree prime.
+\end{theorem}
+
+\paragraph{Coded fields and adjunctions.}
+We use bases and multiplication tables. Finite fields are
+enumerated, and an irreducible factor of a polynomial over one
+is obtained by testing monic divisors in increasing degree.
+A polynomial can be split by adjoining roots and dividing off one
+linear factor at a time. In particular, in a suitable extension
+of any finite field of characteristic $p$ the roots of
+$X^{p^m}-X$ form a field of exactly $p^m$ elements. They are
+distinct by the derivative and form a field by the Frobenius
+identities. This also constructs a common overfield with any
+specified field of this form.
+
+Here are explicit adjunction details over number fields. Given a
+nonconstant polynomial over $K$, make it monic and replace it by
+its monic gcd with its derivative as long as that gcd has positive
+degree. The degree decreases. For the resulting squarefree divisor
+$g$, the algebra $A=K[U]/(g)$ is reduced. Indeed if $g\mid h^n$,
+write $g=ab$, $h=ac$ with $a=\gcd(g,h)$. Then $b$ is coprime
+to $a$ by squarefreeness and to $c$ by construction, so $b$ is
+a unit.
+
+For completeness, a reduced commutative $\elkQ$-algebra of dimension
+$d$ with identity has a generator obtainable by bounded linear
+algebra. Start at $z=0$. If $\elkQ[z]$ has dimension $m<d$,
+take a basis element $b$ outside it and let $f$ be the monic
+minimal relation of $z$. Then $\gcd(f,f')=1$.
+Indeed, if $h=\gcd(f,f')$ is nonconstant,
+take the squarefree divisor $u$ obtained by repeated gcd with
+the derivative starting at $h$. Then $u\mid f,f'$ and
+$\gcd(u,u')=1$, so writing $f=uv$ gives $u\mid v$.
+Thus $f\mid v^2$, contradicting reducedness and minimality.
+
+Consider the columns $1,z+tb,\ldots,(z+tb)^m$. Some minor of
+order $m+1$ is a nonzero polynomial in $t$. Replace the last
+column by $f(z+tb)$ and look at its linear coefficient
+$b f'(z)$, which is outside $\elkQ[z]$ since $f'(z)$ is a unit
+of that algebra. The constant last column is zero, proving the
+claim. The minor has degree at most $m(m+1)/2$. Testing integers
+from zero through that bound therefore increases the generated
+dimension. Repeat at most $d$ times. The minimal relation of the
+resulting generator gives $A$ as a univariate quotient over
+$\elkQ$. After scaling the generator by a positive integer it
+has monic integral relation. Test its monic rational divisors
+by interpolation from integer divisors of its values at $d+1$
+nonzero-value inputs among $0,\ldots,2d$. Such monic divisors
+are integral by the primitive polynomial product rule, proved
+by reducing primitive factors modulo a prime. A least-degree
+nonconstant divisor gives a field quotient, containing $K$
+since the unit is preserved, and the image of $U$ is a root.
+This proves the required number field adjunction procedure.
+
+\paragraph{Primes and discrete orders in number fields.}
+We give details for variable extensions and ramified primes.
+Here and below a lattice in a rational vector space is specified
+by a finite list of generators over $\elkZ$. A basis of its span
+over $\elkZ$ is obtained by clearing denominators and reducing
+the coordinates successively by integer gcd operations on pairs
+of columns. At each coordinate produce one nonzero pivot if
+possible and continue on the zero-coordinate columns. The
+two-column transformations have determinant one up to sign
+and are given by the Bezout coefficients and the two quotients
+by the gcd. This gives the basis as well as membership tests.
+
+\begin{lemma}\label{belkr:places}
+Given $K$, a rational prime $p$ and a prime $\elkP$ above $p$,
+one can compute the residue field, the order of any nonzero
+element, and the reduction of integral elements at $\elkP$ by
+primitive recursion. Such a prime extends through any supplied
+finite extension, and one can realize any given finite extension
+of the residue field inside a residue field upstairs. One may
+also start from a map $\elkZ[\alpha]\to\elkF_p$ for an algebraic
+integer $\alpha\in K$.
+\end{lemma}
+
+\begin{proof}
+Take a rational basis starting with $1$ and scale the other
+vectors by a common denominator of the multiplication constants.
+Their integral span with $1$ is a ring $A_0$. An element $x$
+is integral over $\elkZ$ exactly when its multiplication matrix
+has integral characteristic polynomial. The matrix satisfies
+its characteristic polynomial by multiplying $TI-M$ by
+its adjugate and summing the coefficient identities with
+the corresponding powers of $M$ on the left. In the other
+direction, the lattice $A_0[x]$ is
+finitely generated by the monic relation and is stable under
+$x$. Use an integral basis of this lattice. The same argument
+with two integral elements proves closure under addition and
+multiplication. Denote the ring of integers by $\elkO$.
+For a basis $a_i$ of $A_0$ the trace matrix
+$(\elkTr(a_i a_j))$ has nonzero determinant of absolute value
+$D_0$, since a nonzero $x$ pairs with $1/x$ to give
+$[K:\elkQ]\ne0$. Every $x\in\elkO$ pairs integrally with $A_0$,
+so $\elkO\subseteq D_0^{-1}A_0$. Test its finitely many candidate
+cosets over $A_0$ by the characteristic polynomial test.
+
+Primes above $p$ can now be selected as maximal ideals of the
+finite ring $\elkO/p\elkO$. For the extension assertion, let
+$\mathfrak m$ be the chosen maximal ideal of a smaller ring $A$,
+either the previous ring of integers or $\elkZ[\alpha]$.
+In the latter case its generators are $p,\alpha-a$ for the
+chosen residue $a$. The ring of integers $B$ upstairs is finite
+as an $A$-module, using its additive generators. If
+$\mathfrak m B=B$, express these generators in terms of themselves
+by a matrix $M$ over $\mathfrak m$. Then $\det(1-M)$ annihilates
+$B$ by the adjugate, hence is zero, although it is one modulo
+$\mathfrak m$. Choose a maximal ideal above the proper image of
+$\mathfrak m B$ in $B/pB$. Its contraction equals $\mathfrak m$
+by maximality. All these choices are finite enumerations.
+For an integral $\alpha$ the map mentioned in the lemma exists
+when the minimal polynomial vanishes at $a$ modulo $p$, by
+monic division.
+
+We construct a discrete order at $\elkP$. In the finite ring
+$A=\elkO/p\elkO$ put $J=\elkP/p\elkO$. Choose the first $q\ge1$
+with $J^q=J^{q+1}$, which occurs by $|A|$ since $J$ is proper.
+The same adjugate calculation on generators of $J^q=J J^q$
+gives $d\equiv1\bmod J$ with $dJ^q=0$. For
+$y\in J^{q-1}\setminus J^q$ the element $dy$ is nonzero
+since $dy-y\in J^q$, and is killed by $J$. Lift $dy$ to
+$z\in\elkO$ and set $b=z/p$. Thus
+\[
+    b\notin\elkO,\qquad b\elkP\subseteq\elkO .
+\]
+If $b\elkP\subseteq\elkP$, multiplication on the lattice
+$\elkP\supseteq p\elkO$ would make $b$ integral. Hence some
+basis element $\varpi\in\elkP$ has
+$u=b\varpi\in\elkO\setminus\elkP$.
+
+For $0\ne x\in\elkO$ form $x_i=b^i x$, multiplying once more
+as long as $x_i\in\elkP$. These elements stay integral until
+the first exit. To see that the search is bounded, let $N$
+be the absolute determinant of multiplication by $x$ on
+$\elkO$ and $d_K=[K:\elkQ]$. The adjugate gives
+$N\elkO\subseteq x\elkO$, so $\elkO/x\elkO$ has at most
+$N^{d_K}$ elements. If $x_m$ were still integral for
+$m=N^{d_K}$, some $0\le i<j\le m$ would satisfy
+$\varpi^i-\varpi^j=xw$ with $w\in\elkO$. Since
+$u^m x=\varpi^m x_m$, cancellation gives
+\[
+            u^m(1-\varpi^{j-i})=\varpi^{m-i}x_m w ,
+\]
+impossible modulo $\elkP$. At the exit index $i$ we have
+$x=\varpi^i x_i/u^i$ with both $x_i$ and $u$ outside $\elkP$.
+Passing to fractions represents every nonzero element as
+$\varpi^v$ times a quotient of two elements outside $\elkP$.
+The integer $v$ is unique by reduction modulo $\elkP$ after
+cancellation. Multiplication adds these integers and addition
+has order at least the minimum, with equality for unequal
+orders, by putting the unit quotients over a common denominator.
+The local ring $\elkR$ of nonnegative order, including zero,
+therefore has reduction to $\elkO/\elkP$ by reducing unit
+quotients and sending $\varpi$ to zero. In an extension at a
+prime as above, the old units stay units and $\varpi$ acquires
+positive order, so old orders are multiplied by the same
+positive integer and reductions agree.
+
+Finally lift a monic irreducible polynomial over the residue
+field to a monic polynomial over $\elkO$. Adjoin one root
+and extend the prime. The root is integral by the finite
+lattice argument, and its residue generates an isomorphic
+copy of the desired simple extension by irreducibility.
+Iteration realizes any finite tower, allowing additional
+residue elements upstairs. A given finite extension can be
+presented by such a tower by adjoining its basis elements in
+sequence, finding each minimal relation by linear algebra
+over the field already generated.
+\end{proof}
+
+\paragraph{The group operation and local calculations.}
+For the degree calculation at all primes we use the nonsingular
+Weierstrass equation
+\[
+  y^2+H(x)y=F(x),\qquad
+  H(x)=a_1x+a_3,\qquad F(x)=x^3+a_2x^2+a_4x+a_6 ,
+\]
+with identity $O$ at infinity. When the characteristic differs
+from two and three we can complete the square and translate $x$
+to obtain the short equation
+\[
+        C_{A,B}:\ y^2=f(x)=x^3+Ax+B,\qquad
+        4A^3+27B^2\ne0 ,
+\]
+which we will use for reduction at the chosen prime $p\ge5$.
+
+For the general equation over a field $k$, negation is the
+involution $y\mapsto-y-H(x)$ and two opposite points sum to $O$.
+Otherwise the sum of two finite points is the negative of the
+third intersection of the chord or tangent. In $k[x]+y k[x]$
+the norm of $a+yb$ is $a^2-Hab-Fb^2$. For a nonzero pair its
+degree is the maximum of $2\deg a$ and $3+2\deg b$, ignoring
+zero summands. The cross term has strictly smaller degree.
+Thus this ring is a domain.
+
+For $P=(u,v)$ write $I_P=(x-u,y-v)$ and $I_O=(1)$.
+The identity $I_P I_{-P}=(x-u)$ follows by subtraction for
+distinct ordinates. If $2v+H(u)=0$, put $w=y-v$ and use
+\[
+  w^2=(x-u)\big(g(x)-a_1w\big),\qquad
+  g(x)=\frac{F(x)-F(u)}{x-u}-a_1v .
+\]
+Here $g(u)\ne0$ by smoothness, so $w^2,(x-u)w,(x-u)^2$
+generate $(x-u)$.
+For a nonvertical line $h=y-l(x)=0$ with intersections $P,Q,T$,
+the product $J=I_PI_QI_T$ lies in $(h)$ by replacing the three
+ordinate generators by $h$ and using $F-Hl-l^2$. Conjugation in
+$y$ gives $J\overline J=(h\overline h)\subseteq J(\overline h)$,
+so cancellation gives $J=(h)$. Consequently $I_P I_Q$ equals
+$I_{P+Q}$ up to nonzero principal factors on the two sides.
+A finite point ideal cannot be principal. Its generator would
+be a nonconstant divisor of $x-u$, and hence a scalar multiple
+of $x-u$ since every nonconstant norm has degree at least two.
+It could not then divide $y-v$. Equivalence to $(1)$ up to
+principal factors also gives principality by cancellation. Thus
+equivalent point ideals represent the same point, on multiplying
+by the opposite point ideal. This proves associativity by
+comparing both parenthesizations with the same triple product.
+All uses of ideals here reduce to the indicated finite generator
+identities.
+
+\begin{lemma}[Reduction of the group law]\label{belkr:reduce}
+Consider a short cubic. Use either a number field order
+from Lemma~\ref{belkr:places}
+or a local order of rational functions on a nonsingular cubic,
+with the coefficients of the target cubic in the constant
+field in the latter case. Suppose the coefficients are integral,
+$4A^3+27B^2$ is a unit and the residue characteristic differs
+from two and three. Reducing projective coordinates after removing
+a common power of a uniformizer is a homomorphism on the points.
+\end{lemma}
+
+\begin{proof}
+An affine point either has integral coordinates or the orders of
+$x,y$ are $-2m,-3m$ with $m>0$ by the cubic. In the latter case
+it reduces to $O$. If both points have integral coordinates and
+the abscissas have different residues, the ordinary slope reduces.
+For equal residual abscissas and $y_1+y_2$ a unit use
+\[
+      \lambda=\frac{x_1^2+x_1x_2+x_2^2+A}{y_1+y_2}.
+\]
+This includes the tangent case. At opposite residues with nonzero
+ordinate the ordinary slope has negative order unless the two
+points are already opposite. When both ordinates reduce to zero
+at the same abscissa, the numerator in this display is a unit
+by smoothness, and again the slope has negative order unless the
+points are opposite. A slope of negative order gives a pole in
+$\lambda^2-x_1-x_2$, hence reduction to $O$.
+
+For a point reducing to $O$ other than $O$ itself, $t=-x/y$
+has positive order. In the next calculation $O(t^a)$ means an
+element of $t^a\elkR$. The identity
+$t^{-2}=x+A/x+B/x^2$ gives $x=t^{-2}+O(t^2)$.
+For addition of an integral point $(u,v)$ the slope and result are
+\[
+ \lambda=-t^{-1}-ut-vt^2+O(t^3),\quad
+ x_3=u+2vt+O(t^2),\quad
+ y_3=-v-\lambda(x_3-u)=v+O(t).
+\]
+Only finite division by units is used. If both inputs reduce to
+$O$, add an integral affine point to the first and its opposite
+to the second. The resulting points have opposite finite residues.
+Such an auxiliary point exists in an allowed extension, for
+instance by adjoining a square root of $B$ at $x=0$ and extending
+the prime. In a local parameter calculation one can enlarge the
+constant field. Associativity gives the same sum and reduction
+is compatible with the extension.
+\end{proof}
+
+Here are details of the local orders and the specialization of
+rational maps. At a finite point $(u,v)$ use $t=x-u$ when
+$v\ne0$ and $t=y$ when $v=0$. In the latter case $x-u$ has order
+two. The remaining coordinate is found recursively with invertible
+linear coefficient $2v$ or $f'(u)$. At $O$ put $t=-x/y$ and
+$w=-1/y$, so
+\[
+         w=t^3+Atw^2+Bw^3,\qquad x=t/w,\quad y=-1/w .
+\]
+Starting with $w=0$ at order zero, the right side determines
+each next coefficient from the preceding ones. The leading
+term is $t^3$.
+At a finite point the order of a nonzero $a+yb$ is at most
+$2\deg(a^2-fb^2)$, by multiplying by $a-yb$ and using the
+order of $x-u$. At $O$ it is $-\deg(a^2-fb^2)$ by parity.
+Thus local orders and leading coefficients of rational functions
+use bounded truncations after taking quotients. Leading terms give
+the valuation identities. No infinite series is required as data.
+
+A rational map to the cubic is evaluated by making its projective
+triple regular with at least one entry a unit in these local
+coordinates. To justify this also after substitution, an affine
+polynomial vanishing at $(u,v)$ is divisible by the parameter
+in the local ring. Indeed, use
+\[
+  (y-v)(y+v)=(x-u)(x^2+xu+u^2+A)
+\]
+and invert the factor that is a unit. In the chart at $O$ use
+$w=t^3/(1-Atw-Bw^2)$, after clearing powers of $w$.
+These divisions work equally for regular fractions, so removing
+the common order gives representatives with denominators nonzero
+at the point. Composition by a nonconstant map therefore respects
+specialization. Pointwise sums respect specialization by
+Lemma~\ref{belkr:reduce}. Consequently polynomial identities
+expressing the homomorphism law on two generic points and the
+identity for $\phi^2$ also hold at all points of every extension
+used here. For the two-variable law specialize one variable first
+over the field of the other, then specialize the second. This
+uses local orders trivial on the coefficient field. At a prime
+of a number field, coefficients may themselves reduce to zero,
+so the corresponding assertion there will require a separate
+argument.
+
+\paragraph{Degree and the trace.}
+Work again on the general Weierstrass equation. For a
+homomorphism $U$ write $R_U(x)$ for its abscissa on the generic
+point, with $\infty$ the abscissa of $O$. It is rational in $x$
+since $U$ commutes with negation. Indeed an invariant
+$a(x)+y b(x)$ with rational coefficients has $b=0$ since
+$2y+H(x)$ is nonzero in the function field. Even in
+characteristic two, $H=0$ is impossible since a root of $F'$
+would give a singular point after adjoining an ordinate.
+Define $d(U)$ as the degree of the coprime homogeneous pair
+representing $R_U$ on the projective line, zero for a constant.
+On the short curve the values of $R_U$ after specialization are
+the abscissas of the point map by the local calculation. The degree
+identities themselves need only the generic point.
+
+\begin{lemma}[Degree identity and Hasse bound]\label{belkr:hasse}
+For homomorphisms on a nonsingular Weierstrass equation one has
+\[
+       d(U+V)+d(U-V)=2d(U)+2d(V),\qquad d([m])=m^2 .
+\]
+For every prime $p$ and every elliptic curve $E/\elkF_p$ put
+$a_p=p+1-\#E(\elkF_p)$ and let $\pi$ raise coordinates to
+the $p$th power. Then
+\[
+     d([m]-[n]\pi)=m^2-a_pmn+pn^2,\qquad a_p^2\le4p .
+\]
+\end{lemma}
+
+\begin{proof}
+Put
+\begin{gather*}
+ b_2=a_1^2+4a_2,\qquad b_4=a_1a_3+2a_4,\qquad b_6=a_3^2+4a_6,\\
+ b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2 .
+\end{gather*}
+For abscissas $r,s$ the abscissas of the sum and difference are
+the two projective roots of $D_2 T^2+D_1 TS+D_0 S^2$ with
+\begin{align*}
+ D_2&=(r-s)^2,\\
+ D_1&=-2rs(r+s)-b_2rs-b_4(r+s)-b_6,\\
+ D_0&=r^2s^2-b_4rs-b_6(r+s)-b_8 .
+\end{align*}
+Homogenize to degree two in each argument. For unequal finite
+abscissas and ordinates $u,v$, the two slopes are
+$(u-v)/(r-s)$ and $(u+v+H(s))/(r-s)$. Substitute them in
+$\lambda^2+a_1\lambda-a_2-r-s$ and take the sum and product.
+Reducing $u^2,v^2$ by the curve equation gives respectively
+$-D_1/D_2$ and $D_0/D_2$. When $r=s$ put
+$k=2u+H(r)$ and $l=F'(r)-a_1u$. Then
+\[
+             D_1=-k^2,\qquad
+             D_0=l^2+a_1lk-(a_2+2r)k^2 .
+\]
+This gives the duplication abscissa and infinity, or two
+infinities when $k=0$, in which case $D_0=l^2\ne0$.
+With an infinite input the other abscissa is repeated.
+Thus the three coefficients have no common projective zero
+in any extension.
+
+Substitute the two homogeneous pairs for $U,V$. The resulting
+triple is coprime of degree $2d(U)+2d(V)$. A common factor in
+an affine chart would give a common zero in a root extension,
+and infinity is checked separately. The product of the linear
+forms of the two output pairs also has coprime coefficients,
+since at each point both forms are nonzero. The two triples
+are proportional over the function field. Coprimality forces
+their degrees to agree. This proves the parallelogram identity.
+Taking $V$ to be the identity gives $d([m])=m^2$ by second
+differences starting at zero and one.
+
+Now $\pi$ commutes with the group operation and $d(\pi)=p$.
+We show $d(\pi-[1])=\#E(\elkF_p)$ without restrictions on $p$.
+Put $D=x^p-x$ and $L=y^p+y+H(x)$. The chord slope for this
+difference is $L/D$. Since $H(x)^p-H(x)=a_1D$, we get
+\[
+  R_{\pi-[1]}(x)=\frac{S(x)}{D^2}-a_2-x^p-x,\qquad
+  S=L(L+a_1D)=(y^p+y+H)(y^p+y+H^p).
+\]
+This polynomial product is invariant under negation, hence
+belongs to $\elkF_p[x]$. Its expansion is
+\[
+    S=F^p+F+2y^{p+1}+Hy^p+H^p y+H^{p+1}.
+\]
+Give $x,y$ weights two and three. Reducing $y^2$ never
+increases weight. All terms after $F^p$ have weight at most
+$4p$, using $2=0$ when $p=2$. Hence
+$S=x^{3p}+O(x^{2p})$ and $S/D^2=x^p+2x+O(1)$ at infinity
+by division. This gives one simple pole of $R_{\pi-[1]}$ there.
+
+The roots $u$ of $D$ are precisely the elements of $\elkF_p$
+and are simple. If there are two distinct rational ordinates
+over $u$, then $L$ specializes to $2v+H(u)\ne0$ at either,
+so the pole has order two. When the ordinates are conjugate
+and neither rational, $L$ vanishes at both since $v^p$ is the
+other ordinate. Therefore its two coefficients in the basis
+$1,y$ are divisible by $x-u$. Both factors of $S$ are so
+divisible and there is no pole.
+
+Finally a repeated ordinate $v$ is rational by Frobenius.
+Use $w=y-v$ and $g$ from the group operation above. Since
+$L=w^p+w+a_1(x-u)$ and $w^2=(x-u)(g-a_1w)$, both factors of
+$S$ are $w$ plus multiples of $x-u$. Thus $S$ is divisible
+by $x-u$, and $S/(x-u)$ evaluated at $(u,v)$ is
+$g(u)=F'(u)-a_1v\ne0$. This gives a simple pole. Divisibility
+of a polynomial in $x$ here can be checked in the free basis
+$1,y$. The total pole multiplicity is exactly the number of
+points and equals the degree of the reduced fraction.
+
+Put $q(m,n)=d([m]-[n]\pi)$ for signed integers $m,n$.
+The second differences in the two arguments are respectively
+$2$ and $2p$. Thus $q(m,n)-m^2-pn^2$ is linear in each
+argument since it vanishes on the axes. Its value at $(1,1)$
+is $-a_p$, proving the formula. In particular
+$0\le q(a_p,2)=4p-a_p^2$.
+\end{proof}
+
+\begin{corollary}[Frobenius and extension traces]\label{belkr:traces}
+For $m\ge1$ put $t_m=p^m+1-\#E(\elkF_{p^m})$ and let $t_0=2$.
+At every prime,
+\[
+   \pi^2+[p]=[a_p]\pi,\qquad t_{m+1}=a_p t_m-p t_{m-1}.
+\]
+\end{corollary}
+
+\begin{proof}
+Write $\beta(U,V)=d(U+V)-d(U)-d(V)$. By the parallelogram
+identity it is odd in each argument, and
+\[
+ \beta(U+W,V)+\beta(U-W,V)=2\beta(U,V).
+\]
+Exchange $U,W$ and add to prove additivity in the first argument,
+hence in both. Degrees multiply under composition by substituting
+homogeneous pairs. The resulting pair has no common projective
+zero, and a constant factor gives a constant map. Consequently
+$\beta(AU,AV)=d(A)\beta(U,V)$, with juxtaposition denoting
+composition. Apply this with $A=\pi$ and $A=\pi-[1]$ to get
+\[
+ \beta(\pi U,V)+\beta(U,\pi V)=a_p\beta(U,V).
+\]
+For $U=\pi$ this gives $\beta(W,V)=0$ for
+$W=\pi^2+[p]-[a_p]\pi$. Take $V=W$ to obtain $2d(W)=0$.
+Thus $W$ is constant on the generic point, after adjoining
+the roots of the ordinate equation if its abscissa is finite.
+For any point $P_0$ over an extension and a new generic point
+$P$ over that field, $P+P_0$ is again generic. Indeed translation
+has the inverse given by subtraction, so an algebraic abscissa
+of $P+P_0$ would make both coordinates of $P$ algebraic.
+Thus $W(P_0)=W(P+P_0)-W(P)=O$. This includes the case of
+an independent generic $P_0$.
+
+The same pole count with $p^m$ replacing $p$ gives
+$d(\pi^m-[1])=\#E(\elkF_{p^m})$. Indeed the simple roots of
+$x^{p^m}-x$ are precisely that field and the weight estimate
+is unchanged. Thus $t_m=\beta(\pi^m,[1])$, also for $m=0$.
+Take $U=\pi^m,V=[1]$ in the last identity.
+\end{proof}
+
+\begin{lemma}[The cyclic group at the residue prime]\label{belkr:cyclic}
+If $p\ge5$ and $a_p\ne0$, a finite extension of $\elkF_p$
+contains a point $Q$ of exact order $p^2$. In every further
+finite extension all points killed by $p^2$ are multiples of $Q$.
+\end{lemma}
+
+\begin{proof}
+Use a short model over $\elkF_p$. By Lemma~\ref{belkr:hasse},
+$0<|a_p|<p$. By Corollary~\ref{belkr:traces},
+$t_m\equiv a_p^m\bmod p$ for $m\ge1$. Here is also a direct
+coefficient proof of the congruence. For $q=p^m$ put
+$a_q=q+1-\#E(\elkF_q)$. Counting the ordinates gives in
+$\elkF_q$
+\[
+   a_q=-\sum_{x\in\elkF_q} f(x)^{(q-1)/2}
+       =[X^{q-1}]f(X)^{(q-1)/2}.
+\]
+Indeed the polynomial has degree less than $2(q-1)$. The sum
+of the constant monomial is zero in the field, and for positive
+powers only a multiple of $q-1$ contributes, with sum $-1$.
+To see this, multiply the nonzero arguments by a unit whose
+given power is not one, found by the root count after reducing
+the exponent modulo $q-1$. The identity $u^{q-1}=1$ follows
+by multiplying all nonzero field elements. Hence the
+$(q-1)/2$ nonzero squares are exactly the roots of
+$X^{(q-1)/2}-1$, and the other nonzero elements have
+$(q-1)/2$ power $-1$, as used in the ordinate count.
+
+The polynomial $f(X)^{(q-1)/2}$ is the product of
+$f(X^{p^i})^{(p-1)/2}$ for $0\le i<m$. In a monomial contributing
+to degree $p^m-1$ the first exponent before dilation must lie in
+$[0,3(p-1)/2]$ and be congruent to $p-1$ modulo $p$. Its only
+possible value is $p-1$. Subtract and divide by $p$, then
+repeat. Thus $a_{p^m}\equiv a_p^m\bmod p$. For $m=p-1$ it
+follows that $p$ divides $\#E(\elkF_{p^{p-1}})$. This finite
+group contains a point $T$ of order $p$. Indeed the ordered
+$p$-tuples summing to zero number the group order to the
+power $p-1$. Under cyclic rotation all orbits except fixed
+tuples have size $p$. Since the all-zero tuple is fixed there
+is another fixed tuple, whose repeated entry serves as $T$.
+
+To bound the number of points killed by $p$, we show directly
+that $R_{[p]}'(x)=0$. On the function field use the derivation
+$\partial x=2y,\ \partial y=f'(x)$. Say the moving point
+$(u,v)$ has speed $c$ when
+$\partial u=2vc,\ \partial v=f'(u)c$. For addition of two
+moving points with distinct abscissas and nonconstant sum
+the speeds add.
+In fact, with chord slope $\lambda$ and output $(x_3,y_3)$,
+the contribution from the first input $(u,v)$ to
+$\partial\lambda$ is $c(u-x_3)$ by differentiating the
+factored polynomial $f(X)-(\lambda(X-u)+v)^2$ in $X$ at $u$.
+Its contribution to $\partial x_3$ is
+$2c(\lambda(u-x_3)-v)=2cy_3$. Interchange the inputs to get
+the other contribution. For doubling,
+$\partial(f'(u)/(2v))=c(6u-2\lambda^2)$ gives the same rule.
+For a nonconstant output its ordinate is nonzero as a rational
+function, and the ordinate derivative follows from the equation.
+In adding the generic point successively, distinct
+abscissas after the doubling step follow from $d([n])=n^2$.
+Thus the speed of $[p]$ is zero. Since
+$\partial R_{[p]}=2y R_{[p]}'(x)$, the assertion follows.
+
+Write $R_{[p]}=a/b$ in lowest terms. Then $a'b=ab'$ implies
+$a'=b'=0$ by coprimality and degree, so both are polynomials
+in $x^p$. The map has degree $p^2$ and takes infinity to
+infinity. In particular $\deg a=p^2$ and $\deg b<p^2$.
+Since the $p$th power map is injective, $b$ has at most
+$p-1$ distinct roots in any extension. Including $O$ and
+at most two ordinates per root, fewer than $2p$ points are
+killed by $p$. The $p$ multiples of $T$ exhaust them in every
+extension containing $T$, since a distinct coset would add $p$
+more points.
+
+Now adjoin a root of $a-x(T)b$ and a corresponding ordinate.
+Coprimality ensures a finite image with abscissa $x(T)$.
+Negating the point if necessary gives $Q$ with $[p]Q=T$,
+so $Q$ has exact order $p^2$. If $[p^2]Z=O$, write
+$[p]Z=[n]T$. Then $Z-[n]Q$ is killed by $p$, hence is a
+multiple of $T=[p]Q$. This proves the assertion.
+\end{proof}
+
+\paragraph{Specialization at a prime above $p$.}
+We next remove possible indeterminacies of an integral
+representative of the endomorphism. The argument uses only
+agreement of the images of congruent points and requires no
+degree formula for the reduced endomorphism.
+
+\begin{lemma}[Congruent inputs]\label{belkr:lifts}
+Let $A,B$ be integral at a specified prime above $p\ge5$
+and $4A^3+27B^2$ a unit there. Any finite list of points on
+the reduced cubic over a finite extension
+of the residue field admits lifts after finite extension of
+the number field and the prime. For a homomorphism $\phi$ of
+$C_{A,B}$ over the number field, two points with the same
+reduction have images with the same reduction.
+\end{lemma}
+
+\begin{proof}
+Realize the given residue extension by Lemma~\ref{belkr:places}.
+Lift an affine abscissa to an integral element $x$ and adjoin
+a root of $Y^2-f(x)$. The root has nonnegative order.
+Choose its sign to obtain the desired ordinate modulo the
+extended prime. Lift $O$ by $O$ and iterate along the list.
+
+On the affine cubic write $\phi$ by a projective triple
+of elements of $K[x]+y K[x]$, using $y^2=f(x)$ and clearing
+denominators. Normalize the triple by the minimum coefficient
+order using the uniformizer. One of the reduced entries
+$h=a(x)+yb(x)$ is nonzero. On the residue curve exclude $O$
+and the points whose abscissa is a root of
+\[
+                a(x)^2-\overline f(x)b(x)^2 .
+\]
+This is a nonzero polynomial by parity, say of degree $d$.
+There are at most $1+2d$ excluded points. At any lift of a
+nonexcluded point the triple has integral entries and one
+unit, so its reduction depends only on that point.
+
+Suppose $P,P'$ have the same reduction $P_0$. Choose a residue
+point $U_0$ such that both $U_0$ and $P_0-U_0$ avoid the
+excluded set. This eliminates at most $2+4d$ points, since
+subtraction from $P_0$ is a bijection. One can therefore
+take $3+4d$ distinct abscissas in a finite residue extension
+and adjoin ordinates, using for example a splitting field of
+$X^{p^{3+4d}}-X$ followed by square roots. Lift the chosen
+$U_0$ to $U$ as above. The normalized triple still has a
+unit coefficient after extension. By Lemma~\ref{belkr:reduce}
+both $P-U$ and $P'-U$ reduce to $P_0-U_0$, so their images
+under $\phi$ have identical reductions. Adding $\phi(U)$
+proves the assertion for $P,P'$. The reductions from the
+original field agree already there by injectivity of the
+residue embedding.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{belkr:main}]
+Extend the prime to the field of definition of the map.
+After finite extensions choose $A,B$ by
+\[
+                4A^3=\alpha/1728,\qquad
+                27B^2=1-\alpha/1728 .
+\]
+Both coefficients are integral at the chosen prime, and
+$4A^3+27B^2=1$. The curve $C_{A,B}$ has invariant $\alpha$.
+Two short cubics with equal invariant
+$1728\cdot4A^3/(4A^3+27B^2)$ are isomorphic after a finite
+extension. Indeed for nonzero coefficients choose
+$c^2=B'A/(BA')$, so $c^4 A=A'$ and $c^6 B=B'$.
+If one coefficient vanishes use a fourth or sixth root for
+the other. The scaling $(x,y)\mapsto(c^2 x,c^3y)$ preserves
+the group law. We may therefore conjugate $\phi$ to the new
+curve. This use of a good model works also at the two
+exceptional residue invariants.
+
+Suppose $a_p\ne0$. Over a finite extension of the residue
+field the reduced curve is isomorphic to $E$ by the same
+calculation. Lemma~\ref{belkr:cyclic} gives an order $p^2$
+point $Q$ on it after a further finite extension, with the
+cyclicity assertion in all larger finite fields. Choose a
+lift $L$ of $Q$ by Lemma~\ref{belkr:lifts}. Since $[p^2]L$
+and $O$ have the same reduction, so do
+$[p^2]\phi(L)=\phi([p^2]L)$ and $O$. Thus
+$\elkred(\phi(L))=[n]Q$ for some $0\le n<p^2$.
+Apply the congruence lemma once more to $\phi(L)$ and $[n]L$.
+It gives
+\[
+ [-\ell]Q=\elkred(\phi^2(L))
+          =\elkred(\phi([n]L))=[n^2]Q .
+\]
+Consequently $p^2\mid n^2+\ell$. For $p=\ell$, reduction
+modulo $p$ forces $p\mid n$, which is incompatible with the
+congruence modulo $p^2$. For the other alternative even the
+congruence modulo $p$ is impossible.
+\end{proof}
+
+\begin{corollary}[Using a diagonal factor]\label{belkr:factor}
+Suppose $F\in\elkZ[X]$ is monic, and every root $\alpha$ of
+$F$ in characteristic zero gives an endomorphism as in
+Theorem~\ref{belkr:main}. Let $p\ge5$, and suppose that either
+$p=\ell$ or $(-\ell/p)=-1$. Then $F(j(E))=0$ over $\elkF_p$
+implies $a_p=0$.
+If $j(E)\notin\{0,1728\}$ in $\elkF_p$, the endomorphism
+hypothesis may omit the roots $0,1728$ in characteristic zero.
+\end{corollary}
+
+\begin{proof}
+Factor $F$ into monic irreducibles over $\elkQ$, by the
+divisor search above. Each factor is integral and at least
+one vanishes modulo $p$ at $j(E)$. For a nonexceptional
+residue this factor cannot be $X$ or $X-1728$. Adjoin a
+root of the factor and use the theorem. This applies in particular to
+the product of the factors of odd multiplicity of a monic
+diagonal polynomial when those roots have the required
+endomorphisms.
+\end{proof}
+
+For comparison with a condition on $p$ modulo $\ell$, if
+$\ell\equiv3\bmod4$ and $p\ne\ell$ are odd primes, then
+$(-\ell/p)=(p/\ell)$ by the following finite count. For an
+odd prime $q$ and an odd positive $a$ coprime to $q$ put
+$m=(q-1)/2$. Take the least positive residues $r_i$ of $ai$
+for $1\le i\le m$. Replacing $r_i>m$ by $q-r_i$ permutes
+$1,\ldots,m$. Multiplying proves $(a/q)=(-1)^s$ for the
+number $s$ of replacements, by the square criterion. Summing
+instead and reducing modulo two gives
+$s\equiv\sum_{i=1}^m\lfloor ai/q\rfloor\bmod2$.
+For $(q,a)=(p,\ell)$ and $(\ell,p)$ the two sums count the
+two sides of $\ell i=pj$ in the rectangle
+$1\le i\le(p-1)/2$, $1\le j\le(\ell-1)/2$.
+The line misses all its integer points. This gives the claimed
+identity using $(-1/p)=(-1)^{(p-1)/2}$.
+
+For the special invariants over $\elkQ$ one may also proceed
+directly. At a good prime $p\ge5$ with $j=0$ and
+$p\equiv2\bmod3$ the cube map permutes the field, so the
+equation $y^2=x^3+B$ has exactly one abscissa for each
+ordinate. At $j=1728$ and $p\equiv3\bmod4$, the quadratic
+characters of $x^3+Ax$ cancel at opposite abscissas since
+$-1$ is a nonsquare. Both traces vanish. For an integer bound
+$B_0\ge5$ a prime divisor of $B_0!-1$ with the prescribed
+residue class exists by multiplication modulo three or four
+respectively, and is greater than $B_0$.
+
+\paragraph{Arithmetic scope.}
+All the preceding proofs apply to variable integer parameters
+in $\elkI$. Number fields can be given by irreducible monic
+polynomials over $\elkQ$ with the divisor test above. An equivalent
+multiplication table can be certified by a generator, its power
+basis and the irreducible relation. Field elements are coordinate
+lists and identities of rational functions are polynomial
+identities after clearing denominators and reducing in the
+basis $1,y$. Generic map
+identities and their chosen substitutions can be checked on
+such lists. Gcd, determinant, and finite matrix operations
+are primitive recursive. The integral lattice reduction uses
+a bounded number of two-column gcd steps per pivot. Each
+step is primitive recursive in its current entries, so iteration
+on the number of pivots suffices. Computing characteristic
+polynomials, enumerating the indicated finite additive quotients,
+subsets and cosets, and the exit search bounded by $N^{d_K}$
+are likewise primitive recursive. In particular there is no
+choice of a compatible system of primes through an infinite
+extension.
+
+For field towers one can retain an explicit embedding table at
+each step. Splitting a polynomial of degree $n$ requires at most
+$n$ single-root adjunctions. A single step over a finite field
+of size $q$ uses at most the monic candidates through degree
+$n$ and field arithmetic in dimension at most $n$ over that
+field. Over a number field of dimension $d$ the auxiliary
+algebra has dimension at most $dn$ and the generator calculation
+requires at most $dn$ strict increases of dimension. The integer
+divisor searches have bounds given by the computed nonzero
+values. All these iterations have lengths computed in advance or
+bounded by the input dimensions and degrees. Truncation orders in
+the local calculations have the stated polynomial degree bounds.
+Inductions on the lists of points, field extensions, powers,
+polynomials and traces use primitive recursive tests or existence
+of finite computation traces, with $\Sigma_1$ induction for the
+latter. For example the group law for a multiplication map is
+an identity on two generic inputs, checked in the two successive
+quadratic function fields. The degree induction needs only this
+test and arithmetic on the representing fractions. Its assertion
+about values at all points in all coded extensions can also be
+inducted on as a $\Pi_1$ formula. Such induction follows by
+applying $\Sigma_1$ induction to a failure starting at a proposed
+counterexample and proceeding backwards. The uses of generic
+points, orders, and residue fields thus require no algebraic
+closure, completion or infinite object as an arithmetic parameter.
+\endgroup
+
+\subsection{Selection of the prime}
+
+\begin{proof}[Proof of Theorem~\ref{belk:trace}]
+Enlarge $N$ to $N_0=\max(N,5,|16(4A^3+27B^2)|)$.
+If $A=0$ take a prime divisor of $N_0!-1$ congruent to
+$2\bmod3$, and if $B=0$ take one congruent to $3\bmod4$. Such
+a prime divisor exists by multiplication of residue classes. It
+exceeds $N_0$. In the first case cubing is a permutation and the
+sum of the quadratic character of $x^3+B$ is zero. In the second
+case use $x\leftrightarrow-x$ and the nonsquareness of $-1$.
+
+In the remaining cases write $j(E)=a/b$ in lowest terms with $b>0$.
+Set
+\[
+ H=1729+|a|+b,\qquad
+ B_0=\max\big(N_0,16(H+3)^2,|a-1728b|\big)
+\]
+and choose $\ell$ as in Lemma~\ref{belk:res}. Put $e=\deg P$.
+By Proposition~\ref{belk:sign} the integer
+\[
+ V=-b^eP(a/b)
+\]
+is positive. If $\ell\mid V$ take $p=\ell$. Otherwise $V$ is a
+nonsquare modulo $\ell$, as $b^e$ and $P(a/b)$ are then nonzero
+squares and $\ell\equiv3\bmod4$. Take a prime divisor $p$ of
+$V$ with $\left(\frac p\ell\right)=-1$. Then $p>B_0$ and
+\[
+ \left(\frac{-\ell}p\right)=\left(\frac p\ell\right)=-1.
+\]
+For completeness, the last reciprocity calculation has an
+elementary finite proof. For distinct odd primes $u,v$ the
+absolute least residues of $ui$, $1\le i\le(v-1)/2$, permute
+$1,\ldots,(v-1)/2$. Taking the product gives the symbol
+$(u/v)$ as the sign from the negative least residues by Euler's
+criterion. The latter follows since the nonzero squares exhaust
+the roots of $X^{(v-1)/2}-1$. Taking the sum modulo $2$ instead
+shows that the number of negative signs has parity
+$\sum_i\lfloor ui/v\rfloor$. The sum of this last count and the
+interchanged one is $(u-1)(v-1)/4$, by partitioning the
+corresponding rectangle at $ui=vj$.
+
+In both alternatives $p>B_0$. Some monic irreducible factor of
+$P$ vanishes at $a/b$ modulo $p$. Let $\alpha$ be its residue
+class of $X$ in the characteristic-zero field defined by this
+factor. Then $\alpha\ne0,1728$ by the choice of $B_0$, and its
+multiplicity in $\epD_\ell$ is odd. Apply Theorem~\ref{belka:main}
+to a curve of invariant $\alpha$ and Theorem~\ref{belkr:main}
+to its endomorphism. This gives the assertion for the original
+equation reduced at $p$.
+
+For a bound in the general case one can use
+\[
+ p\le \max\left(\ell,\ 
+   (|a|+b)^{2\ell}\sum_{i=0}^e|[X^i]P|\right).
+\]
+Here $\ell$ can be the first prime satisfying
+Lemma~\ref{belk:res} within its stated bound. Thus $P$ can be
+computed before any trace tests, using the indicated finite
+truncation and integer polynomial divisions. The selection consists
+of primitive recursive calculations and bounded searches, uniform
+in $A,B,N$. The proofs of their correctness above give the
+assertion with $\Sigma_1$ induction.
+\end{proof}
+\endgroup
+
+\end{document}

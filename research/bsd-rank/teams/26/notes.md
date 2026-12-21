@@ -1,0 +1,67 @@
+# Arithmetic working notes on the two-prime comparison
+
+The second-prime argument has two different origins of smallness. At the first prime a cone must capture a mass close to 0.001 times the rank of the chosen horizontal subbundle. At the second prime a single vertical kernel must occupy at most a slightly larger fraction of the slot. The difference between those bounds is useful only if it survives changes in the admissible subbundles. The ambient-to-relative factors in the two local tests can be as large as \(10^{41}\) and \(10^{82}\), respectively.
+
+## A receiving cut for a finite list
+
+The lower slot has mass \(m=h\ell\), scalar width \(w=.9999D\), \(D=10^{-13}R\). The score on the origin level is \(s=1.00001D\) and that level has fraction \(\sigma=.00100005\). An upper bound \(\sigma s\) on a cut of the tape is not enough. The slot itself may have mass much smaller than \(\sigma s\). The needed estimate is on the rank of its preimage, in units of \(m\).
+
+The original way of obtaining this goes through a smallest neutral cut satisfying all receiving tests and an equality statement about substring tests. The closure step uses an infimum over tests and a limit of nearly minimizing cuts. To make a finite receiver, choose a long auxiliary tape of width \(\Omega\), a multiple of \(s\), and a family of very low frequency slots with combined mass at most \((1+\alpha)\Omega\). Let \(I\) be the sum of their origin images. Set \(H\) equal to its words supported in the first \(s\) positions. Restrict by prefix to \(H_x\), pad by zeros above \(s\), and write \(H_x^+\) after adjoining the image of the lower slot. Write \(l,l^+\) for the ranks.
+
+A tempting step is to declare that \(H\) is closed under left shifts, since the low inputs are stable. This need not follow. After deleting some coordinates the new tail may have unspecified entries. For one score it suffices to truncate the whole ambient tape to \(\Omega-s\). Equal-length substring projections of \(I\) agree. The \(m\)-blocks attainable at the end of the width-\(w\) prefix with the preceding prefix zero have dimension \(u=l(w)-l(w-m)\). Shift a realizing word to each of \(\lfloor w/m\rfloor\) disjoint block positions. Earlier entries are zero, later entries are unrestricted within \(s\), and the truncated tail is zero. These contribute triangularly to rank. A second triangular estimate packs disjoint length-\(s\) supports into \(\Omega-s\), allowing earlier entries and insisting on later zeros. It gives
+
+\[
+ u\le \frac{m(1+\alpha)\sigma s}{(w-m)(1-s/\Omega)} .
+\]
+
+The missing inequality is \(l^+(w)-m\ge l(w-m)-\text{error}\). A direct estimate for each width need not control the error in units of \(m\). The following construction obtains that precision. Pick a mesh \(g\le10^{-9}m\) dividing the indicated widths. Pick \(C=s+2\) and \(A\gg C^2/g\). In \(T_A\) impose the two families of substring conditions at times \(jg\), of widths \(jg\) and \(jg+m\). The rank of the surviving words divided by \(A\) is bounded above by either corresponding discrete prefix derivative plus \((C+m)/A\). This just counts newly exposed \(g\)-blocks. There is no need for every overlap to extend at this stage. For the lower bound the disjoint high slots fill mass \(A\). Each grade killed at time \(t_j\) pays for deletion of \(A-t_j\) by the two radices, with the lost \(m\) in the second type of test restored by crossing into the lower slot. In addition the initial pieces on the vertical origin level give \(s\sigma\) per probe rank, in frequency units. Subtract the full slot cost to get a lower bound on the time-weighted sum of the killed ranks. Equivalently this is a lower bound on the sum of the surviving ranks. Summing the second prefix derivative up to \(w-m\) and the first thereafter gives precisely the required inequality. The errors \(O(g+C(C+m)/A)\) are controllable before the low boxes are chosen.
+
+This works in the order
+\[
+ (n,p,\ell,h),\quad q,\quad \text{high probes},\quad
+ \text{upper subbands},\quad \Omega,\quad \text{very low boxes}.
+\]
+The constant bounding the lower arrow is uniform over all receivers of the asserted cost. Thus one receiver may serve a single \(q\), or a prescribed list of such primes. It need not have been selected for infinitely many \(q\). For fixed \(q\) all receiving requests concern known vertical origin packets. They are independent of the two horizontal subbundles.
+
+## Crossing weights without asymptotic prime distribution
+
+Every occurrence of the prime number theorem in the tape rank calculation is a request for sufficient total crossing duration. The factorial bound
+\[
+ \sum_{X<r\le Y,\ r\ {\rm prime}} \frac{\log r}{r}
+ \ge \log(Y/X)-20
+\]
+is too weak on one short interval. For the lower test on the probe cost we can freely choose each probe frequency. Some bin in a sufficiently long collection of equal log widths has the required weight by averaging. The next probe may start after the whole collection. No rate in a prime number theorem is needed.
+
+In the opposite direction a common low frequency must serve many probes and upper boxes. Selecting one favorable bin per upper piece and summing all the corresponding low images would multiply the rank budget by the number of pieces. Disjoint low boxes have another difficulty. A translated upper piece straddling a boundary may lose the crossing at that prime. The remedy is to overlap successive low bands a little, by at least the upper subband length. The extra mass fits in the slack \(\alpha\Omega\) because one can subdivide upper bands first. Each prime is then counted once per upper piece. A single long log interval supplies the lower bound simultaneously, and the low images need no mutual independence. The count \(L\) of low boxes is chosen before \(\Omega\), so their common thickness can exceed all upper thicknesses by the required factor. This order matters.
+
+For upper-piece costs, use a bound \(M B_i\) for the cut at mass width \(M\). Its quotient there costs at most the same by nonnegativity on the kernel. After increasing to \(\Omega\) the constant outside \(\Omega v_+k\) is \(M(B_i+v_+h_i\log p')\). For weak crossings add a bound on the saturation loss of the generator sum at a fixed width. The radices transporting it are invertible at the counted primes. These constants enter the lower bound for \(\Omega\). For the low-image cost use an estimate \(M(vB_0+\eta_0)\), then take the starting frequency small. An external cost tolerance \(\eta_0\) has to be chosen small compared to \(1/\Omega\), so the preliminary bounds for the upper pieces must be uniform in that accuracy.
+
+## General scores and a finite lift
+
+For the return argument the output must be a flag and must behave naturally under permutations, extension and common shifts. For each slot level \(U\) form its low image \(I_U\). A useful finite replacement for the minimal neutral receiver is the sum of all left shifts of \(I_U\) supported on the first \(S\) letters, where \(S\) is a common score ceiling and shifts are zero-padded. In the article this means first intersect \(I_U\) with early support, then take the shifts. Every shift padded to ambient length \(\Omega-S\) belongs to the corresponding projected image. At each grid step the increment in the rank supported through \(x\) is at most \(g\sigma_U (1+\alpha)\Omega/(\Omega-3S)\), by tiling as above. The sum over scores of the corresponding supported cuts therefore has rank at most the score mean plus a chosen error. This construction is order preserving and closed under deletion. It commutes with the finite direct sums used in the tests.
+
+Deletion gives only a one-sided inclusion on translating scores. Prefix rank control repairs this. The possible \(\Delta\)-blocks extending a zero prefix under width-\(jg\) substring conditions give the tape level, of rank \(\Delta r_j\) for \(r_j=(l(jg)-l(jg-g))/g\). The mean telescopes. For an exact score shift, the one-sided inclusion and the two bounds on means control the integrated distance. Calls follow by comparing the mean of a join with the mean of the shifted second input. This does not require the output flag to be exactly neutral.
+
+For the slot itself use the inverse image \(K_t\) of the prefix \(H_t\) directly. The profile comparison gives
+\[
+ |K_t|\simeq l(t)-l(t-m).
+\]
+For \(t<0\) use \(l(t)=t\) in this difference. Summing on the mesh, the smoothing adds a mean shift \((m-g)/2\). This is acceptable because the application has \(\nu_+m\ll 1\) in its cost units. The actual upper flag \(K\) need not be stable. Its intersections with subslots are the corresponding flags on those slots. Integrated rank outside the direct sum over a band subdivision is at most \(m^2/2\) plus arbitrarily small errors, since the linear terms \(m|H|\) cancel exactly.
+
+The comparison with the lifted \(Y_i\) needs an integrated estimate on how much the two extension subspaces differ. Estimating one window at a time and summing over its translates would lose a factor \(\Delta/g\). Instead repeat the whole zero-prefix extension on disjoint blocks of length \(t=i\Delta\), clearing all previous blocks and extending to the right. Its failure is multiplied by at least \(\lfloor A/t\rfloor\). This gives control by the integrated distance of the two surviving subspaces divided by \(A\), times \(2C\). To select the precise coarse levels, average over a preceding \(\Delta\) interval. This loses one additional coarse step, giving \(2\Delta/m\) in the lifting bound.
+
+There is a separate cost issue when the available cheap object is \(V^+\supset V\) with excess rank \(\xi\). It need not split over subbands. The grade estimates for the direct subband sum can be telescoped, so the width surcharge \(h\log p'\) appears once. A naive estimate on the remaining rank at every width step would multiply its integrated error by \(h\log p'/\Delta\), potentially enormous when a weight is much larger than the smallest weight in the list. Instead group steps into blocks of duration \(b\) between \(\max(\Delta,h\log p')\) and \(2\Delta+h\log p'\). Every residual subquotient in a block lies between the largest full cut at the beginning and the smallest direct-sum cut at the end. Monotonicity of increments lets us pay the width surcharge once per block. Replacing this enveloping rank by the average residual costs only the total rank decreases, at most \(2m\) over all blocks.
+
+In specializing the telescope, the prefix cuts can have small positive cost. The isogeny on the image of \(Y_i/L_i\) is bounded by the isogeny on the entire last block modulo \(L_i\), of loss at most \(f(H_{t_i})\). An estimate applied to \(Y_i\) in isolation would charge \(f(Y_i)\), which is the unknown. This same larger isogeny controls projection modulo the extra cut \(X\) without a cost term for \(X\). If \(V^+\) is not stable, the successive \(Y_i\) need not be nested. Sorting by adjacent joins and meets works because the possible excess of the specialized sum over the local sum is paid for by the decrease in generic cost.
+
+## Two local tests
+
+At the first prime take degree-three section pairs \((x,y)\), \((x-1,y)\) on both ordinary factors. These pairs are used only for annihilation. The diagonal brackets vanish on matching rectangles to the required power. The horizontal first component vanishes at the origin to order at least one and \(y\) is a local unit as a section of \(3O\). Removing that unit from jet restriction gives annihilation by \(x^j\) and \((x-1)^j\). Their images span the sections vanishing to order \(j\) at the origin by polynomial division separately on the coefficients of \(1,y\). Using the degree-two pole pencil with first component \(1\) alone would cost a factor two in the desired depth, which is far too large.
+
+For the auxiliary replacement cone the exact rank formula at total thickness equal to the width is dangerous at a finite literal level. At that boundary there can be a residual degree-zero section. Giving the completing packet depth \(r+t^2/8\) with opposite depth \(t^2/2\), instead of exactly \(r=t-t^2\), crosses the boundary strictly while leaving slack in the auxiliary cone. The opposite family uses at least \(3/t^2\) distinct labels. The replacement inequality also allows an absolute \(t^2\) error in each cone rank estimate.
+
+At the second prime it is essential that the high horizontal section ideal occurs to its \(q\)-th power modulo the prime and the replacement section ideal. Dropping the power would leave a jet loss of order \(qN\). Eliminate the common coordinate pencil by the determinant identity and the elementary spanning \(M_N=M_{N-dj}+z^jM_{N-dj}\). This works over the truncated local ring because the leading coefficient in the monomial basis is a unit.
+
+## Scope
+
+The calculations are uniform implications from finite data. The proof has no construction in arithmetic of all compatible restriction maps and cone estimates, or of the multiple translated directions for arbitrary curves and ranks. In particular, the rank of a returned one-prime cut need only be positive, but the return costs must already be small in its own rank units. Vanishing absolute ambient errors alone do not certify that. In the second-prime comparison the fixed admissible fractions supply actual denominators. The tape estimates above leave the quantitative verification of the source axioms as a joint problem with the preceding chapters.

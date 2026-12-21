@@ -4,6 +4,8 @@
 
 This guide follows the arguments across editions. Earlier dates and version numbers identify the work at the time. The links open reading copies in this edition. The [manifest](verification/public/evidence.json) covers these files. In particular, a local calculation or rejection of a shortcut may be retained even when the desired theorem is still open.
 
+**Rank of elliptic curves.** The [research guide](research/bsd-rank/RESEARCH.md) covers the two rank inequalities, modularity, successive measurements, the basis bound and [changes to the proofs](research/bsd-rank/FINDINGS.md).
+
 **Six colours in the plane.** The [research handoff](research/hn-bounds/RESEARCH.md) includes earlier proofs of the lower bound, the remaining obstacles to smaller constructions and the use of powers of five in the [new upper bound](releases/v1.44.0/double.pdf).
 
 The [additional working versions](verification/public/working-versions.md) trace 123 earlier file states. In particular, the early revisions cited in the sums and products, Euclidean Ramsey, chromatic Smith, Curtis and polynomial recurrence reviews now have local readings. See the [file-by-file comparison](verification/public/working-versions.tsv).

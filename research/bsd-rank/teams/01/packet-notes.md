@@ -1,0 +1,33 @@
+# Research notes on fixed dates and packets
+
+## Strongest reduction
+
+The charged branch comparison in I (4.193) has a sufficient set of arithmetic hypotheses in b01:port193 of packets.tex. Its difficult numerical inputs are still I (4.119), (4.121)–(4.122) for the half-space and the lower calibration through (4.126). For the main comparison it would also suffice to give b01:weakpack directly at the two dilations and the requested component split. The preservation and ordinary angular procedures no longer have to be assumed separately if the initial packets have the finite-scale certificates of b01:tagcert. The construction starts with the ordinary pressure prices and polynomial observations. There is no numerical specialization from an abstract period law to number fields in this argument.
+
+## Why collecting at one site caused a problem
+
+During stripping, a small difference between two candidate pure coefficients can be multiplied by arbitrarily large values at a later date. A compact table with one-sided strip inequalities does not identify a choice with exact repeated infima. The source permits all interleavings of independent factors, and then explicitly places auxiliary clocks before clocks of a recipe being inserted into an extractor. With dates fixed on each state those interleavings need not be available.
+
+I tried retaining dates only as partial orders, reserving separate sets of auxiliary dates, and enforcing chronology on the absolute positions of every input port. The last option would permit collecting all unused ports of the same type. It fails under substitution. One unused record of the first recipe may be at an offset using a date earlier than the last date of an auxiliary stock in the second. Translating the entire result by this offset breaks the absolute-position rule for that auxiliary stock. The obstruction concerns the proof, without giving a counterexample to the claimed interleaving invariance for exact iterated infima.
+
+## Keeping the full output list
+
+The solution in b01:distributed uses stocks with several distinguished ports at different sites. Inside a recipe the displacement from any immediate supplier to a new reading uses only dates later than the last date of every input in the ancestry of the reading. The entire position of a component may use earlier dates. This condition on edges survives substitution. At the last date of a substituted stock, specialize the later variables to zero. Every instruction depending on that stock then has all its immediate suppliers at the same point as the instruction. Erasing the instructions in reverse order leaves the stock as an independent factor. This proves preservation of all unused signed slopes. A minimal height on the enlarged class exists by arithmetic compact minimization. Copies of the remaining unused outputs are simply exposed together as a new list. There is no global realignment of their different offsets.
+
+When later combining stocks, the finite Cartesian product of the lists gives exactly the required alignment. With positions x_i and y_j, translate one copy of the first stock by each y_j and one of the second by each x_i. The common stations x_i+y_j use every port copy once. A station can represent a block of lanes from one original symbol. The positions of different stations may coincide. They still have distinct records. In the two-holdings proof each occurrence moves by the same vector on all stations, so every copy of an individual stock moves rigidly. The product argument does not require sitewise independence of entries within a stock.
+
+## Certified branch tests
+
+A statement of exact vanishing in a limiting table does not automatically justify transporting it by a new scale tending to infinity. The old depth must absorb the actual displacement. A tag here is a numerical estimate for every positive integer B on the input system at fixed scale arguments before date removals. It asks for valuation depth B log p under lower bounds on each earlier argument by a fixed-height tower in B plus all later arguments. Larger depths on a prefix are allowed by increasing the height of this tower. The predicate uses one arithmetic evaluator with the original t-limit. Its inclusion in the compact diagram never requires a test for truth in an arbitrary number of iterated limit algebras.
+
+For a sensor on an interior band the projected evaluation is divisible to arbitrarily large depth. Killing the leading Witt digit by a multiple of ξ and dividing by p gives membership in (ξ,p^B) from evaluation to depth B log p. Passing to the selected branch component gives its order-one tag. For a projection on a tail where the pairing is at least T, the ghost at index −j has valuation at least p^{-j}T. For k digits, set D_{k−1}=B log p. Recursively take h_i minimal with p^{-h_i}D_i ≤ log p and D_{i−1}=D_i+i p^{h_i} log p. T≥D_0 suffices for all k digits. This permits the choice k=m+B needed for an order-m branch. Intermediate side holdings in both directions along each transverse axis therefore control even the unbounded portions of an axial band.
+
+In the quotient construction divisibility of pZ to branch depth b+m log p gives divisibility of Z to depth b. Multiply by (β′)^m, reduce modulo p and cancel the tilt scalar. This extra precision is a fixed loss for a prescribed coefficient. The residue removed before division is a function of the already revealed values. A common forward holding for these values follows by interpolation as all still have their original holdings.
+
+## Entropy in a slab merge
+
+The parent symbol and its auxiliary vectors share a station. Tilting the side copies slightly forward makes the two positive pairing regions overlap by an arbitrarily small Gaussian mass. The original pads pay for nearly the entire cost of the two sides at a cut. At the final residual station split the positive shell a < r < pa at n_i·q = η a/2. The two directions control opposite parts. After revealing x and the child differences each pad has zero digit projection on this shell and the original tuple is recovered from those readings. The one-shell result b10:cshell now gives zero local copying increment, hence zero slope by readiness. This replaces the algebraic ultraproduct and a more general quietness theorem in this step.
+
+## Remaining risks
+
+A finite-scale certificate still needs to be proved for the tag multiplication procedures. The old terminal displacements can also be hidden inside a stock when that stock is used in another terminal recipe. The partial deletion estimate b01:partialterminal handles one common scale split between designated and hidden groups. It does not establish the analytic Gaussian certificate or the terminal coupon inequality.

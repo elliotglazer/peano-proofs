@@ -1,0 +1,23 @@
+# Heights and precision
+
+The [paper](../../../releases/bsd-rank-v1.0.0/census.pdf) uses the omitted Euler factors and the point relation test of [RA](../../../releases/bsd-rank-v1.0.0/rank-arithmetic.pdf). The variable $D_0=6|\Delta_E|$ is distinct from $D$ in the height calculation. The upper bound on abscissas concerns a short integral equation, before minimization. It can be very large for another equation for the same curve.
+
+## Which point test suffices
+
+The first scale can precede the precision of the analytic order. See [the scale calculation](../teams/08/notes-early-height.md) and the review (`teams/08/review-early-height.md`). The [slot coefficient calculation](../teams/10/scalar-constant.md) makes the absolute constant in the first scale numerical. Its review (`teams/10/scalar-constant-review.md`) specifies the required prices. The number $2^{2^{23}}$ contributes through $D$ even for a small equation.
+
+The matrix in (1.1) uses level-zero heights, including on the diagonal. It has a strict positivity margin which excludes any dependence by the finite quadratic estimate, and the margin is small compared with the scale of the proposed frame. This makes the point search independent of the analytic computation. The extra upper comparison in Proposition 3.2 has one variable point of unrestricted height. A positive answer for a bounded census alone does not exclude a new independent point outside the census.
+
+In the saturation calculation one can avoid an integer change of basis with large coefficients. The original vectors are coordinate units. Among the representatives with earlier coordinates zero, minimize the positive next coordinate, allowing the corresponding unit if the list is empty. Subtraction of integer multiples reduces the coordinate to zero. This gives a triangular basis contained in the enlarged box. A row of denominators for every point of the original curve is unnecessary. Just the representatives need such rows to run the search. The argument for arbitrary points in the saturation uses their individual witnesses.
+
+## Moving the analytic quantifiers
+
+The seed at precision four has a concrete advantage over starting with a lower bound which involves the denominator of a computed rational. The two errors in RA, Lemma 3.3, already give at most a quarter of the success threshold. A success at $u$ therefore persists at every larger precision. On a list of precisions separated by an arbitrary primitive recursive function of the previous one, sample the least detected index. Only the first equality above the census needs a geometric construction. Otherwise an index at most the census is already detected. This also avoids any requirement to choose witnesses for a whole tree of candidate geometries.
+
+A finite set of growth requirements on consecutive precisions gives one such schedule. Compactness turns failure of every provable primitive recursive bound into an interval between $u$ and $v$ larger than every prescribed primitive recursive increase of $u$, with a fixed index throughout. An arbitrary internally finite Ramsey array as in §10 fits between the endpoints because a primitive recursive iteration covers each finite subset of the requirements. Intermediate cuts can have all the properties of RS, §2 (`reserve.pdf#page=2`). Requiring that they be $\Sigma_1$-elementary could restore an earlier success outside the permitted precisions. The theorem does not make that requirement.
+
+## Geometry in the outer model
+
+The [joint choice argument](../teams/25/tower-audit.md) uses a fixed array of transformations on a level of the construction. A bounded successor domain by itself permits a counterexample to a more general choice principle. See the review (`teams/25/tower-review.md`). The [source calculation](../teams/10/source-audit.md) and review (`teams/10/source-audit-review.md`) distinguish the choices on old systems from the later subquotient computation.
+
+The [two short tests](../teams/26/wave-pairs-notes.md) have one derivation from increments and one from raw station quotients. The latter suffices with a single circle for those tests. Four-component calibration still uses the original angular hypotheses. See [the audit](../teams/26/wave-pairs-audit.md). For an opposite interval, the length need only depend on a lower margin on the width, the original support size, the constants, the amplitude and a proposed error. When these lie in an intermediate cut, the error from all preceding coefficients can be absorbed at that accuracy. The estimate at every precision in the cut need not be exact at the precision of the outer number model.

@@ -1,0 +1,1746 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,array,booktabs,longtable}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite Ramsey bounds and simultaneous measurements in arithmetic}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{claim}[theorem]{Claim}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\renewcommand{\mathbf}{\symbfup}\renewcommand{\mathsf}{\symsfup}\renewcommand{\setminus}{\mathbin{\backslash}}}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\title{Finite Ramsey bounds and simultaneous measurements in arithmetic}
+\author{}
+\date{Working draft of 20 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct increasing sequences of indices on which finite
+observations are unchanged under order preserving substitutions.
+The parameters and even the lengths of the tuples range over a
+cut satisfying $\mathrm I\Sigma_1$. Later sequences can use all
+the earlier ones as parameters. The numerical argument is a
+finite product version of Ramsey's theorem with a different
+bound on the number of colors in each coordinate. We use it to
+compare extrema on growing search domains, including a second
+choice whose size depends on the first. We explain how to
+retain a single family of finite matrix measurements in such
+a comparison. As an application we derive conditional
+pair identities on subdivisions of a measured word by
+a comparison of angular energies at one arithmetic index.
+The proof specifies the cylinder estimates required of
+the original data.
+\end{abstract}
+\tableofcontents
+
+\section{The problem with successive choices}\label{ib:intro}
+In an arithmetic argument with several limiting processes
+one may need to enlarge a search domain after inspecting an
+optimizer on the preceding domain. For instance, a competing
+subspace might be defined on a product containing the
+previously selected subspace. There can also be several
+choices of increasing priority. In the two rank comparisons
+of \cite{RC}, a number of measurements may be made only
+after choosing an original family. The number of those
+measurements can depend on a proposed rank. A useful
+conclusion is that all earlier measurements in a prescribed
+test are unchanged to a given precision when some indices
+are moved. It is important to say which moves are allowed
+and on which data the precision depends.
+
+Here is a simple case. Let $S(a,t)$ be a nested family of
+searches through the records of size below $t$, with a
+rational score in $[0,1]$. A successful record must pass
+a specified universal test. The maximum on this finite
+domain can be compared at two arguments by checking bounded
+lists of existential assertions. The maximum over
+\emph{all} sizes can present a different problem. In our
+application we seek a comparison only with the records
+that can actually be produced from the first choice.
+Theorem~\ref{ib:search} gives the precise assertion.
+A record can be subject to an unbounded universal numerical
+test, provided the size of the record itself is limited
+as in the theorem.
+
+We give both a finite and a model theoretic formulation.
+All bounds referring to an arity, length or list in a
+finite calculation are internal numbers. A finite list
+of \emph{formulas} in the model construction is finite
+in the ordinary external sense. A single formula with a
+number input can describe a varying list of tests.
+Use positive binary length and any of the usual elementary
+codings of finite strings with their lengths. A tuple
+chosen from an ordered sequence will mean a strictly
+increasing subsequence in its original order. A code in
+a formula records the entries of the tuple, not their
+positions.
+
+\section{A finite rectangular comparison}\label{ib:ramsey}
+For a finite ordered set $X$ write $[X]^r$ for the set
+of its subsets of cardinality $r$ in increasing order,
+with $[X]^0$ consisting of the empty tuple. Put, for
+$c\ge1$,
+\begin{align*}
+ R_0(m,c)&=m,\\
+ R_{r+1}(m,c)&=(u+1)c^{\binom ur},\qquad u=R_r(m,c),\\
+ A_0(m,c)&=m,\qquad
+ A_{r+1}(m,c)=R_{r+1}(A_r(m,c),c).
+\end{align*}
+These are primitive recursive functions in all arguments.
+
+\begin{lemma}\label{ib:finite}
+A coloring of $[X]^r$ with at most $c$ colors has a
+homogeneous subset of size $m$ if $|X|\ge R_r(m,c)$.
+For one possibly different coloring at each arity through
+$r$, the bound $A_r(m,c)$ suffices for simultaneous
+homogeneity, separately at each arity. The implications
+for coded colorings hold in $\mathrm I\Sigma_1$.
+\end{lemma}
+\begin{proof}
+For the step from $r$ to $r+1$ choose $u$ successive
+least elements of a remaining set. After each choice
+partition the remainder by the colors of extensions by
+one further element of every newly completed $r$-tuple.
+Retain a largest part. For $r=0$ first perform the
+one partition for the empty tuple, before any choices.
+The product of the bounds on the numbers of parts is
+$c^{\binom ur}$, and $u$ elements are removed one at
+a time. After any number of partitions and choices the
+remaining size is at least the initial size divided by
+the product used so far, less the number removed. Thus
+one further element remains after all choices. The color
+of every $r$-tuple among the $u$ elements, as extended by
+that final element, is also the color of its extension by
+any of the later chosen elements. Use the induction
+hypothesis on these colors. The case $r=0$ itself is
+immediate. For several arities treat the largest first
+and restrict the other colorings.
+
+For the uniform induction fix the target $m$ and the
+palette bound $c$. It suffices at every arity to consider
+the first $R_r(m,c)$ positions. The coloring table, the
+greedy choices and every candidate subset have explicit
+primitive recursive bounds. Induction on correctness
+therefore uses bounded tests in the language with
+primitive recursive functions. For simultaneous arities
+one may construct the nested subsets by bounded search,
+using the one-arity conclusion at each required size.
+\end{proof}
+
+Fix $k\ge1$ ordered blocks. We write $i=1,\ldots,k$
+for their indices. A test beginning at $i$ takes a
+parameter $a\le d_i$ and one tuple from each block
+$j\ge i$, of any length $0\le r_j\le d_i$. Its result
+is a bit. The parameter can encode a list. We are
+given at most $f\ge1$ tests at each $i$, with the
+empty test allowed. One may insert a bit selector into
+the parameter or use separate tests for the bits of a
+bounded result. Take $d_1\le\cdots\le d_k$ and
+target lengths $m_j\ge d_j$.
+
+\begin{theorem}[Different palettes on successive blocks]\label{ib:rectangle}
+Construct in order the numbers
+\begin{align}
+ w_j&= f k (d_j+1)^{k+1}\,2^{\sum_{i<j}N_i},\qquad
+ c_j=2^{w_j},\qquad N_j=A_{d_j}(m_j,c_j).
+ \label{ib:palette}
+\end{align}
+Given ordered sets $X_j$ of sizes $N_j$, there are
+$Y_j\subseteq X_j$ of sizes $m_j$ such that the value of
+each test on the $Y_j$ depends only on the parameter and
+the lengths of its tuples. In particular $d_j,m_j,X_j$
+can be chosen after all the earlier sets $X_i$ are fixed.
+It suffices to have the tables of the tests at the end
+of this construction.
+\end{theorem}
+
+\begin{proof}
+Thin the sets in reverse order. At step $j$ the sets
+with larger indices are already thinned. Keep in each
+of those sets one representative tuple of every required
+length, for example its first elements. For each arity
+$r\le d_j$ color a tuple from $X_j$ by all the answers
+to the following questions. Use every test beginning at
+$i\le j$, every permitted parameter, every choice of the
+earlier tuples from the original $X_i,\ldots,X_{j-1}$,
+and the representatives at every permitted choice of
+later lengths. Omit inapplicable arities. There are at
+most $fk$ choices of test, $(d_j+1)^{k+1}$ choices for
+the parameter and lengths, and at most
+$2^{\sum_{i<j}N_i}$ earlier choices. Pad with zero bits.
+Lemma~\ref{ib:finite} gives $Y_j$. All earlier positions
+were allowed to vary before the thinning. The choice of
+the representative in a later block has no effect by
+the property already obtained there. This proves the
+claim by reverse induction. For numerical tables all
+the loops and the witness codes in this proof have
+primitive recursive bounds in the displayed data.
+\end{proof}
+
+In particular the length of a later block need not enter
+the earlier palette. This is useful when $d_{j+1}$ must be
+larger than every actual element of $X_j$. Requiring a
+color at $j$ to encode all decisions on the later parameter
+range instead would destroy the order of construction.
+The parameters of a test also cannot be allowed to grow
+with its own first chosen entry by this proof.
+
+\begin{lemma}[Separation of the entries]\label{ib:growth}
+At each step we may require successive entries in $Y_j$
+to exceed any given finite list of primitive recursive
+functions of an earlier subtuple of $Y_j$ and a parameter
+at most $d_j$. We can require the same for the empty tuple
+at the first entry. This is uniform for a fixed list of
+functions and variable bounds. The same assertion of
+existence holds in a model of $\mathrm I\Sigma_1$ for
+a fixed finite list of total functions with $\Sigma_1$
+graphs there.
+\end{lemma}
+\begin{proof}
+While forming $X_j$ require its next element to exceed
+the maximum of the indicated values on all subtuples of
+the part already formed, and also its previous element
+and $d_j$. All subtuples can be enumerated by bit masks.
+This property survives arbitrary thinning. For total
+$\Sigma_1$ functions, record their witnesses in the
+construction. At each step bounded collection supplies
+all the successful witnesses on the finite list. Existence
+of a coded construction of a given length is $\Sigma_1$,
+so the iteration uses only the stated induction. The
+assertion here concerns totality on the numerical domain,
+not an assumption of termination only for an unspecified
+successful output.
+\end{proof}
+
+\section{Simultaneous interpretations}\label{ib:models}
+
+Let $\mathcal D$ be the smallest class of fixed arithmetic
+formulas containing the $\Sigma_1$ formulas and closed
+under Boolean operations and bounded number quantification.
+The language may have primitive recursive functions. All
+quantifiers in a test of this class are evaluated in the
+indicated number model, even if one subsequently restricts
+the parameters to a cut.
+
+\begin{lemma}\label{ib:codes}
+In $\mathrm I\Sigma_1$ the truth values of a fixed formula
+in $\mathcal D$ on any coded finite family of inputs have
+a simultaneous number code. For an existential formula
+one can bound the witnesses at all the positive inputs by
+one number.
+\end{lemma}
+\begin{proof}
+For an existential formula choose the largest number of
+distinct successful positions for which a list with
+witnesses exists. Such a number exists by $\Sigma_1$
+induction, since the possible sizes are bounded by the
+length of the family and the empty list qualifies.
+A missing success could be appended. Use the resulting
+code of positions and the maximum of the recorded
+witnesses. For Boolean operations use the codes of the
+operands. For a bounded quantifier include all the
+required arguments in one list for its matrix, then read
+the bounded quantifier from that list. This induction is
+on the ordinary finite formula.
+\end{proof}
+
+A cut is an initial segment closed under successor.
+For two number structures $B\subset K$ write
+$B\prec_{\Sigma_1} K$ when they agree on $\Sigma_1$
+formulas with parameters in $B$. Write $c>B$ if
+$c\in K$ exceeds every element of $B$.
+
+\begin{theorem}[Ordered blocks]\label{ib:model}
+Let $M$ be a countable model of $\mathrm I\Sigma_1$.
+For any fixed finite number of blocks there is an
+elementary extension $K$ of $M$ with cuts
+\[
+ M\subset B_1\subsetneq B_2\subsetneq\cdots
+             \subsetneq B_{k+1}\subsetneq K
+\]
+and $K$-coded strictly increasing sequences $C_j$,
+$1\le j\le k$, satisfying the following properties.
+The inclusion of $M$ need not be an initial embedding.
+\begin{enumerate}
+\item $B_j\prec_{\Sigma_1}K$ and
+$B_j\models\mathrm I\Sigma_1$ at each level.
+\item The length $l_j$ and the first entry of $C_j$
+exceed $B_j$. The code and all its entries belong to
+$B_{j+1}$. For every fixed primitive recursive function
+$F$, every $a\in B_j$, every position $v<l_j$ and every
+subtuple $s$ of the preceding entries,
+\[
+                        C_j(v)> F(a,s).
+\]
+We may also use any given countable list of total
+$\Sigma_1$ functions of $M$, with fixed parameters of
+$M$, interpreted in $K$.
+\item For each $i$ let
+$\theta(a,s_i,\ldots,s_k)$ be any fixed formula of
+$\mathcal D$, with any additional fixed parameters of
+$M$. For $a,r_i,\ldots,r_k\in B_i$, its truth value in
+$K$ is independent of the choices
+$s_j\in[C_j]^{r_j}$, simultaneously in all the blocks
+$j\ge i$.
+\end{enumerate}
+One may use countably many successive blocks with
+the assertions on any finite initial part, omitting
+a last cut.
+\end{theorem}
+
+\begin{proof}
+Use the elementary diagram of $M$. For each intended
+cut include constants $d_{i,n}$ increasing strictly with
+$n=0,1,\ldots$. Require $d_{1,n}$ to exceed the first
+$n$ elements of an external enumeration of $M$. At each
+$i$ require that for all the first $n$ existential bounded
+formulas, positive instances with argument codes through
+$d_{i,n}$ have witnesses below $d_{i,n+1}$. Use a
+fixed enumeration including formulas coding primitive
+recursive evaluation, in particular the function bounding
+the codes of tuples of fixed length whose individual
+entries are below a given number. Require $d_{i+1,0}$ larger than
+the code, length and entries of the preceding block.
+Use one extra upper bound for the constants of the
+last cut in the finite case.
+
+Require each of the length, growth and first entry
+conditions through every $d_{i,n}$, including only
+individual fixed functions in each sentence. Impose
+the equalities in part 3 for each fixed formula, with
+parameters and arities through each $d_{i,n}$. These
+are first-order sentences because the blocks and
+subtuples have number codes. Formulas with fewer
+blocks can ignore the other arguments.
+
+Consider a finite part of this theory in $M$. Starting
+at $i=1$, choose the required constants of that cut in
+order, using Lemma~\ref{ib:codes} for each bound on
+witnesses. Take $d_i$ to be the greatest constant
+required at this step, increasing it to bound the
+previous numerical requirements as necessary, and
+take $m_i=d_i+1$. Use \eqref{ib:palette} with $f$
+large enough for the specified tests. Construct the
+full set $X_i$ by Lemma~\ref{ib:growth}. At the next
+step take the first constant larger than the entries
+and all codes of subsets of $X_i$ in their increasing
+orders. This is possible by a finite calculation.
+Continue for the finitely many blocks and bounds
+mentioned, including any needed final bound.
+
+At this point all the questions in the proof of
+Theorem~\ref{ib:rectangle} have truth tables by
+Lemma~\ref{ib:codes}. In particular these tables may
+be formed after the last block has been chosen. Apply
+that theorem. The thinned sets meet all requirements.
+This verifies finite satisfiability. First-order
+compactness and the elementary diagram give $K$.
+We may take a countably saturated elementary extension
+of the resulting structure with its constants. For
+this last option, iterate taking elementary extensions
+realizing all countable finitely satisfiable types over
+countable subsets for $\omega_1$ steps. At a successor
+step use distinct variables for separate types and the
+elementary diagram. Every countable tuple of parameters
+in the union occurs by some stage.
+
+Now set
+\[
+               B_i=\bigcup_{n<\omega}[0,d_{i,n})^K .
+\]
+Every finite tuple from $B_i$ has a code there, by the
+witness conditions for the arithmetic coding operations.
+They give closure under primitive recursive functions and
+$\Sigma_1$ elementarity by the witness conditions for
+individual formulas. A putative failure of $\Sigma_1$
+induction below an endpoint of $B_i$ would also be a
+failure through that endpoint in $K$, by agreement and
+initiality. This proves part 1. All the remaining assertions
+follow by bounding the finitely many parameters and arities
+by one constant of the relevant cut. The same finite
+satisfiability proof works for countably many blocks.
+\end{proof}
+
+\begin{corollary}[Numerical conservation]\label{ib:conservation}
+To prove a first-order $\Pi_3$ assertion in
+$\mathrm I\Sigma_1$ it suffices to prove it on the
+bottom cut of every such construction, using only
+the stated properties. For a $\Pi_2$ assertion it
+suffices, at each input in $B_1$, to produce a witness
+in $K$ for its bounded matrix.
+\end{corollary}
+\begin{proof}
+Take a countable countermodel $M$ by completeness.
+A witness to the negation, in the form
+$\exists x\,\forall y\,\exists z\,R(x,y,z)$ with bounded
+$R$, still works in $K$. For $y\in B_1$ a successful
+$z$ can be found in $B_1$ by $\Sigma_1$ elementarity.
+This preserves the counterexample on the cut.
+The last assertion uses the same elementarity in the
+other direction of the proof.
+\end{proof}
+
+\subsection{What the observation tables permit}
+We record the precise closure used for observations of
+large numerical systems. Use the saturated $K$ in
+Theorem~\ref{ib:model}. At a cut $B=B_i$ let $\mathcal X$
+be the sets obtained by reading the bits on $B$ of
+single integer codes from $K$. Use pairing for relations.
+
+\begin{proposition}\label{ib:traces}
+Every restriction to $B$ of a $\mathcal D$ predicate
+of $K$, with arbitrary fixed parameters in $K$, belongs to
+$\mathcal X$. With these sets the cut has bounded induction,
+$\mathsf B\Sigma^0_1$, $\Delta^0_1$ comprehension and weak
+K\"onig's lemma. The induction assertion here permits
+bounded formulas with the sets as parameters. It does not
+give $\Sigma^0_1$ induction with those parameters.
+\end{proposition}
+\begin{proof}
+Obtain the code through a bound above $B$ by
+Lemma~\ref{ib:codes}. Bounded formulas with the sets
+as parameters agree with their interpretation in $K$
+using the bit codes. This gives bounded induction.
+If a bounded relation has witnesses in $B$ at all
+arguments below $a\in B$ but no common bound there,
+the type requiring a single argument below $a$ with no
+witness through $d_{i,n}$ for every $n$ is finitely
+satisfiable. Its realization contradicts the assumption.
+This also bounds witnesses to $\Sigma^0_1$ relations by
+including the evidence in their codes.
+
+For a binary tree in $\mathcal X$ with nodes at every
+height in $B$, require one string of length above all
+$d_{i,n}$ whose prefixes through each $d_{i,n}$ are
+in the tree. This type is finitely satisfiable, so
+the bits of a realizing string give the required
+path in $\mathcal X$. For a complementary pair of
+existential bounded tests take the binary tree of
+decisions consistent with all witnesses seen through
+the current length at arguments below that length.
+Every level is inhabited by bounded search. The path
+provides the required comprehension.
+\end{proof}
+
+In particular finite rational measurements in $K$
+bounded by a given number of $B$ have standard parts
+relative to $B$. At precision $n\in B$ take the
+downward dyadic rounding with denominator $2^{n+1}$.
+Its numerator is in $B$. The signs and bits of these
+numerators are one table as above, also for a family
+with a given numerical bound on each argument.
+A bounded sum of $b$ such entries can use precision
+increased by the binary length of $b+1$. This follows
+from the rational error bound in $K$. There is no
+assertion that a decision on an arbitrary sequence of
+these tables with an unbounded extra quantifier defines
+a new table.
+
+\section{Growing search domains}\label{ib:searches}
+
+Fix a block $C=C_i$, $B=B_i$ and $B'=B_{i+1}$.
+A horizon is an entry of a specified block. Use all tests
+in $K$ unless a cut is mentioned. A reading into a range
+bounded in $B$ means a value in $[0,b]$, $b\in B$, whose
+graph belongs to $\mathcal D$. A real score may instead be
+given by rational readings rounded at every specified
+precision. Consider first the following consequence of
+part 3 of Theorem~\ref{ib:model}.
+
+\begin{lemma}\label{ib:shift}
+A list of bounded readings with a uniform definition
+in $\mathcal D$, with parameters, bounds and list length
+in $B$, is unchanged when its index tuples in blocks
+$i,\ldots,k$ are replaced by other tuples of the same
+respective lengths. The lengths must belong to $B$.
+For real readings admitting such rounding, the conclusion
+is equality of the standard parts relative to $B$.
+\end{lemma}
+\begin{proof}
+Use the bit testing equality to a proposed output, with
+the list index and that output included among the
+parameters. For a rounded reading include also the
+requested precision. All these parameters have codes
+in $B$. The equality holds for every argument even
+when the list length is nonstandard.
+\end{proof}
+
+In particular one may assign distinct ordered slots to
+all indices occurring in two or more systems. Repeated
+slots must be given the same index. For $m\in B$ slots
+one can leave gaps larger than $B$ by taking positions
+$(j+1)\lfloor\sqrt{l_i}\rfloor$ for $0\le j<m$.
+Further finite lists of slots can be inserted between
+them. For a prescribed number of insertions it is
+simpler to put the union of the required positions in
+order first. A reading on a sublist is covered by
+Lemma~\ref{ib:shift} only if it is computed on that
+sublist with the same formula. An entry recomputed from
+the entire enlarged list might be different.
+
+\subsection{One comparison}
+Let $R(a,x)$ be an eligibility test in $\mathcal D$,
+with $a\in B$. Let $S(a,x)$ be a rational score in
+$[0,1]$ given by a total primitive recursive rule.
+The score can be replaced throughout by an integer
+report at a given precision with a $\mathcal D$ graph,
+provided the stated precision bound is verified.
+For $c\in C$ and $N\in B$ positive set
+\[
+ m(a,c,N)=\max\big(\{-1\}\cup
+  \{\lfloor N S(a,x)\rfloor:x<c,\ R(a,x)\}\big).
+\]
+All inequalities involving a real score and a rounded
+report below are stated for downward rounding.
+
+\begin{theorem}\label{ib:search}
+Suppose a record below $c$ is eligible. Take $x<c$
+attaining $m(a,c,N)$. Then for every $c'\in C$ and
+every eligible $y<c'$,
+\begin{equation}\label{ib:gain}
+                   S(a,y)< S(a,x)+1/N .
+\end{equation}
+In particular this holds for every eligible $y$ bounded
+by a fixed primitive recursive function of parameters in
+$B$ and a subtuple of $C$ admitting a further position.
+The function may also take the chosen $x$ as an argument
+if the subtuple includes $c$.
+\end{theorem}
+\begin{proof}
+Form the finite comparison by Lemma~\ref{ib:codes}.
+Its result plus one is a bounded reading, since all
+quantifiers over records in the definition of the maximum
+are bounded by $c$. Thus $m(a,c,N)=m(a,c',N)$ by
+Lemma~\ref{ib:shift}. This proves \eqref{ib:gain}.
+For the last assertion use part 2 of
+Theorem~\ref{ib:model}, maximizing over $x<c$ in the
+primitive recursive bound if necessary.
+\end{proof}
+
+Universal tests of eligibility are allowed because
+$\mathcal D$ contains complements of existential tests.
+The restriction on a competing code is essential.
+The theorem does not maximize a bounded score over
+unbounded records subject to an arbitrary universal
+test. For example, a test could ask for the first
+counterexample to a whole argument quantified over
+the chosen cut. Such a test need not even be in the
+internal language.
+
+\subsection{Testing continuation at a later block}
+
+Now let $i<k$, and let $H$ denote a tuple of horizons
+from later blocks, with each length in $B$.
+Consider the test
+\begin{equation}\label{ib:continued}
+           R(a,x,H)\ \Longleftrightarrow\
+                    \exists z\,D(a,x,H,z)
+\end{equation}
+where $D$ is a primitive recursive predicate.
+Here $z$ can be a complete record of subsequent
+calculations, of unspecified size. It may supply
+arbitrarily many prescribed numerical answers by
+a single coded array. If the answers to a bounded
+list of challenges have only to pass separate primitive
+recursive tests, a proof in $K$ of a response to each
+challenge gives such an array by bounded collection.
+A common auxiliary value is a separate requirement
+and must be fixed before invoking this argument.
+The results below also apply to any $R$ in
+$\mathcal D$.
+
+\begin{theorem}[Retention of the first choice]\label{ib:retention}
+Take $a,N,c$ as above and suppose some $x<c$ passes
+$R(a,x,H)$. Choose $x<c$ maximizing the rounded score
+subject to that test. Then
+\begin{enumerate}
+\item The same $x$ is eligible at every replacement of
+$H$ by tuples of the same lengths in the indicated
+blocks. In fact this is true simultaneously of the
+eligibility decision for every $y\in B'$.
+\item For every $c'\in C$ and every $y<c'$ which is
+eligible at even one such choice of later horizons,
+\eqref{ib:gain} holds. The later witnesses need not
+agree with the ones used at the old choice.
+\item If $H$ consists of a single horizon and
+$R(a,x,h)$ is decreasing in $h$, then $R(a,x,h)$
+holds in $B'$ for every $h\in B'$ in the case
+\eqref{ib:continued}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the first assertion use Lemma~\ref{ib:shift} starting
+at block $i+1$, with $x$ or $y$ now a parameter there.
+This is allowed since every $c'\in C$ belongs to $B'$.
+For the second assertion apply the same lemma starting
+at block $i$ to the maximum whose arguments are $c,H$,
+with only $a,N$ as fixed parameters. Its output is
+bounded by $N$ apart from the sentinel. The third
+assertion uses $H>B'$, monotonicity in $K$ and
+$\Sigma_1$ elementarity of $B'$.
+\end{proof}
+
+Here one should not attempt to encode the entire list of
+eligibility decisions below $c$ in a color at the first
+block. That list can have length above $B$. Its use in
+part 1 takes place in a later block. Only the rounded
+maximum is needed in the first block.
+
+\begin{corollary}[A closed continuation]\label{ib:tree}
+Suppose $a\in B$, $c'\in C$, and at each $y<c'$ a
+binary tree is given by a primitive recursive predicate
+with parameters $a,y$. For eligibility require that the
+tree have nodes at all levels. For a given score threshold
+$\tau\in B'$ suppose that for every $h\in B'$ some
+$y<c'$ of score at least $\tau$ has a node at level
+$h$. Here and below a rational threshold belongs to
+a cut when its code does. Then one $y<c'$ of at least
+that score is eligible in $K$. Thus the competitor in
+Theorem~\ref{ib:search} need not be supplied in advance
+when such finite continuations can be constructed.
+\end{corollary}
+\begin{proof}
+The assertion about every $h$ has a bounded search for
+$y$ and the node, with node bound $2^h$ in the fixed
+length convention. Its failure would be $\Sigma_1$
+and hence reflected to $B'$. Thus it holds in $K$.
+If no such $y$ were eligible, bound the first empty
+levels for all qualifying $y<c'$ by
+Lemma~\ref{ib:codes} in $K$. At their maximum no
+qualifying tree has a node, a contradiction. The
+case of no qualifying $y$ is already excluded at
+height zero.
+\end{proof}
+
+For \eqref{ib:continued} with no bound on $z$ the same
+reflection of a statement about all $h$ is in general
+unavailable. In that case Theorem~\ref{ib:retention}
+requires an actual continuation at a later horizon.
+A successful continuation there can replace an infinite
+tree of witnesses on the lower cut.
+
+\subsection{Successive bounded records}
+
+\begin{theorem}\label{ib:successive}
+Use $k$ blocks, an input $a\in B_1$, and one terminal
+test $D(a,x_1,\ldots,x_k,z)$ with a primitive recursive
+matrix. Suppose at some $c_j\in C_j$ there are records
+$x_j<c_j$ and a certificate $z$ passing this test. At
+stage $i$ score $x_i$ by a rational in $[0,1]$
+computed from $a,x_1,\ldots,x_i$. Once the preceding
+records are chosen, prescribe any positive precision
+denominator $N_i\in B_i$.
+
+There is a passing choice for which each score is within
+$1/N_i$ of the score of any competing record at that
+stage with the same preceding records, provided the
+competitor admits a passing continuation with record
+bounds $x'_j<c'_j\in C_j$ for $i\le j\le k$.
+All these assertions hold for the same final certificate.
+\end{theorem}
+\begin{proof}
+At stage $i$ use the remaining existential searches
+through $x_{i+1},\ldots,x_k,z$ as the eligibility test,
+retaining the actual preceding records as parameters
+in $B_i$. Use Theorem~\ref{ib:retention}, or its
+one-block proof at $i=k$, to choose a maximizing
+$x_i<c_i$. A continuation exists with the original
+bounds on the remaining records. The comparison already
+established at an earlier stage is unchanged, since
+the earlier score is a function only of the retained
+prefix. Finish with one certificate. This is an ordinary
+finite induction on the blocks. The size and number of
+entries in a single record may vary internally.
+\end{proof}
+
+In particular, a reset of a first choice may discard
+the entire second choice if a second continuation can
+be produced for the reset. Comparing over the class
+of extendible choices matters. If only a first record with score zero can be extended,
+a different record with score one cannot be used to
+force a high first score. In Theorem~\ref{ib:successive}
+the old observations retained explicitly in $a$ or the
+prefix are unchanged, including the choice of their
+representatives.
+
+\section{Several scores on one finite system}\label{ib:resource}
+
+There is a useful way to treat records that are much
+larger than the index of a search. For example, at an
+ambient scale $t$ the dimension of the space on which a
+matrix acts may be $t^q$, where $q$ indicates the range
+of grades. Usually one wishes to increase $q$ while
+keeping $t$ fixed. Bounding the code of the matrix itself
+by $q$ would make this application impossible.
+
+Use a block $C$ over $B$ and entries in the order
+\begin{equation}\label{ib:positions}
+                      p'<p<q<q'<t .
+\end{equation}
+A common tuple of later blocks can be used for $t$ instead.
+We first consider the triples $(p,q,t)$ and $(p',q',t)$.
+The parameter $p$ measures the accuracy or the number of
+conditions, $q$ the allowed complexity. The argument does
+not require monotonicity in either parameter.
+
+Fix a predicate $\mathcal R(a,p,q,t,z)$ in $\mathcal D$
+and a primitive recursive size bound $F(a,p,q,t)$.
+An admissible record means
+\begin{equation}\label{ib:admissible}
+           z<F(a,p,q,t),\qquad \mathcal R(a,p,q,t,z).
+\end{equation}
+Allow in addition the following convention. The bound on
+$z$ can be dropped if the record test together with a
+lower threshold on the combined score below is existential
+with bounded matrix, including the computation of the
+score. In either case all arithmetic parameters besides
+those shown must be in $B$.
+
+\begin{theorem}[Simultaneous comparisons on the same ambient]
+\label{ib:window}
+Fix $m\ge1$ in $B$ and a positive rational
+$\lambda\le1/4$ in $B$. Each admissible record has
+$m$ rational scores $E_j\in[0,1]$ given uniformly by
+primitive recursive computations, $0\le j<m$.
+Suppose \eqref{ib:admissible} has a solution on the
+first triple. Then it has one solution $z$ there with
+the following property. For every $j<m$ and every
+record $z'$ on the second triple, if
+\[
+ E_h(z')\ge E_h(z)-\lambda^m\qquad (h<j),
+\]
+then
+\begin{equation}\label{ib:prior}
+                         E_j(z')\le E_j(z)+4\lambda .
+\end{equation}
+The parameters of each score are those of its record.
+The same conclusion holds simultaneously for all
+replacement triples in the indicated blocks. In
+particular one may retain the exact $t$ in every
+comparison. The unbounded existential convention gives
+the same result.
+\end{theorem}
+\begin{proof}
+Use the combined score
+$S(z)=\sum_{j<m}\lambda^j E_j(z)$.
+Choose $N\in B$ with $1/N\le\lambda^m$.
+For a triple use the highest integer threshold
+$u\le2N$ with an admissible record satisfying
+$NS(z)\ge u$, using $-1$ for the empty domain.
+The threshold tests are in $\mathcal D$ by the
+bounded search through $F$, or by the special
+existential convention. They have a finite truth
+code by Lemma~\ref{ib:codes}. Since $2N$ and all
+the remaining parameters are in $B$, the result
+is unchanged under the replacements by
+Lemma~\ref{ib:shift}. Take a realizing record at
+the first triple. Every competitor has
+$S(z')-S(z)\le1/N$. Thus
+\[
+ \lambda^j(E_j(z')-E_j(z))
+ \le \lambda^m+\frac{\lambda^m}{1-\lambda}
+                        +\frac{\lambda^{j+1}}{1-\lambda}.
+\]
+After division the right-hand side is at most
+$(1+2/(1-\lambda))\lambda\le4\lambda$.
+\end{proof}
+
+Only one whole record is chosen. For example, two
+mutable entries may specify an angular reference
+and then a blank reference. Replacing the first
+requires an admissible joint record, with no
+constraint on the new second score. Replacing
+only the second may keep the entire first entry
+unchanged. This proves a comparison with any later
+terms for which the indicated competitors can be
+constructed, without the stronger premise that
+\emph{every} nominal first entry has a continuation.
+A nominal first entry with no continuation cannot be
+used as a competitor.
+
+A variation useful for promotion of a measured term
+is to permit records $z'$ with
+$E_j(z')\ge b-\lambda$ for a tested value $b$.
+By \eqref{ib:prior} this implies $b\le E_j(z)+5\lambda$.
+The test $b$ may be found after the full record is chosen
+and may depend on all its entries. Simultaneous upper
+bounds for a list follow by applying this implication to
+each of them. A single list of all the promoting records
+is unnecessary. This is a statement about a fixed
+numerical predicate in $K$, with all operations on the
+list carried out in $K$.
+
+\subsection{An explicit finite version}
+
+There is no need to use the extension $K$ to apply
+Theorem~\ref{ib:window} to a single list. Fix an integer
+$N\ge\lambda^{-m}$. Use an increasing sequence of
+$R_3(5,2N+2)$ candidate indices with the growth required
+in Lemma~\ref{ib:growth}. Color each triple by its
+highest threshold plus one. Choose five homogeneous
+entries, in the order \eqref{ib:positions}. If a record
+exists for every candidate triple, the proof above
+applies. Use a vector of thresholds for several tests,
+with the product of the numbers of colors. If the
+ambient $t$ has to be specified after the candidate
+sequence for the other indices, first use
+$R_2(4,2N+2)$ candidates and then fix $t$ above all
+of them. Color the pairs with this common $t$. This
+again gives the two comparisons. In particular, the
+size of $F$ as a function of $t$ has no effect on
+the number of candidates.
+
+For a prescribed growing list of accuracy and size
+parameters use a single tuple in place of the pair,
+and choose a homogeneous set large enough for the
+desired two copies with their common positions.
+An internally finite number of moves at prescribed
+positions is allowed by Lemma~\ref{ib:finite}.
+One may decide which of those positions to use after
+finding the maximizing record. The assertion of
+existence for the homogeneous comparisons is in
+$\mathrm I\Sigma_1$. For a bounded decidable record
+test, a primitive recursive bound $F$ and primitive
+recursive separation functions, this proof gives a
+primitive recursive procedure as well. No such claim
+about an algorithm deciding general universal tests
+is made.
+
+\begin{example}[Simultaneous matrix records]\label{ib:matrix}
+Here is a concrete format showing the dependence of
+the bounds. Work first over $\mathbb Q$. At scale
+$t\ge2$ use up to $q$ matrices with row and column
+bounds $t^q$, each entry a quotient of signed integers
+of at most $t^q$ bits and nonzero denominator.
+Permit subspace bases in the same format.
+Their total rectangular data use at most
+$16(q+1)(t^q+1)^3$ bits with fixed length fields,
+including signs, ranks and dimensions. One may
+store extra incidence lists with specified finite
+bounds in addition. Incidence, intersection, projection
+and graph equations on the actual spaces are bounded
+tests. The same holds of reductions at specified
+rational primes after saturation.
+\end{example}
+
+\begin{proof}
+Put $n=t^q$. Pad matrices with zeros and denominators
+one. At most $2(n+1)n^2$ bits per matrix suffice for
+the entries, with two further fields of $n+1$ bits
+for the dimensions and one for rank. The displayed
+bound also permits $q$ further basis matrices. A
+dimension or rank field can be checked by comparison
+with the largest nonvanishing minor, using the empty
+minor at rank zero. Clear the denominators by their
+product. The bit size of each integral entry is at
+most $(n^2+1)(n+1)$, and a determinant of order
+$h\le n$ has at most
+$h(n^2+1)(n+1)+h^2+2$ bits by expansion. Linear
+systems and projection matrices can use these minors
+by Cramer's rule on a maximal nonsingular minor.
+For any specified number of steps iterate the resulting
+integer size bound, allowing products of the old
+dimensions for tensor products. This also bounds the
+size of explicit subquotient presentations using a
+basis of the lower space completed inside the upper one.
+
+At a prime take a maximal square row minor of a basis
+matrix with least valuation among the nonsingular
+ones of full column size. Multiply the matrix on the
+right by the inverse of that submatrix. All entries
+of the result are integral locally by the minor
+ratios. The chosen rows are the identity, so the
+columns span the full intersection of the rational
+subspace with the local free module. Reduction of
+these columns therefore gives the saturated image,
+also modulo a given prime power using inverses of
+unit denominators. Lengths of sums and intersections
+can, for example, be found by exhaustive enumeration
+of the generated finite modules. Their cardinalities
+are powers of the prime and exact sequences multiply
+the cardinalities. This gives the modular length used
+in \cite{PG}. Empty spaces and full spaces use their
+own bases. Thus these tests use actual common matrices
+at the indicated $t$.
+\end{proof}
+
+The example verifies the coding, not an a priori bound
+on an optimizer for a particular analytic objective.
+When a later competitor is held to a larger bound
+$F(a,p',q',t)$, one must still check that its dimension
+and bit requirements fit that bound. In particular
+the formula $t^q$ at a fixed $q$ is not a bound on
+every possible tensor power.
+
+\section{Keeping an unbounded first record}\label{ib:canonical}
+
+\subsection{Additional observations}
+
+Here is a slight strengthening of Theorem~\ref{ib:model}
+which will allow observations at a very large selected
+code. Call a total numerical operation \emph{amenable}
+in a given number model if on each coded list of inputs
+the list of its outputs has a number code in that model.
+For a relation use its characteristic function. For a
+fixed arithmetic definition the assertion includes
+existence and uniqueness of each value and is expressed
+by a first-order sentence. This use of amenability is
+only about numerical lists.
+
+\begin{lemma}\label{ib:amenable}
+Theorem~\ref{ib:model} and Lemma~\ref{ib:shift} hold
+simultaneously with any countable prescribed list of
+amenable relations definable in $M$, with parameters
+from $M$. This includes the following operations and
+their compositions.
+\begin{enumerate}
+\item Primitive recursive functions and the predicates
+of $\mathcal D$ are amenable.
+\item Given a primitive recursive predicate $P(v,z)$,
+taking the least successful $z$, with a default value
+if there is none, is amenable. A separate bit can
+report whether there was a success.
+\item A bounded calculation on earlier amenable functions
+is amenable if all the calls in that calculation are
+known to lie in a domain with an amenable numerical
+bound obtained beforehand. This includes bounded number
+quantification, with bounds themselves given by
+amenable functions of the free variables.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the compactness proof use these extra relations as
+tests. The table on the finite reservoir exists in $M$
+by the hypothesis on each of the finitely many definitions
+in use. The elementary diagram carries each assertion
+to $K$. No agreement on these additional formulas
+between a cut and $K$ is asserted.
+
+Part 1 follows from Lemma~\ref{ib:codes}. For part 2
+record witnesses for the positive entries on the
+given list. Search below those witnesses. For
+composition first record all the inner values, then
+apply the outer operations to that list. For part 3
+first form the list of bounds and flatten the bounded
+domains on all the inputs into one list of queries
+per operation. Take the tables of answers. Bounded
+calculations now use just their numerical codes.
+For a bounded quantifier the required list is simply
+the list of instances of its matrix below the given
+bound.
+\end{proof}
+
+From now on take the model with all the indicated
+arithmetic tests, of which there are only countably
+many. In the threshold comparisons one can in
+particular use an amenable bound and an amenable
+record check in place of the primitive recursive
+bound and $\mathcal D$ check. The unbounded search
+convention still requires a positive certificate,
+or an independent proof that its threshold answer
+is amenable. In general the assertion that some
+unbounded input to an amenable predicate is successful
+need not be amenable.
+
+\subsection{Positive searches of variable length}
+
+The numerical comparison of Section~\ref{ib:resource} does
+not itself preserve a selected record. A maximizing record
+can have a code larger than every member of the block in
+which one wishes to make the next choice. When the tests
+are positive, a different argument still permits one to use
+that whole record. In particular no fixed upper bound on
+the bit size of all subsequent matrices is needed.
+
+At one arithmetic input $v$, consider $l$ successive
+choices. For the $i$th choice use an integer threshold
+$u_i\in[0,N_i]$ with $N_i$ a given primitive recursive
+function of $i,v$. Use a fixed primitive recursive
+acceptance test
+\begin{equation}\label{ib:program}
+     P(v,i,u_1,\ldots,u_i,z_1,\ldots,z_i).
+\end{equation}
+Here and below the varying lists are presented by codes,
+so the number of free variables in each formula is fixed.
+If an existential certificate is required it is part
+of $z_i$. Choose the largest successful threshold given
+the actual preceding history and take the \emph{least}
+whole witness code at that threshold. Use $-1,0$ in
+the absence of success. The sentinel branch is always
+allowed as a tentative step with code zero. The decision
+whether to take it belongs to the maximization.
+
+\begin{theorem}[A list of positive searches]\label{ib:positive}
+In $\mathrm I\Sigma_1$ this procedure produces a
+unique numerical history for every internal $l$. The
+threshold at each step has a uniform $\mathcal D$ graph
+in $v,l,i$ and its proposed value. A final test on the actual
+history also has such an expression if it is obtained
+from $\Sigma_1$ tests by Boolean operations and number
+quantifiers with bounds primitive recursive in the
+original inputs and tentative thresholds.
+Even the actual history code is an amenable function of
+the original numerical data. In particular it can be
+followed by an arbitrary fixed amenable observation,
+without the bound restriction just imposed for a
+$\mathcal D$ expression.
+The bound $N_i$ can be replaced by a bound depending
+on the previous thresholds if a primitive recursive
+upper bound in $v,l$ is given. The sizes of the $z_i$
+are unrestricted.
+\end{theorem}
+
+\begin{proof}
+For every tentative string $s$ of thresholds let $T(s,z)$
+mean that $z$ is the corresponding witness history,
+taking the least successful code at every nonsentinel
+step but making no test for maximality of the thresholds.
+This is a primitive recursive predicate. At each step
+the minimality test compares only codes below the code
+in the history. There is at most one such history at
+each $s$, by bounded induction.
+
+All tentative strings through the required length are
+bounded in the original numbers. By Lemma~\ref{ib:codes}
+there is one table for the assertions
+$\exists z\,T(s,z)$, with witnesses for its positive
+entries. Starting at the root, take the largest next
+label marked positive, including the sentinel. The
+witness of a longer string restricts to the unique
+witness at its prefix. Conversely any extension of
+that witness at the next threshold can use a least
+code there by bounded search up to the one supplied.
+Thus the rule follows the prescribed choices, and
+the last witness supplies the actual history. The
+induction on the path is bounded on the supplied
+table.
+
+The formula selecting a threshold path uses just the
+bounded string search and the bits $\exists z\,T(s,z)$.
+For a final $\Sigma_1$ test on the history corresponding
+to a realized $s$, combine its witnesses with
+$\exists z\,T(s,z)$. For Boolean operations use
+uniqueness. For a bounded quantifier on the history,
+whose bound might itself be very large, one must be
+more careful. We give the details. In $\mathrm I\Sigma_1$
+a bounded list of $\Sigma_1$ truths on inputs determined
+by a unique successful computation $z$ is available
+by Lemma~\ref{ib:codes}. This alone would not make
+the \emph{code} for all those truths existential in
+the original parameters. Under the bound stipulated in the theorem run each
+bounded quantifier up to the indicated bound,
+testing the actual cutoff by the unique witness rule.
+This proves the required assertion.
+
+For amenability evaluate all tentative strings for
+all original inputs on a given list in a single
+application of Lemma~\ref{ib:codes}. Record the
+positive witnesses. The bounded computation along
+the threshold tree now obtains the actual histories
+for every input, and the last assertion follows by
+composition.
+\end{proof}
+
+\begin{theorem}[Successive comparisons without code bounds]
+\label{ib:protected}
+Let a coded tuple $v$ of positions taken from the blocks
+together with fixed parameters determine an ordered
+calculation. For each stage $i$ assume the following.
+\begin{enumerate}
+\item The chosen earlier records and the threshold answer
+at this stage are amenable functions of the specified
+arguments. Use deterministic choices, including fixed
+rules for ties. For example the program of
+Theorem~\ref{ib:positive} has these properties, even
+for variable length.
+\item At stage $i$ a specified replacement of slots
+preserves their order, their numbers per block and
+all slots on which the earlier choices depend. The
+threshold calculation is the same function in both
+cases. It compares a score in $[0,1]$ to thresholds
+$u/N_i$ for $0\le u\le N_i$, with sentinel $-1$ for
+no record.
+\item In applying Lemma~\ref{ib:shift} start at a block
+$j$ at or before all moved slots. The parameters
+outside the tuples of blocks $j,\ldots,k$ used for
+this calculation, the tuple lengths there, the stage
+index if variable, and $N_i$ are in $B_j$.
+One can also use a computed denominator, provided
+it is the same on both tuples and belongs to $B_j$.
+\end{enumerate}
+If this stage is successful, the score of any qualifying
+record after the replacement is less than the original
+chosen score plus $1/N_i$, with the actual preceding
+records unchanged. This holds on the one history,
+simultaneously at all successful stages.
+\end{theorem}
+\begin{proof}
+For a fixed $i$ use the amenable predicate that the
+computed threshold equals a candidate value, including
+the sentinel. The actual value has a code in $B_j$.
+The shift therefore preserves it. The earlier choices
+are identical by determinism on the unchanged inputs,
+even when the earlier records have codes outside
+every cut in use. The threshold bound gives the
+inequality. For variable $i$ use the same formula with
+an index argument as in Lemma~\ref{ib:shift}.
+\end{proof}
+
+For example, take two blocks $C_1,C_2$ and a further
+block containing the common scale $t$. At stage one use
+$p_1<q_1$ from $C_2$ and $t$. At stage two use also
+$p_2<q_2$ from $C_1$. For each stage compare with the
+pair $p_i'<p_i$, $q_i'>q_i$ in its own block. The
+first calculation ignores the second pair. For the
+second calculation use all the displayed positions,
+keeping the first ones and $t$ fixed. Thus one may
+first optimize a phase reference and then a blank
+reference whose definition uses the full first record.
+One must still check that the second search succeeds
+at the chosen first record. If this is known only for
+some first records, use a positive continuation test
+already at stage one, or compare complete records by
+Theorem~\ref{ib:window}. A continuation test involving
+the very slots one intends to move at stage two does
+not automatically preserve the first record.
+
+The denominator of the first search can itself be
+another entry of $C_1$ kept fixed during the second
+comparison. Indeed it then belongs to $B_2$ in the
+first comparison. In the second it is computed from
+the unchanged position, and only the second threshold
+has to be in the smaller range. For higher precision
+on the second comparison one can likewise precede
+$C_1$ by another block. These assertions concern
+the scores of the specified comparisons. Arbitrarily
+many extra parameters below a selected entry of the
+\emph{same} block cannot be inserted into the palette
+by this argument.
+
+\subsection{How large a formula for a subspace is needed?}
+
+For use of the unbounded convention we record a simple
+height estimate. It can be far larger than the bounds
+for the individual generators needed in arithmetic
+applications. Its purpose here is to make the test
+on a proposed record a positive numerical test,
+when it contains an upper bound on an extremum.
+
+\begin{lemma}\label{ib:height}
+Take a rational subspace $L\subseteq\mathbb Q^n$,
+write $P_I(L)$ for primitive integral Pl\"ucker
+coordinates, and put
+\[
+   h(L)=\log_2\left(\sum_I P_I(L)^2\right)^{1/2}.
+\]
+The zero space uses height zero. On a family of subspaces
+containing a specified $L_0$ consider
+\[
+                 f(L)=G(L)-h(L)/H,\qquad
+                 |G(L)|\le T,\quad H>0.
+\]
+If $f(L)\ge f(L_0)-\eta$, $\eta\ge0$, the space has
+a basis matrix of numerators and denominators of
+absolute value at most
+\[
+          2^{\lceil h(L_0)+H(2T+\eta)\rceil}.
+\]
+For the ceiling one may use any certified integral
+upper bound on its argument. In particular no decision
+at a real rounding boundary is needed.
+\end{lemma}
+\begin{proof}
+Rearrange the score inequality. Every individual
+minor of the primitive coordinate vector is bounded
+by its Euclidean norm. On the chart of a nonzero
+minor reduce the corresponding rows of a basis matrix
+to the identity. Each remaining entry is a signed
+ratio of two of the primitive coordinates by Cramer's
+rule. This proves the assertion.
+\end{proof}
+
+When the family has a bounded test on displayed matrices
+and $G$ has numerical enclosures with a primitive
+recursive bound in the input data and requested precision,
+one therefore has numerical upper and lower estimates
+of the maximum. Enumerate the bounded matrices, taking
+$\eta=0$ and including $L_0$. Even before existence
+of a maximum has been proved, every value exceeding
+$f(L_0)$ is included. The maximum now exists by the
+finite reduction. For the height term one may use
+dyadic bisection of the logarithm of the squared norm,
+comparing integer powers. All matrix and determinant
+bounds are primitive recursive, with no optimality
+claim for their sizes. An upper test with strict slack
+can use the resulting finite certificate. Exact
+comparisons require exact input operations.
+
+For integral coordinates of a number field, regard the
+underlying rational subspace in all basis coordinates.
+Stability under the field basis is a finite test.
+For the ordinary lattice volume in these coordinates
+the squared volume is the sum of squares above, by
+expansion on a saturated basis. To see that the exterior
+coordinates are primitive, complete a basis of the
+saturated lattice to a unimodular basis and take the
+exterior power of the integral inverse. Conversely a
+rational basis gives the primitive coordinates by
+clearing denominators and removing the greatest common
+divisor. Known changes of the height bounded in absolute
+value by a supplied number enter $T$ after division
+by $H$. For instance for changes of Euclidean norm
+with the operator norms in both directions at most
+$2^a$, the change of the logarithm of a rank-$b$
+volume is at most $ab$ by taking exterior powers.
+Local lattice inclusions of specified finite indices
+give the analogous bounds by taking the intersections.
+These estimates can depend on the entire proposed
+bundle and its actual norm data.
+
+This gives two ways to use a matrix competitor.
+In the first, impose a bound on the structure of its
+expression. Suppose the sizes after a single instruction
+are at most $F(v,t,n)$ for previous sizes at most $n$,
+with a monotone primitive recursive $F$. The worst
+bound through $q$ instructions, using a maximum with
+the previous bound at each step, is primitive recursive
+by iteration. An extension by $b$ more instructions
+made by the same rules belongs to the bound at $q'$
+if $q'\ge q+b$. For $b$ bounded by a fixed primitive
+recursive function of $q$ and the earlier parameters
+this follows from the spacing of the indices. If $b$
+depends on $t$ beyond that bound, a new estimate is
+needed. Counting a parallel list as a single instruction
+requires bounding its entire output in $F$.
+
+In the second method, the input scale and particular
+ground matrices are fixed. Permit any extra matrices
+having positive certificates of the required incidence,
+degree and score tests. The enumeration of
+Lemma~\ref{ib:height} is made on the proposed word
+itself. The bit sizes can depend on the proposal.
+They need not obey a uniform bound on the family of
+proposals. One may use Theorems~\ref{ib:window}
+and~\ref{ib:protected} on this unbounded domain.
+The geometric argument must apply to the enlarged
+class of possible winners. For instance, if a tensor
+inequality requires a dimension bound $t^q$, keep that
+bound in the record test, even if the coefficients of
+the basis matrices are unrestricted.
+
+\section{A reference chosen at one index}\label{ib:energy}
+
+We give a consequence for the simultaneous angular
+measurements of Theorem~137.8 of~\cite{V10}. We use
+a numerical version in which an observer is a
+distinguished occurrence of a letter together with a
+spectator and a subquotient. An angular measurement
+comes from the labels on two distinct occurrences.
+The purpose of keeping the index fixed is to permit
+a competitor obtained from an observer after the
+reference has been chosen. The estimates on imperfect
+decompositions used below are proved in \cite{IV}.
+
+\subsection{Two accuracy ranges}
+
+Use two successive blocks in Theorem~\ref{ib:model}.
+Let $I$ be the cut below the first block, $B$ the
+cut between the blocks, and $N$ an entry of the first
+block. In the second block choose
+\[
+                      m<p<q<q'<t .
+\]
+As before $t$ can be from a later block. Take the
+model countably saturated and put
+\[
+ J=\{z:z<F(b,m)\ \text{for some }b\in B
+             \text{ and fixed primitive recursive }F\}.
+\]
+Then $I<N\in B$, $B\subset J$, $m\in J$ and $p>J$.
+Indeed the last inequality is the spacing assertion
+of Theorem~\ref{ib:model}. Increasing a bound by one
+and maximizing over smaller inputs proves that $J$
+is a cut closed under primitive recursive functions.
+It is countably cofinal since $B$ is countably cofinal
+and the fixed functions can be taken nondecreasing.
+We use no elementarity assertion for $J$. Write
+$o_J(1)$ for a quantity of absolute value less than
+$1/a$ for every positive $a\in J$, and likewise for
+$I$. A quantity bounded in $J$ is bounded in absolute
+value by some member of $J$. The same convention
+applies to reciprocal bounds. An array of $o_J(1)$
+numbers on a coded list of length in $J$ has
+$o_J(1)$ sum, by taking a largest absolute value
+in the list. Estimates of precision $1/p$ survive
+such sums. The accuracy $1/N$ of the outer score
+comparison is only $o_I(1)$.
+
+\subsection{The numerical trials}
+
+Fix an integer $d\ge1$ in $I$. The old letter $A$
+and trial letter $B_*$ have rank one. We use a star
+to distinguish this letter from the cut. For the
+word of length $j$ and at level $r$ a cell label is
+an assignment of $d$ by $d$ real matrices in
+$[-1,1]^{d^2}$ to the ordered distinct positions,
+with entries on a dyadic grid of mesh $2^{-r}$.
+Use a representative in each box, including at the
+outer endpoints. Coarser boxes are obtained by
+grouping and the image of an injection by retaining
+the specified labels. Assign the identity on the
+diagonal. Require that apart from a prescribed small
+mass of cells, orthogonality, reversal by transpose and
+the triangle equations $Z_{ij}Z_{jk}=Z_{ik}$ hold with
+entry error at most $10(d+1)2^{-r}$. Repeated indices
+can be included. The pair functions are
+\[
+   h_k(Z)=\left(\frac{1+\operatorname{tr}(Z)/d}{2}\right)^k,
+   \qquad g_r(Z)=\sum_{k=1}^r 2^{-k}h_k(Z).
+\]
+They are in $[0,1]$ on all these labels.
+
+At demand $a\in\{p,m\}$ use the following tests through
+length and level $a$. They apply to every word on the
+two letters, including all old words.
+\begin{enumerate}
+\item Require the two zero-strike calls of the new
+letter to have sum less than $1/a$. Use ordinary
+tensor ranks and degrees. The old letter satisfies
+the same bound at the initial demand.
+\item On each list of cells require the missing rank,
+the absolute discrepancy of total rank from one, the
+sum of absolute degrees and the mass failing the
+label equations each less than $1/a$. Require the
+sum of rank distances from a coarse list to the
+respective sums by labels of the finer list to be
+less than $1/a$. Also require the sum of the absolute
+differences from the corresponding sums of individual
+cell ranks less than $1/a$. Use both tests for every
+injection by first pulling back the smaller list
+as a cylinder. Keep the original $A$ lists fixed.
+\item The pair of two new letters has total cell
+rank greater than $1/2$. Its score is the average
+of $g_a$ on the ordered pair with weights the
+individual ranks divided by that total.
+\end{enumerate}
+A test with a strict margin can include certificates
+at finer precision. If representation bounds are used,
+we require a common format that also permits the
+replacements specified below. For example one may
+allow arbitrary matrices with positive verifications
+as in Lemma~\ref{ib:height}, keeping restrictions
+on the sizes and grades of the underlying spaces
+where required by the convolution estimates. All
+old data must be fixed functions of the protected
+arguments in Theorem~\ref{ib:protected}, so that
+the same old system occurs at $p,q,t$ and $m,q',t$.
+
+Assume there is an eligible trial at $p,q,t$ and
+the threshold test on the triples is amenable. This
+holds in particular with the unbounded positive
+convention. Choose a winning record there by
+Theorem~\ref{ib:protected} with threshold denominator
+$N$. For a single score only, it suffices to use
+the highest threshold argument of
+Theorem~\ref{ib:window}, with $1/N$ as its rounding
+error. For every eligible replacement at $m,q',t$,
+\begin{equation}\label{ib:win}
+         \text{replacement score}
+           \le \text{winning score}+1/N .
+\end{equation}
+The letter $B_*$ now refers to this one winner.
+
+\subsection{Intervals on a distinguished occurrence}
+
+An observer starts from $P\otimes B_*$ where $P$
+is an arbitrary spectator. The cells involving the
+observer read the labels on the distinguished occurrence
+of $B_*$ only, with the identity on $P$. The spectator
+itself may contain further letters. Use a nested pair
+$U\subseteq X$ in this ambient as a type $V=X/U$.
+On a word of such types take the upper product, the
+sum of lower strips and the images of the cell
+intersections as in Proposition~3.1 of~\cite{IV}.
+We require the following ordinary data on the types
+under consideration.
+\begin{enumerate}
+\item Use the ordinary rank and degree rules of
+Section~5 of~\cite{IV}, in particular the flag and
+tensor inequalities there with $o_J(1)$ errors on
+the requisite products. Spectators and the unshifted
+grades of the endpoints have ranks and absolute total
+degrees bounded in $J$ and controlled tails in the sense
+of Theorem~6.3 of~\cite{IV}. The numbers of factors and
+cells on all the words used are in $J$.
+\item On adjoining either of the original two letters,
+the endpoint cylinders have defects $o_J(1)$ on the
+indicated two-position lists in both orientations.
+This is a test on intersections and sums on the
+original space. It holds for the zero and whole
+endpoints. Theorem~6.3 of~\cite{IV} produces further
+examples using cylinder comparisons.
+\end{enumerate}
+These hypotheses refer to the actual tensors at $t$.
+When the rank has a positive lower bound with reciprocal
+in $J$, normalize by the actual rank. On two types
+$V,W$ of such ranks at level $m$ let $c_k(V,W)$ be
+the average of $h_k$ with the induced cell ranks
+normalized by their sum. Use independent positions
+also for $V=W$. Put
+\[
+      E_m(V)=\sum_{k=1}^m2^{-k}c_k(V,V),
+        \qquad b_k=c_k(B_*,B_*).
+\]
+Here $B_*$ as a type means the whole single letter.
+For a zero or very small rank one can use instead
+the unnormalized sum of ranks times $h_k$, denoted
+by $M_k(V,W)$.
+
+\begin{lemma}[Pair laws on the original lists]\label{ib:pairs}
+Under the two requirements on the types, the following
+assertions hold on any prescribed coded list of length
+in $J$ with common bounds.
+\begin{enumerate}
+\item The unnormalized readings $M_k$ are additive
+in either position under subdivision by nested
+endpoints with the same defect bounds, up to
+$o_J(1)$. This includes subdivision in both positions.
+On whole observer words the readings are those on the
+two distinguished letters multiplied by the spectator
+ranks, exactly.
+\item For any three types with reciprocals of ranks
+bounded in $J$, including repeated types, at every
+$1\le k\le m$ the matrix of the $c_k$ differs
+entrywise by $o_I(1)$ from a Gram matrix of vectors
+of norm at most one. Also
+\begin{equation}\label{ib:bk}
+       b_k\ge \frac{1}{2(8dk)^{d^2}}-o_I(1)
+             \qquad (1\le k\in I).
+\end{equation}
+\end{enumerate}
+The errors in the Gram assertion have a common bound
+independent of the particular pair on the given list.
+\end{lemma}
+\begin{proof}
+First take a word of length in $J$ with reciprocal
+bounds on the types as in part 2. The components of
+\cite[Eq.~(5.2)]{IV} belong to the indicated range, with
+$o_J(1)$ errors, by the single-coordinate tests and
+by tensoring with the unused factors. Hence the
+induced lists have missing and excess ranks $o_J(1)$,
+also with any specified grouping by an injection.
+Their marginal ranks agree with the smaller lists
+up to total error $o_J(1)$ by
+Proposition~5.1 of~\cite{IV}. These are rank statements,
+requiring no centering of the types. Normalizing by
+the actual mass costs $o_J(1)$. The same rank estimates
+in the original units use no lower bound on a rank.
+
+For additivity take the product filtration of the two
+subdivisions in a linear extension of the product order.
+For each original cell, the images of its intersections
+with the filtration give a flag in its image on the
+whole interval. The intersection on a single product of
+upper endpoints maps into the corresponding successive
+quotient of this flag. Its image has precisely the rank
+used on that product of grades. Indeed the intersection
+of the product of upper endpoints with the preceding
+prefix is the sum of its lower strips, by choosing
+adapted bases. Thus the sum of the individual ranks
+is at most the original induced rank in each cell.
+Summed over cells the difference is $o_J(1)$ by
+the total rank estimates and rank additivity. The
+weights $h_k$ are bounded by one. The last assertion
+in part 1 is the exact cylinder identity.
+
+For part 2 take $m$ copies of each of the three types
+and one more origin letter $A$. Use the joint list
+at level $m$. On the cells satisfying the equations
+write $T_i=Z_{oi}$, where $o$ denotes the origin, and
+put $\delta=10(d+1)2^{-m}$. Then
+\[
+ \|T_i^{\mathsf T}T_j-Z_{ij}\|_{\max}
+                     \le(d+1)\delta
+\]
+by reversal and the triangle equation. For each position
+use the tensor power of order $k$ of the vector
+\[
+      \frac{(1,d^{-1/2}\operatorname{vec}T_i)}
+                  {\sqrt{2(1+\delta)}}.
+\]
+Its norm is at most one by the diagonal orthogonality
+test. Put the vector zero on the exceptional cells,
+which have total normalized mass $o_J(1)$.
+For distinct positions its inner product before taking
+powers differs from the base of $h_k(Z_{ij})$ by at most
+$(d+2)\delta$. Taking powers costs a factor at most
+$k$, by the difference of powers formula on $[-1,1]$.
+Average the vectors of the $m$ copies of each type.
+Average their Gram matrices using the cell law,
+equivalently taking the orthogonal direct sum with
+square root weights. The diagonal terms in the
+same-type averages cost at most $1/m$. By the marginal
+comparison all remaining errors are bounded by
+$m(d+2)\delta+o_J(1)=o_I(1)$. This proof is a finite
+calculation with Gram matrices. One may use their
+rational entries without adjoining square roots to the
+number model.
+
+To prove \eqref{ib:bk}, group the $T_i$ on the $m$
+copies of $B_*$ by boxes of side at most $1/(4dk)$
+using $g=(8dk)^{d^2}$ boxes. There are at least
+$m^2/g$ ordered pairs in equal boxes on each good
+cell, by the sum of the squares of the counts.
+Discard the $m$ diagonal pairs. For an equal-box
+pair the squared Frobenius distance is at most
+$1/(16k^2)$. Expanding that squared distance and
+using the two norm estimates gives
+\[
+ \frac{1+\operatorname{tr}(Z_{ij})/d}{2}
+    \ge 1-\frac1{64dk^2}-(d+2)\delta .
+\]
+Its $k$th power is at least $1/2$ for $k\in I$.
+Average and use the marginal comparisons.
+\end{proof}
+
+\subsection{Comparison with a single new letter}
+
+For a type $V$ with reciprocal rank bounded in $J$ we
+use one more hypothesis. On $V$ and its extensions by
+a fresh $A$ or $B_*$ we have the ordinary numerical
+maximizations and the two cylinder comparisons of
+Proposition~6.2 of~\cite{IV}, with $o_J(1)$ errors, uniformly
+on the bounded strike ranges required. We use every
+prescribed two-position grid through $m$ on these
+extensions. The original interval grades on these
+extended spaces have controlled tails. This follows
+from the ordinary product rule with the neutral
+factors when its error is $o_J(1)$. No tilted cylinder
+inequality is required for the next subdivision.
+In particular it suffices to have the ordinary
+convolution estimate, the tensor degree identity
+and the stated ability to evaluate the ordinary
+objectives. We always require that the resulting
+arithmetic trials on the selected bands are permitted
+in the replacement search. We spell out this last
+size requirement separately below.
+
+\begin{theorem}[One winning record for later measurements]
+\label{ib:angular}
+At the winning record let $V$ be any type with
+$1/r(V)$ bounded in $J$ satisfying the preceding
+hypotheses. Then
+\begin{equation}\label{ib:energygain}
+                    E_m(V)\le E_m(B_*)+o_I(1).
+\end{equation}
+Suppose $V,W$ belong to subdivisions of two whole
+observer words, with observer ranks bounded in $I$,
+into a number of pieces bounded in $I$. Suppose the
+two requirements for the pair laws on the pieces,
+and the additional ordinary comparisons and eligibility
+just stated on each piece whose rank has reciprocal
+bounded in $I$. Then
+\begin{equation}\label{ib:marginal}
+          M_k(V,W)=r(V)r(W)b_k+o_I(1)
+                        \qquad(1\le k\in I).
+\end{equation}
+This conclusion applies in particular to any later
+choice of two specified intervals with those properties,
+using the two complementary grades on either side
+of each interval. All the assertions concern the
+same winner. There is no uniformization of a family
+of exact maximizing subspaces at an atom.
+\end{theorem}
+
+\begin{proof}
+Fix a rational $0<\epsilon<1$ coded in $I$. Let
+$D\ge1$ in $J$ bound the sum of the two zero calls
+on $V$. This is possible by controlled tails and
+bounded rank. Choose $T\in J$ with
+$T>16D/(\epsilon r(V))+1$. Subdivide the strike
+range from below $-T$ to above $T$ on a rational
+grid with spacing $\alpha/2$, where
+$\alpha=1/(100m^3)$. At each grid position use a
+disjoint interval of width $\alpha/8$ around it
+and arrange that the extreme intervals lie entirely
+beyond the stated endpoints. The number $L$ of
+bounded grades is in $J$. By Corollary~6.4 of~\cite{IV}
+one can use one ordered list of near maxima with
+$o_J(1)$ deficits and defects on the extended lists.
+Pull the endpoints back through the original interval
+by Lemma~6.1 of~\cite{IV}. The new grades have the
+controlled tails required in Theorem~7.1 of~\cite{IV}
+by the comparisons to their two endpoints and the
+old tail estimates. For example the positive tail of
+the lower prefix is inherited from the ambient and its
+negative tail is bounded by the optimizing comparison.
+Use a rational shift at the midpoint of each pair of
+consecutive chosen strikes. Corollary~3.2 of~\cite{IV}
+bounds both tails of the shifted grade at $\alpha$
+by $o_J(1)$.
+
+The two exterior grades have total rank at most
+$(D+o_J(1))/T$. Indeed compare the high prefix
+with zero and the low prefix with the whole space,
+then use the bounds at zero. Omit also the bounded
+grades of rank below $\epsilon r(V)/(16(L+1))$.
+The omitted mass as a fraction of $V$ is at most
+$\epsilon/8+o_J(1)$. On every retained grade the
+reciprocal rank has a common bound in $J$. Thus
+Theorem~7.1 of~\cite{IV} gives a replacement on
+that grade at the \emph{original} $t$. The score
+is its $E_m$. No choice of an optimizer on a new
+arithmetic source is involved.
+
+Write $u_i$ for the fractions of $V$ in its grades
+$V_i$. By the pair identity of Lemma~\ref{ib:pairs},
+up to $o_J(1)$ the energy of $V$ is the average
+of the corresponding pair readings over both
+subdivisions. Pairs involving an omitted grade cost
+at most $\epsilon/4+o_J(1)$ in this upper estimate.
+Here one uses unnormalized ranks for the omitted part.
+For the others use the Gram inequality
+\[
+       2c_k(V_i,V_j)
+            \le c_k(V_i,V_i)+c_k(V_j,V_j)+o_I(1).
+\]
+The errors have a common bound by the proof of the
+lemma. The weights $u_i u_j$ sum to at most one and
+$\sum_{k=1}^m2^{-k}\le1$, so no factor $L$ or $m$
+is lost on the $o_I(1)$ errors. Hence
+\[
+      E_m(V)\le\max_{\text{retained }i} E_m(V_i)
+                          +\epsilon/4+o_I(1).
+\]
+It suffices to use one maximizing index on this finite
+list. By \eqref{ib:win} its score is at most the
+winning score plus $1/N$. On the winning pair, the
+difference between the score at $p$ and $E_m(B_*)$
+is $o_I(1)$. Indeed regroup at $m$, paying at most
+$4/p$ for the weight comparison since both total ranks
+exceed $1/2$. The change of the weighted polynomial
+in one box costs at most $2^{-m}$ by
+$\sum k2^{-k}\le2$, and the omitted tail is at most
+$2^{-m}$. This proves \eqref{ib:energygain} since
+$\epsilon$ was arbitrary.
+
+For \eqref{ib:marginal} we give the estimate in a form
+that also treats a variable number of pieces. Fix
+$k\in I$. If an entire observer has rank $o_I(1)$,
+the unnormalized conclusion is immediate. Otherwise
+normalize its subdivision weights $u_i$ by its rank.
+Use the same convention $v_j$ for the other observer.
+For any positive rational $\rho$ in $I$, omit pieces
+of mass fraction below $\rho/(1+l)$ with $l$ the
+number of pieces of the respective subdivision. Their
+total omitted fraction is at most $\rho$. Put on the
+retained pieces
+\[
+       D_i^a=c_a(V_i,V_i)-2c_a(V_i,B_*)+b_a.
+\]
+These numbers are at least $-o_I(1)$ uniformly for
+$1\le a\le m$. Their weighted sums satisfy
+\[
+       \sum_{\text{retained }i} u_i
+                   \sum_{a=1}^m2^{-a}D_i^a
+                       \le 2\rho+o_I(1).
+\]
+In fact the first sum of self-energies is at most
+$E_m(B_*)+o_I(1)$ by \eqref{ib:energygain}, and
+the mean cross reading is at least $E_m(B_*)-\rho-o_I(1)$
+by additivity and the whole cylinder identity. For
+uniformity in the first bound one can apply the proved
+inequality to a piece with greatest difference on the
+internal retained list. This uses no choice of all
+the promoting records.
+
+If $u_i$ has reciprocal bounded in $I$, choose $\rho$
+arbitrarily small while retaining that piece. For the
+fixed $k$, the other terms have only the indicated
+small negative error. Since $2^k/u_i$ is bounded
+in $I$, it follows that $D_i^k=o_I(1)$. On any
+three-type Gram matrix from Lemma~\ref{ib:pairs},
+this bounds the squared distance from the vector for
+$V_i$ to the reference vector, up to $o_I(1)$.
+Use the same argument for $W_j$, and then the
+Cauchy--Schwarz inequality. This gives
+$c_k(V_i,W_j)=b_k+o_I(1)$ if both fractions have
+reciprocal bounded in $I$. In the other cases use
+the bound by the product rank plus $o_J(1)$ on the
+unnormalized reading. This proves \eqref{ib:marginal}.
+\end{proof}
+
+\subsection{Scope of the conclusion}
+
+In the positive search on subspaces, one possible
+record format stores the grade, ambient matrix data,
+interval endpoints, rational rank units, a shift and
+the numerical cell matrices through the demanded
+level. It checks the ranks, degree estimates, zero
+calls, labels and incidence tests above with strict
+slack. Suppose the ground letters and old data have
+uniform numerical evaluations, and that the ordinary
+degrees on the proposal and all the required preimages
+have the height description of Lemma~\ref{ib:height}
+with supplied bounds. Then the upper zero-call tests
+can be certified by that lemma. For an interval use
+the actual lower endpoint as $L_0$ after passage to
+preimages. Subtract its degree, incorporating the
+shift, the rank term and all bounded changes of norm
+in $G$. The negative call follows by subtracting
+the top degree. Every trial constructed above has
+strict slack for these tests. All its cell matrices
+are computed by intersections and taking images of
+the original numerical matrices. Thus if arbitrary
+such matrices are allowed in a permitted ambient the
+remaining filter on proposals is the ambient condition
+itself. For example, if the old space and spectators
+have dimensions at most $t^q$ each, a product of at
+most $m$ substituted positions has dimension at most
+$t^{2mq}$, which is below $t^{q'}$ by spacing. This
+does not establish bounds on every additional test
+one might wish to attach to the trial.
+
+The hypotheses of Theorem~\ref{ib:angular} distinguish
+three matters. The first is the existence of a joint
+old grid on the original arithmetic data. The second
+is the supply of the required cylinder comparisons for
+the intervals under observation. The third is closure
+of the actual search under the specified replacements.
+The finite argument proves the angular marginal on
+this class of intervals once those conditions hold.
+In particular the proof does not convert arbitrary
+successive numerical limits to single measurements.
+For the rank problem of \cite{RC} it remains to
+verify these conditions on all the necessary marked
+objects and to keep the corresponding comparisons
+under the subsequent changes of degree. The theorem
+alone gives neither rank inequality for a general
+elliptic curve.
+\begin{thebibliography}{AXVIII}
+\bibitem[IV]{IV} \emph{Approximate decompositions and the degrees of subquotients}, working draft, 20 December 2026.
+
+\bibitem[PG]{PG} \emph{Graph inequalities for degree estimates at finite penalties}, working draft, 20 December 2026.
+
+\bibitem[RC]{RC} \emph{Two arithmetic comparisons for the rank of an elliptic curve}, working draft, 20 December 2026.
+
+\bibitem[AX]{V10} \emph{References and the calibration of sections}, Arithmetic of the Birch and Swinnerton-Dyer rank conjecture, X, working draft, 20 December 2026.
+
+\end{thebibliography}
+\end{document}

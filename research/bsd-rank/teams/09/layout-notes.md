@@ -1,0 +1,33 @@
+# Choosing the point comparison without a price table on other layouts
+
+Proof (`teams/09/layout.tex`) · Checks (`teams/09/layout_checks.py`) · Verification (`teams/09/layout-review.md`)
+
+## The sign of the scalar form
+
+The point-section route in `teams/28/direct-capstone.tex` gives an opportunity to make the quantifier order simpler than in the tangent approach. At its last selection the same amplitude $A=8+z$ is used throughout the weighted list. This is sufficient, and its reason is sound. The scalar term is $A^2 K_L$. An uncontrolled separate choice can replace a pair of cancelling terms $K_L=t,-t$ by $81t,-64t$. Taking the larger absolute coefficient outside a signed average would be incorrect.
+
+I first considered retaining only an upper bound for the worst price on each layout. Indeed in `teams/06/bandwidth.tex` the displayed bound before the last cluster in **b06:ucorrect** is independent of the target direction. By nonnegativity and the fixed positive layout probability it can be truncated on each layout to a lower finite upper bound, rounded upwards and included in the finite color used to select the limit. Then the analytic score needs no operation taking a maximum of actual limiting prices. This still needs the original slots for the whole list.
+
+The more useful observation is that the amplitude is the only scalar still tied to the slots. First set the nominal amplitude $A_*=17/2$ for the analytic calculation. A bound $64C_*\rho$ on the costs of every individual layout will suffice, since each possible occupied set has $\sum_i M_i^2\le64\rho$. Select the layout using this same upper bound. If $K_L$ is positive the construction may use the entire lower half of the level interval. If $K_L$ is negative it may use the entire upper half. An uncertain sign changes the result by less than $9/1024$ with the chosen accuracy. This eliminates a possible hidden order dependence on a true statement about an arithmetic real.
+
+One could also hope to choose a fixed numerical threshold before seeing the analytic scores. That is a much stronger request than needed. A bound on the integrated cost of shifted thresholds does not give any bound at a single prescribed point. Restricting to an interval of half length only doubles the mesh factor. Explicitly use the first two positive threshold labels at spacing $1/32$, from one shift at the fine level. The two nominal values $1/64,3/64$ and common shift $v$ with $|v|\le1/64$ give physical amplitudes in the two desired halves. At the individual mass width the entire sum is nonnegative componentwise. This is why the division by the mesh only costs 32 even when the final residual has either sign.
+
+The corrected phase direction is allowed to depend on the coefficient center. The cube and invariant projection construction still pays for every direction in a net on the selected layout. Its bound uses the common raw price at the desired threshold, so its cluster choice stays in the requested closed half. This leaves exactly the point extension on one layout. The other layouts have only been used as a finite analytic device.
+
+## Eliminating the product enumeration
+
+The cell envelope is unusually useful here. On an interval starting within cell $i$ the profile is $2\rho e^{-\rho b_i}e^{(b_i-x)/2}\le2\rho e^{-\rho x}$. Thus even on a single chosen layout the integral is between zero and two. Replacing $\operatorname{tr}G$ by $r$ in the selection causes an error at most $1/256$. There is no need for a point pairing in this calculation once the original constants and exceptional primes have been fixed.
+
+The chosen amplitude, price bound and nominal trace are all constants. The remaining score has a linear integral and two quadratic forms. Expand it into a sum of functions of at most two cells. For a candidate interval in the next cell, compute the conditional mean by summing over only the marginals on the remaining one or two cells of each term. The total number of intervals in the support of the product law can be much larger than the sum of the individual list lengths. The finite calculations in **b09:lanalytic** only require the latter lists and their pair tables. The arithmetic for each lag uses the length of an exponential integral on an intersection with translated endpoints. Taking the maximum of the two putative endpoints in the exponential formula covers equality, so there is no branch at exact equality of real numbers.
+
+In `teams/18/pointupper.tex` 1367–1375 the same conditional averaging method already appears for additive price bounds from ordinary observations. Here there are no such observations on the unselected layouts. The fact supporting this change is the choice of half interval after selection.
+
+## Further separation inside the selected layout
+
+Only the scalar part of the imposed age uses $A$. If the geometry permits profiles on disjoint intervals with different levels, choosing a separate $A_i$ on each cell changes the quadratic price to $K_0[F,F]$ with $F=\sum A_i f_i$. The elliptic contribution, the signed receiving term and the angular errors remain unchanged. The total mass and moment are still independent of the sign and direction. Thus the additional full box still needs only one width.
+
+To control the off-diagonal entries start with every $A_i=A_*$. In succession the sum of the other cells is $H$. The interaction coefficient with cell $i$ is $K_0[H+f_i,H+f_i]-K_0[H,H]-K_0[f_i,f_i]$. Its size may be arbitrarily large. Its approximate sign suffices to choose one of two available levels on either side of $A_*$. The new off-diagonal cost is nonpositive apart from the prescribed rounding allowance. The diagonal term $K_0[f_i,f_i]$ is at most $2h^2 M_i^2$ since the first nonzero prime lag exceeds $h$. Hence even the sum of the absolute diagonal errors is less than $1/64$ with room for the sign tests.
+
+This calculation by itself does not make independently chosen angular nets compatible. The paired trace identity requires a single direction on both cells. A sufficient stronger input is **b06:ufixed** with trial coset weights on the same source. Use the very same fixed net for all cells and charge the net size in $C_*$ before choosing $\rho$. All the local threshold choices then use the same arithmetic family with the cell code as argument. In particular one is never building a sequence of extensions of length equal to the number of cells. This optional reduction should be used only if the point machinery evaluates the finite union as one profile.
+
+The point argument and the motion argument (`teams/09/velocity.tex`) have different geometric inputs. No identification between them follows from numerical selection.

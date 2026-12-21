@@ -1,0 +1,1645 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite tests for the Birch and Swinnerton-Dyer rank equality}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\gr}{\mathsf G}
+\newcommand{\exc}{\mathsf U}
+\newcommand{\cov}{\mathsf W}
+\newcommand{\pt}{\mathsf P}
+\newcommand{\nz}{\mathsf V}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\title{Finite tests for the Birch and Swinnerton-Dyer\\ rank equality}
+\author{}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For elliptic curves over $\Q$ we give primitive recursive tests for the
+independence of a tuple of rational points and for a certificate of
+nonvanishing of a specified central Taylor coefficient. The latter test
+uses only counts at primes of good reduction. Arithmetic with $\Sigma_1$ induction proves that
+some coefficient passes the test at absolute threshold $1/16$,
+independently of the equation. A separate
+growth condition identifies the tests with analytic nonvanishing. The two
+rank inequalities then take the form of a universal exclusion and a
+$\Pi^0_2$ existence statement. For OpenAI's rank paper we give a finite
+moment criterion for the $4r$ directions in Chapter 10. In Chapter 15
+we give a finite bound on the
+primes in the rationality test and a single choice of widths in the
+independence argument. We derive growth from the companion
+arithmetic modularity theorem. The two rank inequalities are
+separate inputs to the final comparison.
+\end{abstract}
+
+\section{Two searches and an exclusion}
+
+Let $E$ have equation $y^2=x^3+Ax+B$ with $A,B\in\Z$ and
+$\Delta=-16(4A^3+27B^2)\ne0$. Put $D=6|\Delta|$. Completing the
+square, translating $x$, and rescaling the coordinates by a square and
+a cube gives such an equation for any elliptic curve over $\Q$.
+All quantifiers over curves below range over these pairs of integer
+coefficients. We use the normalization in which the central point is $1$.
+
+We follow the distinction between the two rank inequalities in
+\cite[Chs.~1 and 16]{R}. A violation of the first can be
+exhibited by independent points and a single nonzero coefficient.
+For the second one must obtain points from the failure of all
+tests for certain coefficients. We give each test a fixed
+arithmetic definition.
+
+\begin{theorem}\label{thm:reduction}
+There are primitive recursive predicates $\pt(E,j,w)$ and
+$\nz(E,j,t)$, a primitive recursive bound $J(E)>0$, and a
+$\Pi^0_1$ condition $\gr(E)$ with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=2.05em]
+\item $\pt(E,j,w)$ says that $w$ codes $j$ rational points independent
+modulo torsion. The empty tuple is permitted.
+\item In ordinary mathematics $\gr(E)$ holds, and $\exists t\,\nz(E,j,t)$
+says that the coefficient of $(s-1)^j$ in the Taylor expansion of
+the incomplete $L$-function $L^D(E,s)$ is nonzero. The order of
+$L^D$ at $1$ equals that of $L(E,s)$.
+\item In $\mathrm I\Sigma_1$ one has $\exists j<J(E)\,\nz(E,j,4)$
+without assuming $\gr(E)$.
+Define
+\begin{align*}
+\exc(E)&:\quad \forall j,w,t\quad
+    \neg\big(\pt(E,j+1,w)\land\nz(E,j,t)\big),\\
+\cov(E)&:\quad \exists j<J(E)\ \exists w,t\quad
+    \pt(E,j,w)\land\nz(E,j,t).
+\end{align*}
+Arithmetic with $\Sigma_1$ induction proves that if $r$ is the least
+witnessed index then $\exc(E)$ excludes independent tuples of
+length $r+1$ and $\cov(E)$ asserts the existence of one of length
+$r$. Each implication is reversible. These assertions make sense
+before proving finite generation.
+\end{enumerate}
+Consequently the arithmetic targets, uniformly over all $E$, are
+$\forall E\,\gr(E)$ and $\forall E\,\exc(E)$ in $\Pi^0_1$, and
+$\forall E\,\cov(E)$ in $\Pi^0_2$.
+\end{theorem}
+
+The growth input to (ii) is Theorem~1.1 of \cite{ML}, applied
+to the deleted sequence at every integral radius. The finite
+coefficient estimates and the proof of (iii) below are independent
+of this input. In particular a single choice of precision in
+(iii) detects \emph{some} nonzero coefficient. The precision at
+the first nonzero coefficient need not be the same. The theorem
+gives no upper bound on the heights of the points in $\cov(E)$.
+
+The point and degree calculations below specialize arguments
+of \cite{Trace} to short equations at primes at least five.
+The last section on height bounds includes a proof of the
+numerical witnessing argument used in \cite[Theorem~1.9]{VolI}.
+
+\section{A finite test for independence}\label{sec:points}
+
+Use signed integers with a single zero, reduced fractions with
+positive denominator, and finite lists recording length and
+entries. A rational point is $O$ or two fractions satisfying
+the equation. Reject malformed codes. The computational rules
+below are primitive recursions on finite data. A computation
+record lists the successive values and the records of earlier
+functions used at each step. Existence of a record follows by
+$\Sigma_1$ induction on the length, appending the next entry,
+and uniqueness by comparison of two records. Thus primitive
+recursive tests and their complements have existential
+computations with bounded checks, uniformly also at variable
+list lengths.
+
+\paragraph{The point operation.}
+We recall a finite proof of the group rule, valid over a field
+of characteristic different from two and three. Take the usual
+chord and tangent operation with reflection in the abscissa
+axis, opposite pairs summing to $O$ and $O$ the identity.
+In the ring $R=k[x,y]/(y^2-f(x))$, $f=x^3+Ax+B$, the norm
+$a^2-fb^2$ of $a+yb$ has degree
+$\max(2\deg a,3+2\deg b)$ for a nonzero pair, ignoring
+absent terms. The degrees have opposite parity. Thus $R$ is
+a domain, its only units are nonzero scalars, and every
+nonconstant norm has degree at least two.
+
+Represent $P=(u,v)$ by $I_P=(x-u,y-v)$ and $O$ by $R$.
+Two ideals are equivalent here if multiplication by nonzero
+principal factors on the two sides makes them equal.
+This relation respects products. We have
+$I_PI_{-P}=(x-u)$. All products are divisible by $x-u$,
+and subtracting $(x-u)(y-v)$ from $(x-u)(y+v)$ suffices
+when $v\ne0$. At $v=0$ use $y^2=(x-u)g(x)$ with
+$g(u)=f'(u)\ne0$ and the generator $(x-u)^2$.
+If a nonvertical line $h=y-l(x)=0$
+meets the cubic at $P,Q,T$ with multiplicities, then
+$J=I_PI_QI_T\subseteq(h)$. Indeed each ideal has generators
+$x-u_i,h$ and the product of the three first generators is
+$f-l^2$. Conjugation in $y$ gives
+$J\bar J=(h\bar h)\subseteq J(\bar h)$, hence $J=(h)$ by
+cancellation. It follows that $I_PI_Q$ is equivalent to
+$I_{P+Q}$ also in the tangent case.
+
+A finite point ideal cannot be principal. A generator would
+be a nonunit divisor of $x-u$ and so, by norm degree, a scalar
+multiple of it. But $x-u$ cannot divide $y-v$ in the free
+basis $1,y$. Equivalence to $R$ gives principality by
+cancelling a generator on the two sides. Multiplying by
+the opposite ideal now shows that equivalent point ideals
+represent equal points. Comparison with a triple product
+proves associativity. Commutativity and inverses follow
+from the rules. All ideal identities used here are
+identities on the displayed finite generators.
+
+\paragraph{Heights of abscissas.}
+For $z=X/Z\in\Q$ in lowest terms write $H(z)=\max(|X|,|Z|)$.
+Set $H(P)=H(x(P))$ and $H(O)=1$, where $O$ is the point at infinity.
+
+\begin{lemma}\label{lem:heights}
+One can compute positive integers $C_E$ and $C_{E,R}$ by primitive
+recursion such that for every $Q,R\in E(\Q)$
+\[
+ H(Q)^4\le C_E H(2Q), \qquad H(Q+R)\le C_{E,R}H(Q)^6 .
+\]
+\end{lemma}
+
+\begin{proof}
+The duplication law on the $x$-line is given by
+\begin{align*}
+ F(X,Z)&=X^4-2AX^2Z^2-8BXZ^3+A^2Z^4,\\
+ G(X,Z)&=4Z(X^3+AXZ^2+BZ^3).
+\end{align*}
+At infinity $F(1,0)=1$, and in the affine chart
+$F=(3x^2+A)^2-8xf(x)$ with $f=x^3+Ax+B$.
+The cubic and its derivative are coprime by the discriminant
+test, so $F,G$ are coprime by polynomial division.
+The map $(U,V)\mapsto UF+VG$ from pairs of homogeneous cubics to
+forms of degree seven is therefore injective and has a nonzero
+integer determinant $d$. Its adjugate gives integer identities
+\[
+ dX^7=U_1F+V_1G,\qquad dZ^7=U_2F+V_2G.
+\]
+Take $C_E$ to be the larger of the two sums of absolute coefficients
+of $U_i,V_i$. At a primitive pair $(X,Z)$ the common divisor
+$g=\gcd(F(X,Z),G(X,Z))$ divides $d$. Thus
+$|d|H(Q)^7\le C_E H(Q)^3 g H(2Q)$, as asserted. The identities
+include $Q=O$ and the points of order two.
+
+For $R=(u,v)$ put $C_0=1+|A|+|B|$ and take
+\[
+ C_{E,R}=\max\{1,H(R),H(2R),64C_0H(u)^3H(v)^2\}.
+\]
+For $R=O$ use $1$. When $Q=(x,y)$ and $x\ne u$, one has
+$H(y)^2\le C_0 H(x)^3$ by clearing the cubic denominator.
+Use $H(a+b)\le2H(a)H(b)$, $H(ab)\le H(a)H(b)$, and
+$H(1/a)=H(a)$ for $a\ne0$. These give
+\[
+ H\left(\left(\frac{y-v}{x-u}\right)^2\right)
+ \le16C_0 H(v)^2H(u)^2H(x)^5 .
+\]
+Subtracting $x+u$ gives the stated bound. The other entries in the
+maximum deal with $Q=O$ and $Q=\pm R$.
+\end{proof}
+
+\begin{proposition}\label{prop:relation}
+There is a primitive recursive integer $H_*(E,\mathbf P)$ such that
+a tuple $\mathbf P=(P_1,\ldots,P_j)$ is dependent modulo torsion if and
+only if there is a relation
+\[
+ \sum_i v_iP_i=O,\qquad 0<\max_i |v_i|\le H_*(E,\mathbf P).
+\]
+\end{proposition}
+
+\begin{proof}
+Multiplying a relation modulo torsion by the order of its value gives
+an ordinary relation. Fix signs $\sigma_i\in\{-1,1\}$. Read the base
+four digits of the absolute values of the coefficients in parallel,
+most significant first, padding with leading zeros. Each step has the
+form
+\[
+ Q'=4Q+R,\qquad R=\sum_i \sigma_i e_i P_i,\quad 0\le e_i\le3 .
+\]
+Both endpoints of a word representing a relation must be $O$. Put
+$B_0=C_E^5\max_R C_{E,-R}$, taking all signs and all digit vectors.
+By Lemma~\ref{lem:heights}, applied twice to doubling and once to
+$Q'-R$,
+\[
+ H(Q)^{16}\le B_0 H(Q')^6.
+\]
+Consequently $H(Q)>B_0$ implies $H(Q')>H(Q)$. A word returning
+to $O$ stays in the finite set $H(Q)\le B_0$.
+
+For each fixed choice of signs make two copies of this set. The
+second records that a nonzero digit has occurred. Start at $(O,0)$
+and end at $(O,1)$, with the transitions just described, omitting
+those leaving the set. The signs do not change during a path, so
+a path to the target represents a nonzero coefficient vector.
+An attainable target has a simple path from the initial state.
+There are at most
+\[
+ S=2\big(1+2(2B_0+1)B_0\big)
+\]
+states, by enumeration of reduced fractions with positive denominator
+and the at most two ordinates for a given abscissa. We may take
+$H_*=4^S$. All operations, including testing whether a rational
+number is a square and evaluating point multiples, are primitive
+recursive. An empty tuple has no accepting path.
+\end{proof}
+
+We take $\pt$ to check the point equations and the absence of such a
+bounded relation. This requires only integer arithmetic. Its interpretation
+as independence follows from the rational group law and the
+proposition. For the logical implications in arithmetic even the
+prefix property can be checked directly. Form sums in index order.
+Appending zero digits and zero coefficients leaves a sum unchanged
+since $Q+O=Q$. The maximum in $B_0$ can only increase on extending
+a tuple. Consequently a failing prefix relation is still within the
+new bound, and every prefix of an accepted tuple passes its test.
+
+\section{A certificate from the good Euler factors}
+
+For $p\nmid D$ set $a_p=p+1-\#E(\F_p)$. Define $a_1=1$,
+$a_n=0$ if $(n,D)>1$, and use multiplicativity and
+\[
+ a_{p^l}=a_p a_{p^{l-1}}-p a_{p^{l-2}}\qquad(l\ge2,\ p\nmid D).
+\]
+Here and below juxtaposition of two coefficients denotes their
+product. Each of the $p$ abscissae contributes between zero and two
+points, so $|a_p|\le p$. Induction gives $|a_n|\le n^2$, since
+$1/p+1/p^3\le1$. Define, in ordinary mathematics,
+\[
+ L^D(E,s)=\sum_{n\ge1}a_n n^{-s},\qquad
+ b_k=\frac{(-1)^k}{k!}\sum_{n\ge1}\frac{a_n(\log n)^k}{n^4}.
+\]
+The series converges absolutely for $\Re s>3$ and $b_k$ is its
+$k$th Taylor coefficient at $4$. We use $0^0=1$.
+
+\begin{lemma}\label{lem:approx}
+There are primitive recursive rationals $b_{k,b}$ with
+$|b_{k,b}-b_k|\le 2^{-b}$ for every $k,b\ge0$ and $b_{0,b}\ge1/4$.
+\end{lemma}
+
+\begin{proof}
+Take $U=2^{2(k+b+3)}$. Stop at $n=U$ and replace $\log n$ by
+\[
+ 2\sum_{i=0}^{h-1}\frac{z^{2i+1}}{2i+1},\qquad
+ z=\frac{n-1}{n+1},\qquad h=U(b+2U+10).
+\]
+This defines $b_{k,b}$. We give first a rational Cauchy estimate,
+uniform also in $k$. Use the notation $e_s,L_h$ of
+Lemma~\ref{lem:major}. Its polynomial proof of
+$e_s(L_h(z_n))\le n$ uses no curve estimate. In particular
+$e_s(L_h(z_n)/2)^2\le e_{2s}(L_h(z_n))\le n$ by binomial
+expansion. For a later precision $b'\ge b$ write $U',h'$
+for the corresponding bounds. On $n\le U$ the change of
+the logarithm sum is at most
+\[
+          2z^{2h+1}/(1-z^2)\le2U\,2^{-2(b+2U+10)}
+\]
+because $z^U\le1/2$ by the binomial theorem and
+$(1-z^2)^{-1}\le U$. For $k>0$ the change in the divided
+power is at most $n$ times that bound, by factoring the
+difference of powers and using the estimate for
+$e_{k-1}(L_{h'}(z_n))$. For $k=0$ it is zero. Since
+$|a_n|\le n^2$, the total error from this part is at most
+$2U^2\,2^{-2(b+2U+10)}<2^{-b-2}$.
+
+For $v=\sqrt U=2^{k+b+3}$ group the additional terms
+through $U'$ into the blocks $i^2<n\le(i+1)^2$.
+On such a block the absolute summand is at most
+$2^k/i^3$ by the squared bound for the half argument.
+The additional sum is at most
+\[
+  2^k\sum_{i=v}^{\sqrt{U'}-1}(2i+1)/i^3
+     \le 2^k\,3/(v-1)\le 2^{k+2}/v=2^{-b-1}.
+\]
+Here $i^{-2}\le1/(i-1)-1/i$. Hence
+$|b_{k,b'}-b_{k,b}|\le2^{-b}$ by finite rational
+arithmetic in $\mathrm I\Sigma_1$. At $k=0$ the term at
+one equals one and the absolute remainder is at most
+$1/4+1/2$ by the same telescoping from three.
+
+One can also retain the sharper bound $2^{-b-2}$ on
+the absolute tail alone, through \emph{any} cutoff $Q\ge U$.
+By the half-argument estimate the summand with any logarithm
+precision is bounded by $2^k n^{-3/2}$. For $n>1$,
+\[
+ n^{-3/2}\le
+ \frac{2}{(\sqrt n+\sqrt{n-1})\sqrt n\sqrt{n-1}}
+     =2\big((n-1)^{-1/2}-n^{-1/2}\big).
+\]
+Thus the absolute tail is at most
+$2^{k+1}/\sqrt U=2^{-b-2}$. These finite inequalities use
+only square roots of positive integers, whose order checks
+are given in Section~4.
+
+For the ordinary interpretation, the logarithm sums converge
+to $\log n$ by integrating the geometric series for
+$2/(1-z^2)$ from zero. The same block bound applies to
+all finite tails with arbitrary log precision. First fixing
+a finite initial segment and then increasing it identifies
+the limit with $b_k$, proving the asserted error.
+\end{proof}
+
+For integers $r\ge4$ set
+\[
+ M_r=2^{4(r+4)^2}D^{3r-5}.
+\]
+Our arithmetic growth condition is
+\begin{equation}\label{eq:growth}
+ \gr(E):\quad
+ \forall r\ge4\ \forall k,b\ge0\quad
+ |b_{k,b}|\le M_r r^{-k}+2^{-b}.
+\end{equation}
+In particular all quantities compared in \eqref{eq:growth} are rational.
+
+\begin{proposition}\label{prop:growth}
+In Peano arithmetic the uniform estimate of
+\cite[Theorem~1.1]{ML} implies $\gr(E)$. In ordinary mathematics,
+\eqref{eq:growth} and Lemma~\ref{lem:approx} suffice for entire
+continuation of the incomplete series and hence for meromorphic
+continuation of the full series, regular at $1$.
+\end{proposition}
+
+\begin{proof}
+Apply the weighted estimate of \cite[Theorem~1.1]{ML}
+to the given integral short equation, with
+\[
+         N'=2^{18}3^5\prod_{p\mid D,\ p\ge5}p^2.
+\]
+The removed primes are exactly the prime divisors of $D$.
+The remaining coefficients use the same point counts and
+recurrence. For every $r\ge4$ and $k\ge0$ the estimate gives
+\[
+               \sum_{\nu=0}^{k}|b_\nu|r^\nu\le M_r .
+\]
+Its coefficient names use precisely the $U,h$ and rational
+logarithm sums of Lemma~\ref{lem:approx}. Retain the last
+nonnegative term, divide by $r^k$ and add the error
+$2^{-b}$. This proves \eqref{eq:growth}. Equivalently a
+strict violation by a rational $b_{k,b}$ would persist
+with positive margin at every sufficiently accurate
+evaluation of the weighted estimate. We use only the
+theorem giving that estimate, before the subsequent
+corollary of ML applying Proposition~\ref{prop:four}.
+In particular the argument for the estimate does not
+use a nonvanishing test from this paper.
+
+For the ordinary interpretation, passing to the limit in
+$b$ in \eqref{eq:growth} gives
+$|b_k|\le M_r r^{-k}$ for every $r$. Thus $\sum b_k(s-4)^k$
+converges everywhere and agrees near $4$ with the original series.
+For the full series recall its local normalization at the
+omitted primes. At each prime choose an integral equation
+of minimal local discriminant valuation, taking the least
+attainable valuation among the nonnegative integers. The
+given integral equation ensures that the set is nonempty.
+At a smooth reduction the reciprocal local polynomial is
+$1-(p+1-\#E_{\mathrm{red}}(\F_p))p^{-s}+p^{1-2s}$. At a
+singular reduction it is $1-\epsilon_p p^{-s}$, with
+$\epsilon_p=1,-1,0$ for split multiplicative, nonsplit
+multiplicative and additive reduction respectively.
+These are the defining factors. At $1$ their values are
+$\#E_{\mathrm{red}}(\F_p)/p$ in the smooth case, at least
+$1/p$ because of the point at infinity, and at least
+$1-1/p$ in the singular case. Only these lower bounds
+are needed, independently of the choice of minimal models.
+Dividing by the finitely many reciprocal local polynomials
+gives the full meromorphic continuation and preserves the
+order at the center.
+\end{proof}
+
+For the central coefficient test only the case $r=8$ of
+\eqref{eq:growth} will be used. Write $M=M_8=2^{576}D^{19}$ and
+let $\ell$ be its binary length, so $2^{\ell-1}\le M<2^\ell$.
+For each $t\ge0$ set
+\begin{equation}\label{eq:parameters}
+ K=\ell+t+4,\qquad b=t+3K+3,\qquad
+ f_t(s)=\sum_{k=0}^{K-1} b_{k,b}(s-4)^k .
+\end{equation}
+Define
+\begin{align*}
+ d_{j,t}&=[(s-1)^j]f_t(s)
+       =\sum_{k=j}^{K-1}\binom{k}{j}(-3)^{k-j} b_{k,b},\\
+ \nz(E,j,t)&:\quad |d_{j,t}|>2^{-t}.
+\end{align*}
+An empty sum is zero. The same $K$ and $b$ work simultaneously
+for every $j$.
+
+\begin{lemma}\label{lem:cert}
+Under \eqref{eq:growth}, $d_{j,t}$ is within $2^{-t}$ of the $j$th
+Taylor coefficient at $1$ of $L^D$. Thus a certificate exists exactly
+when the coefficient is nonzero.
+\end{lemma}
+
+\begin{proof}
+Since $\binom{k}{j}3^{k-j}\le4^k$, the contribution of
+indices $k\ge K$ is at most $2M2^{-K}<2^{-t-3}$. The use of
+$b_{k,b}$ costs at most $4^K2^{-b}\le2^{-t-3}$. Thus the
+total error is strictly less than $2^{-t}/4$. These are
+first finite bounds with an arbitrary later upper index.
+For arithmetic names take a finite prefix of the translated
+sum and evaluate its original coefficients at a common
+precision, paying the sum of the errors with the indicated
+binomial weights. The same geometric bound on every
+remaining finite tail makes this a Cauchy name, uniformly
+in $j$. A common additional error can be made arbitrarily
+small by increasing the prefix and the precision. In
+ordinary mathematics absolute convergence gives the Taylor
+coefficient by termwise translation.
+
+A passing test leaves the positive gap $|d_{j,t}|-2^{-t}$.
+Conversely, if all tests fail, the coefficient has absolute
+value at most $2^{1-t}$ for every $t$, hence is zero.
+This argument uses only radius eight.
+\end{proof}
+
+\section{A finite bound on the first witnessed index}
+
+For this question we can work with the finite approximants directly.
+The growth condition needed for their analytic meaning plays no role
+in the following existence argument. Write
+$\lambda(x)=\lfloor\log_2 x\rfloor+1$ for positive integers $x$.
+
+\begin{lemma}\label{lem:major}
+Write $z_n=(n-1)/(n+1)$, $L_h(z)=2\sum_{i<h}z^{2i+1}/(2i+1)$
+and $e_s(X)=\sum_{i=0}^s X^i/i!$. For $h\ge1$ and $s\ge0$,
+\[
+  e_s(L_h(z_n))\le n,\qquad
+  e_s(2L_h(z_n))\le n^2 .
+\]
+If $U\ge1$ and the traces through $U$ satisfy $a_p^2\le4p$ at good primes, then
+\begin{equation}\label{eq:summajor}
+ \sum_{2\le n\le U}\frac{|a_n|}{n^4}\,e_s(2L_h(z_n))
+ <\frac{24}{25}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The coefficients $p_i$ of $P=e_s(L_h(X))$ are nonnegative.
+The identity $(1-X^2)P'=2(1-X^{2h})e_{s-1}(L_h(X))$ with
+$e_{-1}=0$ shows that $2P-(1-X^2)P'$ has nonnegative coefficients.
+Thus $p_0=1$, $p_1\le2$ and
+$(i+1)p_{i+1}\le2p_i+(i-1)p_{i-1}$ for $i\ge1$.
+Induction gives $p_i\le2$ for $i\ge1$, proving the first bound
+by the geometric sum. The second follows from
+$e_s(2L)\le e_s(L)^2$ for $L\ge0$ by multiplication.
+
+Let $\tau(n)$ count the positive divisors. For $u_i=a_{p^i}$ with
+$p\nmid D$, induction from $i=1$ gives
+\[
+ (2u_i-a_pu_{i-1})^2+(4p-a_p^2)u_{i-1}^2=4p^i .
+\]
+Thus $|u_i|\le p^{i/2}+\sqrt p\,|u_{i-1}|$ and
+$|a_n|\le\tau(n)\sqrt n$. All of these inequalities can equivalently
+be checked by squaring nonnegative quantities.
+
+For $n$ prime to $6$ take
+\[
+ (r_1,r_5,r_7,r_{11},r_{13})=(100,45,38,31,28)/100,\qquad
+ r_n=r_{n-6}/(1+3/n)\quad(n>13).
+\]
+We have $nr_n^2\ge1$ by $(n-6)(n+3)^2\le n^3$.
+On the two progressions starting at $11,13$ the sum telescopes,
+since $3r_n/n=r_{n-6}-r_n$ for $n>13$. Hence
+\[
+ \sum_{\substack{1\le n\le U\\(n,6)=1}}\frac{r_n}{n}
+ \le1+\frac{r_5}{5}+\frac{r_7}{7}
+ +\left(\frac1{11}+\frac13\right)r_{11}
+ +\left(\frac1{13}+\frac13\right)r_{13}<\frac75 .
+\]
+For $n=ab$ coprime to $6$ one has $1/\sqrt n\le r_ar_b$.
+Consequently the sum in \eqref{eq:summajor} is bounded by the
+square of the last sum minus one, using $a_n=0$ when $(n,6)>1$.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+Let $t_*$ be the first integer at least $\lambda(\ell)+6$ for which
+$K=\ell+t_*+4=3m+1$ for an integer $m$. Arithmetic with
+$\Sigma_1$ induction proves
+\[
+ \exists j\le m\quad \nz(E,j,t_*).
+\]
+In particular $m<J=3(\ell+5)$.
+\end{lemma}
+\begin{proof}
+Use $t=t_*$, $b=t+3K+3$. Multiply both expansions of $f_t(4+Z)$
+by $(1+Z/3)^{-m-1}$. Extract the coefficient of $Z^{2m}$,
+multiplied by $(-3)^{2m}/\binom{3m}{2m}$. This gives
+\begin{equation}\label{eq:dual}
+ \sum_{i=0}^{2m}(-3)^i b_{i,b}
+   \frac{\binom{3m-i}{2m-i}}{\binom{3m}{2m}}
+ =
+ \sum_{j=0}^{m}3^j d_{j,t}
+   \frac{\binom{3m-j}{2m}}{\binom{3m}{2m}} .
+\end{equation}
+Indeed, for $j>m$ the factor
+$(Z+3)^j(1+Z/3)^{-m-1}$ is a polynomial of degree below $2m$.
+For the other terms the identity follows from Pascal's rule
+in the quotient by $Z^{2m+1}$. This is a finite calculation.
+
+The absolute weights on the left start at one and have consecutive
+ratios $3(2m-i)/(3m-i)\le2$. On the right the analogous ratios
+are $3(m-j)/(3m-j)\le1$. The $n=1$ contribution on the left
+is exactly one. All other terms together have absolute value
+less than $24/25$ by Lemma~\ref{lem:major}, taking the largest
+$U$ and $h$ used in the finite sums and $s=2m$. Passing to these
+maxima only increases the nonnegative majorant.
+Failure of all the indicated tests would bound the right side by
+$(m+1)2^{-t}<1/64$, since $\ell\ge577$ and $m+1\le\ell$.
+This contradicts the lower bound $1/25$.
+
+For the remaining curve input we prove the trace bound below,
+using only primes $p\nmid D$. The other steps are recursions
+on bounded lists of integers and rationals, using their codes
+as parameters in bounded induction.
+\end{proof}
+
+\paragraph{Degree proof of the trace bound.}
+Work over $\F_p$ with $p\nmid D$. Take $P=(x,y)$ over the
+fraction field of $\F_p[x,y]/(y^2-f(x))$ and
+$\Pi=(x^p,y^p)$. For signed integers $m,n$ form
+$U_{m,n}=[m]P-[n]\Pi$. Its abscissa belongs to
+$\F_p(x)\cup\{\infty\}$, since conjugating $y$ negates
+both initial points. Write $d(U)$ for the degree of the
+relatively prime homogeneous pair on the $x$-line representing
+that abscissa, with degree zero for constants, including
+infinity.
+
+For input abscissas $r,s$ the two output abscissas for
+addition and subtraction are the projective roots of
+\[
+ (r-s)^2 T^2-2\big((rs+A)(r+s)+2B\big)TS
+       +\big((rs-A)^2-4B(r+s)\big)S^2 .
+\]
+For $r\ne s$ finite this follows by adding and multiplying
+$(u\pm v)^2/(r-s)^2-r-s$ with $u^2=f(r),v^2=f(s)$.
+For $r=s$ finite the last two coefficients are
+$-4f(r)$ and $f'(r)^2-8rf(r)$. They give infinity and
+the tangent abscissa, or two infinities when $f(r)=0$.
+Homogenizing separately to degree two in each input gives
+the other abscissa twice when an input is infinite. Thus
+the three coefficients never vanish together, in any
+extension of the field.
+
+Substitute two relatively prime pairs representing $U,V$
+from the above family. The three coefficients are jointly
+relatively prime. A common irreducible factor in the affine
+chart would give a common zero in a root field, and the
+point at infinity is checked separately. Similarly the
+product of the linear forms of the two reduced output
+pairs has relatively prime coefficients, since neither
+form vanishes identically at any input. The two triples
+are proportional over the rational function field.
+Coprimality, including at infinity, forces their homogeneous
+degrees to agree, giving
+\[
+               d(U+V)+d(U-V)=2d(U)+2d(V).
+\]
+
+The abscissa at $\Pi-P$ is
+\[
+   \frac{f(x)(f(x)^{(p-1)/2}+1)^2}{(x^p-x)^2}-x^p-x .
+\]
+The numerator of the fraction is $x^{3p}$ plus terms of
+degree at most $2p$, by expanding $f^p+2f^{(p+1)/2}+f$.
+Division gives polynomial part $x^p+2x+\text{constant}$
+before subtraction, hence a simple pole at infinity.
+The roots $u$ of $x^p-x$ are precisely the elements of
+$\F_p$, each simple. At a nonzero square value of $f(u)$
+the pole has order two, at zero it has order one by
+smoothness, and at a nonsquare there is no pole. Indeed the
+nonzero squares are the $(p-1)/2$ roots of $t^{(p-1)/2}=1$.
+Multiplication by a unit permutes the nonzero elements and
+gives $t^{p-1}=1$, so the nonsquares give $-1$.
+The total pole count is exactly $\#E(\F_p)$ and equals
+the degree of the reduced pair.
+
+We have $d(P)=1$ and $d(\Pi)=p$. Using $P,\Pi$ in turn
+as the second argument of the parallelogram identity gives
+second differences $2,2p$ respectively for $d(U_{m,n})$.
+On the axes the degrees are $m^2,pn^2$ by evenness and
+the same recurrence. Subtracting these two terms leaves a
+separately affine function vanishing on the axes. Its value
+at $(1,1)$ is $-a_p$. Hence
+\[
+ d(U_{m,n})=m^2-a_pmn+pn^2,\qquad
+         0\le d(U_{a_p,2})=4p-a_p^2.
+\]
+Only the rectangle $-p\le m\le p$, $0\le n\le2$ is needed
+since $|a_p|\le p$. Form the points by repeated addition.
+A root field is obtained by testing the finitely many monic
+divisors of bounded degree for an irreducible factor and
+reducing modulo that factor. Arithmetic in the original
+quadratic function field uses pairs of rational functions.
+All lists are computed by primitive recursion and the
+recurrence and pole counts can be checked in $\mathrm I\Sigma_1$
+by bounded induction on the lists.
+
+
+\subsection*{A precision independent of the equation}
+
+In fact one can keep the precision fixed. The point is to
+average identities of the form \eqref{eq:dual}. The average
+evaluates at $7/4$, in the half-plane of absolute convergence
+given by the trace bound. A truncation of the average uses only
+a short initial segment of coefficients at $1$.
+
+\begin{proposition}\label{prop:four}
+Put $N=\ell+7$. Uniformly in $A$ and $B$, arithmetic with
+$\Sigma_1$ induction proves
+\[
+      \exists j\le \lfloor5N/16\rfloor\quad \nz(E,j,4).
+\]
+The assertion requires no instance of $\gr(E)$.
+\end{proposition}
+
+\begin{proof}
+Throughout take $t=4$, so $K=N+1$. We have $D\ge96$ and
+$N\ge709$. All sums and products in the argument are finite.
+Fractional powers of positive numbers stand for their positive
+real roots. We give the arithmetic details for these estimates
+at the end.
+
+For $0\le m\le N$ there is an identity
+\begin{equation}\label{eq:manydual}
+ \sum_{i=0}^{N-m}(-3)^i\binom{N-i}m b_{i,b}
+ =\sum_{j=0}^m3^j\binom{N-j}{m-j}d_{j,4}.
+\end{equation}
+Indeed the two sides are the coefficients of $X^m$ in
+$(1+X)^N f_4(4-3/(1+X))$. This follows on expanding first
+at $4$ and then at $1$.
+
+Write $q=1/4$ and $a=3(1-q)=9/4$. Multiply by
+$q^m(1-q)^{N-m}$ and sum over $m$. The full sums are
+\[
+         S=\sum_{i=0}^N(-a)^i b_{i,b}
+          =\sum_{j=0}^N(3q)^j d_{j,4}.
+\]
+On retaining only $m\le 5N/16$, the coefficients on the right
+remain nonnegative and at most $(3q)^j$ and vanish for $j>5N/16$.
+On the left the fraction of each weight removed is at most
+\[
+ \sum_{m>5N/16}\binom{N-i}{m} q^m(1-q)^{N-i-m}
+ \le (13/12)^N(4/3)^{-5N/16}<1/800 .
+\]
+Here the sum ends at $N-i$. Multiply each summand by
+$(4/3)^{m-5N/16}$ and apply the binomial formula. The last
+inequality follows by taking sixteenth powers and using $N\ge704$.
+
+We next show
+\begin{equation}\label{eq:eulerfour}
+             \sum_{i=0}^N a^i |b_{i,b}|<4,\qquad
+             S>257/1000.
+\end{equation}
+For any finite cutoff one has
+\[
+ \sum_{(n,6)=1} n^{-5/4}<1.994,\qquad
+ \sum_n n^{-9/8}\le9 .
+\]
+For the first sum keep $1,5,7$ and use on the two progressions
+starting at $11,13$ the inequality
+\[
+ n^{-5/4}\le\tfrac23\big((n-3)^{-1/4}-(n+3)^{-1/4}\big).
+\]
+Indeed for $x=3/n$, $u=(1+x)^{1/4}$, $v=(1-x)^{1/4}$
+the difference $v^{-1}-u^{-1}$ is
+$2x/(uv(u+v)(u^2+v^2))\ge x/2$, since $uv\le1$,
+$u^2+v^2\le2$ and $u+v\le2$ by squaring.
+The resulting upper bound is less than
+$1+.134+.088+\frac23(.595+.563)$ by fourth powers.
+For the second sum telescope
+$n^{-9/8}\le8((n-1)^{-1/8}-n^{-1/8})$ for $n>1$.
+In fact, for $w=(1-1/n)^{1/8}$ one has
+$1/n=(1-w)\sum_{i=0}^7 w^i\le 8(1/w-1)$.
+By the divisor bound in Lemma~\ref{lem:major}, therefore,
+\[
+     \sum_n |a_n| n^{-7/4}<4,\qquad
+     \sum_n |a_n| n^{-13/8}\le81 .
+\]
+
+For $c=9/4$ or $19/8$ we have
+$e_s(cL_h(z_n))\le n^c$ for every $s$. Raise the left
+side to the denominator $d$ of $c$. It is bounded by
+$e_{ds}(dcL_h(z_n))$, hence by $e_{ds}(L_h(z_n))^{dc}$
+by coefficient comparison. Apply Lemma~\ref{lem:major}.
+Taking the maximal truncation parameters as before proves
+the first estimate in \eqref{eq:eulerfour}.
+
+Take $V=2^{256}$ and set
+\[
+ F=\sum_{n=1}^V a_n n^{-7/4},\qquad
+ P=\prod_{\substack{p\le V\\p\nmid D}}
+                (1-a_p p^{-7/4}+p^{-5/2}).
+\]
+Then $0<P<(1.970)^2$. In fact each factor lies between
+$(1-p^{-5/4})^2$ and $(1+p^{-5/4})^2$. Expand the product
+of the upper square roots. Its indices are squarefree and
+coprime to $6$. Omitting $25,49$ alone improves $1.994$ by
+more than $1/56+1/130$.
+In $PF$ the coefficients at $2,\ldots,V$ vanish by the Euler
+recurrence. In absolute value the coefficient at $n$ in
+$P$, before multiplying by $n^{-7/4}$,
+is bounded by $\tau(n)\sqrt n$. Thus at exponent $13/8$ each
+of the two factors has absolute sum at most $81$, giving
+\[
+            |PF-1|\le 81^2 V^{-1/8}<2^{-19}.
+\]
+
+It remains to compare $F$ with $S$. The terms in $S$ at
+$n>V$ have total absolute value at most $81 V^{-1/8}$.
+At $n\le V$ all $N+1$ approximants include $n$.
+Take $h$ to be the smallest log truncation parameter among
+them. Replacing $n^{9/4}$ by the resulting weighted sum of
+powers of the various log approximants loses at most
+\[
+ n^{9/4}-e_N(aL_h(z_n))
+ \le 2^{-64}+(18/19)^{N+1}n^{19/8}.
+\]
+Indeed, the loss from $e_{2h}$ down to $e_N$ is bounded by
+the second term by increasing $a$ to $19/8$ in the tail.
+For the first loss, $e_{2h}(aL_h(X))^4$ agrees through degree
+$2h$ with $((1+X)/(1-X))^9$. Both have constant term one
+and solve $(1-X^2)Y'=18Y$ modulo $X^{2h}$. The latter
+series has nonnegative coefficients. At $z_n$ its tail
+above degree $2h$ is at most
+\[
+ \left(\frac{z_n}{(1+z_n)/2}\right)^{2h}(2n+1)^9
+ = (1-1/n)^{2h}(2n+1)^9 <2^{-64},
+\]
+by $h\ge V^2$ and $(1-1/n)^n\le1/2$.
+This tail estimate uses only the geometric sum, since the
+series is the ninth power of $1+2X/(1-X)$.
+Taking fourth roots costs no more since both roots are at
+least one.
+Consequently
+\[
+ |F-S|\le 81 V^{-1/8}+4\cdot 2^{-64}
+                   +81(18/19)^{N+1}<2^{-18}.
+\]
+This proves \eqref{eq:eulerfour}. The restricted left sum is
+therefore greater than $257/1000-4/800>1/4$. Failure of all the
+stated tests would bound the restricted right sum in absolute
+value by $\frac1{16}\sum_{j=0}^N(3/4)^j<1/4$.
+
+Here are details on the arithmetic interpretation. The only
+root operations are on positive rationals and have bounded
+degree. For a finite list of them one may successively adjoin
+positive square roots, representing each new expression as
+$u+v\sqrt c$ over the previous stage. If $u,v$ have opposite
+sign, decide the sign by comparing $u^2$ and $cv^2$. This
+procedure works also when $c$ is already a square. To see
+this, let $M$ consist of the pairs with both entries
+nonnegative and at least one positive. It is closed under
+addition and multiplication, as $c>0$. For a pair of
+opposite signs multiply by $|u|+|v|\sqrt c$ in $M$.
+The result is the scalar $u|u|+cv|v|$. Thus the sign
+test gives a multiplier in $M$ taking the pair to $M$,
+to $-M$, or to zero, according to the three outcomes.
+No two outcomes can occur, by multiplying the two
+multipliers together. The pairs killed by such a multiplier
+form an ideal, using a product of multipliers for addition.
+Clearing multipliers proves invariance of the sign under
+addition of a zero pair, and positivity of sums and products
+of positive pairs. This gives an ordered domain modulo
+zero pairs. For division keep a numerator and a positive
+denominator, using cross multiplication for comparison.
+
+These rules apply to finite expression lists. To justify
+them uniformly at variable depth, record the comparisons
+needed in each assertion of equality or order, together
+with the preceding multiplier checks. One verification at
+a given adjunction calls only a fixed finite list of ring
+and order rules for coefficients one level lower, after
+clearing denominators. For instance closure of $M$ uses
+the signs of $uu'+cvv'$ and $uv'+vu'$. Expand the verifications
+to the rational level by bounded-depth recursion, including
+the subcalculations for the new coefficient expressions.
+This is primitive recursive. One can process a whole
+level at once, iterating the finite list expansion once per
+adjunction. Bounded induction up the resulting recorded
+trees proves the required instances of the order rules.
+There is no induction on a predicate asserting the existence
+of an ordered field tower or convergence of a series.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+The first two claims follow from Proposition~\ref{prop:relation},
+Proposition~\ref{prop:growth}, and Lemma~\ref{lem:cert}.
+In $\mathrm I\Sigma_1$, Proposition~\ref{prop:four} and the least number
+principle for $\Sigma_1$ formulas give a least $r<J$ for which
+$\exists t\,\nz(E,r,t)$. Explicitly, if no witnessed index
+were least, one could append a smaller witnessed index at
+each step to a list starting with the witness just obtained.
+Existence of such lists of each length is a $\Sigma_1$
+induction, contradicted by a strictly decreasing list of
+$J+1$ indices below $J$.
+Write $A(m)$ for $\exists w\,\pt(E,m,w)$. By restriction of tuples
+$A(m)$ implies $A(i)$ for $i\le m$. Thus $\exc(E)$ is equivalent
+to $\neg A(r+1)$, and $\cov(E)$ is equivalent to $A(r)$.
+In particular, when both hold, every successful pair of witnesses in
+$\cov(E)$ gives the same index $r$.
+
+Equivalently, the second inequality asserts
+\[
+ \forall m\quad A(m)\ \lor\ \exists j<m\,\exists t\,\nz(E,j,t).
+\]
+Take $m=r$ for one implication. For the other use $A(r)$ if
+$m\le r$, and the test at $r$ otherwise. This argument does not
+presuppose a decision procedure for equality of computable reals.
+The complexity counts use primitive recursive predicates. In the pure
+language of arithmetic one can add finite computation records to the
+universal quantifiers for failures and to the existential quantifiers
+for successes, since $\mathrm I\Sigma_1$ proves totality of the checks.
+\end{proof}
+
+\section{A finite moment test for the number of directions}\label{sec:moments}
+
+In \cite[Lemma 10.35]{R} the number of real directions is obtained
+from a sharp second moment inequality. The proof uses extensions of
+a word to separate the dependence of a diagonal entry on the
+other labels. If the aim is to find \emph{some} set of rows of full
+rank, one can average over sublists of a single larger matrix. We
+give the quantitative form. We work with finite probability spaces. All weights and matrix
+entries may be rational.
+
+Fix $r\ge1$ integral and $d=4r$. For real symmetric $2\times2$
+matrices put
+\[
+ [g,T]=g_{11}T_{11}+g_{22}T_{22}+(2/r)g_{12}T_{12},
+ \qquad \mathcal B(g)=g_{11}g_{22}-g_{12}^2/r .
+\]
+Take independent labels $(g_i,T_i)$, $1\le i\le n$. In the order
+$11,22,12$, write $\vec g_i,\vec T_i$ for their coordinate columns.
+Assume the row identities of \cite[eq.~(10.41)]{R}
+\begin{equation}\label{eq:row}
+ \mathbb E g_i=\mathbb E T_i=0,\quad
+ \mathbb E\det T_i=0,\quad
+ \mathbb E\big[\vec g_i\vec T_i^{\,\mathsf T}\big]
+              =\operatorname{diag}(r,r,r/2).
+\end{equation}
+Let $H$ be a random positive semidefinite $n\times n$ matrix on
+the same space. There is no independence assumption on $H$.
+Write $h_i=H_{ii}$, $Y_{ij}=[g_i,T_j]$ and suppose
+\begin{equation}\label{eq:B}
+ B\ge r,\qquad \|h_i\|_2,\ \|Y_{ij}\|_2\le B,\qquad
+ |\mathbb E[(\det T_i)\mathcal B(g_i)]|\le B^2 .
+\end{equation}
+Here $\|\cdot\|_2$ denotes the probability $L^2$ norm.
+For an $m$-subset $J$ put $G=H_{J,J}$, $g=\sum_{i\in J}g_i$,
+$T=\sum_{i\in J}T_i$ and $v=\epsilon^{\mathsf T}G\epsilon$ for a
+sign vector $\epsilon\in\{-1,1\}^J$.
+
+\begin{theorem}\label{thm:moment}
+Let $m\ge512B^2$, $k\ge(256B^2)^2$ and $n\ge1+k(m-1)$
+be integers. Suppose that, averaged uniformly over $J$ and the
+signs independently of the other data,
+\begin{equation}\label{eq:comparison}
+ \mathbb E_{J,\epsilon}\mathbb E
+ \big[v^2-v[g,T]+\det(T)\mathcal B(g)\big]\le m^2/128.
+\end{equation}
+There is a fixed $d$-subset $I$ of the $n$ rows for which
+\[
+ \mathbb P\left\{\det H_{I,I}>16^{-d}\right\}
+      \ \ge\ \frac{1}{(16r+10)\binom{m}{d}} .
+\]
+No upper bound on the rank of $H$ is necessary.
+\end{theorem}
+
+\begin{proof}
+Write $A=G/m$, $\tau=\operatorname{tr} A$, $X_J=[g,T]/m$,
+$x=2r+1$ and $D_0=r^2+r/2$. A bar over an expectation includes
+the uniform choice of $J$. The orthogonality of the sign products
+$\epsilon_i\epsilon_j$, $i<j$, gives
+\[
+ \mathbb E_\epsilon v=\operatorname{tr}G,\qquad
+ \mathbb E_\epsilon v^2=(\operatorname{tr}G)^2+
+           2\|G\|_{\mathrm F}^2-2\sum_{i\in J}h_i^2 .
+\]
+Consequently \eqref{eq:comparison} yields
+\begin{equation}\label{eq:finite-moment}
+ \overline{\mathbb E}[\tau^2+2\|A\|_{\mathrm F}^2]
+ \le \overline{\mathbb E}[\tau X_J]
+  - m^{-2}\overline{\mathbb E}[\det(T)\mathcal B(g)]
+  +2B^2/m+1/128.
+\end{equation}
+For the determinant term, a singleton row in the expansion has
+zero mean, and terms using two entries of $T$ in one row and
+both entries of $g$ in another sum to zero by $\mathbb E\det T_i=0$.
+The mixed pairings contribute $r^2+2(r/2)^2/r=D_0$ per ordered
+pair of distinct rows by \eqref{eq:row}. The $m$ single-row terms
+are bounded by \eqref{eq:B}. Hence
+\[
+ m^{-2}\mathbb E[\det(T)\mathcal B(g)]
+ \ge D_0-(D_0+B^2)/m\ge D_0-3B^2/m .
+\]
+
+For the other term, fix $i\in J$. The conditional mean of $X_J$
+given the $i$th label is $X_i=x+(Y_{ii}-x)/m$. Indeed the
+diagonal terms have mean $x$ and the off-diagonal terms vanish
+after averaging over the other labels. Moreover
+$\|X_J-X_i\|_2\le2B$. To see this, center each $Y_{jj}$.
+Distinct centered diagonal terms are orthogonal, as are diagonal
+and off-diagonal terms. Two off-diagonal terms can have nonzero
+inner product only for the same unordered pair. Thus
+\[
+ \mathbb E|X_J-x|^2
+ \le m^{-2}\big(mB^2+2m(m-1)B^2\big)\le2B^2 .
+\]
+Taking a conditional mean can only decrease the squared error here,
+as follows by expanding the square of $X_J-x$ about $X_i$.
+
+Select $k$ sets $J_s$ containing $i$, disjoint away from $i$, by a
+uniform permutation of the remaining $n-1$ rows. For fixed sets the
+residuals $X_{J_s}-X_i$ are conditionally independent and centered
+given the common label. Their average has norm at most $2B/\sqrt k$.
+The same $h_i$ is used for every set. Cauchy--Schwarz and averaging
+over the permutation therefore give
+\[
+ \left|\mathbb E_{J\ni i}\mathbb E[h_i(X_J-X_i)]\right|
+ \le 2B^2/\sqrt k .
+\]
+Here every individual $J_s$ is uniform among the $m$-sets containing
+$i$. Also $|\mathbb E[h_i(X_i-x)]|\le B^2/m$. Averaging first over
+$i$ and then over $J$ containing it is equivalent to choosing $J$
+and then $i\in J$ uniformly. It follows that
+\[
+ \big|\overline{\mathbb E}[\tau X_J]-x\overline{\mathbb E}\tau\big|
+ \le B^2/m+2B^2/\sqrt k .
+\]
+Substituting in \eqref{eq:finite-moment} gives
+\[
+ F=\tau^2+2\|A\|_{\mathrm F}^2-(2r+1)\tau+D_0,\qquad
+ \overline{\mathbb E}F
+ \le 6B^2/m+2B^2/\sqrt k+1/128<1/32 .
+\]
+
+Always $F\ge-r/2-1/4$ by completing the square in $\tau$.
+It follows that $\mathbb P_{J,H}\{F<1/16\}\ge1/(16r+10)$,
+since otherwise the expectation would exceed $1/32$.
+
+On this event a rational pivot argument suffices. Start with the
+empty principal submatrix, with determinant one. Given $l<d$
+selected indices $I$ with $A_{I,I}$ invertible, let $P$ be the
+orthogonal projector onto the span of the selected columns of $A$.
+It has rank $l$, and is given by $U(U^{\mathsf T}U)^{-1}U^{\mathsf T}$
+for $U=A_{:,I}$. With no columns use $P=0$. Expanding the square gives
+\[
+ F=(\tau-r)^2+2\|A-P/4\|_{\mathrm F}^2+
+             r/2-l/8-\operatorname{tr}((1-P)A).
+\]
+Hence $\operatorname{tr}((1-P)A)>1/16$. Put
+$S=A-U A_{I,I}^{-1}U^{\mathsf T}$, with $S=A$ at the initial
+step. This Schur complement, padded with zeros in the selected
+rows and columns, is positive semidefinite by completing the square.
+Since $(1-P)U=0$ and $\operatorname{tr}(PS)=\operatorname{tr}(PSP)\ge0$,
+we have
+\[
+ \operatorname{tr}S\ge\operatorname{tr}((1-P)S)
+      =\operatorname{tr}((1-P)A)>1/16 .
+\]
+Some unselected $j$ has $S_{jj}>1/(16m)$. The determinant on
+adjoining $j$ is multiplied by $S_{jj}$ for $A$, hence by more
+than $1/16$ for $G$. After $d$ steps we obtain the desired minor.
+Fix a set $J$ with success probability at least the average, then
+apply the union bound to its $\binom md$ subsets.
+\end{proof}
+
+\begin{corollary}\label{cor:robust}
+Suppose the row labels are independent and centered. Allow errors
+at most $\eta=1/(2^{14}B^2)$ in $\mathbb E\det T_i$ and in each
+entry of the cross moment in \eqref{eq:row}. Assume in addition
+$|\mathbb E\mathcal B(g_i)|\le B^2$. Then the conclusion of
+Theorem~\ref{thm:moment} holds with all other hypotheses unchanged.
+\end{corollary}
+
+\begin{proof}
+Write $x_i=\mathbb E Y_{ii}$. Then $|x_i-x|\le4\eta$. For each
+$J$ subtract its own mean $m^{-1}\sum_{j\in J}x_j$ in the variance
+bound. Its conditional mean given row $i$ is this same number
+plus $(Y_{ii}-x_i)/m$. The argument with disjoint sets is unchanged
+for the centered residuals. Replacing the means by $x$ in the final
+estimate of $\overline{\mathbb E}[\tau X_J]$ costs at most $4B\eta$.
+
+In the determinant expansion the pairing of both $T$ entries in one
+row and both $g$ entries in another now costs at most $B^2\eta$ per
+ordered pair. There are four monomials and two mixed pairings per
+monomial, each with absolute coefficient at most one. Each product
+of two cross moments changes by at most $2r\eta+\eta^2\le3B\eta$.
+Thus the additional error in the mean of $F$ is at most
+$4B\eta+B^2\eta+24B\eta\le29B^2\eta<1/256$.
+The preceding bound before this error was at most $7/256$,
+so $\overline{\mathbb E}F<1/32$ as required.
+\end{proof}
+
+With rational data the proof uses finite sums and rational linear
+algebra, including the selection of rows.
+The hypothesis
+\eqref{eq:comparison} is a relaxation of \cite[eq.~(10.81)]{R}
+for the indicated signs. The conclusion is about the real
+directions at this stage. One still needs the common matrix and
+the label estimates, and must realize these directions compatibly
+with the actions and subsequent translations of Chapters 11--13.
+
+\section{How many primes are needed to force rationality?}
+
+In \cite[Lemma 15.10]{R} each of two algebraic coordinates has at
+least $0.98d$ degree-one places over every sufficiently large prime,
+where $d$ is its degree. The following estimate gives a finite
+version of the concluding count. It depends on the coordinate and
+on the excluded primes. It permits the auxiliary geometric width
+to be chosen separately for each prime.
+
+\begin{theorem}\label{thm:roots}
+Let $g\in\Z[T]$ be monic and irreducible of degree $d\ge2$.
+Let $M_0$ be a positive multiple of $|\disc(g)|$. Define
+\begin{align*}
+ L&=1+\max_{i<d}|[T^i]g|, &
+ C&=d!\,(dL^{d-1})^d,\\
+ A_g&=3^d C^{d^2+1}, &
+ X_g&=M_0\,2^{8 A_g M_0^2}.
+\end{align*}
+There is a prime $q\le X_g$ with $q\nmid M_0$ for which $g$
+has at most one root in $\F_q$.
+\end{theorem}
+
+\begin{proof}
+Write $\rho(n)$ for the number of roots modulo $n$. We first show
+\begin{equation}\label{eq:count}
+ \sum_{1\le n\le X}\rho(n)\le A_g X \qquad(X\in\Z_{\ge1}).
+\end{equation}
+Use the power basis of $R=\Z[T]/(g)$. Each pair $(n,r)$, with
+$r$ a root modulo $n$, gives an ideal $I$ of index $n$ by the kernel
+of evaluation $T\mapsto r\bmod n$. Distinct pairs give distinct
+ideals, since the index gives $n$ and $T-r\in I$ determines $r$
+modulo $n$.
+
+The box $[0,\lfloor n^{1/d}\rfloor]^d$ contains more than $n$
+integer vectors. Taking a difference gives a nonzero $u\in I$
+of maximum coordinate at most $n^{1/d}$ in absolute value.
+Multiplication by $T$ has maximum absolute row sum at most $L$.
+Thus the entries in the multiplication matrix of $u$ have absolute
+value at most $d L^{d-1} n^{1/d}$. Its determinant is nonzero by
+irreducibility and has absolute value at most $Cn$. Hence
+$uR\subseteq I$ and $j=[I:uR]\le C$.
+
+For each fixed $u$ and $j$, multiplication by $j$ sends $I$ into
+$uR$. The group $I/uR$ of order $j$ is a subgroup of
+$(j^{-1}uR)/uR$, which has $j^d$ elements by the basis given by
+multiplication by $u$. As an additive group the evaluation kernel $I$
+is generated by $n,T-r,\ldots,T^{d-1}-r^{d-1}$. The images of
+these $d$ generators in the quotient determine $I$ and give at most
+$j^{d^2}$ possibilities. There are at most
+$(2\lfloor X^{1/d}\rfloor+1)^d\le3^d X$ choices of $u$.
+Summing the bound over $j\le C$ proves \eqref{eq:count}.
+This argument works in the order $R$ itself.
+
+Now take $X=X_g$. Suppose that for every prime $q\le X$ outside
+$M_0$ there are at least two roots. Fix two, distinguished as first
+and second. They are simple and each lifts uniquely to every power
+of $q$, by solving a linear congruence for one further digit.
+For $1\le Y\le X$, let $U(Y)$ count ordered pairs
+of positive integers $a,b$ such that $ab\le Y$ and $(ab,M_0)=1$.
+Write $V(Y)$ for the count with $(a,b)=1$ also imposed.
+A pair counted by $V(Y)$ specifies a root modulo $n=ab$. Take
+the first root at the primes dividing $a$, the second at the
+primes dividing $b$, and lift to the relevant powers. The Chinese
+remainder theorem gives the root, and the pair consisting of $n$
+and the root determines $a,b$. This includes $a=b=1$. Hence
+$V(Y)\le A_gY$ by \eqref{eq:count}. Grouping pairs by their common
+divisor gives
+\[
+ U(X)=\sum_{\substack{h^2\le X\\(h,M_0)=1}} V(X/h^2)
+ \le 2 A_g X .
+\]
+
+On the other hand it suffices for a lower bound to count $a,b$
+both congruent to $1$ modulo $M_0$. For $Y\ge1$ there are at least
+$Y/(2M_0)$ such positive integers up to $Y$, by taking $1$ for
+$Y<2$ and using $(Y-1)/M_0$ otherwise. Taking
+$a=1+(i-1)M_0\le iM_0$ therefore gives
+\[
+ U(X)\ge\frac{X}{2M_0^2}\sum_{i=1}^{X/M_0}\frac1i
+ \ge\frac{X}{2M_0^2}\big(1+4A_gM_0^2\big)>2A_gX .
+\]
+The second inequality groups the terms after the first in intervals
+$(2^{j-1},2^j]$, each contributing at least $1/2$. This contradiction
+proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:rat}
+Let $\alpha$ be algebraic of degree $d$. After scaling by the leading
+coefficient of its primitive minimal polynomial, let $g$ be the monic
+minimal polynomial of the resulting algebraic integer. Include the
+scaling factor, $|\disc(g)|$ and all exceptional primes in $M_0$ as
+divisors. If the number of roots of $g$ in $\F_q$ is at least
+$0.98d$ for each $q\le X_g$ outside $M_0$, then $\alpha\in\Q$.
+\end{corollary}
+
+\begin{proof}
+If $d>1$, the integer root count is at least two, contradicting
+Theorem~\ref{thm:roots}.
+\end{proof}
+
+For the translation from degree-one places write $\alpha_0$
+for the scaled coordinate, $R=\Z[\alpha_0]$, and $\mathcal O$
+for the algebraic integers of $\Q(\alpha_0)$. For $u\in\mathcal O$
+the traces $\operatorname{Tr}(u\alpha_0^i)$ are integers.
+Indeed the monic integral equations for $u,\alpha_0$ give a
+finitely generated full lattice spanned by products of their
+powers, stable under multiplication by each. In a lattice
+basis the multiplication matrices are integral. Such a basis
+is obtained by projecting onto each rational coordinate in
+turn, using a gcd after clearing denominators. The matrix
+of the trace equations in the power basis has determinant
+$\disc(g)$, by the square of the Vandermonde determinant
+on the conjugates. The adjugate thus gives
+$\disc(g)\mathcal O\subseteq R$. For $q\nmid\disc(g)$ the
+inclusion induces an isomorphism on reduction modulo $q$,
+by multiplying first by an integer inverse to $\disc(g)$
+modulo $q$ and then by $\disc(g)$. Hence
+$\mathcal O/q\mathcal O\simeq\F_q[T]/(g)$.
+Its residue maps onto $\F_q$ correspond exactly to the
+roots. The same test applies to both coordinates of a
+\emph{fixed} point as in \cite[Lemmas 15.9--15.10]{R}.
+The integer $M_0$ may contain all primes below any given
+threshold. The proof gives no such threshold for the
+geometric comparison.
+
+\section{One choice of widths for the final independence argument}
+
+The conclusion of \cite[Theorem 15.1]{R} uses a slope inequality
+for a putative integral relation. In that proof a common parameter
+first tends to infinity, and then the relation is multiplied by ever
+larger integers. We record exactly which inequalities suffice at
+a single scale. This also allows a fixed loss in the estimate.
+
+\begin{proposition}\label{prop:width}
+Let $P_1,\ldots,P_a\in E(\Q)$, $a>0$, and write
+$H_*=H_*(E,\mathbf P)$ as in Proposition~\ref{prop:relation}.
+Let $R_i>0$, $C\ge0$, $d_i\ge0$, and $T_i\ge1$ be rational data.
+Let $G$ be a symmetric matrix satisfying
+\[
+ G\succeq 200a\,\operatorname{diag}(R_i).
+\]
+Put $\beta=10^{-40}$ and take
+\begin{align*}
+ k&=1+\left\lceil C/\min_i R_i\right\rceil,\qquad
+ V_* = k^2 H_*^2 \sum_i R_i,\\
+ L&=\left\lceil\max\left\{1,\ 8 V_*\Big(1+\sum_i d_i\Big),\
+       \max_i R_i(T_i+5d_i+1)\right\}\right\rceil,\qquad
+ N_i=\left\lceil L/R_i\right\rceil.
+\end{align*}
+For each nonzero integral relation $v$ with $\max_i|v_i|\le H_*$
+put $w=kv$, $V=\sum_i R_i w_i^2$ and $h=\lfloor L/(4V)\rfloor$.
+Suppose for each such relation there are widths
+$N_i<m_i\le2N_i$ and a real number $b$ satisfying
+\begin{equation}\label{eq:slope}
+ -\sum_i R_i(\beta m_i+0.01)
+ \ \le\ b\ \le\
+ -\frac{h\,w^{\mathsf T}G w}{1+h\sum_i w_i^2/m_i}+Ch+aL .
+\end{equation}
+Then the points are independent modulo torsion.
+\end{proposition}
+
+\begin{proof}
+Suppose otherwise and choose a relation by
+Proposition~\ref{prop:relation}. One has $C\le V\le V_*$ and
+$L/(4V)\ge2(1+\sum d_i)$, so
+\[
+ h\ge L/(8V),\qquad h>\sum_i d_i,\qquad
+ h\sum_i w_i^2/m_i\le h V/L\le 1/4.
+\]
+In particular $N_i\ge T_i$, $m_i>5d_i$, and the quadratic form
+$\sum_i m_i z_i^2-3h(\sum_i w_i z_i)^2$ dominates
+$\frac14\sum_i m_i z_i^2$ by Cauchy--Schwarz. Since
+$L\ge R_i$ and $m_i\le4L/R_i$, the left side of
+\eqref{eq:slope} is at least $-aL$. The right side is at most
+\[
+ -(160a-1)hV+aL\le -(160a-1)L/8+aL<-aL,
+\]
+a contradiction.
+\end{proof}
+
+For comparison with the source, the lower bound in
+\eqref{eq:slope} adds the estimates of \cite[Lemma 15.6]{R}.
+For vectors $\mu_i$ with Gram matrix $G$, put $u=\sum w_i^2/m_i$
+and $T=\sum w_i\mu_i$. The minimum of
+\[
+ \sum_i m_i\|Z_i-\mu_i\|^2+h\left\|\sum_i w_i Z_i\right\|^2
+\]
+is $h\|T\|^2/(1+hu)$. Indeed, at fixed $Y=\sum w_i(Z_i-\mu_i)$
+the first term has minimum $\|Y\|^2/u$, attained by
+$Z_i-\mu_i=w_iY/(m_i u)$. Complete the square in $Y$.
+The upper bound in \eqref{eq:slope} is the estimate supplied
+by the integral map in \cite[eq.~(15.14)]{R} with an extra
+allowance $aL$ for error. The uniformity of $C$ in $w$ matters.
+The integer choices use only the rational data displayed above.
+For an application with real rates one still needs to justify
+appropriate enclosures for those data and the slope inequalities.
+The construction of the map, the simultaneous slope formula and the
+choice of $T_i$ remain inputs.
+
+\section{Point heights and the first nonzero coefficient}\label{sec:witness}
+
+We isolate a consequence of a uniform proof with
+$\Sigma_1$ induction. The regulator estimates in this section
+are assertions of ordinary mathematics. We give the elementary
+lattice and proof-theoretic details needed for the implication.
+
+Write $r$ for the algebraic rank and $d_j=[(s-1)^j]L^D(E,s)$.
+Our quadratic form is the abscissa height
+\[
+           q(P)=\lim_{i\to\infty}4^{-i}\log H(2^iP).
+\]
+For a basis of the group modulo torsion let $\mathcal R$
+be the determinant of its symmetric pairing, obtained by
+polarization with $q(P)$ on the diagonal. A change of integral
+basis has determinant $\pm1$, so this is independent of the
+basis. We will deduce existence of such a basis under the
+hypotheses used below. In the point normalization with
+canonical height $\tfrac12 q$ the corresponding determinant
+would be $2^{-r}\mathcal R$.
+Put $\mathcal R=1$ for $r=0$. We use $M=M_8$ and $J=3(\ell+5)$.
+
+\begin{proposition}\label{prop:pr}
+Suppose that $\gr$ and $\exc$ hold on a family of curves.
+The following two assertions are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item There are primitive recursive bounds, in the equation, on
+the heights of the points and on $t$ in some successful pair of
+certificates in $\cov(E)$ for each curve in the family.
+\item There is a positive integer valued primitive recursive function
+$K(E)$ such that
+\begin{equation}\label{eq:weak}
+             \mathcal R \le K(E)|d_r|.
+\end{equation}
+\end{enumerate}
+In particular, a uniform $I\Sigma_1$ proof of $\forall E\,\cov(E)$
+would imply (ii) on all curves, given $\gr$ and $\exc$ in the
+standard model.
+\end{proposition}
+
+\begin{proof}
+By $\exc$, Proposition~\ref{prop:relation} and
+Lemma~\ref{lem:order} there is a maximum independent length
+$r<J$. Indeed a witnessed coefficient at $j$ excludes length
+$j+1$ and all longer lengths. We first justify the use of a
+lattice of this rank.
+Enlarge $C_E$ from Lemma~\ref{lem:heights} to dominate also
+the sums of absolute coefficients of $F,G$ in the duplication
+formula, obtaining $C$. Iterating
+$C^{-1}H(P)^4\le H(2P)\le C H(P)^4$ gives
+\[
+       |q(P)-\log H(P)|\le (\log C)/3.
+\]
+The limit exists since the successive errors are bounded
+by $(\log C)4^{-i-1}$. For the quadratic identity use the
+three coefficients of the biquadratic in the degree proof
+of Section~4. On two primitive
+abscissa pairs the maximum absolute coefficient is at most
+$C' H(P)^2 H(Q)^2$ for a constant of the equation. The
+primitive output linear forms have primitive product,
+since modulo any prime both factors are nonzero forms.
+For two real linear forms the product of the maximum
+coefficient norms is at most twice the maximum coefficient
+norm of their product. To see this, normalize each norm to
+one. If the two unit coefficients are at the same end the
+claim is immediate. If they are at opposite ends and both
+end coefficients of the product have absolute value below
+$1/2$, the middle one has absolute value at least $3/4$.
+The input triple is an integer multiple of the primitive
+product by proportionality. We obtain
+\[
+ H(P+Q)H(P-Q)\le 2C' H(P)^2H(Q)^2.
+\]
+Applying this also to $P+Q,P-Q$ and using the duplication
+lower bounds gives the reverse estimate up to a constant.
+Take logarithms at $2^iP,2^iQ$ and divide by $4^i$.
+The resulting parallelogram identity and evenness give a
+biadditive pairing
+$\mathcal B_E(P,Q)=(q(P+Q)-q(P-Q))/4$ with diagonal $q(P)$.
+Indeed the second difference in $P$ vanishes by subtracting
+two parallelogram identities. Interchanging the two inputs
+of this second difference and using oddness yields additivity.
+In particular torsion has height zero.
+
+Take independent $P_1,\ldots,P_r$ modulo torsion. By maximality
+every point modulo torsion has unique rational coordinates
+in this tuple, obtained by dividing a relation by the nonzero
+coefficient of the additional point. This embeds the quotient
+as a subgroup of $\Q^r$ containing $\Z^r$. The height is
+the quadratic form of the matrix $(\mathcal B_E(P_i,P_j))$ on these
+coordinates by clearing denominators. Every bounded coordinate
+box therefore represents only finitely many points by the
+abscissa bound and the count of Section~\ref{sec:points}.
+The unit cube gives finitely many cosets modulo $\Z^r$.
+Hence a common multiple of the denominators embeds the
+group in $\Z^r$. It is free of rank $r$, by projecting on
+the first coordinate and lifting its least positive generator
+when nonzero, then repeating on the kernel. The torsion
+subgroup is finite by the same abscissa bound.
+
+The form is positive semidefinite over the reals by rational
+approximation. A real null direction would give infinitely
+many distinct integral vectors of bounded height by rounding
+positive multiples of a unit vector along that direction.
+The null vector pairs to zero with every vector by positivity,
+so only the bounded rounding error contributes. This is
+impossible by finiteness at bounded height. Thus the pairing
+is positive definite on the real span.
+
+Suppose the bounds in (i) are $B\ge1$ and $T\ge0$. Since the
+witnessed index must equal $r$, the determinant of the pairing on
+the tuple is a positive square multiple of $\mathcal R$.
+Hadamard's inequality gives $\mathcal R\le(B+C)^J$. The two error
+bounds in Lemma~\ref{lem:cert} give $|d_r-d_{r,t}|\le 2^{-t}/4$.
+Hence $|d_r|>2^{-T-1}$ and $K(E)=2^{T+1}(B+C)^J$ will do.
+
+Conversely suppose (ii). Define
+\[
+ U=1+2(6C+1)(3C),\qquad
+ N=K(E)\,J^J U^{2J},\qquad L=2MN.
+\]
+If $q(P)\le1$ then $H(P)\le3C$, so there are at most $U$ such
+points. Thus there are at most $U$ torsion points.
+If $P$ is nontorsion, $q(P)>U^{-2}$, since otherwise
+$O,P,\ldots,UP$ would give $U+1$ points with $q\le1$.
+
+For $r>0$, choose successively shortest lattice vectors outside
+the span of those already chosen, with lengths
+$\lambda_1\le\cdots\le\lambda_r$ for the norm $\sqrt q$.
+Use orthonormal coordinates adapted to this flag.
+The open box centered at zero of side lengths $\lambda_i/\sqrt r$
+injects into the quotient by the lattice. Indeed, for a nonzero
+difference in the lattice let $j$ be the last nonzero coordinate.
+The norm would be less than $\sqrt{j/r}\,\lambda_j$, contradicting
+the choice of the $j$th vector. Cutting the box by translates of
+a fundamental parallelotope and translating the pieces back therefore
+gives
+\[
+ U^{-2r}\le\prod_{i=1}^r\lambda_i^2
+       \le r^r\mathcal R .
+\]
+In particular $\mathcal R\ge1/(J^JU^{2J})$, also for $r=0$.
+We have $|d_r|\le 2M$ by the geometric series in
+Lemma~\ref{lem:cert}. Thus $|d_r|\ge1/N$ and, for $r>0$,
+\[
+ \lambda_r^2 \le J^J U^{2J}\mathcal R \le L .
+\]
+Lifts of the chosen lattice vectors have height at most $C\,4^L$.
+The certificate at index $r$ succeeds for $t=2+\lambda(N)$, where
+$\lambda(N)$ is the binary length of $N$. This proves (i) with
+explicit bounds.
+
+Finally take as the primitive recursive relation $R(x,y)$
+the test of the matched certificate $y$ for the equation
+coded by $x$, returning a dummy witness on an invalid
+equation. The witnessing argument below gives a primitive
+recursive $F$ with $R(x,F(x))$ from the stated proof of
+existence. Read the heights and precision off its output.
+This proves the final assertion.
+\end{proof}
+
+\paragraph{Witnessing for the last implication.}
+We include the sequent argument for the form of Parsons's
+theorem used here. For background see \cite{AF}. Suppose
+$R(x,y)$ is primitive recursive and $\mathrm I\Sigma_1$
+proves $\forall x\,\exists y\,R(x,y)$. Work with classical
+two-sided sequents and primitive recursive function symbols.
+It suffices to derive $\Rightarrow\exists y\,R(x,y)$ for
+a free variable $x$. Use quantifier-free initial arithmetic
+sequents, the primitive recursive defining equations,
+identity, structural and logical rules, cut and the induction
+rule
+\[
+   \frac{\Gamma,A(i)\Rightarrow\Lambda,A(i+1)}
+        {\Gamma,A(0)\Rightarrow\Lambda,A(t)}
+\]
+with $i$ fresh below and $A$ an existential block on a
+quantifier-free matrix, allowing the empty block. This rule
+proves the induction axioms by keeping the step hypothesis
+in the left context. The elementary successor and order
+axioms are available in quantifier-free form using
+predecessor and truncated subtraction. Each bounded
+quantifier can be expressed by a bounded scan over the
+matrix test. Quantifier-free induction on the scan shows
+that a reported hit passes and that any given passing
+index below the scanned length forces a hit. Universals
+use the complementary test. Induction on the original
+formula thus proves equivalence to the quantifier-free
+translation of every bounded matrix. This gives the
+stated form for $\Sigma_1$ induction. For bounded lists
+of existential witnesses inside such a formula the same
+translation uses one code for the list, by existential
+induction appending successive witnesses. The original
+proof can therefore be translated into this calculus.
+Equality can be handled by quantifier-free equality and
+congruence axioms, deriving substitution by induction
+on formulas. Take $\neg,\lor,\exists$ as logical primitives,
+with two separate premises for left disjunction and one
+premise with both disjuncts for right disjunction.
+
+Here is the reduction of the cuts used in this argument.
+Call an existential block of the indicated form admissible.
+This class is closed under subformulas and term substitution.
+Initial identities may be taken atomic, by expanding identity
+along the logical rules. A cut on an inadmissible formula
+can be replaced by cuts of smaller logical complexity, in
+addition to copies of cuts already in its premises. For
+precision, mark the cut occurrences in the two premises,
+on the right of the first sequent and on the left of the
+second. Prove the same reduction with any positive number
+of such marked copies, deleting them all and joining the
+remaining contexts. Use induction on the sum of the premise
+heights. Where a premise ends with an inference that does
+not introduce a marked formula, pass the operation to the
+premises of that inference and reapply it, contracting
+duplicate side contexts. Above a contraction mark both
+ancestors. Above weakening, if no marked copy remains,
+retain the premise with no marks and weaken to the desired
+contexts. The same convention applies on any branch with
+no remaining marks. Rename eigenvariables to be fresh
+for the added contexts. This includes passing through the
+induction rule, whose principal formulas are admissible.
+No marked principal formula occurs at an initial sequent.
+
+When both inferences introduce a marked formula, remove
+any marked side copies in their immediate premises using
+the height induction against the entire opposite derivation.
+Keep the exposed subformulas. In this way the remaining
+contexts are subsets of the desired combined contexts
+up to repetition. For negation cut on its argument in
+the reverse order. For disjunction cut successively on
+the two arguments against the two left premises. For
+an existential substitute the right witness term for the
+fresh left eigenvariable, after renaming bound variables,
+and cut on the instance. These new cuts have smaller
+complexity. Weakening and contraction restore exactly
+the desired contexts. Eliminating an uppermost cut of
+greatest inadmissible complexity first, then descending
+in complexity, removes all inadmissible cuts. At the
+greatest complexity none of its copies are present in
+the two premises, so the count strictly decreases.
+Reading from the end sequent upwards now leaves only
+admissible formulas. This is a transformation of one
+finite proof in the metatheory.
+
+For each remaining sequent supply a witness tuple for every
+left formula and return one tuple for each right formula,
+empty for quantifier-free formulas. Require that when all
+left matrices hold, some returned matrix holds. These
+functions are primitive recursive by induction on the
+proof. Initial and identity sequents are immediate.
+Left contraction copies an input and right contraction
+selects a passing tuple if possible. Weakening and exchange
+insert dummies or permute tuples. In propositional rules
+the principal formula is quantifier-free. The truth
+tables verify the implication by choosing a passing
+side result from the premise lists when needed.
+Right existential introduction prepends the indicated term.
+Left introduction takes the leading input as the fresh
+variable and uses the rest as witnesses. At a cut first
+test the side outputs of the first derivation. If none
+passes, its cut tuple can be supplied to the second.
+At induction start with the input for $A(0)$ and iterate
+the premise at $i=0,\ldots,t-1$, retaining either a passing
+side tuple or the next witness for $A(i+1)$. A saved side
+tuple need never be changed. This is primitive recursion
+with a flag, and its correctness is induction on the
+finite iteration. The final sequent returns the required
+primitive recursive witness.
+
+\begin{corollary}\label{cor:refined}
+With $A_0=1+|A|+|B|$, the refined leading coefficient formula
+over $\Q$, with the period, height and finiteness assumptions
+specified below, implies \eqref{eq:weak} with
+$K(E)=8DA_0 U^2$.
+\end{corollary}
+
+\begin{proof}
+Assume the order of the full series at one is $r$, the
+Tate--Shafarevich group is finite and the first nonzero
+coefficient in our height convention equals
+\[
+ \frac{\Omega_E\mathcal R\,\#\operatorname{Sha}(E/\Q)\prod_p c_p}
+      {\#E(\Q)_{\mathrm{tors}}^2}.
+\]
+Here $c_p$ are positive integers equal to one outside a finite
+set, and $\Omega_E$ is the integral of the absolute minimal
+differential over all real components. The product of the
+reciprocal factors deleted in $L^D$ is at least $1/D$ at
+$s=1$, since each factor has value at least $1/p$.
+
+For the period comparison take the global minimal integral
+equation in this formula, with coordinates $x_0,y_0$.
+Write the admissible change to the given model as
+$x=u^2x_0+r_0$, $y=u^3y_0+u^2s_0 x_0+t_0$.
+Completing the square and removing the quadratic term of the
+cubic on each side leaves just scaling by $u^2,u^3$.
+Thus the discriminants differ by $u^{12}$ and
+$\dd x/(2y)$ is $u^{-1}$ times the minimal differential,
+as follows also by differentiating the change and using the
+completed ordinate. The minimal discriminant divides the
+discriminant of the given integral equation, by minimality
+at every prime, so $|u|\ge1$. On $A_0\le x\le2A_0$ one has
+$x^3-|A|x-|B|\ge x(x^2-A_0+1)>0$ and
+$x^3+|A|x+|B|\le 10A_0^3\le16A_0^4$.
+Integrating on the positive branch gives
+$\Omega_E\ge1/(8A_0)$. Now use the torsion bound $U$
+and the positivity of the integer factors.
+\end{proof}
+
+These bounds give a sufficient numerical target much weaker than
+an exact coefficient formula. Even establishing them in ordinary
+mathematics would leave the problem of proving the arithmetic
+certificate assertions in $I\Sigma_1$. A primitive recursive bound
+alone gives no proof that the bounded test always succeeds in that
+theory.
+
+\section{The separate arithmetic inputs}\label{sec:scope}
+
+The arithmetic assertions use only the specified numerical
+tests and the definition of the input equation. It is useful
+to distinguish three steps in an application.
+
+\paragraph{Growth and the central expansion.}
+The weighted bound in Theorem~1.1 of \cite{ML} is proved
+before its final application to the finite tests of
+this paper. Proposition~\ref{prop:growth} uses that bound
+alone. At radius eight it controls the translation to the
+center. All radii give the entire incomplete series.
+The prime deletion and the local factors at the omitted
+primes affect the normalization of a leading coefficient
+but leave the central order unchanged.
+
+\paragraph{Exclusion and matching.}
+A counterexample to $\exc$ supplies an equation, an
+independent tuple, an index and a rational separation
+from zero. A counterexample to $\cov$ gives a least witnessed
+index $r$ and the assertion that no coded $r$-tuple passes
+the independence test. The least index exists by the
+finite proof of Proposition~\ref{prop:four} independently
+of the proof of growth. The two comparisons require separate
+geometric input. In particular a common matrix for the
+tests of Theorem~\ref{thm:moment} must be fixed before
+conditioning on any successful rows. Theorem~\ref{thm:roots}
+requires the same algebraic coordinate before the primes
+are selected. Proposition~\ref{prop:width} requires the
+slope assumptions at its chosen widths.
+
+In a nonstandard model, simultaneous tests over a finite
+range need a common internal table. For example, below a
+nonstandard $N$, assign one precisely to the standard
+indices. No coded binary string of length $N$ in the model
+has these entries. Otherwise its first zero would be
+nonstandard with a nonstandard predecessor carrying a one.
+Nor could an unspecified relative error tending to zero
+distinguish $r$ from $r-1$ along an unbounded sequence of
+ranks. The positive minor and the bounded relation test
+record exact finite conclusions when their hypotheses are
+supplied.
+
+\paragraph{Order and leading term.}
+When the two rank comparisons hold together with growth,
+the least witnessed coefficient is the first nonzero
+coefficient and its index is the maximum independent
+length. This conclusion uses no assumption about a
+leading-term formula or the order of a Tate--Shafarevich
+group. Corollary~\ref{cor:refined} is a conditional estimate
+for the stronger leading-term question.
+
+\begin{thebibliography}{9}
+
+\bibitem{AF} J.~Avigad and S.~Feferman,
+\href{https://math.stanford.edu/~feferman/papers/dialectica.pdf}{\emph{G\"odel's functional (Dialectica) interpretation}},
+in \emph{Handbook of Proof Theory}, 1998, 337--405.
+
+\bibitem{ML} \emph{A finite lifting argument for elliptic curves
+over the rationals}, companion paper, Theorem~1.1.
+\bibitem{Trace} \emph{A finite construction of primes of trace zero
+for elliptic curves over the rationals}, companion paper.
+\bibitem{VolI} \emph{Central coefficients and Frobenius sums},
+Arithmetic of the Birch and Swinnerton-Dyer rank conjecture, I.
+\bibitem{R} OpenAI,
+\href{https://github.com/openai/math/blob/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over $\Q$}},
+preprint, 19 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+# W in a model of PA
+
+The shortest route is b29l:exit (`teams/29/w-library.tex`) through b11f:input (`teams/11/placement.tex`) and b25:wcombined (`teams/25/wtransport.tex`). The proof is a deduction from the cited mathematical drafts. The following table distinguishes the work at each interface from independent verification of the underlying results. R refers to the pinned rank manuscript.
+
+| Required statement | Source | Current arithmetic argument |
+|---|---|---|
+| Least witnessed r | R 8.1, 9.1 | PA. rank-arithmetic.tex §§1–4, b01:seed and b27r:index. At zero take the empty tuple. |
+| Analytic input for arbitrary E | R 8.1 (44300), 9.1 (47924) | b29l:mod (`teams/29/w-library.tex`) uses bm:full and b05:sycompletion in b10:abridge and b10:ablocks (`teams/10/analytic.tex`). The lower shear supplies growth. The prime windows require the full transformation. |
+| Numerical library | I §§5–8, R 8.1 | b29l:records, tape, change, matrices, source (`teams/29/w-library.tex`) check the actual generators for b10:jordinary, b11d:source, b25:onecharged and b27n:full. Keep factorial tape and ordinary graph indices separate. The charged box comparisons use b11c:assembly. |
+| Phase and original placements (i)–(ii) | R 9.1, 9.5, 9.11, 10.6–10.7 | b27n:external, b11f:hull, b20a:carrier, b20a:batches, b20b:joint, b07:f-chart, b11e:receive, b24:hactual, b29p:old. Retain the first selected source before the phase is measured. |
+| Old measurements (iii) | R 10.4, 10.13, 10.23, 10.32–10.34 | b24:pexit, b24:sgauss, b24:sactual, b24:scommit, b24:slabels and b23:mplacements include the common injections, original path data and regular visible comparisons in b29p:edges (`teams/29/w-prices.tex`). |
+| Clear labels, signed slopes (iv) | R 12.2–12.5, 54308–54944 | b29s:term, blank, prefix, window (`teams/29/w-spectators.tex`) and b11f:old, order, one, selected (`teams/11/placement.tex`). Make the second selection at each outer i, before the inner j. b29m:main (`teams/29/w-metric.tex`) is an alternative metric proof. |
+| Original codes and scalar operations (iv)–(v) | R 11.1, 12.1, 54945–55381 | b29l:units, sections (`teams/29/w-library.tex`) check common preimages, compact translates, both separated maps of (11.23), strict split powers and a common clearing level. Use b12:xrow and b12:xstrict on unrestricted factors and b23:cdomain near neutral boundaries. |
+| Original windows and both prices | R 53511–54288, 55382–56214, 56709–57290 | b11e:fixed, b11e:links, b23:cdivision and b23:ctranslated give b23:csigns. Transfer by b24:jexit, b23:commonlines, b23:innerexit and b23:cmixexit. Use b11f:axis or b29m:mixed (`teams/29/w-metric.tex`). |
+| Coupled actions, return and comparisons (vi)–(viii) | R 13.2–13.3, 57551–61055 | b11f:bracket, b27a:active, conserve, node, bracket (`teams/27/activation.tex`), b25:receiver, b25:wfirst, b25:wcomparison and b25:wcombined. Keep both crossing orders, passive factors and one receiver. |
+| Rational points and independence | R 15.1, 61229–61609 | b27x:normalize, b27x:joint, b25:wone and b25:wexit. Fix primes, widths, relation menus and tolerances before measuring. b09:conserve transfers the finite witnesses. |
+
+**What remains to check.** This synthesis identifies no extra geometric premise at the entrance to b25:wcombined once the cited results hold. Independent review of those results is still required. In particular check the hypotheses of b11d:source, the common ranked and tilted arithmetic limits, and the actual retention of the mixed diagrams through the two choices. b25:fromcurve (`teams/25/wavebridge.tex`) is a parallel synthesis sharing several input proofs. `teams/29/w-library-review.md` gives line references, arithmetic scope and integration details. No formal certification is asserted.

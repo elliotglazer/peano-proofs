@@ -1,0 +1,21 @@
+# A simultaneous frame on the arithmetic wall systems
+
+The positive result in `gaussian.tex` treats Theorem 7.10 and Lemma 7.11 of I in the equal-parameter case used by Proposition 7.16. Its PA quantifiers allow any number of columns in the model. This is conditional on the specified arithmetic rank tables. No reduction to $\mathrm I\Sigma_1$ is claimed.
+
+## Inputs and SHA-256 digests
+
+* `I.tex` at `75c2c3ec599a5bcbf126f3901bc217fc0e3d458f2b553139e82ba9945ab2bec6`. Definitions at 40525–40584, strengthened minimization at 40669–40682, covariance at 40861–40924, selection at 40926–40939, permutation gap at 40945–40969, use at 41679–41755.
+* `teams/27/frames.tex` at `59270fb85f09c8c4cd3e1372736d4d98b326995e5daf06f65d4f66a6921891d4`. Use the preselection estimates in b27g:frame through line 1477. The two-column existential conclusion alone would not suffice. The wall application needs neither the vanishing whole degree nor the second plane of b27g:laws.
+* `teams/14/degree.tex` at `5cf3e7045c179ad8feaea69fa84f595e4cb7bb4433834ee22db54fd1e5996e91`. Use b14:denvelope with the clamping estimate at 625–711 and b14:denergy on every specified recovered chain with one finite positive definite test at 1332–1513. The lane slope formula is b14:dinitial.
+* `teams/27/packets.tex` at `b6d117ac8b3b0eb25196e203b80bc34f71bc9e00da795e58a26e984fbe202f9d`. The estimate in b27n:records uses the recording construction, independently of the subsequent grid input of b27n:uniform.
+* `teams/21/realization.tex` at `7422c646b06bfa7835df3900e69966507fa68b76f5f59099c79a79bad645d07a`. Use b21r:gap at 37–117 with b=40, the half-width constant from b27n:records and radius $\sqrt n$. All scalar signs are positive since layer signs have been removed from the two slopes.
+* `teams/14/grids.tex` at `3923c9e541bc364eda18a92d218ccd4d23c31fc13f555864837423bce1e11e10`. The b14:gnear and b14:gchange tests at 101–124 are exactly b30g:planes. The use in b14:gselect at 930–1059 retains the corresponding wall and auxiliary actions.
+
+## Checks and boundaries
+
+1. `b30g:depth` gives an arithmetic certificate for optimizing a positive definite call in an open band on a previously chosen interval. This replaces the upper-test presentation specific to b27g:depth. The original term predicate and derivative are the underlying rank and degree formulas queried when checking a candidate. Earlier outputs are finite approximations with explicit radii. The trace argument is induction on a prefix of codes. Searching over arbitrary definable limit names would require additional justification.
+2. A diameter test uses a presented feasibility defect at most $3\delta$. The true clamp moves at most $5\delta$ and its two correction terms land within $6\delta$ of the approximate endpoints. Hence a certificate using a $10\delta$ radius suffices. The degree loss is bounded in matrix order. Positive definiteness forces convergence of every entry on the maximizing family. Singular probes use b27g:grade and b27g:several.
+3. `b30g:frame` adds finitely many even lane moments to the minimization of the center defect. The Gram calculation uses the $2j$th moment on old inputs to control the $j$th moment after recombination. The number of sampled columns for that recombination can be chosen after fixing the finite moment list. A common positive coefficient is selected before the final frame size. The continuous factor $\chi$ gives lower bound $2^{-l^2}$ on its joint product expectation, so no uniform union bound in $l$ is needed.
+4. In the two null planes the covariance gain is $4\alpha(v\cdot w)^2$. Subtracting the center leaves energy $\rho(G,g)^2/2$. One can therefore take $\beta_0=\epsilon^2/(C+1)^2$ as a strict lower allowance with the constants in the proof.
+5. The common abstract rank operations, face and variation rules, and recording inputs are prerequisites. The ordinary vector-space obstruction in `walsh.tex` still applies there. This result makes no claim of ordinary representability of the whole table. The later initial grid, determinant, return and modified pressure comparisons need more than a positive mixed moment.
+6. I checked TeX delimiter balance and label resolution in the current local team files by a text scan. No build was run.

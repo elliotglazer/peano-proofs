@@ -1,0 +1,38 @@
+# Common-field reduction and interval calculations
+
+## What the residual hypothesis quantifies over
+
+On a short integral equation \(Z\), \(D=6|\Delta(Z)|\), the full-image hypothesis \(\mathcal A(Z)\) forbids every successful numerical negative-order certificate at the one untwisted series and at every nonprincipal character of each prime \(q\le X(P,PD)\) outside \(D\), \(P=(32\cdot72D^3)^4\). The finite prime cutoff does not bound the heights, disk radii, or precisions available to an attempted negative-order certificate. For proper residual image the predicate holds by definition. A weight-two congruence alone supplies no converse for the particular weight-one cusp series.
+
+Two useful lists arise in the converse. The short-entry transversal bounds the lower left entry of each Schreier generator by \(64C_0^4\) at conductor \(C_0\). A breadth-first traversal has a different height estimate. There is no reason the latter first-prime list should be contained in the former list. The common feature is a certificate of one prime outside \(D\) in the right residue class for each nonzero lower left entry, together with all its nonprincipal twists. The Euler recurrence at this prime supplies the principal Fourier row. Once transformations hold, arbitrary extra primes become available via translates of a cusp form. This gives equivalence for either list even when an additional chosen generator ideal has extra prime divisors.
+
+For the short-entry list only, lifted bottom rows \((c_0,d_0)\) suffice. Choose \(1\le c_0\le C_0\) and adjust the residue of \(d_0\) by \(kC_0\), \(0\le k\le C_0\), to avoid all prime factors of \(c_0\) outside \(C_0\). The product of these factors divides \(c_0\). Bezout bounds all four entries by \(4C_0^2\). There are at most \(C_0^4\) cosets, at most four generators per coset, and all prime searches are bounded by the prescribed Chebotarev cutoff. A first-prime list with arbitrary extra ideal exclusions can instead be certified independently.
+
+## Primitive conductors and two distinct uses of the omitted primes
+
+Write \(K=\mathbb Q(Z[3])\), \(W=\prod_{q\in\mathcal P} q\), \(M=K(\mu_W)\). The field \(K(\mu_{W/q})\) is unramified at \(q\). The \(q\)th cyclotomic extension is totally ramified by the Eisenstein polynomial of \(\zeta_q-1\), so each factor \((\mathbb Z/q)^\times\) occurs independently. For \(J=H,B\), use the inverse image \(J\times(\mathbb Z/W)^\times\) and the character \(\lambda_J\omega_\chi\). The fixed field is \(K^J\). At every inactive factor the character is trivial on the extra inertia. The faithful cyclic quotient is the same as for the active modulus \(q\) alone. In particular the two primitive functions are unchanged by this inflation.
+
+At a prime of the degree-six or degree-four field over \(p\ne q\), a surviving local factor \(1-\alpha X^f\) acquires the factor \(\chi(p)^f\) on \(\alpha\). This includes primes ramified in the smaller field. At \(q\), nonprincipal \(\chi\) is nontrivial already on each residue-unit group via the onto norm. Thus each primitive exponent there is one. Every old exponent is retained by testing units at that place and imposing residue one at the other places and at \(q\). The conductor norms gain \(q^6\) and \(q^4\). At infinity a negative sign of a real place changes the twist by \(\chi(-1)\). The signed trace at complex conjugation is zero, so the combined phase from the real signs is one.
+
+Three failed shortcuts deserve mention.
+
+* Replacing the trivial twist by the principal character modulo \(q\) extended by zero at \(q\) deletes the nonconstant degree-two polynomial at \(q\) from the Euler description. That modified series cannot supply the principal row by the same local recurrence.
+* Deleting every prime dividing \(DW\) before deriving the primitive equations changes the functional equation. The deletion is appropriate for the prime test because its local factors are units on the open strip.
+
+* Reusing a successful record unchanged after inflation overlooks its dependence on the field, degree and discriminant. One passes through the common signed order and permits new disk data and precision.
+
+## Compressing the interval input
+
+Write \(\psi=\omega_\chi\operatorname{tr} V\) after inflation. The central matrix \(\sum_g\bar\psi(g)R_0(g)\) for this representation is scalar with trace \(d\), \(d=|G|\). Hence \(\sum_g\psi(cg)\bar\psi(g)=d\psi(c)/2\). A twist of order two could survive the square average on the cyclotomic factor. The original group already gives zero. The traces squared sum to \(8+16-24=0\) from scalars, Jordan blocks, and order-eight elements respectively. The determinant sums to zero as well. This proves both \(\sum\psi^2=0\) and \(\sum_g\psi(g^2)=0\) for every allowed twist.
+
+Use starts \(t_a\), one frequency \(\nu\), and the profile \(u_g(t_a)=2+\Re(\xi\psi(g)e^{-i\nu t_a})\) for four phases \(\xi\). They give allowed nonnegative heights \(e^{t_a/2}u_g(t_a)\). Averaging the product and summing over group labels kills the linear terms and the \(\xi^2\) term. The factor \(1/4\) is the product of \(1/2\) from averaging real parts and \(1/2\) from the trace identity. At \(c=1\), \(a=b\), the normalized square cost per interval is \(4+2/4=9/2\). The main term has only the constant directions because \(\sum_g\psi(g)=0\).
+
+One common start list for all labels suffices. A point retained at one label is retained at all of them. Conditional correlations between labels do exist, but for arguments separated by more than \(3\beta\) their contributing cells and the preceding bit cells are disjoint. Thus every prime shift sees exactly the product of the finite averages, including at \(p=2\). The discrepancy in the main term is supported on a strip of width \(6\beta\) in the square and costs only \(O(dT)\). The estimate needs only one inequality for the averaged phases. The sign argument at one specified frequency is then unchanged.
+
+For the reverse bound, the columns of the four profiles always lie in the span of \(1,\psi,\bar\psi\). The left regular action satisfies \(R(c)\psi(g)=\psi(c^{-1}g)\). Its class sum on the \(\psi\) column gives the conjugate logarithmic derivative divided by two. Replacing \(c^{-1}\) by \(c\) in this computation would interchange the two eigenvalues. Conjugation can be handled by changing the sign of the frequency. The proof therefore requires no hypothesis on a dual representation outside the given lists. Real-part bounds on this span come from the numerator and denominator disk at one height and the single regularized rational zeta disk. Only the shifted line uses an absolute bound depending on its distance to the critical axis.
+
+## Quantifier checks
+
+A fixed negative-order certificate forces a scalar violation for every proposed positive integer constant. A violating scalar list at \(C_*\) forces some valid negative-order certificate. These are witness implications after universal closure over all curve, field and list data. One can thus conserve the two \(\Pi^0_2\) sentences first and derive the variant with an existential constant afterwards in arithmetic. A global family of constants or spectral decompositions is unnecessary.
+
+The fixed-grid signed prime test also has only witness implications, including the lower bound on the index of the next violation. The positive scalar deficit test on a subsequence has a different quantifier form. In that formulation the implication to absence of disk failures uses \(\Pi^0_3\) conservation from the cited appendix. The common-field degree bound and explicit ordinary-prime cutoff allow avoiding this additional step in an application.

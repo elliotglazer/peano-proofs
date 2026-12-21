@@ -8,6 +8,10 @@ This repository asks which finite or effectively coded mathematical statements a
 
 We use [Protocol A, edition 2 with the 16 December 2026 amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). The designation **Protocol_A tracked author verification** applies only to specified claims of a closed, tagged release. It is an author check. It implies neither independent peer review nor a machine-checked derivation. The repository contains working papers outside each release's claim set. Their mathematical status travels with them, even when they appear in the same Git tree.
 
+## Rank over the rationals
+
+The [first-order target](research/bsd-rank/PROJECT.md) gives the two tests, three uniform assertions and height bounds. The [proof](releases/bsd-rank-v1.0.0/rank-equality.pdf#page=3) concerns elliptic curves over the rationals, with unrestricted first-order induction. A separate [auxiliary construction](releases/bsd-rank-v1.0.0/trace-zero.pdf) uses Σ₁ induction.
+
 ## Classification and proofs with Σ₁ induction
 
 [Part VI](research/cfsg-abelian/PROJECT.md) treats finite nonabelian simple groups with abelian Sylow 2-subgroups and the recognition problem for a single nonsoluble involution centralizer with an elementary abelian Sylow group of order eight. Its proof is uniform in the multiplication table and uses Parts I–V. The conclusion includes the arithmetic witnesses. The [record](research/cfsg-abelian/EDITION.md) gives the scope of the proof and the checks.

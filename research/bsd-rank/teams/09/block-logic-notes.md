@@ -1,0 +1,43 @@
+# Working notes on finite blocks in the pressure arguments
+
+Article (`teams/09/block-logic.tex`) · Verification (`teams/09/block-logic-review.md`) · Numerical checks (`teams/09/block-logic_checks.py`)
+
+## The numerical distinction
+
+A chosen earlier parameter can serve as an argument of a tuple function. A homogeneous pair reading $H_x(z_y)$ for $x<y$ gives a comparison between $x$ and $x'$ with the same $y$ if both precede $y$. A canonical choice at an earlier position $a$ can likewise be evaluated inside the tuple function $H_x(Y_{a,K})$ with $a<x<K$. The number of colors depends on the range and precision of $H$, even if the object $Y$ or its evaluation at $K$ has a very large code.
+
+I initially tried to keep all older numerical codes through $a$ in one such tuple. This changes the number of colors with $a$. A proof that bounds the number of codes of the next challenger does not resolve the issue. The pressure example in **b09:bbreg** separates these statements with a primitive recursive challenge calculus and a single varying integer penalty.
+
+## Applications that survive
+
+* At a free strike use a common grid on the permitted interval. Add the oscillations of the secant slopes over the whole finite menu. For each call the sum is at most its ambient rank. The useful algebra is to test the join at $t-h$ and the meet at $t+h$. Their summed objective is the original sum plus $h$ times the rank distance, up to the modular defect. Both expressions can be later challengers. No supremum over a limit domain occurs. This is the finite form of the continuity step in `teams/11/weak-order.tex`.
+* At a prescribed jump a total rank tilt by $\lambda$ pays $(\theta+\gamma+2\xi+\eta)/\lambda$ in directed inclusion against a candidate of base deficit $\theta$. For several directional scores preselect a ladder $K,L$ with ratio at least $1+32R/\delta$ before choosing the block. The sum of nonnegative directional secants decreases by at most the sum of the ambient bounds, so one adjacent pair controls the entire menu. The small-cap total-rank optimizer at $1/L$ controls later challengers using upper tests at $1/K$. The original exact derivative is not needed. The lower comparison on the secant stops at $L$.
+* A level chosen at a later position $y$ can survive an earlier pressure calculation at $c$ and a later challenge at $d$. Reserve $c<y<d<w$. At the spare position $w$ compare the pairs $(c,w)$ and $(d,w)$. For a fixed old penalty bound $P$ the two transfers back to $z_y$ cost at most $2PL\chi$ when all representative levels are within $\chi$. This keeps the actual old witness codes below $c$ while retaining a common fine level with a record at penalty $y$. If the sum of later width duration and penalty is bounded by a given function $g(c)<y$, this single record suffices. See `teams/04/window-weak.tex`, **b04:wwidth**. At a new penalty calculated from these same choices, use the triple label $(c,y,d)$ with score clipped above the uniform budget. The application requires the grid procedure and the code or trace bound for the high-penalty witness.
+* For numerical histories with closed continuations record a score threshold for one discounted sum. Feasibility at a bounded code is a negative test by the empty-level argument. One compact path suffices after a finite truth table is obtained. A promotion may change later observations, but it must preserve the earlier scores to the prescribed tolerance and have a genuine continuation at the larger cap. The loss at stage $i$ is at most $5\lambda$ after allowing individual promotion error $\lambda$. This is a version of **b01:wpriority** in `teams/01/weak-selection.tex` for numerical caps.
+* For matrix objectives put an ordinary optimizer command in the instruction language. In `teams/29/sigma-library.tex` the numerical domain is finite at a physical $K$, and a command can require accuracy below $1/(2KR)$ internally. Its instruction length is bounded before evaluating its output. The later maximum where the command is permitted therefore tests even matrix competitors that cannot be written below the earlier cap. Keep exactly the same $K$ on both sides of this comparison. To include enlarged competitors one still needs the actual graph or pressure upper comparison for them.
+
+## Two failures with elementary records
+
+Freezing a rational level with no restriction on the next demand already fails. In the gap lattice of `teams/09/weak-logic.tex` delete at stage $j+6$ at most two binary intervals surrounding the rational with code $j$. The surviving fraction is at least $15/16$. Each finite penalty admits upper grids of mean at most $17/32$ with explicit codes. But at $p=2^{2j+20}$ every competitor at that rational costs at least $3/4$. This example separates a growth bound in a genuinely old cap from a growth bound in the code of the newly chosen level.
+
+The stronger example concerns a growing family of penalties. Partition a long interval starting at $s_0=16d^2$ into blocks. At a parent of height $h$ starting at $s$ put $\lfloor s/(4d)\rfloor$ successive children of height $h-1$. A leaf has length two. The length of the resulting root dominates every primitive recursive function of $d$. A depth-first traversal can nevertheless compute the number of boundaries through position $t$ at each height with bounded work in $d,t$. No algorithm needs the end of the root to compute a particular input.
+
+For each height use a chain with target $1/2$ of cost one, free endpoints and successive free points at distance $2^{-2-b_h(t)}$ where $b_h(t)$ counts its boundaries. The pressure at the full stage is
+
+\[
+          g_t(p)=d^{-1}\sum_h\min(1,p\,2^{-2-b_h(t)}).
+\]
+
+The actual cap $c$ lies between complete stages $\lfloor\log_2c\rfloor$ and $\lfloor\log_2c\rfloor+1$. Within a parent every crossing between two later positions, after allowing that one stage of uncertainty, has a penalty already below the first cap at which the price drops by at least $1/(2d)$. Thus at most two positions can be lost before the rest are forced into one child. A list of length $2d+3$ with all these differences at most $1/(4d)$ must leave the root. The construction can use powers of two for all the offending penalties.
+
+## Two repairs for a large menu
+
+The growth obstruction is sensitive to the number of threshold comparisons. For one monotone acceptance test the set of successful penalties is an initial segment that grows with the cap. If there is a long chunk on which it stays constant, keep that chunk. Otherwise force it to advance more than the number of penalties needed at the current earlier position and go on. For a fixed ordinary number $s$ of tests, choose chunks long enough to apply the same proof to $s-1$ tests if one test stays constant. The length recurrence is primitive recursive at every fixed $s$. The sets of penalties can be arbitrarily large. A single fixed weighted price budget is one test even if the number of cells and the precision of the budget are internal parameters.
+
+The other repair applies when a small exceptional weight is affordable. Color the mean of all capped pressures over the earlier list using its supplied probabilities. Every error against any later cap is bounded by the coordinate drop from the early cap to the very last cap. The mean of these drops is at most the color oscillation. This works for arbitrary later reweighting by a bounded density and gives a valid earlier witness on any later success event whose mass exceeds the allowance. It does not provide the answer on a prescribed atom of arbitrarily small weight.
+
+## Logical scope
+
+The effective reading of a $\Pi_1$ predicate on bounded codes in $\mathrm I\Sigma_1$ follows by counting refuted codes with witnesses. It does not provide a primitive recursive bound on their refutation times. In $\mathsf{WKL}_0^*$ even a near maximum over such codes at mesh $1/(4a)$ on $a$ entries implies $\Sigma_1$ induction by coding a least failure. A cut of true arithmetic closed under exponentiation supports $\mathsf{WKL}_0^*$ on traces of coded strings yet misses a variable-height tower. Thus one must supply the finite growth and decision records or use the extra induction. A bounded proof on every finite prefix can be turned into a joint closed diagram in the weaker base if promotion itself works on the finite prefixes.
+
+Finally a named pressure attained to arbitrary accuracy on an unbounded old domain can recover the range of an injection. The finite block argument preserves the tests on the specified observations. A new anonymous optimizer of a closed extension need not supply a witness in the earlier numerical list.

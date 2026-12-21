@@ -4,6 +4,10 @@
 
 Paths below are relative to the collection root. In the tables, [`HJ/`](../../research/polynomial-density-hales-jewett) denotes [`research/polynomial-density-hales-jewett/`](../../research/polynomial-density-hales-jewett). Dates and checksums in earlier reports identify the versions then examined.
 
+## Rank over the rationals
+
+[Findings F68–F77](../../research/bsd-rank/FINDINGS.md) include the shell truncation, tolerance, chronology and recovery corrections. The rank paper gives a PA argument. Restricted induction for the general rank comparison and a leading coefficient formula lie outside its conclusions.
+
 ## The papers on Σ₁ induction
 
 The [reading guide](transfer/README.md) covers the papers released in 1.41, Part VI in 1.42 and rational abc in 1.43. The following distinctions matter when applying the results.

@@ -1,0 +1,47 @@
+# Mathematical notes on a common system for W
+
+These notes record tests of the simultaneous construction in the PA argument. The numerical names refer to the assembled volumes and EQ cited in [REVIEW.md](REVIEW.md).
+
+## Why the elementary sign symmetry is inconclusive
+
+The most promising attempted counterexample was to flip the ordinate on one fresh elliptic axis. In a model where an involution fixes all previous outcomes and interchanges the new positive and negative outcomes on every summand, the signed two-trial moment vanishes. On the actual trials its value, summed over the four real coordinates and expressed in indicator units, is
+
+\[
+             16 b_1 b_2\int\nu D_1D_2\,d\mu .
+\]
+
+It is strictly positive for overlapping reference cones. The first part of [repairs.tex](repairs.tex) bounds this moment by the sum of the defects of any proposed interchanges, allowing a different automorphism on each comparison. Thus even an approximate involution must lose positive relative incidence somewhere in this finite list.
+
+There are two kinds of preservation in XIII 190.14. Before restricting to the diagonal, the shorter formula is chosen on a split block before adding the trailing factor. Its equations intertwine the packet projectors on that factor. After restriction one can solve the same equation on a translated subsystem and then use uniqueness on the ambient target. This gives preservation by the section maps between the corresponding widths. It does not say that an endomorphism read off from a matrix coefficient preserves every active packet when repeated on a smaller pencil. In fact for span \(2h\) and depth \(h\) the target annihilator has length \(\lambda h\), whereas at span \(h\) the annihilator is zero. The two-copy pencil therefore does not transport the smaller annihilator to the larger one. The attempted contradiction assumes precisely this unsupported identification. The actual transfer pays the small determinant loss and uses the signed-sum inclusion of XI 157.18.
+
+## First reference and wave signs
+
+At fixed cell diameter use a common lower mass bound \(p_0\). For \(v\) independent occurrences the denominator is at least \(p_0^v\). Before conditioning, requiring errors \(<\eta p_0^v/4\) on both numerator and denominator suffices for a probability error \(<\eta\) when \(0<\eta\le1\). Keep one occurrence when the same position is queried twice and two independent copies when a product is prescribed. In particular the empirical cross terms needed for the unit measurement are on distinct positions. On changing the finite list one can omit all active positions and compare each of two earlier readings with a disjoint third batch. No diagonal convergence in a varying number of positions follows merely from convergence at fixed arity.
+
+At CE 9.5 each length is at most \(9/8\), so a diagonal angular prime shift would require \(\log 5\le9/8\). Both tests use the same scalar weight. Leave its continuous discrepancy term in the two inequalities for SR. For CE 9.9 the actual probe width is greater than the maximum total mass by at least one. The residual at each end of a whole addition lies between zero and \(4C_e b^2/L\). Subtracting the two residuals costs at most this last number. Counting subdivisions or inserting an independent second weight would give a different estimate. Reversal acts by \(\check P(-x,\bar\gamma)=e^xP(x,\gamma)\) and swaps the two charges. The argument for original projection in EQ 20691–20741 works before the wave calibration. In particular the initial request for the XI 150.16 lists does not use the later analytic conclusions as input.
+
+## Two independent small denominators
+
+In the charged path a cover for the grade kernel must precede the equal-column multiplicity. Counting every copy as a new grade in the tolerance \(2s\eta\) can create an apparent cycle. At a fixed positive history there are at most 32 outcomes after the determinant adjustment. Sort the union of all conditional cumulative sums. For \(h\) histories there are at most \(1+31h\) positive intervals. Each is a table of choices at every history, read only at the realized history. Repetitions share the earlier law. On a left-endpoint sample of length \(L\), a conditional atom \([a,b)\) receives \(\lceil Lb\rceil-\lceil La\rceil\) points. The absolute probability error summed over a history is at most \(32/L\). A zero atom stays zero. Choose one cover on these finitely many tables before repeating them. The kernel errors then average with weight \(1/L\). The grade estimate must use the averaged variance and the signed deviation of total predicted rank. One individual table need not have the target mixed moment.
+
+At the second reference the tiny subobject in XIV 203.4 has mass as low as \((2L)^{-9n}\), where \(n=t^8\). Here \(L\) is the number of outcomes of a partition, unrelated to the preceding multiplicity. Dividing an ambient commutator estimate \(2^{-2^L}\) directly by this mass fails at fixed \(L\). For \(a\) such factors and \(k\) disjoint measured samples, the induced grade law is bounded by \((2L)^{9an}\) times its original law. If \(J\) counts bad samples, Jensen at \(v=2^{L-1}\log2\) gives
+
+\[
+ v\,\mathbb E J\le9an\log(2L)+k\log(1+C_0\,2^{-2^L}e^v).
+\]
+
+Choose a small fixed multiple of \(n\) proposed samples and retain the ones disjoint from the others. Conditional retention is at least one half by the marginal bound. Hence the average bad fraction is \(O(\log(2L)/2^L)\) after the \(t\) limit. This is negligible against every fixed power of \(L\). The row prediction is compared with the actual link on simultaneous summands formed before sampling the uniform outcome. It pays \(\epsilon/L+\eta\) before normalizing and \(\epsilon+L\eta\) afterwards. The additional agreement loss is at most \(4N^5(\epsilon+L\eta)\) for \(N\) cells, so the slow choice in EQ §24 works. This estimates agreement of the actual cuts, which is stronger than matching their laws.
+
+## What is fixed during a later maximization
+
+In a selected product use the same reference factor for the two cylinders. In two truly external words keep separate occurrences. The first numbered family of XIII 195.7 is generated at the whole parent and then closed in rank. Its penalty approximation applies to rational cuts of that closure. There is no need for a numbering of arbitrary cuts of a completion. To compare a later invariant interval, first fix its data and the test mesh \(q\). Lift its centered positive band with one common approximation throughout the finite words at that mesh. At source \(s\) the trial code can depend on the larger mesh and on a later numerical argument. The bound by the supremum \(\gamma_{sq}\) holds for every such code. This gives the comparison before \(q\) tends to infinity.
+
+With the first mesh \(a\), auxiliary lift \(b\), and second trial mesh \(m\), the order in EQ §24 is \(Q_i Q_j Q_m Q_b Q_a\), innermost on the right, with \(j\) omitted from the choice of the second reference. This is one ordered product when testing the new trial. A mass \(1/(2ms)\) at slope \(s\) shows why an absolute moment bound \(1/(2m)\) does not grant admissibility in \(s\) at fixed \(m\). In the product order that upper bound does tend to zero. The similarly tempting substitution \(j=i\) in the replacement assertion fails already for the indicator of \(j\le i\). The inner zero condition must appear in the outer success predicate.
+
+## Closing the two prices
+
+The closest old clear cut of EQ §24 is obtained by left secants of the objective with neutral degree multiplied by \(m\), at strike \(1/2\). It is the greatest minimizer of distance to the rank reference because the penalty becomes infinite on every fixed negative degree, the join of minimizers minimizes, and the left derivatives bound their ranks. The strict prefix uses the opposite one-sided derivative. Test old near winners at \(u+v\) using the neighboring calls at \(u,u+2v\) with errors \(v^2\). At an atom, using the strict prefix at \(u\) at every raw index can give a different answer. This is why the simultaneous name in EQ 24461–24536 is needed. The portion target in VII 93.16 is on the whole opposite product. Its new unit must be disjoint from that target. A rule for a sum with an overlapping target is false.
+
+For the last cap there is a short alternative once the unadjusted degree recovers. Apply the lower and upper numerical comparisons on exactly that relation. Its price drop is then at most \(2\epsilon\) already at the exhaustion price. Ordinary convolution gives the padded upper bound \(f+8\epsilon\), and the rectangular degree gives the lower bound \(f-2\epsilon\). Restore the two endpoints at a larger fixed price \(K\), obtaining an upper error \(9\epsilon\). Hence the AX combination \(4C_K-3C_{2K}\) has upper error at most \(42\epsilon\) on all numerical labels. The two prices are continuous in rank and therefore suffice on the whole band. The proof in [repairs.tex](repairs.tex) gives the details. This version retains the original solution rank in both occurrences of the bottom shift. For example a rank error \(1/n\) multiplied by a shift \(n\) would otherwise produce a unit error after subtraction.
+
+The resulting two signed inequalities hold at the same occurrence. Their equalities determine the mixed reading on each endpoint. Subtract the endpoint values and divide by the actual positive grade rank. The ordinary point component is adjoined separately. None of the old transport steps moves a point as a clear coefficient.

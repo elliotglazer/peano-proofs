@@ -10,6 +10,12 @@ Counts in earlier entries refer to their named editions. An unversioned article 
 
 [Scope](../PROJECT.md) · [Inventory](README.md) · [Assembly and findings](assembly.md) · [Evidence](computations.md) · [Labor](labor.md)
 
+## public-v1.45.0 · 21 December 2026
+
+The [arithmetic rank comparison](../releases/bsd-rank-v1.0.0/rank-equality.pdf) and its 27 [supporting papers](../research/bsd-rank/README.md) total 6,359 pages. The versioned release is `bsd-rank-v1.0.0`. The uniform rank conclusion and elementary height bound are in PA. The auxiliary theorem on primes of trace zero is in IΣ₁. The general IΣ₁ rank problem remains open here.
+
+**Protocol_A tracked author verification** covers the [registered claims and applications](../research/bsd-rank/VERIFICATION.md). [Findings](../research/bsd-rank/FINDINGS.md), [source comparisons](../research/bsd-rank/SOURCES.md), [original notes](../research/bsd-rank/RESEARCH.md), [computations](../research/bsd-rank/computations/LEDGER.md) and [edition changes](public/v145-changes.tsv) accompany the complete papers. Earlier releases and tags are retained.
+
 ## public-v1.44.0 · 21 December 2026
 
 [The order of six-chromatic graphs](../releases/v1.44.0/double.pdf) and [the five-colouring theorem](../releases/v1.44.0/lower.pdf) give the two bounds on the minimum. The 39-page revision supersedes the 36-page article as a current paper. Its higher-dimensional results retain their numbering. All previous tags stand.

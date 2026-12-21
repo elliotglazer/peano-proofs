@@ -48,6 +48,10 @@ The [ERH record](erh.md) traces the proof from the numerical test to the common 
 
 The [Primitive Recursive Schanuel record](schanuel.md) tracks that arithmetic manuscript, its numerical interpretation, its choice of constant and its [development](../research/primitive-schanuel/RESEARCH.md). R27 adds this paper to R26. The [section map](schanuel/locations.md) and [reproduction guide](schanuel/reproduction.md) locate the evidence.
 
+## Rank of elliptic curves
+
+[Proof and applications](../research/bsd-rank/VERIFICATION.md) · [Papers](../research/bsd-rank/README.md) · [Source review](../research/bsd-rank/SOURCES.md) · [Research notes](../research/bsd-rank/RESEARCH.md) · [Findings](../research/bsd-rank/FINDINGS.md)
+
 ## Claims and proof obligations
 
 | Record | Applications and consuming claims | Sources and findings |

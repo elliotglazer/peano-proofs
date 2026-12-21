@@ -1,0 +1,45 @@
+# Working notes on original charged observations
+
+The problem from the displaced comparison (`teams/09/placement-law.tex#L3333`) was a missing ordinary input, particularly item 2 of the weak specification (`teams/28/placement-weak.tex#L900`). The proof is in `teams/09/original-source.tex`. This file records the mathematical choices, including routes I did not use.
+
+## One possible circularity
+
+The auxiliary entropy test has a cost depending on a large upper charge, and one wants to prescribe its primes before choosing the measurements witnessing the charge. A mean upper bound is the wrong scale to use for every component. Keep a rational arithmetic ceiling on the assigned upper allowance of each component. This is a grid output already available in the finite derivation of the allocation. On that output, along with multiplicities, compute the largest ceiling needed for any actual continuation. The prime and sensor codes are primitive recursive in the resulting numbers by the scalar prime estimates. They fit the final combination steps of the allocation bound (`teams/28/compatible-ports.tex#L270`). One can enlarge its monotone majorant before trying any split. This order only bounds the new **instructions**. Degrees selected by a sector witness at the physical argument are allowed to be larger.
+
+There are two quite different uses of a prime bound here. The large unramified prime used for the entropy cap may already exceed the last prime on a retained register. Even larger sensor primes are used on the ordinary production lists. They are not added to that register. If the total of the later local guards were required to include every auxiliary sensor prime, the proposed inference about the guard count would break. The separate construction of the common finite total at b29c:totals (`teams/29/sigma-terminal.tex#L61`) is important.
+
+## An early attempt using long bars alone
+
+For a square matrix with nonzero determinant acting on a canonical bar, the first quotient modulo $p$ has length $\min(H,mg)$ per integral coordinate, where $g=p^{-j}\log p$. The loss of multiplying by any nonzero integer $d'$ is bounded by $v_p(d')mg$. Summing and dividing by $n^2$ gives at most $\nu\log|d'|/n$. This suggested deriving injectivity on every generic section by dividing a bar estimate by its duration. A bar of duration $e_{12}$ is too short to make a general bounded normalized row cost disappear at the $e_{50}$ scale. It also assumes a common reduction has already been identified with the required quotient. This route did not provide the critical evaluation. It does give an independent use of the bound for **small minors**, including over common subquotients of the bar.
+
+## Scalar tags from row spaces
+
+For a joint read $U=Ax-y$ one can afford to choose a different integral combination on each open frequency interval $B$. After $U$ and the first $i-1$ fresh coordinates are revealed at the residual, the only part of the equation needing a joint lifting argument is $A[J,F_i]x_{F_i}$. If the rank drops when the current column is removed, an integral row combination recovers a nonzero multiple of $x_i$. Its determinant and all other such denominators are excluded only at the sensor primes. At a prescribed later place they may have arbitrary valuation.
+
+The first sensor is shared between every interval for this one scalar. Its band is $(x,(1+\tau)x)$. For each trimmed original band $(a,b)$ take primes in $(a(1+\tau)/x,b/((1+\tau)^2x))$. These windows are disjoint, so there is no double counting of one component in the secant inequality. Their depths add to the desired raw mass up to less than one unit. If one allows overlapping windows for the same scalar with different orders, adding their heights is generally false. Take the maximum *proved order* at each point first.
+
+The second sensors only see the scalar certificate installed by the first. Their number is allowed to depend on the integer alphabet. Each is selected on a finite grid around a strict interior. The covering intervals, positive margins, primes, upper errors and the tree of possible grid choices can all be specified before the actual ordinary solution. The old residual on which the next coordinate is tested is the one ensuing from the prior real reveals. The entropy test on a side branch does not consume it.
+
+## The same rows give an upper count
+
+For order $h$, on a strict piece of the large unramified shell use the lattice
+$\{\lambda\in\mathbb Z^b:\operatorname{supp}\lambda\subseteq J_{Bh},\ \lambda^t A[:,F]=0\}$.
+These lattices are nested and saturated. In a common basis their number of vanishing digits equals the sum of their ranks. If $A=(p)$ and the cap prime happened to be $p$, a naive field rank modulo $p$ would be zero. The relation lattice in this example has rank zero as well, so it saves **no** full digit by this method. Treating the finite field rank as the rational rank in the subtraction would have counted an unjustified saving. All actual coordinate changes for this upper bound are local, and their coefficients are integral scalar functions.
+
+For arbitrary crossing profiles a single order of revealing the columns can give a lower bound strictly smaller than the subset upper bound. On a common profile one can do better. Sort the fresh variables by increasing side. Eliminate the output rows so that their last nonzero columns are distinct. Each new pivot is computed directly from a minor in the original entries, avoiding coefficient growth by iterated denominator clearing. If all active sets are prefixes, earlier rows have the later row's tags and the transformation preserves them. Each transformed row can be charged either by reading it all, or by reading its masked coordinate and then its fresh contribution. The cheaper charge gives the lower formula with the same pivot order, up to the log size of the minors. This also works for different nested profiles.
+
+A concrete test for crossing profiles takes rows $(1,1)$ and $(1,-1)$ active on three successive equal cells each, offset by one, with orders $2n,n$. In units $nh$ the total rank is $9$, with column contributions $2,7$. Prescribing equal input sides just above $7nh$ tests both the high cap and the need for independent profiles. At side pair $(7nh,2nh)$ in logarithmic units use the reversed order. At the prime two the two rows agree after reduction modulo two. The generic calculation uses both of them.
+
+## Original remote hits
+
+The comparison of horizontal lengths in rank.tex (`rank.tex#L35998`) uses every rational prime in the feed interval. The common generator calculation requires only the two monomials $Z,Z^p$, including on the full integral basis. Ramification therefore calls for a longer initial test and the conductor contraction. It does not force a deletion from the scalar statistic.
+
+One approach is the integer least-common-multiple estimate of the radix calculation (`teams/24/stability-radix.tex#L1106`). An alternative uses the scalar primitive already in the analytic calculation (`teams/07/proof.tex#L686`). Bracket the derivative of its hinge sum by the two secants at distance $k^{-1/4}$ about $\log k$. The bounded primitive error costs $O(k^{1/4})$ and the curvature error has the same size. Multiplying each increment by $\sqrt k$ then costs $O(N^{3/4})$ through $N$. This proof uses neither an all-equations short-interval hypothesis nor a separate transfer of an eventual threshold. The project's arithmetic critical-line input to the scalar primitive remains an imported theorem.
+
+## Two local discrepancies
+
+For a projection with witnesses there are two directions. The congruence $x=2y$ permits all rational $x$ but only $x=0$ in $\mathbb Z/2$. The equation $2x=0$ has the reverse discrepancy. The two maximal nonzero minors of the full and witness matrices, respectively, give multipliers in the two directions. Each length deficit is paid by the kernel of the multiplier on the whole visible carrier. This works even when only the carrier after taking a common subquotient is available. The integral bound sums over primes by factorization of the two integer minors.
+
+To adapt a long chain of rational flags, it is costly to keep changing the matrices in coordinates supplied by the previous stage. Instead take a quotient map $\pi(x,t)=Dt-Nx$ computed from the original presentation of the previous space, with size controlled by a single minor. Compute a small basis of the projected next lattice. Lift each basis vector independently modulo $D$. Any lift of that projected vector is automatically in the next space, and the previous integral basis can be kept. This avoids an exponential in the chain length in the **log** of the final matrix entries.
+
+The computation only gives actual auxiliary letters repeated on the same ordinary copies. It gives no independent branchwise bit permutation on a new carrier. The latter operation requires the corresponding actual letter and graph calculations. The distinction is recorded in the original tests for letters (`teams/12/pool-letters.tex#L17`).
