@@ -12,7 +12,7 @@ The classification follows the **stated conclusion** of each paper. It does not 
 | [ACA₀](#arithmetical-comprehension) | 25 | An argument about sets and numbers. The row specifies the finite conclusion or extra hypothesis where applicable. |
 | [Other results](#other-results) | 19 | Ordinary mathematical arguments, including comparisons, counterexamples and conditional statements. |
 
-**134 current papers, 12,189 pages.** The [nine earlier editions](#earlier-editions) are listed separately. The identification of a claim with an arithmetic sentence, and the use of a conservation theorem, are mathematical steps. See the [arithmetic guide](verification/guide.md), [conservation argument](verification/conservation.md) and [induction comparison](verification/induction.md).
+**134 current papers, 12,194 pages.** The [ten earlier editions](#earlier-editions) are listed separately. The identification of a claim with an arithmetic sentence, and the use of a conservation theorem, are mathematical steps. See the [arithmetic guide](verification/guide.md), [conservation argument](verification/conservation.md) and [induction comparison](verification/induction.md).
 
 **PA is strictly stronger than IΣ₁.** A proof in IΣ₁ also works in PA. The [comparison table](README.md#proof-comparison) links corresponding papers in the two systems. The Schanuel result concerns finite precision.
 
@@ -159,7 +159,7 @@ For applications to unit-distance graphs the distinction between a law on the sp
 
 | Paper and verification record | Statement and setting | Scope |
 | --- | --- | --- |
-| [Five-colourings of planar point sets with few unit distances](releases/v1.47.0/lower.pdf) · [TeX](releases/v1.47.0/lower.tex) · [HN459-L](research/hn-459/lower/INVENTORY.md) | **Lower bound** · Theorems 1 and 11, pp. 1 and 19. Tables 1 and 2, pp. 10 and 19. | Six colours require at least 85 vertices and 459 unit pairs. At order 85 there can be at most 464 unit pairs. |
+| [Five-colourings of planar point sets with at most 465 unit pairs](releases/v1.48.0/lower.pdf) · [TeX](releases/v1.48.0/lower.tex) · [HN86](research/hn-86/README.md) | **Lower bound** · Theorem 1, p. 1. Proposition 10, p. 15. Proposition 11, p. 18. Lemma 12, p. 21. Computations, pp. 23–26. | Six colours require at least 86 vertices. The points determine at least 466 unit pairs. |
 | [Finite lifts and positive stabilization cylinders](releases/v1.22.0/carriers.pdf) · [TeX](releases/v1.22.0/carriers.tex) · [CA-C1–C6](verification/carriers.md) | **Supporting argument** · Stable homotopy and finite lifting procedures. §§3–9, Props 13, 16–17. CA-C1–C6 | Lifting and descent use supplied spans, homology hypotheses and compatible tracks. No standalone uniform PA existence theorem. |
 | [Integral homology of exterior flags in the Smith–Toda differential algebra](releases/v1.22.0/flags.pdf) · [TeX](releases/v1.22.0/flags.tex) · [FL-C1–C6](verification/flags.md) | **Mixed** · Integral differential algebra. §§1–7. FL-C1–C6 | The shorter exterior flag detects classes. Applying the calculation to a stable diagram requires the specified signed comparisons. |
 | [Product disks for the first Smith–Toda coefficient attachments](releases/v1.22.0/collars.pdf) · [TeX](releases/v1.22.0/collars.tex) · [CL-C1–C5](verification/collars.md) | **Mixed** · Finite attaching disks and permutation bars. §§1–6. CL-C1–C5 | Through index two with the marked product data and central scalar. Transfer to positive presentations is conditional. |
@@ -181,10 +181,11 @@ For applications to unit-distance graphs the distinction between a law on the sp
 
 ## Earlier editions
 
-For the classification of finite simple groups start with [the transfer paper](releases/cfsg-transfer-v1.0.0/transfer.pdf). Use the current [Schanuel](releases/v1.28.0/schanuel.pdf) and [unit-distance](releases/v1.47.0/double.pdf) papers for citation of the revised results.
+For the classification of finite simple groups start with [the transfer paper](releases/cfsg-transfer-v1.0.0/transfer.pdf). Use the current [Schanuel](releases/v1.28.0/schanuel.pdf) and [unit-distance](releases/v1.47.0/double.pdf) papers, and the [new lower bound](releases/v1.48.0/lower.pdf), for citation of the revised results.
 
 | Paper and verification record | Statement and setting | Scope |
 | --- | --- | --- |
+| [Five-colourings of planar point sets with few unit distances](releases/v1.47.0/lower.pdf) · [TeX](releases/v1.47.0/lower.tex) · [HN459-L](research/hn-459/lower/INVENTORY.md) | **Earlier edition** · Theorems 1 and 11, pp. 1 and 19. Tables 1 and 2, pp. 10 and 19. | Six colours require at least 85 vertices and 459 unit pairs. At order 85 there can be at most 464 unit pairs. |
 | [The order of six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](releases/v1.46.0/double.pdf) · [TeX](releases/v1.46.0/double.tex) · [HN85-U](research/hn-85/README.md) | **Earlier edition** · Theorem 1 and Corollary 2, p. 2. Corollaries 17–18 and Theorem 25, pp. 25–26 and 33. | The planar graph has fewer than $2^{2^{2^{63}}}$ vertices. The proof gives a finite generator. In dimension $d\ge16$ the chromatic number exceeds $2^{d-9}$. |
 | [Five-colourings of planar point sets with few unit distances](releases/v1.46.0/lower.pdf) · [TeX](releases/v1.46.0/lower.tex) · [HN85-L](research/hn-85/proof/INVENTORY.md) | **Earlier edition** · Theorem 1, p. 1. Proposition 6, p. 4. Tables 1 and 2, pp. 10 and 18. | At least 85 distinct vertices are needed for six colours. Those points determine at least 458 unit pairs, even if some are omitted as edges. |
 | [The order of six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](releases/v1.44.0/double.pdf) · [TeX](releases/v1.44.0/double.tex) · [HN-U](research/hn-bounds/VERIFICATION.md) | **Earlier edition** · Theorem 1 and Corollary 2, p. 2. Corollaries 17–18 and Theorem 25, pp. 25–26 and 33. | The planar graph has fewer than $2^{2^{2^{63}}}$ vertices. The proof gives a finite generator. In dimension $d\ge16$ the chromatic number exceeds $2^{d-9}$. |

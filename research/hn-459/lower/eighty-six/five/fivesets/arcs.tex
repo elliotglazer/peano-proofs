@@ -1,0 +1,93 @@
+\section{The four-component calculation}
+There is only one further graph to consider, namely
+$P_3\sqcup3P_2$. Use the same numbering and put the path first.
+The first calculation of the preceding section now gives
+\[
+\begin{array}{r|rrrrrrr}
+ \text{arrays}&\text{orbits}&F&\text{covers}&L&\text{coloured}&
+ \text{survive}&W\\\hline
+ 1685159&19948&6193&731&285&426&100&2980
+\end{array}
+\]
+Indeed a pair of two-vertex components admits seven choices
+of cross edges. A path and an edge admit seventeen choices.
+The product is $17^3\,7^3$. The $100$ surviving coloured graphs
+have connected active graph $F$.
+
+We give the modifications to the interval verification. The
+program \texttt{solver.py} uses scale $S=143\cdot64$ so that
+$R=S/w=145\cdot64$ is an integer. Centres are multiplied by
+$S$. Bounds for the three coordinates of each point and for
+each oriented edge displacement are integral. Each displacement
+has coordinate sum zero and squared coordinate norm $6R^2$.
+
+\subsection*{Six arcs of the circle}
+The following exact contraction is implemented in
+\texttt{arc.py}. Write the three entries of a displacement in
+the order $(r,u,t)$ with $r\ge t\ge u$. Put
+\[
+    p(x)=\tfrac12(-x+\sqrt{12R^2-3x^2}),\qquad
+    q(x)=\tfrac12(-x-\sqrt{12R^2-3x^2}).
+\]
+The other two entries given $x$ are $p(x),q(x)$. We have
+\[
+    R\le r\le2R,\quad -2R\le u\le-R,\quad -R\le t\le R.
+\]
+Indeed $r\ge p(r)$ gives $r\ge R$, and negation gives the
+bound on $u$. For $t\ge0$ the inequality $p(t)\ge t$ gives
+$t\le R$, and negation suffices again.
+The functions $p,q$ are both nonincreasing on $[-R,R]$.
+Further, $p$ is nonincreasing on $[R,2R]$ and $q$ on
+$[-2R,-R]$. Intersect with the displayed ranges. First
+intersect the interval of $t$ with the intervals obtained from
+$t=p(r)$ and $t=q(u)$. Then intersect the intervals for $r,u$
+with those obtained from $r=p(t),u=q(t)$. Use the two endpoints
+of each interval in reverse order, rounding every lower bound
+down and every upper bound up. Integer square roots suffice.
+Retain all six possible orders, taking their coordinatewise
+interval hull unless branching on the order.
+
+\subsection*{Linear equalities and colour tests}
+Use the sum-zero equations, displacement equations and rhombus
+equations of \cite[\S8]{L}. For each row $\sum_i b_ix_i=0$ with
+$b_i=\pm1$, form its interval sum and require that it contain
+zero. Intersect each variable with the range obtained by solving
+for it. Check both cyclic orientations on each triangle, using
+that rotation through $120^\circ$ permutes the three coordinates
+cyclically. Keep the interval hull of the consistent orientations.
+
+For each reflected point $i+j-k$ use both expressions
+$i+(j-k)$ and $j+(i-k)$, with the displacements already
+constrained to have unit length. Intersect the coordinate
+intervals from the two expressions, retaining possible cells of
+the specified label. Project the resulting interval constraints
+back onto the summands. No centre is needed at coordinate
+distance greater than $4S$ from the centre of $i$, since the
+point is at unit distance from $i$. The tests of possible
+additional colours on intersections of circles and the
+consistency of forced choices are those of \cite[\S8]{L}.
+For the latter test use \texttt{coherent} at recursion depth
+at least two. Repeat interval contraction at most twelve times
+per call. A valid solution persists through each pass.
+
+Here the hypothesis that the points are in cell interiors is
+used. Reject a box when the interval for a point in one
+coordinate no longer intersects the open interval of radius
+$S$ about the corresponding centre coordinate. This is a
+strict test at an actual cell side. Ordinary bisections of
+search intervals still keep both copies of the splitting point.
+
+If a box survives, choose the displacement with largest
+coordinate width. For width at least $S$, split by the six
+possible orders when at least two orders remain and every
+resulting box is a proper restriction. Otherwise bisect the
+widest coordinate of that displacement. A surviving box of
+width at most one in all displacements, excessive depth, or
+exhaustion of a box budget is reported as a failure, never
+as an exclusion.
+
+The $1193$ centre lists gave $10885$ initial tests of chosen
+witness lists after preliminary contraction and colour checks.
+Including recursive subdivisions, the verification visited
+$57985$ boxes, with maximum depth $28$. All were excluded.
+This completes the proof of Theorem~\ref{main}.

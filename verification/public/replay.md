@@ -2,7 +2,7 @@
 
 [Edition and review scope](README.md) · [Evidence](evidence.json) · [Original checks](../computations.md) · [Open questions and omissions](gaps.md)
 
-Use a clean checkout of `public-v1.47.0`, with the distributed file bytes, CPython 3.11 or later, and assertions enabled. Run the commands from the root of the collection. The default replay uses the Python standard library. It can take a considerable time, especially for the harmonic certificates. The script names the check in progress. To see the mathematical groups individually, use the separate commands below.
+Use a clean checkout of `public-v1.48.0`, with the distributed file bytes, CPython 3.11 or later, and assertions enabled. Run the commands from the root of the collection. The default replay uses the Python standard library. It can take a considerable time, especially for the harmonic certificates. The script names the check in progress. To see the mathematical groups individually, use the separate commands below.
 
 ~~~sh
 python -E -B -X utf8 scripts/protocol_a.py --hashes
@@ -10,12 +10,13 @@ python -E -B -X utf8 scripts/protocol_a.py --quick
 python -E -B -X utf8 scripts/protocol_a.py
 ~~~
 
-The first command checks file names, SHA-256 values, command records and output digests. It treats the evidence file itself as the reference. The Git tag fixes that file. The second adds the first fifteen checks in the table. The third includes all sixteen and checks the inventory again at the end. The driver ignores Git administration and Python bytecode cache directories. Build products and unrelated files should be kept outside the checkout. Each program runs from a fixed list of arguments. No command is taken from a historical record.
+The first command checks file names, SHA-256 values, command records and output digests. It treats the evidence file itself as the reference. The Git tag fixes that file. The second adds the first sixteen checks in the table. The third includes all seventeen and checks the inventory again at the end. The driver ignores Git administration and Python bytecode cache directories. Build products and unrelated files should be kept outside the checkout. Each program runs from a fixed list of arguments. No command is taken from a historical record.
 
 | Program | What is checked |
 | --- | --- |
-| [check_coverage.py](../../scripts/check_coverage.py) | All 143 pairs, scope rows, note register, reading copies, digests of distributed PDFs, local Markdown references and recorded PDF destinations. Negative cases include bad locations and incomplete tables. The program uses the recorded PDF annotation and rendering tables. |
+| [check_coverage.py](../../scripts/check_coverage.py) | All 144 pairs, scope rows, note register, reading copies, digests of distributed PDFs, local Markdown references and recorded PDF destinations. Negative cases include bad locations and incomplete tables. The program uses the recorded PDF annotation and rendering tables. |
 | [Elliptic curves](../../research/bsd-rank/check.py) | All 28 papers, their research and review records, labels, volume references and [exact computations](../../research/bsd-rank/computations/LEDGER.md), including three negative tests. |
+| [Five colours for at most 465 unit pairs](../../research/hn-86/replay.py) | All 112,901 placements, 21,600 angular intervals, 64,800 endpoint entries, 707 maxima, 41,011 local inequalities and 176 degree calculations. [Exact replay and independent implementations](../../research/hn-86/CHECKS.md). |
 | [Planar construction and unit pairs](../../research/hn-459/replay.py) | Weighted rotations, the angular and distance estimates, 307 geometric cases, the order-85 test and an exact 961-vertex prefix. [Instructions](../../research/hn-459/CHECKS.md). |
 | [Lower bound for six colours, version 1.46](../../research/hn-85/replay.py) | Two area estimates, 307 geometric cases, triangle and pair inequalities, coefficient transcription and three altered records. [Instructions](../../research/hn-85/README.md). |
 | [Six colours, version 1.44](../../research/hn-bounds/replay.py) | The scalar and angular estimates, the lower-bound enumeration and negative tests. See the [reproduction instructions](../../research/hn-bounds/VERIFICATION.md). |

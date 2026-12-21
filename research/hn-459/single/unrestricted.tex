@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\title{Rigidity of five-colourings over the field of order 25}
+\author{}\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $C$ be the graph on $\F_{25}^2$ in which $x$ and $y$ are
+adjacent if $(x_1-y_1)^2+(x_2-y_2)^2=1$. In every proper
+five-colouring of $C$ each vertex sees all four other colours.
+We give a computer-assisted proof by reducing the local configurations
+at a vertex to $33575$ cases and checking a finite deduction for each.
+Neither a symmetry nor a degree bound on the colouring is needed.
+We also prove a stability theorem on finite sets lying over the
+vertices of a graph with this property. The conclusion for $C$
+gives an explicit obstruction to colourings of planar configurations
+that depend only on additive invariants modulo five.
+\end{abstract}
+
+\section{The finite graph}
+
+Call a vertex \emph{flexible} in a proper colouring if changing its
+colour alone can produce another proper colouring with the same
+palette. A graph is \emph{rigid for $k$ colours} if it is
+$k$-colourable and no vertex in any proper $k$-colouring is flexible.
+Here and below a colouring may use fewer than the allowed number of
+colours. In particular, a nonempty graph rigid for $k$ colours has
+chromatic number $k$.
+
+Write $\F_{25}=\F_5[w]$, with $w^2=2$. Identify
+$(a+bw,c+dw)$ with $(a,b,c,d)\in\F_5^4$. Set
+\[
+ U=\{(a,b,c,d):a^2+c^2+2(b^2+d^2)=1,\quad ab+cd=0\}.
+\]
+Thus the norm-one graph $C$ is the Cayley graph of $\F_5^4$ with
+step set $U$. The companion paper~\cite{quartic} classifies
+proper five-colourings that are quartic in these four coordinates,
+or have a translation symmetry up to a permutation of the colours.
+We need only rigidity and can dispense with both hypotheses.
+
+\begin{theorem}\label{main}
+The graph $C$ is rigid for five colours.
+\end{theorem}
+\begin{proof}
+The linear function $a+b+c$ gives a proper colouring. For example,
+substitution on the 24 steps listed below gives each nonzero value
+six times. If flexibility occurs, translate a flexible vertex
+to zero, call its colour zero, and name the other colours so that
+its neighbours use only $1,2,3$.
+
+Number the points by $a+5b+25c+125d$, taking digits in
+$\{0,1,2,3,4\}$. The following are the four components of the
+neighbourhood of zero, written in cyclic order.
+\[
+\begin{array}{rrrrrr}
+  1&128&127&4&502&503\\
+  25&80&55&100&70&95\\
+  159&260&231&621&390&549\\
+  171&265&249&609&385&531
+\end{array}
+\]
+The two equations for $U$ check this list and give precisely the
+consecutive edges of the four cycles. A proper three-colouring of
+a six-cycle has $2^6+2=66$ possibilities, by taking the trace of
+the sixth power of the adjacency matrix of the triangle. Fixing
+the first two positions to have colours $1,2$ thus gives
+$66^4/6=3162456$ words.
+
+For $(u,v)\in U$, now in field coordinates, use the matrices
+\[
+              \begin{pmatrix}u&-v\\v&u\end{pmatrix},
+\]
+preceded optionally by negation of the second coordinate and
+optionally by simultaneous field conjugation. All 96 maps
+preserve adjacency and fix zero. Order the cycle words
+lexicographically and pass through the normalized four-tuples
+in that order. Each time an unmarked tuple is reached, retain it
+and mark its 96 images, relabelling each image to restore the
+initial $1,2$. There is a unique such relabelling of $\{1,2,3\}$
+since the first pair is adjacent. Each marked word extends if and
+only if its retained word does. This calculation retains $33575$
+words and marks exactly $3162456$ distinct normalized words.
+It checks bijectivity on all 625 points and adjacency on all
+7500 edges for every map. In particular the argument requires
+no assumption on the orbits of the other vertices.
+
+For each retained word give zero and its neighbours the prescribed
+singletons as lists, and all remaining vertices the list
+$\{0,1,2,3,4\}$. The next section specifies the finite proof that
+none of these list-colouring instances is feasible. The calculation
+ends with the empty forbidden pattern in every case, proving
+the theorem.
+\end{proof}
+
+\section{Finite deductions}
+
+A literal $(v,i)$ asserts that vertex $v$ has colour $i$.
+A \emph{forbidden pattern} is a set of literals whose simultaneous
+truth is impossible. Lists $B_v$ start at their prescribed values
+and may be shortened only by certified deductions. Every pattern
+\[
+               \{(v,i),(z,i)\},\qquad vz\in E(C),
+\]
+is forbidden. A literal fixed true by a singleton list may be
+omitted. In particular, if the only remaining literal of such
+a pattern is $(v,i)$, remove $i$ from $B_v$. Previously proved
+patterns remain valid after this change.
+
+The further rule used is elimination at a vertex. Suppose a pattern
+$A\cup\{(v,i)\}$ is forbidden. For each $j\in B_v\setminus\{i\}$
+let $A_j\cup\{(v,j)\}$ be a forbidden pattern. All the antecedents
+$A,A_j$ omit $v$. Then
+\[
+                         A\ \cup\!
+         \bigcup_{j\in B_v\setminus\{i\}} A_j
+\]
+is forbidden. Indeed, if all these assertions hold, no colour in
+$B_v$ is available at $v$. This rule proves incompatibility when
+its conclusion is empty.
+
+The file \texttt{unrestricted.js} generates and checks these
+deductions in memory. Its function \texttt{auditor} stores the
+permanently valid lists separately from the search. A numerical
+source for excluding $(v,i)$ denotes an edge to a literal of
+colour $i$, checked against the adjacency array. A compound source
+must be in a private dictionary of previously checked patterns,
+and its copy there must contain the literal being excluded. The
+checker maintains its current pattern as a partial function on
+vertices. It refuses conflicting values at one vertex, a reference
+to an absent pivot, and any elimination that reintroduces the
+eliminated vertex. To finish a deduction, every proposed literal
+must be present and is removed exactly once, with the same number
+of entries on both sides. The checker then saves a copy. It permits
+permanent deletion only with all remaining antecedents true by
+the lists, and rejection only on a forbidden pattern with no
+remaining literals.
+
+For clarity, the loop producing a proof is as follows.
+\begin{verbatim}
+propagate assigned literals along edges and checked patterns
+if this obtains a conflict without decisions:
+    check that all literals of this conflict are permanently true
+    return rejection
+if this obtains a conflict with decisions:
+    begin with the conflicting pattern
+    while two or more assertions come from the last decision level:
+        eliminate the most recently propagated such assertion
+        using the recorded reasons excluding all its other colours
+    check and save the new pattern, backtrack, and propagate it
+otherwise:
+    if all vertices are assigned, report the colouring and stop
+    choose an unassigned vertex and try a permitted colour
+\end{verbatim}
+Restarts, choice of vertices, previous trial values, and floating
+point scores affect the proposed deductions only. They cannot
+shorten the checker's lists or certify a rejection. A run hitting
+the search limit of $100000$ learned patterns in any one instance
+stops with an error. No rejection is inferred from a search limit.
+
+The following totals are from \texttt{unrestricted.txt}. Each
+row of that file covers a half-open range of retained indices,
+numbered from zero. The counters for eliminations and deletions
+are taken in the checker.
+\[
+\begin{array}{lrr}
+ &\text{total}&\text{maximum per instance}\\ \hline
+\text{checked learned patterns}&21630707&4892\\
+\text{eliminations}&256207333&56441\\
+\text{permanent deletions}&31042659&1571\\
+\text{trial assignments}&25101192&5799\\
+\text{propagated assignments}&497627373&112973
+\end{array}
+\]
+The largest learned pattern has 32 literals. The maximum number
+of learned patterns occurs at index 17544. To reproduce the
+deductions, run \texttt{node unrestricted.js}. The output reports
+the coverage count, the ordered neighbourhood, 68 consecutive
+ranges and a final completion line. Seven malformed deductions
+are tested before the main computation. A positive control supplies
+the linear colouring as singleton lists and checks that the
+search returns precisely that word. All counts in the computation
+of the instances and in the proof checks are integers represented
+exactly. The summary table by itself is not a proof certificate.
+The deterministic replay generates and verifies each deduction.
+
+\section{Stability on finite fibres}
+
+The next criterion applies to an arbitrary finite graph $B$ that
+is rigid for $k$ colours, where $k\ge2$. For each vertex $x$ put
+a nonempty finite probability space $V_x$ over it, with positive
+mass at each point. For each edge $xy$ let $\mu_{xy}$ be a coupling
+of the two probability measures, with transposed coupling on the
+reverse edge. Assume that sets of marginal probabilities $a,b$
+satisfy
+\begin{equation}\label{mix}
+      \mu_{xy}(S\times T)\ \ge\
+        ab-\lambda\sqrt{a(1-a)b(1-b)}\qquad
+                       (S\subseteq V_x,\ T\subseteq V_y)
+\end{equation}
+for some $0\le\lambda<1/(k-1)$. Join all pairs in the support of
+each coupling. Given a labelling of the resulting graph in $k$
+colours, write $e_{xy}$ for the probability of equal endpoint labels
+under $\mu_{xy}$. Choose a most frequent label $g(x)$ in each fibre.
+Let $D$ be the maximum over $x$ of the probability of missing $g(x)$
+in that fibre.
+
+\begin{theorem}\label{stability}
+Put $\rho=1-(k-1)\lambda$. If $e_{xy}<\rho/k^2$ for every edge,
+then $g$ is proper on $B$ and
+\[
+               D\le \frac{k}{\rho}
+                       \max_x\sum_{y\sim x}e_{xy}.
+\]
+In particular every proper $k$-colouring is constant on each
+fibre, and the resulting graph is rigid for $k$ colours.
+\end{theorem}
+\begin{proof}
+Two adjacent most frequent labels of the same colour would each
+have mass at least $1/k$. Inequality~\eqref{mix} gives
+$e_{xy}\ge\rho/k^2$, a contradiction.
+
+Assume $D>0$ and choose $x$ attaining it. For each of the $k-1$
+other labels $i$, let $s_i$ be its mass over $x$. Rigidity gives
+a neighbour $y_i$ with $g(y_i)=i$. These neighbours are distinct.
+Let $q_i$ be the mass there of $i$, so $q_i\ge1-D\ge1/k$.
+By~\eqref{mix} and Cauchy--Schwarz,
+\begin{align*}
+ k\sum_{y\sim x}e_{xy}
+ &\ge \sum_i\frac{e_{xy_i}}{q_i}\\
+ &\ge D-\lambda\sqrt{\frac{D}{1-D}}
+                       \sum_i\sqrt{s_i(1-s_i)}\\
+ &\ge D\left(1-\lambda\sqrt{\frac{k-1-D}{1-D}}\right)
+ \ \ge\ \rho D.
+\end{align*}
+The last inequality uses $0\le D\le(k-1)/k$. For a proper
+colouring all edge errors vanish. Conversely one may always
+pull a proper colouring back from $B$. Every point over $x$
+has a neighbour in each adjacent fibre by positivity of the
+marginals, so it sees all other labels.
+\end{proof}
+
+The strict threshold is sharp for constancy on fibres. Take two
+complete graphs on $k$ vertices, and in each pair of adjacent
+fibres use the uniform coupling on unequal labels. Its normalized
+operator is $-1/(k-1)$ on functions of mean zero, so
+\eqref{mix} holds with $\lambda=1/(k-1)$. Colouring by the
+second coordinate is proper and nonconstant on every fibre.
+
+\section{A planar consequence}
+
+Put $R=\Z_{(5)}[\sqrt2]$ and let $\pi:R^2\to\F_{25}^2$
+send $\sqrt2$ to $w$. For $z=(a+bw,c+dw)$ use the representative
+$r(z)=(a+b\sqrt2,c+d\sqrt2)$ with the least nonnegative digits.
+For each $u=(s,t)\in U$ other than $(-1,0)$ lift the parameter
+$t/(1+s)$ to $h\in\Z[\sqrt2]$ in the same way, and put
+\[
+                  \widetilde u=
+       \left(\frac{1-h^2}{1+h^2},\frac{2h}{1+h^2}\right).
+\]
+The denominator has nonzero residue $2/(1+s)$, so its inverse
+lies in $R$ by rationalization. Use $(-1,0)$ directly in the
+exceptional case. Each lift has Euclidean length one. Form
+\[
+ D=\{r(z):z\in\F_{25}^2\}
+    \cup\{r(z)+\widetilde u:z\in\F_{25}^2,\ u\in U\}.
+\]
+This is the set of at most 15625 points considered in
+\cite{sheets,quartic}.
+
+\begin{corollary}\label{physical}
+In a proper five-colouring $c$ of $D$ with flexible origin,
+at least one of the $15000$ comparisons
+\begin{equation}\label{compare}
+            c(r(z)+\widetilde u)=c(r(z+u))
+\end{equation}
+fails. Such a colouring cannot be an arbitrary function of
+additive invariants of exponent five on the group generated by
+$D$ or any larger group containing it.
+\end{corollary}
+\begin{proof}
+If all comparisons hold, the labels on $r(z)$ give a proper
+colouring of $C$. Theorem~\ref{main} supplies all four other
+colours on the neighbours of zero, and the comparisons at zero
+give all four on actual unit neighbours.
+
+The four coordinate generators of $\Z[\sqrt2]^2$ belong to $D$.
+For a homomorphism into an abelian group killed by five, the
+images of points of $D$ are determined by the four coefficient
+residues. Indeed, clear a denominator prime to five and invert
+that multiplier in the target. Consequently every comparison
+holds for any function of such images.
+\end{proof}
+
+In a random assignment of nonempty palettes disjoint on edges,
+select the least label in each palette. If the origin has more
+than one choice then it is flexible in this selection. Thus the
+probability of that event is at most the sum of the failure
+probabilities in~\eqref{compare}. If the palette law has
+translation-invariant one-point marginals on the pattern,
+the same bound holds at every vertex.
+
+The restriction in Corollary~\ref{physical} is essential.
+The plane over $\Q(\sqrt2)$ itself is bipartite by the parity
+construction in~\cite{quartic}. The result therefore does not
+give rigidity of the finite planar graph $D$. Nor does
+Theorem~\ref{main} classify all proper colourings of $C$.
+The question of obtaining a planar rigidity input for a
+single-exponential transfer remains distinct.
+
+\begin{thebibliography}{9}
+\bibitem{quartic}\emph{Quartic colourings of the norm-one graph
+over the field of order 25}, companion manuscript.
+\bibitem{sheets}\emph{A finite obstruction to periodic five-colourings
+on parallel translates}, companion manuscript.
+\end{thebibliography}
+\end{document}

@@ -6,7 +6,7 @@ This guide follows the arguments across editions. Earlier dates and version numb
 
 **Rank of elliptic curves.** The [research guide](research/bsd-rank/RESEARCH.md) covers the two rank inequalities, modularity, successive measurements, the basis bound and [changes to the proofs](research/bsd-rank/FINDINGS.md).
 
-**Six colours in the plane.** The [construction and its development](research/hn-459/RESEARCH.md) give $85\le n_6<2^{2^{2^{42}}}$. The [lower-bound notes](research/hn-459/lower/continuation/NOTES.md) explain why a graph on 85 points would need between 459 and 464 unit pairs on its vertex set. See [both papers and their reviews](research/hn-459/README.md).
+**Six colours in the plane.** The [new lower bound](research/hn-86/README.md) and the [finite construction](research/hn-459/RESEARCH.md) give $86\le n_6<2^{2^{2^{42}}}$. The [working notes](research/hn-459/lower/eighty-six/five/clean/RESEARCH.md) show how the directions of the unit segments force at least 466 unit pairs on any such point set. See the [earlier estimates and notes](research/hn-459/README.md).
 
 The [additional working versions](verification/public/working-versions.md) trace 123 earlier file states. In particular, the early revisions cited in the sums and products, Euclidean Ramsey, chromatic Smith, Curtis and polynomial recurrence reviews now have local readings. See the [file-by-file comparison](verification/public/working-versions.tsv).
 

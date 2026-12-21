@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.47.0'
+VERSION = 'public-v1.48.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
@@ -25,6 +25,7 @@ CHECKS = [
     ('BSD', ['research/bsd-rank/check.py']),
     ('H85', ['research/hn-85/replay.py']),
     ('H459', ['research/hn-459/replay.py']),
+    ('H86', ['research/hn-86/replay.py']),
     ('ARCHIVE', ['scripts/check_history.py']),
     ('RECORDS', ['scripts/check_density_history.py']),
     ('ARTICLE', ['scripts/check_density.py']),
@@ -140,6 +141,16 @@ def validate(data):
             '961 vertices, 902 edges and 48 triangles in the prefix.' in items[7]['output'] and
             'Rejected two altered case lists and an omitted neighbour.' in items[7]['output'],
             'incomplete planar checks')
+    require('233 source and result hashes agreed.' in items[8]['output'] and
+            '111398 placements. Rejected an inconsistent path.' in items[8]['output'] and
+            '228572 placements in the second table. Rejected a duplicate.' in items[8]['output'] and
+            'Discounts 35545537 38390315 and all 21600 angular intervals agreed.' in items[8]['output'] and
+            '307 markings. 112901 placements. 26890 boxes. Orders 83 to 85 excluded.' in items[8]['output'] and
+            '64800 endpoint entries agreed.' in items[8]['output'] and
+            '707 signed maxima agreed.' in items[8]['output'] and
+            '41011 discounted stars agreed.' in items[8]['output'] and
+            'Maximum 250786 at 98. Bound 4998765595683/1000000000000 < 5. Rejected m = 466.' in items[8]['output'],
+            'incomplete order 86 checks')
     require('20 whole half-lines verified' in items[-3]['output'] and
             '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
     require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')

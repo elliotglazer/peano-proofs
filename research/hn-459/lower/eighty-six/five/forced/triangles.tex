@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1.12in}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Equilateral triangles in small planar unit-distance graphs requiring six colours}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite set of $85$ points in the plane requiring at least six
+colours at distance one must determine at least $122$ equilateral
+triangles of side one. More precisely, at least $364$ unit segments
+must belong to such triangles. The estimate follows by averaging
+a four-colouring with the property that, when there are only four
+monochromatic unit segments, at least two have an equilateral
+completion among the endpoints of those four segments.
+\end{abstract}
+
+\section{Statement}
+Write $G(P)$ for the graph of all unit distances on a finite
+set $P\subset\mathbb R^2$. Let $m$ be its number of edges and
+$e$ the number of edges belonging to at least one triangle.
+Put
+\[
+ p=\frac{10270160276}{10^{12}},\qquad
+ q=\frac{646215484}{10^{12}} .
+\]
+\begin{theorem}\label{main}
+If $\chi(G(P))\ge6$, then
+\begin{equation}\label{ineq}
+                    pm+qe>5 .
+\end{equation}
+In particular, if $G(P)$ is triangle-free, then $m\ge487$.
+For $|P|=85$ the following are necessary conditions.
+\[
+\begin{array}{r|rrrrrr}
+ m &459&460&461&462&463&464\\\hline
+ \text{lower bound on }e&443&427&411&395&380&364\\
+ \text{lower bound on the number of triangles}
+                        &148&143&137&132&127&122
+\end{array}
+\]
+\end{theorem}
+The range of $m$ for $85$ points is from \cite{N}. The
+theorem does not exclude all sets of $85$ points.
+The graph in the statement includes every unit pair, even
+if one starts with a graph having some of these edges deleted.
+
+\section{The active vertices}
+We use the four-colouring of \cite[\S3]{L}. Its cells are the
+Voronoi hexagons of the triangular lattice $\Lambda$ of shortest
+length $w=143/145$, coloured by the centre class modulo
+$2\Lambda$. Throughout the geometric argument assume that every
+point of $P$ is in the interior of its cell.
+Call a monochromatic edge bad, of type $A$ if its points lie
+in one cell, and of type $B$ otherwise. Let $A,B$ also denote
+the corresponding counts. A point is active if it is an endpoint
+of a bad edge. A bad edge is forced if both it and a third
+active point form an equilateral triangle. We use $Q$ for the
+subset of edges of type $B$ satisfying the midpoint test
+of \cite[\S3]{L}, and also for their count. Neither an edge
+of type $A$ nor one in $Q$ can be forced, by the two
+equilateral-completion lemmas there.
+
+\begin{lemma}\label{four}
+Suppose $\chi(G(P))\ge6$. If $A+B=4$, at least two bad edges
+are forced.
+\end{lemma}
+The earlier inequality $A+\tfrac32 B-\tfrac12 Q\ge5$ gives
+$B-Q\ge2$ when $A+B=4$. The new assertion concerns which
+of these edges actually have an active equilateral completion.
+We prove the lemma in Section~\ref{check}.
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{four}]
+Every four-colouring has at least four bad edges by
+\cite[\S2]{L}. Let $D$ count those edges in $B\setminus Q$
+that belong to some triangle of $G(P)$. By Lemma~\ref{four}
+we have
+\[
+                            A+B+D/2\ge5 .
+\]
+Average over a uniform rotation of $P$ and an independent
+uniform translation modulo $2\Lambda$. Boundaries have
+probability zero. The property of belonging to a triangle
+is invariant under the motion. Thus with $p_A,p_B,p_Q$
+denoting the respective probabilities for one fixed edge,
+\[
+               5\le m(p_A+p_B)+e(p_B-p_Q)/2 .
+\]
+For clarity we give the rounding details. Set $t=2\arctan(1/12)$,
+$u=24/145$ and $\rho=\sqrt3$. In the integration of
+\cite[\S4]{L}, write
+\begin{align*}
+ I&=\tfrac74wu+(\tfrac14-2w^2)t
+       +(2w^2+\tfrac12)\pi/6-\rho(\tfrac54w^2-\tfrac32w+1),\\
+ I_B&=\int_0^t(\cos\theta-w)(\cos\theta-\rho\sin\theta)\,d\theta
+      =\tfrac12(t-wu-\rho(1-w)^2),\\
+ J_0&=195079346632099/524288000000000000 .
+\end{align*}
+The two overlap integrals bounding $p_A$ and $p_B$ enter
+$I$ with coefficients $1$ and $3/2$, respectively.
+The second integral is $I_B$. Giving it coefficient $1$
+and retaining the certified lower sum $J_0$ for the
+midpoint integral gives
+\[
+ p_A+p_B\le\frac{4(I-I_B/2)}{\pi w^2}<p,\qquad
+ \frac{p_B-p_Q}{2}\le\frac{2(I_B-J_0)}{\pi w^2}<q.
+\]
+For the strict comparisons use
+$173205080756887<10^{14}\sqrt3<173205080756888$
+and bound $\arctan$ by the first ten and eleven terms of
+its alternating series, using twelve and thirteen terms
+for $\arctan(1/5)$ in Machin's formula for $\pi$.
+The program \texttt{area.py} checks these inequalities
+and the table with rational arithmetic. Each triangle contains
+three edges, so at least $\lceil e/3\rceil$ triangles occur.
+\end{proof}
+
+\section{The finite calculation}\label{check}
+\begin{proof}[Proof of Lemma~\ref{four}]
+Suppose there is at most one forced edge. The case $B\le1$
+is already impossible by \cite[\S3]{L}. We describe the
+calculation for $2\le B\le4$. The programs are
+\texttt{forcing.py} and \texttt{relative.py}, using
+the pinned modules of \cite{L,M}. The changes to the
+geometric tests are detailed below.
+
+Let $J$ consist of the four bad edges on their endpoints,
+and $F$ be the full unit-distance graph on those endpoints.
+No cover of $J$ has size at most two by \cite[\S2]{L}.
+A triangle in $J$ would give three forced edges. Thus $J$
+is bipartite, and listing the component sizes as in
+\cite[\S8]{L} gives disjoint paths of orders
+\[
+                 (2,2,2,2),\qquad (3,2,2),\qquad (4,2).
+\]
+Apply the finite graph tests of \cite[\S8]{L} without
+imposing a bound on $B-Q$. These tests concern common
+neighbours, independent covers, cuts into two independent sets,
+parallelogram relations and old colours. A cut of a cover
+into two independent sets requires all four old colours among
+the common neighbours of the two sets. For a crossing pair
+with one known common neighbour the only possible second
+one is its reflection about the midpoint. As in \cite{L},
+enumerate the necessary lists of these reflected points
+and their colours, deferring requirements that might involve
+pairs without a known common neighbour. The number of coloured
+graphs surviving, with their lists, is
+\[
+\begin{array}{r|rrr}
+ \text{forced edges}& (2,2,2,2)&(3,2,2)&(4,2)\\\hline
+ 0&4&0&0\\ 1&36&2&0 .
+\end{array}
+\]
+
+For each graph mark a subset of between two and four bad
+edges that contains all forced edges, to be of type $B$.
+Take representatives up to path automorphisms preserving
+$F$ and the equality pattern of the colours. There are
+$257$ choices in all. Assign the lattice centres as in
+\cite[\S8]{L}, fixing the first marked edge to run between
+centres with difference $(4,-2,-2)$ in unscaled lattice
+coordinates. Interchanging coordinates two and three gives
+a reflection preserving this difference. Keep the
+lexicographically smaller centre list, allowing equality.
+The permutation of the old colours into the four lattice
+classes is completed in increasing order on unused colours.
+This is sufficient because the requirements on all unused
+colours are identical up to their common relabelling.
+For the two graphs with disconnected $F$ one may translate
+components independently by periods since all required
+reflected points lie in one component each. In these cases
+discard all the deferred requirements.
+
+Use the six-arc test of \cite[\S5]{M}, with scale
+$S=143\cdot64$, $R=145\cdot64$. Thus each point has three
+coordinates summing to zero, and a unit vector has squared
+coordinate norm $6R^2$. Coordinate intervals are closed
+with integral endpoints. If an interval misses the open
+cell interval in any coordinate, the box is discarded.
+No test involving the midpoint region $Q$ is used.
+
+We add the following bound for the possible colours in a
+deferred requirement. Suppose a crossing pair $i,j$ is
+nonadjacent, has no known common neighbour and is joined
+by a path in $F$. Put $v=P_i-P_j$. Intersect the coordinate
+intervals for $v$ from direct subtraction with those obtained
+by summing the displacements along a shortest path. Tighten
+again by $\sum v_a=0$. Bound $D=\sum v_a^2$ both by direct
+squaring and by the three identities
+\[
+                  2D=3v_a^2+(v_b-v_c)^2
+            \qquad(\{a,b,c\}=\{1,2,3\}).
+\]
+An empty intersection or a lower bound greater than
+$K=24R^2$ excludes the pair as a witness. If the lower bound
+is zero, use just the two unit coordinate bounds $2R$ from
+$P_i$ and $P_j$. Otherwise the two possible common neighbours
+have coordinates
+\[
+ \frac12\left((P_i)_a+(P_j)_a
+     \ \pm\ (v_b-v_c)\sqrt{\frac{K-D}{3D}}\right),
+       \qquad (a,b,c)\ \text{cyclic}.
+\]
+Indeed the vector of cyclic differences is perpendicular to
+$v$ and has squared norm $3D$. Round the square root outwards
+in steps of $1/S$ using integer square roots at the endpoints,
+first clipping the upper bound on $D$ to $K$.
+For each sign intersect with the two unit coordinate bounds
+and test that coordinate sum zero remains possible. A colour
+is possible only if a candidate cell of that colour intersects
+one of the boxes with coordinate sum zero. This can only
+remove impossible witnesses.
+
+Apply these requirements to each list of reflected points,
+using the same interval contractions, coherent colour
+assignments and exhaustive subdivisions as in \cite[\S5]{M}.
+The replay gives the following totals.
+\[
+\begin{array}{lr}
+ \text{centre assignments}&109650\\
+ \text{after contraction}&4487\\
+ \text{after the initial cut test}&1614\\
+ \text{lists entering subdivision}&13598\\
+ \text{boxes, including roots}&17370\\
+ \text{maximum depth}&13\\
+ \text{unresolved lists}&0
+\end{array}
+\]
+A depth or box limit, or a box with no remaining subdivision
+that the tests do not exclude, causes failure. Thus all
+alternatives with at most one forced edge have been excluded.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{L} \emph{Five-colourings of planar point sets with few
+unit distances}, companion paper with the bound of $459$ unit
+pairs. Sections 2--4 and 8. The original verification
+modules are in the
+\href{https://github.com/elliotglazer/peano-proofs/tree/public-v1.46.0/research/hn-85/proof}{earlier archive}.
+\bibitem{M} \emph{Five monochromatic unit pairs in a hexagonal
+colouring}, companion research note. Section 5.
+\bibitem{N} \emph{A necessary configuration for six colours
+on eighty-five planar points}, companion research note.
+\end{thebibliography}
+\end{document}

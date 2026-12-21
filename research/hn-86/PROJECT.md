@@ -1,0 +1,24 @@
+# The lower bounds for six colours
+
+[Paper](../../releases/v1.48.0/lower.pdf) · [Detailed inventory](../hn-459/lower/eighty-six/five/clean/INVENTORY.md) · [Reproduction](CHECKS.md) · [Mathematical notes](RESEARCH.md)
+
+## Statement
+
+Join each unordered pair of distinct points at distance exactly one in a finite subset $P$ of the Euclidean plane. Write $m$ for the number of these pairs. By Theorem 1, if $\chi(P)\ge6$ then $m\ge466$ and $|P|\ge86$. There is no assumption of general position or of algebraic coordinates. Completing the graph proves the order assertion also for subgraphs. Deleting edges may change the number of edges. No minimum of 466 retained edges in a noninduced subgraph is asserted. Attainability of either bound is open here.
+
+## Applications
+
+| Use | Claim and check |
+| --- | --- |
+| HN86.1 · §§2–3 | [P01–P02](../hn-459/lower/eighty-six/five/clean/INVENTORY.md) give at least four bad pairs for every four-colouring and the cell geometry. Two distinct points have at most two common unit neighbours. For random rotation and translation the finitely many cell-boundary events have measure zero. |
+| HN86.2 · §4 | [P03–P04](../hn-459/lower/eighty-six/five/clean/INVENTORY.md) check the four-pair cases on all 307 markings of 42 coloured graphs. An additional incidence argument excludes the two nonmatching triangle-free possibilities. With $X$ bad pairs and $F$ the restricted count in the paper, $X+F/2\ge5$ almost surely. At five or more bad pairs only $F\ge0$ is used. |
+| HN86.3 · §§5–7 | [P05–P07](../hn-459/lower/eighty-six/five/clean/INVENTORY.md) check the two base probabilities, the two reflected apex regions, the discount at each end and the angular majorants. An endpoint discount is taken only outside the selected apex region. The two ends are averaged. The bound on remaining competitors uses the union inequality. Convex interpolation is applied to a supremum of affine functions. |
+| HN86.4 · §§8–9 | [P08](../hn-459/lower/eighty-six/five/clean/INVENTORY.md) and [the independent calculation](../hn-459/single/review466/REVIEW.md) verify the local estimates and prefix bounds for decreasing degree lists. A minimal counterexample has minimum degree five. With $m\le465$ its order lies between 11 and 186. The maximum of the relaxed score is 250786 at order 98. Proposition 10 gives a mean no greater than $4998765595683/10^{12}<5$. This contradicts HN86.2 and proves the pair bound independently of the crossing estimates. |
+| HN86.5 · §§10–12 | [The distance certificate](../hn-459/lower/continuation/PROJECT.md) is used for both orders 84 and 85 with the actual order in the Laplacian inequality. For diameter exceeding six use the separate far-pair estimate. The [review of the combined proof](../hn-459/single/review466full/REVIEW.md) checks the change of scale and the common threshold 5206. |
+| HN86.6 · §§10–12 | [The crossing sources](../hn-85/proof/INVENTORY.md) apply to a simple graph on the original vertex set. Draw the arcs on the unit circles and choose independently among copies for each pair of endpoints. There are at most two copies. Crossing survival is at most $1/4$ and isolated vertices are retained. The affine inequality is applied before taking means. The fewer-than-84 case follows from the elementary distance count and crossing estimate in the paper. |
+
+Büngener and Kaufmann's [journal Theorem 4(a)](https://doi.org/10.7155/jgaa.v29i3.3000), p. 149, has constants $37/9,155/9$ and applies for $n>2$ with no edge-range restriction. The [conference Theorem 6(a)](https://doi.org/10.4230/LIPIcs.GD.2024.29) has constants $73/18,305/18$. With the new minimum of 466 pairs even the latter estimate suffices. At order 85 the two upper bounds are $15584/3$ and $5206$, respectively. The distance lower bound in the short-diameter case is $261647563440011/49800000000>5206$. The long-diameter bound is 5593. [The rational check](../hn-459/lower/eighty-six/five/clean/combination/limits.py) covers both estimates at orders 83, 84 and 85.
+
+## Review of the released text
+
+The [author's inventory](../hn-459/lower/eighty-six/five/clean/INVENTORY.md), [calculation review](../hn-459/lower/eighty-six/five/clean/REVIEW.md) and [separate reading](../hn-459/single/review466full/REVIEW.md) concern the proof assembled in [this source](../hn-459/lower/eighty-six/five/clean/combination/lower.tex), SHA-256 `3c5f8aa9fc475db4ce3f361ca3156e0fcb26d922346470b072e8fcce08a8cad7`. The [editorial comparison](article.py) specifies the font and PDF settings and writes out the intervals $[0,t]$ and $[t,\pi/6]$ in the split integral. The hypotheses, estimates and conclusions are unchanged. The review includes the scope of the graph inequality, the direction of rounding in the angular bounds, both crossing constants and the final contradictions. The checks are mathematical and computational. They do not constitute external refereeing or a proof in a proof assistant.
