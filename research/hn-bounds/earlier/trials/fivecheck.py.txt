@@ -1,0 +1,51 @@
+from five import *
+from mixed import Mixed,tests_at,remaining_requirements
+
+def y(shape,wid=(836,845),top=4000):
+    start=monotonic()
+    bad=baseline(shape)
+    mn=tuple(covers(bad))
+    z=Counter()
+    for a in grow_five(shape):
+        z['grown']+=1
+        cut_list=cuts(a,mn)
+        if cut_list is None: continue
+        pf=closure(a)
+        if pf is None: continue
+        g=Mixed(a,wid)
+        reached=1
+        for _ in a:
+            for k in bits(reached):
+                reached|=a[k]
+        for c in colours(a,blocks(shape)):
+            W=restricted_witnesses(a,c,cut_list,pf)
+            ww=next(W,None)
+            if ww is None: continue
+            z['cases']+=1
+            useful=[ww]
+            t=Counter()
+            for p,pi in placements(a,c,set()):
+                z['places']+=1
+                l,h=g.initial(p,True)
+                if not g.tighten(l,h,()):continue
+                z['base']+=1
+                g.cells=tests_at(p,pi)
+                for j,w in enumerate(useful):
+                    req=tuple(g.obligations(p,pi,w))
+                    g.rows=remaining_requirements(a,c,cut_list,w) if reached==(1<<len(a))-1 else []
+                    if not g.exclude(l[:],h[:],req,t):
+                        print('UNRESOLVED',shape,z,t,a,c,p,pi,w,'time',round(monotonic()-start,1),flush=True)
+                        return
+                    if t['boxes']>top:
+                        print('BUDGET',shape,z,t,a,c,p,pi,w,'time',round(monotonic()-start,1),flush=True)
+                        return
+                    if j==len(useful)-1:
+                        nw=next(W,None)
+                        if nw is not None: useful.append(nw)
+            z.update(t)
+            if z['cases']%25==0:print('working',shape,z,'time',round(monotonic()-start,1),flush=True)
+    print('DONE',shape,z,'time',round(monotonic()-start,1),flush=True)
+
+for i,t in enumerate(S5):
+    if not sys.argv[1:] or str(i) in sys.argv[1:]:
+        y(t)

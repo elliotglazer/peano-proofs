@@ -2,7 +2,7 @@
 
 [Research guide](../RESEARCH.md) · [Articles and statements](papers.md) · [Archived arguments](../research/history/catalogue.md) · [Calculations](computations.md)
 
-The register covers **4,033 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
+The register covers **4,067 Markdown documents** under `research/`. The [second part](public/transfer/notes.md) indexes 2,517 documents on finite groups, graph isomorphism, number theory and PL topology, with links to the relevant papers and verification records.
 
 The [Part VI register](#part-vi) adds 51 documents on abelian Sylow 2-subgroups. The [uniform abc register](#uniform-abc) adds 12 on the four-exponential bound in IΣ₁.
 
@@ -1627,3 +1627,42 @@ The [guide to the paper](../research/abc-isigma1/RESEARCH.md) covers `abc-isigma
 | [`RESEARCH`](../research/abc-isigma1/RESEARCH.md) | Research history of the uniform abc argument | Edition record |
 | [`REVIEW`](../research/abc-isigma1/REVIEW.md) | Closing mathematical review | Edition record |
 | [`VERIFICATION`](../research/abc-isigma1/VERIFICATION.md) | Claim and application inventory for abc in IΣ₁ | Edition record |
+
+## Six colours in the plane
+
+| Working paper or record | Main papers | Verification |
+| --- | --- | --- |
+| [directions · hn-hyperbola · INVENTORY](../research/hn-bounds/directions/hn-hyperbola/INVENTORY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-hyperbola · NOTES](../research/hn-bounds/directions/hn-hyperbola/NOTES.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-hyperbola · PROJECT](../research/hn-bounds/directions/hn-hyperbola/PROJECT.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-hyperbola · REVIEW](../research/hn-bounds/directions/hn-hyperbola/REVIEW.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-periods · INVENTORY](../research/hn-bounds/directions/hn-periods/INVENTORY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-periods · NOTES](../research/hn-bounds/directions/hn-periods/NOTES.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-periods · PROJECT](../research/hn-bounds/directions/hn-periods/PROJECT.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-periods · REVIEW](../research/hn-bounds/directions/hn-periods/REVIEW.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-single · agent · INVENTORY](../research/hn-bounds/directions/hn-single/agent/INVENTORY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-single · agent · NOTES](../research/hn-bounds/directions/hn-single/agent/NOTES.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-single · agent · PROJECT](../research/hn-bounds/directions/hn-single/agent/PROJECT.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [directions · hn-single · agent · RATIOS_INVENTORY](../research/hn-bounds/directions/hn-single/agent/RATIOS_INVENTORY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · H82 · CHECKS](../research/hn-bounds/earlier/H82/CHECKS.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · H82 · INVENTORY](../research/hn-bounds/earlier/H82/INVENTORY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · H82 · NOTES](../research/hn-bounds/earlier/H82/NOTES.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · H82 · PROJECT](../research/hn-bounds/earlier/H82/PROJECT.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · H83 · CHECKS](../research/hn-bounds/earlier/H83/CHECKS.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · H83 · INVENTORY](../research/hn-bounds/earlier/H83/INVENTORY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · H83 · NOTES](../research/hn-bounds/earlier/H83/NOTES.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · H83 · PROJECT](../research/hn-bounds/earlier/H83/PROJECT.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · PINS](../research/hn-bounds/earlier/PINS.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · README](../research/hn-bounds/earlier/README.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [earlier · REPLAY](../research/hn-bounds/earlier/REPLAY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [FINDINGS](../research/hn-bounds/FINDINGS.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [lower · CHECKS](../research/hn-bounds/lower/CHECKS.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [lower · INVENTORY](../research/hn-bounds/lower/INVENTORY.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [lower · NOTES](../research/hn-bounds/lower/NOTES.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [lower · PROJECT](../research/hn-bounds/lower/PROJECT.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [PROJECT](../research/hn-bounds/PROJECT.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [README](../research/hn-bounds/README.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [RESEARCH](../research/hn-bounds/RESEARCH.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [upper · bands-review](../research/hn-bounds/upper/bands-review.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [upper · full · AUTHOR_REVIEW](../research/hn-bounds/upper/full/AUTHOR_REVIEW.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |
+| [VERIFICATION](../research/hn-bounds/VERIFICATION.md) | [Construction](../releases/v1.44.0/double.pdf) · [Lower bound](../releases/v1.44.0/lower.pdf) | [Records](../research/hn-bounds/VERIFICATION.md) |

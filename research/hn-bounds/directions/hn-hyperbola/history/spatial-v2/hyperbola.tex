@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1.15in}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lo}{\log_2}
+\newcommand{\vp}{v_p}
+\newcommand{\Lp}{\mathcal L}
+\DeclareMathOperator{\KL}{D}
+\title{An exponential bound for the independence density\\of a truncated $p$-adic hyperbola}
+\author{}
+\date{Working draft, 20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $p$ be any prime. In a pair of $p$-adic integers forbid
+differences $(p^tu,p^{L-1-t}/u)$ for $0\le t<L$ and $u$ a
+unit. We prove that the Haar measure of a measurable independent
+set is less than $2^{-L/640}$. In fact a set of density
+$\delta\ge 2^{-L/640}$ contains such pairs with probability at least
+$\delta^2/625$ under the uniform choice of the location, the valuation
+and the unit. We first prove the assertion on finite residue rings.
+The key estimate controls the concentration of a set in small
+rectangles at a typical valuation. It uses conditional entropy in the
+two different orders of the coordinates. The same argument gives
+a quantitative comparison for colourings with an auxiliary residue
+coordinate. For a fixed finite set of split primes we construct
+finite sets in the plane on which any proper five-colouring
+must have Fourier mass outside a prescribed system of spatial
+and residue characters, assuming a periodic agreement bound.
+\end{abstract}
+
+\section{The result}
+
+For $L\ge1$, $m\ge L$ put $R_m=\Z/p^m\Z$. Use uniform probability
+on finite groups. For any choice of units $b_0,\dots,b_{L-1}$ define
+\[
+ \mathcal C(S)=\E_{t,z,u}\,
+ \ind_S(z)\ind_S\bigl(z+(p^tu,p^{L-1-t}b_tu^{-1})\bigr),
+ \quad z\in R_m^2,\quad u\in R_m^\times,\quad 0\le t<L .
+\]
+The three choices are independent. One can also use $\Z_p$ in place
+of $R_m$, with its Haar probability measure and the normalized
+restriction to the units.
+\begin{theorem}\label{main}
+For either of these groups and every measurable $S$ of density
+$\delta\ge 2^{-L/640}$ we have
+\[
+                   \mathcal C(S)\ \ge\ \delta^2/625.
+\]
+\end{theorem}
+
+Consider the graph on $\Q_p^2$ whose allowed differences are
+$(a,1/a)$ with $p^{-T}\le |a|_p\le p^T$, $T$ a nonnegative integer.
+Bardestani and Mallahi-Karai \cite[Theorem~3.7]{BM} gave the
+lower bound $1+(2T+1)/4$ for its Borel chromatic number by estimating
+the Fourier transform of a measure on the hyperbola.
+
+\begin{corollary}\label{borel}
+The measurable chromatic number of this graph is greater than
+$2^{(2T+1)/640}$. This also holds for its restriction to
+$(p^{-T}\Z_p)^2$.
+\end{corollary}
+\begin{proof}
+Scale the last square by $p^T$. The differences are precisely the
+ones in Theorem~\ref{main} for $L=2T+1$ and $b_t=1$. Each colour
+class in a measurable proper colouring has measure strictly less
+than $2^{-L/640}$ on the scaled square.
+\end{proof}
+
+The reciprocal condition correlates the two unit factors, even
+after fixing their valuations. To keep track of it, we condition
+on the first $t$ digits of the first point coordinate and the
+first $L-1-t$ digits of the second. The remaining problem on each
+rectangle involves the ordinary complete sum with phase
+$au+b/u$. At a fine resolution that sum is small. The difficulty
+is that the normalized indicator of a sparse set can have a large
+second moment. We will remove a controlled fraction of the mass
+to bound all those second moments at once.
+
+\section{The entropy estimate}
+
+It suffices to consider multiples $m$ of $16$ with $m\ge112$.
+Indeed the inverse image of a set under reduction from a larger
+modulus has the same density and the same value of $\mathcal C$,
+since both points and units reduce uniformly. In what follows
+$S\subset R_m^2$ and $e=\lo(1/\delta)$. Write
+$(X,Y)$ for a uniform point of $S$. Digits are taken in base $p$
+with the least significant digit first. Append independent uniform
+digits to each of $X,Y$ so that both have length $2m$. Write $X_{:i}$
+for the prefix of length $i$, with the same convention for $Y$.
+All probabilities in this section refer to this experiment. All
+entropies and relative entropies are in bits.
+
+For $0\le i<2m$ let $q_i^X$ be the conditional probability vector
+of the next digit $X_{i+1}$ given $X_{:i}$ and the entire string $Y$.
+It is evaluated at the realized conditioning data. Define
+\[
+ d_i^X=\sum_a q_i^X(a)\lo(pq_i^X(a)),\qquad
+ \lambda=\frac{1}{\lo p},\qquad
+ r_i^X=\lo\sum_a q_i^X(a)(p q_i^X(a))^\lambda.
+\]
+Zero probabilities contribute zero. Interchange $X$ and $Y$
+for $d_i^Y,r_i^Y$.
+
+\begin{lemma}\label{cost}
+For each of the two coordinates
+\[
+         \sum_i\E d_i^X\le e,\qquad 0\le r_i^X\le (21/10)d_i^X.
+\]
+\end{lemma}
+\begin{proof}
+The first sum equals $2m\lo p-H(X\mid Y)$. Use
+$H(X,Y)=4m\lo p-e$ and $H(Y)\le2m\lo p$.
+Jensen's inequality gives $r_i^X\ge0$. For $p=2$ write the two
+probabilities as $(1\pm z)/2$. Then
+$r_i^X=\lo(1+z^2)\le z^2/\ln2\le 2d_i^X$,
+where the last inequality follows by differentiating twice.
+
+For $p\ge3$, on $0\le x\le p$ we have
+\[
+ x^{1+\lambda}-1-(1+\lambda)(x-1)
+ \le 2\lambda(1+\lambda)(x\ln x-x+1).
+\]
+The values and derivatives agree at one, and the inequality
+between second derivatives follows from $x^\lambda\le 2$.
+Average at $x=pq_i^X(a)$ with weights $1/p$ and use
+$\ln y\le y-1$. This gives $r_i^X\le 2\lambda(1+\lambda)d_i^X$.
+Since $3^7>2^{11}$, we have $\lambda<7/11$, which suffices.
+\end{proof}
+
+Take $t$ independently uniform in $\{0,\ldots,L-1\}$ and set
+$s=L-1-t$. Put $B=(X_{:t},Y_{:s})$, always keeping $t$ known.
+For $1\le h\le m$ write $U=X_{t+1:t+h}$, $V=Y_{s+1:s+h}$,
+where both endpoints of the indicated range are included. Let $F_h$
+be the density, relative to uniform digits, of $(U,V)$ conditional
+on $B$. In particular its value at the random pair is
+\[
+                    F_h(U,V)=p^{2h}\Pp(U,V\mid B).
+\]
+Here and below a probability of a random value means the conditional
+mass function at that value. The convention of adding uniform digits
+also covers $h$ extending beyond the original digits of either string.
+
+\begin{lemma}\label{coarse}
+For fixed $h\le m$, let $\theta_h(B)$ be the total variation distance
+of the conditional law of $(U,V)$ from uniform. Then
+\[
+                  \E_{t,B}\theta_h(B)\le \sqrt{(\ln2)he/L}.
+\]
+\end{lemma}
+\begin{proof}
+The expected relative entropy at fixed $t$ is
+$2h\lo p-H(U,V\mid B)$. Expand the entropy in the order $U,V$.
+For each digit condition additionally on the entire opposite
+string. This can only decrease conditional entropy, giving an
+upper bound for the deficit of
+\[
+                \sum_{i=t}^{t+h-1}\E d_i^X+
+                \sum_{i=s}^{s+h-1}\E d_i^Y .
+\]
+In the sum over $t$ each term occurs at most $h$ times.
+The mean deficit is thus at most $2he/L$.
+For clarity, on merging the atoms according to whether the density
+exceeds one, relative entropy decreases by the log-sum inequality.
+For binary probabilities $a,b$, the relative entropy in natural
+units is at least $2(a-b)^2$, since its second derivative in $a$
+is at least four and its minimum occurs at $a=b$. The difference
+of the merged probabilities is the total variation distance.
+The assertion follows from Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}\label{fine}
+Let $h_j=112+16j$, $a_j=40+7j$ for $j\ge0$. Under the joint law
+of $t$ and the point of $S$,
+\[
+ \Pp\{\text{some }h_j\le m\text{ has }F_{h_j}(U,V)>p^{a_j}\}
+              \ \le\ \frac{294e}{5L}+\frac1{32}.
+\]
+\end{lemma}
+\begin{proof}
+First discard the outcomes for which at least one of
+\begin{equation}\label{maximal}
+  \sum_{i=t}^{t+h-1} r_i^X\le h/14,\qquad
+  \sum_{i=s}^{s+h-1} r_i^Y\le h/14
+\end{equation}
+fails for some $1\le h\le m$. At a fixed outcome of the digit
+strings, mark each offending start for the first inequality.
+From the leftmost marked start take a witnessing interval, and
+repeat at the first marked start beyond that interval. These
+intervals are disjoint and cover the marked starts. Their total
+length is at most $14\sum_i r_i^X$. The count for $s$ uses the
+same argument. Averaging and using Lemma~\ref{cost} bounds the
+discarded probability by $14\cdot2\cdot(21/10)e/L$.
+
+For fixed $t,h$ put
+\[
+         P_X=\Pp(U\mid X_{:t},Y),\qquad
+         P_Y=\Pp(V\mid X,Y_{:s}).
+\]
+These are positive almost surely. Define four nonnegative variables
+\begin{align*}
+ Z_1&=\frac{\Pp(U\mid B)}{P_X},&
+ Z_2&=\frac{\Pp(V\mid B,U)}{P_Y},\\
+ Z_3&=(p^h P_X)^\lambda\,2^{-\sum_{i=t}^{t+h-1}r_i^X},&
+ Z_4&=(p^h P_Y)^\lambda\,2^{-\sum_{i=s}^{s+h-1}r_i^Y}.
+\end{align*}
+Each has expectation at most one. For $Z_1$ sum first over $U$
+given $X_{:t},Y$. For $Z_2$ sum over $V$ given $X,Y_{:s}$,
+which already specify $B,U$. In either case the numerator may
+assign mass outside the support of the denominator. For $Z_3$
+expand $P_X$ into successive conditional probabilities.
+The factor for each digit has conditional expectation one by the
+definition of $r_i^X$. Iterating gives $\E Z_3=1$, and the same
+holds for $Z_4$.
+
+As $\lambda\le1$, H\"older's inequality and concavity yield
+\[
+               \E\bigl(Z_1^\lambda Z_2^\lambda Z_3 Z_4\bigr)^{1/4}
+                       \le 1.
+\]
+The product inside the parentheses is $F_h(U,V)^\lambda$ times
+$2^{-\sum r_i^X-\sum r_i^Y}$ over the two intervals in
+\eqref{maximal}. On the retained outcomes it is at least
+$F_h(U,V)^\lambda 2^{-h/7}$. For $h=h_j$ the probability of
+exceeding $p^{a_j}$ in the lemma while retaining \eqref{maximal}
+is at most
+\[
+                   2^{-(a_j-h_j/7)/4}\le 2^{-6-j}.
+\]
+This estimate used the unconditional expectation of the product.
+In particular it requires no independence after discarding the
+marked starts. Summing over $j$ proves the claim.
+\end{proof}
+
+\section{The complete sum and truncation of the density}
+
+For any unit $b\in R_m$ let $A_b$ denote averaging over the
+translations $(u,b/u)$ with $u$ uniform on $R_m^\times$.
+For $0\le h\le m$ let $P_h$ denote conditional expectation
+on the first $h$ digits of each coordinate. It is an orthogonal
+projection for uniform probability.
+
+\begin{lemma}\label{fourier}
+On the range of $P_h-P_{h-1}$, $h\ge2$, the operator norm of $A_b$
+is at most $8p^{-\lfloor h/2\rfloor}$.
+\end{lemma}
+\begin{proof}
+The characters on this range have conductor $p^h$ and the
+corresponding multiplier is
+\[
+ \frac1{|R_h^\times|}\sum_{u\in R_h^\times}
+       \exp\left(2\pi i \frac{a u+c/u}{p^h}\right),
+\]
+with at least one of $a,c$ a unit. Put $k=\lfloor h/2\rfloor$.
+Average over $u\mapsto u+p^{h-k}v$ with $v$ modulo $p^k$.
+The quadratic remainder vanishes modulo $p^h$, so only
+$a u^2=c\bmod p^k$ can contribute. Both coefficients must then
+be units. There are at most four roots among units modulo $p^k$.
+Indeed the quotient of two roots squares to one. At odd $p$ this
+forces one of the two factors of $z^2-1$ to vanish. At two, for
+$k\ge3$ one of $z\pm1$ has valuation one, so the other is zero
+modulo $2^{k-1}$. The cases $k=1,2$ are immediate. The proportion
+of surviving units is at most $4/(p^k-p^{k-1})\le8p^{-k}$.
+\end{proof}
+
+\begin{lemma}\label{trim}
+Fix $t,B$ of positive probability and use the conditional density
+$f=F_m$ on $R_m^2$. Write $h_*=96$. There is $0\le g\le f$
+of mass $w=\E_{\rm unif}g$ for which
+\begin{align}
+  1-w &\le \theta_{h_*}(B)+
+     \Pp\{\exists j:\ h_j\le m,\ F_{h_j}>p^{a_j}\mid B\},
+       \label{loss}\\
+  \langle f,A_{b_t} f\rangle &\ge
+       \max\{0,\,2w-1-1/16\}. \label{positivity}
+\end{align}
+\end{lemma}
+\begin{proof}
+In each cell at depth $h_*$ first reduce $f$ proportionally
+until its average there is at most one. This removes exactly
+$\theta_{h_*}(B)$ of its mass. Delete the whole mass in any
+offending finer cell in \eqref{loss}, using the original
+conditional densities. This gives $g$ with $0\le P_{h_*}g\le1$
+and $P_{h_j}g\le p^{a_j}$ at each tested depth.
+In particular the squared norm at the latter depth is at most
+$p^{a_j}w$.
+
+Each $P_h$ commutes with $A_{b_t}$. With $g_0=P_{h_*}g$, positivity
+of the averaging kernel gives
+\[
+       \langle g_0,A_{b_t}g_0\rangle
+        =2w-1+\langle 1-g_0,A_{b_t}(1-g_0)\rangle\ge2w-1 .
+\]
+For the band $97+16j\le h\le h_j$ with $h_j\le m$,
+Lemma~\ref{fourier} bounds the absolute contribution by
+\[
+             8p^{-48-8j}p^{40+7j}w\le 2^{-5-j}.
+\]
+All bands together therefore cost at most $1/16$. As $g\le f$
+and the kernel is nonnegative, \eqref{positivity} follows.
+\end{proof}
+
+\section{Proof and a colour comparison}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Give $t$ its uniform law and initially take $B$ from a uniform
+point of the ambient square. Denote this average by $\E_0$. With
+$\delta_B$ the relative density of $S$ in this rectangle, the
+distribution of $t,B$ from Section~2 has density $\delta_B/\delta$
+relative to this law. The two components of the translation preserve the prefixes
+of lengths $t,s$. On discarding these prefixes they become
+$(u,b_t/u)$ on the two respective tails. Uniformly appending
+digits gives precisely the operator $A_{b_t}$ on $R_m^2$, since
+membership is independent of the appended digits. Consequently
+\[
+             \mathcal C(S)=\E_0\,\delta_B^2
+                               \langle f,A_{b_t} f\rangle.
+\]
+Set the contribution of empty rectangles to zero.
+
+Let $a_B=\max(0,2w-1-1/16)$ for a nonempty rectangle and set
+$a_B=0$ otherwise. By Lemmas~\ref{coarse}, \ref{fine} and \ref{trim},
+the expected loss $1-w$ in the law of Section~2 is at most
+\[
+ \sqrt{96(\ln 2)/640}+\frac{294}{5\cdot640}+\frac1{32}
+             < \frac{13}{40}+\frac{147}{1600}+\frac1{32}.
+\]
+Here $\ln2<7/10$ follows by summing the first four terms for
+$\exp(7/10)$. Hence $\E_0\delta_B a_B>\delta/25$.
+Cauchy--Schwarz and $a_B\le1$ give
+\[
+ \mathcal C(S)\ \ge\ \E_0\delta_B^2 a_B
+       \ \ge\ (\E_0\delta_B a_B)^2\ >\ \delta^2/625 .
+\]
+
+For $\Z_p^2$ approximate $S$ in measure by finite unions of
+residue rectangles of increasing depth. One may take the
+approximating densities at least $\delta$ by adding cells,
+with additional error at most the original error plus one
+cell measure. Both marginals of the pair are uniform. Thus
+changing the set by measure $\eta$ changes its pair probability
+by at most $2\eta$. Passage to the limit proves the assertion.
+\end{proof}
+
+For applications it is useful to keep an arbitrary prescribed
+coupling on a separate space. In particular the same auxiliary
+residue index may be used in the premise for every colour.
+
+\begin{corollary}\label{labels}
+Let $(x,y)$ have any joint distribution and let $c(x,z)$ be a
+measurable labelling with $k$ colours on the product
+of the underlying space with $R_m^2$ or $\Z_p^2$. Assume
+\[
+             \Pp\{c(x,z)=c(y,z)\}\ge\epsilon>0,
+             \qquad L\ge640\lo(2k/\epsilon),
+\]
+where $z$ is independent and uniform. Write
+$D_t(u)=(p^tu,p^{L-1-t}b_t/u)$ with choices as in
+Theorem~\ref{main}. Then
+\[
+      \Pp\{c(x,z)=c(y,z+D_t(u))\}
+                     \ge \frac{\epsilon^2}{2500k}
+\]
+for independent $t,u$.
+\end{corollary}
+\begin{proof}
+For fixed $x,y$ let $S_i$ consist of the indices $z$ at which
+both labels are $i$. Drop the sets of density below
+$\epsilon/(2k)$. The total retained density has expectation at
+least $\epsilon/2$. The events that both indices belong to the
+same retained $S_i$ are disjoint, and each implies the required
+equality. By Theorem~\ref{main} the sum of their probabilities is
+at least the sum of the squared retained densities divided by
+$625$. Cauchy--Schwarz in the colours and then in $x,y$ proves
+the result.
+\end{proof}
+
+For example, $x,y$ can be the ends of a random directed unit
+segment on a flat torus. An agreement bound for every fixed
+auxiliary coordinate gives the hypothesis by averaging.
+We next give a finite version in which the two motions
+are sampled using a single list of algebraic unit vectors.
+
+\section{A finite set of planar unit vectors}\label{spatial}
+
+We give a consequence in which the auxiliary motion of
+Corollary~\ref{labels} occurs on the same steps as the angular
+motion. The conclusion is an obstruction for a specified range of
+frequencies of a colouring. There is no restriction on its dependence
+on the prescribed local coordinates.
+
+Assume that every periodic five-colouring of the Euclidean plane
+constant on the squares of a grid of mesh $1/n$, with positive
+integral coordinate periods, has probability at least $2^{-e}$
+of equal labels at the ends of a uniform unit step. The starting
+point is uniform modulo the periods, independently of the angle.
+Here $e\ge0$ is an integer. Retain this as an explicit hypothesis.
+The application to the plane uses the value $e=259025$ in
+\cite[Corollary~2]{FT}.
+
+Let $S$ be any finite set of primes containing two and $N\ge1$
+a power of two. Write
+\[
+  a=2|S|,\qquad B_j=2^j(e+14)-14\quad(0\le j\le a),
+  \qquad B=B_a .
+\]
+Use the following integers:
+\begin{align*}
+  r&=320(B_{a-1}+4),& L&=2r+1,\\
+  D&=\prod_{p\in S}p^r,& C&=\prod_{p\in S}p^{r+1},\\
+  T&=2^{B+8}C,& M&=2^{B+10}TN,\\
+  H&=2B+22+\lo N,& R&=\prod_{p\in S}p^{2L+4}.
+\end{align*}
+Write $A=8\prod_{p\in S,\ p>2}p$ and take $d_1,d_2$ to be the
+positive squarefree parts of $A-1,A(A-1)-1$ respectively. They
+are coprime, both congruent to seven modulo eight, and greater
+than one. At each $p\in S$ the two numbers $-d_j$ are squares of
+$p$-adic units. At odd $p$ this follows by reducing the displayed
+integers and lifting a simple root one digit at a time. At two,
+an odd square root modulo $2^k$, $k\ge3$, can be adjusted by
+$2^{k-1}$ to obtain a root modulo $2^{k+1}$, which gives a
+compatible limit. Fix such roots. Put $d=d_1d_2$ and
+$\rho_j=i\sqrt{d_j}$. Use the ring
+$\mathcal O=\Z[\rho_1,\rho_2]$, with ordered basis
+$1,\rho_1,\rho_2,\rho_1\rho_2$ and conjugation changing both signs.
+In these coordinates write
+\[
+  \phi_\pm(x)=x_0+\rho_1x_1\pm\rho_2x_2\pm\rho_1\rho_2x_3,
+  \qquad \Phi(x)=(\phi_+(x),\phi_-(x)).
+\]
+The real map $\Phi$ has orthogonal columns of lengths
+$\sqrt{2},\sqrt{2d_1},\sqrt{2d_2},\sqrt{2d}$. The map
+$\phi_+$ alone is injective on $\Q^4$, as seen from real and
+imaginary parts. At $p\in S$ let $\Phi_p$ be evaluation at the
+four choices of signs of the fixed roots. Its rows are ordered
+in conjugate pairs. Its matrix is a sign matrix with orthogonal
+columns of length two times a diagonal matrix of units. Its inverse
+has entries in $\frac14\Z_p$.
+
+For an integer $Q$ prime to the primes of $S$ put
+\begin{align*}
+ \Gamma&=\{x\in(4DQ)^{-1}\Z^4:
+             p^r\Phi_p(x)\in\Z_p^4\ (p\in S)\},\\
+ X&=\Gamma/T\Z^4,\quad
+ \mathcal A=\prod_{p\in S}(\Z/p^L\Z)^4,\qquad
+ \sigma(x)=(p^r\Phi_p(x)\bmod p^L)_{p\in S}.
+\end{align*}
+The map $\sigma$ is defined on $X$, since $p^{L-r}\mid T$.
+Every tuple in $\mathcal A$ occurs. Indeed prescribe the vector
+of numerator coefficients $4DQx$ at each $p$ by applying
+$4DQp^{-r}\Phi_p^{-1}$ to any lifts of the desired digits.
+These local vectors are integral. The Chinese remainder theorem
+to precision $p^{L+2}$ in the numerator gives a common vector
+with the prescribed image. The kernel contains $(C/Q)\Z^4$
+modulo $T\Z^4$.
+
+For $k\in\Z^4$ and a character $\eta$ of $\mathcal A$ define
+\[
+       \chi_{k,\eta}(x)=\exp(2\pi i k\cdot x/T)\eta(\sigma(x)).
+\]
+If $Q>2MC/T$ these characters are distinct for
+$\|k\|_\infty<M$. Indeed restrict a putative equality to the
+kernel lattice just exhibited and then use surjectivity.
+Call the characters with $\|k\|_\infty\le TN$ the set $\mathcal B_N$.
+For a colouring $c$ of $X$ let
+\[
+  \omega_c(\chi)=\sum_{i=1}^{5}
+             |\E_{x\in X}\ind_{\{c(x)=i\}}\overline{\chi(x)}|^2 .
+\]
+This is a probability on the character group by finite Parseval.
+
+\begin{theorem}\label{escape}
+Under the stated planar hypothesis there is an explicit $Q>2MC/T$,
+coprime to the primes of $S$, and a probability $\nu$ on a finite
+list of actual unit vectors in $\phi_+(\Gamma)$ with the following
+property. Use the vertex set
+\[
+           W=\phi_+\bigl(\Gamma\cap[0,T)^4\bigr)
+\]
+and identify its colourings with those of $X$. In any proper
+five-colouring of $W$,
+\begin{equation}\label{negative}
+ \sum_{\chi\notin\mathcal B_N}
+       \omega_c(\chi)\bigl(-\Re\E_{w\sim\nu}\chi(\phi_+^{-1}w)\bigr)_+
+                      >2^{-B-1}.
+\end{equation}
+In particular more than $2^{-B-1}$ of the Fourier mass lies
+outside $\mathcal B_N$. The order is at most $(4DQT)^4$.
+For explicit bounds one may take
+\begin{align*}
+ J&=2(H+6)+2\sum_{p\in S}(2r+pL),\\
+ U&=2^{H+8}(J+1)dR,\qquad
+ Q\ \le\ (1+4MC/T)\,(4U)^{4J}.
+\end{align*}
+Thus for fixed $S$ the logarithm of the order is
+$O_S((1+e+\log N)^2)$. The coordinates are rational combinations
+of the displayed square roots, with coefficient numerators below
+$4DQT$ in absolute value and common denominator $4DQ$.
+\end{theorem}
+
+\subsection{The choice of directions}
+
+A signature assigns to each of the two conjugate pairs at every
+$p\in S$ a valuation $v\in[-r,r]\cap\Z$ and a unit $u$ modulo
+$p^L$. We require the first component of a direction to have
+valuation $v$ and unit part $u$ at that precision. The second
+must be its reciprocal. We prove the approximation needed
+here directly.
+
+\begin{lemma}\label{directions}
+For every pair of complex units $(z_+,z_-)$ and every signature
+there is a vector $y\in\Gamma$ with this signature and
+\[
+           |\phi_\pm(y)|=1,\qquad |\phi_\pm(y)-z_\pm|\le 2^{-H}.
+\]
+One common $Q$ as in Theorem~\ref{escape} works, using at most
+$2^J$ possible vectors. The choices can depend on the angles
+through just the indices of $2^{H+6}$ equal arcs on each circle.
+\end{lemma}
+\begin{proof}
+First specify a single entry of a table of directions, with
+arbitrary signature and target pair. Choose $Z\in\mathcal O$.
+For each local pair prescribe its two evaluations to be
+\[
+           4p^{\max(v,0)}u,\qquad 4p^{\max(-v,0)}
+                          \pmod {p^{2L+4}}
+\]
+using an integer representative of $u$. Applying $\Phi_p^{-1}$
+to the prescribed values gives integral local coefficient vectors.
+Choose $Z$ congruent to these vectors in each coefficient to the
+displayed precision. Thus $Z/\bar Z$ has the prescribed signature,
+since removal of the powers of $p$ and the factor four leaves
+at least $L$ digits of precision in both units. The two complex
+targets have unit square roots $\xi_\pm$. In the resulting
+coefficient progression of spacing $R$ choose nearest values to
+$\Phi^{-1}(U\xi_+,U\xi_-)$, breaking ties towards the smaller
+integer. In either embedding the error is at most $2dR$ by the
+column bounds. Hence both images of $Z$ have modulus between
+$U/2$ and $2U$, and $Z/\bar Z$ approximates the targets to
+within $8dR/U$. The quotient lies in
+$|\operatorname{Norm} Z|^{-1}\mathcal O$ and the absolute norm is
+at most $(2U)^4$.
+
+For each pair take $r$ copies of each unit valuation increment
+$+1,-1$, with unit part one, and at most $pL$ factors for the unit
+digits. Take the possible nonzero first digits and then, at each
+$j=1,\ldots,L-1$, the factors $1+c p^j$, $0\le c<p$.
+Multiplying a partial choice by one such factor realizes any
+next digit. All other signatures are neutral and the complex
+targets are one for these entries. Add $H+6$ binary angular
+increments in each complex embedding for a grid of order
+$2^{H+6}$, with trivial signatures. There are at most $J$
+entries. A subproduct realizes every signature and both left
+endpoints of a pair of equal arcs. By telescoping unit products
+the accumulated error is at most $8JdR/U$ in either embedding.
+Adding the arc length $2\pi\,2^{-H-6}$ still gives error below
+$2^{-H}$. Only subproducts made by these rules are used.
+
+Take the product of the absolute norms of the table entries
+$Z$ with all factors in $S$ removed. Multiply by $1+4MC/T$,
+which is one modulo every prime in $S$. This gives the claimed
+$Q$. At a prime outside $S$ it clears all denominators of the
+subproducts. At the primes in $S$ the chosen valuations and
+the inverse matrix bound give integrality of $4D$ times their
+coefficients. This proves membership in $\Gamma$.
+All target angles used to construct the table are dyadic
+fractions of a turn, so comparisons for the nearest coefficients
+are algebraic. Square roots at a unit can be chosen by taking
+the half angle in $[0,\pi)$. This is a finite prescription.
+\end{proof}
+
+\subsection{Agreement on the product}
+
+Put $\mathbb T=\R^4/T\Z^4$ with normalized Lebesgue measure.
+Let $Y=\Phi^{-1}(z_+,z_-)$ for independent uniform complex
+units. Independently take an increment $V$ on $\mathcal A$ by
+using the reciprocal step of Theorem~\ref{main} on each of its
+$a$ pairs with $m=L$ and $b_t=1$. All the choices at different
+pairs are independent.
+
+\begin{lemma}\label{product}
+Let $f_i(x,\alpha)$ be continuous nonnegative functions on
+$\mathbb T\times\mathcal A$ with $\sum_{i=1}^5 f_i=1$.
+For independent uniform $x,\alpha$, independent also of $Y,V$,
+\[
+        \E\sum_{i=1}^5 f_i(x,\alpha) f_i(x+Y,\alpha+V)
+                        \ \ge\ 2^{-B}.
+\]
+\end{lemma}
+\begin{proof}
+First consider deterministic labels constant on a finite box
+partition of $\mathbb T$ for each value of $\alpha$. At fixed
+$\alpha$ take a uniform $x_0\in\mathbb T$ and a uniform plane
+rotation $R_0$. Pull the labels back by the affine map
+\[
+                v\longmapsto x_0+\Phi^{-1}(v,R_0v)
+\]
+on an integral square $[0,P)^2$. Approximating by a grid
+colouring and extending periodically gives agreement at least
+$2^{-e}$ by the hypothesis. Indeed the boundaries of the
+pullback have area zero for almost every $x_0$, by translation
+averaging. The grid approximations converge almost everywhere,
+and the probability that a unit step leaves the square is at
+most $2/P$. Consequently agreement on the pullback without
+wrapping is at least $2^{-e}-2/P$ after averaging. The starting
+image is uniform by $x_0$ and the two directions are independent
+and uniform by $R_0$. Let $P$ tend to infinity.
+
+Now insert the $a$ auxiliary motions in order. At each step fix
+all unused coordinates, taking the physical starting and ending
+positions and all previously used coordinates as the coupled
+pair in Corollary~\ref{labels}. If the previous bound is
+$2^{-B_j}$, the new bound is at least
+$2^{-2B_j}/12500\ge2^{-B_{j+1}}$. Our choice of $L$ suffices
+since $\lo 10<4$ and $B_j\le B_{a-1}$ at every use. This proves
+the assertion for deterministic labels.
+
+Finally subdivide the real torus into small boxes and choose
+labels independently on all the boxes at all the indices with
+probabilities taken at one point of each box. The two sampled
+positions are always in different boxes for sufficiently fine
+mesh. Indeed $1/\sqrt d\le\|Y\|_2\le1$ and $T>2$.
+Upon taking the expectation of agreement over the random labels,
+independence therefore gives the product of the two probabilities.
+Uniform continuity proves the assertion.
+\end{proof}
+
+\subsection{Fourier mass outside the prescribed frequencies}
+
+\begin{proof}[Proof of Theorem~\ref{escape}]
+The pair $Y,V$ in Lemma~\ref{product} specifies the two angles
+and the signatures in Lemma~\ref{directions}. For a step at
+valuation $t$ the signature valuation is $t-r$. Select the
+corresponding $y$. We have, exactly,
+\[
+             \sigma(y)=V,\qquad
+             \|y-Y\|_2\le2^{-H},\qquad \|y\|_2\le1 .
+\]
+Here the last bound follows from the two exact unit lengths.
+Take $\nu$ to be the law of $\phi_+(y)$. The arc probabilities
+and all the local probabilities are rational.
+
+Use the nonnegative kernel
+\[
+ K_M(x)=\prod_{j=0}^3
+       \frac1M\left|\sum_{l=0}^{M-1}
+                         \exp(2\pi i l x_j/T)\right|^2 .
+\]
+It has mean one on $\mathbb T$ and coefficient
+$\tau(k)=\prod_j(1-|k_j|/M)_+$, by multiplying out.
+Write $c_i$ for the colour indicators on $X$. Put
+\[
+        f_i(x,\alpha)=\E_{z\in X\,:\,\sigma(z)=\alpha}
+                                  K_M(x-z)c_i(z).
+\]
+These are continuous probability vectors. In fact every nonzero
+frequency in the kernel vanishes on averaging over a fibre, by
+the injectivity check preceding Theorem~\ref{escape}. At frequency
+$(k,\eta)$ the coefficient of $f_i$ is
+$\tau(k)\widehat{c_i}(\chi_{k,\eta})$.
+
+Write $m(\chi)=\E\chi(y)$ on $X$. For $\|k\|_\infty<M$,
+\[
+ \left|m(\chi_{k,\eta})-
+       \E\exp(2\pi i k\cdot Y/T)\eta(V)\right|
+       \le 4\pi(M/T)2^{-H}<2^{-B-8}.
+\]
+Define $b(\chi)=\tau(k)^2$ on these distinct characters and
+zero elsewhere. By Lemma~\ref{product}, expanding its finite
+Fourier series and using $\sum_\chi\omega_c(\chi)=1$, we obtain
+\[
+     \sum_\chi b(\chi)\omega_c(\chi)\Re m(\chi)
+                           \ge 2^{-B}-2^{-B-8}.
+\]
+On the other hand $\sum_\chi\omega_c(\chi)\Re m(\chi)$ is the
+actual agreement on $X$. For a proper colouring it is at most
+$4/T\le 2^{-B-6}$. To see this, each coordinate of a uniform
+representative in $[0,T)^4$ is uniform on its projected cyclic
+group. A shift by a lattice vector $y$ wraps that coordinate
+with probability $|y_j|/T$. With no wrap the two projected
+vertices in $W$ are a genuine unit pair.
+
+Subtract the last two comparisons. On $\mathcal B_N$ we have
+$1-b(\chi)\le8TN/M=2^{-B-7}$. Bounding the remaining terms by
+their positive parts proves \eqref{negative}. The order and
+coordinate bounds follow from the defining grid of $\Gamma$.
+\end{proof}
+
+In particular a sufficient additional estimate would be a
+lower bound $-2^{-B-1}$ for the real part of the multiplier
+outside $\mathcal B_N$. The construction does not supply this
+estimate. The auxiliary denominators used for the angular
+approximation introduce further characters, and enlarging $N$
+changes the graph. Thus one cannot take $N$ to infinity on a
+fixed finite graph in this argument.
+
+\begin{thebibliography}{9}
+\bibitem{BM} M.~Bardestani and K.~Mallahi-Karai,
+\emph{On a generalization of the Hadwiger--Nelson problem},
+\href{https://arxiv.org/abs/1507.05300}{arXiv:1507.05300}.
+\bibitem{FT} \emph{Finite six-chromatic unit-distance graphs in
+the plane and exponential bounds in higher dimensions},
+Peano Proofs, v1.40.0, 2026,
+\href{https://github.com/elliotglazer/peano-proofs/blob/main/releases/v1.40.0/double.tex}{TeX source}.
+\end{thebibliography}
+\end{document}

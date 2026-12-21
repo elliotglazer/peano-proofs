@@ -6,7 +6,9 @@
 
 ## Current edition
 
-Cite the paper, theorem and public tag `public-v1.43.0`. The [public evidence](evidence.json) applies to this checkout. The [current comparison](v143-changes.tsv) starts from `public-v1.42.0` at `c14ceae7bf61d1821e9f8345e06855e878e6fa06`. The new [abc paper](../../releases/abc-isigma1-v1.0.0/abc.pdf) and [research handoff](../../research/abc-isigma1/RESEARCH.md) are also tagged `abc-isigma1-v1.0.0`. The [opening table](../../README.md#start-with-the-arithmetic-system) lists the new uniform result under IΣ₁. The PA papers remain available in the comparison and article registers.
+Cite the paper, theorem and public tag `public-v1.44.0`. The [current comparison](v144-changes.tsv) starts from `public-v1.43.0` at `e945f985cb5703a533e0c36dc94038e7cdee061b`. The [two papers on the six-colour problem](../../research/hn-bounds/README.md) share the tag `hn-bounds-v1.0.0`.
+
+Earlier data for `public-v1.43.0`. The [public evidence](evidence.json) at that tag applied to that checkout. The [1.43 comparison](v143-changes.tsv) starts from `public-v1.42.0` at `c14ceae7bf61d1821e9f8345e06855e878e6fa06`. The new [abc paper](../../releases/abc-isigma1-v1.0.0/abc.pdf) and [research handoff](../../research/abc-isigma1/RESEARCH.md) are also tagged `abc-isigma1-v1.0.0`. The [opening table](../../README.md#start-with-the-arithmetic-system) lists the new uniform result under IΣ₁. The PA papers remain available in the comparison and article registers.
 
 Version 1.43 updates the digest of the [release register](../releases.md) in [the T30 input list](../../research/cfsg-transfer/Work/T30/Inputs.sha256) and the digest of that list in [the work inventory](../../research/cfsg-transfer/Work/SHA256SUMS). The earlier editions and the previous paper texts are unchanged. The T30 input comparison applies to this checkout. Historical readings retain their original scope.
 

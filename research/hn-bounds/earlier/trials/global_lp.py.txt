@@ -1,0 +1,47 @@
+import numpy as np
+from scipy.special import j0
+from scipy.optimize import linprog
+from time import monotonic
+
+def setup(n=82,m=451,R=3.8,K=180,M=151,T=125):
+    D=2*m/n
+    d=np.unique(np.round(np.r_[np.arange(K+1)*R/K,1,np.sqrt(3),2],8))
+    d1=d[d<=2]
+    d2=d[d<=np.sqrt(2)]
+    us=np.r_[d,d1,d2]
+    vs=np.r_[d,d1,np.sqrt(4-d2*d2)]
+    C=np.r_[np.zeros(len(d)),np.ones(len(d1)),2*np.ones(len(d2))]
+    N=n*(n-1)/2
+    F=(us>2).astype(float)
+    e=((us==1).astype(float)+(vs==1).astype(float))*.5
+    shapes=[(C*.0+1,N),(C,D*(D-1)*n/2),(e,m)]
+    eq=[shapes[0]]
+    rows=[(-C,-shapes[1][1]),(-e,-m)]
+    def avg(u,v=None):
+        if v is None:
+            return (u(us)+u(vs))/2
+        return (u+v)/2
+    for k in range(1,49):
+        g=avg(lambda d:np.cos(k*np.arccos(np.clip(1-d**2/2,-1,1))))
+        rows.append((-g*C,m))
+    t=np.r_[0,.03,np.linspace(.1,10,T),np.linspace(10.1,50,T//2),np.linspace(51,120,T//4)]
+    for j in t:
+        if j>0:
+            g=avg(lambda d:j0(j*d))
+            rows.append((-g,n/2))
+            phi=(1-g)/(1-j0(j))
+        else: phi=avg(lambda d:d*d)
+        for l in (np.linspace(3,27,13) if j<10 else np.linspace(5,19,5)):
+            rows.append((C*(phi-2)-l*l/n*phi,2*m*(1-l)))
+    contrib=C+2*F
+    b=np.array([y for a,y in rows]);A=np.stack([a for a,y in rows])
+    res=linprog(contrib,A_ub=A,b_ub=b,A_eq=np.stack([a for a,y in eq]),b_eq=np.array([y for a,y in eq]))
+    print(res.success,res.message,flush=True)
+    if res.success:
+        x=res.x
+        print('n,m,bound,cap',n,m,res.fun,n*(n-1)-4*(37*m-155*(n-2))/9,'sum',x@C,'far',x@F,'X',x@avg(lambda d:d*d),'unit',x@e)
+        print('active',[(round(us[i],4),int(C[i]),round(x[i],3)) for i in np.where(x>1.e-4)[0]])
+        print('dual',[(i,round(z,6)) for i,z in enumerate(res.ineqlin.marginals) if abs(z)>1.e-8][:80])
+if __name__=='__main__':
+    for R in (2,2.5,3,4):
+        setup(R=R)

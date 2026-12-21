@@ -2,7 +2,7 @@
 
 **Public edition · IΣ₁, R44, R43 and PG156.** [By proof system](../STRENGTH.md) · [Current claims and their limits](guide.md) · [Research guide](../RESEARCH.md) · [Public evidence](public/evidence.json)
 
-The 105 current papers have 5,799 pages, including the 143-page prime-gap paper. Four earlier editions retained for comparison bring the total to 109 pairs and 6,174 pages. See the [new papers on Σ₁ induction](public/transfer/README.md). The [36-page unit-distance paper](exponential.md) extends the two earlier planar editions. One [density paper](density.md) replaces five article entries. The [original bound paper](../research/history/editions/regressive.pdf) was issued on a separate tag. Its result is included in Theorem 86.1.
+The 106 current papers have 5,817 pages, including the 143-page prime-gap paper. Five earlier editions retained for comparison bring the total to 111 pairs and 6,228 pages. See the [new papers on Σ₁ induction](public/transfer/README.md). The [unit-distance papers](../research/hn-bounds/README.md) bound the least order of a six-chromatic graph. One [density paper](density.md) replaces five article entries. The [original bound paper](../research/history/editions/regressive.pdf) was issued on a separate tag. Its result is included in Theorem 86.1.
 
 ## Articles
 
@@ -98,7 +98,8 @@ The 105 current papers have 5,799 pages, including the 143-page prime-gap paper.
 | [A combinatorial counterexample to the four-dimensional PL Poincaré conjecture in Peano arithmetic](../releases/v1.27.0/pl4.pdf) | [TeX](../releases/v1.27.0/pl4.tex) | 221 | [R31-01–05](pl4.md), Theorem 1.1 and §§31–33 |
 | [An explicit abc inequality in Peano arithmetic with four exponentiations](../releases/v1.28.0/abc4.pdf) | [TeX](../releases/v1.28.0/abc4.tex) | 55 | [A4](four-level.md) |
 | [Dependence on coefficient length in the odd zeta comparison](../releases/v1.28.0/coefficients.pdf) | [TeX](../releases/v1.28.0/coefficients.tex) | 7 | [CG](odd-values.md) |
-| [Finite six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](../releases/v1.40.0/double.pdf) | [TeX](../releases/v1.40.0/double.tex) | 36 | [HN-44](exponential.md), Theorem 1, Corollaries 2, 17 and 18, Lemmas 19–24, Theorem 25 and Proposition 26. |
+| [The order of six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](../releases/v1.44.0/double.pdf) | [TeX](../releases/v1.44.0/double.tex) | 39 | [HN-U](../research/hn-bounds/VERIFICATION.md), Theorem 1 and Corollary 2, p. 2. Corollaries 17–18 and Theorem 25, pp. 25–26 and 33. |
+| [Five-colouring finite point sets with few unit distances](../releases/v1.44.0/lower.pdf) | [TeX](../releases/v1.44.0/lower.tex) | 15 | [HN-L](../research/hn-bounds/lower/INVENTORY.md), Theorem 1, p. 1. Proposition 7, p. 4. |
 | [The extended Riemann hypothesis and $\Sigma_1$ induction](../releases/v1.28.0/erh-isigma1.pdf) | [TeX](../releases/v1.28.0/erh-isigma1.tex) | 181 | [E](induction.md) |
 | [Ternary Goldbach from the extended Riemann hypothesis with $\Sigma_1$ induction](../releases/v1.28.0/goldbach-isigma1.pdf) | [TeX](../releases/v1.28.0/goldbach-isigma1.tex) | 45 | [TG](goldbach.md) |
 | [Maxwell states on the completed pad](../releases/v1.28.0/maxwell-pa.pdf) | [TeX](../releases/v1.28.0/maxwell-pa.tex) | 6 | [MX](maxwell.md) |
@@ -116,10 +117,11 @@ The 105 current papers have 5,799 pages, including the 143-page prime-gap paper.
 
 ## Earlier editions retained for comparison
 
-Use the [revised Schanuel proof](../releases/v1.28.0/schanuel.pdf) with the [correction record](maxwell.md) and the [unit-distance paper with exponential bounds](../releases/v1.40.0/double.pdf) for current statements. These four earlier pairs preserve the references in the original reviews.
+Use the [revised Schanuel proof](../releases/v1.28.0/schanuel.pdf) with the [correction record](maxwell.md) and the [unit-distance paper with exponential bounds](../releases/v1.44.0/double.pdf) for current statements. These five earlier pairs preserve the references in the original reviews.
 
 | Paper | Source | Pages | Scope and proof locations |
 | --- | --- | ---: | --- |
+| [Finite six-chromatic unit-distance graphs in the plane and exponential bounds in higher dimensions](../releases/v1.40.0/double.pdf) | [TeX](../releases/v1.40.0/double.tex) | 36 | [HN-44](exponential.md), Theorem 1, Corollaries 2, 17 and 18, Lemmas 19–24, Theorem 25 and Proposition 26. |
 | [Finite descriptions in the classification of finite simple groups](../releases/cfsg-audit-v1.0.0/cfsg.pdf) | [TeX](../releases/cfsg-audit-v1.0.0/cfsg.tex) | 46 | [C1–C7](../research/cfsg-isigma1/CHECKS.md), §§2, 11 and 21 |
 | [Finite six-chromatic unit-distance graphs in the plane](../releases/v1.21.0/double.pdf) | [TeX](../releases/v1.21.0/double.tex) | 22 | [DE-C1–C6](double.md), Theorem 1, Corollary 2, Propositions 3, 10 and 13, Lemmas 4–9 and 11–12, Corollaries 14–15, Proposition 16 and Corollary 17. |
 | [Finite six-chromatic unit-distance graphs in the plane, with Corollary 18](../releases/v1.28.0/double.pdf) | [TeX](../releases/v1.28.0/double.tex) | 23 | [HN-6](dimension.md) |

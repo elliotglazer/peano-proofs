@@ -1,5 +1,7 @@
 # Verification inventory
 
+**Six colours in the plane.** [HN-U and HN-L](../research/hn-bounds/VERIFICATION.md) give the application and computation records for the two papers in version 1.44.
+
 **Public edition.** Read the [system index](../STRENGTH.md), [editorial record](public/README.md), [replay instructions](public/replay.md) and [qualification list](public/gaps.md) with this inventory. The [prime-gap argument](../research/prime-gaps-156/CHECKS.md) has a distinct application record. The [Smith–Toda follow-up](public/smith-toda.md) concerns individual steps. The [three-level abc question](three-handoff.md) remains open.
 
 **Rational abc in IΣ₁.** [AI1–AI5](../research/abc-isigma1/VERIFICATION.md) cover the uniform exponent, the four-exponential bound, the best constant and the two main constructions. See the [scope](../research/abc-isigma1/PROJECT.md), [findings](../research/abc-isigma1/FINDINGS.md), [computations](../research/abc-isigma1/CHECKS.md), [closing review](../research/abc-isigma1/REVIEW.md) and [research notes](../research/abc-isigma1/RESEARCH.md).

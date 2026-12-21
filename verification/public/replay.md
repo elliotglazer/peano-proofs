@@ -2,7 +2,7 @@
 
 [Edition and review scope](README.md) · [Evidence](evidence.json) · [Original checks](../computations.md) · [Open questions and omissions](gaps.md)
 
-Use a clean checkout of `public-v1.43.0`, with the distributed file bytes, CPython 3.11 or later, and assertions enabled. Run the commands from the root of the collection. The default replay uses the Python standard library. It can take a considerable time, especially for the harmonic certificates. The script names the check in progress. To see the mathematical groups individually, use the separate commands below.
+Use a clean checkout of `public-v1.44.0`, with the distributed file bytes, CPython 3.11 or later, and assertions enabled. Run the commands from the root of the collection. The default replay uses the Python standard library. It can take a considerable time, especially for the harmonic certificates. The script names the check in progress. To see the mathematical groups individually, use the separate commands below.
 
 ~~~sh
 python -E -B -X utf8 scripts/protocol_a.py --hashes
@@ -10,11 +10,12 @@ python -E -B -X utf8 scripts/protocol_a.py --quick
 python -E -B -X utf8 scripts/protocol_a.py
 ~~~
 
-The first command checks file names, SHA-256 values, command records and output digests. It treats the evidence file itself as the reference. The Git tag fixes that file. The second adds the first eleven checks in the table. The third includes all twelve and checks the inventory again at the end. The driver ignores Git administration and Python bytecode cache directories. Build products and unrelated files should be kept outside the checkout. Each program runs from a fixed list of arguments. No command is taken from a historical record.
+The first command checks file names, SHA-256 values, command records and output digests. It treats the evidence file itself as the reference. The Git tag fixes that file. The second adds the first twelve checks in the table. The third includes all thirteen and checks the inventory again at the end. The driver ignores Git administration and Python bytecode cache directories. Build products and unrelated files should be kept outside the checkout. Each program runs from a fixed list of arguments. No command is taken from a historical record.
 
 | Program | What is checked |
 | --- | --- |
-| [check_coverage.py](../../scripts/check_coverage.py) | All 109 pairs, scope rows, note register, reading copies, digests of distributed PDFs, local Markdown references and recorded PDF destinations. Negative cases include bad locations and incomplete tables. The program uses the recorded PDF annotation and rendering tables. |
+| [check_coverage.py](../../scripts/check_coverage.py) | All 111 pairs, scope rows, note register, reading copies, digests of distributed PDFs, local Markdown references and recorded PDF destinations. Negative cases include bad locations and incomplete tables. The program uses the recorded PDF annotation and rendering tables. |
+| [Six colours](../../research/hn-bounds/replay.py) | The scalar and angular estimates, the lower-bound enumeration and negative tests. See the [reproduction instructions](../../research/hn-bounds/VERIFICATION.md). |
 | [check_transfer.py](../../scripts/check_transfer.py) | The ten papers of public edition 1.41, 60 earlier readings, 4,210 inventory entries, eleven output comparisons and the classification manuscript assembly. See [the detailed instructions](transfer/checks.md). |
 | [Part VI](../../research/cfsg-abelian/check.py) | Release inventories, chapter expansion, 112 statement locations, closing readings, preserved calculation outputs and the altered-output control. For numerical and image reproduction see below. |
 | [Uniform abc](../../research/abc-isigma1/check.py) | Input and release digests, exact rational margins, nine altered numerical inputs, two TeX revisions and a rejected change to a stored revision. |

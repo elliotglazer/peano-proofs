@@ -1,0 +1,47 @@
+from global_lp import *
+from scipy.special import j1
+
+def prob(n=82,m=451,R=7,K=220,dens=51,J=j0,tlist=None,ks=range(1,9),ll=None,out=False):
+    D=2*m/n
+    d=np.unique(np.r_[np.linspace(0,2,K),1,np.sqrt(3)])
+    d1=d
+    d2=d[d<1.415]
+    d0=np.r_[d,np.linspace(2.0001,R,K)]
+    us=np.r_[d0,d1,d2]
+    vs=np.r_[d0,d1,np.sqrt(4-d2*d2)]
+    C=np.r_[np.zeros(len(d0)),np.ones(len(d1)),2*np.ones(len(d2))]
+    N=n*(n-1)/2
+    F=(us>2).astype(float)
+    e=((us==1).astype(float)+(vs==1).astype(float))*.5
+    rows=[(-C,-D*(D-1)*n/2,('degs',)),(-e,-m,('unit',))]
+    def avg(f):
+        return (f(us)+f(vs))/2
+    for k in ks:
+        g=avg(lambda d:np.cos(k*np.arccos(np.clip(1-d**2/2,-1,1))))
+        rows.append((-g*C,m,('ang',k)))
+    t=np.linspace(.5,5.5,dens) if tlist is None else tlist
+    for j in t:
+        g=avg(lambda d:J(j*d))
+        rows.append((-g,n/2,('cov',j)))
+        alpha=1-J(j)
+        phi=(1-g)/alpha
+        ls=np.arange(4,18) if ll is None else ll
+        for l in ls:
+            rows.append((C*(phi-2)-l*l/n*phi,2*m*(1-l),('lap',j,l)))
+    contrib=C+2*F
+    b=np.array([y for a,y,_ in rows]);A=np.stack([a for a,y,_ in rows])
+    res=linprog(contrib,A_ub=A,b_ub=b,A_eq=np.ones((1,len(C))),b_eq=np.array([N]),method='highs-ds')
+    if not res.success:
+        print(res.message);return
+    x=res.x
+    dual={rows[i][2]:float(-z) for i,z in enumerate(res.ineqlin.marginals) if z<-1e-8}
+    print('n,m,bound,cap,excess',n,m,round(res.fun,3),round(n*(n-1)-4*(37*m-155*(n-2))/9,3),round(res.fun-n*(n-1)+4*(37*m-155*(n-2))/9,3),'eq',res.eqlin.marginals[0],'size',len(dual),flush=True)
+    if out:
+        print('active',[(round(float(us[i]),4),int(C[i]),round(float(x[i]),3)) for i in np.where(x>1.e-4)[0]])
+        print('dual',{tuple(v.item() if isinstance(v,np.generic) else v for v in k):round(t,7) for k,t in dual.items()})
+    return res.fun,dual
+if __name__=='__main__':
+    for J in (j0,lambda t:np.sinc(t/np.pi),lambda t:np.exp(-t*t/4)):
+        print(J)
+        for n in (82,83,84,85):
+            prob(n=n,R=12,J=J,dens=26,K=140,out=n==82)

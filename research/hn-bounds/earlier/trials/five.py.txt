@@ -1,0 +1,122 @@
+import sys
+from verify import *
+from functools import lru_cache
+from itertools import groupby
+from time import monotonic
+
+P={i:paths([i]) for i in range(2,7)}
+def pattern(n,*es):
+    ret=[0]*n
+    for i,j in es:
+        ret[i]|=1<<j
+        ret[j]|=1<<i
+    return tuple(ret)
+P["Y"]=pattern(4,(0,1),(0,2),(0,3))
+P["F"]=pattern(5,(0,1),(0,2),(0,3),(1,4))
+P["G"]=pattern(6,(0,1),(0,2),(0,3),(1,4),(2,5))
+P["C"]=pattern(5,(0,1),(1,2),(2,3),(3,4),(4,0))
+S5=((6,),("G",),("C",),(5,2),("F",2),(4,3),(4,2,2),("Y",2,2),(3,3,2),(3,2,2,2),(2,2,2,2,2))
+
+@lru_cache(None)
+def auto(t):
+    q=P[t]
+    return tuple(p for p in permutations(range(len(q)))
+                 if all(q[p[i]]>>p[j]&1 for i,j in edges(q)))
+
+def canonical(shape,a):
+    deg=tuple(b.bit_count() for b in a)
+    color=tuple((deg[i],tuple(sorted(deg[j] for j in bits(b)))) for i,b in enumerate(a))
+    g=[((),())]
+    pos=0
+    options=[]
+    for t in shape:
+        local=[tuple(i+pos for i in p) for p in auto(t)]
+        seq=[tuple(color[i] for i in p) for p in local]
+        m=min(seq)
+        options.append(((str(t),m),tuple(p for p,c in zip(local,seq) if c==m)))
+        pos+=len(P[t])
+    groups=[]
+    for sig,z in groupby(sorted(options),key=lambda x:x[0]):
+        tmp=[]
+        for seq in permutations([x[1] for x in z]):
+            for subp in product(*seq):
+                tmp.append(sum(subp,()))
+        groups.append(tmp)
+    best=None
+    for p in product(*groups):
+        p=sum(p,())
+        inv=[None]*len(a)
+        for i,j in enumerate(p):
+            inv[j]=1<<i
+        v=tuple(sum(inv[j] for j in bits(a[i])) for i in p)
+        if best is None or v<best: best=v
+    return best
+
+@lru_cache(None)
+def blocks(shape):
+    return parts(tuple(len(P[t]) for t in shape))
+
+@lru_cache(None)
+def baseline(shape):
+    return tuple(b<<s[0] for t,s in zip(shape,blocks(shape)) for b in P[t])
+
+@lru_cache(None)
+def cross(shape):
+    a=baseline(shape[:-1])
+    b=P[shape[-1]]
+    k=len(a)
+    opts=tuple(j for j in range(1<<k) if independent(a,j))
+    ret=[]
+    for masks in product(opts,repeat=len(b)):
+        if any(masks[i]&masks[j] for i,j in edges(b)): continue
+        ret.append(tuple(sum(1<<(k+j) for j,x in enumerate(masks) if x>>i&1) for i in range(k))+masks)
+    return ret
+
+def grow_five(shape,top=True):
+    seen=set()
+    if len(shape)==1:
+        yield P[shape[0]]
+        return
+    bad=baseline(shape)
+    mn=tuple(covers(bad))
+    q=cross(shape)
+    for a in grow_five(shape[:-1],False):
+        old=a+bad[len(a):]
+        for panel in q:
+            b=tuple(x|y for x,y in zip(old,panel))
+            if any(b[i]&b[j] for i,j in edges(bad)): continue
+            if top and any(independent(b,m) for m in mn): continue
+            if not small_graph(b): continue
+            key=canonical(shape,b)
+            if key in seen: continue
+            seen.add(key)
+            yield b
+
+def stats(shape):
+    t=monotonic()
+    z=Counter()
+    bad=baseline(shape)
+    mn=tuple(covers(bad))
+    for a in grow_five(shape):
+        z['F']+=1
+        r=cuts(a,mn)
+        if r is None: continue
+        pf=closure(a)
+        if pf is None: continue
+        z['F2']+=1
+        for c in colours(a,blocks(shape)):
+            z['color']+=1
+            W=restricted_witnesses(a,c,r,pf)
+            if next(W,None) is not None:
+                z['candidate']+=1
+                seen=1
+                for q in W:
+                    seen+=1
+                    if seen>=100: break
+                z['witness']+=seen
+    print(shape,z,round(monotonic()-t,1),flush=True)
+
+if __name__=='__main__':
+    for i,q in enumerate(S5):
+        if not sys.argv[1:] or str(i) in sys.argv[1:]:
+            stats(q)

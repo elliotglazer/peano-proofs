@@ -10,6 +10,12 @@ Counts in earlier entries refer to their named editions. An unversioned article 
 
 [Scope](../PROJECT.md) · [Inventory](README.md) · [Assembly and findings](assembly.md) · [Evidence](computations.md) · [Labor](labor.md)
 
+## public-v1.44.0 · 21 December 2026
+
+[The order of six-chromatic graphs](../releases/v1.44.0/double.pdf) and [the five-colouring theorem](../releases/v1.44.0/lower.pdf) give the two bounds on the minimum. The 39-page revision supersedes the 36-page article as a current paper. Its higher-dimensional results retain their numbering. All previous tags stand.
+
+**Protocol_A tracked author verification** covers the statements in the [application records](../research/hn-bounds/VERIFICATION.md). The [working papers and research notes](../research/hn-bounds/RESEARCH.md) accompany both manuscripts at `hn-bounds-v1.0.0`. The [comparison](public/v144-changes.tsv) records all changes from 1.43, including the two renewed references to this register in the finite group file lists. The mathematics of those papers has not changed.
+
 ## public-v1.43.0 · 20 December 2026 UTC
 
 **abc-isigma1-v1.0.0.** [An explicit $abc$ inequality with $\Sigma_1$ induction](../releases/abc-isigma1-v1.0.0/abc.pdf) · [TeX](../releases/abc-isigma1-v1.0.0/abc.tex) · 34 pages. For coprime positive $a+b=c$ and $N\ge2$ the paper proves $c^{100N-99}\le\operatorname{rad}(abc)^{100N}$ above the four-exponential threshold of the [PA paper](../releases/v1.28.0/abc4.pdf). It gives a uniform first-order proof of the old bound and a primitive recursive search for every maximizer at rational loss. The three-exponential question remains open.

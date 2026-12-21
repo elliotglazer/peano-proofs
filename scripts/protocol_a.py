@@ -14,13 +14,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.43.0'
+VERSION = 'public-v1.44.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
     ('TRANSFERS', ['scripts/check_transfer.py']),
     ('ABELIAN', ['research/cfsg-abelian/check.py']),
     ('ABC', ['research/abc-isigma1/check.py']),
+    ('SIX', ['research/hn-bounds/replay.py']),
     ('ARCHIVE', ['scripts/check_history.py']),
     ('RECORDS', ['scripts/check_density_history.py']),
     ('ARTICLE', ['scripts/check_density.py']),
@@ -116,6 +117,9 @@ def validate(data):
             'reserve 1/2500.' in items[3]['output'] and
             'Rejected 9 altered inputs.' in items[3]['output'] and
             'Rejected a corrupted TeX revision.' in items[3]['output'], 'incomplete abc checks')
+    require('168998 boxes reproduced' in items[4]['output'] and
+            '24366 pair intervals and 210 coefficients' in items[4]['output'] and
+            'Five altered inputs rejected.' in items[4]['output'], 'incomplete six-colour checks')
     require('20 whole half-lines verified' in items[-3]['output'] and
             '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
     require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')
