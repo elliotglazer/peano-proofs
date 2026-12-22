@@ -1,0 +1,775 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[hidelinks,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Unit distances on at most 86 points in the plane}}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\renewcommand{\mathbf}{\symbfup}\renewcommand{\mathsf}{\symsfup}\renewcommand{\setminus}{\mathbin{\backslash}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\st}{\ast}
+\newcommand{\E}{\mathbb E}
+\newcommand{\crn}{\operatorname{cr}}
+\newcommand{\ind}{\mathbf 1}
+\title{Unit distances on at most 86 points in the plane}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that $n\le86$ distinct points in the Euclidean plane
+determine at most $5n+37$ unit pairs. Together with the
+five-colouring theorem for sets determining at most 467 unit
+pairs, this gives a lower bound of 87 on the number of vertices
+of a planar unit-distance graph of chromatic number at least six.
+The proof compares a crossing estimate for a drawing by circular
+arcs with a sum of squares over triples of points. A rational
+certificate uses eleven angular frequencies and piecewise
+polynomials of degree five.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite set $P$ in the Euclidean plane write $n=|P|$.
+Join all pairs of points at distance one to form the graph $G$,
+and put $m=|E(G)|$.
+
+\begin{theorem}\label{main}
+If $n\le86$, then $m\le5n+37$.
+\end{theorem}
+
+\begin{corollary}
+A unit-distance graph in the plane of chromatic number at
+least six has at least 87 vertices.
+\end{corollary}
+\begin{proof}
+Completing the unit pairs on the same vertices cannot decrease
+the chromatic number. For at most 86 vertices the completed
+graph has at most 467 edges by Theorem~\ref{main}. The
+five-colouring theorem of \cite{five} applies.
+\end{proof}
+
+The motivation comes from the problem of bounding the order of
+finite unit-distance graphs of given chromatic number, as in
+\cite{DP}. We use the method of circular arcs of Ágoston and
+Pálvölgyi \cite{AP} and the crossing estimate of Büngener and
+Kaufmann \cite{BK}. The proof in \cite{five} also bounds the
+number of unit pairs by considering the distances from a third
+point to the ends of a unit edge. Here we use all triples,
+including those with no unit side. The positivity argument is a
+sum of squared norms at the vertices. Its coefficients depend
+on a single distance and obey inequalities on the space of
+triangles. The inequalities retain the geometric constraint on
+the two diagonals of each unit rhombus.
+
+The numerical part of the proof is a rational certificate.
+The file \texttt{witness.txt} gives the vectors and scalars
+defined in Section~\ref{data}. The program \texttt{verify87.py}
+implements the finite tests of Sections~\ref{interp}--\ref{integer}
+using integer arithmetic.
+
+\section{Drawing the arcs}
+
+Write $d_x$ for the degree of $x\in P$. For a pair $x,y$ let
+$c_{xy}$ be the number of common neighbours of $x,y$. Put
+\[
+ S=\sum_{\{x,y\}}c_{xy}=\sum_{x\in P}\binom{d_x}2,\qquad
+ F=\#\{\{x,y\}\subset P:|x-y|>2\}.
+\]
+Here the sums are over pairs of distinct vertices. The
+intersection of two unit circles shows that $c_{xy}\le2$,
+with $c_{xy}=0$ for $|x-y|>2$.
+
+\begin{lemma}\label{cross}
+If $G$ has minimum degree at least three, then
+\[
+ S+2F\le n(n-1)-\frac{2}{9}\{73m-305(n-2)\}=:U(n,m).
+\]
+\end{lemma}
+\begin{proof}
+Draw the unit circle about each point of $P$ and mark all its
+neighbours. The arcs between consecutive marks give $2m$ edges.
+A pair of endpoints occurs at most twice, once at each possible
+centre. Indeed there are at least three marks on each circle.
+An intersection at a point of $P$ is a common endpoint and
+uses one of the possible intersections of the two circles.
+The total number of pairwise interior intersections is therefore
+at most
+\[
+ C=n(n-1)-S-2F.
+\]
+At a multiple intersection join the boundary points of a
+small disc by perturbed chords, with at most one crossing per
+pair of arcs. This also handles tangencies. Near a marked point
+join incident arcs to their common endpoint in their cyclic order.
+Take the local discs disjoint.
+
+For every doubled pair of endpoints retain one arc chosen
+uniformly. Retain each remaining arc with probability one half.
+Make the choices independently for different endpoint pairs.
+The resulting graph $\Gamma$ is simple, has $n$ vertices
+including any isolated vertices, and has $m$ edges in expectation.
+A particular crossing survives with probability at most $1/4$.
+By \cite[Theorem~6(a)]{BK}, applied to each outcome since $n>2$,
+\[
+ C/4\ge\E\crn(\Gamma)
+ \ge\frac{73\E|E(\Gamma)|-305(n-2)}{18}.
+\]
+This proves the lemma.
+\end{proof}
+
+\section{Three-point inequalities}
+
+Assume for now that the diameter of $P$ is at most six.
+Use the set of distance symbols
+\[
+ \mathcal D=[0,6]\ \sqcup\ \{\st\},\qquad
+ \rho(r)=r\quad(0\le r\le6),\qquad \rho(\st)=1.
+\]
+Use $\st$ for an actual unit pair and the ordinary value
+$1$ for interpolation at that location. Denote the symbol
+for $x,y$ by $r_{xy}$. We say that $r,s,t$ are feasible when
+their numerical lengths $\rho(r),\rho(s),\rho(t)$ satisfy the
+three triangle inequalities. We allow degenerate triangles.
+
+Let $W_k$ be vector-valued functions on $\mathcal D$, for
+$0\le k\le10$, taking values in finite dimensional real
+Euclidean spaces. Their dimensions may differ. For an ordered
+triple of symbols set
+\[
+ L=\frac{\rho(r)^2+\rho(s)^2-\rho(t)^2}{2},\qquad
+ V=\rho(r)^2\rho(s)^2.
+\]
+Write $C_k(r,s,t)$ for the polynomials defined by
+\[
+ C_0=1,\qquad C_1=L,\qquad C_{k+1}=2LC_k-VC_{k-1}.
+\]
+For positive adjacent sides of a feasible triangle, with
+included angle $\theta$, we have
+$C_k=(\rho(r)\rho(s))^k\cos(k\theta)$. Define
+\begin{align*}
+ A(r)&=\sum_{k=0}^{10}\rho(r)^{2k}\|W_k(r)\|^2,\\
+ K(r,s,t)&=\sum_{\rm cyc}\sum_{k=0}^{10}
+             C_k(r,s,t)\langle W_k(r),W_k(s)\rangle .
+\end{align*}
+The cyclic sum has three terms. The function $K$ is symmetric.
+
+\begin{lemma}\label{positive}
+For any choice of the functions $W_k$,
+\[
+  \sum_{\{x,y\}} A(r_{xy})+
+  \sum_{\{x,y,z\}} K(r_{xy},r_{xz},r_{yz})\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+The left side is
+\[
+ \frac12\sum_{x\in P}\sum_{k=0}^{10}
+  \left\|\sum_{y\in P\setminus\{x\}}
+      |x-y|^k e^{ik\arg(y-x)} W_k(r_{xy})\right\|^2.
+\]
+Indeed the diagonal terms count each pair twice before division
+by two. The mixed terms for a fixed triple occur at its three
+vertices, with factors $\cos(k\theta)$ at angles $\theta$.
+\end{proof}
+
+Fix
+\[
+ \beta=-3.9422,\qquad \eta=42.3526.
+\]
+Let $q$ be a nonnegative real function on $\mathcal D$.
+Set
+\begin{align*}
+ f(r)&=\frac{\beta+\eta\ind_{r=\st}+q(r)+A(r)-2\ind_{\rho(r)>2}}{84},\\
+ D(r,s,t)&=K(r,s,t)+f(r)+f(s)+f(t),\\
+ h(r)&=1-D(r,\st,\st)\quad (r\ne\st),\qquad
+ h(\st)=1-D(\st,\st,\st)/3 .
+\end{align*}
+
+\begin{lemma}\label{certificate}
+The data of Section~\ref{data} satisfy the following inequalities.
+\begin{enumerate}
+\item $q\ge0$, $A(0)-f(0)<2/1000$ and $f(\st)<55/100$.
+\item $D(r,s,t)\le0$ on all feasible ordinary triples.
+\item $D(r,s,\st)\le0$ on all feasible triples with $r,s$ ordinary.
+\item $q(r)+h(r)\ge0$ for $0\le r\le2$ and for $r=\st$.
+\item For $0\le r\le\sqrt2$, $s=\sqrt{4-r^2}$, and separately for
+$(r,s)=(\st,\sqrt3)$, one has
+\[
+ q(r)+q(s)+2h(r)+2h(s)\ge0.
+\]
+\end{enumerate}
+\end{lemma}
+We prove the lemma in Sections~\ref{data}--\ref{integer}.
+
+\begin{proposition}\label{dist}
+For $n\le86$ and diameter at most six,
+\[
+ S+2F\ge B(n,m):=\beta\binom n2+\eta m
+ -(86-n)\left(\frac{55}{100}m+\frac{\binom n2-m}{1000}\right).
+\]
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{certificate} to $(0,r,r)$ with $r$ ordinary.
+The terms with an adjacent side of length zero vanish at
+positive frequencies. Consequently
+\[
+ K(0,r,r)=A(r)+2\langle W_0(0),W_0(r)\rangle\ge-A(0)
+\]
+by completing the square. Thus $2f(r)\le A(0)-f(0)<2/1000$.
+This estimate controls the loss on passing to smaller orders.
+
+Sum $D$ over all unordered triples of distinct points. By
+Lemma~\ref{positive} its sum is at least
+\begin{align*}
+ \sum_{\{x,y\}}\{(n-2)f(r_{xy})-A(r_{xy})\}
+ &\ge B(n,m)+\sum_{\{x,y\}}q(r_{xy})-2F .
+\end{align*}
+Indeed each pair occurs in $n-2$ triples. Triples with at most
+one unit pair contribute at most zero. In a triple with exactly
+two unit pairs the contribution is $1-h(r)$, where $r$ is the
+remaining side. A unit triangle contributes $3(1-h(\st))$.
+Each occurrence of a common unit neighbour of $x,y$ thus
+contributes $1-h(r_{xy})$ to the upper estimate, giving
+\[
+ S+2F\ge B(n,m)+
+      \sum_{\{x,y\}}\{q(r_{xy})+c_{xy}h(r_{xy})\}.
+\]
+The terms with $c_{xy}\le1$ are nonnegative by the lemma.
+If $x,y$ have two common neighbours $u,v$, then $u,v$ have
+precisely $x,y$ as their two common neighbours. The diagonals
+of this unit rhombus have squared lengths summing to four.
+This pairs the remaining terms, and the last inequality of
+Lemma~\ref{certificate} makes every such sum nonnegative.
+\end{proof}
+
+\section{Conclusion of the proof}
+
+Choose a counterexample to Theorem~\ref{main} of least order.
+Then $m\ge m_0=5n+38$, and clearly $n>2$. Deleting a vertex of
+degree at most five would give a smaller counterexample.
+Thus the minimum degree is at least six, so Lemma~\ref{cross}
+applies. Since $\binom d2\ge10d-55$ for integral $d$,
+\[
+ S\ge20m-55n .
+\]
+For $3\le n\le78$ we have $20m_0-55n-U(n,m_0)\ge56$,
+by concavity and the endpoint values. This is impossible.
+
+If $p,q$ are more than six units apart, their closed
+neighbourhoods in $G$ have sizes $a,b\ge7$ and are disjoint.
+The $ab$ pairs between them are farther apart than two. Each
+remaining point is more than three units from $p$ or from $q$.
+It is therefore farther than two from every point in at
+least one of the two neighbourhoods. Hence
+\[
+ F\ge ab+\min(a,b)(n-a-b)\ge7(n-7).
+\]
+The second inequality follows from $7\le\min(a,b)\le n/2$.
+For $79\le n\le86$ the minimum of
+$20m_0-55n+14(n-7)-U(n,m_0)$ is $974/3$, again by checking
+the endpoints. This rules out diameter greater than six.
+
+Finally $B(n,m)$ is increasing and $U(n,m)$ decreasing in $m$
+in this range. Direct substitution gives the following values of
+$B(n,m_0)-U(n,m_0)$.
+\[
+\begin{array}{c|rrrr}
+ n&79&80&81&82\\\hline
+ &1128787/7500&975161/7500&273097/2500&1322399/15000\\[2pt]
+ n&83&84&85&86\\\hline
+ &500909/7500&56407/1250&173821/7500&14137/15000
+\end{array}
+\]
+All are positive, contradicting Lemma~\ref{cross} and
+Proposition~\ref{dist}. This proves Theorem~\ref{main}.
+
+\section{The rational data}\label{data}
+
+The file \texttt{witness.txt} consists of decimal integers in
+the following order. For reference, its SHA-256 digest with
+line feed endings, including the last, is
+\begin{center}
+\footnotesize\texttt{58d08a73215461c86e35fbc51704297349df007e3702f9654f08b6157b2c1bea}.
+\end{center}
+The first line gives $10,16,96,10^{17}$, the upper frequency,
+number of subintervals per unit, total number of intervals and
+vector denominator. The next gives $10000,-39422,423526$, the
+common denominator and numerators of $\beta,\eta$.
+
+The third line gives the denominator $10^9$, then the numerators
+of $q(i/16)$, $0\le i\le32$, and finally of $q(\st)$.
+Interpolate linearly in $r$ on $[0,2]$ and set $q=0$ on $(2,6]$.
+For $k=0,\ldots,10$ the following block begins with the index $k$
+and dimension $d_k$. A line of $d_k$ entries gives $W_k(\st)$
+in units of $10^{-17}$. Each of the next 96 lines gives six
+consecutive vectors $B_0,\ldots,B_5$ in the same units. On the
+interval $[i/16,(i+1)/16]$ use the line indexed by $i$, starting
+at zero, and put
+\[
+ W_k(r)=\sum_{j=0}^5\binom5j v^j(1-v)^{5-j}B_j,
+ \qquad v=16r-i .
+\]
+Adjacent lists of vectors agree at their shared endpoint.
+The ordinary knot at one belongs to the interpolation. An actual
+unit pair always uses the special row instead.
+
+These rules define all coefficients by rational data. The
+nonnegativity of $q$ follows from its entries. Substitution
+gives $0<A(0)-f(0)<1/10000$ and
+$0.507<f(\st)<0.508$, proving the first part of
+Lemma~\ref{certificate}. We found the data by semidefinite
+optimization on finite sets of triangles. In particular the
+inner products for a fixed frequency come from a Gram matrix.
+Only the rational data are needed below.
+
+\section{Interpolation on the triangle domain}\label{interp}
+
+Work on boxes of side $1/D_0$, where $D_0=16\cdot2^j$.
+The initial grid respects every knot. On a box starting at
+distance two in a given coordinate use the extension from the
+right at that endpoint. The ordinary value of $f(2)$ is larger
+and can be used for an upper bound at corners. At the actual
+distance two the adjacent box on the left gives the required
+test. The values for a special unit side are held fixed.
+
+Intersect a cube in the three ordinary coordinates with the
+three triangle half-spaces. Every vertex of the resulting
+polytope is a grid corner of the cube. Indeed one active triangle
+equality and two grid coordinates determine another grid
+coordinate. Two active triangle equalities set one side to zero
+and the other two equal. Three give the origin. With one side
+fixed at one the same assertion holds for the square cut out
+by $|r-s|\le1\le r+s$, since one is a grid coordinate.
+
+Let $F_0$ denote a function to be bounded above on one such
+polytope. Bound every absolute second partial derivative by
+a fixed number $M_{ij}$ throughout the polytope, including
+the limits from the box in question. Then
+\begin{equation}\label{box}
+ F_0(p)\le\max_{v} F_0(v)+\frac{\sum_{i,j}M_{ij}}{8D_0^2},
+\end{equation}
+where $v$ ranges over the feasible corners. To see this,
+write $p$ as the mean of a random corner $X$. Each coordinate
+of $X$ has variance at most $1/(4D_0^2)$. Cauchy--Schwarz gives
+\[
+ \E|(X_i-p_i)(X_j-p_j)|\le1/(4D_0^2).
+\]
+Apply Taylor's formula to each segment from $p$ to $X$ and
+take expectations. The linear terms vanish. The fixed
+entrywise bounds allow us to take the expectation separately
+for each absolute product in the remainder.
+
+On a box wholly contained in the triangle domain one can use
+only the sum of the pure second derivative bounds in
+\eqref{box}. Apply one-dimensional linear interpolation in
+each coordinate successively. Each interpolation is a convex
+average and the error in that coordinate is at most
+$M_{ii}/(8D_0^2)$.
+
+\subsection{Derivative bounds on each original interval}
+
+On an interval of length $1/16$ let $e_r,a_r,b_r$ bound
+$\|W_k\|,\|W_k'\|,\|W_k''\|$, respectively. The index $k$ is
+implicit. The Bernstein formula shows that we may take the
+largest Euclidean norms among the respective lists
+\[
+ B_j,\qquad 80(B_{j+1}-B_j),\qquad
+ 5120(B_{j+2}-2B_{j+1}+B_j).
+\]
+Indeed the derivatives are Bernstein polynomials of degrees
+four and three with these coefficients. At a fixed special
+argument use $\|W_k(\st)\|,0,0$.
+
+Write $x,y,z$ for the upper numerical lengths on the three
+original intervals for $r,s,t$, using upper and lower length
+one for $\st$. The $k$th contribution to the absolute second
+derivative bound for $f(r)$ is
+\[
+ \frac1{84}\left(
+ 2k(2k-1)x^{2k-2} e_r^2
+ +8kx^{2k-1}e_ra_r
+ +2x^{2k}(a_r^2+e_rb_r)\right).
+\]
+Terms with zero coefficients are omitted throughout.
+Write $J(r)$ for the sum of these bounds, taking $J(\st)=0$
+when estimating derivatives with respect to free coordinates.
+
+For the summand of $K$ at $r,s$ put
+\[
+ \begin{aligned}
+  p&=xy,\qquad E=e_re_s,\qquad M=a_re_s+e_ra_s,\\
+  G&=b_re_s+e_rb_s,\qquad H=G+2a_ra_s .
+ \end{aligned}
+\]
+The bounds $E,M,H$ apply respectively to the absolute value,
+the sum of absolute first partials and the sum of absolute
+second partials of $\langle W_k(r),W_k(s)\rangle$. In the
+last two cases they are sums of fixed entrywise bounds.
+
+\subsection{Boxes meeting the boundary}
+
+Regard $C_k$ as a polynomial in $L,V$. On a feasible triangle
+$|C_k|\le p^k$. The following are bounds for its first and second
+partials in those variables.
+\begin{align*}
+ A_L&=k^2p^{k-1},&
+ A_V&=\tfrac{k(k-1)}2p^{k-2},\\
+ A_{LL}&=\tfrac{k^4-k^2}{3}p^{k-2},&
+ A_{LV}&=\tfrac{k^2(k-1)(k-2)}6p^{k-3},\\
+ A_{VV}&=\tfrac{k(k-1)(k-2)(k-3)}{12}p^{k-4}.
+\end{align*}
+
+For the proof write $u=L/\sqrt V$ when $V>0$, and use
+$C_k=V^{k/2}T_k(u)$, where $T_k(\cos\theta)=\cos(k\theta)$.
+For the Chebyshev polynomials of the second kind use
+$U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta$.
+Then $|U_j|\le j+1$, as is seen by summing the geometric
+progression in $e^{2i\theta}$. Differentiation gives
+\[
+ \partial_L C_k=kV^{(k-1)/2}U_{k-1}(u),\qquad
+ \partial_V C_k=-\tfrac k2 V^{(k-2)/2}U_{k-2}(u),
+\]
+where missing terms are zero. The identity
+$\sum_{j\ge0}U_j(u)w^j=(1-2uw+w^2)^{-1}$ yields
+\[
+ U'_j=2\sum_{a+b=j-1}U_a U_b,\qquad
+ uU'_j-jU_j=2\sum_{a+b=j-2}U_aU_b .
+\]
+Thus $|U'_j|\le2\binom{j+2}3$ and
+$|uU'_j-jU_j|\le2\binom{j+1}3$. The bounds follow by a second
+differentiation, with the case $V=0$ following by continuity
+of the polynomials.
+
+For $L,V$ take the following sums of fixed bounds on the
+absolute first and second partials with respect to the lengths.
+\[
+ \ell=2(x+y),\quad v=2p(x+y),\qquad
+ \ell_2=3,\quad v_2=2(x^2+4xy+y^2).
+\]
+For instance the three first partials of $L$ are bounded by
+$x,y,x+y$ since the last side is at most the sum of the first
+two. For $V$ the corresponding bounds are $2xy^2,2x^2y,0$.
+The product and chain rules give
+\begin{align*}
+ H_k(r,s)&=p^k H+2(A_L\ell+A_Vv)M\\
+ &\quad+(A_L\ell_2+A_Vv_2+A_{LL}\ell^2
+                +2A_{LV}\ell v+A_{VV}v^2)E .
+\end{align*}
+This bounds the sum of fixed absolute majorants for the
+individual second partials of
+$C_k\langle W_k(r),W_k(s)\rangle$. Indeed a product of two
+sums of first derivative bounds here is the sum of their
+pairwise products, one for each ordered pair of coordinate
+indices. Use the cyclic sum over $r,s,t$ and the sum over $k$,
+together with the three terms $J$, in \eqref{box}.
+
+\subsection{Interior boxes}
+
+To reduce subdivision we use smaller pure second derivative
+bounds when the entire box is feasible. Write $r_0,s_0,t_0$ for
+the lower lengths on the three original intervals. Put
+\[
+ \delta=\frac{(r_0+s_0+t_0)(r_0+s_0-z)_+
+ (s_0+t_0-x)_+(t_0+r_0-y)_+}{4x^2y^2}.
+\]
+The factorization of $4V-4L^2$ gives $1-u^2\ge\delta$.
+Let $d_1,d_2$ bound $|T_k'(u)|,|T_k''(u)|$. We may take
+\[
+ d_1=\min\{k^2,\lceil k/\sqrt{\delta}\rceil\},\qquad
+ d_2=\min\{(k^4-k^2)/3,\lceil(k^2+d_1)/\delta\rceil\},
+\]
+omitting the second choice in either minimum if $\delta=0$.
+Use $T'_k=kU_{k-1}$, the bounds above and the identity
+$(1-u^2)T_k''=u T'_k-k^2T_k$.
+
+For the next calculation identify the arguments with their
+numerical lengths. In differentiating, one may extend a special
+vector as a constant. Positive $r,s$ satisfy
+\[
+ |\partial_i u|\le \frac{t}{rs}\quad(i=r,s,t),\qquad
+ \sum_i|\partial_{ii}u|\le
+       \frac{3}{rs}+\frac{2t(r+s)}{r^2s^2}.
+\]
+Indeed $rs\,u_r=r-su$, with $|r-su|\le t$ by the cosine
+rule, and $rs\,u_{rr}=1-2s u_r$. Interchange $r,s$ for the
+other adjacent side and use $rs\,u_t=-t$.
+
+Apply these inequalities to
+$(rs)^k\langle W_k(r),W_k(s)\rangle T_k(u)$.
+For $k\ge2$ the sum of bounds on the pure second partials
+is at most
+\begin{align*}
+ P_k(r,s,t)
+ &= p^k G+2kp^{k-1}(ya_re_s+xe_ra_s)
+          +k(k-1)(x^2+y^2)p^{k-2}E\\
+ &\quad+d_1\bigl(2zp^{k-1}M+
+        \{(2k+2)z(x+y)p^{k-2}+3p^{k-1}\}E\bigr)\\
+ &\quad+3d_2 z^2p^{k-2}E.
+\end{align*}
+The first line comes from two derivatives on the factor
+preceding $T_k$. In particular $\partial_r(rs)^k=ks(rs)^{k-1}$
+and $\partial_s(rs)^k=kr(rs)^{k-1}$. For the mixed derivatives from the product
+rule use the first partial bounds on $u$ and the sum of
+the first derivative bounds of that factor,
+$(rs)^k M+k(r+s)(rs)^{k-1}E$. The remaining terms use
+$T'_k u_{ii}+T''_k u_i^2$. The powers of $rs$ left in
+all terms are nonnegative. This justifies using upper
+lengths and extending the bound to zero by continuity.
+For $k=0,1$ use $C_0=1$ and $C_1=L$ directly, giving
+\[
+ P_0=G,\qquad P_1=pG+2(xa_re_s+ye_ra_s)+3E.
+\]
+The total bound is again the cyclic sum over all $k$ with
+the $J$ terms added.
+
+\section{Integer verification}\label{integer}
+
+We specify the rounding allowances and the finite subdivisions
+for Lemma~\ref{certificate}. The numerical comparisons below use
+$Q=10^8$. The verifier expressions use integer division rounded
+towards $-\infty$ unless a ceiling is specified.
+
+\subsection{Derivative tables}
+
+The code measures interval lengths in units of $1/16$ when
+forming the tables. Thus $x,y,z$ above become integers between
+1 and 96. All vector entries are initially integers in units
+of $10^{-17}$. A list of vector norms is bounded by one plus
+the integer square root of the largest squared norm. For the
+first and second derivatives multiply the norms of the
+successive differences by 5 and 20 in the rescaled coordinates.
+At the special argument take upper and lower length 16.
+
+A term of frequency $k$ in a second derivative bound in
+these coordinates is converted to the original units by
+multiplication by
+\[
+               \frac{256}{10^{34}\,16^{2k}} .
+\]
+Indeed $C_k$ is homogeneous of degree $2k$ in the lengths,
+and taking two derivatives gives the factor 256. Use this
+also for the contribution from $A$. Round up the bound for
+each $H_k$ and each contribution to $J$ in units of $1/Q$.
+For $P_k$ write its expression in the form
+\[
+             a+(bz+c)d_1+dz^2d_2 .
+\]
+Convert the four nonnegative coefficients as above, keeping
+$z$ in grid units, and round each upwards in units of
+$1/(100Q)$. After substituting $z,d_1,d_2$ round up in
+units of $1/Q$. The computed maxima for the three tables
+of sums over $k$, multiplied by $Q$, are
+\[
+ \begin{array}{c|rrr}
+ &\sum H_k&\sum P_k&J\\\hline
+ &73050174862&432941071641&43740694 .
+ \end{array}
+\]
+The special entry for $J$ can retain the bound on the
+derivative of the numerical power. The tests only include
+$J$ for varying arguments.
+
+\subsection{Corner values}
+
+At a grid argument $r=i/D_0$ form the coordinates of
+$Y_k(r)=\rho(r)^k W_k(r)$ exactly before rounding down to
+multiples of $1/Q$. For instance, with $b=D_0/16$,
+$j=\min(95,\lfloor i/b\rfloor)$ and $v=i-jb$, the numerator
+of a scaled coordinate on interval $j$ is
+\[
+ Q i^k\sum_{\ell=0}^5
+ \binom5\ell v^\ell(b-v)^{5-\ell} B_\ell^{\rm int},
+\]
+with denominator $10^{17}b^5D_0^k$ and integer entries
+$B_\ell^{\rm int}$. Use the given special entries at $\st$.
+Denote rounded vectors by $\widehat Y_k$. At each tested
+argument the program checks
+\[
+ \max_{k,j}|(\widehat Y_k)_j|\le2,\qquad
+ \sum_k\|\widehat Y_k\|^2\le5.
+\]
+There are at most 55 coordinates. Replacing both arguments
+of their inner product by these rounded values changes the
+sum over frequencies by at most
+\[
+        2\sqrt{5}\sqrt{55}/Q+55/Q^2<34/Q.
+\]
+The same bound applies to the sum of the absolute individual
+errors by Cauchy--Schwarz. Round down $A$ after the replacement,
+$q$ after interpolation and $f$ after its division by 84.
+The error in $f$ is less than $2/Q$.
+
+For positive adjacent lengths compute the cosine by the
+cosine rule and round it to a grid value $\widehat u$ with
+error at most $1/Q$, keeping $|\widehat u|\le1$. If an
+adjacent length vanishes, take the cosine to be zero, since
+then $Y_k=0$ there for $k>0$. Evaluate $T_k(\widehat u)$ by
+the recurrence with $T_0=1$, $T_1=\widehat u$, rounding down
+each new value in units of $1/Q$. The accumulated rounding
+error at $k$ is at most $k(k-1)/(2Q)$. Indeed a perturbation
+at index $j\ge2$ propagates with coefficient $U_{k-j}(\widehat u)$.
+The change in the argument costs at most $k^2/Q$. Thus the
+total error is at most $145/Q$ for $k\le10$.
+
+Compute the inner products of the rounded vectors by frequency,
+rounding down once per product of vectors. Multiply by the
+rounded Chebyshev values and sum, rounding down the result.
+For the pair tests one can round the sum of the three cyclic
+products once per frequency instead. The sum of absolute inner
+products before the last two roundings is at most five per
+orientation. Thus the error in $D$ is at most
+\[
+ \frac{3(34+5\cdot145+22)+11+6}{Q}<\frac{3000}{Q}.
+\]
+The allowance $\epsilon=3000/Q$ also covers $q+h$, including
+the division by three in the special case. Use $2\epsilon$ for
+$q+2h$.
+
+\subsection{The two triangle tests}
+
+Start with $D_0=16$. Use cubes for ordinary triples and squares
+for triples with one special side. Discard boxes disjoint
+from the triangle domain and retain the indices of the ordinary
+intervals in nondecreasing order by symmetry. These indices
+start at zero. For example ordinary indices $i\le j\le k$
+in a cube are feasible if $k\le i+j+2$. The entire cube is
+feasible if $k+1\le i+j$. For a square use $i+j+2\ge D_0$
+and $j-i\le D_0+1$ for intersection, and $i+j\ge D_0$,
+$j+1-i\le D_0$ for containment.
+
+Test every feasible corner. Accept a box if its largest
+computed value of $D$, increased by the interpolation bound
+of Section~\ref{interp} rounded up in units of $1/Q$, is
+strictly less than $-\epsilon$. If the test fails, bisect all
+free coordinates. Each parent that survives the symmetry
+restriction has children covering its ordered portion, since
+equal parent indices permit permutation of their children.
+The following counts give all tested boxes and the numbers
+requiring further subdivision.
+\[
+\begin{array}{r|rr|rr}
+ &\multicolumn{2}{c|}{\text{ordinary triples}}&
+       \multicolumn{2}{c}{\text{one special side}}\\
+ D_0&\text{tested}&\text{subdivided}&\text{tested}&\text{subdivided}\\\hline
+16&81784&25443&1519&1515\\
+32&180885&63843&5713&4674\\
+64&460688&225784&18048&10528\\
+128&1720539&53853&41213&27082\\
+256&322088&3092&107066&2388\\
+512&17613&0&8322&63\\
+1024&0&0&162&0
+\end{array}
+\]
+This proves the second and third assertions of
+Lemma~\ref{certificate}.
+
+\subsection{The pair tests}
+
+Use $D_0=8192$ and intervals
+$I_i=[i/D_0,(i+1)/D_0]$ in $[0,2]$.
+At their endpoints the cosines for $K(r,\st,\st)$ are
+$r/2,r/2,1-r^2/2$. This also gives the correct value at
+zero because of the powers of $r$. For the special row use
+three cosines $1/2$. Put
+\[
+ E_i=\frac{2\sum_k H_k(r,\st)+\sum_k H_k(\st,\st)+J(r)}
+            {8D_0^2}
+\]
+for $r$ in the interior of $I_i$, rounding up in units of
+$1/Q$. This bounds the interpolation error in $h$ there.
+The smaller endpoint value of $q+h$ minus $E_i$ has minimum
+$13261/Q$ over these intervals. The special row gives $11770/Q$.
+Both numbers exceed $\epsilon$.
+
+For the last assertion, put $B=q+2h$ and write $b_i$ for its
+computed value at $i/D_0$. For a shorter side $r\in I_i$,
+$0\le i\le\lfloor\sqrt2D_0\rfloor$, the complementary side
+$s=\sqrt{4-r^2}$ belongs to one of the intervals $I_j$ from
+\[
+ \left\lfloor\sqrt{4D_0^2-(i+1)^2}\right\rfloor
+ \quad\text{through}\quad
+ \min\left(2D_0-1,\left\lfloor\sqrt{4D_0^2-i^2}\right\rfloor\right).
+\]
+The program tests every such index, checking that the range
+contains at most three. To exploit $r^2+s^2=4$,
+put $d=b_{j+1}-b_j$ and $\lambda=dD_0^2/(2j+1)$.
+Subtract $\lambda x^2$ from the function $B(x)$ on both
+intervals. The adjusted computed endpoints on $I_j$ are
+equal. Restore $4\lambda$ after bounding the sum below.
+The additional interpolation error for the quadratic is
+$|\lambda|/(4D_0^2)$ on each interval. Thus a lower bound
+before the two endpoint error allowances is
+\[
+ \min_{p=i,i+1}
+ \left\{ b_p+b_j+
+       \frac{d(4D_0^2-p^2-j^2)}{2j+1}\right\}
+       -2(E_i+E_j)-\frac{|d|}{2(2j+1)} .
+\]
+The program rounds the signed fraction down and the
+subtracted error up in units of $1/Q$. The minimum is
+$69546/Q$. For $(\st,\sqrt3)$ use $j=\lfloor\sqrt3D_0\rfloor$
+and the same adjustment on $I_j$ alone. This gives
+\[
+ b_\st+b_j+\frac{d(3D_0^2-j^2)}{2j+1}
+             -2E_j-\frac{|d|}{4(2j+1)} ,
+\]
+with rounded lower bound $48711/Q$. Both exceed $4\epsilon$,
+proving the last assertion.
+
+\subsection{Integer ranges}
+
+All vector formation at the grid points, the norms of the
+control points and their differences, and the coefficients of
+the derivative tables before substitution use arbitrary
+precision integers. The remaining arrays use signed 64-bit
+integers. We give the range checks for the latter.
+
+The area calculation uses lengths at most 96 in grid units,
+with denominator at most $(2\cdot96^2)^2$. Testing $d_1$ by
+squaring uses multipliers at most $10^4$. The program bounds
+the entire nonnegative expression for each $P_k$ before
+substitution by using $z=96$, $d_1=k^2$ and
+$d_2=(k^4-k^2)/3$ in arbitrary precision. It checks this
+bound is below $2^{62}$, and checks the converted contribution
+of each frequency to each table is at most $10^5 Q$.
+
+The largest allowed triangle denominator is 2048, and the
+pair denominator is 8192. In forming a cosine for a triangle,
+the scaled numerator has absolute value at most
+$2(6\cdot2048)^2Q$. The pair cosines use arbitrary precision
+before division. In the Chebyshev recursion every rounded value
+has magnitude less than two, so all scaled intermediate products
+are bounded by $4Q^2$. The coordinate check before squaring
+bounds the sum of 55 squared entries by $220Q^2$. After the
+norm check, the sum of absolute rounded inner products in one
+orientation is at most $5+11/Q$ in real units. Thus accumulating
+the three products with the Chebyshev values in units of
+$1/Q^2$ is safe. Finally the pair test checks
+$|b_i|<100$ and $|4D_0^2-p^2-j^2|\le10D_0$ before forming
+the signed products, which are bounded by $200Q\cdot10D_0$.
+These estimates also leave room for the additions in the
+rounding tests. This completes the verification of
+Lemma~\ref{certificate}.
+
+\begin{thebibliography}{9}
+\bibitem{AP} P.~Ágoston and D.~Pálvölgyi,
+An improved constant factor for the unit distance problem,
+\emph{Studia Sci. Math. Hungar.} \textbf{59} (2022), 40--57,
+\href{https://arxiv.org/abs/2006.06285v3}{arXiv:2006.06285v3}.
+\bibitem{BK} A.~Büngener and M.~Kaufmann,
+Improving the crossing lemma by characterizing dense 2-planar and
+3-planar graphs, \emph{LIPIcs} \textbf{320} (2024), article 29,
+\href{https://doi.org/10.4230/LIPIcs.GD.2024.29}{doi:10.4230/LIPIcs.GD.2024.29}.
+\bibitem{DP} A.~D.~N.~J.~de Grey and J.~Parts,
+On lower bounds of the order of $k$-chromatic unit distance graphs,
+\emph{Geombinatorics} \textbf{32} (2022), 72--74,
+\href{https://arxiv.org/abs/2303.14714v1}{arXiv:2303.14714v1}.
+\bibitem{five} \emph{Five-colourings of planar point sets with at most 467 unit pairs},
+Peano Proofs, working draft (2026),
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.49.0/research/hn-459/lower/eighty-six/five/edition149/lower.tex}{working source}.
+\end{thebibliography}
+\end{document}

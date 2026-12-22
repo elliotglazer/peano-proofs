@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'verification/public/evidence.json'
-VERSION = 'public-v1.48.0'
+VERSION = 'public-v1.49.0'
 OPTIONS = ["-E", "-B", "-X", "utf8"]
 CHECKS = [
     ('PAPERS', ['scripts/check_coverage.py']),
@@ -26,6 +26,8 @@ CHECKS = [
     ('H85', ['research/hn-85/replay.py']),
     ('H459', ['research/hn-459/replay.py']),
     ('H86', ['research/hn-86/replay.py']),
+    ('H468', ['research/hn-468/replay.py']),
+    ('H87', ['research/hn-87/replay.py']),
     ('ARCHIVE', ['scripts/check_history.py']),
     ('RECORDS', ['scripts/check_density_history.py']),
     ('ARTICLE', ['scripts/check_density.py']),
@@ -151,6 +153,16 @@ def validate(data):
             '41011 discounted stars agreed.' in items[8]['output'] and
             'Maximum 250786 at 98. Bound 4998765595683/1000000000000 < 5. Rejected m = 466.' in items[8]['output'],
             'incomplete order 86 checks')
+    require('148 source and result hashes agreed.' in items[9]['output'] and
+            'Reassembled 2136 lines. Checked 38 prices and 138 angular bounds against the paper.' in items[9]['output'] and
+            'Maximum 228807 at 87. Bound 9999499523517/2000000000000 < 5. Rejected m = 468.' in items[9]['output'] and
+            'At order 86 the upper endpoint is 472. The same comparison fails at 472.' in items[9]['output'],
+            'incomplete 468-pair checks')
+    require('90 source and result hashes agreed.' in items[10]['output'] and
+            'Reassembled 4747 lines of the joint article.' in items[10]['output'] and
+            'All 16385 diagonal pairs passed. Last meshes 512 and 1024. Rejected negative q.' in items[10]['output'] and
+            'Least excess 14137/15000. The estimate fails for 467 pairs on 86 points.' in items[10]['output'],
+            'incomplete 87-vertex checks')
     require('20 whole half-lines verified' in items[-3]['output'] and
             '9608 unit intervals and 20 tails' in items[-3]['output'], 'incomplete graph checks')
     require('Seven auxiliary checks reproduced' in items[-2]['output'], 'incomplete supplementary checks')

@@ -21,6 +21,9 @@ ABC_TAG = 'public-v1.43.0'
 H459_TAG = 'public-v1.47.0'
 H86_BASE = '20eae88614cac6b1868f13b03c220d1fc1d7207d'
 H86_PAPERS = {'releases/v1.48.0/lower.pdf': 8}
+H86_TAG = 'public-v1.48.0'
+H87_BASE = '7e603d6b5c3e9858c183f4d88484f3473da58cf9'
+H87_PAPERS = {'releases/v1.49.0/double.pdf': 33}
 H85_TAG = 'public-v1.46.0'
 H459_BASE = '45c891a4bf267fd772785fa68ccdea46d42c8197'
 H459_PAPERS = {'releases/v1.47.0/double.pdf': 26, 'releases/v1.47.0/lower.pdf': 7}
@@ -129,28 +132,31 @@ def target(doc, uri, paths, pages):
                GIT+'/tree/'+SIX_BASE, GIT+'/tree/'+SIX_TAG, GIT+'/tree/'+RANK_BASE, GIT+'/tree/'+RANK_TAG,
                GIT+'/tree/'+H85_BASE, GIT+'/tree/'+H85_TAG,
                GIT+'/tree/'+H459_BASE, GIT+'/tree/'+H459_TAG,
-               GIT+'/tree/'+H86_BASE, GIT+'/tree/'+VERSION):
+               GIT+'/tree/'+H86_BASE, GIT+'/tree/'+H86_TAG,
+               GIT+'/tree/'+H87_BASE, GIT+'/tree/'+VERSION):
         return True
     if uri.startswith((GIT+'/', RAW+'/')):
         for prefix in [GIT+'/tree/', GIT+'/blob/', RAW+'/']:
             if uri.startswith(prefix):
                 tag, sep, uri = uri[len(prefix):].partition('/')
                 require(sep and tag in {PREVIOUS, HN_VERSION, BASE, TRANSFER, PART_VI, ABC_BASE, ABC_TAG, SIX_BASE, SIX_TAG, RANK_BASE,
-                                        RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE, VERSION}, 'wrong edition')
+                                        RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE, H86_TAG, H87_BASE, VERSION}, 'wrong edition')
                 if tag != VERSION:
                     original_path = posixpath.normpath(unquote(uri).partition('#')[0])
-                    require(original_path not in h86_paths(), 'new file on old tag')
-                    if tag not in {H459_TAG, H86_BASE}:
+                    require(original_path not in h87_paths(), 'new file on old tag')
+                    if tag not in {H86_TAG, H87_BASE}:
+                        require(original_path not in h86_paths(), 'new file on old tag')
+                    if tag not in {H459_TAG, H86_BASE, H86_TAG, H87_BASE}:
                         require(original_path not in h459_paths(), 'new file on old tag')
-                    if tag not in {H85_TAG, H459_BASE, H459_TAG, H86_BASE}:
+                    if tag not in {H85_TAG, H459_BASE, H459_TAG, H86_BASE, H86_TAG, H87_BASE}:
                         require(original_path not in h85_paths(), 'new file on old tag')
-                    if tag not in {RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE}:
+                    if tag not in {RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE, H86_TAG, H87_BASE}:
                         require(original_path not in rank_paths(), 'new file on old tag')
-                    if tag not in {SIX_TAG, RANK_BASE, RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE}:
+                    if tag not in {SIX_TAG, RANK_BASE, RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE, H86_TAG, H87_BASE}:
                         require(original_path not in six_paths(), 'new file on old tag')
-                    if tag not in {ABC_TAG, SIX_BASE, SIX_TAG, RANK_BASE, RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE}:
+                    if tag not in {ABC_TAG, SIX_BASE, SIX_TAG, RANK_BASE, RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE, H86_TAG, H87_BASE}:
                         require(original_path not in abc_paths(), 'new file on old tag')
-                    if tag not in {PART_VI, ABC_BASE, ABC_TAG, SIX_BASE, SIX_TAG, RANK_BASE, RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE}:
+                    if tag not in {PART_VI, ABC_BASE, ABC_TAG, SIX_BASE, SIX_TAG, RANK_BASE, RANK_TAG, H85_BASE, H85_TAG, H459_BASE, H459_TAG, H86_BASE, H86_TAG, H87_BASE}:
                         require(original_path not in latest_paths(), 'new file on old tag')
                         if tag != TRANSFER:
                             require(original_path not in new_paths(), 'new file on old tag')
@@ -181,9 +187,9 @@ def target(doc, uri, paths, pages):
 
 def system_table(keys, rows, pages):
     counts = Counter(row['primary'] for row in rows if row['edition'] == 'current')
-    require(counts == {'IΣ₁': 22, 'PA': 39, 'PA supplement': 29, 'ACA₀': 25, 'Other': 19}, 'scope totals')
-    require(sum(int(r['pages']) for r in rows if r['edition'] == 'current') == 12194, 'pages in use')
-    require(len(rows) == 144 and {r['path'] for r in rows} == keys, 'paper keys')
+    require(counts == {'IΣ₁': 22, 'PA': 39, 'PA supplement': 29, 'ACA₀': 25, 'Other': 18}, 'scope totals')
+    require(sum(int(r['pages']) for r in rows if r['edition'] == 'current') == 12197, 'pages in use')
+    require(len(rows) == 145 and {r['path'] for r in rows} == keys, 'paper keys')
     guide = text('STRENGTH.md')
     index = text('verification/papers.md')
     articles = re.findall(r'^\| \[(.*?)\]\(\.\./(releases/[^)]+\.pdf)\) \| \[TeX\]\(\.\./([^)]+)\) \| (\d+) \| (.*) \|$', index, re.M)
@@ -202,6 +208,7 @@ def system_table(keys, rows, pages):
              'releases/v1.44.0/lower.pdf', 'releases/v1.44.0/double.pdf',
              'releases/v1.46.0/lower.pdf', 'releases/v1.46.0/double.pdf',
              'releases/v1.47.0/lower.pdf',
+             'releases/v1.47.0/double.pdf', 'releases/v1.48.0/lower.pdf',
              'releases/v1.28.0/double.pdf', 'releases/cfsg-audit-v1.0.0/cfsg.pdf'}, 'earlier editions')
     induction = {
         'releases/bsd-rank-v1.0.0/trace-zero.pdf',
@@ -251,7 +258,7 @@ def featured(intro, rows):
 
 
 def catalogue(keys, rows):
-    require(len(rows) == len(set(rows)) == len(keys) == 4778, 'research count')
+    require(len(rows) == len(set(rows)) == len(keys) == 4809, 'research count')
     require(keys == set(rows), 'research documents')
 
 
@@ -275,8 +282,8 @@ def paper_sources(keys, paths, pages):
                 uri = uri[:-2]
             require(target(k, uri.decode('ascii'), paths, pages), 'article target ' + k)
         links += len(found)
-    require(links == 573, 'source addresses')
-    print('144 TeX digests, 144 digests masking project URLs and 573 source destinations agreed.')
+    require(links == 593, 'source addresses')
+    print('145 TeX digests, 145 digests masking project URLs and 593 source destinations agreed.')
 
 
 def paths_and_pages(names):
@@ -289,7 +296,7 @@ def paths_and_pages(names):
             paths.add(key)
     rows = table('page-images')
     pages = {r['path']: int(r['pages']) for r in rows}
-    require(len(rows) == len(pages) == 367 and sum(pages.values()) == 24169, 'print inventory')
+    require(len(rows) == len(pages) == 368 and sum(pages.values()) == 24244, 'print inventory')
     require(set(pages) == {k for k in names if k.endswith(('.pdf', '.pdf.gz'))}, 'PDF files')
     for r in rows:
         k = r['path']
@@ -413,6 +420,17 @@ def paths_and_pages(names):
                 'order 86 web location')
         internal += target(k, r['target'], paths, pages)
     require(internal == 3, 'order 86 project links')
+    angular = table('v149-links')
+    require(Counter(r['paper'] for r in angular) == H87_PAPERS, '87 vertices addresses')
+    require({r['path']: int(r['web']) for r in rows if r['path'] in H87_PAPERS} ==
+            H87_PAPERS, '87 vertices address inventory')
+    internal = 0
+    for r in angular:
+        k = r['paper']
+        require(1 <= int(r['page']) <= pages[k] and r['target'].startswith('https://'),
+                '87 vertices web location')
+        internal += target(k, r['target'], paths, pages)
+    require(internal == 22, '87 vertices project links')
     return paths, pages
 
 
@@ -504,10 +522,17 @@ def h86_paths():
             {LOC+'v148-changes.tsv'})
 
 
+@lru_cache(maxsize=1)
+def h87_paths():
+    return ({r['path'] for r in table('v149-changes') if not r['prior_sha256']} |
+            {LOC+'v149-changes.tsv'})
+
+
 def inherited(names):
-    # Recover the nine preceding public inventories from successive change tables.
+    # Recover the ten preceding public inventories from successive change tables.
     items = {k: digest((ROOT/k).read_bytes()) for k in names if k != MANIFEST}
     for name, size, expected in [
+            ('v149-changes', 13158, '22602e49ceaddd8d674495072ed7609a82a38b6733f4793dd388b6cc1f4eba6d'),
             ('v148-changes', 13016, 'e6ec3e5f79be99cd19595ca276c7ebe069a40ea7c7af1505c87c4bf7606afec8'),
             ('v147-changes', 12923, '6bdc35eef19321459227792fd7beaeb6bbf953f12a6757bd8b2891e3276a137e'),
             ('v146-changes', 12868, '5718e2292b93c79ca417063bf6d25c83fa010b377a002554f0a3e5043e316053'),
@@ -544,7 +569,7 @@ def main():
     keys = {k for k in pages if k.startswith('releases/')}
     require({k for k in names if k.startswith('releases/') and k.endswith('.tex')} ==
             {k[:-3]+'tex' for k in keys}, 'TeX files')
-    require(sum(pages[k] for k in keys) == 12739, 'total pages')
+    require(sum(pages[k] for k in keys) == 12814, 'total pages')
     rows = table('paper-systems')
     system_table(keys, rows, pages)
     paper_sources(keys, paths, pages)
@@ -556,7 +581,7 @@ def main():
     reject('pages in use', system_table, keys, [dict(rows[0], pages='0')]+rows[1:], pages)
     reject('paper keys', system_table, keys, rows[:-1] + [dict(rows[-1], path=rows[-2]['path'])], pages)
     reject('application', system_table, keys, [dict(rows[0], entry='absent')]+rows[1:], pages)
-    print("134 current papers with 12194 pages. Ten earlier editions. 144 PDF and TeX pairs, 12739 pages.")
+    print("133 current papers with 12197 pages. Twelve earlier editions. 145 PDF and TeX pairs, 12814 pages.")
     notes = {k for k in names if k.startswith('research/') and k.endswith('.md')}
     origin_text = text('verification/origins.md')
     links_in_register = re.findall(r'^\| \[[^\]]+\]\(\.\./(research/[^#)]+\.md)\) \|',
@@ -569,7 +594,7 @@ def main():
     require(len(set(contributions)) == len(contributions) == 32, 'Smith-Toda contributions')
     catalogue(notes, links_in_register)
     reject('research documents', catalogue, (notes-{links_in_register[0]}) | {'research/nonexistent.md'}, links_in_register)
-    print("4778 research notes and guides. 367 PDFs, 24169 pages including working and historical papers.")
+    print("4809 research notes and guides. 368 PDFs, 24244 pages including working and historical papers.")
     copies(table('readings'), names)
     versions = table('working-versions')
     require(len(versions) == len({r['source_sha256'] for r in versions}) == 123
@@ -586,6 +611,7 @@ def main():
                      ('#no-such-heading', 'anchor README.md#no-such-heading'),
                      ('releases/v1.39.0/density.pdf#page=562', 'page range releases/v1.39.0/density.pdf'),
                      ('releases/v1.39.0/density.tex#L0', 'line range releases/v1.39.0/density.tex'),
+                     (GIT+'/blob/'+H86_TAG+'/releases/v1.49.0/double.pdf', 'new file on old tag'),
                      (GIT+'/blob/'+H459_TAG+'/releases/v1.48.0/lower.pdf', 'new file on old tag'),
                      (GIT+'/blob/'+H85_TAG+'/releases/v1.47.0/lower.pdf', 'new file on old tag'),
                      (GIT+'/blob/'+RANK_TAG+'/releases/v1.46.0/lower.pdf', 'new file on old tag'),

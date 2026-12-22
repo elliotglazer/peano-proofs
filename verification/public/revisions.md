@@ -6,7 +6,9 @@
 
 ## Current edition
 
-Cite the paper, theorem and public tag `public-v1.48.0`. The [current comparison](v148-changes.tsv) starts from `public-v1.47.0` at `20eae88614cac6b1868f13b03c220d1fc1d7207d`. The [new lower bound](../../research/hn-86/README.md) has tag `hn-bounds-v1.3.0`.
+Cite the paper, theorem and public tag `public-v1.49.0`. The [current comparison](v149-changes.tsv) starts from `public-v1.48.0` at `7e603d6b5c3e9858c183f4d88484f3473da58cf9`. The [joint order bounds](../../research/hn-87/README.md) have tag `hn-bounds-v1.4.0`.
+
+The [comparison for 1.48](v148-changes.tsv) starts from `public-v1.47.0` at `20eae88614cac6b1868f13b03c220d1fc1d7207d`. The [new lower bound](../../research/hn-86/README.md) has tag `hn-bounds-v1.3.0`.
 
 The [comparison for 1.47](v147-changes.tsv) starts from `public-v1.46.0` at `45c891a4bf267fd772785fa68ccdea46d42c8197`. The [new graph papers](../../research/hn-459/README.md) have tag `hn-bounds-v1.2.0`.
 

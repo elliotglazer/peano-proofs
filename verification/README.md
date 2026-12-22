@@ -1,6 +1,6 @@
 # Verification inventory
 
-**Six colours in the plane.** [HN86](../research/hn-86/README.md) requires 466 unit pairs and excludes all orders through 85. See the [construction and the preceding estimates](../research/hn-459/README.md) and the [new computations](../research/hn-86/CHECKS.md).
+**Six colours in the plane.** [HN87](../research/hn-87/README.md) combines the [468-pair estimate](../research/hn-468/README.md), [three-point calculation](../research/hn-87/CHECKS.md) and [construction](../research/hn-459/README.md) in one paper.
 
 **Public edition.** Read the [system index](../STRENGTH.md), [editorial record](public/README.md), [replay instructions](public/replay.md) and [qualification list](public/gaps.md) with this inventory. The [prime-gap argument](../research/prime-gaps-156/CHECKS.md) has a distinct application record. The [Smith–Toda follow-up](public/smith-toda.md) concerns individual steps. The [three-level abc question](three-handoff.md) remains open.
 
